@@ -1,0 +1,54 @@
+{
+ "component": [
+  "craft.seed_bead",
+  "craft.gemstone_bead",
+  "craft.jewelry_clasp",
+  "craft.jump_ring",
+  "craft.zipper",
+  "craft.button",
+  "craft.stud_earring_post",
+  "craft.earring_hook",
+  "craft.crimp_end",
+  "craft.knitting_yarn",
+  "craft.knitting_needle",
+  "craft.crochet_hook",
+  "craft.pendant",
+  "craft.connector",
+  "craft.bead_cap",
+  "craft.cord_end",
+  "craft.jewelry_blank",
+  "craft.bead",
+  "craft.finding",
+  "craft.flat_cord",
+  "craft.chain"
+ ],
+ "consumable": [
+  "craft.cord",
+  "craft.beading_wire",
+  "craft.headpin",
+  "craft.art_paint",
+  "craft.canvas",
+  "craft.fabric",
+  "craft.sewing_machine_needle",
+  "craft.sewing_thread",
+  "craft.embroidery_thread",
+  "craft.embroidery_fabric",
+  "craft.interfacing",
+  "craft.elastic_cord",
+  "craft.trim",
+  "craft.craft_shape"
+ ],
+ "set": [
+  "craft.craft_kit"
+ ],
+ "finished_good": [
+  "craft.pattern",
+  "craft.finished_jewelry",
+  "craft.packaging"
+ ],
+ "tool": [
+  "craft.pliers",
+  "craft.beading_needle",
+  "craft.tool_other"
+ ]
+}

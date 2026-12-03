@@ -1,0 +1,65 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Fit funnel (public aggregate data, anonymous)",
+ "type": "object",
+ "required": ["schema_version", "market", "market_name_ro", "publishable", "reason", "funnel", "checks", "method"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {"const": 1},
+  "market": {"type": "string"},
+  "market_name_ro": {"type": "string"},
+  "publishable": {"type": "boolean"},
+  "reason": {"type": ["string", "null"], "description": "why the market is not publishable; null when it is"},
+  "funnel": {
+   "type": ["object", "null"],
+   "required": ["products_total", "products_role_unknown", "products_no_fit_port", "products_checkable", "products_no_value",
+                "products_all_values", "products_with_answer", "no_value_pct"],
+   "additionalProperties": false,
+   "properties": {
+    "products_total": {"type": ["integer", "null"], "minimum": 0},
+    "products_role_unknown": {"type": ["integer", "null"], "minimum": 0},
+    "products_no_fit_port": {"type": ["integer", "null"], "minimum": 0},
+    "products_checkable": {"type": ["integer", "null"], "minimum": 0},
+    "products_no_value": {"type": ["integer", "null"], "minimum": 0},
+    "products_all_values": {"type": ["integer", "null"], "minimum": 0},
+    "products_with_answer": {"type": ["integer", "null"], "minimum": 0},
+    "no_value_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+   }
+  },
+  "checks": {
+   "type": ["object", "null"],
+   "required": ["reference_buyers", "fits", "warn", "block", "decided"],
+   "additionalProperties": false,
+   "properties": {
+    "reference_buyers": {"type": "integer", "minimum": 0},
+    "fits": {"type": ["integer", "null"], "minimum": 0},
+    "warn": {"type": ["integer", "null"], "minimum": 0},
+    "block": {"type": ["integer", "null"], "minimum": 0},
+    "decided": {"type": ["integer", "null"], "minimum": 0}
+   }
+  },
+  "method": {
+   "type": "object",
+   "required": ["shop_count", "crawl_date_first", "crawl_date_last", "min_shops", "min_contributing_shops", "max_shop_share_pct",
+                "spread_min_shops", "data_source", "build_commit", "generated_at", "notes",
+                "checkable_definition", "no_value_definition", "answer_definition"],
+   "additionalProperties": false,
+   "properties": {
+    "shop_count": {"type": "integer", "minimum": 0},
+    "crawl_date_first": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "crawl_date_last": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "min_shops": {"type": "integer"},
+    "min_contributing_shops": {"type": "integer"},
+    "max_shop_share_pct": {"type": "number"},
+    "spread_min_shops": {"type": "integer"},
+    "data_source": {"type": "string"},
+    "build_commit": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "checkable_definition": {"type": "string"},
+    "no_value_definition": {"type": "string"},
+    "answer_definition": {"type": "string"}
+   }
+  }
+ }
+}

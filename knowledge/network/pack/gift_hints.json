@@ -1,0 +1,16 @@
+{
+ "note": "network parts depend on the buyer's rack, cable or devices; only tools are finished goods",
+ "host_roles": [
+  "rack",
+  "network_cable",
+  "rj45_plug",
+  "keystone",
+  "patch_panel",
+  "pdu",
+  "power_cord"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Aici aproape fiecare produs depinde de rackul, cablul sau aparatele celui care primește; întreabă-l întâi ce are."
+}

@@ -1,0 +1,5 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Inference report", "type": "object", "required": ["format", "site", "min_agree", "rules", "filled"],
+ "properties": {"format": {"const": 1}, "site": {"type": "string"}, "min_agree": {"type": "number"}, "filled": {"type": "integer", "minimum": 0}, "learned_keys": {"type": "array"},
+  "rules": {"type": "array", "items": {"type": "object", "required": ["rule", "attr", "support", "status", "filled"],
+   "properties": {"rule": {"type": "string"}, "attr": {"type": "string"}, "agree": {"type": ["number", "null"]}, "support": {"type": "integer"}, "status": {"enum": ["applied", "rejected"]}, "filled": {"type": "integer"}, "why": {"type": "string"}},
+   "if": {"properties": {"status": {"const": "rejected"}}}, "then": {"properties": {"filled": {"const": 0}}}}}}}

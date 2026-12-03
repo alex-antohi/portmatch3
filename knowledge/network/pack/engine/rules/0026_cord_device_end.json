@@ -1,0 +1,49 @@
+{
+ "id": "cord_device_end",
+ "slot": "cord_device",
+ "kind": "enum_fit",
+ "roles": [
+  "power_cord"
+ ],
+ "basis": "standard",
+ "host": {
+  "path": "h.device_inlet",
+  "map": {
+   "c14": "c13",
+   "c20": "c19"
+  }
+ },
+ "prod": "sp.cord_ends.k",
+ "enum": [
+  "c13",
+  "c14",
+  "c19",
+  "c20",
+  "schuko"
+ ],
+ "labels": "cord_end",
+ "quote": "sp.cord_ends.q",
+ "note": "IEC 60320: a C14 inlet takes a C13 connector, a C20 inlet a C19 connector",
+ "msgs": {
+  "fits": "Se potrivește: capătul {prod_lab} intră în {h.device_inlet|lab:device_inlet} a aparatului tău.",
+  "block": "Nu se potrivește: cablul are {prod_lab}, iar aparatul tău are {h.device_inlet|lab:device_inlet}.",
+  "missing_prod": "Nu știm: pagina nu scrie ce capete are cablul."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "iec60320_pairs",
+ "evidence_url": "https://en.wikipedia.org/wiki/IEC_60320",
+ "evidence_quote": "the standard sheet for the appliance inlet is 1 higher than the sheet for the corresponding cable connector.",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.cord_ends",
+    "falsy": true
+   },
+   {
+    "p": "sp.cord_ends.k",
+    "truthy": true
+   }
+  ]
+ }
+}

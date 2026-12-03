@@ -1,0 +1,40 @@
+{
+ "id": "rack_u_fit",
+ "slot": "rack_u",
+ "kind": "range_fit",
+ "roles": [
+  "rack"
+ ],
+ "applies": {
+  "p": "sp.rack_height_u",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "u - du",
+  "vars": {
+   "u": "sp.rack_height_u",
+   "du": "h.device_height_u"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "U",
+ "quote": "sp.rack_height_u.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "EIA-310: the equipment in rack units must fit the units of the cabinet",
+ "msgs": {
+  "ok": "Se potrivește: rackul are {v.u|fmt} U, iar echipamentele tale ocupă {v.du|fmt} U.",
+  "below": "Nu se potrivește: echipamentele tale ocupă {v.du|fmt} U, iar rackul are doar {v.u|fmt} U."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "eia310_unit",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)"
+}

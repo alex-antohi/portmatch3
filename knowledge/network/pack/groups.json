@@ -1,0 +1,63 @@
+[
+ [
+  "Rack-uri și dulapuri",
+  [
+   "rack"
+  ]
+ ],
+ [
+  "Echipare rack: PDU, rafturi, patch panel, organizare",
+  [
+   "pdu",
+   "rack_shelf",
+   "patch_panel",
+   "cable_manager",
+   "rack_accessory",
+   "rack_device",
+   "switch"
+  ]
+ ],
+ [
+  "Cabluri de rețea și patch cord",
+  [
+   "network_cable",
+   "patch_cord"
+  ]
+ ],
+ [
+  "Mufe, keystone, cuple și prize",
+  [
+   "rj45_plug",
+   "plug_boot",
+   "keystone",
+   "coupler",
+   "faceplate"
+  ]
+ ],
+ [
+  "Alimentare",
+  [
+   "power_cord"
+  ]
+ ],
+ [
+  "Scule și testere",
+  [
+   "tool"
+  ]
+ ],
+ [
+  "Telefonie",
+  [
+   "telephone_part"
+  ]
+ ],
+ [
+  "Instalare și alte produse",
+  [
+   "cable_install",
+   "pc_part",
+   "fiber_part"
+  ]
+ ]
+]

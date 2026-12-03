@@ -1,0 +1,11 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "roles.schema.json",
+ "title": "Role catalogue (knowledge/roles.json)",
+ "description": "ONE list of product roles for all markets. A role rule may give any role of this list; a pack judges only the roles of its scope.json. `uncertain` (the rules could not decide) and `drop` (left out of the build) are not roles and are not listed. There is no catch-all role.",
+ "type": "object", "additionalProperties": false, "required": ["roles"],
+ "properties": {
+  "roles": {"type": "array", "minItems": 1, "items": {
+   "type": "object", "additionalProperties": false, "required": ["id", "label_ro", "family"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": {"enum": ["other", "uncertain", "drop"]}, "description": "short snake_case English id"},
+    "label_ro": {"type": "string", "minLength": 1, "description": "plain Romanian name for the buyer"},
+    "family": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "a group of related roles (bead, jewelry_finding, decor, network_passive, ...)"}}}}}}

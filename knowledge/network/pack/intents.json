@@ -1,0 +1,154 @@
+[
+ {
+  "id": "network.structured_cabling",
+  "goal_ro": "Cablare structurată: cablu, keystone sau patch panel, patch cord",
+  "phrases_ro": [
+   "cablare structurata",
+   "retea in casa",
+   "trag cablu de retea",
+   "priza de retea"
+  ],
+  "slots": [
+   {
+    "role": "cable",
+    "node_ids": [
+     "network.network_cable"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "o rolă"
+   },
+   {
+    "role": "termination",
+    "node_ids": [
+     "network.keystone",
+     "network.patch_panel"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "cords",
+    "node_ids": [
+     "network.patch_cord"
+    ],
+    "required": true,
+    "qty_expr": "2",
+    "qty_ro": "câte unul la fiecare capăt"
+   },
+   {
+    "role": "tool",
+    "node_ids": [
+     "network.tool"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "network.rack_setup",
+  "goal_ro": "Echipare rack: rack, PDU, raft, patch panel",
+  "phrases_ro": [
+   "echipare rack",
+   "rack complet",
+   "dulap rack echipat"
+  ],
+  "slots": [
+   {
+    "role": "rack",
+    "node_ids": [
+     "network.rack"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "pdu",
+    "node_ids": [
+     "network.pdu"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "shelf",
+    "node_ids": [
+     "network.rack_shelf"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "panel",
+    "node_ids": [
+     "network.patch_panel"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "manager",
+    "node_ids": [
+     "network.cable_manager"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "network.crimp_cords",
+  "goal_ro": "Patch cord-uri făcute de mine: cablu, mufe RJ45, clește",
+  "phrases_ro": [
+   "sertizare mufe",
+   "fac cablu de retea",
+   "mufe rj45 si cleste"
+  ],
+  "slots": [
+   {
+    "role": "cable",
+    "node_ids": [
+     "network.network_cable"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "plugs",
+    "node_ids": [
+     "network.rj45_plug"
+    ],
+    "required": true,
+    "qty_expr": "2",
+    "qty_ro": "două la fiecare cablu"
+   },
+   {
+    "role": "boots",
+    "node_ids": [
+     "network.plug_boot"
+    ],
+    "required": false,
+    "qty_expr": "2",
+    "qty_ro": null
+   },
+   {
+    "role": "tool",
+    "node_ids": [
+     "network.tool"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

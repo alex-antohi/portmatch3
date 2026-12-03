@@ -1,0 +1,41 @@
+{
+ "id": "od_plug",
+ "slot": "cable_od",
+ "kind": "range_fit",
+ "roles": [
+  "rj45_plug",
+  "plug_boot"
+ ],
+ "applies": {
+  "p": "sp.max_cable_od_mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "mx - od",
+  "vars": {
+   "mx": "sp.max_cable_od_mm",
+   "od": "h.cable_od_mm"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "mm",
+ "quote": "sp.max_cable_od_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "page"
+ },
+ "note": "a jacket thicker than the opening of the plug or boot does not enter (physical); the maximum is the page value with its quote",
+ "msgs": {
+  "ok": "Se potrivește: cablul tău de {v.od|fmt} mm intră (maxim {v.mx|fmt} mm).",
+  "below": "Nu se potrivește: cablul tău are {v.od|fmt} mm, iar pagina scrie maxim {v.mx|fmt} mm."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "plug_contacts",
+ "evidence_url": "https://l-com.com/resource/blog/all-contacts-are-not-created-equal",
+ "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables."
+}

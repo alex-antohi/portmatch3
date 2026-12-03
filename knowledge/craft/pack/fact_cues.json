@@ -1,0 +1,20 @@
+{
+ "units": ["buc", "bucati", "bucata", "nm", "tex", "dtex", "ply", "ct", "gsm"],
+ "cues": [
+  "\\bnu (?:are|au) (?:nicio |niciun )?(?:gaur\\w*|orifici\\w*)",
+  "\\bnu (?:poate|pot) fi (?:in)?sira\\w*",
+  "\\bfara (?:gaur\\w*|orifici\\w*)",
+  "\\bsemi[\\s-]?gaurit\\w*|\\bhalf[\\s-]?drilled\\b|\\bgaurit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jumatate\\b",
+  "\\bcu (?:un|1) (?:singur )?orificiu\\b",
+  "\\bpentru (?:lipit|aplicat|incrustat|incrustare)\\b|\\bspatele plat\\b|\\bflat[\\s-]?back\\b|\\bhot[\\s-]?fix\\b",
+  "\\b(?:hot[\\s-]?fix|rhinestone|cabo(?:ch|s)on\\w*|chaton\\w*|rivoli|flat[\\s-]?back)\\b",
+  "\\bbumbac\\b|\\bcotton\\b|\\bpoliester\\b|\\bpolyester\\b",
+  "\\b130\\s*/\\s*705"
+ ],
+ "context": [
+  "\\b(?:baz[aae]|pt|pentru|montur\\w*|link|pandantiv\\w*|tortit\\w*|cercei|inel)\\b",
+  "\\b(?:gaur\\w*|orifici\\w*)\\s*mare\\b"
+ ],
+ "connectors": ["acesta", "aceasta", "acestea", "acestia", "aceste", "acest", "el", "ea", "ei", "ele", "pentru", "pt", "iar", "dar", "insa", "astfel", "totodata", "de asemenea", "in plus", "care"],
+ "note": "seeded 2026-12-03 (task K2) from the no-hole / not-threadable / half-drilled vetoes and the enum words of attr_synonyms.json (hole_mm, no_through_hole and its enum_by_role stone words, fibre, needle_system) and the page_re of role_rules.json. `context` = the exclusion words of the no_through_hole enum_by_role lookahead and of the one-hole veto. A cue the build does not read is not added: fewer words kept"
+}

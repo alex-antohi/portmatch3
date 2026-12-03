@@ -1,0 +1,12 @@
+[
+ {
+  "rule": "dev_depth / rack_depth",
+  "text": "a margin of 100 mm between the device depth and the outside depth of the rack",
+  "why": "ASSUMED: no source gives a number (rails, door and cable space differ by vendor); warning only, never a block. Decision N1 in decisions.md"
+ },
+ {
+  "rule": "category (attr)",
+  "text": "a LIST of compatible categories on a plug page («Categorie: Cat5e, Cat6, Cat6A, Cat7») is not read as the category",
+  "why": "unknown until Alex decides (decision N2 open): a list says what it accepts, not what it performs to"
+ }
+]

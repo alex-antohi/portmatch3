@@ -1,0 +1,50 @@
+{
+ "id": "bead_cord",
+ "slot": "cord",
+ "kind": "range_fit",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap",
+  "jewelry_blank",
+  "finding",
+  "earring_hook"
+ ],
+ "applies": {
+  "p": "sp.hole_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.2,
+ "unit": "mm",
+ "quote": "sp.hole_mm.q",
+ "from_pack_rule": 0,
+ "tolerance": {
+  "minus": 0.2,
+  "plus": 0.2,
+  "source": "assumed"
+ },
+ "note": "clearance band: block only when the thing cannot pass (physical), warn inside the assumed 0,2 mm margin; class B22m (beads 22m): also a blank or a finding whose page gives the hole a cord goes through (hole_mm re_by_role)",
+ "x": {
+  "expr": "v + 0.2",
+  "vars": {
+   "v": "h.cord_mm"
+  }
+ },
+ "range": {
+  "max": "sp.hole_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm trece prin gaura de {max} mm (cu joc).",
+  "tol_hi": "Atenție: șnurul tău de {v.v|fmt} mm trece prin gaura de {max} mm, dar aproape fără joc (sub 0,2 mm); se poate bloca.",
+  "above": "Nu se potrivește: șnurul tău de {v.v|fmt} mm este mai gros decât gaura de {max} mm."
+ },
+ "verified": true,
+ "evidence": "unverified",
+ "evidence_url": "https://www.thebeadtraders.com/blogs/news/bead-hole-size-guide",
+ "evidence_quote": "If the hole is too small, the cord won't pass through properly.",
+ "evidence_note": "Relation stated qualitatively (cord must fit hole); page gives no numeric clearance, so the 0.2 mm margin stays assumed. Also: 'use the thickest cord that fits comfortably through the hole'."
+}

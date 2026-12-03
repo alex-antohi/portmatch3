@@ -1,0 +1,40 @@
+{
+ "id": "cord_end_cord",
+ "slot": "cord",
+ "kind": "range_fit",
+ "roles": [
+  "cord_end"
+ ],
+ "applies": {
+  "p": "sp.inner_diameter_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "from_pack_rule": 522,
+ "unit": "mm",
+ "quote": "sp.inner_diameter_mm.q",
+ "x": {
+  "expr": "v",
+  "vars": {
+   "v": "h.cord_mm"
+  }
+ },
+ "range": {
+  "max": "sp.inner_diameter_mm.mm"
+ },
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "physical"
+ },
+ "note": "physical floor only: the cord must enter the cap. How tight it must be is not stated as a number on the chart page.",
+ "msgs": {
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm intră în capătul cu interiorul de {max} mm. Dacă șnurul este mult mai subțire, se lipește sau se pune dublu.",
+  "above": "Nu se potrivește: șnurul tău de {v.v|fmt} mm este mai gros decât interiorul de {max} mm al capătului."
+ },
+ "verified": true,
+ "evidence": "standard_reference",
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/CORDCAPHOLES-charts.html",
+ "evidence_quote": "Hole diameters and cord size recommendations for both crimp style and glue-in style cord caps.",
+ "evidence_note": "Hole >= cord is consistent (2.7 mm hole 'all cord 1mm and up'; 2.5 mm glue-in for 2 mm rattail); page implies ~0.5 mm margin for glue-in, rule has none."
+}

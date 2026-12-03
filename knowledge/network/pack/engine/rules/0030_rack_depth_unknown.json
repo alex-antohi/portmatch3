@@ -1,0 +1,38 @@
+{
+ "id": "rack_depth_unknown",
+ "slot": "rack_depth",
+ "kind": "table",
+ "roles": [
+  "rack"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.device_depth_mm",
+    "truthy": true
+   },
+   {
+    "p": "sp.rack_depth_mm",
+    "falsy": true
+   },
+   {
+    "p": "sp.rack_usable_depth_mm",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion: the buyer gave this value and the page does not state the product's: unknown, never «se potrivește» and never «nu se potrivește» (a main slot, so a fitting optional slot does not lift it)",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie adâncimea rackului; verifică dacă încape echipamentul tău de {h.device_depth_mm|fmt} mm."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "rack_depth_vendor",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors"
+}

@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pack_index.schema.json",
+ "title": "Pack index (knowledge/<market>/pack/_index.json)",
+ "description": "Records how a pack is split into files, so load_pack can rebuild the identical dict (including key order).",
+ "$ref": "#/$defs/entry",
+ "$defs": {
+  "entry": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {"mode": {"const": "file"}},
+     "required": ["mode"],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "mode": {"const": "dict"},
+      "keys": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "entries": {"type": "object", "additionalProperties": {"$ref": "#/$defs/entry"}}
+     },
+     "required": ["mode", "keys", "entries"],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "mode": {"const": "list"},
+      "files": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{4,}.*[.]json$"}}
+     },
+     "required": ["mode", "files"],
+     "additionalProperties": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "market": "craft",
+  "market_name_ro": "Mărgele, fire și materiale handmade",
+  "publishable": true,
+  "reason": null,
+  "headline": { "values_total": 2236, "free_text_values": 2206, "structured_values": null, "free_text_pct": 98.7 },
+  "places": [
+    { "id": "spec", "values": null, "pct": null },
+    { "id": "title", "values": 902, "pct": 40.3 },
+    { "id": "desc", "values": 1304, "pct": 58.3 },
+    { "id": "variants", "values": null, "pct": null },
+    { "id": "ai_read", "values": null, "pct": null },
+    { "id": "inferred", "values": null, "pct": null },
+    { "id": "owner", "values": null, "pct": null },
+    { "id": "other", "values": null, "pct": null }
+  ],
+  "conflicts": { "products_conflicting": null },
+  "ports": [],
+  "method": {
+    "shop_count": 3,
+    "crawl_date_first": "2026-11-29",
+    "crawl_date_last": "2026-11-30",
+    "min_shops": 3,
+    "min_contributing_shops": 2,
+    "max_shop_share_pct": 85,
+    "spread_min_shops": 5,
+    "data_source": "sample file for site development, numbers from the example in docs/DATA_API_MORE.md",
+    "build_commit": "sample",
+    "generated_at": "2026-12-02T00:00:00Z",
+    "notes": ["Sample values for layout only."],
+    "place_definition": "SAMPLE DATA. A place is where the build first read a value.",
+    "place_order": "SAMPLE DATA. spec, then title, then description.",
+    "crawler_note": "SAMPLE DATA. The split depends on what the crawler recorded from each page.",
+    "structured_note": "SAMPLE DATA. Structured means a spec field or a variant option.",
+    "spec_table_note": "SAMPLE DATA. A shop can have a spec table whose fields are not fit values."
+  }
+}

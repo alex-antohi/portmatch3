@@ -1,0 +1,189 @@
+{
+ "mode": "dict",
+ "keys": [
+  "domain",
+  "name_ro",
+  "generated",
+  "built_from",
+  "stats",
+  "roles",
+  "types",
+  "ports",
+  "rules",
+  "intents",
+  "known_gaps",
+  "blocked_sites",
+  "readable_sites",
+  "slot_kinds",
+  "role_veto_default",
+  "engine",
+  "reco",
+  "type_roles",
+  "role_rules",
+  "attr_synonyms",
+  "search_aliases",
+  "gift_hints",
+  "open_questions",
+  "role_labels",
+  "groups",
+  "port_optional",
+  "infer_family_suffix",
+  "other_nouns",
+  "scope"
+ ],
+ "entries": {
+  "domain": {
+   "mode": "file"
+  },
+  "name_ro": {
+   "mode": "file"
+  },
+  "generated": {
+   "mode": "file"
+  },
+  "built_from": {
+   "mode": "file"
+  },
+  "stats": {
+   "mode": "file"
+  },
+  "roles": {
+   "mode": "file"
+  },
+  "types": {
+   "mode": "file"
+  },
+  "ports": {
+   "mode": "file"
+  },
+  "rules": {
+   "mode": "file"
+  },
+  "intents": {
+   "mode": "file"
+  },
+  "known_gaps": {
+   "mode": "file"
+  },
+  "blocked_sites": {
+   "mode": "file"
+  },
+  "readable_sites": {
+   "mode": "file"
+  },
+  "slot_kinds": {
+   "mode": "file"
+  },
+  "role_veto_default": {
+   "mode": "file"
+  },
+  "engine": {
+   "mode": "dict",
+   "keys": [
+    "version",
+    "main_slots",
+    "labels",
+    "sets",
+    "msgs",
+    "rules"
+   ],
+   "entries": {
+    "version": {
+     "mode": "file"
+    },
+    "main_slots": {
+     "mode": "file"
+    },
+    "labels": {
+     "mode": "file"
+    },
+    "sets": {
+     "mode": "file"
+    },
+    "msgs": {
+     "mode": "file"
+    },
+    "rules": {
+     "mode": "list",
+     "files": [
+      "0001_not_strung.json",
+      "0002_bead_cord.json",
+      "0003_bead_wire.json",
+      "0004_bead_gap.json",
+      "0005_bead_gap_wire.json",
+      "0006_bead_cord_range.json",
+      "0007_bead_wire_range.json",
+      "0008_cord_hole.json",
+      "0009_wire_hole.json",
+      "0010_elastic_hole.json",
+      "0011_headpin_hole.json",
+      "0012_hole_gap_cord.json",
+      "0013_hole_gap_wire.json",
+      "0014_hole_gap_elastic.json",
+      "0015_hole_gap_headpin.json",
+      "0016_flat_cord_hole.json",
+      "0017_cord_clasp.json",
+      "0018_clasp_cord.json",
+      "0019_clasp_gap.json",
+      "0020_jump_ring.json",
+      "0021_crimp_floor.json",
+      "0022_crimp_passes.json",
+      "0023_crimp_strands.json",
+      "0024_crimp_gap.json",
+      "0025_crimp_gap_prod.json",
+      "0026_cord_end_cord.json",
+      "0027_cord_end_gap.json",
+      "0028_needle_range.json",
+      "0029_needle_one.json",
+      "0030_needle_gap.json",
+      "0031_hook_range.json",
+      "0032_hook_one.json",
+      "0033_hook_gap.json",
+      "0034_wire_clasp.json",
+      "0035_elastic_clasp.json",
+      "0036_jump_ring_wire.json"
+     ]
+    }
+   }
+  },
+  "reco": {
+   "mode": "file"
+  },
+  "type_roles": {
+   "mode": "file"
+  },
+  "role_rules": {
+   "mode": "file"
+  },
+  "attr_synonyms": {
+   "mode": "file"
+  },
+  "search_aliases": {
+   "mode": "file"
+  },
+  "gift_hints": {
+   "mode": "file"
+  },
+  "open_questions": {
+   "mode": "file"
+  },
+  "role_labels": {
+   "mode": "file"
+  },
+  "groups": {
+   "mode": "file"
+  },
+  "port_optional": {
+   "mode": "file"
+  },
+  "infer_family_suffix": {
+   "mode": "file"
+  },
+  "other_nouns": {
+   "mode": "file"
+  },
+  "scope": {
+   "mode": "file"
+  }
+ }
+}

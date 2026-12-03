@@ -1,0 +1,705 @@
+{
+ "domain": "craft",
+ "format": "engine-extra/1",
+ "generated_by": "gen/auto/convert_pack.py --extra",
+ "note": "rules to MERGE into engine.rules[] of pachete/craft.json (kinds of gen/RULE_KINDS.md; direction product=from sp.*, host=to h.*)",
+ "rules": [
+  {
+   "id": "r15_fabric_sewing_machine_needle_needle_nm_1",
+   "slot": "needle_nm",
+   "kind": "range_fit",
+   "roles": [
+    "fabric"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 15,
+    "rule_index": 15,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "requires",
+    "rule_text": "to.size_nm: weight_gsm <=140 -> 70-90; >140 -> >=100",
+    "direction": "product=fabric (sp.*), host=sewing_machine_needle (h.*)",
+    "orig_basis": "physical",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "fabric <= 140 g/m2 -> needle 70-90",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.areal_weight_gsm",
+    "lte": 140
+   },
+   "x": "h.needle_size_nm",
+   "range": {
+    "min": 70,
+    "max": 90
+   },
+   "unit": "Nm",
+   "msgs": {
+    "ok": "Se potrivește: {x} Nm, în limite ({range}).",
+    "below": "Atenție: {x} Nm e sub limita {min} (mărimea acului).",
+    "above": "Atenție: {x} Nm depășește limita {max} (mărimea acului).",
+    "tol_lo": "Atenție: {x} Nm, la limită.",
+    "tol_hi": "Atenție: {x} Nm, la limită.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r15_fabric_sewing_machine_needle_needle_nm_2",
+   "slot": "needle_nm",
+   "kind": "range_fit",
+   "roles": [
+    "fabric"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 15,
+    "rule_index": 15,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "requires",
+    "rule_text": "to.size_nm: weight_gsm <=140 -> 70-90; >140 -> >=100",
+    "direction": "product=fabric (sp.*), host=sewing_machine_needle (h.*)",
+    "orig_basis": "physical",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "fabric > 140 g/m2 -> needle >= 100",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.areal_weight_gsm",
+    "gt": 140
+   },
+   "x": "h.needle_size_nm",
+   "range": {
+    "min": 100
+   },
+   "unit": "Nm",
+   "msgs": {
+    "ok": "Se potrivește: {x} Nm, în limite ({range}).",
+    "below": "Atenție: {x} Nm e sub limita {min} (mărimea acului).",
+    "above": "Atenție: {x} Nm depășește limita {max} (mărimea acului).",
+    "tol_lo": "Atenție: {x} Nm, la limită.",
+    "tol_hi": "Atenție: {x} Nm, la limită.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r16_sewing_thread_sewing_machine_needle_needle_nm_1",
+   "slot": "needle_nm",
+   "kind": "enum_fit",
+   "roles": [
+    "sewing_thread"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 16,
+    "rule_index": 16,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "requires",
+    "rule_text": "to.size_nm == map(from.weight_nm): Nm30->100, Nm40->90, Nm50->80",
+    "direction": "product=sewing_thread (sp.*), host=sewing_machine_needle (h.*)",
+    "orig_basis": "physical",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "thread Nm30 -> needle 100",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.thread_weight_nm",
+    "eq": 30
+   },
+   "host": "h.needle_size_nm",
+   "prod": {
+    "const": 100
+   },
+   "mode": "num",
+   "tol": 0,
+   "msgs": {
+    "fits": "Se potrivește: mărimea acului coincide cu ce ai ({host_lab}).",
+    "block": "Atenție: mărimea acului produsului ({prod_lab}) nu coincide cu a ta ({host_lab}).",
+    "missing_prod": "Nu știm: pagina nu scrie mărimea acului.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r16_sewing_thread_sewing_machine_needle_needle_nm_2",
+   "slot": "needle_nm",
+   "kind": "enum_fit",
+   "roles": [
+    "sewing_thread"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 16,
+    "rule_index": 16,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "requires",
+    "rule_text": "to.size_nm == map(from.weight_nm): Nm30->100, Nm40->90, Nm50->80",
+    "direction": "product=sewing_thread (sp.*), host=sewing_machine_needle (h.*)",
+    "orig_basis": "physical",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "thread Nm40 -> needle 90",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.thread_weight_nm",
+    "eq": 40
+   },
+   "host": "h.needle_size_nm",
+   "prod": {
+    "const": 90
+   },
+   "mode": "num",
+   "tol": 0,
+   "msgs": {
+    "fits": "Se potrivește: mărimea acului coincide cu ce ai ({host_lab}).",
+    "block": "Atenție: mărimea acului produsului ({prod_lab}) nu coincide cu a ta ({host_lab}).",
+    "missing_prod": "Nu știm: pagina nu scrie mărimea acului.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r16_sewing_thread_sewing_machine_needle_needle_nm_3",
+   "slot": "needle_nm",
+   "kind": "enum_fit",
+   "roles": [
+    "sewing_thread"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 16,
+    "rule_index": 16,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "requires",
+    "rule_text": "to.size_nm == map(from.weight_nm): Nm30->100, Nm40->90, Nm50->80",
+    "direction": "product=sewing_thread (sp.*), host=sewing_machine_needle (h.*)",
+    "orig_basis": "physical",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "thread Nm50 -> needle 80",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.thread_weight_nm",
+    "eq": 50
+   },
+   "host": "h.needle_size_nm",
+   "prod": {
+    "const": 80
+   },
+   "mode": "num",
+   "tol": 0,
+   "msgs": {
+    "fits": "Se potrivește: mărimea acului coincide cu ce ai ({host_lab}).",
+    "block": "Atenție: mărimea acului produsului ({prod_lab}) nu coincide cu a ta ({host_lab}).",
+    "missing_prod": "Nu știm: pagina nu scrie mărimea acului.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r17_sewing_thread_fabric_composition",
+   "slot": "composition",
+   "kind": "enum_fit",
+   "roles": [
+    "sewing_thread"
+   ],
+   "basis": "premise",
+   "severity": "suggest",
+   "verified": false,
+   "evidence": "unverified",
+   "conv": {
+    "from_rule": 17,
+    "rule_index": 17,
+    "pattern": "P04_INTERFACE_MATCH",
+    "rel": "fits",
+    "rule_text": "from.composition == to.composition or both natural (cotton/linen)",
+    "direction": "product=sewing_thread (sp.*), host=fabric (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "suggest",
+    "status": "draft",
+    "note": "equal composition or both natural (cotton/linen)",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "host": "h.material",
+   "prod": "sp.material",
+   "mode": "eq",
+   "aliases": {
+    "cotton": "natural",
+    "bumbac": "natural",
+    "linen": "natural",
+    "in": "natural",
+    "cotton/linen": "natural"
+   },
+   "msgs": {
+    "fits": "Se potrivește: compoziția coincide cu ce ai ({host_lab}).",
+    "block": "Atenție: compoziția produsului ({prod_lab}) nu coincide cu a ta ({host_lab}).",
+    "missing_prod": "Nu știm: pagina nu scrie compoziția.",
+    "missing_host": "Nu știm: spune compoziția.",
+    "out_of_enum": "Nu știm: valoarea compoziția nu e una dintre cele cunoscute."
+   }
+  },
+  {
+   "id": "r18_fabric_interfacing_construction_1",
+   "slot": "construction",
+   "kind": "enum_fit",
+   "roles": [
+    "fabric"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "standard_reference",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 18,
+    "rule_index": 18,
+    "pattern": "P04_INTERFACE_MATCH",
+    "rel": "requires",
+    "rule_text": "to.fabric_class == from.construction and to.weight_gsm <= from.weight_gsm",
+    "direction": "product=fabric (sp.*), host=interfacing (h.*)",
+    "orig_basis": "standard",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "host": "h.fabric_construction",
+   "prod": "sp.fabric_construction",
+   "mode": "eq",
+   "msgs": {
+    "fits": "Se potrivește: construcția țesăturii coincide cu ce ai ({host_lab}).",
+    "block": "Atenție: construcția țesăturii produsului ({prod_lab}) nu coincide cu a ta ({host_lab}).",
+    "missing_prod": "Nu știm: pagina nu scrie construcția țesăturii.",
+    "missing_host": "Nu știm: spune construcția țesăturii."
+   }
+  },
+  {
+   "id": "r18_fabric_interfacing_weight_2",
+   "slot": "weight",
+   "kind": "range_fit",
+   "roles": [
+    "fabric"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "standard_reference",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 18,
+    "rule_index": 18,
+    "pattern": "P04_INTERFACE_MATCH",
+    "rel": "requires",
+    "rule_text": "to.fabric_class == from.construction and to.weight_gsm <= from.weight_gsm",
+    "direction": "product=fabric (sp.*), host=interfacing (h.*)",
+    "orig_basis": "standard",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "interfacing weight <= fabric weight",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "x": "h.areal_weight_gsm",
+   "range": {
+    "max": "sp.areal_weight_gsm"
+   },
+   "unit": "g/m²",
+   "msgs": {
+    "ok": "Se potrivește: {x} g/m², în limite ({range}).",
+    "below": "Atenție: {x} g/m² e sub limita {min} (gramajul termocolantului).",
+    "above": "Atenție: {x} g/m² depășește limita {max} (gramajul termocolantului).",
+    "tol_lo": "Atenție: {x} g/m², la limită.",
+    "tol_hi": "Atenție: {x} g/m², la limită.",
+    "missing_host": "Nu știm: spune gramajul termocolantului."
+   }
+  },
+  {
+   "id": "r25_embroidery_thread_embroidery_fabric_count_1",
+   "slot": "count",
+   "kind": "range_fit",
+   "roles": [
+    "embroidery_thread"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 25,
+    "rule_index": 25,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "fits",
+    "rule_text": "to.count_per_10cm >= 40 if from.strands_used <= 2, else >= 26",
+    "direction": "product=embroidery_thread (sp.*), host=embroidery_fabric (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "<= 2 strands -> count >= 40",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.strands_used",
+    "lte": 2
+   },
+   "x": "h.fabric_count_per_10cm",
+   "range": {
+    "min": 40
+   },
+   "unit": "fire/10 cm",
+   "msgs": {
+    "ok": "Se potrivește: {x} fire/10 cm, în limite ({range}).",
+    "below": "Atenție: {x} fire/10 cm e sub limita {min} (numărul de fire).",
+    "above": "Atenție: {x} fire/10 cm depășește limita {max} (numărul de fire).",
+    "tol_lo": "Atenție: {x} fire/10 cm, la limită.",
+    "tol_hi": "Atenție: {x} fire/10 cm, la limită.",
+    "missing_host": "Nu știm: spune numărul de fire."
+   }
+  },
+  {
+   "id": "r25_embroidery_thread_embroidery_fabric_count_2",
+   "slot": "count",
+   "kind": "range_fit",
+   "roles": [
+    "embroidery_thread"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "unverified",
+   "tolerance": {
+    "minus": 0,
+    "plus": 0,
+    "source": "assumed"
+   },
+   "conv": {
+    "from_rule": 25,
+    "rule_index": 25,
+    "pattern": "P03_OPERATING_WINDOW",
+    "rel": "fits",
+    "rule_text": "to.count_per_10cm >= 40 if from.strands_used <= 2, else >= 26",
+    "direction": "product=embroidery_thread (sp.*), host=embroidery_fabric (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "assumed",
+    "note": "> 2 strands -> count >= 26",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "sp.strands_used",
+    "gt": 2
+   },
+   "x": "h.fabric_count_per_10cm",
+   "range": {
+    "min": 26
+   },
+   "unit": "fire/10 cm",
+   "msgs": {
+    "ok": "Se potrivește: {x} fire/10 cm, în limite ({range}).",
+    "below": "Atenție: {x} fire/10 cm e sub limita {min} (numărul de fire).",
+    "above": "Atenție: {x} fire/10 cm depășește limita {max} (numărul de fire).",
+    "tol_lo": "Atenție: {x} fire/10 cm, la limită.",
+    "tol_hi": "Atenție: {x} fire/10 cm, la limită.",
+    "missing_host": "Nu știm: spune numărul de fire."
+   }
+  },
+  {
+   "id": "r526_knitting_yarn_knitting_needle_needle",
+   "slot": "needle",
+   "kind": "range_fit",
+   "roles": [
+    "knitting_yarn"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "premise_only",
+   "tolerance": {
+    "minus": 0.5,
+    "plus": 0.5,
+    "source": "practice"
+   },
+   "conv": {
+    "from_rule": 526,
+    "rule_index": 50,
+    "pattern": "P03_RANGE_TOL",
+    "rel": "fits",
+    "rule_text": "needle.size_mm in yarn.rec_needle_mm_range ±0.5 (mm explicit); unit=assumed => 'limit'; no range => unknown; NEVER block",
+    "direction": "product=knitting_yarn (sp.*), host=knitting_needle (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "practice",
+    "note": "needle size inside the yarn range +-0.5 mm; never a block; no range -> unknown",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "x": "h.size_mm",
+   "range_from": {
+    "min": "sp.rec_needle_mm_range.min",
+    "max": "sp.rec_needle_mm_range.max"
+   },
+   "tol": 0.5,
+   "out_lvl": "warn",
+   "unit": "mm",
+   "msgs": {
+    "ok": "Se potrivește: {x} mm, în limite ({range}).",
+    "below": "Atenție: {x} mm e sub limita {min} (mărimea andrelei).",
+    "above": "Atenție: {x} mm depășește limita {max} (mărimea andrelei).",
+    "tol_lo": "Atenție: {x} mm, la limită.",
+    "tol_hi": "Atenție: {x} mm, la limită.",
+    "missing_host": "Nu știm: spune mărimea andrelei."
+   }
+  },
+  {
+   "id": "r527_knitting_yarn_crochet_hook_hook",
+   "slot": "hook",
+   "kind": "range_fit",
+   "roles": [
+    "knitting_yarn"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "premise_only",
+   "tolerance": {
+    "minus": 0.5,
+    "plus": 0.5,
+    "source": "practice"
+   },
+   "conv": {
+    "from_rule": 527,
+    "rule_index": 51,
+    "pattern": "P03_RANGE_TOL",
+    "rel": "fits",
+    "rule_text": "hook.size_mm in yarn.rec_hook_mm_range ±0.5; hook range kept separate from needle range",
+    "direction": "product=knitting_yarn (sp.*), host=crochet_hook (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "tolerance_source": "practice",
+    "note": "hook size inside the yarn range +-0.5 mm; kept separate from the needle range",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "x": "h.size_mm",
+   "range_from": {
+    "min": "sp.rec_hook_mm_range.min",
+    "max": "sp.rec_hook_mm_range.max"
+   },
+   "tol": 0.5,
+   "out_lvl": "warn",
+   "unit": "mm",
+   "msgs": {
+    "ok": "Se potrivește: {x} mm, în limite ({range}).",
+    "below": "Atenție: {x} mm e sub limita {min} (mărimea croșetei).",
+    "above": "Atenție: {x} mm depășește limita {max} (mărimea croșetei).",
+    "tol_lo": "Atenție: {x} mm, la limită.",
+    "tol_hi": "Atenție: {x} mm, la limită.",
+    "missing_host": "Nu știm: spune mărimea croșetei."
+   }
+  },
+  {
+   "id": "r529_sewing_machine_needle_fabric_needle_nm_1",
+   "slot": "needle_nm",
+   "kind": "range_fit",
+   "roles": [
+    "sewing_machine_needle"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "premise_only",
+   "conv": {
+    "from_rule": 529,
+    "rule_index": 53,
+    "pattern": "P03_RANGE_TOL",
+    "rel": "fits",
+    "rule_text": "needle Nm by fabric class (subțire 60–75, mediu 80–90, gros/blugi 100–110); no gsm in catalog => ask the buyer",
+    "direction": "product=sewing_machine_needle (sp.*), host=fabric (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "note": "thin fabric 60-75; class value strings from the rule text",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "h.host_fabric_class",
+    "eq": "subtire"
+   },
+   "x": "sp.needle_size_nm",
+   "range": {
+    "min": 60,
+    "max": 75
+   },
+   "unit": "Nm",
+   "msgs": {
+    "ok": "Se potrivește: {x} Nm, în limite ({range}).",
+    "below": "Atenție: {x} Nm e sub limita {min} (mărimea acului).",
+    "above": "Atenție: {x} Nm depășește limita {max} (mărimea acului).",
+    "tol_lo": "Atenție: {x} Nm, la limită.",
+    "tol_hi": "Atenție: {x} Nm, la limită.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r529_sewing_machine_needle_fabric_needle_nm_2",
+   "slot": "needle_nm",
+   "kind": "range_fit",
+   "roles": [
+    "sewing_machine_needle"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "premise_only",
+   "conv": {
+    "from_rule": 529,
+    "rule_index": 53,
+    "pattern": "P03_RANGE_TOL",
+    "rel": "fits",
+    "rule_text": "needle Nm by fabric class (subțire 60–75, mediu 80–90, gros/blugi 100–110); no gsm in catalog => ask the buyer",
+    "direction": "product=sewing_machine_needle (sp.*), host=fabric (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "note": "medium fabric 80-90",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "h.host_fabric_class",
+    "eq": "mediu"
+   },
+   "x": "sp.needle_size_nm",
+   "range": {
+    "min": 80,
+    "max": 90
+   },
+   "unit": "Nm",
+   "msgs": {
+    "ok": "Se potrivește: {x} Nm, în limite ({range}).",
+    "below": "Atenție: {x} Nm e sub limita {min} (mărimea acului).",
+    "above": "Atenție: {x} Nm depășește limita {max} (mărimea acului).",
+    "tol_lo": "Atenție: {x} Nm, la limită.",
+    "tol_hi": "Atenție: {x} Nm, la limită.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  },
+  {
+   "id": "r529_sewing_machine_needle_fabric_needle_nm_3",
+   "slot": "needle_nm",
+   "kind": "range_fit",
+   "roles": [
+    "sewing_machine_needle"
+   ],
+   "basis": "practice",
+   "severity": "warn",
+   "verified": false,
+   "evidence": "premise_only",
+   "conv": {
+    "from_rule": 529,
+    "rule_index": 53,
+    "pattern": "P03_RANGE_TOL",
+    "rel": "fits",
+    "rule_text": "needle Nm by fabric class (subțire 60–75, mediu 80–90, gros/blugi 100–110); no gsm in catalog => ask the buyer",
+    "direction": "product=sewing_machine_needle (sp.*), host=fabric (h.*)",
+    "orig_basis": "practice",
+    "orig_severity": "warn",
+    "status": "draft",
+    "note": "thick/denim 100-110",
+    "converted_by": "agent"
+   },
+   "converted_by": "agent",
+   "applies": {
+    "p": "h.host_fabric_class",
+    "eq": "gros"
+   },
+   "x": "sp.needle_size_nm",
+   "range": {
+    "min": 100,
+    "max": 110
+   },
+   "unit": "Nm",
+   "msgs": {
+    "ok": "Se potrivește: {x} Nm, în limite ({range}).",
+    "below": "Atenție: {x} Nm e sub limita {min} (mărimea acului).",
+    "above": "Atenție: {x} Nm depășește limita {max} (mărimea acului).",
+    "tol_lo": "Atenție: {x} Nm, la limită.",
+    "tol_hi": "Atenție: {x} Nm, la limită.",
+    "missing_host": "Nu știm: spune mărimea acului."
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "site": "net3",
+ "kind": "holdout",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "PDU de rack 19\" pentru 8 aparate cu cablu C13-C14": {
+   "rack_width_in": "19",
+   "cord_plug": "c14",
+   "devices_count": 8
+  },
+  "Instalare Cat6 UTP": {
+   "system_cat": "cat6",
+   "system_shield": "utp"
+  },
+  "Rack 19\", adâncime 800 mm, 1 U liber": {
+   "rack_width_in": "19",
+   "rack_free_u": 1,
+   "rack_depth_mm": 800
+  },
+  "Instalare ecranată cu cerință Cat6A": {
+   "required_cat": "cat6a",
+   "system_shield": "ecranat"
+  }
+ },
+ "host_sources": {
+  "PDU de rack 19\" pentru 8 aparate cu cablu C13-C14": [
+   "invented for tests"
+  ],
+  "Instalare Cat6 UTP": [
+   "invented for tests"
+  ],
+  "Rack 19\", adâncime 800 mm, 1 U liber": [
+   "invented for tests"
+  ],
+  "Instalare ecranată cu cerință Cat6A": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "PDU de rack 19\" pentru 8 aparate cu cablu C13-C14",
+   "product": "https://server-colt.example.test/pdu-de-rack-19-8-prize-schuko-1u",
+   "title": "PDU de rack 19\", 8 prize Schuko, 1U",
+   "expect": [
+    "block"
+   ],
+   "why": "Prizele Schuko nu primesc ștecherul C14.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/pdu-de-rack-19-8-prize-schuko-1u",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Instalare Cat6 UTP",
+   "product": "https://server-colt.example.test/keystone-rj45-cat-5e-utp",
+   "title": "Keystone RJ45 cat 5e UTP",
+   "expect": [
+    "warn"
+   ],
+   "why": "Cat5e într-o instalație Cat6: merge, dar canalul coboară la Cat5e.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/keystone-rj45-cat-5e-utp",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Instalare Cat6 UTP",
+   "product": "https://server-colt.example.test/patch-cord-utp-cat-6-x-2-m",
+   "title": "Patch cord UTP cat 6 x 2 m",
+   "expect": [
+    "fits"
+   ],
+   "why": "Cat6 în instalație Cat6.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/patch-cord-utp-cat-6-x-2-m",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h04",
+   "host": "Rack 19\", adâncime 800 mm, 1 U liber",
+   "product": "https://server-colt.example.test/panou-ventilatoare-pentru-rack-19-2u",
+   "title": "Panou ventilatoare pentru rack 19\", 2U",
+   "expect": [
+    "block"
+   ],
+   "why": "Ocupă 2 U, iar în rack este 1 U liber.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/panou-ventilatoare-pentru-rack-19-2u",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

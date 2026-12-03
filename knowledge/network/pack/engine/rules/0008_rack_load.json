@@ -1,0 +1,42 @@
+{
+ "id": "rack_load",
+ "slot": "rack_load",
+ "kind": "range_fit",
+ "roles": [
+  "rack",
+  "rack_shelf"
+ ],
+ "applies": {
+  "p": "sp.load_kg",
+  "truthy": true
+ },
+ "basis": "safety",
+ "x": {
+  "expr": "load - kg",
+  "vars": {
+   "load": "sp.load_kg",
+   "kg": "h.equipment_kg"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "kg",
+ "quote": "sp.load_kg.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "page"
+ },
+ "note": "the maker's rated load on the page (its quote) is the limit; more weight is a safety problem",
+ "msgs": {
+  "ok": "Se potrivește: duce {v.load|fmt} kg, echipamentele tale au {v.kg|fmt} kg.",
+  "below": "Nu se potrivește: echipamentele tale au {v.kg|fmt} kg, iar pagina scrie că duce {v.load|fmt} kg."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "rack_load_page",
+ "evidence_url": "https://www.cribo.ro/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
+ "evidence_quote": "Încărcare admisă 75 kg (uniform distribuită)",
+ "evidence_note": "the rated load is the maker value written on the page (quote sp.load_kg.q); the page quote is the basis of each block"
+}

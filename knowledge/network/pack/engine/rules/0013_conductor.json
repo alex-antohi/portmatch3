@@ -1,0 +1,47 @@
+{
+ "id": "conductor",
+ "slot": "conductor",
+ "kind": "enum_fit",
+ "roles": [
+  "rj45_plug",
+  "keystone",
+  "patch_panel"
+ ],
+ "basis": "list",
+ "host": "h.cable_conductor",
+ "prod": "sp.conductor.k",
+ "enum": [
+  "solid",
+  "litat",
+  "both"
+ ],
+ "wildcard": [
+  "both"
+ ],
+ "labels": "conductor",
+ "quote": "sp.conductor.q",
+ "note": "the page says which conductor the contacts take (its quote is the basis, basis list); a part for both fits every cable",
+ "msgs": {
+  "fits": "Se potrivește: pagina scrie că e pentru fir {prod_lab}, ca al cablului tău.",
+  "fits_wild": "Se potrivește: pagina scrie că merge cu fir solid și cu fir litat.",
+  "block": "Nu se potrivește: pagina scrie că e pentru fir {prod_lab}, iar cablul tău are fir {host_lab}.",
+  "missing_prod": "Nu știm: pagina nu scrie dacă e pentru fir solid sau litat."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "plug_contacts",
+ "evidence_url": "https://l-com.com/resource/blog/all-contacts-are-not-created-equal",
+ "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables.",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.conductor",
+    "falsy": true
+   },
+   {
+    "p": "sp.conductor.k",
+    "truthy": true
+   }
+  ]
+ }
+}

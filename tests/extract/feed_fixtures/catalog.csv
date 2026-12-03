@@ -1,0 +1,3 @@
+id,title,link,price,availability,brand,g:gtin,product_type
+C1,Helmet,https://shop.example.test/p/helmet,"1,250.00 RON",in_stock,Acme,5901234123457,Safety > Helmets
+C2,Boots,https://shop.example.test/p/boots,89.9 RON,out of stock,Acme,,Safety > Boots

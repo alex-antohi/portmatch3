@@ -1,0 +1,54 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Enrich-run state of one shop (store/flow/<shop>.json)",
+ "type": "object",
+ "required": ["shop", "state", "iteration", "history", "stops"],
+ "additionalProperties": false,
+ "properties": {
+  "shop": {"type": "string"},
+  "state": {"enum": ["build", "export", "ai", "queue", "measure", "iterate", "done"], "description": "the next step to run; iterate and done are resting states"},
+  "iteration": {"type": "integer", "minimum": 0, "description": "0 = first build; +1 each time a person records fixes (next --fixed)"},
+  "ai_later": {"type": "boolean", "description": "set by next --ai-later: open AI questions no longer stop the run"},
+  "holdout": {"type": ["string", "null"], "description": "the held-out set file used by the last measure"},
+  "metrics": {
+   "type": ["object", "null"],
+   "description": "the last measure and its gate verdict",
+   "properties": {
+    "correct_pct": {"type": "number"}, "false_allows": {"type": "integer"}, "roles_pct": {"type": ["number", "null"]},
+    "cases": {"type": "integer"}, "unknown": {"type": "integer"}, "passed": {"type": "boolean"}, "why": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["step", "command", "exit_code", "result", "at"],
+    "additionalProperties": false,
+    "properties": {
+     "step": {"type": "string"},
+     "command": {"type": "string"},
+     "exit_code": {"type": ["integer", "null"]},
+     "result": {"type": "string", "description": "short (<= 200 chars)"},
+     "at": {"type": "string"},
+     "iteration": {"type": "integer"}
+    }
+   }
+  },
+  "stops": {
+   "type": "array",
+   "description": "open stops; empty when nothing waits",
+   "items": {
+    "type": "object",
+    "required": ["kind", "waiting_for", "resume", "at"],
+    "additionalProperties": false,
+    "properties": {
+     "kind": {"enum": ["ai_answers", "ai_paid", "holdout_set", "iterate", "step_failed"]},
+     "waiting_for": {"type": "string"},
+     "resume": {"type": "string"},
+     "at": {"type": "string"}
+    }
+   }
+  },
+  "updated": {"type": "string"}
+ }
+}

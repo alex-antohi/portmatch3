@@ -1,0 +1,39 @@
+{
+ "id": "needle_gap",
+ "slot": "needle",
+ "kind": "table",
+ "roles": [
+  "knitting_yarn"
+ ],
+ "basis": "practice",
+ "evidence": "pack_note",
+ "verified": false,
+ "applies": {
+  "all": [
+   {
+    "all": [
+     {
+      "p": "sp.rec_needle",
+      "falsy": true
+     },
+     {
+      "p": "sp.rec_needle1.mm",
+      "falsy": true
+     }
+    ]
+   },
+   {
+    "p": "h.needle_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "companion: the page does not state the value, the buyer gave theirs: unknown (never \"nu se potrivește\")",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie mărimea andrelelor recomandată pentru acest fir; valorile de pe etichetă sunt doar orientative."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "rack_free_u": "unități libere în rack",
+ "rack_width_in": "lățimea rackului tău",
+ "device_height_u": "unități ocupate de echipamentele tale",
+ "device_width_in": "lățimea echipamentelor tale",
+ "equipment_kg": "greutatea echipamentelor tale",
+ "rack_mount_need": "rack de perete sau de podea",
+ "required_cat": "categoria cerută",
+ "system_cat": "categoria restului instalației",
+ "system_shield": "instalație ecranată sau UTP",
+ "cable_conductor": "firul cablului tău",
+ "cable_awg": "grosimea firului cablului tău (AWG)",
+ "cable_od_mm": "diametrul exterior al cablului tău",
+ "need_lszh": "se cere cablu LSZH",
+ "plug_conductor": "firul pe care îl iau mufele tale",
+ "plug_awg_min": "cel mai gros fir al mufelor tale (AWG)",
+ "plug_awg_max": "cel mai subțire fir al mufelor tale (AWG)",
+ "plug_max_od_mm": "diametrul maxim de cablu al mufelor tale",
+ "cord_plug": "ștecherul cablurilor tale",
+ "devices_count": "câte aparate legi",
+ "device_inlet": "intrarea de alimentare a aparatului",
+ "pdu_outlet": "priza în care bagi cablul"
+}

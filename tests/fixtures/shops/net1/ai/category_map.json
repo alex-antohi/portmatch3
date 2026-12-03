@@ -1,0 +1,39 @@
+{
+ "format": 1,
+ "by": {
+  "agent": {
+   "at": "2026-12-03T14:40:56",
+   "model": "test-fixture",
+   "prompt_version": 1,
+   "answer": {
+    "categories": [
+     {
+      "category": "diverse",
+      "role": null
+     }
+    ]
+   },
+   "checked": [
+    {
+     "category": "diverse",
+     "role": null,
+     "fills": [],
+     "asked": {
+      "category": "diverse",
+      "products": 1,
+      "no_role": 1,
+      "title_roles": {
+       "none": 1
+      },
+      "titles": [
+       "Card cadou 100 lei"
+      ]
+     },
+     "status": "no_role",
+     "why": "AI: the category has no single role"
+    }
+   ]
+  }
+ },
+ "promote": []
+}

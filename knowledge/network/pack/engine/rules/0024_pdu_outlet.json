@@ -1,0 +1,58 @@
+{
+ "id": "pdu_outlet",
+ "slot": "outlet",
+ "kind": "enum_fit",
+ "roles": [
+  "pdu"
+ ],
+ "basis": "standard",
+ "host": {
+  "path": "h.cord_plug",
+  "map": {
+   "c14": "c13",
+   "c20": "c19",
+   "cee74": "schuko",
+   "cee77": [
+    "schuko",
+    "fr"
+   ],
+   "cee716": [
+    "schuko",
+    "fr"
+   ]
+  }
+ },
+ "host_list": true,
+ "prod": "sp.outlet_type.k",
+ "enum": [
+  "c13",
+  "c19",
+  "schuko",
+  "fr"
+ ],
+ "labels": "outlet",
+ "quote": "sp.outlet_type.q",
+ "note": "IEC 60320: a C14 plug goes into a C13 outlet, a C20 plug into a C19 outlet (the inlet sheet is the connector sheet + 1). CEE 7: a Schuko CEE 7/4 plug fits CEE 7/3 sockets, the hybrid CEE 7/7 and the Europlug CEE 7/16 fit CEE 7/3 and CEE 7/5",
+ "msgs": {
+  "fits": "Se potrivește: are prize {prod_lab}, pentru ștecherul tău {h.cord_plug|lab:cord_plug}.",
+  "block": "Nu se potrivește: are prize {prod_lab}, iar cablurile tale au ștecher {h.cord_plug|lab:cord_plug}.",
+  "missing_prod": "Nu știm: fișa nu scrie ce prize are."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "iec60320_pairs",
+ "evidence_url": "https://en.wikipedia.org/wiki/IEC_60320",
+ "evidence_quote": "the standard sheet for the appliance inlet is 1 higher than the sheet for the corresponding cable connector.",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.outlet_type",
+    "falsy": true
+   },
+   {
+    "p": "sp.outlet_type.k",
+    "truthy": true
+   }
+  ]
+ }
+}

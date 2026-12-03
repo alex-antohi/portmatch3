@@ -1,0 +1,681 @@
+[
+ {
+  "id": "craft.seed_bead",
+  "name_ro": "Mărgele de nisip (rocaille, Miyuki, Toho)",
+  "role": "component",
+  "aliases_ro": [
+   "margele"
+  ],
+  "ports": [
+   "outer_diameter_mm",
+   "inner_diameter_mm",
+   "color",
+   "material",
+   "weight_g",
+   "pack_count"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.gemstone_bead",
+  "name_ro": "Mărgele din pietre semiprețioase",
+  "role": "component",
+  "aliases_ro": [
+   "margele"
+  ],
+  "ports": [
+   "outer_diameter_mm",
+   "inner_diameter_mm",
+   "material",
+   "pack_count"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.cord",
+  "name_ro": "Șnur și ață de înșirat",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "thickness_mm",
+   "running_length_m",
+   "material"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.beading_wire",
+  "name_ro": "Sârmă pentru bijuterii",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "thickness_mm",
+   "running_length_m",
+   "material"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.jewelry_clasp",
+  "name_ro": "Închizători",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "length_mm",
+   "inner_diameter_mm",
+   "clasp_type",
+   "color"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.jump_ring",
+  "name_ro": "Inele și zale de legătură",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "inner_diameter_mm",
+   "thickness_mm",
+   "color",
+   "pack_count"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.headpin",
+  "name_ro": "Ace cu cap și ace cu buclă",
+  "role": "consumable",
+  "aliases_ro": [
+   "headpin"
+  ],
+  "ports": [
+   "length_mm",
+   "thickness_mm",
+   "head_type",
+   "material",
+   "pack_count",
+   "color"
+  ],
+  "pack_size": 10,
+  "seen_on": [
+   "emart.ro",
+   "i-beads.eu"
+  ]
+ },
+ {
+  "id": "craft.craft_kit",
+  "name_ro": "Set creativ / kit",
+  "role": "set",
+  "aliases_ro": [],
+  "ports": [
+   "theme",
+   "series"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.art_paint",
+  "name_ro": "Vopsea acrilică / artistică",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "volume_ml",
+   "finish"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.canvas",
+  "name_ro": "Pânză de pictură",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "dims_cm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.fabric",
+  "name_ro": "Material textil",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "width_mm",
+   "areal_weight_gsm",
+   "material",
+   "fabric_construction",
+   "running_length_m",
+   "host_fabric_class"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de",
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.sewing_machine_needle",
+  "name_ro": "Ac de mașină de cusut",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "needle_system",
+   "needle_size_nm",
+   "sew_needle_system_host",
+   "host_machine_class",
+   "needle_nm_us",
+   "host_fabric_class"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de"
+  ]
+ },
+ {
+  "id": "craft.sewing_thread",
+  "name_ro": "Ață de cusut",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "thread_weight_nm",
+   "material",
+   "running_length_m",
+   "host_machine_class"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de",
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.embroidery_thread",
+  "name_ro": "Ață de broderie",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "strands_used",
+   "thread_weight",
+   "running_length_m",
+   "color"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de"
+  ]
+ },
+ {
+  "id": "craft.embroidery_fabric",
+  "name_ro": "Pânză de broderie (Aida)",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "fabric_count_per_10cm",
+   "width_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de"
+  ]
+ },
+ {
+  "id": "craft.interfacing",
+  "name_ro": "Entoilaj / vlies",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "areal_weight_gsm",
+   "width_mm",
+   "attach_method",
+   "fabric_construction"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de"
+  ]
+ },
+ {
+  "id": "craft.pattern",
+  "name_ro": "Tipar de croitorie",
+  "role": "finished_good",
+  "aliases_ro": [],
+  "ports": [
+   "apparel_size",
+   "series",
+   "weight_class",
+   "width_mm",
+   "length_mm",
+   "outer_diameter_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de"
+  ]
+ },
+ {
+  "id": "craft.zipper",
+  "name_ro": "Fermoar",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "length_mm",
+   "zip_type",
+   "material"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de",
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.button",
+  "name_ro": "Nasturi",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "outer_diameter_mm",
+   "holes",
+   "material"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "kattun-stoffe.de",
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.elastic_cord",
+  "name_ro": "Șnur elastic",
+  "role": "consumable",
+  "aliases_ro": [
+   "cordon elastic",
+   "șnur elastic"
+  ],
+  "ports": [
+   "thickness_mm",
+   "running_length_m",
+   "stretch",
+   "material",
+   "pack_count"
+  ],
+  "pack_size": 1,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.stud_earring_post",
+  "name_ro": "Tije pentru cercei",
+  "role": "component",
+  "aliases_ro": [
+   "stud cercei",
+   "tija cercel"
+  ],
+  "ports": [
+   "outer_diameter_mm",
+   "length_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "soteo.eu"
+  ]
+ },
+ {
+  "id": "craft.earring_hook",
+  "name_ro": "Tortițe pentru cercei",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "color",
+   "hook_type",
+   "pack_count"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.crimp_end",
+  "name_ro": "Mărgele și tuburi de strivit (crimp)",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "inner_diameter_mm",
+   "color",
+   "fitting_type",
+   "pack_count"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.pliers",
+  "name_ro": "Clești de bijutier",
+  "role": "tool",
+  "aliases_ro": [],
+  "ports": [
+   "pliers_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.knitting_yarn",
+  "name_ro": "Fire de tricotat și croșetat",
+  "role": "component",
+  "aliases_ro": [
+   "fir",
+   "ghem",
+   "lana",
+   "fir tricotat",
+   "fir crosetat",
+   "fire"
+  ],
+  "ports": [
+   "ball_g",
+   "ball_m",
+   "composition_pct",
+   "m_per_100g",
+   "rec_hook_mm_range",
+   "rec_needle_mm_range"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.knitting_needle",
+  "name_ro": "andrele",
+  "role": "component",
+  "aliases_ro": [
+   "andrele",
+   "ace de tricotat",
+   "andrele circulare",
+   "ace ciorapi"
+  ],
+  "ports": [
+   "rec_needle_mm_range"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.crochet_hook",
+  "name_ro": "croșetă",
+  "role": "component",
+  "aliases_ro": [
+   "croseta",
+   "crosete",
+   "ac de crosetat"
+  ],
+  "ports": [
+   "rec_hook_mm_range"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.bead",
+  "name_ro": "Mărgele",
+  "role": "component",
+  "aliases_ro": [
+   "margele",
+   "margea",
+   "sirag",
+   "bile"
+  ],
+  "ports": [
+   "hole_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro"
+  ]
+ },
+ {
+  "id": "craft.other_product",
+  "name_ro": "Alte produse",
+  "role": "component",
+  "aliases_ro": [
+   "accesorii"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": [
+   "emart.ro",
+   "lamercerie.ro"
+  ]
+ },
+ {
+  "id": "craft.pendant",
+  "name_ro": "Pandantive și charmuri",
+  "role": "component",
+  "aliases_ro": [
+   "pandantiv",
+   "pandantive",
+   "charm",
+   "charmuri",
+   "talisman",
+   "clopotel"
+  ],
+  "ports": [
+   "hole_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.connector",
+  "name_ro": "Conectori și elemente de legătură",
+  "role": "component",
+  "aliases_ro": [
+   "conector",
+   "conectori",
+   "link",
+   "element de legatura"
+  ],
+  "ports": [
+   "hole_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.bead_cap",
+  "name_ro": "Capace pentru mărgele",
+  "role": "component",
+  "aliases_ro": [
+   "capac margele",
+   "capace margele",
+   "capacele"
+  ],
+  "ports": [
+   "hole_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.cord_end",
+  "name_ro": "Capete și terminații de șnur",
+  "role": "component",
+  "aliases_ro": [
+   "capat snur",
+   "capete snur",
+   "terminatie",
+   "terminatii"
+  ],
+  "ports": [
+   "inner_diameter_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.flat_cord",
+  "name_ro": "Șnur plat și bandă",
+  "role": "consumable",
+  "aliases_ro": [
+   "snur plat",
+   "banda"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.chain",
+  "name_ro": "Lanț pentru bijuterii",
+  "role": "consumable",
+  "aliases_ro": [
+   "lant",
+   "lantisor",
+   "lant bijuterii"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.jewelry_blank",
+  "name_ro": "Baze de bijuterii și cabochoane",
+  "role": "component",
+  "aliases_ro": [
+   "baza",
+   "baze",
+   "cabochon",
+   "caboson",
+   "montura"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.beading_needle",
+  "name_ro": "Ace de înșirat",
+  "role": "tool",
+  "aliases_ro": [
+   "ac de insirat",
+   "ace de insirat",
+   "ace margele"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.finished_jewelry",
+  "name_ro": "Bijuterii gata făcute",
+  "role": "finished_good",
+  "aliases_ro": [
+   "colier",
+   "bratara",
+   "cercei"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.trim",
+  "name_ro": "Panglici, fetru și alte materiale textile",
+  "role": "consumable",
+  "aliases_ro": [
+   "panglica",
+   "fetru",
+   "galon",
+   "siret"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.craft_shape",
+  "name_ro": "Figurine și forme decorative (fără gaură)",
+  "role": "consumable",
+  "aliases_ro": [
+   "figurina",
+   "forme din lemn",
+   "ornament"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.packaging",
+  "name_ro": "Ambalaje, cutii și organizare",
+  "role": "finished_good",
+  "aliases_ro": [
+   "cutie",
+   "cutii",
+   "punga",
+   "pungi",
+   "saculet"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.tool_other",
+  "name_ro": "Unelte și adezivi",
+  "role": "tool",
+  "aliases_ro": [
+   "unelte",
+   "adeziv",
+   "lipici"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "craft.finding",
+  "name_ro": "Alte accesorii de montaj (opritoare, agățătoare, acoperitoare)",
+  "role": "component",
+  "aliases_ro": [
+   "opritor",
+   "agatatoare",
+   "acoperitor crimp",
+   "protectie sarma"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

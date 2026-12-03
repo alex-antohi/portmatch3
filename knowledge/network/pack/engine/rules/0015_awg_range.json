@@ -1,0 +1,59 @@
+{
+ "id": "awg_range",
+ "slot": "awg",
+ "kind": "table",
+ "roles": [
+  "rj45_plug",
+  "keystone",
+  "patch_panel"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.awg_range",
+    "truthy": true
+   },
+   {
+    "p": "h.cable_awg",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "AWG: a smaller number is a THICKER conductor. Thicker than the range = it does not enter the contact (physical, block); thinner than the range = loose contact (warn)",
+ "cases": [
+  {
+   "when": {
+    "p": "h.cable_awg",
+    "lt": {
+     "path": "sp.awg_range.lo"
+    }
+   },
+   "lvl": "block",
+   "quote": "sp.awg_range.q",
+   "msg": "Nu se potrivește: cablul tău are fire de {h.cable_awg|fmt} AWG, mai groase decât acceptă produsul ({sp.awg_range.lo|fmt}-{sp.awg_range.hi|fmt} AWG; un număr AWG mai mic înseamnă fir mai gros)."
+  },
+  {
+   "when": {
+    "p": "h.cable_awg",
+    "gt": {
+     "path": "sp.awg_range.hi"
+    }
+   },
+   "lvl": "warn",
+   "quote": "sp.awg_range.q",
+   "msg": "Atenție: cablul tău are fire de {h.cable_awg|fmt} AWG, mai subțiri decât {sp.awg_range.hi|fmt} AWG, cât scrie pagina; contactul poate fi slab."
+  },
+  {
+   "when": true,
+   "lvl": "fits",
+   "quote": "sp.awg_range.q",
+   "msg": "Se potrivește: fire de {h.cable_awg|fmt} AWG, în intervalul de pe pagină ({sp.awg_range.lo|fmt}-{sp.awg_range.hi|fmt} AWG)."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "awg_scale",
+ "evidence_url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+ "evidence_quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters."
+}

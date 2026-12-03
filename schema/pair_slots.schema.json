@@ -1,0 +1,9 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Pair slots: how product B acts as a buyer host for product A", "type": "object",
+ "required": ["format", "market", "note", "rows"], "additionalProperties": false,
+ "properties": {"format": {"const": 1}, "market": {"type": "string", "minLength": 1}, "note": {"type": "string"},
+  "rows": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+   "required": ["roles", "attr", "slot", "with_roles", "basis", "source", "note"],
+   "properties": {"roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "attr": {"type": "string", "minLength": 1}, "value_key": {"type": "string", "minLength": 1}, "slot": {"type": "string", "minLength": 1},
+    "with_roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "basis": {"enum": ["physical", "standard"]}, "source": {"type": "string", "minLength": 10}, "note": {"type": "string"}}}}}}

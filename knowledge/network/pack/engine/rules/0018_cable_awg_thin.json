@@ -1,0 +1,36 @@
+{
+ "id": "cable_awg_thin",
+ "slot": "awg",
+ "kind": "range_fit",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "applies": {
+  "p": "sp.awg",
+  "truthy": true
+ },
+ "basis": "practice",
+ "x": "sp.awg",
+ "range": {
+  "max": "h.plug_awg_max"
+ },
+ "out_lvl": "warn",
+ "unit": "AWG",
+ "quote": "sp.awg.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "practice"
+ },
+ "note": "thinner than the plug range: loose contact, a warning",
+ "msgs": {
+  "ok": "Se potrivește: firul cablului ({x} AWG) nu e mai subțire decât acceptă mufele tale (până la {max} AWG).",
+  "above": "Atenție: firul cablului are {x} AWG, mai subțire decât mufele tale ({max} AWG); contactul poate fi slab."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "awg_scale",
+ "evidence_url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+ "evidence_quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters."
+}

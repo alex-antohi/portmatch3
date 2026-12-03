@@ -1,0 +1,67 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Feed readiness (public aggregate data, anonymous)",
+ "type": "object",
+ "required": ["schema_version", "market", "market_name_ro", "publishable", "reason", "headline", "fields", "fit_value_as_property", "method"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {"const": 1},
+  "market": {"type": "string"},
+  "market_name_ro": {"type": "string"},
+  "publishable": {"type": "boolean"},
+  "reason": {"type": ["string", "null"], "description": "why the market is not publishable; null when it is"},
+  "headline": {
+   "type": ["object", "null"],
+   "required": ["pages_total", "pages_with_markup", "markup_pct"],
+   "additionalProperties": false,
+   "properties": {
+    "pages_total": {"type": ["integer", "null"], "minimum": 0},
+    "pages_with_markup": {"type": ["integer", "null"], "minimum": 0},
+    "markup_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+   }
+  },
+  "fields": {
+   "type": ["array", "null"],
+   "items": {
+    "type": "object",
+    "required": ["id", "pages", "pct"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string"},
+     "pages": {"type": ["integer", "null"], "minimum": 0},
+     "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+    }
+   }
+  },
+  "fit_value_as_property": {
+   "type": ["object", "null"],
+   "required": ["pages", "pct"],
+   "additionalProperties": false,
+   "properties": {
+    "pages": {"type": ["integer", "null"], "minimum": 0},
+    "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+   }
+  },
+  "method": {
+   "type": "object",
+   "required": ["shop_count", "crawl_date_first", "crawl_date_last", "min_shops", "min_contributing_shops", "max_shop_share_pct",
+                "spread_min_shops", "data_source", "build_commit", "generated_at", "notes", "min_pages_per_shop", "fit_property_definition"],
+   "additionalProperties": false,
+   "properties": {
+    "shop_count": {"type": "integer", "minimum": 0},
+    "crawl_date_first": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "crawl_date_last": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "min_shops": {"type": "integer"},
+    "min_contributing_shops": {"type": "integer"},
+    "max_shop_share_pct": {"type": "number"},
+    "spread_min_shops": {"type": "integer"},
+    "data_source": {"type": "string"},
+    "build_commit": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "min_pages_per_shop": {"type": "integer", "minimum": 1},
+    "fit_property_definition": {"type": "string"}
+   }
+  }
+ }
+}

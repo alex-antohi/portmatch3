@@ -1,0 +1,39 @@
+{
+ "id": "pdu_count",
+ "slot": "outlet_count",
+ "kind": "range_fit",
+ "roles": [
+  "pdu"
+ ],
+ "applies": {
+  "p": "sp.outlets_count",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "n - d",
+  "vars": {
+   "n": "sp.outlets_count",
+   "d": "h.devices_count"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "quote": "sp.outlets_count.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "physical"
+ },
+ "note": "one plug per outlet",
+ "msgs": {
+  "ok": "Se potrivește: {v.n|fmt} prize pentru {v.d|fmt} aparate.",
+  "below": "Nu se potrivește: are {v.n|fmt} prize, iar tu ai {v.d|fmt} aparate."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "pdu_outlets_page",
+ "evidence_url": "https://www.cribo.ro/produs/bara-alimentare-profesionala-pdu-rack-19-l-ba-9al-s/",
+ "evidence_quote": "Număr prize: 9"
+}

@@ -1,0 +1,983 @@
+{
+ "categories": [
+  {
+   "re": "^fir siliconat",
+   "role": "beading_wire",
+   "note": "class B17m: «fir siliconat» is a nylon-coated steel wire («fir de oțel siliconat sau sârmă siliconată»)"
+  },
+  {
+   "re": "^nylon\\b",
+   "role": "cord",
+   "note": "class B22m (beads 22m): «Nylon - gută neelastică» is a stringing line"
+  },
+  {
+   "re": "^sarma pentru craft",
+   "role": "beading_wire"
+  },
+  {
+   "re": "^sarme si snururi elastice",
+   "role": "elastic_cord"
+  },
+  {
+   "re": "^ate, snururi|^ate,|^ate\\b|^ate si",
+   "role": "cord"
+  },
+  {
+   "re": "rocaille|micromargele|margele (?:de )?nisip",
+   "role": "seed_bead"
+  },
+  {
+   "re": "^(yarnart|schachenmayr|alte-marci-si-game|ayda|rosa-fire|tricotello|stenli|alize|red-heart|puffy-amigurumi|canguro|circulo|fire-speciale-si-tehnici)$",
+   "role": "knitting_yarn"
+  },
+  {
+   "re": "^ata-cusut$",
+   "role": "sewing_thread"
+  },
+  {
+   "re": "^andrele-si-crosete$",
+   "role": "knitting_needle"
+  },
+  {
+   "re": "^nasturi$",
+   "role": "button"
+  },
+  {
+   "re": "^fermoare$",
+   "role": "zipper"
+  },
+  {
+   "re": "^ace/ace-de-masina",
+   "role": "sewing_machine_needle"
+  },
+  {
+   "re": "^materiale-textile$",
+   "role": "fabric"
+  },
+  {
+   "re": "^ace/ace-de-cusut-manual$",
+   "role": "sewing_needle"
+  },
+  {
+   "re": "^elastic-si-benzi-elastice$",
+   "role": "sewing_elastic"
+  },
+  {
+   "re": "^goblen-si-broderie$",
+   "role": "embroidery_supply"
+  },
+  {
+   "re": "^accesorii-tricotat-crosetat$",
+   "role": "knitting_accessory",
+   "note": "K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^toho\\b|^miyuki\\b|^delica\\b|^matubo\\b|^preciosa rocail",
+   "role": "seed_bead"
+  },
+  {
+   "re": "^pendants?$",
+   "role": "pendant"
+  },
+  {
+   "re": "^seed beads?$",
+   "role": "seed_bead"
+  },
+  {
+   "re": "^(?:fire polish|sticla presata|czech mates|les perles par puca)\\b",
+   "role": "bead",
+   "note": "class N9m (beads 19m): Czech pressed glass and Puca shapes are beads; their titles are trade names in English"
+  },
+  {
+   "re": "^cabochon|^baze (?:de )?bijuterii|^baze textile|^accesorii (?:pentru )?par$",
+   "role": "jewelry_blank"
+  },
+  {
+   "re": "^link(?:uri)?\\b|^conector",
+   "role": "connector"
+  },
+  {
+   "re": "^charm|^pandantive?$",
+   "role": "pendant"
+  },
+  {
+   "re": "^inchizatori",
+   "role": "jewelry_clasp"
+  },
+  {
+   "re": "^accesorii (?:pentru )?cercei|^tortite",
+   "role": "earring_hook"
+  },
+  {
+   "re": "^lant(?:uri)?\\b",
+   "role": "chain"
+  },
+  {
+   "re": "^sarma\\b",
+   "role": "beading_wire"
+  },
+  {
+   "re": "^elastic",
+   "role": "elastic_cord"
+  },
+  {
+   "re": "^panglic",
+   "role": "trim"
+  },
+  {
+   "re": "^ace (?:de |pentru )?insirat",
+   "role": "beading_needle"
+  },
+  {
+   "re": "^snur|^ata\\b|^fir (?:de |pentru )?insirat|^piele\\b",
+   "role": "cord"
+  },
+  {
+   "re": "^unelte",
+   "role": "tool"
+  },
+  {
+   "re": "^ambalaje|^cutii|^organizare",
+   "role": "packaging"
+  },
+  {
+   "re": "^(?:pietre semipretioase|cristale|perle|margele)\\b",
+   "role": "bead"
+  },
+  {
+   "re": "^margele$",
+   "role": "bead"
+  },
+  {
+   "re": "^materiale pentru confectionat bijuterii$",
+   "role": "uncertain",
+   "note": "a jewelry-materials category names no single role: the products stay for review (was `other`); K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^bijuterii gata de purtat",
+   "role": "finished_jewelry",
+   "note": "class R17m (beads 17m, fresh crawl): ready-to-wear jewellery (rings, sets, a mala)"
+  },
+  {
+   "re": "^cipsuri\\b",
+   "role": "bead",
+   "note": "class R17m (beads 17m, fresh crawl): stone chips are strung like beads; «fara gaura» chips go to jewelry_blank by a veto"
+  },
+  {
+   "re": "^sticla murano\\b|^accesorii din sidef\\b",
+   "role": "bead",
+   "note": "class R17m (beads 17m, fresh crawl): Murano glass and mother-of-pearl pieces sold with their hole"
+  },
+  {
+   "re": "^ustensile\\b",
+   "role": "tool",
+   "note": "class R17m (beads 17m, fresh crawl): «Ustensile handmade»: tools (glue gun, vice, thread zapper); a stringing needle there goes to beading_needle by a veto"
+  }
+ ],
+ "title": [
+  {
+   "re": "^ace\\s+(?:cu\\s+)?(?:bucla\\b|cap\\s+(?:drept|plat|rotund\\w*)\\b|bijuterii\\b|bilut\\w*|bila\\b)",
+   "role": "headpin",
+   "note": "class B22m (beads 22m): «Ace buclă», «Ace cap drept», «Ace bijuterii cap cu model» are head and eye pins; «Ace cu biluță» (ball head pins)"
+  },
+  {
+   "re": "^(?:fimo\\s+)?(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:matrit\\w*|textur\\w*|forme\\s+(?:de\\s+)?modelaj|cut+er\\w*|roller\\w*|unelte\\b|bureti\\s+abraziv\\w*|termometru\\b|masina\\s+(?:de\\s+)?intins|pensul\\w*|perforator\\w*)",
+   "role": "tool",
+   "note": "class B22m (beads 22m): moulds, texture sheets, cutters, rollers, brushes, punches for clay and paper work"
+  },
+  {
+   "re": "^(?:fimo\\s+)?(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:culori\\s+(?:ulei|pastel|acuarel\\w*|acrilic\\w*)|lac\\s+\\w+|vernis\\b|lichid\\b|marker\\w*)",
+   "role": "art_paint",
+   "note": "class B22m (beads 22m): paints, varnish, liquid clay and markers"
+  },
+  {
+   "re": "^cartoan\\w*",
+   "role": "packaging",
+   "note": "class B22m (beads 22m): display cards («Cartoane mărțișoare»)"
+  },
+  {
+   "re": "^ceas\\w*\\b|^inele\\s+inox\\b",
+   "role": "finished_jewelry",
+   "note": "class B22m (beads 22m): a watch, finished rings"
+  },
+  {
+   "re": "^(?:ochi\\s+mobili|(?:set\\s+\\d+\\s+)?oua\\s+paste|pui\\s+cu\\s+gaoace|papusi\\s+textile|copacei\\b|coconi\\b)",
+   "role": "craft_shape",
+   "note": "class B22m (beads 22m): decorative figures with no hole (googly eyes, Easter eggs, dolls, silk cocoons)"
+  },
+  {
+   "re": "^tuburi\\b(?!.*\\b(?:strivit|crimp\\w*|gripare|termocontractabil\\w*))",
+   "role": "bead",
+   "note": "class B17m: metal tube beads («Tuburi antichizate din metal, gaura 1.5 mm», «Tuburi cu za, interior 3 mm»): a cord goes through them"
+  },
+  {
+   "re": "^hartie\\s+quilling",
+   "role": "quilling_paper",
+   "note": "class B22m (beads 22m): quilling paper; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^paiete\\b",
+   "role": "sequins",
+   "note": "class B22m: sequins; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^(?:pasta\\s+de\\s+modelaj|lut\\s+(?:polimeric|de\\s+modelaj))",
+   "role": "modelling_clay",
+   "note": "class B22m: modelling clay; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^fimo\\b.*(?:\\b(?:soft|effect|air|professional|kids|doll|leather|pasta|lut|nuanta|culori|\\d+\\s*g)\\b|^fimoair)",
+   "role": "modelling_clay",
+   "note": "class B22m: FIMO clay (a line name or a weight); K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^fimo\\b",
+   "role": "clay_accessory",
+   "note": "class B22m: other FIMO products (metal leaf, snow globe); K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:ace?\\b[^,]{0,25}\\b(?:cu cap|cu bila|cu bucla|cu ochi|cu anou|conector)|headpin\\w*|eyepin\\w*|pin\\w* cu (?:cap|bila|bucla|ochi))",
+   "role": "headpin"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:ace?\\s+(?:de\\s+|pentru\\s+)?(?:insirat|margele|brodat|margelit)|ace?\\s+(?:rasucit|flexibil)\\w*|ace\\s+\\w+\\s+(?:de\\s+|pentru\\s+)?insirat|ac\\s+big\\s+eye)",
+   "role": "beading_needle",
+   "note": "class R17m (beads 17m, fresh crawl): added «ac\\s+big\\s+eye»"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:tortit\\w*|carlig\\w*\\s+(?:de\\s+|pentru\\s+)?cercei|clips\\w*\\s+(?:de\\s+|pentru\\s+)?cercei|leverback|creole\\w*)",
+   "role": "earring_hook"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:tij[ae]\\s+(?:de\\s+|pentru\\s+)?cerce\\w*|surub\\w*\\s+(?:de\\s+|pentru\\s+)?cerce\\w*|cercei\\s+cu\\s+tija|baz[ae]\\s+(?:de\\s+|pentru\\s+)?cerce\\w*\\s+cu\\s+tija)",
+   "role": "stud_earring_post"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:agatato\\w*|surub\\w*\\s+pandantiv\\w*|opritor\\w*|opritoa\\w*|dopuri?\\b|acoperitor\\w*|protect\\w*\\s+(?:de\\s+|pentru\\s+)?(?:fir|sarma)|french wire|gimp|prelungitor\\w*|extensi\\w*|contraverig\\w*|guardian\\s+wire|fluturas\\w*\\s+(?:de\\s+|pentru\\s+|pt\\.?\\s+)?cercei|accesorii\\b[^,]{0,30}?\\b(?:pt\\.?|pentru|de)\\s+pandant\\w*|cup[ae]\\b[^,]{0,25}?\\b(?:nod|capat\\s+(?:de\\s+|pentru\\s+)?sirag))",
+   "role": "finding",
+   "note": "class R17m (beads 17m, fresh crawl): added «contraverig\\w*|guardian\\s+wire|fluturas\\w*\\s+(?:de\\s+|pentru\\s+|pt\\.?\\s+)?cercei|accesorii\\b[^,]{0,30}?\\b(?:pt\\.?|pentru|de)\\s+pandant\\w*|cup[ae]\\b[^,]{0,25}?\\b(?:nod|capat\\s+(?:de\\s+|pentru\\s+)?sirag)»"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inchizato\\w*|incuietoa\\w*|carabin\\w*|toggle\\w*|sistem\\w*\\s+(?:de\\s+)?inchidere)",
+   "role": "jewelry_clasp"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:crimp\\w*|margele?\\s+(?:de\\s+)?(?:gripare|strivit|fixare)|tub\\w*\\s+(?:de\\s+)?(?:gripare|strivit|crimp\\w*)|bile\\s+(?:de\\s+)?gripare)",
+   "role": "crimp_end"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:capat\\w*\\s+(?:de\\s+|pentru\\s+)?(?:snur|panglica|lant|piele)|capete\\s+(?:de\\s+|pentru\\s+)?(?:snur|panglica|lant|piele)|terminati\\w*|clem[ae]\\s+(?:de\\s+|pentru\\s+)?(?:snur|panglica)|capacel\\w*\\s+(?:de\\s+|pentru\\s+)?snur|capete\\s+(?:de\\s+)?[\\w/]+\\s+(?:pt\\.?|pentru)\\s+(?:snur|piele|panglica))",
+   "role": "cord_end",
+   "note": "class R17m (beads 17m, fresh crawl): added «capete\\s+(?:de\\s+)?[\\w/]+\\s+(?:pt\\.?|pentru)\\s+(?:snur|piele|panglica)»"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inele?\\s+(?:de\\s+)?(?:legatura|deschis\\w*|inchis\\w*|dubl\\w*|chei|simpl\\w*)|zale\\b|za\\b|jump ring\\w*|anou\\w*)",
+   "role": "jump_ring"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:capac\\w*|capacel\\w*|calot\\w*)",
+   "role": "bead_cap"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:lant\\w*)",
+   "role": "chain"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:baz[ae]\\b|rama\\b|montur\\w*|cabochon\\w*|caboson\\w*|rivoli\\w*|chaton\\w*|cordelut\\w*|agraf\\w*|bros[ae]\\b|ac\\s+(?:de\\s+)?brosa|suport\\s+(?:de\\s+|pentru\\s+)?(?:inel|cabochon))",
+   "role": "jewelry_blank"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:conector\\w*|link\\w*|element(?:e)? de (?:legatura|conectare|fixare)|placuta conector|baz[ae] conector)",
+   "role": "connector",
+   "unless": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*|ciucur\\w*|cruciulit\\w*)",
+   "role": "pendant"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:sarma\\b|sarme\\b)",
+   "role": "beading_wire"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:elastic\\w*)",
+   "role": "elastic_cord",
+   "unless": "\\bplat\\w*\\b|\\bbanda\\b"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:(?:elastic|snur)\\w*\\s+plat\\w*)",
+   "role": "flat_cord"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:panglic\\w*|organza\\b|saten\\b|catifea\\b|fetru\\w*|dantel\\w*|galon\\w*)",
+   "role": "trim"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:snur\\w*|ata\\b|ate\\b|guta\\b|sfoara\\b|cordon\\w*|fir\\s+(?:de\\s+|pentru\\s+)?(?:insirat|matase|nylon|bumbac|pescuit)|fir\\s+\\w+\\s+(?:de\\s+|pentru\\s+)?insirat|piele\\s+(?:naturala|ecologica))",
+   "role": "cord"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:toho\\b|miyuki\\b|delica\\w*|rocail\\w*|margele\\s+(?:de\\s+)?nisip|matubo\\b|superduo\\b|preciosa\\s+(?:rocail\\w*|ornela))",
+   "role": "seed_bead"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:clest\\w*|trusa\\b|plansa\\b|penset\\w*|foarfec\\w*|adeziv\\w*|lipici\\w*|lupa\\b|ciocan\\w*|bigorn\\w*|calibru\\w*|mandrin\\w*|dorn\\w*|razuitor\\w*|pil[ae]\\b|ceara\\b|bricheta\\w*)",
+   "role": "tool"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:cuti[ei]\\w*|pungi?\\b|punga\\b|pungute\\b|saculet\\w*|organizator\\w*|expozitor\\w*|cartonas\\w*|eticheta\\w*|suport\\w*\\s+(?:de\\s+|pentru\\s+)?(?:bijuterii|cercei|coliere|bratari|expunere)|borcan\\w*)",
+   "role": "packaging"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:capat\\w*\\s+multisir\\w*|inel\\s+(?:d\\b|pentru\\s+(?:genti|chei))|capete\\s+multisir\\w*|accesorii\\s+multisir\\w*)",
+   "role": "finding",
+   "note": "class R17m (beads 17m, fresh crawl): added «capete\\s+multisir\\w*|accesorii\\s+multisir\\w*»"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:bead stopper|stopper\\w*|inel\\s+pentru\\s+deschis|inel\\s+pentru\\s+inchis\\s+si\\s+deschis)",
+   "role": "tool",
+   "note": "class R17m (beads 17m, fresh crawl): added «inel\\s+pentru\\s+inchis\\s+si\\s+deschis»"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:kit\\w*)",
+   "role": "craft_kit"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:colier\\w*|bratar[ai]\\w*|cercei|cercel|inel reglabil|set bijuterii|lantisor\\w*)",
+   "role": "finished_jewelry"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:distantier\\w*|margele\\b|margea\\b|sirag\\w*|bilut\\w*|perle\\b|perla\\b|cristale?\\b|biconic\\w*|rondel\\w*|sfere\\b|bile\\b|pietre\\b|piatra\\b|spacer\\w*|seminte\\b|cuburi\\b)",
+   "role": "bead",
+   "note": "class R17m (beads 17m, fresh crawl): added «spacer\\w*|seminte\\b|cuburi\\b»"
+  },
+  {
+   "re": "\\belastic\\w*\\b.*\\bcord\\b|\\bcord\\b.*\\belastic\\w*\\b|\\bstretch magic\\b",
+   "role": "elastic_cord",
+   "note": "class N9m: English trade titles"
+  },
+  {
+   "re": "\\bcord\\b",
+   "unless": "\\bcord\\s+(?:end|cap|tip)s?\\b",
+   "role": "cord",
+   "note": "class N9m"
+  },
+  {
+   "re": "\\bbeads?\\b",
+   "unless": "\\bseed\\s+beads?\\b",
+   "role": "bead",
+   "note": "class N9m («Round Beads», «Wave Beads»)"
+  },
+  {
+   "re": ".",
+   "page_re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:gaur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi (?:in)?sira\\w*",
+   "role": "jewelry_blank",
+   "note": "class N10m: the page says the product has no hole: a stone for a setting"
+  },
+  {
+   "re": "^(?:pasla|banda\\s+de\\s+pasla)\\b.*\\b(?:lana|wool)\\b",
+   "role": "trim",
+   "note": "class N23m (beads 23m, machine-translated titles): felting wool «Pâslă Natura Living 100% lână 50 grame» (original «филц»), as «lana pentru impaslit»"
+  },
+  {
+   "re": "^(?:folie\\s+(?:de\\s+hartie\\s+)?)?(?:pasla|fetru)\\b.*\\b(?:a4|\\d+\\s*x\\s*\\d+\\s*cm)\\b",
+   "role": "trim",
+   "note": "class N23m (beads 23m, machine-translated titles): felt sheets «Pâslă 1mm A4 20x30cm»"
+  },
+  {
+   "re": "\\b\\d{1,3}\\s*%\\s*(?:lana|acril\\w*|bumbac|poliester|polipropilena|poliamida|merino\\w*|lame|lama|vascoza|mohair|alpaca)\\b(?=.*\\b\\d+\\s*(?:g|gr|grame)\\b)|\\b\\d+\\s*(?:g|gr|grame)\\b[\\s.,~-]*\\d+\\s*(?:de\\s+)?(?:m|metri)\\b|^fir\\w*\\b.*\\b(?:lana|wool)\\b.*\\b\\d+\\s*(?:g|gr|grame)\\b",
+   "unless": "\\b(?:snur\\w*|elastic\\w*|sarma|margel\\w*|insirat|cerat\\w*|guta|nylon)\\b",
+   "role": "knitting_yarn",
+   "note": "class N23m (beads 23m, machine-translated titles): yarn sold by weight: a fibre share and grams («100% acrilic 50g»), or grams and metres («100g ~170m»)"
+  },
+  {
+   "re": "^cablu\\b(?=.*(?<![\\d.,])[1-9]\\d*(?:[.,]\\d+)?(?:\\s*-\\s*\\d+)?\\s*mm)(?=.*\\b\\d+\\s*(?:de\\s+)?(?:m|metri|metru)\\b)",
+   "unless": "\\b(?:otel|inox|sarma|metal\\w*|siliconat|alimentare|usb|electric\\w*)\\b",
+   "role": "cord",
+   "note": "class N23m (beads 23m, machine-translated titles): «Cablu 5-6mm 50 metri» (original «шнур»): a strand of 1 mm or more sold by the metre, not metal"
+  },
+  {
+   "re": "^(?:fir\\s+)?impletit\\w*\\b.*\\d\\s*mm\\b|^lamela\\s+impletita\\b",
+   "role": "cord",
+   "note": "class N23m (beads 23m, machine-translated titles): a braided strand with a diameter («Fir împletit lamé 1.5mm»)"
+  },
+  {
+   "re": "^cauciuc\\s+silicon\\w*\\b.*\\d\\s*mm\\b",
+   "role": "elastic_cord",
+   "note": "class N23m (beads 23m, machine-translated titles): «Cauciuc silicon 0,8 mm. 10 metri»: a silicone rubber cord"
+  },
+  {
+   "re": "^(?:collier|necklace)\\b",
+   "role": "finished_jewelry",
+   "note": "class N23m (beads 23m, machine-translated titles): a necklace («Collier din oțel 6x1.5mm lungime 55cm»)"
+  },
+  {
+   "re": "^(?:marteni(?:ts|t|ss)a|martisoa?r\\w*)\\b",
+   "role": "finished_jewelry",
+   "note": "class N23m (beads 23m, machine-translated titles): a martenitsa / mărțișor is a ready trinket to wear"
+  },
+  {
+   "re": "^inel\\w*\\s+(?:metalic\\w*\\s+)?cu\\s+cristal\\w*",
+   "role": "finished_jewelry",
+   "note": "class N23m (beads 23m, machine-translated titles): «Inel metalic cu cristal 1 bucată»: a finger ring"
+  },
+  {
+   "re": "^(?:glass\\s+)?(?:pendant\\w*|pendinta)\\b|^lampa\\s+(?:pendant\\w*|suspendat\\w*)\\b",
+   "role": "pendant",
+   "note": "class N23m (beads 23m, machine-translated titles): «Pendant iepure din rășină», «LAMPĂ PENDANTĂ ... gaură 2mm» (original «висулка», a pendant); «Lampă suspendată 20x13mm» is the same word"
+  },
+  {
+   "re": "^moned\\w*\\b",
+   "role": "pendant",
+   "note": "class N23m (beads 23m, machine-translated titles): coins, as «banut» (charms)"
+  },
+  {
+   "re": "\\b(?:base?|baz[ae])\\b[^,]{0,40}?\\b(?:de\\s+montare|pentru\\s+(?:incrustare|instala\\w*|installation|lipire))\\b|^base?\\b.*\\bpentru\\s+incrustare\\b",
+   "role": "jewelry_blank",
+   "note": "class N23m (beads 23m, machine-translated titles): a base to set or glue a stone on («bază pentru lipire», «base de montare», «pentru încrustare»)"
+  },
+  {
+   "re": "\\b(?:(?:pentru|pt\\.?)\\s*(?:lipi\\w*|incorporare|incrustare)|cu\\s+lipici|lipire\\s+la\\s+cald|lipici\\s+hot\\w*|fixare\\s+(?:rapida|fast)|hot\\s*-?\\s*fix)\\b|\\bss[\\s-]?\\d{1,2}\\b",
+   "unless": "\\b(?:metru|metri|figur\\w*|lemn|polistiren\\w*|polystyrene|cauciuc|sclipici)\\b|\\bruj\\b|\\bmontee?s?\\b|\\bbuze\\b",
+   "role": "jewelry_blank",
+   "note": "class N23m (beads 23m, machine-translated titles): a stone to glue or set, no hole («pentru lipit», «fixare rapidă», «SS-16»): as flat-back and hot-fix stones; 24m: «pt. lipit»"
+  },
+  {
+   "re": "^emisfer\\w*",
+   "role": "jewelry_blank",
+   "note": "class N23m (beads 23m, machine-translated titles): a half pearl («Emisferă perlata 10mm»): a flat back, no hole"
+  },
+  {
+   "re": "^(?:clem[ae]\\w*|clam[ae]\\w*|pieptene\\w*)\\b.*\\b(?:de|pentru|pt\\.?)\\s*par\\b|^(?:tiara|diadema)\\w*\\s+metalic\\w*|^banda\\s+metalica\\s+pentru\\s+cap\\b",
+   "role": "jewelry_blank",
+   "note": "class N23m (beads 23m, machine-translated titles): hair clip, comb and headband blanks (as «agrafă», «accesorii păr»); 24m: «Clama prindere par»"
+  },
+  {
+   "re": "^(?:(?:alb\\w*|album)\\s+(?:metalic\\w*\\s+)?)?inel(?:e|ele)?\\b(?=.*(?:\\b\\d+(?:[.,]\\d+)?\\s*x\\s*[01](?:[.,]\\d+)?\\s*mm\\b|\\b(?:[5-9]\\d|[1-9]\\d{2,})\\s*(?:buc\\w*|pcs|pieces)\\b|\\bdubl\\w*|\\bspiral\\w*))",
+   "unless": "\\b(?:cristal\\w*|copii|carte|baz[ae]|lipire|polistiren\\w*|reglabil\\w*|rotativ\\w*|plastic|silicon\\w*|prindere)\\b",
+   "role": "jump_ring",
+   "note": "class N23m (beads 23m, machine-translated titles): small metal rings with a wire size («10x0.7mm») or sold by 50 or more («6mm. 200 buc.»), or double/split rings"
+  },
+  {
+   "re": "\\bde\\s+conectare\\b|\\bconnecting\\s+element\\b",
+   "unless": "^(?:inel\\w*|zale|za)\\b",
+   "role": "connector",
+   "note": "class N23m (beads 23m, machine-translated titles): «Element metalic de conectare 15x10mm»"
+  },
+  {
+   "re": "^(?:saib[ae]\\w*|separator\\w*)\\b",
+   "unless": "\\bcercei\\b",
+   "role": "bead",
+   "note": "class N23m (beads 23m, machine-translated titles): rondelle and spacer beads («șaibă ... cu cristale», «Separator metalic 6-3,5 mm»), as «distantier»"
+  },
+  {
+   "re": "^dop\\w*\\b[^,]{0,30}?\\b(?:(?:de|pt\\.?|pentru)\\s*)?(?:cercei|ace\\s+brosa)\\b",
+   "role": "finding",
+   "note": "class N23m (beads 23m, machine-translated titles): an earring back («Dop de cercei»), as «opritor»; 24m: «Dop silicon pt. cercei»"
+  },
+  {
+   "re": "^(?:set\\s+de\\s+|placa\\s+)?(?:instrument\\w*|sablon\\w*|pieptene|dispozitiv|ac)\\b.*\\bquilling\\b",
+   "role": "tool",
+   "note": "class N23m (beads 23m, machine-translated titles): quilling tools"
+  },
+  {
+   "re": "^autocolant\\w*\\b",
+   "role": "sticker",
+   "note": "class N23m (beads 23m): stickers; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^creang\\w*\\b.*\\b(?:craciun|brad)\\b",
+   "role": "christmas_decor",
+   "note": "class N23m: Christmas branches; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^creang\\w*\\b",
+   "role": "decor_branch",
+   "note": "class N23m: decorative branches; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^ghirland\\w*\\b",
+   "role": "garland",
+   "note": "class N23m: garlands; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^betisoare\\b.*\\b(?:parfumat\\w*|palo\\s+santo|tamaie)\\b",
+   "role": "incense",
+   "note": "scented sticks (Palo Santo); K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^(?:conuri\\s+de\\s+pin|muschi|rafie|betisoare)\\b",
+   "role": "natural_decor",
+   "note": "class N23m: pine cones, moss, raffia, cinnamon sticks; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^iarba\\b",
+   "role": "decor_grass",
+   "note": "class N23m: decor grass; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^(?:stamin\\w*|stamen\\w*)\\b",
+   "role": "flower_stamen",
+   "note": "class N23m: flower stamens; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^pene\\b",
+   "role": "feather",
+   "note": "class N23m: feathers; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^hartie\\s+creponata\\b",
+   "role": "crepe_paper",
+   "note": "class N23m: crepe paper; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^buchet\\w*\\b",
+   "role": "artificial_flower",
+   "note": "class N23m: bouquets; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\bruj\\b"
+  },
+  {
+   "re": "^pompo[mn]\\w*\\b|^franjur\\w*",
+   "role": "trim",
+   "note": "class N23m (beads 23m, machine-translated titles): textile pompoms and fringes"
+  },
+  {
+   "re": "\\bsatin\\w*\\b(?=.*\\b(?:roz|trandafir\\w*)\\b)|\\b(?:roz|trandafir\\w*)\\b(?=.*\\bsatin\\w*\\b)",
+   "role": "trim",
+   "note": "class N23m (beads 23m, machine-translated titles): satin ribbon roses («Roz satinat bordo ~25mm»)"
+  },
+  {
+   "re": "^(?=.*(?:\\bsi?r(?:ag)?\\b|\\bsferi\\w*|\\bfatetat\\w*|\\brondel\\w*|\\bheishi\\b|\\borifici\\w*|\\bgaur\\w*|\\bnug+ets?\\b|\\btubular\\w*|\\bbiconic\\w*|^[^0-9]*\\d+(?:[.,]\\d+)?(?:\\s*~\\s*\\d+(?:[.,]\\d+)?)?\\s*mm\\b(?!\\s*x)))(?:[a-z]+\\s+){0,2}?(?:hematit\\w*|agat\\w*|jad\\w*|cuart\\w*|quartz|sidef|jasp\\w*|jasper|ochi\\s+de\\s+(?:pisica|tigru|soim|bou|taur|vultur)|ametist\\w*|amethyst|onix|onyx|aventurin\\w*|turcoaz\\w*|lava|regalit\\w*|obsidian\\w*|malachit\\w*|howlit\\w*|carneol\\w*|coral\\w*|rodonit\\w*|opal\\w*|citrin\\w*|apatit\\w*|prehnit\\w*|fluorit\\w*|angelit\\w*|granat\\w*|lapis\\w*|amazonit\\w*|sodalit\\w*|bronzit\\w*|larvikit\\w*|labradorit\\w*|calcedon\\w*|chalcedon\\w*|serpentin\\w*|spinel\\w*|calsilica|crisopraz\\w*|chrysopras\\w*|turmalin\\w*|azurit\\w*|lepidolit\\w*|mookait\\w*|pirit\\w*|rodocrosit\\w*|zoizit\\w*|tanzanit\\w*|larimar|topaz\\w*|aqua?marin\\w*|sugilit\\w*|peridot\\w*|bloodstone|unakit\\w*|kunzit\\w*|kyanit\\w*|cianit\\w*|morganit\\w*|piatra\\s+(?:lunii|soarelui)|iolit\\w*|dragon\\s+blood|crisocol\\w*|chrysocol\\w*|charoit\\w*|dumortierit\\w*|aragonit\\w*|rubin\\w*|safir\\w*|zircon\\w*|chihlimbar|kambaba|picasso|compozit\\w*)\\b",
+   "unless": "\\b(?:pandantiv\\w*|pandant|cabochon\\w*|caboson\\w*|fara\\s+(?:gaur\\w*|orificiu\\w*)|inel\\w*|bratar\\w*|colier\\w*|cercei|cercel|piramid\\w*|bros[ae]|lantisor\\w*)\\b",
+   "role": "bead",
+   "note": "class N24w (beads 24m): a stone name alone is weak: with a strand («-sir 94 buc», «sirag»), a cut («fatetat», «sferic», «rondele», «heishi»), a hole or ONE bead size («8mm 1 buc») it is a bead"
+  },
+  {
+   "re": "\\bslide\\b(?=.*\\borificiu)",
+   "role": "bead",
+   "note": "class N24w (beads 24m): a slide with a hole for flat cord («SLIDE, 17x13mm, orificiu 11x3mm»)"
+  },
+  {
+   "re": "^satin\\b(?=.*\\b(?:rola|\\d+\\s*(?:m|metri)\\b))",
+   "role": "trim",
+   "note": "class N24w (beads 24m): satin ribbon on a roll («Satin verde-lime, 16 mm-rola 22 metri»)"
+  },
+  {
+   "re": "\\b(?:pt\\.?|pentru)\\s*cabochon\\b|\\bbaz[ae]\\s+cabochon\\b|\\bplatou\\s+(?:de\\s+)?\\d|^platou\\b|^ac\\s+(?:prind\\w*\\s+)?(?:pt\\.?|pentru)\\s*brosa\\b|^rhinestone\\b",
+   "role": "jewelry_blank",
+   "note": "class N24w (beads 24m): blanks for a cabochon or with a glue pad («pt. cabochon 16mm», «platou 8mm»), brooch pins, rhinestones (as the bead veto)"
+  },
+  {
+   "re": "^inel\\w*\\b.*\\b(?:reglabil|ajustabil)\\w*",
+   "role": "finished_jewelry",
+   "note": "class N24w (beads 24m): an adjustable finger ring"
+  },
+  {
+   "re": "^rozar\\w*|^set\\b.*\\blantisor\\w*\\b.*\\bcercei\\b",
+   "role": "finished_jewelry",
+   "note": "class N24w (beads 24m): a rosary; a set of necklace and earrings"
+  },
+  {
+   "re": "^cap(?:at|ete)\\w*\\s+(?:de\\s+|pt\\.?\\s*|pentru\\s+)?prindere\\s+(?:snur\\w*|panglic\\w*|ata|piele)",
+   "role": "cord_end",
+   "note": "class N24w (beads 24m): «Capat prindere snur/panglica»"
+  },
+  {
+   "re": "^ace\\s+cu\\s+(?:bumb|bobita)\\b",
+   "role": "headpin",
+   "note": "class N24w (beads 24m): «Ace cu bumb» (head pins)"
+  },
+  {
+   "re": "^zala\\s+(?:pt\\.?|pentru)\\s*breloc\\b",
+   "role": "finding",
+   "note": "class N24w (beads 24m): a key-ring link, as «inel pentru chei»"
+  },
+  {
+   "re": "^(?:trotite|torite)\\s+cercei\\b",
+   "role": "earring_hook",
+   "note": "class N24w (beads 24m): misspelt «tortite cercei»"
+  },
+  {
+   "re": "^nasturi?\\b|^nasture\\w*",
+   "role": "button",
+   "note": "class N24w (beads 24m): buttons"
+  },
+  {
+   "re": "^fir\\s+lurex\\b.*\\d\\s*mm\\b",
+   "role": "cord",
+   "note": "class N24w (beads 24m): a lurex strand with a diameter («Fir lurex auriu, 0.8mm 1 m»)"
+  },
+  {
+   "re": "^carton\\s+(?:martisor|bratara)\\b",
+   "role": "packaging",
+   "note": "class N24w (beads 24m): display cards for a mărțișor (as «Cartoane mărțișoare»)"
+  },
+  {
+   "re": "^felicitar\\w*",
+   "role": "greeting_card",
+   "note": "class N24w (beads 24m): greeting cards; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\blemn\\b"
+  },
+  {
+   "re": "^craciunit\\w*|^(?:ornament|onament)\\b.*\\b(?:craciun|brad)\\b",
+   "role": "christmas_decor",
+   "note": "class N24w (beads 24m): Christmas decor; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope",
+   "unless": "\\blemn\\b"
+  },
+  {
+   "re": "^(?:mix\\s+de\\s+)?figur(?:in[ae]|ine|a)\\b|^(?:ochi|genele)\\s+mobil\\w*|^trandafir\\w*\\s+(?:de|din)\\s+(?:hartie|paper|papieri|spuma)\\b|\\b(?:din|de)\\s+(?:lemn|pasla|fetru|polistiren\\w*|polystyrene|spuma)\\b|\\blemn\\b|^polistiren\\w*|\\btextil\\w*(?:\\s+\\w+)?\\s+moale\\b|^pasla\\s+(?!.*\\b(?:lana|wool|a4)\\b)",
+   "unless": "\\b(?:lingur\\w*|mixer\\w*|amestecat|garda|indicator|panou|matura|bere|expoz\\w*|suport\\w*|cuti\\w*|metal\\w*|otel)\\b|\\bpentru\\s+(?:cercei|bijuterii|coliere|bratari|pandantiv\\w*)\\b",
+   "role": "craft_shape",
+   "note": "class N23m (beads 23m, machine-translated titles): decorative figures and shapes of wood, felt, foam, polystyrene or soft textile (as «figurin», «forme din lemn»)"
+  }
+ ],
+ "veto": [
+  {
+   "role": "bead",
+   "re": "^baz[ae]\\s+(?:de\\s+|pentru\\s+)?inel",
+   "to": "jewelry_blank",
+   "note": "class N24m (beads 21m): a ring blank; its «interior» is a finger size, not a hole"
+  },
+  {
+   "role": "bead",
+   "re": "^inel\\b",
+   "to": "finished_jewelry",
+   "note": "class N24m (beads 21m): «Inel cu cristal …, interior 17mm» is a ring, not a bead"
+  },
+  {
+   "role": "bead",
+   "re": "\\b(?:hot[\\s-]?fix|rhinestone|cabo(?:ch|s)on\\w*|chaton\\w*|rivoli|fancy|navette|flat[\\s-]?back|pixie)\\b",
+   "unless": "\\bmargel\\w*|\\bspacer\\b|\\bperl\\w*",
+   "to": "jewelry_blank",
+   "note": "class N21m (beads 21m): a stone with no hole (flat-back, rivoli, chaton, fancy stone, cabochon) for a setting or glue, not a bead"
+  },
+  {
+   "role": "seed_bead",
+   "re": "\\belastic\\w*\\b",
+   "to": "elastic_cord",
+   "note": "class N8m (beads 19m): a maker category (Miyuki, TOHO) also holds its threads"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:ata|fir|snur)\\b|\\bthread\\b|\\bcord\\b|\\bnymo\\b|\\bone-g\\b",
+   "to": "cord",
+   "note": "class N8m"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:ace?\\b[^,]{0,25}\\b(?:cu cap|cu bucla|cu ochi|cu anou|conector)|headpin\\w*|eyepin\\w*)",
+   "to": "headpin"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:nasture\\w*|nasturi|butoane\\b)",
+   "to": "button"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inele?\\s+(?:deschis\\w*|duble?|de legatura(?! tip lant))|zale\\b|za\\b|jump ring\\w*|anou\\w*)",
+   "to": "jump_ring"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:terminati\\w*|capat\\w*\\s+(?:de\\s+|pentru\\s+)?snur|capete\\s+(?:de\\s+|pentru\\s+)?snur)",
+   "to": "cord_end"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:capac\\w*|capacel\\w*|calot\\w*)",
+   "to": "bead_cap"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inchizato\\w*|incuietoa\\w*|carabin\\w*|toggle\\w*)",
+   "to": "jewelry_clasp"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:colier\\w*|bratar[ai]\\w*|cercei|cercel|inel reglabil|set bijuterii|lantisor\\w*)",
+   "to": "finished_jewelry"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:baz[ae]\\b|rama\\b|montur\\w*|cabochon\\w*|caboson\\w*)",
+   "to": "jewelry_blank"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:conector\\w*|link\\w*|element(?:e)? de (?:legatura|conectare|fixare)|placuta conector|baz[ae] conector)",
+   "to": "connector",
+   "unless": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)",
+   "to": "pendant"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:figurin\\w*|form[ae]\\s+din\\s+lemn|ornament\\w*|eticheta\\w*|elemente? decorativ\\w*|accesorii decorative|chei decorative|oval decorativ)",
+   "to": "craft_shape",
+   "unless": "gaur\\w*|orifici\\w*|\\bhole\\b|^marge(?:le|a)\\b"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:ace?\\b[^,]{0,25}\\b(?:cu cap|cu bucla|cu ochi|cu anou|conector)|headpin\\w*|eyepin\\w*)",
+   "to": "headpin"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:nasture\\w*|nasturi|butoane\\b)",
+   "to": "button"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inele?\\s+(?:deschis\\w*|duble?|de legatura(?! tip lant))|zale\\b|za\\b|jump ring\\w*|anou\\w*)",
+   "to": "jump_ring"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:terminati\\w*|capat\\w*\\s+(?:de\\s+|pentru\\s+)?snur|capete\\s+(?:de\\s+|pentru\\s+)?snur)",
+   "to": "cord_end"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:capac\\w*|capacel\\w*|calot\\w*)",
+   "to": "bead_cap"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inchizato\\w*|incuietoa\\w*|carabin\\w*|toggle\\w*)",
+   "to": "jewelry_clasp"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:colier\\w*|bratar[ai]\\w*|cercei|cercel|inel reglabil|set bijuterii|lantisor\\w*)",
+   "to": "finished_jewelry"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:baz[ae]\\b|rama\\b|montur\\w*|cabochon\\w*|caboson\\w*)",
+   "to": "jewelry_blank"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:conector\\w*|link\\w*|element(?:e)? de (?:legatura|conectare|fixare)|placuta conector|baz[ae] conector)",
+   "to": "connector",
+   "unless": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)",
+   "to": "pendant"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:figurin\\w*|form[ae]\\s+din\\s+lemn|ornament\\w*|eticheta\\w*|elemente? decorativ\\w*|accesorii decorative|chei decorative|oval decorativ)",
+   "to": "craft_shape",
+   "unless": "gaur\\w*|orifici\\w*|\\bhole\\b|^marge(?:le|a)\\b"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:rivoli\\w*|chaton\\w*)",
+   "to": "jewelry_blank"
+  },
+  {
+   "role": "pendant",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:conector\\w*|link\\w*|element(?:e)? de (?:legatura|conectare|fixare)|placuta conector|baz[ae] conector)",
+   "to": "connector",
+   "unless": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)"
+  },
+  {
+   "role": "connector",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:ace?\\b[^,]{0,25}\\b(?:cu cap|cu bucla|cu ochi|cu anou|conector)|headpin\\w*|eyepin\\w*)",
+   "to": "headpin"
+  },
+  {
+   "role": "connector",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:pandantiv\\w*|charm\\w*|talisman\\w*|clopot\\w*|pendul\\w*|breloc\\w*|medalion\\w*|banut\\w*)",
+   "to": "pendant"
+  },
+  {
+   "role": "connector",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:baz[ae]\\b|rama\\b|montur\\w*|cabochon\\w*|caboson\\w*)",
+   "to": "jewelry_blank"
+  },
+  {
+   "role": "earring_hook",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:tij[ae]\\b|surub\\w*|cercei\\s+cu\\s+tija)",
+   "to": "stud_earring_post",
+   "unless": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:tortit\\w*)"
+  },
+  {
+   "role": "earring_hook",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:opritor\\w*|opritoa\\w*|dopuri?\\b)",
+   "to": "finding"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:prelungitor\\w*|extensi\\w*|lant\\w*)",
+   "to": "chain"
+  },
+  {
+   "role": "chain",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:colier\\w*|bratar[ai]\\w*|cercei|cercel|inel reglabil|set bijuterii|lantisor\\w*)",
+   "to": "finished_jewelry"
+  },
+  {
+   "role": "cord",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:ace?\\b)",
+   "to": "beading_needle"
+  },
+  {
+   "role": "cord",
+   "re": "^(fir|fire|lana)\\b|\\bfir de (lana|tricot|croset)|pentru tricotat|pentru crosetat|yarn\\b|chenille",
+   "to": "knitting_yarn",
+   "unless": "insirat|margele|perle|matase|nylon|bijuteri|piele|impletit|lurex",
+   "note": "class B17m: «Fir din piele naturala 2.5 mm» is a leather cord; class N23m: «Fir împletit lamé 1.5mm» is a braided cord"
+  },
+  {
+   "role": "cord",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,2}?(?:lana pentru impaslit|fetru\\w*|pasla\\w*|material netesut|par de\\b|panglic\\w*|galon\\w*|banda\\b|benzi\\b|ric rac|dantel\\w*|siret\\w*|confetti|fibra\\b|suvita\\b)",
+   "to": "trim"
+  },
+  {
+   "role": "cord",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:colier\\w*|bratar[ai]\\w*|cercei|cercel|inel reglabil|set bijuterii|lantisor\\w*)",
+   "to": "finished_jewelry"
+  },
+  {
+   "role": "cord",
+   "re": "\\bplat\\w*\\b|\\blatime\\b|\\bsuede\\b|\\b\\d+(?:[.,]\\d+)?\\s*[x×]\\s*\\d+(?:[.,]\\d+)?\\s*mm\\b",
+   "to": "flat_cord"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "\\bplat\\w*\\b|\\bbanda\\b",
+   "to": "flat_cord"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:tub\\w*|furtun\\w*)",
+   "to": "trim"
+  },
+  {
+   "role": "knitting_yarn",
+   "re": "macrame|paracord",
+   "to": "knitting_yarn"
+  },
+  {
+   "role": "beading_wire",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,0}?(?:colier\\w*|bratar[ai]\\w*|cercei|cercel|inel reglabil|set bijuterii|lantisor\\w*|pandantiv\\w*)",
+   "to": "finished_jewelry"
+  },
+  {
+   "role": "beading_wire",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:inele?\\b|zale\\b)",
+   "to": "jump_ring"
+  },
+  {
+   "role": "beading_wire",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:panglic\\w*|banda\\b|par de\\b)",
+   "to": "trim"
+  },
+  {
+   "role": "beading_wire",
+   "re": "french wire|\\bgimp\\b|pentru contur|spiralat",
+   "to": "finding"
+  },
+  {
+   "role": "knitting_needle",
+   "re": "croset|cârlig|carlig",
+   "to": "crochet_hook"
+  },
+  {
+   "role": "sewing_thread",
+   "re": "brodat|mulineu",
+   "to": "embroidery_thread"
+  },
+  {
+   "role": "knitting_needle",
+   "re": "ciucur|pom ?pom|marcator|numaratoare|geanta",
+   "to": "knitting_accessory",
+   "note": "tassel and pompom makers, stitch markers, row counters, bags: knitting accessories; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "\\bfranjur\\w*",
+   "to": "flat_cord",
+   "note": "class B22m (beads 22m): a fringe elastic is a band (principle M3)"
+  },
+  {
+   "role": "bead",
+   "re": "\\bfara gaur\\w*",
+   "to": "jewelry_blank",
+   "note": "class R17m (beads 17m, fresh crawl): chips «fara gaura, pentru aplicat» have no hole: a stone to glue or set"
+  },
+  {
+   "role": "tool",
+   "re": "\\bbig\\s+eye\\b|\\bpentru\\s+insirat\\b|^ac\\w*\\s+(?:de\\s+)?insirat",
+   "to": "beading_needle",
+   "note": "class R17m (beads 17m, fresh crawl): a stringing needle in a tools category"
+  },
+  {
+   "role": "tool",
+   "re": "^(?:pungi|punga|cutie|cutii)\\b",
+   "to": "packaging",
+   "note": "class R17m (beads 17m, fresh crawl): bags and boxes in a tools category"
+  },
+  {
+   "role": "tool",
+   "re": "^kit\\b",
+   "to": "craft_kit",
+   "note": "class R17m (beads 17m, fresh crawl): a starter kit in a tools category"
+  },
+  {
+   "role": "tool",
+   "re": "^fimo\\b.*\\b(?:matrit\\w*|textur\\w*|forme\\s+(?:de\\s+)?modelaj|cut+er\\w*|roller\\w*|unelte\\b|bureti\\s+abraziv\\w*|termometru\\b|masina\\s+(?:de\\s+)?intins|pensul\\w*|perforator\\w*)",
+   "to": "clay_tool",
+   "note": "class R17m: FIMO moulds, cutters, rollers (tools for clay work, not a beads tool); K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "role": "tool",
+   "re": "^fimo\\b.*(?:\\b(?:soft|effect|air|professional|kids|doll|leather|pasta|lut|nuanta|culori|\\d+\\s*g)\\b|^fimoair)",
+   "to": "modelling_clay",
+   "note": "class R17m (beads 17m, fresh crawl): modelling clay in a tools category (as the FIMO title rule); K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "role": "tool",
+   "re": "^fimo\\b",
+   "to": "clay_accessory",
+   "note": "class R17m: other FIMO products in a tools category; K1 (2026-12-03): the catch-all `other` is split into named catalogue roles (knowledge/roles.json); they are outside the craft scope"
+  },
+  {
+   "role": "finished_jewelry",
+   "re": "^pandantiv\\w*\\b(?!.*\\bcu\\s+lant\\b)",
+   "to": "pendant",
+   "note": "class R17m (beads 17m, fresh crawl): a pendant sold alone in a ready-to-wear category still goes on a cord"
+  },
+  {
+   "role": "pendant",
+   "re": "\\b(?:base?|baz[ae])\\b[^,]{0,40}?\\b(?:de\\s+montare|pentru\\s+(?:incrustare|instala\\w*|installation))\\b",
+   "to": "jewelry_blank",
+   "note": "class N23m (beads 23m, machine-translated titles): «Pendant ... base de montare 12mm»: a pendant blank with a setting"
+  },
+  {
+   "role": "trim",
+   "re": "\\bmetalic\\w*\\s+de\\s+conectare\\b",
+   "to": "connector",
+   "note": "class N23m (beads 23m, machine-translated titles): «Panglică metalică de conectare»: a metal connector, not a ribbon"
+  }
+ ],
+ "drop": "^$"
+}

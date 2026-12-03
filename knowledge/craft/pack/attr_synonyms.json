@@ -1,0 +1,456 @@
+{
+ "hole_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "gaura",
+   "orificiu",
+   "diametru gaura",
+   "diametru orificiu",
+   "orificii",
+   "dimensiune orificiu",
+   "dimensiune orificii"
+  ],
+  "roles": [
+   "bead",
+   "seed_bead",
+   "gemstone_bead",
+   "pendant",
+   "connector",
+   "bead_cap",
+   "jewelry_blank",
+   "finding",
+   "earring_hook"
+  ],
+  "re": [
+   "(?<![a-zăâîșț])(?:g[aă]ur\\w*|orifici\\w*|hole|perforati\\w*)\\s*(?:(?:mare|mic[aă]|larg[aă]|interioar[aă]|rotund[aă]|p[aă]trat[aă]|triunghiular[aă]|cristal\\w*|m[aă]rgele\\w*|m[aă]soar[aă]|este|are|prindere|bucl[aă] de prindere|(?:pentru\\s+)?zale\\w*)\\s*)?(?:de\\s*|:\\s*|=\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "^(?![\\s\\S]*g[aă]ur)[\\s\\S]*?(?<![a-zăâîșț])(?:diametr\\w*\\s+interior\\w*|interior\\w*)\\s*(?:de\\s*|:\\s*|=\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?<![a-zăâîșț0-9])g\\s*:\\s*(\\d+[.,]\\d+)(?:\\s*mm)?(?![.,]?\\d)(?!\\s*[x×])",
+   "(?<![a-zăâîșț0-9])g\\s*:\\s*(\\d+)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?<![a-zăâîșț])(?:g[aă]ur[aăi]?|g\\s*:)\\s*(?:de\\s*|:\\s*)?(\\d+(?:[.,]\\d+)?)\\s*m$"
+  ],
+  "to": "mm",
+  "port": "hole_mm",
+  "note": "only a single hole figure next to the word gaură / orificiu; \"orificiu 10 x 3 mm\" (a slot) and \"gaură 4–5 mm\" (a range) are not read; class N15m (beads 19m): «orificii», «orificiul masoara», «orificiu cristal», «diametrul interior» (beads only), «cca.»; class N11m: «semigaurite» is not «gaurite» and vetoes the hole; class B22m (beads 22m): a pendant / brooch blank's «gaură 2.5 mm» is the hole a cord goes through (only «gaură», never «interior»: a ring blank's interior is a finger size); a finding only with «gaură pentru fir» (the hole made for the thread, e.g. a wire guardian); «gaură de prindere 2,5 mm» (the hanging hole) on a blank; class B22m set 2: «gaura zale 2.5 mm» (the link loops); a finding's «gaură de prindere» (a bail); an earring hook's «gaură 1 mm» (its loop): each is the hole a cord or jump ring goes through; class R17m (beads 17m, fresh crawl): «g:0.8», «g: 1 mm» (g: = gaură, the shop's short form) is the hole; without «mm» only a decimal figure is read («g:0.» is not); class R17m-4 (beads 17m, fresh crawl): «interior X mm» is read as the hole only when the text names no «gaură» («Margele metal, interior 6 mm, gaura 1 mm»: the hole is 1 mm, not a conflict); class R17m-4 (beads 17m, fresh crawl): a title cut by the shop at «gaura 0.6 m» / «g: 1m» (the end of the text) is mm: the first letter of «mm» (a hole of metres is impossible); a cut figure with no letter («gaura 1», «g:0.») is not read",
+  "veto": [
+   {
+    "name": "half_drilled",
+    "re": "\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bg[aă]urit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jum[aă]tate\\b|\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)",
+    "basis": "physical: a half-drilled bead (for glue-on pins) has no through hole; no cord or wire passes; «perle cu un orificiu» = the maker type 5816 / 5818 (half-drilled, class N23m)"
+   },
+   {
+    "name": "no_hole",
+    "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
+    "basis": "physical: the page says there is no hole"
+   }
+  ],
+  "re_by_role": {
+   "jewelry_blank": [
+    "(?<![a-zăâîșț])g[aă]ur[aăi]?\\s*(?:(?:de\\s+)?prindere\\s*)?(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+   ],
+   "finding": [
+    "(?<![a-zăâîșț])g[aă]ur[aăi]?\\s+(?:pentru\\s+(?:fir|snur|ata|sarm[aă])|(?:de\\s+)?prindere)\\s*(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+   ],
+   "earring_hook": [
+    "(?<![a-zăâîșț])g[aă]ur[aăi]?\\s*(?:(?:de\\s+)?prindere\\s*)?(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+   ]
+  }
+ },
+ "hole_range": {
+  "type": "range",
+  "keys": [],
+  "roles": [
+   "bead",
+   "seed_bead",
+   "gemstone_bead",
+   "pendant",
+   "connector",
+   "bead_cap"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "port": "hole_mm",
+  "re": [
+   "(?:g[aă]ur\\w*|orifici\\w*|hole)\\s*(?:(?:mare|mic[aă]|larg[aă]|interioar[aă]|rotund[aă]|p[aă]trat[aă]|triunghiular[aă])\\s*)?(?:de\\s+la\\s*|de\\s*|:\\s*|=\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*(?:-|–|—|~|p[aâ]n[aă] la|la)\\s*(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+  ],
+  "note": "principle M2 (Alex, 2026-11-29): a hole written as a range «gaură 0,8–1,1 mm», «orificiu 1 ~ 2,5 mm» is kept as a range (lo, hi), never as one value; class B22m (beads 22m): «gaură de la 0,5 la 0,8 mm» is the same range; class R17m (beads 17m, fresh crawl): the title and the text give two DIFFERENT holes («gaura 0.6 mm» / «gaura 0.4mm»): both figures are kept as bounds with conflict: true (portmatch.build.map_attrs.conflict_bounds); hole_mm stays unknown and goes to the admin",
+  "from_conflict": "hole_mm"
+ },
+ "no_through_hole": {
+  "type": "bool",
+  "keys": [],
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "roles": [
+   "bead",
+   "seed_bead",
+   "gemstone_bead",
+   "pendant",
+   "connector",
+   "bead_cap",
+   "jewelry_blank"
+  ],
+  "enum": {
+   "da": [
+    "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*|\\bf[aă]r[aă] (?:g[aă]ur\\w*|orifici\\w*)\\b|\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)"
+   ]
+  },
+  "port": "no_through_hole",
+  "note": "class N10m (beads 19m): the page says the product has no hole a cord passes through (a Rivoli or fancy stone for a setting, a half-drilled pearl): the rule not_strung blocks a cord or a wire (physical); class N21m (beads 21m): on a loose stone (role jewelry_blank, not a setting) the stone type word itself (hotfix, rhinestone, cabochon, chaton, rivoli: flat-back or pointed-back stones made for settings or glue) says there is no hole",
+  "enum_by_role": {
+   "jewelry_blank": {
+    "da": [
+     "^(?!.*\\b(?:baz[aăe]|pt|pentru|montur\\w*|link|pandantiv\\w*|tortit\\w*|cercei|inel)\\b).*\\b(?:hot[\\s-]?fix|rhinestone|cabo(?:ch|s)on\\w*|chaton\\w*|rivoli|flat[\\s-]?back)\\b"
+    ]
+   }
+  }
+ },
+ "thickness_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "grosime",
+   "diametru"
+  ],
+  "roles": [
+   "cord"
+  ],
+  "re": [
+   "(?<!\\d\\s[-–]\\s)(?<!\\d[-–]\\s)(?<!\\d\\s[-–])(?<!\\d[-–])(?<!\\d)(?<!\\d[.,])(?<![x×])(?<![x×]\\s)(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?<![\\d.,x×])(\\d+(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*(?:aprox\\.?\\s*|~\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:m|metri)\\b"
+  ],
+  "to": "mm",
+  "port": "thickness_mm",
+  "note": "a lone mm figure of a round cord title, or «2 mm x 10 m» (thickness x roll length); flat cords (\"4 x 1 mm\") and several different figures are unknown; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is"
+ },
+ "diameter_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "grosime",
+   "diametru"
+  ],
+  "roles": [
+   "beading_wire",
+   "elastic_cord"
+  ],
+  "re": [
+   "(?<!\\d\\s[-–]\\s)(?<!\\d[-–]\\s)(?<!\\d\\s[-–])(?<!\\d[-–])(?<!\\d)(?<!\\d[.,])(?<![x×])(?<![x×]\\s)(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?<![\\d.,x×])(\\d+(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*(?:aprox\\.?\\s*|~\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:m|metri)\\b",
+   "(?<![\\d.,x×])\\d{2,3}\\s*[x×]\\s*([01](?:[.,]\\d+)?)\\s*mm\\b",
+   "(?<![\\d.,x×])([01][.,]\\d+)\\s*[x×]\\s*\\d{2,3}\\s*mm\\b"
+  ],
+  "to": "mm",
+  "port": "thickness_mm",
+  "note": "memory wire «115 x 0,6 mm» / «0,6 x 55 mm»: the figure under 2 mm is the wire, the 2-3 digit figure is the coil diameter; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is"
+ },
+ "headpin_d": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "grosime",
+   "diametru"
+  ],
+  "roles": [
+   "headpin"
+  ],
+  "re": [
+   "(?<![\\d.,x×])([0-2](?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d+)?\\s*mm\\b",
+   "grosime\\w*\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*mm\\b",
+   "(?<![\\d.,x×])\\d{2,3}\\s*[x×]\\s*([0-2][.,]\\d+)\\s*mm\\b",
+   "(?<![\\d.x×])(?<!\\d,)(0[.,]\\d{1,2})\\s*mm\\b(?!\\s*[x×\\d])"
+  ],
+  "to": "mm",
+  "port": "thickness_mm",
+  "note": "headpin \"0,6 x 50 mm\": the FIRST figure (under 3 mm) is the wire diameter, the second the length; or «lungime 4cm, grosime 0.6mm»; class N26m (beads 21m): «dimensiune totala ac: 40x0.8mm» = length x wire (the second figure, under 3 mm with a decimal); class B17m: a lone figure under 1 mm («0.7 mm», «,0.8mm») is the wire: lengths are in cm or 15+ mm, a head is 1.5+ mm; two different such figures = unknown"
+ },
+ "inner_diameter_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "diametru interior",
+   "orificiu interior"
+  ],
+  "roles": [
+   "crimp_end",
+   "jump_ring",
+   "cord_end"
+  ],
+  "re": [
+   "(?:diametr\\w* interior\\w*|interior\\w*|orifici\\w* interior\\w*)\\s*(?:de\\s*|:\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+  ],
+  "to": "mm",
+  "port": "inner_diameter_mm",
+  "note": "class N15m (beads 19m): «Orificiu interior de aprox. 0,6 mm»; class B22m (beads 22m): a crimp tube's «gaură 1.2 mm» is its inside diameter (re_by_role crimp_end; a cord end's «gaura» is its loop, not read); class B22m set 2: «gaura interioara de aproximativ 5,6 mm» (a jump ring); a cord end's «gaura pentru snur 2 mm» is its cord channel (the page names what the hole is for; a bare «gaura» or «gaura pt za» on a cord end stays unread); class R17m (beads 17m, fresh crawl): a cord end «pt piele de 2 mm» (made for a 2 mm cord) is read as its inside: that cord enters it; a range «pt fir de 1-1.5 mm» is not read",
+  "re_by_role": {
+   "crimp_end": [
+    "(?:diametr\\w* interior\\w*|interior\\w*|orifici\\w* interior\\w*)\\s*(?:de\\s*|:\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+    "(?<![a-zăâîșț])g[aă]ur[aăi]?\\s*(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+   ],
+   "cord_end": [
+    "(?:diametr\\w* interior\\w*|interior\\w*|orifici\\w* interior\\w*)\\s*(?:de\\s*|:\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+    "(?<![a-zăâîșț])g[aă]ur[aăi]?\\s+(?:pentru|pt\\.?)\\s+(?:snur\\w*|fir\\w*|at[aă]|panglic\\w*|piele)\\s*(?:de\\s*|:\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+    "(?<![a-zăâîșț])(?:pentru|pt\\.?)\\s+(?:snur\\w*|piele|panglic\\w*)\\s+(?:de\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d-])"
+   ]
+  }
+ },
+ "attach_id_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "dimensiune ochi",
+   "dimensiune ochiuri",
+   "ochi",
+   "ochiuri",
+   "inel de prindere"
+  ],
+  "roles": [
+   "jewelry_clasp"
+  ],
+  "re": [
+   "(?<![a-z])(?:ochi(?:ul|uri|urile)?|g[aă]ur[aăi]?|inel(?:ul)?\\s+de\\s+prindere|orifici\\w*(?:\\s+de\\s+prindere)?)\\s*(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
+  ],
+  "to": "mm",
+  "port": "attach_id_mm",
+  "note": "class N17m (beads 19m): the eye of a clasp («Dimensiune ochiuri: aprox. 2 mm»), never the clasp size; class B22m (beads 22m): on a clasp page «gaură 1,6 mm» is the eye (the ring a cord or jump ring goes through)"
+ },
+ "rec_needle": {
+  "type": "range",
+  "keys": [],
+  "roles": [
+   "knitting_yarn"
+  ],
+  "re": [
+   "(?:andrele|andrelele|ace de tricotat)\\D{0,20}?(\\d+(?:[.,]\\d+)?)\\s*(?:-|–|pana la)\\s*(\\d+(?:[.,]\\d+)?)\\s*mm"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "port": "rec_needle_mm_range"
+ },
+ "rec_needle1": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [],
+  "roles": [
+   "knitting_yarn"
+  ],
+  "re": [
+   "(?:andrele|andrelele|ace de tricotat)\\s*(?:de|cu|nr\\.?|numarul)?\\s*(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[-–])"
+  ],
+  "to": "mm",
+  "port": "rec_needle_mm_range"
+ },
+ "rec_hook": {
+  "type": "range",
+  "keys": [],
+  "roles": [
+   "knitting_yarn"
+  ],
+  "re": [
+   "(?:crosete|croset[aă]|crosetele)\\D{0,20}?(\\d+(?:[.,]\\d+)?)\\s*(?:-|–|pana la)\\s*(\\d+(?:[.,]\\d+)?)\\s*mm"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "port": "rec_hook_mm_range"
+ },
+ "rec_hook1": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [],
+  "roles": [
+   "knitting_yarn"
+  ],
+  "re": [
+   "(?:crosete|croset[aă]|crosetele)\\s*(?:de|cu|nr\\.?|numarul)?\\s*(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[-–])"
+  ],
+  "to": "mm",
+  "port": "rec_hook_mm_range"
+ },
+ "needle_size_nm": {
+  "type": "number",
+  "keys": [
+   "numar ac",
+   "marime ac"
+  ],
+  "roles": [
+   "sewing_machine_needle"
+  ],
+  "re": [
+   "\\b(?:nr\\.?|no\\.?|marimea|marime)\\s*(\\d{2,3})\\b",
+   "\\b(\\d{2,3})\\s*/\\s*\\d{1,2}\\b"
+  ],
+  "to": "Nm",
+  "port": "needle_size_nm"
+ },
+ "needle_system": {
+  "type": "enum",
+  "keys": [
+   "sistem"
+  ],
+  "roles": [
+   "sewing_machine_needle"
+  ],
+  "port": "needle_system",
+  "enum": {
+   "130/705h": [
+    "130\\s*/\\s*705"
+   ],
+   "134": [
+    "\\b134\\b"
+   ]
+  }
+ },
+ "thread_nm": {
+  "type": "number",
+  "keys": [
+   "grosime ata",
+   "nm"
+  ],
+  "roles": [
+   "sewing_thread"
+  ],
+  "re": [
+   "\\bnm\\s*(\\d{2,3})\\b",
+   "(\\d{2,3})\\s*nm\\b"
+  ],
+  "to": "Nm",
+  "port": "thread_weight_nm"
+ },
+ "areal_weight_gsm": {
+  "type": "number",
+  "keys": [
+   "gramaj"
+  ],
+  "roles": [
+   "fabric",
+   "interfacing"
+  ],
+  "re": [
+   "(\\d{2,3})\\s*(?:g\\s*/\\s*m2|g/mp|gsm|g/m²)"
+  ],
+  "to": "g/m2",
+  "port": "areal_weight_gsm"
+ },
+ "fabric_count": {
+  "type": "number",
+  "keys": [
+   "numar fire"
+  ],
+  "roles": [
+   "embroidery_fabric"
+  ],
+  "re": [
+   "(\\d{2,3})\\s*(?:fire|ct|count)"
+  ],
+  "to": "fire/10cm",
+  "port": "fabric_count_per_10cm"
+ },
+ "strands_used": {
+  "type": "number",
+  "keys": [
+   "fire"
+  ],
+  "roles": [
+   "embroidery_thread"
+  ],
+  "re": [
+   "(\\d)\\s*fire\\b"
+  ],
+  "to": "fire",
+  "port": "strands_used"
+ },
+ "zip_cm": {
+  "type": "number",
+  "keys": [
+   "lungime"
+  ],
+  "roles": [
+   "zipper"
+  ],
+  "re": [
+   "(?:lungime\\s*:?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*cm\\b"
+  ],
+  "to": "cm",
+  "port": "length_mm"
+ },
+ "fibre": {
+  "type": "enum",
+  "keys": [
+   "material",
+   "compozitie"
+  ],
+  "roles": [
+   "sewing_thread"
+  ],
+  "port": "material",
+  "enum": {
+   "bumbac": [
+    "\\bbumbac\\b",
+    "\\bcotton\\b"
+   ],
+   "poliester": [
+    "\\bpoliester\\b",
+    "\\bpolyester\\b"
+   ],
+   "in": [
+    "\\bin\\b(?!\\w)"
+   ]
+  }
+ },
+ "ring_wire_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "grosime sarma",
+   "grosime fir"
+  ],
+  "roles": [
+   "jump_ring"
+  ],
+  "re": [
+   "(?<![a-zăâîșț])grosime\\w*\\s*(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(?<![\\d.,])(\\d(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?<![\\d.,x×])(\\d(?:[.,]\\d+)?)\\s*mm\\s+grosime\\b"
+  ],
+  "to": "mm",
+  "port": "ring_wire_mm",
+  "note": "class R17m-4 (beads 17m, fresh crawl): the wire thickness of a jump ring («Zale 6 mm, 1 mm grosime», «grosime 0.8 mm»); only next to the word «grosime» and a one-digit figure («grosime 13 mm» on a 9 mm ring is a typo, not read)"
+ }
+}

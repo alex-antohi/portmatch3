@@ -1,0 +1,38 @@
+{
+ "id": "elastic_clasp",
+ "slot": "attach",
+ "kind": "range_fit",
+ "roles": [
+  "elastic_cord"
+ ],
+ "applies": {
+  "p": "sp.diameter_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.1,
+ "unit": "mm",
+ "quote": "sp.diameter_mm.q",
+ "tolerance": {
+  "minus": 0.1,
+  "plus": 0.1,
+  "source": "assumed"
+ },
+ "note": "class B22m set 2: the elastic through the eye of the buyer's clasp, the elastic twin of cord_clasp; block only when the elastic is thicker than the eye (physical; principle M4: no stretch allowance), warn inside the 0,1 mm margin of principle M5",
+ "x": {
+  "expr": "v - 0.1",
+  "vars": {
+   "v": "h.attach_id_mm"
+  }
+ },
+ "range": {
+  "min": "sp.diameter_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: elasticul de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm (cu joc).",
+  "tol_lo": "Atenție: elasticul de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
+  "below": "Nu se potrivește: elasticul de {min} mm este mai gros decât ochiul închizătorii tale de {v.v|fmt} mm."
+ },
+ "verified": false,
+ "evidence": "unverified"
+}

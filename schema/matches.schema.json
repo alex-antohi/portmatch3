@@ -1,0 +1,4 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Product x reference buyer matches (a computed view, build/views.py)", "type": "object", "required": ["format", "site", "buyers", "matches"],
+ "properties": {"format": {"const": 2}, "site": {"type": "string"}, "buyers": {"type": "object"},
+  "matches": {"type": "array", "items": {"type": "object", "required": ["product", "buyer", "verdict", "reason"],
+   "properties": {"product": {"type": "string"}, "buyer": {"type": "string"}, "verdict": {"enum": ["fits", "warn", "block", "unknown"]}, "reason": {"type": "string"}}}}}}

@@ -1,0 +1,44 @@
+{
+ "id": "bead_gap_wire",
+ "slot": "wire",
+ "kind": "table",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap"
+ ],
+ "basis": "practice",
+ "evidence": "pack_note",
+ "verified": false,
+ "applies": {
+  "all": [
+   {
+    "all": [
+     {
+      "p": "sp.hole_mm.mm",
+      "falsy": true
+     },
+     {
+      "p": "sp.hole_range",
+      "falsy": true
+     }
+    ]
+   },
+   {
+    "p": "h.wire_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "companion: the page does not state the value, the buyer gave theirs: unknown (never \"nu se potrivește\")",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: nu am găsit pe pagină diametrul găurii; verifică pe pagina produsului."
+  }
+ ]
+}

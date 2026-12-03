@@ -1,0 +1,74 @@
+{
+ "id": "cable_awg_mm_thick",
+ "slot": "awg",
+ "kind": "range_fit",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "applies": {
+  "all": [
+   {
+    "all": [
+     {
+      "p": "sp.awg",
+      "falsy": true
+     },
+     {
+      "p": "sp.conductor_mm",
+      "truthy": true
+     }
+    ]
+   },
+   {
+    "any": [
+     {
+      "p": "sp.conductor_mm",
+      "falsy": true
+     },
+     {
+      "p": "sp.conductor_mm.v",
+      "truthy": true
+     }
+    ]
+   }
+  ]
+ },
+ "basis": "physical",
+ "x": {
+  "path": "sp.conductor_mm.v",
+  "map": {
+   "0.644": 22,
+   "0.64": 22,
+   "0.65": 22,
+   "0.573": 23,
+   "0.57": 23,
+   "0.58": 23,
+   "0.511": 24,
+   "0.51": 24,
+   "0.405": 26,
+   "0.4": 26,
+   "0.41": 26
+  }
+ },
+ "range": {
+  "min": "h.plug_awg_min"
+ },
+ "unit": "AWG",
+ "quote": "sp.conductor_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "physical"
+ },
+ "note": "the cable conductor against the AWG range of the buyer's plugs: a smaller AWG number = thicker = does not enter (block). The diameter in mm is read as AWG only at the nominal table values (ASTM B258: 0,644 / 0,573 / 0,511 / 0,405 mm); any other diameter stays unknown",
+ "msgs": {
+  "ok": "Se potrivește: firul cablului ({x} AWG) intră în mufele tale (de la {min} AWG).",
+  "below": "Nu se potrivește: firul cablului are {x} AWG, mai gros decât acceptă mufele tale (cel mai gros {min} AWG)."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "awg_scale",
+ "evidence_url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+ "evidence_quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters."
+}

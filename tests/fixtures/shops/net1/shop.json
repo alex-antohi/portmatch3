@@ -1,0 +1,11 @@
+{
+ "domain": "reteatest.example.test",
+ "name": "Retea Test",
+ "origin": "https://reteatest.example.test",
+ "url_base": "https://reteatest.example.test/",
+ "currency": "RON",
+ "pack": "network",
+ "crawled": "2026-12-01",
+ "note": "Invented shop for tests; no real page was read.",
+ "allow_missing_img": false
+}

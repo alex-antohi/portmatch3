@@ -1,0 +1,39 @@
+{
+ "id": "clasp_cord",
+ "slot": "cord",
+ "kind": "range_fit",
+ "roles": [
+  "jewelry_clasp"
+ ],
+ "applies": {
+  "p": "sp.attach_id_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.5,
+ "unit": "mm",
+ "quote": "sp.attach_id_mm.q",
+ "from_pack_rule": 7,
+ "tolerance": {
+  "minus": 0.5,
+  "plus": 0.5,
+  "source": "assumed"
+ },
+ "note": "class N17m (beads 19m): the mirror of cord_clasp: the buyer's cord through the eye of the clasp; block only when the cord is thicker than the eye",
+ "x": {
+  "expr": "v + 0.5",
+  "vars": {
+   "v": "h.cord_mm"
+  }
+ },
+ "range": {
+  "max": "sp.attach_id_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm trece prin ochiul închizătorii de {max} mm (cu joc).",
+  "tol_hi": "Atenție: șnurul tău de {v.v|fmt} mm trece prin ochiul închizătorii de {max} mm, dar aproape fără joc (sub 0,5 mm); se poate bloca.",
+  "above": "Nu se potrivește: șnurul tău de {v.v|fmt} mm este mai gros decât ochiul închizătorii de {max} mm."
+ },
+ "verified": false,
+ "evidence": "unverified"
+}

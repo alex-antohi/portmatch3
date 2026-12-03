@@ -1,0 +1,83 @@
+[
+ [
+  "Mărgele",
+  [
+   "bead",
+   "seed_bead",
+   "gemstone_bead"
+  ]
+ ],
+ [
+  "Pandantive, conectori și baze",
+  [
+   "pendant",
+   "connector",
+   "bead_cap",
+   "jewelry_blank"
+  ]
+ ],
+ [
+  "Șnur, ață, elastic, sârmă și lanț",
+  [
+   "cord",
+   "flat_cord",
+   "elastic_cord",
+   "beading_wire",
+   "chain"
+  ]
+ ],
+ [
+  "Accesorii de montaj",
+  [
+   "headpin",
+   "jump_ring",
+   "crimp_end",
+   "cord_end",
+   "jewelry_clasp",
+   "earring_hook",
+   "stud_earring_post",
+   "finding"
+  ]
+ ],
+ [
+  "Unelte și ace",
+  [
+   "tool",
+   "beading_needle"
+  ]
+ ],
+ [
+  "Bijuterii gata făcute",
+  [
+   "finished_jewelry"
+  ]
+ ],
+ [
+  "Fire, ață de cusut și mercerie",
+  [
+   "knitting_yarn",
+   "knitting_needle",
+   "crochet_hook",
+   "sewing_thread",
+   "embroidery_thread",
+   "sewing_machine_needle",
+   "button",
+   "zipper",
+   "fabric",
+   "embroidery_fabric",
+   "interfacing",
+   "pattern"
+  ]
+ ],
+ [
+  "Alte materiale",
+  [
+   "trim",
+   "craft_shape",
+   "packaging",
+   "craft_kit",
+   "art_paint",
+   "canvas"
+  ]
+ ]
+]

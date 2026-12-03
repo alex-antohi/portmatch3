@@ -1,0 +1,162 @@
+{
+ "mode": "dict",
+ "keys": [
+  "domain",
+  "name_ro",
+  "generated",
+  "roles",
+  "types",
+  "ports",
+  "intents",
+  "blocked_sites",
+  "readable_sites",
+  "engine",
+  "type_roles",
+  "role_rules",
+  "attr_synonyms",
+  "search_aliases",
+  "gift_hints",
+  "open_questions",
+  "role_labels",
+  "slot_labels",
+  "groups",
+  "port_optional",
+  "infer_family_suffix",
+  "other_nouns",
+  "scope"
+ ],
+ "entries": {
+  "domain": {
+   "mode": "file"
+  },
+  "name_ro": {
+   "mode": "file"
+  },
+  "generated": {
+   "mode": "file"
+  },
+  "roles": {
+   "mode": "file"
+  },
+  "types": {
+   "mode": "file"
+  },
+  "ports": {
+   "mode": "file"
+  },
+  "intents": {
+   "mode": "file"
+  },
+  "blocked_sites": {
+   "mode": "file"
+  },
+  "readable_sites": {
+   "mode": "file"
+  },
+  "engine": {
+   "mode": "dict",
+   "keys": [
+    "version",
+    "main_slots",
+    "labels",
+    "sets",
+    "msgs",
+    "rules"
+   ],
+   "entries": {
+    "version": {
+     "mode": "file"
+    },
+    "main_slots": {
+     "mode": "file"
+    },
+    "labels": {
+     "mode": "file"
+    },
+    "sets": {
+     "mode": "file"
+    },
+    "msgs": {
+     "mode": "file"
+    },
+    "rules": {
+     "mode": "list",
+     "files": [
+      "0001_dev_u_fit.json",
+      "0002_dev_width.json",
+      "0003_dev_depth.json",
+      "0004_rack_u_fit.json",
+      "0005_rack_width.json",
+      "0006_rack_depth.json",
+      "0007_rack_usable_depth.json",
+      "0008_rack_load.json",
+      "0009_rack_mount.json",
+      "0010_cat_required.json",
+      "0011_cat_system.json",
+      "0012_shield.json",
+      "0013_conductor.json",
+      "0014_conductor_cable.json",
+      "0015_awg_range.json",
+      "0016_awg_one.json",
+      "0017_cable_awg_thick.json",
+      "0018_cable_awg_thin.json",
+      "0019_cable_awg_mm_thick.json",
+      "0020_cable_awg_mm_thin.json",
+      "0021_od_plug.json",
+      "0022_od_cable.json",
+      "0023_jacket_lszh.json",
+      "0024_pdu_outlet.json",
+      "0025_pdu_count.json",
+      "0026_cord_device_end.json",
+      "0027_cord_supply_end.json",
+      "0030_rack_depth_unknown.json",
+      "0031_rack_u_unknown.json",
+      "0032_rack_load_unknown.json",
+      "0033_dev_u_unknown.json",
+      "0034_dev_rack_depth_list.json",
+      "0035_rack_floor_for_wall.json"
+     ]
+    }
+   }
+  },
+  "type_roles": {
+   "mode": "file"
+  },
+  "role_rules": {
+   "mode": "file"
+  },
+  "attr_synonyms": {
+   "mode": "file"
+  },
+  "search_aliases": {
+   "mode": "file"
+  },
+  "gift_hints": {
+   "mode": "file"
+  },
+  "open_questions": {
+   "mode": "file"
+  },
+  "role_labels": {
+   "mode": "file"
+  },
+  "slot_labels": {
+   "mode": "file"
+  },
+  "groups": {
+   "mode": "file"
+  },
+  "port_optional": {
+   "mode": "file"
+  },
+  "infer_family_suffix": {
+   "mode": "file"
+  },
+  "other_nouns": {
+   "mode": "file"
+  },
+  "scope": {
+   "mode": "file"
+  }
+ }
+}

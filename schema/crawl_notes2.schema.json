@@ -1,0 +1,50 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "crawl_notes.json (format 2): the facts of one crawl run",
+ "type": "object",
+ "required": ["format", "shop", "crawl_id", "origin", "user_agent", "delay_s", "robots", "started_at", "finished_at", "seconds", "counts", "stop", "notes"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 2},
+  "shop": {"type": "string", "minLength": 1},
+  "crawl_id": {"type": "string", "minLength": 1},
+  "origin": {"type": "string"},
+  "user_agent": {"type": "string"},
+  "delay_s": {"type": "number", "minimum": 0},
+  "robots": {
+   "type": "object",
+   "required": ["status", "sha256", "text"],
+   "additionalProperties": false,
+   "properties": {
+    "status": {"type": ["integer", "string", "null"]},
+    "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "text": {"type": ["string", "null"]}
+   }
+  },
+  "started_at": {"type": "string"},
+  "finished_at": {"type": ["string", "null"]},
+  "seconds": {"type": "number", "minimum": 0},
+  "counts": {
+   "type": "object",
+   "required": ["requests", "pages_saved", "by_kind", "by_status"],
+   "additionalProperties": false,
+   "properties": {
+    "requests": {"type": "integer", "minimum": 0},
+    "pages_saved": {"type": "integer", "minimum": 0},
+    "by_kind": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "by_status": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+   }
+  },
+  "stop": {
+   "type": ["object", "null"],
+   "required": ["reason", "url", "at"],
+   "additionalProperties": false,
+   "properties": {
+    "reason": {"type": "string"},
+    "url": {"type": ["string", "null"]},
+    "at": {"type": "string"}
+   }
+  },
+  "notes": {"type": "array", "items": {"type": "string"}}
+ }
+}

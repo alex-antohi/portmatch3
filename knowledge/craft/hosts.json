@@ -1,0 +1,29 @@
+{
+ "market": "beads",
+ "note": "Reference buyers of the beads market for every held-out set (skills/learn-market: CHECKER.md step 1, SKILL.md B6). The buyer's side of the ports: the cord, wire or elastic the buyer has (its diameter), the hole of the beads the buyer has, the ring opening of the clasp, the strands through a crimp tube. Slot names are the site slots of the pack craft. A value is added or changed only with two sources in host_sources. A NEW buyer slot (a new port) must get a value here on at least one host, or no set can measure its rule. Product hosts carry a maker value; profile hosts carry a round value a buyer types (no product fact, said so in host_sources).",
+ "from": "written by the market agent on 2026-11-29 from web search results (retailer pages and size charts; no maker spec sheet was found for Beadalon or Stretch Magic)",
+ "slots_of_the_market": ["cord_mm", "wire_mm", "hole_mm", "attach_id_mm", "strand_mult"],
+ "slots_out_of_the_market": ["needle_mm", "hook_mm", "needle_size_nm", "needle_system", "fabric_class", "fabric_material", "button_mm", "zip_cm", "areal_weight_gsm", "fabric_count_per_10cm"],
+ "hosts": {
+  "Fir de mătase Griffin nr. 2": {"cord_mm": 0.45},
+  "Fir de mătase Griffin nr. 4": {"cord_mm": 0.6},
+  "Elastic Stretch Magic 0,7 mm": {"cord_mm": 0.7},
+  "Sârmă Beadalon 49 de fire 0,38 mm, un fir prin tub": {"wire_mm": 0.38, "strand_mult": 2},
+  "Mărgele Miyuki Delica 11/0": {"hole_mm": 0.8},
+  "Șnur cerat 1 mm": {"cord_mm": 1.0},
+  "Mărgele cu gaura de 2 mm": {"hole_mm": 2.0},
+  "Închizătoare cu inelul de 2 mm": {"attach_id_mm": 2.0},
+  "Sârmă 0,5 mm, două fire prin tub": {"wire_mm": 0.5, "strand_mult": 4}
+ },
+ "host_sources": {
+  "Fir de mătase Griffin nr. 2": ["https://www.ottofrei.com/products/griffin-white-silk-bead-cord-cards-sizes-0-16 (size 2 = 0.45 mm / 0.018 in)", "https://artbeads.com/griffin-silk-sizing (sizes 0-16 with millimetres)"],
+  "Fir de mătase Griffin nr. 4": ["https://www.ottofrei.com/products/griffin-white-silk-bead-cord-cards-sizes-0-16 (size 4 = 0.60 mm / 0.024 in)", "https://artbeads.com/griffin-silk-sizing (sizes 0-16 with millimetres)"],
+  "Elastic Stretch Magic 0,7 mm": ["https://www.beadaholique.com/products/stretch-magic-clear-stretchy-cord-7mm-028-inch-width-5-meters (.7mm / .028 in, round)", "https://www.desertcart.sg/products/6960631-elastic-beading-cord-clear-color-0-7mm-in-diameter-5 (0.7 mm diameter)"],
+  "Sârmă Beadalon 49 de fire 0,38 mm, un fir prin tub": ["https://staples.com/Beadalon-49-Strand-Bead-Stringing-Wire-Bright-015-In-0-38-Mm-30-Ft-Spool-JW10T-0/product_2246542 (.015 in = 0.38 mm)", "https://www.halsteadbead.com/jf19100 (.015 inch diameter, 49 strand)", "strand_mult 2 = one strand through the tube (Fire Mountain Gems crimp chart, pack rule crimp_strands)"],
+  "Mărgele Miyuki Delica 11/0": ["https://artbeads.com/blog/seed-bead-size-reference/ (Delica 11/0: 1.6 mm, hole 0.8 mm)", "https://potomacbeads.com/seed-beads/delica-beads/miyuki-size-11-0/78094.html (11/0 Delica, .8mm hole)", "exception seen: artbeads lists 0.7 mm for DB0001 metallic hematite; a case about a bead hole between 0.7 and 0.8 mm is not written on this host"],
+  "Șnur cerat 1 mm": ["profile: a value the buyer types (a 1 mm waxed cord); no product fact", "the same value is written on the products of both phase A shops («Rola snur cerat 1mm», margele.ro; «Șnur cerat 1 mm», emart.ro)"],
+  "Mărgele cu gaura de 2 mm": ["profile: a value the buyer types (the hole of the beads the buyer has); no product fact", "the most common hole written on emart.ro titles («gaură 2 mm»)"],
+  "Închizătoare cu inelul de 2 mm": ["profile: a value the buyer types (the opening of the clasp ring); no product fact", "pack rules cord_clasp and jump_ring read it"],
+  "Sârmă 0,5 mm, două fire prin tub": ["profile: a value the buyer types; no product fact", "strand_mult 4 = two strands through the tube (Fire Mountain Gems crimp chart, pack rule crimp_strands)"]
+ }
+}

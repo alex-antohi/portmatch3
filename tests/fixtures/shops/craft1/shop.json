@@ -1,0 +1,11 @@
+{
+ "domain": "perlute-mici.example.test",
+ "name": "Perlute Mici",
+ "origin": "https://perlute-mici.example.test",
+ "url_base": "https://perlute-mici.example.test/",
+ "currency": "RON",
+ "pack": "craft",
+ "crawled": "2026-12-01",
+ "note": "Invented shop for tests; no real page was read.",
+ "allow_missing_img": false
+}

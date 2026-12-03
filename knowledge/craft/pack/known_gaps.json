@@ -1,0 +1,163 @@
+[
+ {
+  "kind": "unfillable_port",
+  "intent": "craft.sew_garment",
+  "detail": "fabric.weight_class == pattern.weight_class -> ['fabric.weight_class']"
+ },
+ {
+  "kind": "missing_type",
+  "intent": "craft.cross_stitch",
+  "detail": "embroidery_needle"
+ },
+ {
+  "kind": "missing_type",
+  "intent": "craft.cross_stitch",
+  "detail": "hoop"
+ },
+ {
+  "kind": "phantom_port",
+  "edge": 20,
+  "node": "craft.fabric",
+  "port": "weight_class",
+  "meaning": "rule uses a port this type does not declare -> cannot be enforced from catalogue data"
+ },
+ {
+  "kind": "phantom_port",
+  "edge": 364,
+  "node": "craft.art_paint",
+  "port": "chemistry",
+  "meaning": "rule uses a port this type does not declare -> cannot be enforced from catalogue data"
+ },
+ {
+  "kind": "block_without_evidence",
+  "detail": "9 blocking rules have no shop page evidence (basis physical/standard/safety only): edges [0, 1, 2, 3, 5, 6, 7, 507, 508]"
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "gift_shopper",
+  "type": "data_gap",
+  "severity": "high",
+  "where": "#/i/craft.necklace",
+  "detail": "Toate piesele sunt materiale DIY (fir, șnur, clește). Un cumpărător care vrea un cadou nu are nicio piesă finită de cumpărat.",
+  "suggested_fix": "Adaugă produse finite de tip colier (material, lungime, cutie cadou) și păstrează intentul DIY separat."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "bad_quantity",
+  "severity": "high",
+  "where": "#/i/craft.sew_garment",
+  "detail": "Materialul apare ca 1 × (1 m) pentru toate combinațiile testate: tipar A (4 nasturi, 1100 mm), tipar C (8 nasturi, 1500 mm), tipar B (6 nasturi, 1400 mm). Cu 1 m nu iese o rochie. Coșul nu arată câți metri trebuie.",
+  "suggested_fix": "Calculează metrii din mărime (34–44) și lățimea rolei și afișează-i în coș. Adaugă câmp pentru mărime."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "missing_rule",
+  "severity": "high",
+  "where": "#/i/craft.sew_garment",
+  "detail": "Acul se alege doar după Nm (ață, gramaj). Nu se verifică tipul vârfului: materialul tricot (B, D) cere ac ballpoint, iar piele (D) cere ac pentru piele. Toate cele 4 opțiuni sunt 130/705H, 80, universal. Cumpărătorul cu tricot sare ochiuri.",
+  "suggested_fix": "Adaugă atribut 'tip vârf' pe ac (universal, ballpoint, piele) și regulă cu tipul de țesătură."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "missing_slot",
+  "severity": "med",
+  "where": "#/i/craft.sew_garment",
+  "detail": "Acul nu se leagă de mașina cumpărătorului. Pasul nu întreabă ce mașină are, deși 'Ace și bobine pentru mașina ta' o face. Sistemul de ac (130/705H) e presupus.",
+  "suggested_fix": "Întreabă 'ai deja mașina?' sau filtrează acele după sistemul mașinii, ca în intent-ul de ace."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "bug",
+  "severity": "med",
+  "where": "#/i/craft.sew_garment",
+  "detail": "Date contradictorii: Material textil D e 'tip de țesătură: tricot' și 'material: piele'. Material textil A are 'material: elastic' (nu e fibră). Ață D e 'piele'. Ață A e 'elastic'.",
+  "suggested_fix": "Curăță atributele: fibră reală (poliester, bumbac, elastan), tip de țesătură coerent."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "data_gap",
+  "severity": "med",
+  "where": "#/i/craft.sew_garment",
+  "detail": "Materialul nu are clasă de grosime (weight_class), deci regula 'clasă de grosime la material = la tipar' nu se poate verifica (unfillable_ports). Apare ca recomandare fără temei.",
+  "suggested_fix": "Calculează clasa din gramaj sau adaugă atributul pe material."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "missing_slot",
+  "severity": "high",
+  "where": "#/i/craft.cross_stitch",
+  "detail": "Acul de broderie și gherghef apar doar ca text ('nu sunt încă în catalog'). Căutarea 'gherghef' nu dă nimic, iar 'ac de broderie' dă doar tipuri de produs, fără niciun ac. Un cumpărător nu poate începe.",
+  "suggested_fix": "Adaugă slot ac de broderie (tapiserie) și gherghef, măcar opțional, cu produse în catalog."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "bad_quantity",
+  "severity": "med",
+  "where": "#/i/craft.cross_stitch",
+  "detail": "Ața apare ca 1 ghem pentru un singur fir ales. Nu există câmp pentru suprafață sau număr de culori, deci nu se poate face un goblen cu mai multe culori.",
+  "suggested_fix": "Adaugă câmpuri 'suprafață' și 'număr de culori', ca la tricotat."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "bug",
+  "severity": "med",
+  "where": "#/i/craft.cross_stitch",
+  "detail": "Fiecare ață afișează 'culoare: culoare'. Valoarea e un placeholder, nu culoarea reală.",
+  "suggested_fix": "Afișează culoarea reală din sursă sau ascunde câmpul."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "missing_rule",
+  "severity": "high",
+  "where": "#/i/craft.earrings",
+  "detail": "Nu există opțiune 'copil' și nicio notă de siguranță. Cercelul copilului trece prin același flux ca al adultului. Brățara are 'Pentru cine: copil' și notă despre mărgele sub 3 ani, dar cercei nu. Piesele mici (pin, mărgele) nu au avertisment.",
+  "suggested_fix": "Adaugă 'Pentru cine' ca la brățară, cu notă: mărgele mari, fără piese mici, cârlig fără nichel, adult pentru găurire."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "data_gap",
+  "severity": "high",
+  "where": "#/i/craft.earrings",
+  "detail": "Tortița (craft.earring_hook) are doar culoare, tip și pachet. Nu are material sau 'fără nichel', deci nu se pot filtra cârligele sigure pentru copil.",
+  "suggested_fix": "Adaugă atribut 'material' și 'fără nichel' pe tortițe, cu filtru pentru copil."
+ },
+ {
+  "kind": "tester_issue",
+  "persona": "maker_crafts — 30 ani, tricotat, imprimare 3D, croitorie, broderie, mărgele (brățară memory wire, cercei pentru copil)",
+  "type": "missing_slot",
+  "severity": "med",
+  "where": "#/i/craft.necklace",
+  "detail": "Sârma memory wire cere capete (crimp) și cleștișor de tăiat, dar nu apar nici în colier, nici în brățară. Cumpărătorul nu poate închide brățara.",
+  "suggested_fix": "Adaugă slot capete de sârmă și cleștișor pentru memory wire."
+ },
+ {
+  "kind": "note",
+  "detail": "Catalogul real (emart.ro) are 13.6k produse; parserul de titluri are precizie slabă pe size_mm (vezi teste/eval_parser.py) - repară parserul înainte de a lega regulile de dimensiuni."
+ },
+ {
+  "type": "data_gap",
+  "detail": "magazinul nu scrie sistemul acului de mașină (130/705 H) nici gramajul materialului: se cer cumpărătorului (host_slot.py L54)"
+ },
+ {
+  "type": "verification_gap",
+  "detail": "regulile fir–andrele, cursor–fermoar, ață–mașină au premisa verificată (valoarea e pe pagină), nu regula: scor cu verified_level=premise (L55)"
+ },
+ {
+  "type": "open",
+  "detail": "clearances (0.2 mm cord, 0.1 mm wire / elastic / headpin, 0.5 mm clasp) are ASSUMED: the pages state the relation, not a number."
+ },
+ {
+  "type": "open",
+  "detail": "sewing: the 140 g/m2 fabric cut-off and the thread weight (wt treated as Nm) are assumed; interfacing, embroidery count and pattern notions rules are unverified premises (warn only)."
+ }
+]

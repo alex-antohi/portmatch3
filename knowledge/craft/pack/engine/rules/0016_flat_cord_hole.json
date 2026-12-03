@@ -1,0 +1,23 @@
+{
+ "id": "flat_cord_hole",
+ "slot": "hole",
+ "kind": "table",
+ "roles": [
+  "flat_cord"
+ ],
+ "basis": "practice",
+ "evidence": "pack_note",
+ "verified": false,
+ "applies": {
+  "p": "h.hole_mm",
+  "truthy": true
+ },
+ "note": "principle M3 (open): prudent verdict unknown",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: șnurul plat are lățime și grosime; nu putem spune dacă trece printr-o gaură rotundă. Verifică pe pagina produsului."
+  }
+ ]
+}

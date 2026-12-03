@@ -1,0 +1,41 @@
+{
+ "id": "od_cable",
+ "slot": "cable_od",
+ "kind": "range_fit",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "applies": {
+  "p": "sp.outer_diameter_mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "mx - od",
+  "vars": {
+   "mx": "h.plug_max_od_mm",
+   "od": "sp.outer_diameter_mm"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "mm",
+ "quote": "sp.outer_diameter_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "page"
+ },
+ "note": "the cable jacket against the largest jacket the buyer's plugs take",
+ "msgs": {
+  "ok": "Se potrivește: cablul are {v.od|fmt} mm, mufele tale iau până la {v.mx|fmt} mm.",
+  "below": "Nu se potrivește: cablul are {v.od|fmt} mm, iar mufele tale iau maxim {v.mx|fmt} mm."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "plug_contacts",
+ "evidence_url": "https://l-com.com/resource/blog/all-contacts-are-not-created-equal",
+ "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables."
+}

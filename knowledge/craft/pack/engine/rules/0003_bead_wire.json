@@ -1,0 +1,50 @@
+{
+ "id": "bead_wire",
+ "slot": "wire",
+ "kind": "range_fit",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap",
+  "jewelry_blank",
+  "finding",
+  "earring_hook"
+ ],
+ "applies": {
+  "p": "sp.hole_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.1,
+ "unit": "mm",
+ "quote": "sp.hole_mm.q",
+ "from_pack_rule": 2,
+ "tolerance": {
+  "minus": 0.1,
+  "plus": 0.1,
+  "source": "assumed"
+ },
+ "note": "clearance band: block only when the thing cannot pass (physical), warn inside the assumed 0,1 mm margin; class B22m (beads 22m): also a blank or a finding whose page gives the hole a cord goes through (hole_mm re_by_role)",
+ "x": {
+  "expr": "v + 0.1",
+  "vars": {
+   "v": "h.wire_mm"
+  }
+ },
+ "range": {
+  "max": "sp.hole_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: sârma ta de {v.v|fmt} mm trece prin gaura de {max} mm (cu joc).",
+  "tol_hi": "Atenție: sârma ta de {v.v|fmt} mm trece prin gaura de {max} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
+  "above": "Nu se potrivește: sârma ta de {v.v|fmt} mm este mai groasă decât gaura de {max} mm."
+ },
+ "verified": true,
+ "evidence": "unverified",
+ "evidence_url": "https://toocutebeads.com/pages/jewelry-making-sizing-guide-beading-wire-chain-jump-rings-head-pins-eye-pins-too-cute-beads",
+ "evidence_quote": "Small holes (0.5–0.8mm): Common in freshwater pearls, fine gemstones, or 4mm stone beads; use 0.010–0.012 inches wire.",
+ "evidence_note": "Generic bead hole -> wire table (0.5-0.8 mm hole -> 0.25-0.30 mm wire; 0.8-1.2 -> 0.36-0.46; 1.2+ -> 0.51-0.61), clearance >=0.2 mm. Same page says 0.010 in wire is 'ideal for seed beads'. Not specific to seed beads' hole."
+}

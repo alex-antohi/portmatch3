@@ -1,0 +1,61 @@
+{
+ "id": "jacket_lszh",
+ "slot": "jacket",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "basis": "safety",
+ "applies": {
+  "all": [
+   {
+    "p": "h.need_lszh",
+    "eq": "yes"
+   },
+   {
+    "any": [
+     {
+      "p": "sp.jacket",
+      "falsy": true
+     },
+     {
+      "p": "sp.jacket.k",
+      "truthy": true
+     }
+    ]
+   }
+  ]
+ },
+ "note": "only when the buyer case demands LSZH (a fire rule of the building); a PVC jacket written on the page then does not meet it; no jacket on the page = unknown",
+ "cases": [
+  {
+   "when": {
+    "p": "sp.jacket.k",
+    "eq": "lszh"
+   },
+   "lvl": "fits",
+   "quote": "sp.jacket.q",
+   "msg": "Se potrivește: manta LSZH (fum redus, fără halogen), cum ți se cere."
+  },
+  {
+   "when": {
+    "p": "sp.jacket.k",
+    "eq": "pvc"
+   },
+   "lvl": "block",
+   "quote": "sp.jacket.q",
+   "msg": "Nu se potrivește: pagina scrie manta din PVC, iar la tine se cere LSZH (fum redus, fără halogen)."
+  },
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie dacă mantaua e LSZH."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "lszh",
+ "evidence_url": "https://en.wikipedia.org/wiki/Low_smoke_zero_halogen",
+ "evidence_quote": "cable considerably reduces the amount of toxic and corrosive gas emitted during combustion."
+}

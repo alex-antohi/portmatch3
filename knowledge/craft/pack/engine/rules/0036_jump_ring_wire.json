@@ -1,0 +1,38 @@
+{
+ "id": "jump_ring_wire",
+ "slot": "attach",
+ "kind": "range_fit",
+ "roles": [
+  "jump_ring"
+ ],
+ "applies": {
+  "p": "sp.ring_wire_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.1,
+ "unit": "mm",
+ "quote": "sp.ring_wire_mm.q",
+ "tolerance": {
+  "minus": 0.1,
+  "plus": 0.1,
+  "source": "assumed"
+ },
+ "note": "class R17m-4 (beads 17m, fresh crawl): the wire of the jump ring goes through the eye of the buyer's clasp: block only when the wire is thicker than the eye (physical), warn inside the 0,1 mm margin of principle M5 (the twin of elastic_clasp)",
+ "x": {
+  "expr": "v - 0.1",
+  "vars": {
+   "v": "h.attach_id_mm"
+  }
+ },
+ "range": {
+  "min": "sp.ring_wire_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: sârma inelului, de {min} mm, trece prin ochiul închizătorii tale de {v.v|fmt} mm (cu joc).",
+  "tol_lo": "Atenție: sârma inelului, de {min} mm, trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm).",
+  "below": "Nu se potrivește: sârma inelului, de {min} mm, este mai groasă decât ochiul închizătorii tale de {v.v|fmt} mm."
+ },
+ "verified": false,
+ "evidence": "unverified"
+}

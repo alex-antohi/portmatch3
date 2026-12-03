@@ -1,0 +1,46 @@
+{
+ "id": "dev_u_fit",
+ "slot": "rack_u",
+ "kind": "range_fit",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "pdu",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "applies": {
+  "p": "sp.height_u",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "free - u",
+  "vars": {
+   "free": "h.rack_free_u",
+   "u": "sp.height_u"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "U",
+ "quote": "sp.height_u.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "EIA-310 / IEC 60297: the height of rack equipment is counted in whole rack units (1U = 44,45 mm); a device needs as many free units as it has",
+ "msgs": {
+  "ok": "Se potrivește: ocupă {v.u|fmt} U, iar în rack ai {v.free|fmt} U libere.",
+  "below": "Nu se potrivește: ocupă {v.u|fmt} U, iar în rack ai doar {v.free|fmt} U libere."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "eia310_unit",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)"
+}

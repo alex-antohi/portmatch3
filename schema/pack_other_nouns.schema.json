@@ -1,0 +1,4 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "pack_other_nouns.schema.json",
+ "title": "Pack key other_nouns (knowledge/<market>/pack/other_nouns.json)",
+ "description": "Regex stems (matched case-insensitively on the diacritics-folded text) of nouns that name ANOTHER product in a description; portmatch/text/mention_scope.py joins them with '|'. A mention next to such a noun is not the product's own value (it goes to review). An empty list: no noun does this.",
+ "type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}

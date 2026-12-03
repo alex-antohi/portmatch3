@@ -1,0 +1,41 @@
+{
+ "market": "network",
+ "note": "Reference buyers of the network market (racks, cabling, rack power). The buyer's side of the ports: the rack the buyer has (width class, free units, depth as its sheet writes it), the equipment the buyer wants to mount (units, depth, width class, weight), the cable the buyer installs (category, shield, conductor, AWG, outer diameter), the plugs the buyer has (conductor, AWG range, largest jacket), the plugs and inlets of the buyer's devices. Slot names are the buyer slots of the pack network (h.<slot> in knowledge/network/pack/engine/rules). A value is added or changed only with two sources in host_sources. Profile hosts carry a round value a buyer types (no product fact, said so in host_sources); product hosts carry a value read on a product page.",
+ "from": "written by the market agent on 2026-12-02 from cribo.ro product pages (GET only) and public reference pages (Wikipedia: 19-inch rack, Category 6 cable, American wire gauge, IEC 60320, Schuko)",
+ "slots_of_the_market": ["rack_width_in", "rack_free_u", "rack_depth_mm", "device_width_in", "device_height_u", "device_depth_mm", "equipment_kg", "rack_mount_need", "required_cat", "system_cat", "system_shield", "cable_conductor", "cable_awg", "cable_od_mm", "need_lszh", "plug_conductor", "plug_awg_min", "plug_awg_max", "plug_max_od_mm", "cord_plug", "devices_count", "device_inlet", "pdu_outlet"],
+ "slots_out_of_the_market": [],
+ "hosts": {
+  "Rack 19″ 42U, adâncime 800 mm, 30 U libere": {"rack_width_in": "19", "rack_free_u": 30, "rack_depth_mm": 800},
+  "Rack de perete 19″ 9U, adâncime 450 mm, 4 U libere": {"rack_width_in": "19", "rack_free_u": 4, "rack_depth_mm": 450},
+  "Rack de perete 10″, 6 U libere, adâncime 300 mm": {"rack_width_in": "10", "rack_free_u": 6, "rack_depth_mm": 300},
+  "Aparat 19″ de 2U, adâncime 450 mm, 20 kg (caut un rack)": {"device_width_in": "19", "device_height_u": 2, "device_depth_mm": 450, "equipment_kg": 20},
+  "Echipamente 19″ de 30U, adâncime 600 mm, 300 kg, rack de podea": {"device_width_in": "19", "device_height_u": 30, "device_depth_mm": 600, "equipment_kg": 300, "rack_mount_need": "podea"},
+  "Instalare Cat6 UTP, cablu cu fir solid 23 AWG, Ø 6 mm": {"system_cat": "cat6", "system_shield": "utp", "cable_conductor": "solid", "cable_awg": 23, "cable_od_mm": 6.0},
+  "Instalare Cat6A ecranată (cerută Cat6A), fir solid 23 AWG, Ø 7,5 mm": {"required_cat": "cat6a", "system_shield": "ecranat", "cable_conductor": "solid", "cable_awg": 23, "cable_od_mm": 7.5},
+  "Cablu FTP Cat5e cu fir solid 0,51 mm (24 AWG)": {"system_cat": "cat5e", "system_shield": "ecranat", "cable_conductor": "solid", "cable_awg": 24},
+  "Patch cord făcut din cablu Cat5e UTP litat 26 AWG": {"system_cat": "cat5e", "system_shield": "utp", "cable_conductor": "litat", "cable_awg": 26},
+  "Clădire care cere cablu LSZH, Cat6": {"need_lszh": "yes", "system_cat": "cat6"},
+  "Am mufe pentru fir 23-24 AWG, solid sau litat, cablu până la Ø 7 mm (caut cablu)": {"plug_conductor": "both", "plug_awg_min": 23, "plug_awg_max": 24, "plug_max_od_mm": 7.0},
+  "PDU în rack 19″ pentru 8 aparate cu cablu C13-C14": {"rack_width_in": "19", "rack_free_u": 2, "cord_plug": "c14", "devices_count": 8},
+  "PDU pentru 6 aparate cu ștecher Schuko CEE 7/7, rack 19″ cu 1 U liber": {"rack_width_in": "19", "rack_free_u": 1, "cord_plug": "cee77", "devices_count": 6},
+  "Server cu intrare C14, PDU cu prize C13 (caut cablu de alimentare)": {"device_inlet": "c14", "pdu_outlet": "c13"},
+  "Server cu intrare C20, priză Schuko (caut cablu de alimentare)": {"device_inlet": "c20", "pdu_outlet": "schuko"}
+ },
+ "host_sources": {
+  "Rack 19″ 42U, adâncime 800 mm, 30 U libere": ["https://www.cribo.ro/produs/dulap-rack-19-42u-600x800-lk-fs42u608/ (product: «Număr unități: 42U», «Dimensiuni exterioare (l × a): 600 × 800 mm», «adâncime de 80 cm»)", "profile: 30 U free is a round value a buyer types (12 U already used); https://en.wikipedia.org/wiki/19-inch_rack (1U = 44,45 mm)"],
+  "Rack de perete 19″ 9U, adâncime 450 mm, 4 U libere": ["https://www.cribo.ro/produs/dulap-rack-19-9u-600x450-l-wm9u6045/ (product: «Număr unități: 9U», «Dimensiuni exterioare (l × a): 600 × 450 mm», «adâncime exterioară de numai 45 cm»)", "profile: 4 U free is a round value a buyer types"],
+  "Rack de perete 10″, 6 U libere, adâncime 300 mm": ["https://en.wikipedia.org/wiki/19-inch_rack («a narrower 10-inch format with the same unit height as a standard 19-inch rack»)", "profile: a small 10″ wall rack; 6 U and 300 mm are round values a buyer types (no product fact)"],
+  "Aparat 19″ de 2U, adâncime 450 mm, 20 kg (caut un rack)": ["profile: a 2U rack server or NAS, round values a buyer types (no product fact)", "https://en.wikipedia.org/wiki/19-inch_rack (height in multiples of 1,75 in / 44,45 mm; «no standard for the depth of equipment»)"],
+  "Echipamente 19″ de 30U, adâncime 600 mm, 300 kg, rack de podea": ["profile: a server room fit-out, round values a buyer types (no product fact)", "https://www.cribo.ro/produs/dulap-rack-19-42u-600x800-lk-fs42u608/ (a floor cabinet rated «Sarcină statică 850 kg»: the scale of the values)"],
+  "Instalare Cat6 UTP, cablu cu fir solid 23 AWG, Ø 6 mm": ["https://en.wikipedia.org/wiki/Category_6_cable («The diameter of the wires in Cat 6 cables ranges from 22 to 26 AWG.»)", "https://en.wikipedia.org/wiki/American_wire_gauge (23 AWG = 0,573 mm); profile: 6 mm outer diameter is a round value a buyer types"],
+  "Instalare Cat6A ecranată (cerută Cat6A), fir solid 23 AWG, Ø 7,5 mm": ["https://en.wikipedia.org/wiki/Category_6_cable (Cat 6A: 10GBASE-T to 100 m; Cat 6: 55 m: why a case demands Cat6A)", "https://www.cribo.ro/produs/mufa-conector-rj45-cat6a-ecranata-compatibilitate-m-f6-auto/ («fire groase 23AWG» for Cat6A); profile: 7,5 mm is a round value a buyer types"],
+  "Cablu FTP Cat5e cu fir solid 0,51 mm (24 AWG)": ["https://www.cribo.ro/produs/cablu-ftp-ecranat-cat5e-l-ftp-5e/ (product: «Categorie: Cat5e», «Ecranat (FTP/STP)», «fir solid 0.51mm»)", "https://en.wikipedia.org/wiki/American_wire_gauge (24 AWG = 0,511 mm)"],
+  "Patch cord făcut din cablu Cat5e UTP litat 26 AWG": ["https://www.cribo.ro/produs/cablu-utp-patch-cord-cat-5e-pc-u5-0-5/ (product: «Categorie: Cat5e», «Neecranat (UTP)», «Cupru 100% litat»)", "https://en.wikipedia.org/wiki/Category_6_cable (22 to 26 AWG); profile: 26 AWG for a stranded patch cable is a value a buyer types"],
+  "Clădire care cere cablu LSZH, Cat6": ["https://en.wikipedia.org/wiki/Low_smoke_zero_halogen (used where smoke and toxic gas matter)", "profile: the building rule is the buyer's premise (no product fact)"],
+  "Am mufe pentru fir 23-24 AWG, solid sau litat, cablu până la Ø 7 mm (caut cablu)": ["https://www.cribo.ro/produs/mufa-conector-rj45-cat6a-ecranata-compatibilitate-m-f6-auto/ (product: «Fire de 23AWG sau 24AWG, solide ori litate»)", "profile: 7 mm maximum jacket is a round value a buyer types (the cribo page writes no maximum)"],
+  "PDU în rack 19″ pentru 8 aparate cu cablu C13-C14": ["https://en.wikipedia.org/wiki/IEC_60320 («The C13 connector and C14 inlet are also commonly found on servers, routers, and switches.»)", "profile: 8 devices and 2 U free are round values a buyer types"],
+  "PDU pentru 6 aparate cu ștecher Schuko CEE 7/7, rack 19″ cu 1 U liber": ["https://en.wikipedia.org/wiki/Schuko (CEE 7/7 fits CEE 7/3 and CEE 7/5 sockets)", "https://www.cribo.ro/produs/bara-alimentare-profesionala-pdu-rack-19-l-ba-9al-s/ (a 1U PDU with «Prize: 9 x schuko»); profile: 6 devices is a round value"],
+  "Server cu intrare C14, PDU cu prize C13 (caut cablu de alimentare)": ["https://en.wikipedia.org/wiki/IEC_60320 (inlet sheet = connector sheet + 1: C14 inlet / C13 connector)", "profile: a buyer with a C13 PDU and a C14 server inlet"],
+  "Server cu intrare C20, priză Schuko (caut cablu de alimentare)": ["https://en.wikipedia.org/wiki/IEC_60320 (C19/C20: «Earthed, 16 A, polarized»)", "https://en.wikipedia.org/wiki/Schuko (CEE 7/3 sockets); profile: a buyer with a C20 server and a Schuko socket"]
+ }
+}

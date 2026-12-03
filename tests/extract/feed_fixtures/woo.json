@@ -1,0 +1,4 @@
+[{"id":7,"name":"Lamp &amp; Shade","permalink":"https://shop.example.test/product/lamp/","sku":"LMP","description":"<p>Power: 9 W</p>","short_description":"",
+"prices":{"price":"4500","regular_price":"5000","sale_price":"4500","currency_code":"RON","currency_minor_unit":2},"is_in_stock":true,
+"images":[{"src":"https://shop.example.test/l.jpg"}],"categories":[{"name":"Lighting"}],"brands":[{"name":"Acme"}],
+"attributes":[{"name":"Material","has_variations":false,"terms":[{"name":"Metal"}]},{"name":"Size","has_variations":true,"terms":[{"name":"S"},{"name":"L"}]}]}]

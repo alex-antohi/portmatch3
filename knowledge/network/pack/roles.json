@@ -1,0 +1,29 @@
+{
+ "component": [
+  "network.rack",
+  "network.rack_shelf",
+  "network.patch_panel",
+  "network.pdu",
+  "network.cable_manager",
+  "network.rack_accessory",
+  "network.rj45_plug",
+  "network.plug_boot",
+  "network.keystone",
+  "network.coupler",
+  "network.faceplate",
+  "network.telephone_part",
+  "network.rack_device",
+  "network.switch",
+  "network.pc_part",
+  "network.fiber_part"
+ ],
+ "consumable": [
+  "network.network_cable",
+  "network.patch_cord",
+  "network.power_cord",
+  "network.cable_install"
+ ],
+ "tool": [
+  "network.tool"
+ ]
+}

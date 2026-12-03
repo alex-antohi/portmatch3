@@ -1,0 +1,14 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "store/crawl/<shop>/<crawl id>/sitemap.json: the product candidate URLs the discovery of a crawl found, with their sitemap <lastmod> (a URL list, no page text). portmatch.extract.plan --saved reads it.",
+ "type": "object",
+ "required": ["format", "shop", "crawl_id", "complete", "products"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 1},
+  "shop": {"type": "string", "minLength": 1},
+  "crawl_id": {"type": "string", "minLength": 1},
+  "complete": {"type": "boolean", "description": "true when the discovery ran to its end (no stop, no cap, no limit)"},
+  "products": {"type": "object", "additionalProperties": {"type": ["string", "null"]}, "description": "{url: <lastmod> text or null}"}
+ }
+}

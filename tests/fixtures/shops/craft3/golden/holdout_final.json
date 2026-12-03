@@ -1,0 +1,62 @@
+{
+ "site": "craft3",
+ "kind": "holdout_final",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "Șnur de 0,8 mm": {
+   "cord_mm": 0.8
+  }
+ },
+ "host_sources": {
+  "Șnur de 0,8 mm": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Șnur de 0,8 mm",
+   "product": "https://atelier-matasa.example.test/margele-de-sticla-rotunde-4-mm-gaura-0-6-mm-100-buc",
+   "title": "Mărgele de sticlă rotunde 4 mm, gaura 0,6 mm, 100 buc",
+   "expect": [
+    "block"
+   ],
+   "why": "Gaura de 0,6 mm este mai mică decât șnurul de 0,8 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://atelier-matasa.example.test/margele-de-sticla-rotunde-4-mm-gaura-0-6-mm-100-buc",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Șnur de 0,8 mm",
+   "product": "https://atelier-matasa.example.test/margele-din-hematit-rotunde-8-mm-gaura-1-mm-sirag-40-cm",
+   "title": "Mărgele din hematit rotunde 8 mm, gaura 1 mm, șirag 40 cm",
+   "expect": [
+    "fits"
+   ],
+   "why": "Gaura de 1 mm primește șnurul de 0,8 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://atelier-matasa.example.test/margele-din-hematit-rotunde-8-mm-gaura-1-mm-sirag-40-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Șnur de 0,8 mm",
+   "product": "https://atelier-matasa.example.test/margele-de-sticla-fatetate-8-mm-gaura-2-mm-30-buc",
+   "title": "Mărgele de sticlă fațetate 8 mm, gaura 2 mm, 30 buc",
+   "expect": [
+    "fits"
+   ],
+   "why": "Gaura de 2 mm primește șnurul de 0,8 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://atelier-matasa.example.test/margele-de-sticla-fatetate-8-mm-gaura-2-mm-30-buc",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

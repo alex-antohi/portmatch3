@@ -1,0 +1,4 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Product x product groups", "type": "object", "required": ["format", "site", "pairs"],
+ "properties": {"format": {"const": 1}, "site": {"type": "string"},
+  "pairs": {"type": "array", "items": {"type": "object", "required": ["pair", "value", "a", "b", "combinations"],
+   "properties": {"pair": {"type": "string"}, "value": {"type": "string"}, "a": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "b": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "combinations": {"type": "integer", "minimum": 1}}}}}}

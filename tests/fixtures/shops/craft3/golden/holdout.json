@@ -1,0 +1,63 @@
+{
+ "site": "craft3",
+ "kind": "holdout",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "Șnur de 0,8 mm": {
+   "cord_mm": 0.8
+  }
+ },
+ "host_sources": {
+  "Șnur de 0,8 mm": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Șnur de 0,8 mm",
+   "product": "https://atelier-matasa.example.test/margele-din-ametist-fatetate-4-mm-gaura-0-5-mm-sirag-38-cm",
+   "title": "Mărgele din ametist fațetate 4 mm, gaura 0,5 mm, șirag 38 cm",
+   "expect": [
+    "block"
+   ],
+   "why": "Gaura de 0,5 mm este mai mică decât șnurul de 0,8 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://atelier-matasa.example.test/margele-din-ametist-fatetate-4-mm-gaura-0-5-mm-sirag-38-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Șnur de 0,8 mm",
+   "product": "https://atelier-matasa.example.test/margele-din-jad-verde-6-mm-gaura-0-8-mm-sirag-38-cm",
+   "title": "Mărgele din jad verde 6 mm, gaura 0,8 mm, șirag 38 cm",
+   "expect": [
+    "fits",
+    "warn"
+   ],
+   "why": "Gaura de 0,8 mm primește șnurul de 0,8 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://atelier-matasa.example.test/margele-din-jad-verde-6-mm-gaura-0-8-mm-sirag-38-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Șnur de 0,8 mm",
+   "product": "https://atelier-matasa.example.test/margele-de-sticla-rotunde-6-mm-gaura-1-mm-50-buc",
+   "title": "Mărgele de sticlă rotunde 6 mm, gaura 1 mm, 50 buc",
+   "expect": [
+    "fits"
+   ],
+   "why": "Gaura de 1 mm primește șnurul de 0,8 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://atelier-matasa.example.test/margele-de-sticla-rotunde-6-mm-gaura-1-mm-50-buc",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

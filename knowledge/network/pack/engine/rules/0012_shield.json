@@ -1,0 +1,111 @@
+{
+ "id": "shield",
+ "slot": "shield",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord",
+  "rj45_plug",
+  "keystone",
+  "coupler",
+  "patch_panel",
+  "faceplate"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.shield.k",
+    "truthy": true
+   },
+   {
+    "any": [
+     {
+      "p": "sp.shield",
+      "falsy": true
+     },
+     {
+      "p": "sp.shield.k",
+      "truthy": true
+     }
+    ]
+   }
+  ]
+ },
+ "basis": "standard",
+ "note": "a shielded system works as shielded only with shielded parts end to end; an unshielded part breaks the shield: warn (the link still works). A shielded part in an unshielded system: fits",
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.system_shield",
+      "eq": "ecranat"
+     },
+     {
+      "p": "sp.shield.k",
+      "eq": "utp"
+     }
+    ]
+   },
+   "lvl": "warn",
+   "quote": "sp.shield.q",
+   "msg": "Atenție: produsul este neecranat (UTP), iar instalația ta e ecranată: ecranul se întrerupe aici și nu mai protejează tot canalul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.system_shield",
+      "eq": "ecranat"
+     },
+     {
+      "p": "sp.shield.k",
+      "eq": "ecranat"
+     }
+    ]
+   },
+   "lvl": "fits",
+   "quote": "sp.shield.q",
+   "msg": "Se potrivește: ecranat, ca instalația ta."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.system_shield",
+      "eq": "utp"
+     },
+     {
+      "p": "sp.shield.k",
+      "eq": "utp"
+     }
+    ]
+   },
+   "lvl": "fits",
+   "quote": "sp.shield.q",
+   "msg": "Se potrivește: neecranat (UTP), ca instalația ta."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.system_shield",
+      "eq": "utp"
+     },
+     {
+      "p": "sp.shield.k",
+      "eq": "ecranat"
+     }
+    ]
+   },
+   "lvl": "fits",
+   "quote": "sp.shield.q",
+   "msg": "Se potrivește: e ecranat, iar instalația ta e UTP; merge, ecranul doar nu are la ce să se lege."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "shield_continuity",
+ "evidence_url": "https://open-exam-prep.com/study-guides/bicsi-inst2-copper/troubleshooting/shielding-ground-faults",
+ "evidence_quote": "Accidentally using a UTP patch cord on a shielded link immediately breaks the end-to-end shield continuity."
+}

@@ -1,0 +1,51 @@
+{
+ "id": "dev_depth",
+ "slot": "rack_depth",
+ "kind": "range_fit",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "pdu",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "applies": {
+  "p": "sp.device_depth_mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "rd - dd",
+  "vars": {
+   "rd": "h.rack_depth_mm",
+   "dd": "sp.device_depth_mm"
+  }
+ },
+ "range": {
+  "min": 1
+ },
+ "edge": {
+  "lo": 100
+ },
+ "edge_lvl": "warn",
+ "unit": "mm",
+ "quote": "sp.device_depth_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 100,
+  "source": "assumed"
+ },
+ "note": "the buyer gives the depth of the rack as its sheet writes it (outside depth). Deeper than that = it cannot fit (physical). Less than 100 mm to spare = a warning only: the rails, the door and the cables take part of it; the 100 mm is assumed (no source gives a number), so it never blocks. As deep as the outside depth = it does not fit either (2026-12-02): the outside depth includes the walls and the door (range min 1 mm).",
+ "msgs": {
+  "ok": "Se potrivește: are {v.dd|fmt} mm adâncime, iar rackul tău are {v.rd|fmt} mm.",
+  "edge_lo": "Atenție: are {v.dd|fmt} mm adâncime, iar rackul tău are {v.rd|fmt} mm (exterior): rămân sub 10 cm pentru șine, ușă și cabluri; verifică adâncimea utilă dintre șine.",
+  "below": "Nu se potrivește: are {v.dd|fmt} mm adâncime, cel puțin cât rackul tău ({v.rd|fmt} mm exterior); pereții și ușa ocupă și ei loc."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "rack_depth_vendor",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors"
+}

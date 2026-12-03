@@ -1,0 +1,83 @@
+{
+ "id": "cat_required",
+ "slot": "cat_req",
+ "kind": "range_fit",
+ "roles": [
+  "network_cable",
+  "patch_cord",
+  "rj45_plug",
+  "keystone",
+  "coupler",
+  "patch_panel",
+  "faceplate"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.category.k",
+    "truthy": true
+   },
+   {
+    "any": [
+     {
+      "p": "sp.category",
+      "falsy": true
+     },
+     {
+      "p": "sp.category.k",
+      "truthy": true
+     }
+    ]
+   }
+  ]
+ },
+ "basis": "standard",
+ "x": {
+  "expr": "p - need",
+  "vars": {
+   "p": {
+    "path": "sp.category.k",
+    "map": {
+     "cat5": 5,
+     "cat5e": 5.5,
+     "cat6": 6,
+     "cat6a": 6.5,
+     "cat7": 7,
+     "cat7a": 7.5,
+     "cat8": 8
+    }
+   },
+   "need": {
+    "path": "h.required_cat",
+    "map": {
+     "cat5": 5,
+     "cat5e": 5.5,
+     "cat6": 6,
+     "cat6a": 6.5,
+     "cat7": 7,
+     "cat7a": 7.5,
+     "cat8": 8
+    }
+   }
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "quote": "sp.category.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "TIA-568 / ISO 11801: a channel performs to its LOWEST category; when the buyer case DEMANDS a category, a lower part cannot meet it (block). A higher category is backward compatible",
+ "msgs": {
+  "ok": "Se potrivește: {sp.category.k|lab:cat} acoperă {h.required_cat|lab:cat}, cât cere instalația ta.",
+  "below": "Nu se potrivește: produsul este {sp.category.k|lab:cat}, iar instalația ta cere {h.required_cat|lab:cat}; un canal are categoria celei mai slabe piese."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "cat_channel",
+ "evidence_url": "https://en.wikipedia.org/wiki/Category_6_cable",
+ "evidence_quote": "If Cat-6–rated patch cables, jacks and connectors are not used with Cat 6 wiring, overall performance is degraded."
+}

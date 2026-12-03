@@ -1,0 +1,83 @@
+{
+ "id": "bead_wire_range",
+ "slot": "wire",
+ "kind": "table",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap"
+ ],
+ "basis": "physical",
+ "evidence": "decision",
+ "verified": false,
+ "principle": "M2",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.hole_range",
+    "truthy": true
+   },
+   {
+    "p": "sp.hole_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "h.wire_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "a range of holes: block above the largest (physical), warn inside the range, fits below the smallest; no clearance margin is added below the smallest hole; class R17m (beads 17m, fresh crawl): conflict bounds (two different page figures, not a range of pieces): block above the largest, unknown between, fits below the smallest",
+ "cases": [
+  {
+   "when": {
+    "p": "h.wire_mm",
+    "gt": {
+     "path": "sp.hole_range.hi"
+    }
+   },
+   "lvl": "block",
+   "quote": "sp.hole_range.q",
+   "msg": "Nu se potrivește: sârma ta de {h.wire_mm|fmt} mm este mai groasă decât cea mai mare gaură scrisă pe pagină ({sp.hole_range.hi|fmt} mm)."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.hole_range.conflict",
+      "truthy": true
+     },
+     {
+      "p": "h.wire_mm",
+      "gte": {
+       "path": "sp.hole_range.lo"
+      }
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "quote": "sp.hole_range.q",
+   "msg": "Nu știm: pagina scrie două găuri diferite ({sp.hole_range.lo|fmt} mm și {sp.hole_range.hi|fmt} mm); sârma tău de {h.wire_mm|fmt} mm trece doar prin cea mai mare. Verifică pe pagina produsului."
+  },
+  {
+   "when": {
+    "p": "h.wire_mm",
+    "gte": {
+     "path": "sp.hole_range.lo"
+    }
+   },
+   "lvl": "warn",
+   "quote": "sp.hole_range.q",
+   "msg": "Atenție: pagina scrie găuri între {sp.hole_range.lo|fmt} și {sp.hole_range.hi|fmt} mm; sârma ta de {h.wire_mm|fmt} mm trece doar prin bucățile cu gaura mai mare."
+  },
+  {
+   "when": true,
+   "lvl": "fits",
+   "quote": "sp.hole_range.q",
+   "msg": "Se potrivește: sârma ta de {h.wire_mm|fmt} mm este sub cea mai mică gaură scrisă pe pagină ({sp.hole_range.lo|fmt} mm)."
+  }
+ ]
+}

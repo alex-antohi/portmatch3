@@ -1,0 +1,24 @@
+{
+ "note": "beads, yarn, thread, buttons, zippers and fabric are finished goods for a maker; cords, wires, elastics, headpins, clasps, tubes and rings need what the buyer already has (hole, cord, clasp): host roles.",
+ "host_roles": [
+  "cord",
+  "beading_wire",
+  "elastic_cord",
+  "headpin",
+  "jump_ring",
+  "crimp_end",
+  "jewelry_clasp",
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "knitting_yarn",
+  "knitting_needle",
+  "crochet_hook",
+  "sewing_machine_needle",
+  "fabric",
+  "sewing_thread"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide"
+}

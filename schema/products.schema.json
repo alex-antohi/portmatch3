@@ -1,0 +1,10 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Products with port values", "type": "object", "required": ["format", "site", "products"],
+ "properties": {"format": {"const": 1}, "site": {"type": "string"}, "pack": {"type": ["string", "null"]},
+  "products": {"type": "array", "items": {"type": "object", "required": ["id", "title", "role", "role_source", "ports"],
+   "properties": {"id": {"type": "string", "minLength": 1}, "url": {"type": ["string", "null"]}, "title": {"type": "string"}, "role": {"type": "string"},
+    "role_source": {"enum": ["page", "owner", "none"]}, "price": {"type": ["number", "null"]}, "currency": {"type": "string"}, "image": {"type": ["string", "null"]},
+    "categories": {"type": "array", "items": {"type": "string"}},
+    "ports": {"type": "object", "additionalProperties": {"type": "object", "required": ["value", "source"],
+      "properties": {"source": {"enum": ["page", "inferred", "owner", "ai_read", "missing", "not_applicable"]}, "quote": {"type": "string", "minLength": 1}, "check": {"enum": ["checked", "quoted"]}, "model": {"type": "string"}, "backend": {"enum": ["api", "agent"]}, "why": {"type": "string"}, "where": {"type": "string"}, "rule": {"type": "string"}, "agree": {"type": "number"}, "item": {"type": ["string", "null"]}, "from": {"type": "string"}, "varies": {"const": true, "description": "v20.17 (L140): the value differs per variant; value = the list of offered values"}},
+      "allOf": [{"if": {"properties": {"source": {"enum": ["missing", "not_applicable"]}}}, "then": {"properties": {"value": {"type": "null"}}}, "else": {"properties": {"value": {"not": {"type": "null"}}}}},
+                {"if": {"properties": {"source": {"const": "inferred"}}}, "then": {"required": ["rule", "agree"]}}, {"if": {"properties": {"source": {"const": "ai_read"}}}, "then": {"required": ["quote", "check", "backend"]}}]}}}}}}}

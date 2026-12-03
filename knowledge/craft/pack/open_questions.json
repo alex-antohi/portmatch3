@@ -1,0 +1,7 @@
+[
+ {
+  "rule": "craft #8 / #523 (corrected)",
+  "text": "crimp tube inside diameter = 2x / 4x / 6x the wire for 1 / 2 / 3 strands",
+  "why": "REFUTED as written (+0.5 mm; ID >= wire) by Fire Mountain Gems chart «0.015''/0.38mm 0.03\"/0.76mm 0.06\"/1.52mm 0.09\"/2.29mm»; replaced by crimp_floor (physical) and crimp_strands (practice, warn). The 0.1-0.5 mm clearances of the other rules stay assumed."
+ }
+]

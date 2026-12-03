@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "market": "craft",
+  "generated_at": "2026-12-02T00:00:00Z",
+  "files": [
+    { "name": "market_gap", "file": "market_gap.json", "schema_version": 1, "publishable": true, "generated_at": "2026-12-02T00:00:00Z" },
+    { "name": "fit_funnel", "file": "fit_funnel.json", "schema_version": 1, "publishable": true, "generated_at": "2026-12-02T00:00:00Z" },
+    { "name": "value_sources", "file": "value_sources.json", "schema_version": 1, "publishable": true, "generated_at": "2026-12-02T00:00:00Z" },
+    { "name": "feed_readiness", "file": "feed_readiness.json", "schema_version": 1, "publishable": true, "generated_at": "2026-12-02T00:00:00Z" },
+    { "name": "related_fit", "file": "related_fit.json", "schema_version": 1, "publishable": true, "generated_at": "2026-12-02T00:00:00Z" }
+  ]
+}

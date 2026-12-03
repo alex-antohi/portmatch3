@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "The --out file of python -m portmatch.extract.plan: new / stale / gone products of a shop and the request count of a refresh crawl",
+ "type": "object",
+ "required": ["shop", "source", "at", "max_age_days", "last_full_crawl", "in_sitemap", "known", "new", "stale", "fresh", "gone", "stale_why", "sitemap_requests", "requests", "details"],
+ "additionalProperties": false,
+ "properties": {
+  "shop": {"type": "string", "minLength": 1},
+  "source": {"type": "string", "description": "'shop sitemap' (read now) or 'saved crawl <id>'"},
+  "at": {"type": "string"},
+  "max_age_days": {"type": "integer", "minimum": 1},
+  "last_full_crawl": {"type": ["string", "null"]},
+  "in_sitemap": {"type": "integer", "minimum": 0},
+  "known": {"type": "integer", "minimum": 0},
+  "new": {"type": "integer", "minimum": 0},
+  "stale": {"type": "integer", "minimum": 0},
+  "fresh": {"type": "integer", "minimum": 0},
+  "gone": {"type": "integer", "minimum": 0},
+  "stale_why": {"type": "object", "additionalProperties": {"type": "integer"}},
+  "sitemap_requests": {"type": ["integer", "null"], "description": "sitemap pages read; null for a saved sitemap"},
+  "requests": {"type": "integer", "minimum": 1, "description": "robots.txt + sitemap pages + new + stale"},
+  "details": {"type": "object", "required": ["new", "stale", "gone"], "additionalProperties": false, "properties": {
+   "new": {"type": "array", "items": {"type": "string"}},
+   "stale": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "items": false}},
+   "gone": {"type": "array", "items": {"type": "string"}}}}
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "id": "cat_system",
+ "slot": "cat_sys",
+ "kind": "range_fit",
+ "roles": [
+  "network_cable",
+  "patch_cord",
+  "rj45_plug",
+  "keystone",
+  "coupler",
+  "patch_panel",
+  "faceplate"
+ ],
+ "applies": {
+  "all": [
+   {
+    "all": [
+     {
+      "p": "sp.category.k",
+      "truthy": true
+     },
+     {
+      "p": "h.required_cat",
+      "empty": true
+     }
+    ]
+   },
+   {
+    "any": [
+     {
+      "p": "sp.category",
+      "falsy": true
+     },
+     {
+      "p": "sp.category.k",
+      "truthy": true
+     }
+    ]
+   }
+  ]
+ },
+ "basis": "standard",
+ "x": {
+  "expr": "p - need",
+  "vars": {
+   "p": {
+    "path": "sp.category.k",
+    "map": {
+     "cat5": 5,
+     "cat5e": 5.5,
+     "cat6": 6,
+     "cat6a": 6.5,
+     "cat7": 7,
+     "cat7a": 7.5,
+     "cat8": 8
+    }
+   },
+   "need": {
+    "path": "h.system_cat",
+    "map": {
+     "cat5": 5,
+     "cat5e": 5.5,
+     "cat6": 6,
+     "cat6a": 6.5,
+     "cat7": 7,
+     "cat7a": 7.5,
+     "cat8": 8
+    }
+   }
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "out_lvl": "warn",
+ "quote": "sp.category.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "the rest of the buyer's channel has a category but the case demands none: a lower part works, the channel drops to the part's category (warn, never block)",
+ "msgs": {
+  "ok": "Se potrivește: {sp.category.k|lab:cat}, cel puțin cât restul instalației tale ({h.system_cat|lab:cat}).",
+  "below": "Atenție: produsul este {sp.category.k|lab:cat}, restul instalației tale {h.system_cat|lab:cat}; merge, dar tot canalul lucrează doar ca {sp.category.k|lab:cat}."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "cat_lowest",
+ "evidence_url": "https://www.truecable.com/blogs/cable-academy/cat5e-vs-cat6-ethernet-cable",
+ "evidence_quote": "the channel is only as good as its lowest‑rated component."
+}

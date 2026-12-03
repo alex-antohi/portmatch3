@@ -1,0 +1,25 @@
+{
+ "in_scope": [
+  "cable_install",
+  "cable_manager",
+  "coupler",
+  "faceplate",
+  "fiber_part",
+  "keystone",
+  "network_cable",
+  "patch_cord",
+  "patch_panel",
+  "pc_part",
+  "pdu",
+  "plug_boot",
+  "power_cord",
+  "rack",
+  "rack_accessory",
+  "rack_device",
+  "rack_shelf",
+  "rj45_plug",
+  "switch",
+  "telephone_part",
+  "tool"
+ ]
+}

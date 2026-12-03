@@ -1,0 +1,13 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "pack_fact_cues.schema.json",
+ "title": "Pack key fact_cues (knowledge/<market>/pack/fact_cues.json)",
+ "description": "What a fact snippet is, for portmatch/extract/facts.py. A description fragment is kept (at most 200 characters) when it states a number with a unit, is a «Key: value» / «Key - value» line, or matches a cue. Everything else (the prose) is dropped. Regexes are matched case-insensitively on the diacritics-folded text.",
+ "type": "object",
+ "required": ["units", "cues"],
+ "additionalProperties": false,
+ "properties": {
+  "units": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "extra unit words of this market, added to the generic SI / IT units in the code; folded, lower case, plain text (not a regex)"},
+  "cues": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "regexes of words that state a fact without a number (a negative fact such as «no hole», a material, a standard)"},
+  "context": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "regexes of words a pack rule reads to EXCLUDE a value in the same cell (a lookahead «unless» word): in a cell that keeps a fact, a sentence with such a word is kept too"},
+  "connectors": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "plain words (folded) that start a sentence about the sentence before («acesta», «pentru»): that sentence before is kept too"},
+  "note": {"type": "string"}
+ }}

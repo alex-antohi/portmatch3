@@ -1,0 +1,11 @@
+{
+ "domain": "fire-si-zale.example.test",
+ "name": "Fire si Zale",
+ "origin": "https://fire-si-zale.example.test",
+ "url_base": "https://fire-si-zale.example.test/",
+ "currency": "RON",
+ "pack": "craft",
+ "crawled": "2026-12-01",
+ "note": "Invented shop for tests; no real page was read.",
+ "allow_missing_img": false
+}

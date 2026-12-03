@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "store/rows/<shop>/products.report.json: what portmatch.extract.rows did (counts only, no product values)",
+ "type": "object",
+ "required": ["format", "shop", "crawl_id", "out", "report", "sha256", "rows_config", "pages", "fill", "sources", "skipped_urls"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 1},
+  "shop": {"type": "string", "minLength": 1},
+  "crawl_id": {"type": "string", "minLength": 1},
+  "out": {"type": "string", "description": "the rows file"},
+  "report": {"type": "string", "description": "this file"},
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "of the rows file"},
+  "rows_config": {"type": "boolean", "description": "true when crawl.json has a rows object"},
+  "pages": {"type": "object", "required": ["product_pages", "rows", "redirected_rows", "skipped"], "additionalProperties": false, "properties": {
+   "product_pages": {"type": "integer", "minimum": 0, "description": "index lines of kind product"},
+   "rows": {"type": "integer", "minimum": 0},
+   "redirected_rows": {"type": "integer", "minimum": 0, "description": "rows whose page URL ended on another URL"},
+   "skipped": {"type": "object", "description": "reason -> count", "additionalProperties": {"type": "integer", "minimum": 1}, "propertyNames": {"enum": ["status_not_200", "no_body", "unreadable_body", "no_product_data", "duplicate_key"]}}}},
+  "fill": {"type": "object", "description": "field -> number of rows where it has a value (non-empty)", "additionalProperties": {"type": "integer", "minimum": 0}},
+  "sources": {"type": "object", "description": "field -> {source: rows}; source is config, json_attr, jsonld, microdata, og, default, id_from_url, sku or url", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}}},
+  "skipped_urls": {"type": "array", "description": "the first 200 skipped pages", "items": {"type": "object", "required": ["url", "reason"], "additionalProperties": false, "properties": {"url": {"type": "string"}, "reason": {"type": "string"}}}}
+ }
+}

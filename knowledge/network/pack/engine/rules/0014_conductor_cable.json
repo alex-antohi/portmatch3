@@ -1,0 +1,60 @@
+{
+ "id": "conductor_cable",
+ "slot": "conductor",
+ "kind": "enum_fit",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "basis": "list",
+ "host": {
+  "path": "h.plug_conductor",
+  "map": {
+   "solid": "solid",
+   "litat": "litat",
+   "both": [
+    "solid",
+    "litat"
+   ]
+  }
+ },
+ "host_list": true,
+ "prod": "sp.conductor.k",
+ "enum": [
+  "solid",
+  "litat"
+ ],
+ "labels": "conductor",
+ "quote": "sp.conductor.q",
+ "note": "the buyer's plugs take one conductor kind; the cable page says its conductor (its quote) Plugs that take BOTH kinds («solid sau litat») fit any conductor: the rule is skipped, so an unknown cable conductor does not make the verdict unknown.",
+ "msgs": {
+  "fits": "Se potrivește: cablul are fir {prod_lab}, iar mufele tale îl acceptă.",
+  "block": "Nu se potrivește: pagina scrie că cablul are fir {prod_lab}, iar mufele tale sunt pentru fir {host_lab}.",
+  "missing_prod": "Nu știm: pagina nu scrie dacă firul e solid sau litat."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "plug_contacts",
+ "evidence_url": "https://l-com.com/resource/blog/all-contacts-are-not-created-equal",
+ "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables.",
+ "applies": {
+  "all": [
+   {
+    "any": [
+     {
+      "p": "sp.conductor",
+      "falsy": true
+     },
+     {
+      "p": "sp.conductor.k",
+      "truthy": true
+     }
+    ]
+   },
+   {
+    "p": "h.plug_conductor",
+    "ne": "both"
+   }
+  ]
+ }
+}

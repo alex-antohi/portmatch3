@@ -1,0 +1,14 @@
+{
+ "units": ["u", "awg", "dbi", "db", "va", "kva", "porturi", "prize", "buc", "′", "’’", "‘‘", "′′", "inci", "inchi", "toli"],
+ "cues": [
+  "\\bawg\\s*\\d|\\bcat\\.?\\s*-?\\s*\\d+[ae]?\\b|\\bcategoria\\s+\\d",
+  "\\b(?:u|f|s|sf)/(?:utp|ftp|stp)\\b",
+  "\\blszh\\b|\\bls0h\\b|\\blsoh\\b|fara\\s+halogen|zero\\s+halogen|halogen[\\s-]*free|\\bpvc\\b",
+  "\\b(?:fir\\w*|conductor\\w*|cupru)\\b[^.|]{0,30}?\\b(?:solid|litat|multifilar|stranded)\\w*|\\bsolid\\s*(?:and|or|&|/|,|sau)\\s*stranded",
+  "\\bschuko\\b|\\bcee\\s*7/[35]\\b|\\b(?:iec\\s*)?c\\s*-?\\s*1[349]\\b",
+  "\\b(?:rs|eia)[\\s-]*310\\b|\\biec[\\s-]*(?:60)?297\\b"
+ ],
+ "context": [],
+ "connectors": ["acesta", "aceasta", "acestea", "acestia", "aceste", "acest", "el", "ea", "ei", "ele", "pentru", "pt", "iar", "dar", "insa", "astfel", "totodata", "de asemenea", "in plus", "care"],
+ "note": "seeded 2026-12-03 (task K2) from the enum words of attr_synonyms.json that the build reads in a description (jacket, conductor, outlet_type, mount_width_in) and the category / shield words. A cue the build does not read is not added: fewer words kept"
+}

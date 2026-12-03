@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "market": "craft",
+  "market_name_ro": "Mărgele, fire și materiale handmade",
+  "publishable": true,
+  "reason": null,
+  "counts": {
+    "pages_total": 340,
+    "pages_with_block": 204,
+    "links_total": 1632,
+    "links_target_in_build": 1500,
+    "links_target_not_in_build": 132,
+    "pairs_no_check": 420,
+    "pairs_with_check": 1080,
+    "pairs_fits": 410,
+    "pairs_warn": 120,
+    "pairs_no_proof": 520,
+    "pairs_block": 30
+  },
+  "pct": { "pages_with_block_pct": 60.0, "fits_pct": 38.0, "warn_pct": 11.1, "no_proof_pct": 48.1, "block_pct": 2.8 },
+  "blocks": [
+    { "kind": "similar", "pages": 180, "links": 1200 },
+    { "kind": "bought_together", "pages": 60, "links": 432 }
+  ],
+  "method": {
+    "shop_count": 3,
+    "crawl_date_first": "2026-11-29",
+    "crawl_date_last": "2026-11-30",
+    "min_shops": 3,
+    "min_contributing_shops": 2,
+    "max_shop_share_pct": 85,
+    "spread_min_shops": 5,
+    "data_source": "sample file for site development, made-up numbers",
+    "build_commit": "sample",
+    "generated_at": "2026-12-02T00:00:00Z",
+    "notes": ["Sample values for layout only."],
+    "min_pages_per_shop": 100,
+    "definitions": {
+      "related_link": "SAMPLE DATA. A link in a related block on a product page.",
+      "fits": "SAMPLE DATA. The engine found a fit.",
+      "no_proof": "SAMPLE DATA. A value the check needs is missing.",
+      "warn": "SAMPLE DATA. The engine found a fit with a warning.",
+      "block": "SAMPLE DATA. A rule found a mismatch, with a reason.",
+      "no_check": "SAMPLE DATA. No rule joins the two product types."
+    }
+  }
+}

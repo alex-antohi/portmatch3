@@ -1,0 +1,34 @@
+{
+ "id": "crimp_gap",
+ "slot": "crimp",
+ "kind": "table",
+ "roles": [
+  "crimp_end"
+ ],
+ "basis": "practice",
+ "evidence": "pack_note",
+ "verified": false,
+ "applies": {
+  "all": [
+   {
+    "p": "sp.inner_diameter_mm.mm",
+    "truthy": true
+   },
+   {
+    "p": "h.wire_mm",
+    "truthy": true
+   },
+   {
+    "p": "h.strand_mult",
+    "falsy": true
+   }
+  ]
+ },
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: spune câte fire de sârmă intră în tub (1, 2 sau 3); diametrul interior minim depinde de asta."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "shops/<id>/last_read.json: when each product page was last read (written by portmatch.extract.crawl and by the migration parser portmatch.extract.rows --facts). Keys are product keys (portmatch.ids.key of the url).",
+ "type": "object",
+ "required": ["format", "shop", "last_full_crawl", "products", "gone"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 1},
+  "shop": {"type": "string", "minLength": 1},
+  "last_full_crawl": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "date (UTC) of the last crawl that read every product it found, without a stop or a cap"},
+  "products": {"type": "object", "additionalProperties": {
+   "type": "object", "required": ["url", "last_read", "status", "fact_sha256", "etag", "last_modified", "sitemap_lastmod"], "additionalProperties": false,
+   "properties": {
+    "url": {"type": "string", "minLength": 1},
+    "last_read": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "UTC, ISO 8601"},
+    "status": {"type": "integer", "description": "HTTP status of the last read; 304 = unchanged since the read before"},
+    "fact_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the fact row; null when the page gave no row"},
+    "etag": {"type": ["string", "null"]},
+    "last_modified": {"type": ["string", "null"]},
+    "sitemap_lastmod": {"type": ["string", "null"], "description": "<lastmod> of the url in the sitemap, as written there"}
+   }}},
+  "not_products": {"type": "object", "description": "sitemap URLs that were read and are not product pages (a strategy that tests each candidate): known, so a plan does not count them as new", "additionalProperties": {
+   "type": "object", "required": ["url", "last_read"], "additionalProperties": false,
+   "properties": {
+    "url": {"type": "string", "minLength": 1},
+    "last_read": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+   }}},
+  "gone": {"type": "object", "additionalProperties": {
+   "type": "object", "required": ["url", "gone_since", "why"], "additionalProperties": false,
+   "properties": {
+    "url": {"type": "string", "minLength": 1},
+    "gone_since": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "why": {"enum": ["left the sitemap", "left the listings", "redirect to a category", "HTTP 404", "HTTP 410"]}
+   }}}
+ }
+}
