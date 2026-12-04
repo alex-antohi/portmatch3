@@ -637,3 +637,98 @@ def test_last_read_is_saved_as_the_crawl_goes(env, monkeypatch):
 def test_cli_no_keep_pages_flag(env):
     with pytest.raises(SystemExit):
         C.main(['s1', '--keep-pages'])
+
+
+# ---- gone only on a real 404 / 410 in a sampled or refresh run ----
+def _gone_setup(env, n=4):
+    routes = {ORIGIN + '/sm.xml': sitemap(*[ORIGIN + '/p%d' % i for i in range(1, n + 1)]), **{ORIGIN + '/p%d' % i: product_page('N%d' % i) for i in range(1, n + 1)}}
+    run(env, cfg_regex(), routes, crawl_id='first')
+    assert len(jl_lr(env)['products']) == n
+    return routes
+
+
+def test_refresh_run_does_not_mark_gone_by_absence_from_the_sitemap(env):
+    routes = _gone_setup(env)
+    routes[ORIGIN + '/sm.xml'] = sitemap(ORIGIN + '/p1', ORIGIN + '/p2')          # p3, p4 not listed this time
+    s, _ = run(env, cfg_regex(), routes, crawl_id='again', refresh=True)
+    assert s['gone'] == 0 and jl_lr(env)['gone'] == {} and set(jl_lr(env)['products']) == {'p1', 'p2', 'p3', 'p4'}
+
+
+def test_sampled_run_with_a_failed_sitemap_child_marks_nobody_gone(env):
+    routes = _gone_setup(env)
+    routes[ORIGIN + '/sm.xml'] = ('<sitemapindex><sitemap><loc>%s/sm1.xml</loc></sitemap><sitemap><loc>%s/sm2.xml</loc></sitemap></sitemapindex>' % (ORIGIN, ORIGIN)).encode()
+    routes[ORIGIN + '/sm1.xml'] = sitemap(ORIGIN + '/p1', ORIGIN + '/p2')
+    routes[ORIGIN + '/sm2.xml'] = (500, b'')                                       # child sitemap fails: p3, p4 are only missing from the run
+    s, _ = run(env, cfg_regex(), routes, crawl_id='again', refresh=False)
+    assert s['gone'] == 0 and jl_lr(env)['gone'] == {}
+    s, _ = run(env, cfg_regex(), routes, crawl_id='again2', refresh=True, full=False, sample=10)
+    assert s['gone'] == 0 and jl_lr(env)['gone'] == {}
+
+
+def test_refresh_run_marks_gone_only_the_real_404(env):
+    routes = _gone_setup(env)
+    routes[ORIGIN + '/p2'] = (404, b'')
+    redirected = Shop(routes)
+
+    def op(url, headers, timeout):
+        if url == ORIGIN + '/p3':                    # a redirect to another URL with a page the parser cannot read: not a 404
+            redirected.calls.append(url)
+            return 200, ORIGIN + '/p3-new', {'Content-Type': 'text/html'}, PLAIN
+        return redirected(url, headers, timeout)
+    s = C.crawl('s1', crawl_id='again', opener=op, shops_root=env.root, sleep=lambda s: None, now=datetime(2027, 1, 20, 1, 0, tzinfo=timezone.utc), full=False, sample=3)
+    lr = jl_lr(env)
+    assert set(lr['gone']) == {'p2'} and lr['gone']['p2']['why'] == 'HTTP 404' and s['gone'] == 1 and 'p3' in lr['products']
+
+
+# ---- samples keep the held-out products ----
+def _golden(env, *cases):
+    gd = env.root / 's1' / 'golden'
+    gd.mkdir(parents=True, exist_ok=True)
+    (gd / 'set.json').write_text(json.dumps({'site': 's1', 'hosts': {}, 'cases': [{'id': 'g%d' % i, 'product': p, 'expect': ['block']} for i, p in enumerate(cases)]}), encoding='utf-8')
+
+
+def test_sample_takes_the_held_out_products_first(env):
+    routes = {ORIGIN + '/sm.xml': sitemap(*[ORIGIN + '/p%d' % i for i in range(1, 31)]), **products(30)}
+    env(cfg_regex())
+    _golden(env, ORIGIN + '/p7', 'https://other.example.test/P22/', 'p29', 'https://shop.example/p999')      # by url, by key (other host, case, slash), by slug; one not in the shop
+    seeded, _ = run(env, cfg_regex(), routes, sample=5, full=False, crawl_id='a', refresh=False)
+    got = {k for k in jl_lr(env)['products']}
+    assert {'p7', 'p22', 'p29'} <= got and len(got) == 5 and seeded['sampled']
+    _, shop2 = run(env, cfg_regex(), routes, sample=5, full=False, crawl_id='b', refresh=False)
+    assert {ORIGIN + '/p7', ORIGIN + '/p22', ORIGIN + '/p29'} <= set(shop2.calls) and ORIGIN + '/p999' not in shop2.calls      # the same pick every run
+
+
+def test_sample_smaller_than_the_held_out_set_still_keeps_all_of_them(env):
+    env(cfg_regex())
+    _golden(env, ORIGIN + '/p3', ORIGIN + '/p4', ORIGIN + '/p5')
+    routes = {ORIGIN + '/sm.xml': sitemap(*[ORIGIN + '/p%d' % i for i in range(1, 21)]), **products(20)}
+    s, _ = run(env, cfg_regex(), routes, sample=2, full=False, refresh=False)
+    assert {'p3', 'p4', 'p5'} <= set(jl_lr(env)['products'])
+
+
+def test_sample_cuts_a_feed_but_keeps_the_held_out_rows(env, monkeypatch):
+    env(cfg_regex())
+    _golden(env, ORIGIN + '/p9', 'p15')
+    monkeypatch.setattr(C, '_read_feed', lambda cfg, fetcher: [_feed_row(i) for i in range(1, 21)])
+    s, _ = run(env, cfg_regex(), {}, sample=4, full=False)
+    ids = {r['id'] for r in jl(env.crawl / 's1' / '2026-12-02' / 'facts.jsonl')}
+    assert s['fact_rows'] == 4 and {'f9', 'f15'} <= ids and s['sampled']
+
+
+# ---- the summary line ----
+def test_summary_line_has_requests_rows_seconds_and_stop_reason(env, monkeypatch):
+    monkeypatch.setattr(C, '_read_feed', lambda cfg, fetcher: [_feed_row(i) for i in (1, 2)])
+    s, _ = run(env, cfg_regex(), {})
+    text = ' '.join(C.format_summary(s))
+    assert s['requests'] == 1 and 'requested 0' not in text and 'requests sent 1' in text and 'rows saved 2' in text and re.search(r'\d+(\.\d+)? s\b', text)
+    line = C.one_line(s)
+    assert 'requests 1' in line and 'rows 2' in line and re.search(r'\d+(\.\d+)?s\b', line) and line.endswith('done')
+    assert 'STOP' in C.one_line(dict(s, stop={'reason': 'boom', 'url': None, 'at': 'x'}))
+
+
+def test_held_out_matches_by_shop_product_id(env):
+    env(cfg_regex())
+    _golden(env, ORIGIN + '/index.php?route=product/product&product_id=28018', ORIGIN + '/cat/55-some-slug.html')
+    m = C.held_out_matcher('s1', env.root)
+    assert m(ORIGIN + '/index.php?route=product/product&product_id=28018') and m(ORIGIN + '/other/55-new-slug.html')
+    assert not m(ORIGIN + '/index.php?route=product/product&product_id=280') and not m(ORIGIN + '/cat/56-some-slug.html')

@@ -4,7 +4,8 @@
 
 Each shop runs `python -m portmatch.extract.crawl <shop> --oneline` in its own process. Shops of different hosts run at the
 same time. Shops that share a host run one after the other, so a host never sees two requests at once (the 1 s delay,
-robots.txt, Crawl-delay and every STOP rule stay inside crawl.py and fetch.py). Output: one summary line per shop.
+robots.txt, Crawl-delay and every STOP rule stay inside crawl.py and fetch.py). Output: one summary line per shop (rows, requests
+sent, seconds, stop reason or done: made by crawl.one_line), then one total line (shops, stopped, wall time in seconds).
 Exit code: 0 when every shop ended with 0, else the highest child code (3 = a STOP, 4 = outside the night window).
 """
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
@@ -58,6 +60,12 @@ def crawl_many(shops, extra=(), runner=run_child, shops_root=None, workers=None)
     return [(s, *done[s]) for s in shops]
 
 
+def total_line(results, seconds):
+    """the last line: shops, how many stopped (exit other than 0), wall time"""
+    bad = [s for s, code, _ in results if code]
+    return 'total: %d shops, %s, %.1fs wall time' % (len(results), 'all done' if not bad else '%d with a stop or error (%s)' % (len(bad), ', '.join(bad)), seconds)
+
+
 def main(argv=None, **kw):
     ap = argparse.ArgumentParser(prog='python -m portmatch.extract.crawl_many', description='Crawl many shops at once, one process per host.')
     ap.add_argument('shops', nargs='*')
@@ -76,10 +84,13 @@ def main(argv=None, **kw):
     if a.sample is not None:
         extra += ['--sample', str(a.sample)]
     extra += [f for f, on in (('--full', a.full), ('--no-refresh', a.no_refresh), ('--allow-day', a.allow_day)) if on]
+    t0 = time.monotonic()
     results = crawl_many(shops, extra, workers=a.workers, **kw)
     for _, _, line in results:
         print(line)
-    return max(code for _, code, _ in results)
+    worst = max(code for _, code, _ in results)
+    print(total_line(results, time.monotonic() - t0))
+    return worst
 
 
 if __name__ == '__main__':

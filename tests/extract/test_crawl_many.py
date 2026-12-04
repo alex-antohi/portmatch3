@@ -55,7 +55,9 @@ def test_cli_one_line_per_shop_and_worst_exit_code(shops, capsys):
         seen.append((shop, extra))
         return (3, '%s: STOP x' % shop) if shop == 'b' else (0, '%s: done' % shop)
     code = M.main(['a', 'b', '--sample', '20', '--full', '--allow-day', '--no-refresh'], runner=runner)
-    assert code == 3 and capsys.readouterr().out.splitlines() == ['a: done', 'b: STOP x']
+    out = capsys.readouterr().out.splitlines()
+    assert code == 3 and out[:2] == ['a: done', 'b: STOP x'] and len(out) == 3
+    assert out[2].startswith('total: 2 shops, 1 with a stop or error (b)') and out[2].endswith('s wall time')
     assert dict(seen)['a'] == ['--sample', '20', '--full', '--no-refresh', '--allow-day']
 
 

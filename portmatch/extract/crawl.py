@@ -173,8 +173,21 @@ class _Guard:
 
 
 class _Discovery:
+    """the fetcher of the discovery strategies; `failed` = a discovery page was refused, failed or not HTTP 200, so the candidate list may be short"""
+
     def __init__(self, guard):
-        self.fetch = guard.fetch
+        self.guard = guard
+        self.failed = False
+
+    def fetch(self, url, *a):
+        try:
+            res = self.guard.fetch(url, *a)
+        except (UrlRefused, FetchError):
+            self.failed = True
+            raise
+        if res.status != 200:
+            self.failed = True
+        return res
 
 
 def _utc(dt):
@@ -201,9 +214,10 @@ def _append(path, data):
 class _Reader:
     """facts-only mode: parse a fetched page in memory, write the fact row and the page facts, update last_read; drop the body"""
 
-    def __init__(self, shop, snap, cfg, market, lr):
+    def __init__(self, shop, snap, cfg, market, lr, strict=False):
         from portmatch.extract.rows import extract_row      # rows imports this module: import at use
         self.extract_row = extract_row
+        self.strict = strict        # a sampled, limited or refresh run: `gone` only on a real 404 / 410 of the URL
         self.snap, self.cfg, self.lr = snap, cfg, lr
         self.rows_cfg = cfg.get('rows') or {}
         self.cues = F.load_cues(market)
@@ -228,7 +242,7 @@ class _Reader:
             _append(self.snap.dir / FACTS, _facts_line('product', res.body, url, self.cfg, pf))
             row, _ = self.extract_row(res.body, url, self.rows_cfg, res.final_url)
         known = product_key(url) in self.lr['products']
-        if row is None and product_key(res.final_url or url) != product_key(url) and (kind == 'product' or known):
+        if row is None and not self.strict and product_key(res.final_url or url) != product_key(url) and (kind == 'product' or known):
             LR.mark_gone(self.lr, url, day, 'redirect to a category')
             self.gone += 1
             return
@@ -254,12 +268,57 @@ def _kind_after_fetch(cfg, url, res):
     return 'product'
 
 
-def sample_urls(urls, n, seed):
-    """n of the urls by a seeded random choice (the same urls for the same input); all of them when there are n or fewer"""
+def held_out_matcher(shop, shops_root=None):
+    """-> f(url) -> True when the url is a held-out product of the shop's golden sets (shops/<shop>/golden/*.json, `cases[].product`).
+    Same match as measure.golden.find_product, on the key (ids.key): equal key, the case's path or slug is the end of the url's key,
+    or the shop's numeric product id is the same. A case that is a title text cannot match an URL (no page is read yet)."""
+    from portmatch.measure.golden import ID_RX, PATH_ID_RX     # one implementation of the id patterns
+    sd = Path(shops_root) / shop if shops_root else paths.shop_dir(shop)
+    full, bare, ids = set(), set(), set()
+    for fp in sorted((sd / 'golden').glob('*.json')) if (sd / 'golden').is_dir() else []:
+        try:
+            cases = json.loads(fp.read_text(encoding='utf-8')).get('cases') or []
+        except (OSError, ValueError, AttributeError):
+            continue
+        for c in cases:
+            prod = c.get('product') if isinstance(c, dict) else None
+            if not isinstance(prod, str) or not prod.strip():
+                continue
+            m, kc = ID_RX.search(prod), product_key(prod)
+            if m:
+                ids.add(m.group(1))
+            pid = PATH_ID_RX.search(kc)
+            if pid:
+                ids.add(pid.group(1))
+            if '/' not in kc and not re.search(r'\s', kc):
+                bare.add(kc)
+            if kc and not re.search(r'\s', kc):
+                parts = kc.split('/')
+                full.update('/'.join(parts[i:]) for i in range(len(parts)))
+    if not (full or bare or ids):
+        return lambda url: False
+
+    def match(url):
+        ku = product_key(url)
+        if not ku:
+            return False
+        parts = ku.split('/')
+        if ku in full or any(x in bare for x in ('/'.join(parts[i:]) for i in range(1, len(parts)))):
+            return True
+        m, pid = ID_RX.search(url or ''), PATH_ID_RX.search(ku)
+        return bool((m and m.group(1) in ids) or (pid and pid.group(1) in ids))
+    return match
+
+
+def sample_urls(urls, n, seed, keep=None):
+    """n of the urls by a seeded random choice (the same urls for the same input); all of them when there are n or fewer.
+    `keep(url) -> bool`: the urls it accepts (the held-out products) are taken first, whatever n is; the random fill takes the rest up to n."""
     urls = sorted(set(urls))
     if n <= 0 or len(urls) <= n:
         return urls
-    return sorted(random.Random(seed).sample(urls, n))
+    first = [u for u in urls if keep(u)] if keep else []
+    rest = [u for u in urls if u not in set(first)]
+    return sorted(first + random.Random(seed).sample(rest, max(0, min(len(rest), n - len(first)))))
 
 
 def _read_feed(shop_cfg, fetcher):
@@ -286,7 +345,7 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, 
     sample_n = 0 if (full or limit) else max(0, int(sample or 0))
     summary = {'shop': shop, 'crawl_id': crawl_id, 'limit': limit, 'sample': sample_n, 'feed': False, 'sampled': False, 'exit': EXIT_OK, 'products_saved': 0, 'products_requested': 0,
                'other_pages': 0, 'refused': {}, 'errors': 0, 'stop': None, 'skipped_by_priority': 0, 'listings_deferred': 0, 'cap': None, 'capped': None, 'dir': None, 'requests': 0,
-               'refresh': refresh, 'unchanged_skipped': 0, 'unchanged_304': 0, 'fact_rows': 0, 'gone': 0, 'last_read': None}
+               'seconds': 0.0, 'refresh': refresh, 'unchanged_skipped': 0, 'unchanged_304': 0, 'fact_rows': 0, 'gone': 0, 'last_read': None}
     size = limit or sample_n          # how many products the run reads (0 = all)
     if (size == 0 or size > NIGHT_LIMIT) and not allow_day and not in_night_window(t0):
         summary.update(exit=EXIT_TIME, stop={'reason': 'outside 22:00-07:00 Europe/Bucharest (big run); use --allow-day only with the owner\'s yes',
@@ -301,12 +360,14 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, 
         refresh = bool(lr['products'])
     summary['refresh'] = refresh
     market = shop_market(shop, shops_root)
-    reader = _Reader(shop, snap, cfg, market, lr)
+    reader = _Reader(shop, snap, cfg, market, lr, strict=bool(refresh or limit))
+    keep = held_out_matcher(shop, shops_root) if sample_n else None
     age = max_age_days(cfg)
     ua = cfg.get('user_agent') or DEFAULT_USER_AGENT
     fetcher = Fetcher(origin, user_agent=ua, delay=cfg['delay_s'], opener=opener, sleep=sleep, clock=clock, now=lambda: clock_now())
     cap = max_requests if max_requests is not None else (3 * limit + 10 if limit > 0 else None)
     guard = _Guard(fetcher, snap, cap)
+    disc = _Discovery(guard)
     stop = None
     capped = None
     limited = False
@@ -337,23 +398,27 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, 
                 rows = _read_feed(dict(cfg, shop=shop, origin=origin, pack=market), fetcher)
                 if rows is not None:
                     feed_used = True
-                    if sample_n and len(rows) > sample_n:
-                        rows = random.Random(shop).sample(sorted(rows, key=lambda r: r.get('url') or ''), sample_n)
-                        sampled = True
+                    if sample_n and len({r.get('url') for r in rows}) > sample_n:
+                        by_url = {}
+                        for r in sorted(rows, key=lambda r: r.get('url') or ''):
+                            by_url.setdefault(r.get('url'), r)
+                        rows = [by_url[u] for u in sample_urls(list(by_url), sample_n, shop, keep)]
+                        sampled = reader.strict = True
                     day = stamp()
                     for fr in rows:
                         _append(snap.dir / FACT_ROWS, (json.dumps(fr, ensure_ascii=False) + '\n').encode('utf-8'))
                         LR.record(lr, fr['url'], day, 200, F.fact_sha(fr))
                         reader.rows += 1
                 else:
-                    items = discover(_Discovery(guard), cfg, origin, on_page, stats)
+                    items = discover(disc, cfg, origin, on_page, stats)
                     if sample_n:        # a seeded random sample of the product candidates (the rest of the items pass as they are)
                         items = list(items)
                         cands = [u for u, k in items if k == 'product']
                         for u in cands:
                             found[u] = (stats.get('lastmod') or {}).get(u)
-                        chosen = set(sample_urls(cands, sample_n, shop))
+                        chosen = set(sample_urls(cands, sample_n, shop, keep))
                         sampled = len(set(cands)) > sample_n
+                        reader.strict = reader.strict or sampled
                         items = [(u, k) for u, k in items if k != 'product' or u in chosen]
                     for url, kind in items:
                         if kind == 'product' and limit and summary['products_saved'] >= limit:
@@ -405,16 +470,15 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, 
     finally:
         snap.dir.mkdir(parents=True, exist_ok=True)       # the page facts were written page by page; the file exists even when no page gave one
         (snap.dir / FACTS).touch()
-        complete = stop is None and capped is None and not limited and not sampled and not feed_used and fetcher.robots_status is not None
-        if complete:
+        complete = stop is None and capped is None and not limited and not sampled and not feed_used and fetcher.robots_status is not None and not disc.failed
+        if complete and not refresh:         # absence from the discovery means `gone` only after a full, clean, not-refresh run
             keys = {product_key(u) for u in found}
             why = 'left the listings' if cfg['strategy'] == 'menu_listing' else 'left the sitemap'
             for k, e in list(lr['products'].items()):
                 if k not in keys:
                     LR.mark_gone(lr, e['url'], t0.strftime('%Y-%m-%d'), why)
                     reader.gone += 1
-            if not refresh:
-                lr['last_full_crawl'] = t0.astimezone(timezone.utc).strftime('%Y-%m-%d')
+            lr['last_full_crawl'] = t0.astimezone(timezone.utc).strftime('%Y-%m-%d')
         if fetcher.robots_status is not None:
             LR.save(lr, lr_path)
             summary['last_read'] = str(lr_path)
@@ -455,7 +519,8 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, 
         })
     summary.update(
         skipped_by_priority=stats.get('skipped_by_priority', 0), listings_deferred=deferred, stop=stop, cap=cap, capped=capped, exit=EXIT_STOP if stop else EXIT_OK, feed=feed_used, sampled=sampled, refused=dict(guard.refused), errors=len(guard.errors),
-        other_pages=sum(n for k, n in by_kind.items() if k != 'product'), requests=fetcher.requests_sent, fact_rows=reader.rows, gone=reader.gone)
+        other_pages=sum(n for k, n in by_kind.items() if k != 'product'), requests=fetcher.requests_sent, fact_rows=reader.rows, gone=reader.gone,
+        seconds=round(max(0.0, (t1 - t0).total_seconds()), 1))
     return summary
 
 
@@ -498,11 +563,13 @@ def format_summary(s):
     lim = ' (limit %d)' % s['limit'] if s['limit'] else ''
     return [
         'shop %s, crawl id %s' % (s['shop'], s['crawl_id']),
-        'products saved %d / requested %d%s%s' % (s['products_saved'], s['products_requested'], lim, ', feed' if s.get('feed') else (', sample %d' % s['sample'] if s.get('sampled') else '')),
+        ('feed rows %d%s' % (s['fact_rows'], ', sample %d' % s['sample'] if s.get('sampled') else '')) if s.get('feed')
+        else 'products saved %d / requested %d%s%s' % (s['products_saved'], s['products_requested'], lim, ', sample %d' % s['sample'] if s.get('sampled') else ''),
         'other pages (sitemap, listing, robots, non-product): %d' % s['other_pages'],
         'refused: %d%s' % (sum(s['refused'].values()), ' (%s)' % top if top else ''),
         'errors: %d' % s['errors'],
         'skipped by priority: %d, listings deferred: %d' % (s['skipped_by_priority'], s['listings_deferred']),
+        'requests sent %d, rows saved %d, time %.1f s' % (s.get('requests', 0), s.get('fact_rows', 0), s.get('seconds', 0.0)),
         'fact rows %d, gone %d%s; last read: %s' % (s.get('fact_rows', 0), s.get('gone', 0), (', unchanged skipped %d, 304 %d' % (s['unchanged_skipped'], s['unchanged_304'])) if s.get('refresh') else '', s.get('last_read')),
         ('STOP: %s' % s['stop']['reason'][:160]) if s['stop'] else ('done (stopped cleanly: request cap %d reached)' % s['cap'] if s.get('capped') else 'done'),
         'dir: %s' % s['dir'],
@@ -515,8 +582,8 @@ def one_line(s):
         return '%s: not started (outside the night window)' % s['shop']
     how = 'feed' if s.get('feed') else ('sample %d' % s['sample'] if s.get('sampled') else 'pages')
     state = 'STOP %s' % s['stop']['reason'][:80] if s['stop'] else ('cap reached' if s.get('capped') else 'done')
-    return '%s: %s, fact rows %d, requested %d, unchanged %d, gone %d, errors %d, %s' % (
-        s['shop'], how, s['fact_rows'], s['products_requested'], s['unchanged_skipped'] + s['unchanged_304'], s['gone'], s['errors'], state)
+    return '%s: %s, rows %d, requests %d, unchanged %d, gone %d, errors %d, %.1fs, %s' % (
+        s['shop'], how, s['fact_rows'], s['requests'], s['unchanged_skipped'] + s['unchanged_304'], s['gone'], s['errors'], s.get('seconds', 0.0), state)
 
 
 def main(argv=None, **kw):
