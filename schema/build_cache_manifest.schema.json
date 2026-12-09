@@ -1,0 +1,17 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "store/cache/build/<shop>/<key16>/MANIFEST.json: one cached build (portmatch.build.cache). Local only, not in git.",
+ "type": "object",
+ "required": ["format", "shop", "key", "inputs", "outputs"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 1},
+  "shop": {"type": "string", "minLength": 1},
+  "key": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 over the sorted (label, value) pairs of inputs"},
+  "inputs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1},
+   "description": "label -> sha256 of the file content; the '@env/...' labels hold a version string (python X.Y, node -v, jsonschema)"},
+  "outputs": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+   "description": "path in the build folder (<key16>/<shop>/) -> sha256; a hit verifies all of them"},
+  "built_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+ }
+}

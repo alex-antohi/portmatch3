@@ -1,0 +1,16 @@
+[project]
+name = "portmatch"
+version = "2.0.0a0"
+requires-python = ">=3.12"
+dependencies = ["jsonschema", "anthropic", "beautifulsoup4", "lxml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-xdist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# pytest skips folders named "build" by default; tests/build must run. Legacy v1 scripts run as children, never collected.
+norecursedirs = [".*", ".venv", "store", "node_modules", "__pycache__", "legacy", "legacy_*", "oracle", "w1a_scripts", "site"]
+markers = ["real: runs on the real shop data of the data folder (minutes); the default run skips it, run it with -m real; skipped when the folder has no shops"]
+addopts = "-m 'not real' -n auto --dist loadgroup"

@@ -1,0 +1,11 @@
+{
+ "domain": "atelier-matasa.example.test",
+ "name": "Atelier Matasa",
+ "origin": "https://atelier-matasa.example.test",
+ "url_base": "https://atelier-matasa.example.test/",
+ "currency": "RON",
+ "pack": "craft",
+ "crawled": "2026-12-01",
+ "note": "Invented shop for tests; no real page was read.",
+ "allow_missing_img": false
+}

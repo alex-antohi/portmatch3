@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "by": {
+  "agent": {
+   "at": "2026-12-03T14:41:37",
+   "model": "test-fixture",
+   "prompt_version": 2,
+   "answer": {
+    "keys": []
+   },
+   "checked": []
+  }
+ },
+ "promote": []
+}

@@ -1,0 +1,62 @@
+{
+ "site": "craft2",
+ "kind": "holdout",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "Șnur de 1,5 mm": {
+   "cord_mm": 1.5
+  }
+ },
+ "host_sources": {
+  "Șnur de 1,5 mm": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Șnur de 1,5 mm",
+   "product": "https://fire-si-zale.example.test/margele-de-sticla-rotunde-4-mm-gaura-0-6-mm-100-buc",
+   "title": "Mărgele de sticlă rotunde 4 mm, gaura 0,6 mm, 100 buc",
+   "expect": [
+    "block"
+   ],
+   "why": "Gaura de 0,6 mm este mai mică decât șnurul de 1,5 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://fire-si-zale.example.test/margele-de-sticla-rotunde-4-mm-gaura-0-6-mm-100-buc",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Șnur de 1,5 mm",
+   "product": "https://fire-si-zale.example.test/margele-din-hematit-rotunde-8-mm-gaura-1-mm-sirag-40-cm",
+   "title": "Mărgele din hematit rotunde 8 mm, gaura 1 mm, șirag 40 cm",
+   "expect": [
+    "block"
+   ],
+   "why": "Gaura de 1 mm este mai mică decât șnurul de 1,5 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://fire-si-zale.example.test/margele-din-hematit-rotunde-8-mm-gaura-1-mm-sirag-40-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Șnur de 1,5 mm",
+   "product": "https://fire-si-zale.example.test/margele-de-sticla-fatetate-8-mm-gaura-2-mm-30-buc",
+   "title": "Mărgele de sticlă fațetate 8 mm, gaura 2 mm, 30 buc",
+   "expect": [
+    "fits"
+   ],
+   "why": "Gaura de 2 mm primește șnurul de 1,5 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://fire-si-zale.example.test/margele-de-sticla-fatetate-8-mm-gaura-2-mm-30-buc",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

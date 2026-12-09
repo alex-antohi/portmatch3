@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "public_index",
+ "description": "store/public/<market>/index.json: which public files of a market exist. Written by portmatch/market/index.py. Docs: docs/DATA_API_MORE.md.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema_version", "market", "generated_at", "files"],
+ "properties": {
+  "schema_version": {"const": 1},
+  "market": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+  "generated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+  "files": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "file", "schema_version", "publishable", "generated_at"],
+    "properties": {
+     "name": {"enum": ["market_gap", "fit_funnel", "value_sources", "feed_readiness", "related_fit"]},
+     "file": {"type": "string", "pattern": "^[a-z_]+\\.json$"},
+     "schema_version": {"type": "integer", "minimum": 1},
+     "publishable": {"type": "boolean"},
+     "generated_at": {"type": ["string", "null"]}
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "format": 1,
+ "market": "network",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/network/pack (rule field evidence_id). Read with GET only on 2026-12-02. Quotes are short and verbatim; the note gives context.",
+ "quotes": [
+  {
+   "id": "eia310_unit",
+   "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+   "quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)",
+   "rules": [
+    "dev_u_fit",
+    "rack_u_fit",
+    "rack_u_unknown",
+    "dev_u_unknown"
+   ],
+   "read": "2026-12-02",
+   "note": "EIA-310-D / IEC 60297 (named on the same page as the formal standards): 1U = 44,45 mm. Basis of dev_u_fit and rack_u_fit (physical: whole units)."
+  },
+  {
+   "id": "eia310_width",
+   "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+   "quote": "Each module has a front panel that is 19 inches (482.6 mm) wide.",
+   "rules": [
+    "dev_width",
+    "rack_width"
+   ],
+   "read": "2026-12-02",
+   "note": "Same page: «The formal standards for a 19-inch (482.6 mm) rack ... EIA-310-D ... IEC 60297»; and «Some telecommunications and networking equipment is available in a narrower 10-inch format with the same unit height as a standard 19-inch rack.» Basis of dev_width / rack_width (standard)."
+  },
+  {
+   "id": "rack_depth_vendor",
+   "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+   "quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors",
+   "rules": [
+    "dev_depth",
+    "rack_depth",
+    "rack_usable_depth",
+    "rack_depth_unknown"
+   ],
+   "read": "2026-12-02",
+   "note": "Same page: «Although there is no standard for the depth of equipment». So the depth rules block only when the device is deeper than the depth the page writes; the 100 mm warning margin is assumed (decision N1). shop-a 9U page: «Adâncimea mai mică cere atenție la lungimea echipamentelor: verificați-o înainte de comandă.»"
+  },
+  {
+   "id": "rack_load_page",
+   "url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
+   "quote": "Încărcare admisă 75 kg (uniform distribuită)",
+   "rules": [
+    "rack_load",
+    "rack_load_unknown"
+   ],
+   "read": "2026-12-02",
+   "note": "The rated load is a maker value on the product page; shop-a 42U page: «Sarcină statică 850 kg, distribuită uniform». The rule cites the page quote of each product (sp.load_kg.q)."
+  },
+  {
+   "id": "rack_mount_page",
+   "url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
+   "quote": "Montaj: Perete",
+   "rules": [
+    "rack_mount"
+   ],
+   "read": "2026-12-02",
+   "note": "shop-a spec row; floor cabinets write «Montaj: Pardoseală». A buyer wish: practice, never a block."
+  },
+  {
+   "id": "cat_channel",
+   "url": "https://en.wikipedia.org/wiki/Category_6_cable",
+   "quote": "If Cat-6–rated patch cables, jacks and connectors are not used with Cat 6 wiring, overall performance is degraded.",
+   "rules": [
+    "cat_required"
+   ],
+   "read": "2026-12-02",
+   "note": "Wikipedia «Category 6 cable» (TIA-568, ISO/IEC 11801). Also: «backward compatible with the Category 5/5e and Category 3 cable standards»; Cat 6A «allowing 10GBASE-T to be run for the same 100-metre (330 ft) maximum distance» while Cat 6 «has a reduced maximum length of 55 metres (180 ft) when used for 10GBASE-T»: why a buyer case can DEMAND a category (cat_required, block)."
+  },
+  {
+   "id": "cat_lowest",
+   "url": "https://shop-26.example.test/blogs/cable-academy/cat5e-vs-cat6-ethernet-cable",
+   "quote": "the channel is only as good as its lowest‑rated component.",
+   "rules": [
+    "cat_system"
+   ],
+   "read": "2026-12-02",
+   "note": "TrueCable FAQ «Can I mix Categories»: «You can, but ...»: mixing works, the channel drops to the lowest part (cat_system: warn, never block)."
+  },
+  {
+   "id": "shield_continuity",
+   "url": "https://shop-28.example.test/study-guides/bicsi-inst2-copper/troubleshooting/shielding-ground-faults",
+   "quote": "Accidentally using a UTP patch cord on a shielded link immediately breaks the end-to-end shield continuity.",
+   "rules": [
+    "shield"
+   ],
+   "read": "2026-12-02",
+   "note": "BICSI INST2 study guide; same page: shielded systems «require continuous, end-to-end electrical continuity of the shield». An unshielded part in a shielded system = warn (the link works, the shield does not)."
+  },
+  {
+   "id": "plug_contacts",
+   "url": "https://shop-27.example.test/resource/blog/all-contacts-are-not-created-equal",
+   "quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables.",
+   "rules": [
+    "conductor",
+    "conductor_cable",
+    "od_plug",
+    "od_cable"
+   ],
+   "read": "2026-12-02",
+   "note": "L-com blog «All contacts are not created equal»; also «Some contacts can be used on both solid and stranded cable.» and «Always check the manufacturer's datasheet to determine if the plug/contact can be used with your cable type.» So the conductor rules block only with the product page quote (basis list), and the outer-diameter rules only with the maximum the page writes."
+  },
+  {
+   "id": "awg_scale",
+   "url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+   "quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters.",
+   "rules": [
+    "awg_range",
+    "awg_one",
+    "cable_awg_thick",
+    "cable_awg_thin",
+    "cable_awg_mm_thick",
+    "cable_awg_mm_thin"
+   ],
+   "read": "2026-12-02",
+   "note": "Wikipedia «American wire gauge», table (solid wire): 22 AWG 0.644 mm, 23 AWG 0.573 mm, 24 AWG 0.511 mm, 26 AWG 0.405 mm (ASTM B258). A smaller AWG number is a thicker conductor: thicker than the contact range does not enter (physical). Cat 6 page: «The diameter of the wires in Cat 6 cables ranges from 22 to 26 AWG.»"
+  },
+  {
+   "id": "iec60320_pairs",
+   "url": "https://en.wikipedia.org/wiki/IEC_60320",
+   "quote": "the standard sheet for the appliance inlet is 1 higher than the sheet for the corresponding cable connector.",
+   "rules": [
+    "pdu_outlet",
+    "cord_device_end"
+   ],
+   "read": "2026-12-02",
+   "note": "Wikipedia «IEC 60320»: the inlet sheet is the connector sheet + 1 (C13 connector / C14 inlet; C19 connector / C20 inlet, «Earthed, 16 A, polarized»). «The C13 connector and C14 inlet are also commonly found on servers, routers, and switches.» Identity of the standard pairs: another pair does not mate."
+  },
+  {
+   "id": "schuko_hybrid",
+   "url": "https://en.wikipedia.org/wiki/Schuko",
+   "quote": "It can therefore achieve an earth contact with both CEE 7/3 (Schuko) and CEE 7/5 sockets.",
+   "rules": [
+    "cord_supply_end"
+   ],
+   "read": "2026-12-02",
+   "note": "Wikipedia «Schuko»: Schuko = «CEE 7/3» (sockets) and «CEE 7/4» (plugs); the hybrid CEE 7/7 plug fits CEE 7/3 and CEE 7/5; «Schuko sockets can accept two-pin unearthed Europlug (CEE 7/16) and CEE 7/17.» A plain CEE 7/4 plug is not mapped to French sockets (they have an earth pin, the 7/4 plug has no hole for it)."
+  },
+  {
+   "id": "lszh",
+   "url": "https://en.wikipedia.org/wiki/Low_smoke_zero_halogen",
+   "quote": "cable considerably reduces the amount of toxic and corrosive gas emitted during combustion.",
+   "rules": [
+    "jacket_lszh"
+   ],
+   "read": "2026-12-02",
+   "note": "Wikipedia «Low smoke zero halogen». The block applies only when the buyer case demands LSZH (a building rule) and the page writes a PVC jacket; no jacket on the page = unknown."
+  },
+  {
+   "id": "pdu_outlets_page",
+   "url": "https://shop-a.example.test/produs/bara-alimentare-profesionala-pdu-rack-19-l-ba-9al-s/",
+   "quote": "Număr prize: 9",
+   "rules": [
+    "pdu_count"
+   ],
+   "read": "2026-12-02",
+   "note": "shop-a PDU spec row. One plug per outlet (physical); the count is the page value with its quote."
+  },
+  {
+   "id": "compat_rack_depth_page",
+   "url": "https://n04.example.test/",
+   "quote": "Adâncime rack compatibil (mm)*: 900, 1000, 1100, 1200",
+   "rules": [
+    "dev_rack_depth_list"
+   ],
+   "read": "2026-12-02",
+   "note": "shop n04 server case spec row: the maker lists the rack depths its rails fit; a rack depth outside the list is not offered (basis list: block with the page quote)"
+  },
+  {
+   "id": "rack_floor_page",
+   "url": "https://n04.example.test/",
+   "quote": "Se montează pe patru picioare cu reglaj de nivel",
+   "rules": [
+    "rack_floor_for_wall"
+   ],
+   "read": "2026-12-02",
+   "note": "shop n04 floor cabinet page (crawl 2026-12-02): the title says «de podea ... stand alone»; the cabinet stands on four levelling feet. Basis of rack_floor_for_wall (identity: a floor cabinet is not a wall cabinet)."
+  }
+ ]
+}

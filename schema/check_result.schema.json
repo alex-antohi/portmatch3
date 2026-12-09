@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "store/check/<shop>.json: the numbers of the last `python -m portmatch.measure.check <shop>` run (local only, not in git). The next run compares with it.",
+ "type": "object",
+ "required": ["format", "shop", "at", "status", "build", "seconds", "numbers", "gate", "moves", "false_allows", "first_run"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 1},
+  "shop": {"type": "string", "minLength": 1},
+  "at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+  "status": {"enum": ["pass", "fail"], "description": "fail = at least one false allow"},
+  "build": {"enum": ["hit", "miss", "cold"], "description": "how the build came from the build cache"},
+  "seconds": {"type": "number", "minimum": 0},
+  "first_run": {"type": "boolean", "description": "true = no earlier numbers, so no moves"},
+  "numbers": {
+   "type": "object", "additionalProperties": false,
+   "required": ["products", "roles_known_pct", "port_fill_pct", "review_queue_open"],
+   "properties": {
+    "products": {"type": "integer", "minimum": 0},
+    "roles_known_pct": {"type": "number", "minimum": 0, "maximum": 100, "description": "products with a role other than `uncertain`"},
+    "port_fill_pct": {"type": "number", "minimum": 0, "maximum": 100, "description": "ports with a value / ports that apply (not `not_applicable`)"},
+    "review_queue_open": {"type": "integer", "minimum": 0}
+   }
+  },
+  "gate": {
+   "type": "object",
+   "description": "held-out set name -> result",
+   "additionalProperties": {
+    "type": "object", "additionalProperties": false, "required": ["cases", "correct", "false_allows", "lost"],
+    "properties": {
+     "cases": {"type": "integer", "minimum": 0}, "correct": {"type": "integer", "minimum": 0}, "false_allows": {"type": "integer", "minimum": 0},
+     "lost": {"type": "object", "additionalProperties": {"type": "string"}, "description": "case id -> result (wrong, false block, missing, ...)"}
+    }
+   }
+  },
+  "false_allows": {"type": "integer", "minimum": 0},
+  "moves": {
+   "type": "array", "description": "numbers that moved over 1 percentage point (or 1 percent for counts) since the saved run; never a failure",
+   "items": {"type": "object", "additionalProperties": false, "required": ["what", "old", "new", "change", "unit"],
+             "properties": {"what": {"type": "string"}, "old": {"type": "number"}, "new": {"type": "number"}, "change": {"type": "number"}, "unit": {"enum": ["pp", "%"]}}}
+  }
+ }
+}

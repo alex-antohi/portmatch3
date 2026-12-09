@@ -1,0 +1,40 @@
+{
+ "id": "rack_width",
+ "slot": "rack_width",
+ "kind": "enum_fit",
+ "roles": [
+  "rack"
+ ],
+ "basis": "standard",
+ "host": "h.device_width_in",
+ "prod": "sp.mount_width_in.k",
+ "enum": [
+  "19",
+  "10"
+ ],
+ "labels": "width_in",
+ "quote": "sp.mount_width_in.q",
+ "note": "a 19″ device does not mount in a 10″ rack and the reverse needs an adapter (not assumed)",
+ "msgs": {
+  "fits": "Se potrivește: rack de {prod_lab}, ca echipamentele tale.",
+  "block": "Nu se potrivește: rackul este de {prod_lab}, iar echipamentele tale sunt de {host_lab}.",
+  "missing_prod": "Nu știm: pagina nu scrie dacă rackul e de 19″ sau de 10″."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "eia310_width",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "Each module has a front panel that is 19 inches (482.6 mm) wide.",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.mount_width_in",
+    "falsy": true
+   },
+   {
+    "p": "sp.mount_width_in.k",
+    "truthy": true
+   }
+  ]
+ }
+}

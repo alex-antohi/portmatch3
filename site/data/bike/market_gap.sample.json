@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "market": "bike",
+  "market_name_ro": "Piese și accesorii pentru biciclete",
+  "publishable": true,
+  "reason": null,
+  "headline": {
+    "pairs_total": 3830,
+    "pairs_missing": 1231,
+    "missing_pct": 32.1,
+    "ports_listed": 3
+  },
+  "ports": [
+    {
+      "id": "axle_std",
+      "label_ro": "standardul axului",
+      "roles": [
+        {
+          "id": "hub",
+          "label_ro": "Butuci"
+        },
+        {
+          "id": "bb",
+          "label_ro": "Pedaliere"
+        }
+      ],
+      "shops_counted": 3,
+      "products_should_have": 640,
+      "products_missing": 402,
+      "missing_pct_pooled": 62.8,
+      "missing_pct_min": null,
+      "missing_pct_median": null,
+      "missing_pct_max": null,
+      "label_product_ro": null
+    },
+    {
+      "id": "wheel_size",
+      "label_ro": "mărimea roții",
+      "roles": [
+        {
+          "id": "tire",
+          "label_ro": "Anvelope"
+        },
+        {
+          "id": "tube",
+          "label_ro": "Camere"
+        }
+      ],
+      "shops_counted": 4,
+      "products_should_have": 2210,
+      "products_missing": 618,
+      "missing_pct_pooled": 28,
+      "missing_pct_min": null,
+      "missing_pct_median": null,
+      "missing_pct_max": null,
+      "label_product_ro": null
+    },
+    {
+      "id": "speeds",
+      "label_ro": "numărul de viteze",
+      "roles": [
+        {
+          "id": "chain",
+          "label_ro": "Lanțuri"
+        },
+        {
+          "id": "cassette",
+          "label_ro": "Casete"
+        }
+      ],
+      "shops_counted": 4,
+      "products_should_have": 980,
+      "products_missing": 211,
+      "missing_pct_pooled": 21.5,
+      "missing_pct_min": null,
+      "missing_pct_median": null,
+      "missing_pct_max": null,
+      "label_product_ro": null
+    }
+  ],
+  "method": {
+    "shop_count": 4,
+    "crawl_date_first": "2026-11-20",
+    "crawl_date_last": "2026-11-24",
+    "missing_definition": "SAMPLE DATA. A value is missing when the product page does not state it. We never guess it.",
+    "fit_definition": "SAMPLE DATA. A port matters for fit when the pack uses it to decide if two products work together. A product should have the port when its role carries it.",
+    "missing_definition_ro": "DATE DE PROBĂ. Unui produs îi lipsește o valoare când nu o găsim pe pagina lui. Nu ghicim nimic.",
+    "fit_definition_ro": "DATE DE PROBĂ. O valoare contează pentru potrivire când o regulă a pieței o folosește.",
+    "others_write_threshold_pct": 20,
+    "min_shops_for_spread": 5,
+    "min_shops_per_port": 2,
+    "data_source": "sample file for site development, not a real run",
+    "build_commit": "sample",
+    "generated_at": "2026-12-02T00:00:00Z",
+    "notes": [
+      "Invented values for layout only."
+    ]
+  }
+}

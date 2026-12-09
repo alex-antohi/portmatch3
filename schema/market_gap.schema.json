@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Market gap (public teaser data, aggregate and anonymous)",
+ "type": "object",
+ "required": ["schema_version", "market", "market_name_ro", "publishable", "reason", "headline", "ports", "method"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {"const": 2},
+  "market": {"type": "string"},
+  "market_name_ro": {"type": "string"},
+  "publishable": {"type": "boolean"},
+  "reason": {"type": ["string", "null"], "description": "why the market is not publishable; null when it is"},
+  "headline": {
+   "type": ["object", "null"],
+   "required": ["pairs_total", "pairs_missing", "missing_pct", "ports_listed"],
+   "additionalProperties": false,
+   "properties": {
+    "pairs_total": {"type": "integer", "minimum": 0},
+    "pairs_missing": {"type": "integer", "minimum": 0},
+    "missing_pct": {"type": "number", "minimum": 0, "maximum": 100},
+    "ports_listed": {"type": "integer", "minimum": 0}
+   }
+  },
+  "ports": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "label_ro", "label_product_ro", "roles", "shops_counted", "products_should_have", "products_missing",
+                 "missing_pct_pooled", "missing_pct_median"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string"},
+     "label_ro": {"type": "string", "description": "buyer label from the pack"},
+     "label_product_ro": {"type": ["string", "null"], "description": "neutral product-side label from the pack; null when the pack has none"},
+     "roles": {"type": "array", "items": {"type": "object", "required": ["id", "label_ro"], "additionalProperties": false,
+                                          "properties": {"id": {"type": "string"}, "label_ro": {"type": "string"}}}},
+     "shops_counted": {"type": "integer", "minimum": 3},
+     "products_should_have": {"type": "integer", "minimum": 1},
+     "products_missing": {"type": "integer", "minimum": 0},
+     "missing_pct_pooled": {"type": "number", "minimum": 0, "maximum": 100},
+     "missing_pct_median": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "null when fewer than min_shops_for_spread shops are counted"}
+    }
+   }
+  },
+  "method": {
+   "type": "object",
+   "required": ["shop_count", "crawl_date_first", "crawl_date_last", "missing_definition", "fit_definition", "missing_definition_ro",
+                "fit_definition_ro", "others_write_threshold_pct", "min_shops_per_port", "min_shops_for_spread", "data_source", "build_commit", "generated_at", "notes"],
+   "additionalProperties": false,
+   "properties": {
+    "shop_count": {"type": "integer", "minimum": 0},
+    "crawl_date_first": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "crawl_date_last": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "missing_definition": {"type": "string"},
+    "fit_definition": {"type": "string"},
+    "missing_definition_ro": {"type": "string"},
+    "fit_definition_ro": {"type": "string"},
+    "min_shops_for_spread": {"type": "integer"},
+    "others_write_threshold_pct": {"type": "number"},
+    "min_shops_per_port": {"type": "integer"},
+    "data_source": {"type": "string"},
+    "build_commit": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+   }
+  }
+ }
+}

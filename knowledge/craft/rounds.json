@@ -1,0 +1,129 @@
+{
+ "market": "beads",
+ "thresholds": {
+  "need_in_a_row": 3,
+  "min_correct_pct": 90.0,
+  "max_false_allows": 0,
+  "max_unknown_pct": 25.0,
+  "min_roles_pct": 95.0,
+  "max_gap_not_asked": 0,
+  "max_automatable_pct": 5.0,
+  "plateau_rounds": 3,
+  "set_by": "defaults (2026-11-28); the beads-only G18m switch was dropped on 2026-11-29: main splits «nu știm» by cause for every market (G19, threshold on ours)"
+ },
+ "rounds": [
+  {
+   "shop": "17m",
+   "cases": 58,
+   "correct_pct": 69.0,
+   "false_allows": 0,
+   "unknown_pct": 48.3,
+   "roles_pct": 90.1,
+   "result_file": "golden/holdout_result_first_build.json",
+   "note": "shop 17m, custom PHP with sitemap + JSON-LD (glue crawl), 2.100 products; found by the builder from the phase A candidate list",
+   "unknown_shop_pct": 19.0,
+   "unknown_nocheck_pct": 0.0,
+   "unknown_ours_pct": 29.3,
+   "gap_not_asked": 2,
+   "gap_not_asked_ids": [
+    "h41",
+    "h56"
+   ],
+   "admin_questions": 1070,
+   "admin_products": 1014,
+   "admin_products_pct": 48.3,
+   "recomputed": "2026-11-29 (G19 split; queue of the current build)"
+  },
+  {
+   "shop": "19m",
+   "first": {
+    "cases": 52,
+    "correct_pct": 38.5,
+    "false_allows": 1,
+    "unknown_pct": 78.8,
+    "roles_pct": 74.7,
+    "result_file": "golden/holdout_result_first_build.json",
+    "unknown_shop_pct": 9.6,
+    "unknown_nocheck_pct": 15.4,
+    "unknown_ours_pct": 53.8,
+    "gap_not_asked": 0,
+    "gap_not_asked_ids": [],
+    "admin_questions": 1764,
+    "admin_products": 1759,
+    "admin_products_pct": 81.2
+   },
+   "note": "round 2, 19m shop 19m (PrestaShop), first build, independent checker sonnet, 52 cases",
+   "final": {
+    "shop": "19m",
+    "cases": 56,
+    "correct_pct": 91.1,
+    "false_allows": 0,
+    "unknown_pct": 32.1,
+    "roles_pct": 96.9,
+    "result_file": "golden/final_result.json",
+    "unknown_shop_pct": 17.9,
+    "unknown_nocheck_pct": 7.1,
+    "unknown_ours_pct": 7.1,
+    "gap_not_asked": 0,
+    "gap_not_asked_ids": [],
+    "admin_questions": 900,
+    "admin_products": 896,
+    "admin_products_pct": 41.3,
+    "automatable_pct": 12.5,
+    "automatable": 39,
+    "automatable_estimate": 103,
+    "questions_checked": 304,
+    "questions_checked_all": false
+   },
+   "iterations": 2,
+   "agent_hours": 4.5
+  },
+  {
+   "shop": "21m",
+   "first": {
+    "shop": "21m",
+    "cases": 56,
+    "correct_pct": 82.1,
+    "false_allows": 1,
+    "unknown_pct": 37.5,
+    "roles_pct": 97.1,
+    "result_file": "golden/holdout_result_first_build.json",
+    "unknown_shop_pct": 16.1,
+    "unknown_nocheck_pct": 5.4,
+    "unknown_ours_pct": 16.1,
+    "gap_not_asked": 1,
+    "gap_not_asked_ids": [
+     "h47"
+    ],
+    "admin_questions": 2114,
+    "admin_products": 2010,
+    "admin_products_pct": 43.7
+   },
+   "note": "plain-HTML PHP shop, no sitemap, glue menu crawl, sample 4.599 of ~16.100; found by web search; h06/h18 fixed by the term N23m after the first measure",
+   "final": {
+    "shop": "21m",
+    "cases": 59,
+    "correct_pct": 91.5,
+    "false_allows": 0,
+    "unknown_pct": 16.9,
+    "roles_pct": 97.1,
+    "result_file": "golden/final_result.json",
+    "unknown_shop_pct": 8.5,
+    "unknown_nocheck_pct": 3.4,
+    "unknown_ours_pct": 5.1,
+    "gap_not_asked": 0,
+    "gap_not_asked_ids": [],
+    "admin_questions": 1358,
+    "admin_products": 1468,
+    "admin_products_pct": 31.9,
+    "automatable_pct": 1.3,
+    "automatable": 4,
+    "automatable_estimate": 15,
+    "questions_checked": 305,
+    "questions_checked_all": false
+   },
+   "iterations": 1,
+   "agent_hours": 2.5
+  }
+ ]
+}

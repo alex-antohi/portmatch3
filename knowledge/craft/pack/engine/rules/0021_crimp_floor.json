@@ -1,0 +1,40 @@
+{
+ "id": "crimp_floor",
+ "slot": "crimp_min",
+ "kind": "range_fit",
+ "roles": [
+  "crimp_end"
+ ],
+ "applies": {
+  "p": "sp.inner_diameter_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "from_pack_rule": 523,
+ "unit": "mm",
+ "quote": "sp.inner_diameter_mm.q",
+ "x": {
+  "expr": "v",
+  "vars": {
+   "v": "h.wire_mm"
+  }
+ },
+ "range": {
+  "max": "sp.inner_diameter_mm.mm"
+ },
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "physical floor only: a wire thicker than the inside diameter cannot enter the tube. The chart minimum (crimp_strands) is stricter and is a warning.",
+ "msgs": {
+  "ok": "Sârma ta de {v.v|fmt} mm intră în tubul cu diametrul interior de {max} mm.",
+  "above": "Nu se potrivește: sârma ta de {v.v|fmt} mm este mai groasă decât diametrul interior de {max} mm al tubului."
+ },
+ "verified": true,
+ "evidence": "shop_quote",
+ "evidence_url": "https://shop-j.example.test/learn/categories/essential-resources/charts/E94N-charts.html",
+ "evidence_quote": "0.015''/0.38mm 0.03\"/0.76mm 0.06\"/1.52mm 0.09\"/2.29mm",
+ "evidence_note": "chart «minimum inside diameter of crimp»: 1 strand = 2x the wire diameter (0.38 -> 0.76 mm), 2 strands = 4x (1.52 mm), 3 strands = 6x (2.29 mm); no +0.5 mm. Replaces craft #8 and #523 (INFIRMATE)."
+}

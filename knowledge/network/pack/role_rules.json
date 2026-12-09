@@ -1,0 +1,855 @@
+{
+ "categories": [
+  {
+   "re": "^cabluri\\s+kvm",
+   "role": "pc_cable",
+   "note": "K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "re": "^cablu\\s+hdmi",
+   "role": "hdmi_cable"
+  },
+  {
+   "re": "^cablu\\s+boxe",
+   "role": "speaker_cable"
+  },
+  {
+   "re": "^cablu\\s+coaxial",
+   "role": "coax_cable"
+  },
+  {
+   "re": "^cabluri\\s+de\\s+alarma",
+   "role": "alarm_cable"
+  },
+  {
+   "re": "^cabluri\\s+de\\s+incendiu",
+   "role": "fire_alarm_cable"
+  },
+  {
+   "re": "kvm|^carcase\\s+(?:rack|storage)",
+   "role": "rack_device"
+  },
+  {
+   "re": "^accesorii\\s+carcase|^adaptoare\\s+hdd|^cabluri\\s+adaptoare|^sisteme\\s+de\\s+racire|^storage\\s+kit",
+   "role": "pc_part"
+  },
+  {
+   "re": "fibra\\s+optica|pigtail|^shop-i\\s+fibra|cutii\\s+de\\s+jonctiune",
+   "role": "fiber_part",
+   "note": "fibre optics: not copper cabling (2026-12-02 c)"
+  },
+  {
+   "re": "^switch",
+   "role": "switch",
+   "note": "a shop category of network switches: rack ports (height, 19″/10″, depth) are read (2026-12-02 r2)"
+  },
+  {
+   "re": "^switch|^routere|access\\s*point|^acces\\s+point|wireless|^antene|^suporti\\s+antene|^shielduri|^sfp|media\\s*convertoare|^ups|^surse\\s+(?:de\\s+)?alimentare|smart\\s+home|internet\\s+of\\s+things|^iot|^lte|poe|routerboard|mikrotik|supraveghere|^camere|dvr|nvr|^monitoare|detecti|efractie|incendiu|control\\s+acces|automatizar|panouri\\s+solare|sisteme\\s+solare|transformatoare|invertoare|acumulatori|baterii|videointerfoane|iluminat|banda\\s+led|yale|electromagneti|hard\\s+disk|sonerii|turnichete|cititoare|butoane\\s+de\\s+acces|contacte\\s+magnetice|prize\\s+smart|^centrale|^tastaturi|^kit|posturi\\s+interioare|adaptoare\\s+wi-?fi|interfete|video\\s+balun|transmisie\\s+wireless|casa\\s+si\\s+tehnologie|solutii\\s+iluminat|cctv",
+   "role": "uncertain",
+   "note": "K1b (2026-12-03): a shop category outside the market proves no role by itself; the title names the thing (vetoes on `uncertain`), else it stays uncertain"
+  },
+  {
+   "re": "^canal\\s+cablu|^coliere|^elemente\\s+de\\s+prindere",
+   "role": "cable_install"
+  },
+  {
+   "re": "^organizatoare",
+   "role": "cable_manager"
+  },
+  {
+   "re": "prelungitoare\\s+rackabile|\\bpdu\\b",
+   "role": "pdu"
+  },
+  {
+   "re": "^(?:cabinete?|dulapuri?)\\b|^rack\\s+(?:de\\s+(?:perete|podea)|deschis)|^rack-?uri\\s+de\\s+(?:perete|podea)",
+   "role": "rack"
+  },
+  {
+   "re": "^raft|rafturi",
+   "role": "rack_shelf"
+  },
+  {
+   "re": "patch[\\s-]*panel",
+   "role": "patch_panel"
+  },
+  {
+   "re": "patch[\\s-]*cord",
+   "role": "patch_cord"
+  },
+  {
+   "re": "mufe[\\s-]+rj[\\s-]*45",
+   "role": "rj45_plug"
+  },
+  {
+   "re": "keystone",
+   "role": "keystone"
+  },
+  {
+   "re": "scule|testere|clesti",
+   "role": "tool"
+  },
+  {
+   "re": "telefonie",
+   "role": "telephone_part"
+  },
+  {
+   "re": "^cabluri$",
+   "role": "network_cable"
+  },
+  {
+   "re": "^rack-?uri(?:\\s+si\\s+accesorii|-si-accesorii)|^accesorii\\s+(?:cabinete|rack|montaj|diverse)|^sine\\s+pentru\\s+montare|^sisteme\\s+de\\s+climatizare",
+   "role": "rack_accessory"
+  }
+ ],
+ "title": [
+  {
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "role": "fiber_part",
+   "note": "fibre optic words (2026-12-02 c)"
+  },
+  {
+   "re": "molex|\\bsata\\b|storage\\s+kit|\\bbay\\b|\\bhdd\\b|\\bssd\\b|^sursa\\b.*\\bcarcas|grila\\s+protectie|sistem\\s+de\\s+racire|\\bcooler\\b|placa\\s+de\\s+baza",
+   "role": "pc_part"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:hdmi)",
+   "role": "hdmi_cable",
+   "note": "K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:coaxial)",
+   "role": "coax_cable"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:boxe|difuzor)",
+   "role": "speaker_cable"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:alarma)",
+   "role": "alarm_cable"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:incendiu)",
+   "role": "fire_alarm_cable"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:solar)",
+   "role": "solar_cable"
+  },
+  {
+   "re": "^cablu\\w*\\s+(?:de\\s+|pentru\\s+)?(?:kvm|vga|usb)",
+   "role": "pc_cable"
+  },
+  {
+   "re": "carcas[aă]\\s+(?:server|rack|storage)|\\bkvm\\b|consol[aă]\\s+(?:lcd|kvm)",
+   "role": "rack_device"
+  },
+  {
+   "re": "^(?:set\\s+\\d+\\s*buc\\w*\\s*-?\\s*)?(?:soricei|coliere|colier)\\b|^canal\\s+(?:de\\s+)?cablu|jgheab|velcro|\\barici\\b|^cutie\\s+de\\s+distributie|^doz[aă]\\b|^clem[aă]\\b",
+   "role": "cable_install"
+  },
+  {
+   "re": "patch[\\s-]*panel|panou\\s+(?:de\\s+)?patch",
+   "role": "patch_panel"
+  },
+  {
+   "re": "patch[\\s-]*cord",
+   "role": "patch_cord"
+  },
+  {
+   "re": "^(?:set\\s+\\d+\\s*buc\\w*\\s*-?\\s*)?(?:raft|polit[ae]|tava)\\b",
+   "role": "rack_shelf"
+  },
+  {
+   "re": "\\bpdu\\b|bara\\s+(?:de\\s+)?alimentare|prelungitor\\w*\\s+(?:de\\s+)?rack|^prelungitor\\w*\\b.*\\bpriz",
+   "role": "pdu"
+  },
+  {
+   "re": "^(?:dulap|cabinet)\\b|^rack\\b.*\\b\\d{1,2}\\s*u\\b",
+   "role": "rack"
+  },
+  {
+   "re": "organizator\\w*|ghidaj\\w*|cable\\s+manager|panou\\s+(?:de\\s+)?(?:organizare|management)|wire\\s+manager",
+   "role": "cable_manager"
+  },
+  {
+   "re": "ventilator\\w*|panou\\s+orb|blank\\s+panel|cage\\s*nut|surub\\w*\\s+(?:si\\s+|cu\\s+)?piulit\\w*|\\broti\\b|panou\\s+blank|\\bblank\\b|termostat|impamantare|incuietoare|^sin[aăe]\\b|picioare|^set\\s+surub|suruburi|aeroterm|lamp[aă]\\s+(?:de\\s+)?iluminare|^baterie\\s+de\\s+\\w+\\s+ventilatoare|unitate\\s+de\\s+racire|^capac\\s+rack",
+   "role": "rack_accessory"
+  },
+  {
+   "re": "^cablu\\s+(?:de\\s+)?alimentare|\\b(?:c13|c14|c19|c20)\\b.*\\bcablu\\b|\\bcablu\\b.*\\b(?:c13|c14|c19|c20)\\b",
+   "role": "power_cord"
+  },
+  {
+   "re": "^(?:set\\s+\\d+\\s*buc\\w*\\s*-?\\s*)?cupl[ae]\\b",
+   "role": "coupler"
+  },
+  {
+   "re": "keystone",
+   "role": "keystone"
+  },
+  {
+   "re": "manson\\w*|protecti\\w*\\s+(?:pentru\\s+)?muf\\w*|\\bboot\\b",
+   "role": "plug_boot"
+  },
+  {
+   "re": "\\brj[\\s-]*(?:11|12|9)\\b(?!.*\\brj[\\s-]*45\\b)|telefon\\w*|\\bcat\\.?\\s*3\\b",
+   "role": "telephone_part"
+  },
+  {
+   "re": "^(?:set\\s+\\d+\\s*buc\\w*\\s*-?\\s*)?(?:muf[ae]|conector\\w*)\\b.*\\brj[\\s-]*45\\b|^(?:set\\s+\\d+\\s*buc\\w*\\s*-?\\s*)?muf[ae]\\b",
+   "role": "rj45_plug"
+  },
+  {
+   "re": "^cle[sș]te|sertizat|\\btester\\w*|punch[\\s-]*down|dezizolat\\w*|^scula|^unealt|multimetru|^trusa\\b|\\blsa\\b",
+   "role": "tool"
+  },
+  {
+   "re": "priz[ae]\\s+(?:de\\s+)?(?:retea|date)|faceplate|\\brama\\b|priz[ae]\\s+(?:simpl|dubl|tripl)\\w*|^priz[aă]\\s+rj",
+   "role": "faceplate"
+  },
+  {
+   "re": "^cablu\\b.*\\b(?:utp|ftp|stp|sftp|s/ftp|f/utp|u/utp)\\b|^cablu\\s+(?:de\\s+)?retea",
+   "role": "network_cable"
+  },
+  {
+   "re": "^switch\\b(?!\\s+kvm)|\\bswitch\\s+(?:desktop|rackabil|\\d+\\s*porturi|gigabit|poe|managed|smart|unmanaged|ethernet|de\\s+retea)",
+   "role": "switch",
+   "note": "a network switch by clear words (2026-12-02 r2)"
+  },
+  {
+   "re": "\\bswitch\\b|\\brouter\\w*|access\\s*point|\\bantena\\b|\\bantene\\b|\\bsfp\\+?\\b|\\bups\\b|\\bpoe\\b|injector|media\\s*-?\\s*convertor|\\bcamer[aă]\\b|\\bdvr\\b|\\bnvr\\b|\\bmonitor\\b|detector|\\bsenzor\\w*|sirena|central[aă]\\s+(?:de\\s+)?(?:alarma|efractie|incendiu)|\\bwi-?fi\\b|wireless|\\blte\\b|\\bmodem\\b|acumulator|alimentator|^sursa\\b|\\bnas\\b|videointerfon|interfon|\\byale\\b|electromagnet|\\bhdd\\b|\\bbalun\\b|routerboard|mikrotik|ubiquiti|\\bmesh\\b|\\bpanou\\s+solar|invertor|\\bled\\b|\\b(?:rp-?\\s*)?sma\\b|\\bn\\s+(?:female|male)\\b|crc9|u\\.?fl\\b|twistport|stabilizator|bricheta|din\\s+rail|easy\\s+bracket|teltonika|rf\\s+elements|\\bjack\\s+3\\.5|\\brca\\b|\\byala\\b|\\bcartela\\b|post\\s+interior",
+   "role": "uncertain",
+   "note": "K1b (2026-12-03): a shop category outside the market proves no role by itself; the title names the thing (vetoes on `uncertain`), else it stays uncertain"
+  }
+ ],
+ "veto": [
+  {
+   "role": "rack",
+   "re": "^(?:raft|polit[ae]|tava)\\b",
+   "to": "rack_shelf",
+   "note": "a shelf in the rack category"
+  },
+  {
+   "role": "rack",
+   "re": "ventilator|\\broti\\b|picioare|surub|panou\\s+orb",
+   "to": "rack_accessory",
+   "note": "an accessory in the rack category"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "^(?:dulap|cabinet)\\b|^rack\\s+(?:de\\s+(?:podea|perete)|deschis)|^rack\\b.*\\b\\d{1,2}\\s*u\\b",
+   "to": "rack",
+   "note": "a cabinet in the parent rack category"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "patch[\\s-]*panel",
+   "to": "patch_panel",
+   "note": "a patch panel in the parent rack category"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\bpdu\\b|bara\\s+(?:de\\s+)?alimentare",
+   "to": "pdu",
+   "note": "a PDU in the parent rack category"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "^(?:raft|polit[ae]|tava)\\b",
+   "to": "rack_shelf",
+   "note": "a shelf in the parent rack category"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "organizator|ghidaj",
+   "to": "cable_manager",
+   "note": "a cable manager in the parent rack category"
+  },
+  {
+   "role": "keystone",
+   "re": "^cupl[ae]\\b",
+   "to": "coupler",
+   "note": "shop-a: couplers sit in the keystone category"
+  },
+  {
+   "role": "network_cable",
+   "re": "patch[\\s-]*cord",
+   "to": "patch_cord",
+   "note": "a patch cord in the cable category"
+  },
+  {
+   "role": "network_cable",
+   "re": "alimentare|\\bc1[349]\\b|\\bc20\\b|schuko",
+   "to": "power_cord",
+   "note": "a power cord in the cable category"
+  },
+  {
+   "role": "network_cable",
+   "re": "\\bcat\\.?\\s*3\\b|telefon",
+   "to": "telephone_part",
+   "note": "telephone cable"
+  },
+  {
+   "role": "rack",
+   "re": "panou\\s+blank|\\bblank\\b|organizator|ghidaj|termostat|impamantare|incuietoare|aeroterm|\\bkvm\\b",
+   "to": "rack_accessory",
+   "note": "an accessory in a cabinet category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\bkvm\\b|carcas[aă]\\s+(?:server|rack)",
+   "to": "rack_device",
+   "note": "a rack device in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "wire\\s+manager",
+   "to": "cable_manager",
+   "note": "a cable manager in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:\\bhdmi\\b))(?:^cablu\\w*\\b)",
+   "to": "hdmi_cable",
+   "note": "a cable in an accessory category (2026-12-02 b); K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:coaxial|\\brg[\\s-]?(?:6|11|58|59)\\b))(?:^cablu\\w*\\b)",
+   "to": "coax_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:\\bboxe\\b|difuzor|\\baudio\\b))(?:^cablu\\w*\\b)",
+   "to": "speaker_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:alarma))(?:^cablu\\w*\\b)",
+   "to": "alarm_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:incendiu))(?:^cablu\\w*\\b)",
+   "to": "fire_alarm_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:\\bsolar\\b|h1z2z2))(?:^cablu\\w*\\b)",
+   "to": "solar_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:\\bkvm\\b|\\bsphd\\b|\\busb\\b|\\bvga\\b))(?:^cablu\\w*\\b)",
+   "to": "pc_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "(?=.*(?:impamant\\w*))(?:^cablu\\w*\\b)",
+   "to": "ground_cable",
+   "note": "a cable in an accessory category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "^cablu\\w*\\b",
+   "to": "uncertain",
+   "note": "a cable of no named kind: K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:\\bhdmi\\b))(?:^cablu\\w*\\b)",
+   "to": "hdmi_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b); K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:coaxial|\\brg[\\s-]?(?:6|11|58|59)\\b))(?:^cablu\\w*\\b)",
+   "to": "coax_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:\\bboxe\\b|difuzor|\\baudio\\b))(?:^cablu\\w*\\b)",
+   "to": "speaker_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:alarma))(?:^cablu\\w*\\b)",
+   "to": "alarm_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:incendiu))(?:^cablu\\w*\\b)",
+   "to": "fire_alarm_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:\\bsolar\\b|h1z2z2))(?:^cablu\\w*\\b)",
+   "to": "solar_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:\\bkvm\\b|\\bsphd\\b|\\busb\\b|\\bvga\\b))(?:^cablu\\w*\\b)",
+   "to": "pc_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "(?=.*(?:impamant\\w*))(?:^cablu\\w*\\b)",
+   "to": "ground_cable",
+   "note": "a KVM cable in the KVM category (2026-12-02 b)"
+  },
+  {
+   "role": "rack_device",
+   "re": "^cablu\\w*\\b",
+   "to": "uncertain",
+   "note": "a cable of no named kind: K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "rack_device",
+   "re": "^sine\\b|^set\\s+",
+   "to": "rack_accessory",
+   "note": "rails or kits in a case category (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:\\bhdmi\\b))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "hdmi_cable",
+   "note": "not a network cable (2026-12-02 b); K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:coaxial|\\brg[\\s-]?(?:6|11|58|59)\\b))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "coax_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:\\bboxe\\b|difuzor|\\baudio\\b))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "speaker_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:alarma))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "alarm_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:incendiu))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "fire_alarm_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:\\bsolar\\b|h1z2z2))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "solar_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:\\bkvm\\b|\\bsphd\\b|\\busb\\b|\\bvga\\b))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "pc_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*(?:impamant\\w*))(?:\\bhdmi\\b|coaxial|\\bboxe\\b|alarma|incendiu|difuzor)",
+   "to": "ground_cable",
+   "note": "not a network cable (2026-12-02 b)"
+  },
+  {
+   "role": "patch_cord",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "rj45_plug",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "network_cable",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "coupler",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "keystone",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "telephone_part",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "plug_boot",
+   "re": "fibr[aă]\\s+optic|\\bpigtail|\\b(?:sc|lc|fc|st|e2000|mtp|mpo)\\s*[/-]?\\s*(?:upc|apc|pc)\\b|\\b(?:sc|lc|fc|st)\\s*[-/]\\s*(?:sc|lc|fc|st)\\b|single\\s*-?\\s*mode|multi\\s*-?\\s*mode|\\bom[1-5]\\b|\\bos[12]\\b|\\bsimplex\\b|\\bduplex\\b.*\\bfibr|\\bodf\\b|\\botdr\\b|splitter\\s+(?:optic|plc)|\\bgpon\\b|\\bepon\\b|\\bftth\\b",
+   "to": "fiber_part",
+   "note": "a fibre part (2026-12-02 c)"
+  },
+  {
+   "role": "uncertain",
+   "re": "carcas\\w*\\s+(?:de\\s+)?server|\\bbay\\b|molex|\\bsata\\b",
+   "to": "pc_part",
+   "note": "a server case part in a power category (2026-12-02 c)"
+  },
+  {
+   "role": "uncertain",
+   "re": "^(?:dulap|cabinet)\\b|^rack\\b.*\\b\\d{1,2}\\s*u\\b",
+   "to": "rack",
+   "note": "a cabinet in an outside category (2026-12-02 c)"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bpdu\\b|prelungitor\\w*\\s+(?:de\\s+)?rack",
+   "to": "pdu",
+   "note": "a PDU in an outside category (2026-12-02 c)"
+  },
+  {
+   "role": "uncertain",
+   "re": "patch[\\s-]*panel",
+   "to": "patch_panel",
+   "note": "a patch panel in an outside category (2026-12-02 c)"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\b(?:muf[ae]|conector\\w*)\\b.*\\brj[\\s-]*45\\b",
+   "to": "rj45_plug",
+   "note": "an RJ45 plug in an outside category (2026-12-02 c)"
+  },
+  {
+   "role": "uncertain",
+   "re": "patch[\\s-]*cord\\b(?!.*fibr)",
+   "to": "patch_cord",
+   "note": "a patch cord in an outside category (2026-12-02 c)"
+  },
+  {
+   "role": "rj45_plug",
+   "re": "\\bbnc\\b|\\bjack\\b|\\brca\\b|\\bf[\\s-]+(?:connector|mufa)\\b",
+   "to": "connector_adapter",
+   "note": "an audio / coax plug, not RJ45 (2026-12-02 d); K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "keystone",
+   "re": "^instrument|unealt|\\btool\\b",
+   "to": "tool",
+   "note": "a keystone tool (2026-12-02 d)"
+  },
+  {
+   "role": "telephone_part",
+   "re": "\\bata\\b|telefonie\\s+ip|\\bvoip\\b|\\bip\\s+phone",
+   "to": "voip_adapter",
+   "note": "IP telephony gear (2026-12-02 d); K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "fiber_part",
+   "re": "patch\\s*-?\\s*panel",
+   "to": "patch_panel",
+   "note": "a fibre patch panel is still a rack panel (units, width class) (2026-12-02 e)"
+  },
+  {
+   "role": "uncertain",
+   "re": "^prelungitor\\w*\\b.*\\bpriz",
+   "to": "pdu",
+   "note": "a power strip with outlets in a UPS category (2026-12-02 e)"
+  },
+  {
+   "role": "switch",
+   "re": "(?=.*(?:\\brouter\\w*|\\bhex\\b|\\bhap\\b))(?:^(?!.*\\bswitch)|\\bkvm\\b)",
+   "to": "router",
+   "note": "a product in a switch category that is not a switch (or a KVM switch) (2026-12-02 r2)"
+  },
+  {
+   "role": "switch",
+   "re": "(?=.*(?:injector|\\bpoe\\b|separator))(?:^(?!.*\\bswitch)|\\bkvm\\b)",
+   "to": "poe_device",
+   "note": "a product in a switch category that is not a switch (or a KVM switch) (2026-12-02 r2)"
+  },
+  {
+   "role": "switch",
+   "re": "(?=.*(?:\\bsfp\\+?\\b|modul\\s+optic|transceiver))(?:^(?!.*\\bswitch)|\\bkvm\\b)",
+   "to": "media_converter",
+   "note": "a product in a switch category that is not a switch (or a KVM switch) (2026-12-02 r2)"
+  },
+  {
+   "role": "switch",
+   "re": "(?=.*(?:\\bkvm\\b))(?:^(?!.*\\bswitch)|\\bkvm\\b)",
+   "to": "kvm_switch",
+   "note": "a product in a switch category that is not a switch (or a KVM switch) (2026-12-02 r2)"
+  },
+  {
+   "role": "switch",
+   "re": "^(?!.*\\bswitch)|\\bkvm\\b",
+   "to": "uncertain",
+   "note": "a product in a switch category that is not a switch (or a KVM switch) (2026-12-02 r2); K1b (2026-12-03): the catch-all is split into named catalogue roles (knowledge/roles.json), all outside the network scope"
+  },
+  {
+   "role": "rj45_plug",
+   "re": "\\bprelungire\\b|female\\s*-\\s*(?:rj[\\s-]*45\\s*)?female|mama\\s*-\\s*mama",
+   "to": "coupler",
+   "note": "an extension coupler («Mufa de prelungire», «RJ45 Female - RJ45 Female»): no conductor contacts (2026-12-02 r2)"
+  },
+  {
+   "role": "uncertain",
+   "re": "^(?:monitor|display|ecran)\\b|viewport",
+   "to": "display",
+   "note": "K1b (2026-12-03): a shop category outside the market proves no role by itself; the title names the thing (vetoes on `uncertain`), else it stays uncertain"
+  },
+  {
+   "role": "uncertain",
+   "re": "^kit\\s+(?:bariera|automatizare)|^bariera\\s+auto|^kit\\s+porti|automatizare\\s+poart",
+   "to": "gate_automation"
+  },
+  {
+   "role": "uncertain",
+   "re": "^(?:kit\\s+)?sonerie|doorbell|video-?\\s*interfon|interfon|post(?:uri)?\\s+(?:interior|exterior)|panou\\s+exterior|terminal\\s+(?:video|audio)|doza\\s+derivatie\\s+video|vizor",
+   "to": "intercom"
+  },
+  {
+   "role": "uncertain",
+   "re": "^(?:antena|antenna|ant)\\b|^hgo-antenna",
+   "to": "antenna"
+  },
+  {
+   "role": "uncertain",
+   "re": "kit\\s+supraveghere|sistem\\w*\\s+(?:complet\\s+)?(?:de\\s+)?supraveghere|sistem\\s+supraveghere",
+   "to": "cctv_kit"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bnvr\\b|\\bdvr\\b|\\bxvr\\b|video\\s+recorder",
+   "to": "video_recorder"
+  },
+  {
+   "role": "uncertain",
+   "re": "decodor|decoder|video\\s*-?\\s*wall|videowall|splitter\\s+hdmi|distribuitor\\s+hdmi|player\\s+multimedia|multifunction\\s+box|digital\\s+signage|totem|transmi\\w*\\s+wireless|partajare\\s+ecran|controller\\s+(?:lcd|ir)|joystick",
+   "to": "av_controller"
+  },
+  {
+   "role": "uncertain",
+   "re": "^suport\\w*\\b.*\\bcamer",
+   "to": "mounting_bracket"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bcamer[ae]\\b|\\bcamera\\b",
+   "to": "camera"
+  },
+  {
+   "role": "uncertain",
+   "re": "invertor|regulator\\s+(?:de\\s+)?incarcare|panou\\w*\\s+(?:solar|fotovoltaic)|fotovoltaic|\\bmc4\\b|off\\s+grid|optimizator|smart\\s*logger|controler\\s+solar|\\bpv\\b|sun2000",
+   "to": "solar_equipment"
+  },
+  {
+   "role": "uncertain",
+   "re": "statie\\s+de\\s+incarcare",
+   "to": "ev_charger"
+  },
+  {
+   "role": "uncertain",
+   "re": "termostat|robot\\s+(?:aspirator|de\\s+tuns)|purificator|\\bbec\\w*\\s+(?:led\\s+)?smart|becuri\\s+smart|priz[ae]\\s+(?:inteligent|smart|cu\\s+masurare|digitala|schuko\\s+inteligent)|prize\\s+smart|smart\\s+home|\\bzigbee\\b|temperatura\\s+(?:si\\s+)?umiditate|releu|intrerupator|sonoff|shelly|nspanel|switch\\s+inteligent|prelungitor\\s+inteligent|hub\\s+inteligent|controller?\\s+inteligent|^controler\\b",
+   "to": "smart_home_device"
+  },
+  {
+   "role": "uncertain",
+   "re": "shield\\b.*\\bantena|radome|twistport|^suport\\w*\\b.*\\bantena|u-?bolt|^carlig|catarg",
+   "to": "antenna_accessory"
+  },
+  {
+   "role": "uncertain",
+   "re": "^suport\\w*|\\bmount\\b|bracket|solidmount|urechi\\s+rackabile|rack-?\\s*mount\\s+kit|din\\s*-?\\s*rail|^stand\\b",
+   "to": "mounting_bracket"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bmonitor\\s+lcd",
+   "to": "display"
+  },
+  {
+   "role": "uncertain",
+   "re": "controller\\s+(?:hardware|unifi)|omada\\s+oc|dreamwall|dream\\s+(?:machine|router)",
+   "to": "router"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\brouter\\w*|router\\s*board|\\brb\\d|\\bhex\\b|\\bhap\\b|cloud\\s+key|\\bgateway\\b|\\bmodem\\b|flybox|\\bccr\\d",
+   "to": "router"
+  },
+  {
+   "role": "uncertain",
+   "re": "access\\s*point|acces\\s+point|\\bcap\\b|\\bwap\\b|\\bwsap\\b|audience|basestation|airmax|airfiber|isostation|basebox|nanostation|nanobeam|litebeam|powerbeam|\\bsxt\\w*|omnitik|groove|\\bltap\\b|wireless\\s+wire|\\bmesh\\w*|\\bcpe\\b|building-to-building|\\bptp\\b",
+   "to": "access_point"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bantena\\b|\\bantene\\b|\\bantenna\\b",
+   "to": "antenna"
+  },
+  {
+   "role": "uncertain",
+   "re": "modul\\s+radio|\\br11e\\w*|mini\\s*pci|^modul\\s+(?:3g|4g|lte|wireless)|knot\\s+embedded|tag\\s+iot|dongle",
+   "to": "wireless_module"
+  },
+  {
+   "role": "uncertain",
+   "re": "media\\s*-?\\s*convert\\w*|mediaconvert\\w*|\\bq?sfp\\d*\\+?\\b|transceiver|modul\\s+optic|\\bdac\\b",
+   "to": "media_converter"
+  },
+  {
+   "role": "uncertain",
+   "re": "surge\\s+protector|supratensiune|descarcari\\s+electrice|stabilizator",
+   "to": "surge_protector"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bups\\b|back-?\\s*up",
+   "to": "ups"
+  },
+  {
+   "role": "uncertain",
+   "re": "injector|\\bpoe\\b|repeater|separator",
+   "to": "poe_device"
+  },
+  {
+   "role": "uncertain",
+   "re": "adaptor\\b.*\\b(?:usb|wireless|wi-?fi|bluetooth|tip\\s+c|hdmi)|powerline|poweline|pwr-?\\s*line|adaptor\\s+de\\s+retea|placa\\s+de\\s+retea(?!.*panou)|\\bhub\\s+(?:usb|\\d)|extensie\\s+wi-?fi",
+   "to": "network_adapter"
+  },
+  {
+   "role": "uncertain",
+   "re": "detector\\w*\\s+(?:de\\s+)?(?:fum|co|gaz|conventional|temperatura)|detector\\w*\\s+(?:\\w+\\s+)?fum|incendiu|\\bfum\\b|sirena|aerosoli",
+   "to": "fire_alarm_device"
+  },
+  {
+   "role": "uncertain",
+   "re": "^centrala\\b(?!.*control\\s+acces)|centrala\\w*\\s+(?:de\\s+)?(?:alarma|efractie)|tastatura|detector|senzor|\\bsensor\\b|bariera\\s+ir|\\bpir\\b|contact\\s+magnetic|sistem\\w*\\s+de\\s+alarma|kit\\s+alarma|homesensor|comunicator|pedal\\w*\\s+de\\s+panica|radio\\s+comanda|soft\\s+monitorizare|zone\\s+cablate|dispozitive\\s+adresabile|intrare\\s+universal|placa\\s+de\\s+retea\\b.*\\bpanou",
+   "to": "alarm_device"
+  },
+  {
+   "role": "uncertain",
+   "re": "acumulator\\w*|\\bbateri[ei]\\b|\\bbattery\\b",
+   "to": "battery"
+  },
+  {
+   "role": "uncertain",
+   "re": "^surs[aă]\\b|alimentator|^adaptor\\b.*\\d\\s*v\\b|\\b\\d+\\s*v\\s*[/ ]?\\s*\\d+(?:[.,]\\d+)?\\s*a\\b|transformator|smartpower|alimentare\\s+redundant|dc-?\\s*dc|step-?\\s*down|bricheta\\s+auto|alimentare\\s+auto|^cablu\\s+alimentare",
+   "to": "power_supply"
+  },
+  {
+   "role": "uncertain",
+   "re": "cititor|proximitate|\\brfid\\b|cartel[ae]\\s+(?:de\\s+)?acces|access\\s+(?:reader|hub|card)|unifi\\s+access|buton\\w*|\\byal[aă]\\b|\\byale\\b|bolt\\s+electric|\\bbolt\\b|electromagnet|turnichet|control\\s+acces|incuietoare|amortizor|pontaj|legatura\\s+flexibila|placa\\s+armatura|grebl\\w*\\s+electric|timer\\b",
+   "to": "access_control"
+  },
+  {
+   "role": "uncertain",
+   "re": "automatizar\\w*|bariera|telecomanda|poart[aă]\\s+(?:acrilica|batanta|culisanta)|\\bbrat\\b|\\bmotor\\b|fotocelul\\w*|semnalizare|selector\\s+programe|deblocator|arc\\s+de\\s+echilibrare|\\bditec\\b|motorline|optimo|\\b5ri\\d+|benzi\\s+reflectorizante|angrenaj",
+   "to": "gate_automation"
+  },
+  {
+   "role": "uncertain",
+   "re": "lantern\\w*|\\bbec\\w*\\b|banda\\s+(?:led|neonflex)|neonflex|profil\\s+aluminiu|iluminat|^lamp[aă]\\b|proiector\\s+led",
+   "to": "lighting"
+  },
+  {
+   "role": "uncertain",
+   "re": "hard\\s*disk|\\bhdd\\b|\\bssd\\b|micro\\s*sd|card\\s+(?:de\\s+)?memorie|network\\s+attached\\s+storage|\\bnas\\b|synology",
+   "to": "storage_media"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bata\\b|telefonie\\s+ip|\\bvoip\\b",
+   "to": "voip_adapter"
+  },
+  {
+   "role": "uncertain",
+   "re": "extender|\\bbalun\\b|videobalon|izolator\\s+video",
+   "to": "video_extender"
+  },
+  {
+   "role": "uncertain",
+   "re": "\\bmuf[ae]\\b|\\bconector\\w*|^adaptor\\b.*\\b(?:rp-?\\s*sma|sma|n|bnc|jack|rca|f)\\b|\\bbnc\\b|\\brca\\b|\\bjack\\b|\\bsma\\b|u\\.?fl\\b|twistport",
+   "to": "connector_adapter"
+  },
+  {
+   "role": "uncertain",
+   "re": "^carcas[aă]|^cutie|^firida|^doza",
+   "to": "enclosure"
+  },
+  {
+   "role": "uncertain",
+   "re": "^brid[aă]\\b|^clem[ae]\\b|element\\s+de\\s+fixare\\s+cablu|tub\\s+flexibil",
+   "to": "cable_install"
+  },
+  {
+   "role": "uncertain",
+   "re": "tester|termometru|burghiu|banda\\s+izolatoare",
+   "to": "tool"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:\\bhdmi\\b)",
+   "to": "hdmi_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:coaxial|\\brg[\\s-]?(?:6|11|58|59)\\b)",
+   "to": "coax_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:\\bboxe\\b|difuzor|\\baudio\\b)",
+   "to": "speaker_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:alarma)",
+   "to": "alarm_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:incendiu)",
+   "to": "fire_alarm_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:\\bsolar\\b|h1z2z2)",
+   "to": "solar_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:\\bkvm\\b|\\bsphd\\b|\\busb\\b|\\bvga\\b)",
+   "to": "pc_cable"
+  },
+  {
+   "role": "uncertain",
+   "re": "^cablu\\w*\\b.*(?:impamant\\w*)",
+   "to": "ground_cable"
+  }
+ ],
+ "drop": "^$"
+}

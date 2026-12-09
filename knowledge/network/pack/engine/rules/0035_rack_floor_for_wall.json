@@ -1,0 +1,35 @@
+{
+ "id": "rack_floor_for_wall",
+ "slot": "rack_mount",
+ "kind": "table",
+ "roles": [
+  "rack"
+ ],
+ "basis": "identity",
+ "applies": {
+  "all": [
+   {
+    "p": "h.rack_mount_need",
+    "eq": "perete"
+   },
+   {
+    "p": "sp.rack_mount.k",
+    "eq": "podea"
+   }
+  ]
+ },
+ "note": "the maker names the cabinet a FLOOR cabinet («de podea», «stand alone», «free standing»): it stands on feet or a plinth and has no wall fixing; the buyer needs a WALL rack, a different product type (identity). The page quote of the product is the basis.",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "block",
+   "quote": "sp.rack_mount.q",
+   "msg": "Nu se potrivește: pagina îl descrie ca rack de podea, iar tu ai nevoie de unul de perete; un dulap de podea stă pe picioare și nu are prindere pe perete."
+  }
+ ],
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "rack_floor_page",
+ "evidence_url": "https://n04.example.test/",
+ "evidence_quote": "Se montează pe patru picioare cu reglaj de nivel"
+}

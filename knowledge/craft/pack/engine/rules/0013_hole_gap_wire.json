@@ -1,0 +1,31 @@
+{
+ "id": "hole_gap_wire",
+ "slot": "hole",
+ "kind": "table",
+ "roles": [
+  "beading_wire"
+ ],
+ "basis": "practice",
+ "evidence": "pack_note",
+ "verified": false,
+ "applies": {
+  "all": [
+   {
+    "p": "sp.diameter_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "h.hole_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "companion: the page does not state the value, the buyer gave theirs: unknown (never \"nu se potrivește\")",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: nu am găsit pe pagină grosimea sârmei; verifică pe pagina produsului."
+  }
+ ]
+}

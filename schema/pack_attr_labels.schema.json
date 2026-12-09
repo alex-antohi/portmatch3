@@ -1,0 +1,4 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "pack_attr_labels.schema.json",
+ "title": "Pack key attr_labels (knowledge/<market>/pack/attr_labels.json)",
+ "description": "Romanian labels of attrs that have no label of their own: an attr_synonyms key whose port is not in ports.json. portmatch.packs.attr_labels reads it; it wins over the port labels.",
+ "type": "object", "propertyNames": {"pattern": "^[a-z0-9_]+$"}, "additionalProperties": {"type": "string", "minLength": 1}}

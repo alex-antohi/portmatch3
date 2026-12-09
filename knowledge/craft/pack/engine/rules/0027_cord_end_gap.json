@@ -1,0 +1,31 @@
+{
+ "id": "cord_end_gap",
+ "slot": "cord",
+ "kind": "table",
+ "roles": [
+  "cord_end"
+ ],
+ "basis": "practice",
+ "evidence": "pack_note",
+ "verified": false,
+ "applies": {
+  "all": [
+   {
+    "p": "sp.inner_diameter_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "h.cord_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "companion: the page does not state the value, the buyer gave theirs: unknown (never \"nu se potrivește\")",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: nu am găsit pe pagină diametrul interior al capătului de șnur; verifică pe pagina produsului."
+  }
+ ]
+}

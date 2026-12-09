@@ -1,0 +1,619 @@
+{
+ "roles": [
+  {
+   "id": "art_paint",
+   "label_ro": "Vopsea acrilică / artistică",
+   "family": "art_supply"
+  },
+  {
+   "id": "canvas",
+   "label_ro": "Pânză de pictură",
+   "family": "art_supply"
+  },
+  {
+   "id": "coax_cable",
+   "label_ro": "Cabluri coaxiale (TV, CCTV)",
+   "family": "av_cable"
+  },
+  {
+   "id": "connector_adapter",
+   "label_ro": "Mufe și adaptoare (RF, audio, video)",
+   "family": "av_cable"
+  },
+  {
+   "id": "hdmi_cable",
+   "label_ro": "Cabluri HDMI",
+   "family": "av_cable"
+  },
+  {
+   "id": "pc_cable",
+   "label_ro": "Cabluri pentru calculator (USB, VGA, KVM)",
+   "family": "av_cable"
+  },
+  {
+   "id": "speaker_cable",
+   "label_ro": "Cabluri pentru boxe și audio",
+   "family": "av_cable"
+  },
+  {
+   "id": "bead",
+   "label_ro": "Mărgele",
+   "family": "bead"
+  },
+  {
+   "id": "gemstone_bead",
+   "label_ro": "Mărgele din pietre semiprețioase",
+   "family": "bead"
+  },
+  {
+   "id": "seed_bead",
+   "label_ro": "Mărgele de nisip (rocaille, Miyuki, Toho)",
+   "family": "bead"
+  },
+  {
+   "id": "beading_wire",
+   "label_ro": "Sârmă pentru bijuterii",
+   "family": "cord_wire"
+  },
+  {
+   "id": "chain",
+   "label_ro": "Lanț pentru bijuterii",
+   "family": "cord_wire"
+  },
+  {
+   "id": "cord",
+   "label_ro": "Șnur și ață de înșirat",
+   "family": "cord_wire"
+  },
+  {
+   "id": "elastic_cord",
+   "label_ro": "Șnur elastic",
+   "family": "cord_wire"
+  },
+  {
+   "id": "flat_cord",
+   "label_ro": "Șnur plat și bandă",
+   "family": "cord_wire"
+  },
+  {
+   "id": "craft_kit",
+   "label_ro": "Set creativ / kit",
+   "family": "craft_kit"
+  },
+  {
+   "id": "clay_accessory",
+   "label_ro": "Accesorii pentru pasta de modelaj",
+   "family": "craft_material"
+  },
+  {
+   "id": "craft_shape",
+   "label_ro": "Figurine și forme decorative (fără gaură)",
+   "family": "craft_material"
+  },
+  {
+   "id": "modelling_clay",
+   "label_ro": "Pastă și lut de modelaj (FIMO)",
+   "family": "craft_material"
+  },
+  {
+   "id": "sequins",
+   "label_ro": "Paiete",
+   "family": "craft_material"
+  },
+  {
+   "id": "artificial_flower",
+   "label_ro": "Flori artificiale și buchete",
+   "family": "decor"
+  },
+  {
+   "id": "christmas_decor",
+   "label_ro": "Decorațiuni de Crăciun",
+   "family": "decor"
+  },
+  {
+   "id": "decor_branch",
+   "label_ro": "Crenguțe decorative",
+   "family": "decor"
+  },
+  {
+   "id": "decor_grass",
+   "label_ro": "Iarbă decorativă",
+   "family": "decor"
+  },
+  {
+   "id": "feather",
+   "label_ro": "Pene decorative",
+   "family": "decor"
+  },
+  {
+   "id": "flower_stamen",
+   "label_ro": "Stamine pentru flori",
+   "family": "decor"
+  },
+  {
+   "id": "garland",
+   "label_ro": "Ghirlande decorative",
+   "family": "decor"
+  },
+  {
+   "id": "natural_decor",
+   "label_ro": "Materiale naturale pentru decor (mușchi, rafie, conuri, scorțișoară)",
+   "family": "decor"
+  },
+  {
+   "id": "finished_jewelry",
+   "label_ro": "Bijuterii gata făcute",
+   "family": "finished_good"
+  },
+  {
+   "id": "incense",
+   "label_ro": "Bețișoare parfumate (Palo Santo, tămâie)",
+   "family": "home"
+  },
+  {
+   "id": "lighting",
+   "label_ro": "Iluminat: lanterne, becuri, benzi LED",
+   "family": "home"
+  },
+  {
+   "id": "smart_home_device",
+   "label_ro": "Casă inteligentă: prize, termostate, roboți",
+   "family": "home"
+  },
+  {
+   "id": "bead_cap",
+   "label_ro": "Capace pentru mărgele",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "connector",
+   "label_ro": "Conectori și elemente de legătură",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "cord_end",
+   "label_ro": "Capete și terminații de șnur",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "crimp_end",
+   "label_ro": "Mărgele și tuburi de strivit (crimp)",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "earring_hook",
+   "label_ro": "Tortițe pentru cercei",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "finding",
+   "label_ro": "Alte accesorii de montaj (opritoare, agățătoare, acoperitoare)",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "headpin",
+   "label_ro": "Ace cu cap și ace cu buclă",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "jewelry_blank",
+   "label_ro": "Baze de bijuterii și cabochoane",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "jewelry_clasp",
+   "label_ro": "Închizători",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "jump_ring",
+   "label_ro": "Inele și zale de legătură",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "pendant",
+   "label_ro": "Pandantive și charmuri",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "stud_earring_post",
+   "label_ro": "Tije pentru cercei",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "crochet_hook",
+   "label_ro": "Croșetă",
+   "family": "knitting"
+  },
+  {
+   "id": "knitting_accessory",
+   "label_ro": "Accesorii pentru tricotat și croșetat",
+   "family": "knitting"
+  },
+  {
+   "id": "knitting_needle",
+   "label_ro": "Andrele",
+   "family": "knitting"
+  },
+  {
+   "id": "knitting_yarn",
+   "label_ro": "Fire de tricotat și croșetat",
+   "family": "knitting"
+  },
+  {
+   "id": "access_point",
+   "label_ro": "Access point-uri și echipamente wireless",
+   "family": "network_active"
+  },
+  {
+   "id": "antenna",
+   "label_ro": "Antene",
+   "family": "network_active"
+  },
+  {
+   "id": "antenna_accessory",
+   "label_ro": "Accesorii pentru antene (suporturi, ecrane)",
+   "family": "network_active"
+  },
+  {
+   "id": "enclosure",
+   "label_ro": "Carcase și cutii de protecție",
+   "family": "network_active"
+  },
+  {
+   "id": "kvm_switch",
+   "label_ro": "Comutatoare KVM",
+   "family": "network_active"
+  },
+  {
+   "id": "media_converter",
+   "label_ro": "Media convertoare, module și cabluri SFP",
+   "family": "network_active"
+  },
+  {
+   "id": "network_adapter",
+   "label_ro": "Adaptoare de rețea și USB",
+   "family": "network_active"
+  },
+  {
+   "id": "pc_part",
+   "label_ro": "Componente pentru carcase server (surse, adaptoare, kituri de montaj)",
+   "family": "network_active"
+  },
+  {
+   "id": "poe_device",
+   "label_ro": "Injectoare, separatoare și repetoare PoE",
+   "family": "network_active"
+  },
+  {
+   "id": "router",
+   "label_ro": "Routere și gateway-uri",
+   "family": "network_active"
+  },
+  {
+   "id": "storage_media",
+   "label_ro": "Stocare: hard disk-uri, carduri de memorie, NAS",
+   "family": "network_active"
+  },
+  {
+   "id": "switch",
+   "label_ro": "Switch-uri de rețea",
+   "family": "network_active"
+  },
+  {
+   "id": "voip_adapter",
+   "label_ro": "Adaptoare de telefonie IP",
+   "family": "network_active"
+  },
+  {
+   "id": "wireless_module",
+   "label_ro": "Module radio wireless",
+   "family": "network_active"
+  },
+  {
+   "id": "network_cable",
+   "label_ro": "Cablu de rețea la rolă (UTP / FTP)",
+   "family": "network_cable"
+  },
+  {
+   "id": "patch_cord",
+   "label_ro": "Patch cord-uri (cabluri cu mufe)",
+   "family": "network_cable"
+  },
+  {
+   "id": "power_cord",
+   "label_ro": "Cabluri de alimentare (IEC, Schuko)",
+   "family": "network_cable"
+  },
+  {
+   "id": "cable_install",
+   "label_ro": "Coliere și canale pentru cabluri",
+   "family": "network_passive"
+  },
+  {
+   "id": "cable_manager",
+   "label_ro": "Organizatoare de cabluri pentru rack",
+   "family": "network_passive"
+  },
+  {
+   "id": "coupler",
+   "label_ro": "Cuple RJ45 (mamă-mamă)",
+   "family": "network_passive"
+  },
+  {
+   "id": "faceplate",
+   "label_ro": "Prize de rețea și rame",
+   "family": "network_passive"
+  },
+  {
+   "id": "fiber_part",
+   "label_ro": "Fibră optică (patch cord, pigtail, conectori, cutii)",
+   "family": "network_passive"
+  },
+  {
+   "id": "keystone",
+   "label_ro": "Module keystone",
+   "family": "network_passive"
+  },
+  {
+   "id": "patch_panel",
+   "label_ro": "Patch panel-uri",
+   "family": "network_passive"
+  },
+  {
+   "id": "plug_boot",
+   "label_ro": "Manșoane pentru mufe",
+   "family": "network_passive"
+  },
+  {
+   "id": "rj45_plug",
+   "label_ro": "Mufe RJ45",
+   "family": "network_passive"
+  },
+  {
+   "id": "telephone_part",
+   "label_ro": "Telefonie (cat3, RJ11)",
+   "family": "network_passive"
+  },
+  {
+   "id": "packaging",
+   "label_ro": "Ambalaje, cutii și organizare",
+   "family": "packaging"
+  },
+  {
+   "id": "crepe_paper",
+   "label_ro": "Hârtie creponată",
+   "family": "paper_craft"
+  },
+  {
+   "id": "greeting_card",
+   "label_ro": "Felicitări",
+   "family": "paper_craft"
+  },
+  {
+   "id": "quilling_paper",
+   "label_ro": "Hârtie pentru quilling",
+   "family": "paper_craft"
+  },
+  {
+   "id": "sticker",
+   "label_ro": "Autocolante",
+   "family": "paper_craft"
+  },
+  {
+   "id": "battery",
+   "label_ro": "Acumulatori și baterii",
+   "family": "power"
+  },
+  {
+   "id": "ev_charger",
+   "label_ro": "Stații de încărcare auto",
+   "family": "power"
+  },
+  {
+   "id": "ground_cable",
+   "label_ro": "Cabluri de împământare",
+   "family": "power"
+  },
+  {
+   "id": "power_supply",
+   "label_ro": "Surse de alimentare",
+   "family": "power"
+  },
+  {
+   "id": "solar_cable",
+   "label_ro": "Cabluri solare",
+   "family": "power"
+  },
+  {
+   "id": "solar_equipment",
+   "label_ro": "Panouri, invertoare și accesorii solare",
+   "family": "power"
+  },
+  {
+   "id": "surge_protector",
+   "label_ro": "Protecție la supratensiune și stabilizatoare",
+   "family": "power"
+  },
+  {
+   "id": "ups",
+   "label_ro": "UPS-uri",
+   "family": "power"
+  },
+  {
+   "id": "pdu",
+   "label_ro": "Prelungitoare de rack (PDU)",
+   "family": "rack"
+  },
+  {
+   "id": "rack",
+   "label_ro": "Rack-uri și dulapuri rack (19″ / 10″)",
+   "family": "rack"
+  },
+  {
+   "id": "rack_accessory",
+   "label_ro": "Accesorii rack (ventilatoare, panouri oarbe, șuruburi)",
+   "family": "rack"
+  },
+  {
+   "id": "rack_device",
+   "label_ro": "Echipamente de montat în rack (carcase server, KVM)",
+   "family": "rack"
+  },
+  {
+   "id": "rack_shelf",
+   "label_ro": "Rafturi pentru rack",
+   "family": "rack"
+  },
+  {
+   "id": "access_control",
+   "label_ro": "Control acces: cititoare, yale, butoane",
+   "family": "security"
+  },
+  {
+   "id": "alarm_cable",
+   "label_ro": "Cabluri de alarmă",
+   "family": "security"
+  },
+  {
+   "id": "alarm_device",
+   "label_ro": "Alarmă: senzori, detectoare, centrale, tastaturi",
+   "family": "security"
+  },
+  {
+   "id": "av_controller",
+   "label_ro": "Decodoare, controlere și distribuitoare video",
+   "family": "security"
+  },
+  {
+   "id": "camera",
+   "label_ro": "Camere de supraveghere",
+   "family": "security"
+  },
+  {
+   "id": "cctv_kit",
+   "label_ro": "Sisteme de supraveghere complete",
+   "family": "security"
+  },
+  {
+   "id": "display",
+   "label_ro": "Monitoare și ecrane",
+   "family": "security"
+  },
+  {
+   "id": "fire_alarm_cable",
+   "label_ro": "Cabluri de incendiu",
+   "family": "security"
+  },
+  {
+   "id": "fire_alarm_device",
+   "label_ro": "Detectoare și sirene de incendiu",
+   "family": "security"
+  },
+  {
+   "id": "gate_automation",
+   "label_ro": "Automatizări pentru porți și bariere",
+   "family": "security"
+  },
+  {
+   "id": "intercom",
+   "label_ro": "Interfoane, videointerfoane și sonerii",
+   "family": "security"
+  },
+  {
+   "id": "mounting_bracket",
+   "label_ro": "Suporturi și kituri de montaj",
+   "family": "security"
+  },
+  {
+   "id": "video_extender",
+   "label_ro": "Extendere și baluni video",
+   "family": "security"
+  },
+  {
+   "id": "video_recorder",
+   "label_ro": "Înregistratoare video (NVR, DVR)",
+   "family": "security"
+  },
+  {
+   "id": "button",
+   "label_ro": "Nasturi",
+   "family": "sewing"
+  },
+  {
+   "id": "pattern",
+   "label_ro": "Tipar de croitorie",
+   "family": "sewing"
+  },
+  {
+   "id": "sewing_elastic",
+   "label_ro": "Elastic și benzi elastice pentru croitorie",
+   "family": "sewing"
+  },
+  {
+   "id": "sewing_machine_needle",
+   "label_ro": "Ac de mașină de cusut",
+   "family": "sewing"
+  },
+  {
+   "id": "sewing_needle",
+   "label_ro": "Ace de cusut de mână",
+   "family": "sewing"
+  },
+  {
+   "id": "sewing_thread",
+   "label_ro": "Ață de cusut",
+   "family": "sewing"
+  },
+  {
+   "id": "zipper",
+   "label_ro": "Fermoar",
+   "family": "sewing"
+  },
+  {
+   "id": "embroidery_fabric",
+   "label_ro": "Pânză de broderie (Aida)",
+   "family": "textile"
+  },
+  {
+   "id": "embroidery_supply",
+   "label_ro": "Materiale pentru goblen și broderie",
+   "family": "textile"
+  },
+  {
+   "id": "embroidery_thread",
+   "label_ro": "Ață de broderie",
+   "family": "textile"
+  },
+  {
+   "id": "fabric",
+   "label_ro": "Material textil",
+   "family": "textile"
+  },
+  {
+   "id": "interfacing",
+   "label_ro": "Entoilaj / vlies",
+   "family": "textile"
+  },
+  {
+   "id": "trim",
+   "label_ro": "Panglici, fetru și alte materiale textile",
+   "family": "textile"
+  },
+  {
+   "id": "beading_needle",
+   "label_ro": "Ace de înșirat",
+   "family": "tool"
+  },
+  {
+   "id": "clay_tool",
+   "label_ro": "Unelte, forme și texturi pentru modelaj",
+   "family": "tool"
+  },
+  {
+   "id": "tool",
+   "label_ro": "Unelte",
+   "family": "tool"
+  }
+ ]
+}

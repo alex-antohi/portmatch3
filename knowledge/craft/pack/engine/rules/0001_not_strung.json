@@ -1,0 +1,42 @@
+{
+ "id": "not_strung",
+ "slot": "cord",
+ "kind": "table",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap",
+  "jewelry_blank"
+ ],
+ "basis": "physical",
+ "evidence": "page_quote",
+ "verified": true,
+ "applies": {
+  "p": "sp.no_through_hole.k",
+  "eq": "da"
+ },
+ "note": "class N10m (beads 19m): the page itself says the product cannot be strung; a cord or a wire does not pass through (physical, the page quote is the basis)",
+ "cases": [
+  {
+   "when": {
+    "p": "h.cord_mm",
+    "truthy": true
+   },
+   "lvl": "block",
+   "quote": "sp.no_through_hole.q",
+   "msg": "Nu se potrivește: pagina scrie «{sp.no_through_hole.q|cut:70}»: produsul nu are o gaură care trece prin el, deci șnurul tău nu se poate înșira."
+  },
+  {
+   "when": {
+    "p": "h.wire_mm",
+    "truthy": true
+   },
+   "lvl": "block",
+   "quote": "sp.no_through_hole.q",
+   "msg": "Nu se potrivește: pagina scrie «{sp.no_through_hole.q|cut:70}»: produsul nu are o gaură care trece prin el, deci sârma ta nu se poate înșira."
+  }
+ ]
+}

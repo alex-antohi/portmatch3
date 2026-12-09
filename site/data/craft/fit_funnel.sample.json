@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "market": "craft",
+  "market_name_ro": "Mărgele, fire și materiale handmade",
+  "publishable": true,
+  "reason": null,
+  "funnel": {
+    "products_total": 8866,
+    "products_role_unknown": 407,
+    "products_no_fit_port": 3487,
+    "products_checkable": 4972,
+    "products_no_value": 2736,
+    "products_all_values": 2236,
+    "products_with_answer": 2226,
+    "no_value_pct": 55.0
+  },
+  "checks": { "reference_buyers": 9, "fits": 9437, "warn": 1147, "block": 1218, "decided": 11802 },
+  "method": {
+    "shop_count": 3,
+    "crawl_date_first": "2026-11-29",
+    "crawl_date_last": "2026-11-30",
+    "min_shops": 3,
+    "min_contributing_shops": 2,
+    "max_shop_share_pct": 85,
+    "spread_min_shops": 5,
+    "data_source": "sample file for site development, numbers from the example in docs/DATA_API_MORE.md",
+    "build_commit": "sample",
+    "generated_at": "2026-12-02T00:00:00Z",
+    "notes": ["Sample values for layout only."],
+    "checkable_definition": "SAMPLE DATA. A product is checkable when its type carries one or more fit ports.",
+    "no_value_definition": "SAMPLE DATA. A checkable product has no value for any fit port that applies.",
+    "answer_definition": "SAMPLE DATA. A product gets a verdict from one or more reference buyer cases."
+  }
+}

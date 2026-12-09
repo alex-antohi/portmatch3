@@ -1,0 +1,34 @@
+{
+ "id": "rack_load_unknown",
+ "slot": "rack_load",
+ "kind": "table",
+ "roles": [
+  "rack"
+ ],
+ "basis": "safety",
+ "applies": {
+  "all": [
+   {
+    "p": "h.equipment_kg",
+    "truthy": true
+   },
+   {
+    "p": "sp.load_kg",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion: the buyer gave this value and the page does not state the product's: unknown, never «se potrivește» and never «nu se potrivește» (a main slot, so a fitting optional slot does not lift it)",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie sarcina admisă a rackului; verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "rack_load_page",
+ "evidence_url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
+ "evidence_quote": "Încărcare admisă 75 kg (uniform distribuită)"
+}

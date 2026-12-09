@@ -1,0 +1,78 @@
+{
+ "site": "net1",
+ "kind": "holdout_final",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "Instalare ecranată cu cerință Cat6A": {
+   "required_cat": "cat6a",
+   "system_shield": "ecranat"
+  },
+  "Rack 19\", adâncime 800 mm, 1 U liber": {
+   "rack_width_in": "19",
+   "rack_free_u": 1,
+   "rack_depth_mm": 800
+  },
+  "Instalare Cat6 UTP": {
+   "system_cat": "cat6",
+   "system_shield": "utp"
+  }
+ },
+ "host_sources": {
+  "Instalare ecranată cu cerință Cat6A": [
+   "invented for tests"
+  ],
+  "Rack 19\", adâncime 800 mm, 1 U liber": [
+   "invented for tests"
+  ],
+  "Instalare Cat6 UTP": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Instalare Cat6 UTP",
+   "product": "https://reteatest.example.test/keystone-rj45-cat-5e-utp",
+   "title": "Keystone RJ45 cat 5e UTP",
+   "expect": [
+    "warn"
+   ],
+   "why": "Cat5e într-o instalație Cat6: merge, dar canalul coboară la Cat5e.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://reteatest.example.test/keystone-rj45-cat-5e-utp",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Instalare Cat6 UTP",
+   "product": "https://reteatest.example.test/patch-cord-ftp-cat-6a-x-3-m",
+   "title": "Patch cord FTP cat 6a x 3 m",
+   "expect": [
+    "fits"
+   ],
+   "why": "Cat6A acoperă Cat6.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://reteatest.example.test/patch-cord-ftp-cat-6a-x-3-m",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Instalare ecranată cu cerință Cat6A",
+   "product": "https://reteatest.example.test/keystone-rj45-cat-6-utp",
+   "title": "Keystone RJ45 cat 6 UTP",
+   "expect": [
+    "block"
+   ],
+   "why": "Produsul este Cat6, instalația cere Cat6A.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://reteatest.example.test/keystone-rj45-cat-6-utp",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

@@ -1,0 +1,34 @@
+{
+ "id": "rack_u_unknown",
+ "slot": "rack_u",
+ "kind": "table",
+ "roles": [
+  "rack"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.device_height_u",
+    "truthy": true
+   },
+   {
+    "p": "sp.rack_height_u",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion: the buyer gave this value and the page does not state the product's: unknown, never «se potrivește» and never «nu se potrivește» (a main slot, so a fitting optional slot does not lift it)",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie câte unități (U) are rackul; verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "eia310_unit",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)"
+}

@@ -1,0 +1,35 @@
+{
+ "mufa": [
+  "mufe",
+  "conector rj45",
+  "rj45"
+ ],
+ "rack": [
+  "dulap rack",
+  "cabinet rack",
+  "dulap"
+ ],
+ "pdu": [
+  "prelungitor rack",
+  "bara alimentare",
+  "bara prize"
+ ],
+ "cablu": [
+  "cablu utp",
+  "cablu ftp",
+  "cablu retea",
+  "cablu internet"
+ ],
+ "keystone": [
+  "keystone jack",
+  "modul keystone"
+ ],
+ "patch cord": [
+  "patchcord",
+  "cablu patch"
+ ],
+ "cleste": [
+  "cleste sertizat",
+  "sertizor"
+ ]
+}

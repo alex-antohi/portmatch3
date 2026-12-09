@@ -1,0 +1,50 @@
+{
+ "id": "crimp_strands",
+ "slot": "crimp",
+ "kind": "range_fit",
+ "roles": [
+  "crimp_end"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.inner_diameter_mm.mm",
+    "truthy": true
+   },
+   {
+    "p": "h.strand_mult",
+    "truthy": true
+   }
+  ]
+ },
+ "basis": "practice",
+ "from_pack_rule": 8,
+ "unit": "×",
+ "x": {
+  "expr": "i / d",
+  "vars": {
+   "i": "sp.inner_diameter_mm.mm",
+   "d": "h.wire_mm"
+  }
+ },
+ "range": {
+  "min": "h.strand_mult"
+ },
+ "quote": "sp.inner_diameter_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "inside diameter of a crimp tube >= 2x / 4x / 6x the wire for 1 / 2 / 3 strands (host slot strand_mult = 2 / 4 / 6)",
+ "msgs": {
+  "ok": "Se potrivește: tubul are diametrul interior de {v.i|fmt} mm, de {x} ori grosimea sârmei tale ({v.d|fmt} mm), suficient pentru numărul de fire ales.",
+  "below": "Atenție: tubul are diametrul interior de {v.i|fmt} mm, de {x} ori grosimea sârmei ({v.d|fmt} mm); pentru numărul de fire ales tabelul cere cel puțin {min} ori.",
+  "missing_host": "Nu știm: spune grosimea sârmei tale (în mm)."
+ },
+ "verified": true,
+ "evidence": "shop_quote",
+ "evidence_url": "https://shop-j.example.test/learn/categories/essential-resources/charts/E94N-charts.html",
+ "evidence_quote": "0.015''/0.38mm 0.03\"/0.76mm 0.06\"/1.52mm 0.09\"/2.29mm",
+ "evidence_note": "chart «minimum inside diameter of crimp»: 1 strand = 2x the wire diameter (0.38 -> 0.76 mm), 2 strands = 4x (1.52 mm), 3 strands = 6x (2.29 mm); no +0.5 mm. Replaces craft #8 and #523 (INFIRMATE)."
+}

@@ -1,0 +1,42 @@
+{
+ "id": "headpin_hole",
+ "slot": "hole",
+ "kind": "range_fit",
+ "roles": [
+  "headpin"
+ ],
+ "applies": {
+  "p": "sp.headpin_d.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.1,
+ "unit": "mm",
+ "quote": "sp.headpin_d.q",
+ "from_pack_rule": 5,
+ "tolerance": {
+  "minus": 0.1,
+  "plus": 0.1,
+  "source": "assumed"
+ },
+ "note": "clearance band: block only when the thing cannot pass (physical), warn inside the assumed 0,1 mm margin",
+ "x": {
+  "expr": "v - 0.1",
+  "vars": {
+   "v": "h.hole_mm"
+  }
+ },
+ "range": {
+  "min": "sp.headpin_d.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: acul de {min} mm trece prin gaura ta de {v.v|fmt} mm (cu joc).",
+  "tol_lo": "Atenție: acul de {min} mm trece prin gaura ta de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
+  "below": "Nu se potrivește: acul de {min} mm este mai gros decât gaura ta de {v.v|fmt} mm."
+ },
+ "verified": true,
+ "evidence": "unverified",
+ "evidence_url": "https://shop-j.example.test/learn/categories/ask-the-experts/B679-ask-the-experts.html",
+ "evidence_quote": "Choose the gauge that will go through the bead hole.",
+ "evidence_note": "Relation stated generically for head pin vs bead hole; no numeric clearance on page. Seed bead holes typically too small for head pins (not stated)."
+}

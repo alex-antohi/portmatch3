@@ -1,0 +1,63 @@
+{
+ "site": "craft1",
+ "kind": "holdout_final",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "Șnur de 1 mm": {
+   "cord_mm": 1.0
+  }
+ },
+ "host_sources": {
+  "Șnur de 1 mm": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Șnur de 1 mm",
+   "product": "https://perlute-mici.example.test/margele-din-hematit-rotunde-8-mm-gaura-1-mm-sirag-40-cm",
+   "title": "Mărgele din hematit rotunde 8 mm, gaura 1 mm, șirag 40 cm",
+   "expect": [
+    "fits",
+    "warn"
+   ],
+   "why": "Gaura de 1 mm primește șnurul de 1 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://perlute-mici.example.test/margele-din-hematit-rotunde-8-mm-gaura-1-mm-sirag-40-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Șnur de 1 mm",
+   "product": "https://perlute-mici.example.test/margele-din-ametist-fatetate-4-mm-gaura-0-5-mm-sirag-38-cm",
+   "title": "Mărgele din ametist fațetate 4 mm, gaura 0,5 mm, șirag 38 cm",
+   "expect": [
+    "block"
+   ],
+   "why": "Gaura de 0,5 mm este mai mică decât șnurul de 1 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://perlute-mici.example.test/margele-din-ametist-fatetate-4-mm-gaura-0-5-mm-sirag-38-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Șnur de 1 mm",
+   "product": "https://perlute-mici.example.test/margele-din-jad-verde-6-mm-gaura-0-8-mm-sirag-38-cm",
+   "title": "Mărgele din jad verde 6 mm, gaura 0,8 mm, șirag 38 cm",
+   "expect": [
+    "block"
+   ],
+   "why": "Gaura de 0,8 mm este mai mică decât șnurul de 1 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://perlute-mici.example.test/margele-din-jad-verde-6-mm-gaura-0-8-mm-sirag-38-cm",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

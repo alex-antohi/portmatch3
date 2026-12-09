@@ -1,0 +1,32 @@
+{
+ "format": 1,
+ "market": "craft",
+ "note": "Market knowledge for pair judging (docs/CRAWL_PLAN.md section C). A row lets product B act as a buyer host for product A: the final value of the port `attr` of B fills the buyer slot `slot`, the slot the engine rules read as `h.<slot>`. `roles` = roles of B, `with_roles` = roles of A whose pack rules read that slot (checked against the pack by tests/build/test_pair_fit.py). `value_key`: a port value that is an object keeps its number under this key. A row needs a cited basis. A pair with no row gets no_check. A missing value never fills a slot.",
+ "rows": [
+  {"roles": ["cord"], "attr": "thickness_mm", "value_key": "mm", "slot": "cord_mm",
+   "with_roles": ["bead", "bead_cap", "connector", "cord_end", "gemstone_bead", "jewelry_blank", "jewelry_clasp", "pendant", "seed_bead"],
+   "basis": "physical",
+   "source": "hosts.json note: slots are «the cord, wire or elastic the buyer has (its diameter)»; host «Șnur cerat 1 mm»: cord_mm 1.0 = the thickness of a cord. Pack rule cord_hole: «the same relation as bead_cord seen from the cord».",
+   "note": "the thickness of the cord B is the diameter that must pass the hole, eye or opening of A"},
+  {"roles": ["elastic_cord"], "attr": "diameter_mm", "value_key": "mm", "slot": "cord_mm",
+   "with_roles": ["bead", "bead_cap", "connector", "cord_end", "gemstone_bead", "jewelry_blank", "jewelry_clasp", "pendant", "seed_bead"],
+   "basis": "physical",
+   "source": "hosts.json product host «Elastic Stretch Magic 0,7 mm»: cord_mm 0.7 (0.7 mm diameter, round). Pack rule elastic_hole reads the same diameter as sp.diameter_mm.",
+   "note": "an elastic cord fills the same buyer slot as a cord in hosts.json"},
+  {"roles": ["beading_wire"], "attr": "diameter_mm", "value_key": "mm", "slot": "wire_mm",
+   "with_roles": ["bead", "bead_cap", "connector", "crimp_end", "gemstone_bead", "jewelry_blank", "pendant", "seed_bead"],
+   "basis": "physical",
+   "source": "hosts.json product host «Sârmă Beadalon 49 de fire 0,38 mm, un fir prin tub»: wire_mm 0.38 (.015 in = 0.38 mm). Pack rule wire_hole reads the same diameter as sp.diameter_mm.",
+   "note": "crimp rules also read strand_mult (how many strands go in the tube); a product has no such value, so a crimp pair stays no_proof"},
+  {"roles": ["bead", "seed_bead"], "attr": "hole_mm", "value_key": "mm", "slot": "hole_mm",
+   "with_roles": ["beading_wire", "cord", "elastic_cord", "flat_cord", "headpin"],
+   "basis": "physical",
+   "source": "hosts.json product host «Mărgele Miyuki Delica 11/0»: hole_mm 0.8 (hole of the bead, maker value). Pack rules cord_hole, wire_hole, elastic_hole, headpin_hole read h.hole_mm against the thing that must pass.",
+   "note": "the hole of the bead B is the hole that the cord, wire, elastic or pin of A must pass"},
+  {"roles": ["jewelry_clasp"], "attr": "attach_id_mm", "value_key": "mm", "slot": "attach_id_mm",
+   "with_roles": ["cord", "jump_ring"],
+   "basis": "physical",
+   "source": "hosts.json: slot attach_id_mm = «the ring opening of the clasp»; host «Închizătoare cu inelul de 2 mm»: attach_id_mm 2.0. Pack rules cord_clasp and jump_ring read h.attach_id_mm.",
+   "note": "the opening of the clasp B is the opening that the cord or the ring of A must fit"}
+ ]
+}

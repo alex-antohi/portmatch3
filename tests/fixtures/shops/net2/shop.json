@@ -1,0 +1,11 @@
+{
+ "domain": "cabluri-nord.example.test",
+ "name": "Cabluri Nord",
+ "origin": "https://cabluri-nord.example.test",
+ "url_base": "https://cabluri-nord.example.test/",
+ "currency": "RON",
+ "pack": "network",
+ "crawled": "2026-12-01",
+ "note": "Invented shop for tests; no real page was read.",
+ "allow_missing_img": false
+}

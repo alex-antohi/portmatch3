@@ -1,0 +1,50 @@
+{
+ "id": "cord_supply_end",
+ "slot": "cord_supply",
+ "kind": "enum_fit",
+ "roles": [
+  "power_cord"
+ ],
+ "basis": "standard",
+ "host": {
+  "path": "h.pdu_outlet",
+  "map": {
+   "c13": "c14",
+   "c19": "c20",
+   "schuko": "schuko"
+  }
+ },
+ "prod": "sp.cord_ends.k",
+ "enum": [
+  "c13",
+  "c14",
+  "c19",
+  "c20",
+  "schuko"
+ ],
+ "labels": "cord_end",
+ "quote": "sp.cord_ends.q",
+ "note": "IEC 60320 / CEE 7: a C13 outlet takes a C14 plug, a C19 outlet a C20 plug, a Schuko socket a Schuko plug",
+ "msgs": {
+  "fits": "Se potrivește: capătul {prod_lab} intră în {h.pdu_outlet|lab:pdu_outlet}.",
+  "block": "Nu se potrivește: cablul are {prod_lab}, iar tu îl bagi în {h.pdu_outlet|lab:pdu_outlet}.",
+  "missing_prod": "Nu știm: pagina nu scrie ce capete are cablul."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "schuko_hybrid",
+ "evidence_url": "https://en.wikipedia.org/wiki/Schuko",
+ "evidence_quote": "It can therefore achieve an earth contact with both CEE 7/3 (Schuko) and CEE 7/5 sockets.",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.cord_ends",
+    "falsy": true
+   },
+   {
+    "p": "sp.cord_ends.k",
+    "truthy": true
+   }
+  ]
+ }
+}

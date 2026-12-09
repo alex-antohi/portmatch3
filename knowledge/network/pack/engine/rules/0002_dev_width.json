@@ -1,0 +1,46 @@
+{
+ "id": "dev_width",
+ "slot": "rack_width",
+ "kind": "enum_fit",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "pdu",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "basis": "standard",
+ "host": "h.rack_width_in",
+ "prod": "sp.mount_width_in.k",
+ "enum": [
+  "19",
+  "10"
+ ],
+ "labels": "width_in",
+ "quote": "sp.mount_width_in.q",
+ "note": "IEC 60297 / EIA-310: a 19″ panel (482,6 mm) needs a 19″ rack; a 10″ part needs a 10″ rack",
+ "msgs": {
+  "fits": "Se potrivește: se montează în rack de {prod_lab}, ca al tău.",
+  "block": "Nu se potrivește: se montează în rack de {prod_lab}, iar rackul tău este de {host_lab}.",
+  "missing_prod": "Nu știm: pagina nu scrie dacă e pentru rack de 19″ sau de 10″."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "eia310_width",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "Each module has a front panel that is 19 inches (482.6 mm) wide.",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.mount_width_in",
+    "falsy": true
+   },
+   {
+    "p": "sp.mount_width_in.k",
+    "truthy": true
+   }
+  ]
+ }
+}

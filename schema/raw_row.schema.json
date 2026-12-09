@@ -1,0 +1,29 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One line of shops/<id>/raw/products.jsonl (and of store/rows/<shop>/products.jsonl): one raw product row. Missing = null, never invented.",
+ "type": "object",
+ "required": ["id", "title", "url", "price", "pmax", "price_old", "currency", "stock", "stock_text", "img", "categories", "brand", "brand_raw", "sku", "desc", "spec", "options", "variants"],
+ "additionalProperties": false,
+ "properties": {
+  "id": {"type": "string", "minLength": 1},
+  "title": {"type": "string", "minLength": 1},
+  "url": {"type": "string", "minLength": 1},
+  "price": {"type": ["number", "null"], "description": "the lowest price on the page"},
+  "pmax": {"type": ["number", "null"], "description": "the highest price, only when the page shows a range"},
+  "price_old": {"type": ["number", "null"], "description": "the crossed-out price, only when the page shows one"},
+  "currency": {"type": ["string", "null"]},
+  "stock": {"type": ["boolean", "null"], "description": "null = the page does not say"},
+  "stock_text": {"type": ["string", "null"]},
+  "img": {"type": ["string", "null"]},
+  "categories": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "from the breadcrumb, home and the product itself left out"},
+  "brand": {"type": ["string", "null"]},
+  "brand_raw": {"type": ["string", "null"], "description": "a brand text that is the seller's own name"},
+  "sku": {"type": ["string", "null"]},
+  "desc": {"type": "string", "description": "text lines joined by ' | '; '' when the page has none"},
+  "spec": {"type": "object", "additionalProperties": {"type": "string"}},
+  "options": {"type": "array"},
+  "variants": {"type": ["object", "array", "null"], "description": "{group label: [option texts]} when known (the build reads only an object)"},
+  "listing_category": {"type": ["string", "null"], "description": "v1 only: the category listing the product was found on"},
+  "desc_source": {"type": "string", "description": "v1 only (17m)"}
+ }
+}

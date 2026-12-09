@@ -1,0 +1,20 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One line of pages.jsonl: one fetched URL of a crawl snapshot",
+ "type": "object",
+ "required": ["url", "final_url", "key", "kind", "status", "fetched_at", "content_type", "bytes", "gz_bytes", "sha256", "file"],
+ "additionalProperties": false,
+ "properties": {
+  "url": {"type": "string", "minLength": 1},
+  "final_url": {"type": ["string", "null"], "description": "URL after redirects"},
+  "key": {"type": ["string", "null"], "description": "portmatch.ids.key(url); null for robots.txt or a URL with no path"},
+  "kind": {"enum": ["product", "listing", "other", "robots"]},
+  "status": {"type": "integer"},
+  "fetched_at": {"type": "string", "description": "UTC time, ISO 8601"},
+  "content_type": {"type": ["string", "null"]},
+  "bytes": {"type": "integer", "minimum": 0, "description": "size of the raw body"},
+  "gz_bytes": {"type": "integer", "minimum": 0, "description": "size of the gzip file; 0 when no body"},
+  "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the raw body; null when no body"},
+  "file": {"type": ["string", "null"], "description": "path of the gzip file relative to the crawl folder; null when no body, and null by default since 2026-12-03 (the crawler parses in memory and keeps no body; sha256 is still set)"}
+ }
+}

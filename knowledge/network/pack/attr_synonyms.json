@@ -1,0 +1,726 @@
+{
+ "rack_height_u": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "inaltime (u)",
+   "numar unitati",
+   "pa_tipodimensiune",
+   "tipodimensiune",
+   "unitati rack"
+  ],
+  "roles": [
+   "rack"
+  ],
+  "re": [
+   "(?<![\\d.,])(\\d{1,2})\\s*U\\b(?![\\w/])",
+   "(?<![\\d.,])(\\d{1,2})\\s*unit[aă][tț]i\\b"
+  ],
+  "cue": [
+   "rack",
+   "dulap",
+   "cabinet",
+   "″",
+   "\"",
+   "lankatt"
+  ],
+  "to": "U",
+  "port": "height_u",
+  "note": "the number of rack units of a cabinet (EIA-310: 1U = 44,45 mm); a cue word must stand before the number in the title or text, so a «1U» device named in a cabinet description is not read as the cabinet `sources` spec + title (2026-12-02 r2): the description of a rack is not read for this value: shop n02 pages carry a general article («un rack 6U are aproximativ 600 mm adancime») and a copied paragraph of another cabinet («Rack 32U, shop n02, 800x800 mm» on the 22U page), so a description number contradicts the sheet.",
+  "sources": [
+   "spec",
+   "title"
+  ]
+ },
+ "height_u": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "inaltime (u)",
+   "inaltime in unitati de rack",
+   "numar unitati",
+   "unitati rack",
+   "capacitate rack"
+  ],
+  "roles": [
+   "rack_shelf",
+   "patch_panel",
+   "pdu",
+   "cable_manager",
+   "rack_accessory",
+   "rack_device",
+   "switch"
+  ],
+  "re": [
+   "(?<!pentru rack )(?<!pentru rack de )(?<!pentru rack-ul de )(?<!pentru rackul de )(?<![\\d.,])(\\d{1,2})\\s*U\\b(?![\\w/])",
+   "(?<!pentru rack )(?<!pentru rack de )(?<!pentru rack-ul de )(?<!pentru rackul de )(?<![\\d.,])(\\d{1,2})\\s*unit[aă][tț]i\\b(?!\\s+(?:hdd|ssd|de\\s+stocare|hot|disc|bay|de\\s+disc))"
+  ],
+  "to": "U",
+  "port": "height_u",
+  "note": "rack units a device takes: «1U», «Număr unități: 1U», «Ocupă 1U»; never the units of the RACK the part is for («organizatoare pentru Rack 22U») Key «Capacitate Rack» on a device page is the units it takes (shop n05 «Capacitate Rack: 1U» on a patch panel, 2026-12-02). «16 unități HDD hot-swap» counts disks, not rack units (shop n04 CHENBRO storage case)."
+ },
+ "mount_width_in": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "flanse de montaj",
+   "latime de montare",
+   "rack compatibil",
+   "standard rack",
+   "standarde"
+  ],
+  "roles": [
+   "rack",
+   "rack_shelf",
+   "patch_panel",
+   "pdu",
+   "cable_manager",
+   "rack_accessory",
+   "rack_device",
+   "switch"
+  ],
+  "sources": [
+   "spec",
+   "title",
+   "desc"
+  ],
+  "enum": {
+   "19": [
+    "(?<![\\d.,])19\\s*(?:″|’’|‘‘|&quot;|&#34;|\\\"|”|''|′′|inch\\w*|inci|toli|tol\\b|′(?!′)|'(?!'))",
+    "\\b(?:rs|eia)[\\s-]*310\\b|\\biec[\\s-]*(?:60)?297\\b",
+    "(?<![\\d.,])482[.,]6\\s*(?:mm)?(?![\\d])"
+   ],
+   "10": [
+    "(?<![\\d.,])10\\s*(?:″|’’|‘‘|&quot;|&#34;|\\\"|”|''|′′|inch\\w*|inci|toli|tol\\b|′(?!′)|'(?!'))"
+   ]
+  },
+  "port": "mount_width_in",
+  "note": "IEC 60297 / EIA-310 panel width class: 19″ (482,6 mm) or 10″. Since 2026-12-02 also read from the product's OWN description sentences (mention_scope drops sentences about other racks or equipment: «pentru rack-uri», «echipamente»): «Montare in Rack de 19 inch» on a patch panel page is the panel's class. «19′» / «19'» (a foot sign typed for the inch sign, shop n02 «rack 19′») is read as 19″: no 19-foot rack exists. A «Standarde» row that names EIA-310 / RS-310 or IEC 297 (60297) is the 19″ class: IEC 60297 is the «482,6 mm (19 in) series» and EIA-310 standardizes the 19-inch rack (shop n02 «Standarde: ANSI/EIA; RS-310D; IEC297-2»). «19&quot;» (an HTML entity left in the shop text, shop n06 «rack 19&quot;») is the inch sign. «19’’» (two typographic apostrophes, shop n05 «Rackabil: 19’’ Rack») is the inch sign. A panel width of 482,6 mm is the 19″ class by IEC 60297 («482,6 mm (19 in)»; shop n05 «Dimensiuni 482.6mm×44.3mm×25mm»); a rounded 483 mm is not read. `list_cue` (2026-12-02 r2): in the description the class is read after a rack or mounting word, up to the end of that line, WITHOUT the usage-sentence scope: «1u pentru montare in rack 19'», «suporturi pentru montare in rack de 19”», «Compatibilitate: … rack 19&quot;» name the rack the part itself mounts in, so they are the part's own class (a usage sentence about another product never names the width class of THIS part).",
+  "list_cue": "\\b(?:rack\\w*|montar\\w*|montaj\\w*|montat\\w*|rackabil\\w*|rackmount\\w*)\\b"
+ },
+ "rack_depth_mm": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "adancime de gabarit",
+   "adancime exterioara",
+   "dimensiuni",
+   "dimensiuni cabinet rack",
+   "dimensiuni exterioare (l x a)",
+   "dimensiuni exterioare (l × a)",
+   "observatii",
+   "rack"
+  ],
+  "roles": [
+   "rack"
+  ],
+  "re": [
+   "^\\s*\\d{3,4}\\s*[x×]\\s*(\\d{3,4})\\s*(?:mm)?\\s*$",
+   "\\b\\d{1,2}\\s*U\\b[^|]{0,40}?(?<![\\d.,x×])(?<![x×]\\s)(?:600|800)\\s*[x×]\\s*(\\d{3,4})(?!\\d|[.,]\\d|\\s*[x×]\\s*\\d)\\s*(?:mm)?",
+   "(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*ad[aâ]ncime",
+   "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+   "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+   "ad[aâ]ncime\\w*(?!\\s+util)(?!\\s+de\\s+montare)(?:\\s+exterioar[aă])?(?:\\s+de\\s+gabarit)?(?:\\s+de)?(?:\\s+numai)?\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
+   "^\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?=(?:mm|cm)?\\s*$)"
+  ],
+  "no_bare_number": true,
+  "unit_in": {
+   "cm": 10,
+   "mm": 1
+  },
+  "to": "mm",
+  "port": "rack_depth_mm",
+  "note": "the OUTSIDE depth of a cabinet: shop-a «Dimensiuni exterioare (l × a): 600 × 800 mm» (lățime × adâncime: the second number), «adâncime de 80 cm», shop n04 «adâncime de gabarit de 800 mm» (gabarit = overall size), shop n02 «1100x600x800 (inaltime x latime x adancime)» (the value names its axes: the number at «adâncime»). A rack TITLE «42U 600×800» (units, then two numbers: a standard cabinet width 600 or 800 × depth) is read as width × depth (2026-12-02): every shop of the market that writes the order names width first — shop-a «Dimensiuni exterioare (l × a): 600 × 800 mm» on «Dulap rack ... 42U 600×800», shop n02 key «Rack 27u 600×800: 1388 x 600 x 800 mm (inaltime x latime x adancime)», shop n04 «42U 600x800 mm» with «adâncime de gabarit de 800 mm». A third number («600x600x640mm») is not read this way. no_bare_number: a value with several numbers that no regex reads gives no depth; a value that is ONE number («Adâncime de gabarit (mm): 450») is read by the last regex. Only the standard cabinet widths 600 / 800 mm open this title reading: shop n02 «Rack 4U, 530×400 mm» (page «530x400x200 mm», no axis names) stays unknown. `sources` spec + title (2026-12-02 r2): the description of a rack is not read for this value: shop n02 pages carry a general article («un rack 6U are aproximativ 600 mm adancime») and a copied paragraph of another cabinet («Rack 32U, shop n02, 800x800 mm» on the 22U page), so a description number contradicts the sheet.",
+  "sources": [
+   "spec",
+   "title"
+  ]
+ },
+ "rack_usable_depth_mm": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "adancime de montare",
+   "adancime utila",
+   "date tehnice",
+   "observatii"
+  ],
+  "roles": [
+   "rack"
+  ],
+  "re": [
+   "ad[aâ]ncime\\w*\\s+(?:util[aă]|de\\s+montare)\\s*:?\\s*(?:\\(\\s*pentru\\s+montaj\\s*\\)\\s*)?(?:de\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
+   "se\\s+pot\\s+monta\\s+echipamente\\s+cu\\s+ad[aâ]ncimea\\s+maxim[aă]\\s+de\\s+(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
+   "^\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?=(?:mm|cm)?\\s*$)"
+  ],
+  "unit_in": {
+   "cm": 10,
+   "mm": 1
+  },
+  "to": "mm",
+  "port": "rack_usable_depth_mm",
+  "note": "the depth between the front and rear rails, only when the page says «adâncime utilă» or gives the maximum equipment depth of THIS rack (shop n04 «Observații: în rack cu adâncime de gabarit de 800 mm se pot monta echipamente cu adâncimea maximă de 600 mm»). no_bare_number: an «Observații» text gives no bare number.",
+  "no_bare_number": true
+ },
+ "device_depth_mm": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "adancime"
+  ],
+  "roles": [
+   "rack_shelf",
+   "patch_panel",
+   "pdu",
+   "cable_manager",
+   "rack_accessory",
+   "rack_device",
+   "switch"
+  ],
+  "re": [
+   "^(?!.*(?:rack|dulap|cabinet)\\w*[^,|]{0,25}?\\bcu\\s+ad[aâ]ncime)(?!.*ad[aâ]ncime\\w*\\s+de\\s+gabarit).*?ad[aâ]ncime\\w*(?:\\s+de)?\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
+   "(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*ad[aâ]ncime",
+   "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+   "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime"
+  ],
+  "unit_in": {
+   "cm": 10,
+   "mm": 1
+  },
+  "to": "mm",
+  "port": "device_depth_mm",
+  "note": "depth of a rack device: «1U, adâncime 48 mm», shop n04 «Dimensiuni de gabarit: 630 x 483 x 88 mm (adâncime x lățime x înălțime)» (the number at «adâncime»). NOT the depth of the RACK the part is made for: «pentru rack cu adâncime 800 mm», «rack 19″ cu adâncime de gabarit de 800 mm» give no device depth (they go to compat_rack_depth_mm). no_bare_number: a value with several numbers and no axis names gives nothing. The shop n04 key «Dimensiuni de gabarit» is NOT a key: its overall depth (with handles) disagrees with the title depth on server cases, and the template-key guard of the build then drops every «adâncime…» key of the shop. No one-number spec rule: the key «adancime» also matches «Adâncime rack compatibil (mm): 800» (the rack depth, not the part).",
+  "no_bare_number": true
+ },
+ "load_kg": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "capacitate de incarcare",
+   "capacitatea de incarcare",
+   "date tehnice",
+   "greutate maxima suportata",
+   "incarcare admisa",
+   "sarcina",
+   "sarcina maxima",
+   "sarcina statica"
+  ],
+  "roles": [
+   "rack",
+   "rack_shelf"
+  ],
+  "re": [
+   "(?:sarcin[aă]|[iî]nc[aă]rcare\\w*)(?:\\s+(?:static[aă]|maxim[aă]|admis[aă]))?\\s*:?\\s*(?:de\\s*)?(?:max\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*kg\\b",
+   "capacitat\\w*(?:\\s+(?:static[aă]\\s+)?(?:de\\s+)?[iî]nc[aă]rcare)?\\s*:?\\s*(?:de\\s*)?(?:max\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*kg\\b",
+   "^\\s*(\\d+(?:[.,]\\d+)?)\\s*kg\\b"
+  ],
+  "to": "kg",
+  "port": "load_kg",
+  "note": "the load the maker rates: «Sarcină statică 850 kg», «Încărcare admisă 75 kg (uniform distribuită)»; a page that gives two different loads (static and dynamic) is a conflict: unknown; shop n02 «Capacitatea de incarcare: 800kg», shop n04 «Date tehnice: ... Incărcare statică: 800 Kg (pe picioare)». no_bare_number: a «Date tehnice» text without a load phrase gives nothing (never its first number, «IP-20»)",
+  "no_bare_number": true
+ },
+ "rack_mount": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "montaj",
+   "montare",
+   "pa_tip-cabinet",
+   "tip cabinet"
+  ],
+  "roles": [
+   "rack"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "podea": [
+    "pardoseal|\\bpodea\\b|free\\s*standing|de\\s+sine\\s+statator"
+   ],
+   "perete": [
+    "\\bperete\\b|wall\\s*mount"
+   ]
+  },
+  "port": "rack_mount",
+  "note": "«Montaj: Pardoseală» / «Montaj: Perete»; title «montare pe perete», «de podea (free standing)»"
+ },
+ "category": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "categorie",
+   "categoria"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord",
+   "rj45_plug",
+   "keystone",
+   "coupler",
+   "patch_panel",
+   "faceplate"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "cat5e": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*5e(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ],
+   "cat6": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*6(?![a0-9])(?!\\s+a\\b)(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ],
+   "cat6a": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*6a(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ],
+   "cat7": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*7(?![a0-9])(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ],
+   "cat7a": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*7a(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ],
+   "cat8": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*8(?!\\d)(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ]
+  },
+  "port": "category",
+  "note": "the category of the part itself (TIA-568 / ISO 11801). A LIST of categories («Categorie: Cat5e, Cat6, Cat6A, Cat7», «pentru cabluri cat6/6a/7», «compatibilitate și cu cablu cat5e») is never read as the category: the guards skip a category next to «,» or «/» or after «cu / pentru cablu(ri)». Never read from the description (it compares categories) A comma then a NUMBER that is not a category («Cat6, 1U») is not a list (2026-12-02, shop n06 «Patch Panel 12 porturi RJ45 UTP Cat6, 1U»)."
+ },
+ "shield": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "ecranare",
+   "tip cablu",
+   "tip de cablu"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord",
+   "rj45_plug",
+   "keystone",
+   "coupler",
+   "patch_panel",
+   "faceplate"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "ecranat": [
+    "\\becranat\\w*",
+    "\\b(?:f|s|sf)/(?:utp|ftp)\\b",
+    "(?<![a-z/])(?:ftp|stp|sftp|s-ftp|f-utp)\\b"
+   ],
+   "utp": [
+    "\\bneecranat\\w*",
+    "\\bu/utp\\b",
+    "(?<![a-z/])utp\\b"
+   ]
+  },
+  "port": "shield",
+  "note": "shielded (F/UTP, FTP, STP, S/FTP: «ecranat») or not (U/UTP: «neecranat»). Only this split matters for the rules; the exact screen type stays on the page"
+ },
+ "conductor": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "fir",
+   "conductor",
+   "tip fir"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord",
+   "rj45_plug",
+   "keystone",
+   "patch_panel"
+  ],
+  "enum": {
+   "both": [
+    "solid\\w*\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?(?:litat\\w*|multifilar\\w*|torsadat\\w*|stranded)",
+    "(?:litat\\w*|multifilar\\w*|stranded)\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?solid\\w*",
+    "solid\\s*(?:and|or|&)\\s*stranded"
+   ],
+   "solid": [
+    "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru(?:\\s+100\\s*%)?)\\s*(?:de\\s+cupru\\s*)?\\(?\\s*solid\\w*\\b(?!\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?(?:litat|multifilar|torsadat|stranded))",
+    "^\\s*solid\\w*\\s*$"
+   ],
+   "litat": [
+    "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru(?:\\s+100\\s*%)?)\\s*(?:de\\s+cupru\\s*)?\\(?\\s*(?:litat\\w*|multifilar\\w*)\\b(?!\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?solid)",
+    "^\\s*(?:litat|multifilar)\\w*\\s*$"
+   ]
+  },
+  "port": "conductor",
+  "note": "solid or stranded («litat», «multifilar») conductor; for a plug or keystone the conductor it takes («Fire de 23AWG sau 24AWG, solide ori litate» = both). «solid» alone is never read (Romanian «solid» = sturdy): it needs «fir / conductor / cupru» before it"
+ },
+ "awg": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "awg",
+   "calibru"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord",
+   "rj45_plug",
+   "keystone",
+   "patch_panel"
+  ],
+  "re": [
+   "(?<![\\d.,])(?<!la )(?<!sau )(?<!ori )(?<!- )(?<!/)(\\d{2})\\s*-?\\s*awg\\b(?!\\s*(?:-|–|~|sau|ori|p[aâ]n[aă]\\s+la|/)\\s*\\d)",
+   "\\bawg\\s*:?\\s*(\\d{2})\\b(?!\\s*(?:-|–|~|/)\\s*\\d)"
+  ],
+  "to": "AWG",
+  "port": "awg",
+  "note": "one AWG figure: «23AWG», «AWG 24»; a figure inside a range is left to awg_range"
+ },
+ "awg_range": {
+  "type": "range",
+  "keys": [
+   "grosime si tip cablu",
+   "cabluri acceptate",
+   "grosime cablu",
+   "awg"
+  ],
+  "roles": [
+   "rj45_plug",
+   "keystone",
+   "patch_panel"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "re": [
+   "(?<![\\d.,])(\\d{2})\\s*(?:awg)?\\s*(?:-|–|~|sau|ori|p[aâ]n[aă]\\s+la|/)\\s*(\\d{2})\\s*awg(?!\\d)",
+   "\\bawg\\s*(?=(?:22\\s*(?:-|–|~|/)\\s*2[3-6]|23\\s*(?:-|–|~|/)\\s*2[4-6]|24\\s*(?:-|–|~|/)\\s*2[56]|25\\s*(?:-|–|~|/)\\s*26)(?!\\d))(\\d{2})\\s*(?:-|–|~|/)\\s*(\\d{2})",
+   "\\bawg\\s*(?=(?:2[3-6]\\s*(?:-|–|~|/)\\s*22|2[4-6]\\s*(?:-|–|~|/)\\s*23|2[56]\\s*(?:-|–|~|/)\\s*24|26\\s*(?:-|–|~|/)\\s*25)(?!\\d))(?=\\d{2}\\s*(?:-|–|~|/)\\s*(\\d{2}))(\\d{2})"
+  ],
+  "port": "awg",
+  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3."
+ },
+ "conductor_mm": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "diametru conductor",
+   "diametru fir"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord"
+  ],
+  "re": [
+   "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru)(?:\\s+100\\s*%)?\\s*(?:de\\s+cupru\\s*)?(?:solid\\w*|litat\\w*)?\\s*,?\\s*(?:de\\s*)?(?:Ø\\s*)?(0[.,]\\d{1,3})\\s*(?=mm)"
+  ],
+  "to": "mm",
+  "port": "conductor_mm",
+  "note": "the copper conductor diameter: «fir solid 0.51mm», «Cupru 100% solid, 0,51 mm»; never the insulation («izolație PE Ø 0,88 mm»)"
+ },
+ "outer_diameter_mm": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "diametru exterior",
+   "diametru cablu",
+   "diametru exterior cablu"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord"
+  ],
+  "re": [
+   "(?:diametr\\w*\\s+exterior\\w*|diametr\\w*\\s+(?:al\\s+)?cablului|[øØ]\\s*exterior)\\s*:?\\s*(?:de\\s*)?(?:aprox\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?=mm)"
+  ],
+  "to": "mm",
+  "port": "outer_diameter_mm",
+  "note": "outside diameter of the cable jacket"
+ },
+ "max_cable_od_mm": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "diametru maxim cablu",
+   "diametru maxim al cablului",
+   "diametru exterior maxim cablu"
+  ],
+  "roles": [
+   "rj45_plug",
+   "plug_boot"
+  ],
+  "re": [
+   "diametr\\w*\\s+(?:exterior\\s+)?maxim\\w*\\s+(?:al\\s+)?cablu\\w*\\s*:?\\s*(?:de\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?=mm)",
+   "cablu\\w*\\s+cu\\s+diametr\\w*\\s+(?:exterior\\s+)?(?:de\\s+)?(?:p[aâ]n[aă]\\s+la|maxim\\w*)\\s*:?\\s*(?:[øØ]\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?=mm)",
+   "[øØ]\\s*max\\w*\\.?\\s*(?:cablu\\s*)?:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=mm)"
+  ],
+  "to": "mm",
+  "port": "max_cable_od_mm",
+  "note": "the thickest cable jacket the plug or boot takes; a range «5-7 mm» under a generic key is not read (its first number is the minimum)"
+ },
+ "jacket": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "manta",
+   "material manta",
+   "izolatie exterioara"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord"
+  ],
+  "enum": {
+   "lszh": [
+    "\\blszh\\b|\\bls0h\\b|\\blsoh\\b|fara\\s+halogen|zero\\s+halogen|halogen[\\s-]*free"
+   ],
+   "pvc": [
+    "\\bpvc\\b"
+   ]
+  },
+  "port": "jacket",
+  "note": "jacket material: PVC or LSZH (low smoke, zero halogen)"
+ },
+ "outlet_type": {
+  "type": "enum",
+  "multi": true,
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "tip conector pdu",
+   "prize",
+   "tip prize"
+  ],
+  "roles": [
+   "pdu"
+  ],
+  "sources": [
+   "spec",
+   "title",
+   "desc"
+  ],
+  "enum": {
+   "c13": [
+    "^\\s*(?:iec\\s*)?c\\s*-?\\s*13\\b",
+    "(?:\\d{1,2}\\s*(?:x\\s*)?(?:posturi|prize|socluri)?|posturi|prize|socluri)\\s*(?:de\\s+tip\\s+|tip\\s+|:\\s*)?(?:iec\\s*(?:60320\\s*)?)?c\\s*-?\\s*13\\b"
+   ],
+   "c19": [
+    "^\\s*(?:iec\\s*)?c\\s*-?\\s*19\\b",
+    "(?:\\d{1,2}\\s*(?:x\\s*)?(?:posturi|prize|socluri)?|posturi|prize|socluri)\\s*(?:de\\s+tip\\s+|tip\\s+|:\\s*)?(?:iec\\s*(?:60320\\s*)?)?c\\s*-?\\s*19\\b"
+   ],
+   "schuko": [
+    "^\\s*(?:schuko|cee\\s*7/3)",
+    "(?:\\d{1,2}\\s*(?:x\\s*)?(?:posturi|prize|socluri)?|posturi|prize|socluri)\\s*(?:de\\s+tip\\s+|tip\\s+|:\\s*)?(?:schuko|cee\\s*7/3)"
+   ],
+   "fr": [
+    "^\\s*(?:franc\\w*|cee\\s*7/5)",
+    "(?:\\d{1,2}\\s*(?:x\\s*)?(?:posturi|prize|socluri)?|posturi|prize|socluri)\\s*(?:de\\s+tip\\s+|tip\\s+|:\\s*)?(?:franc\\w*|cee\\s*7/5)"
+   ]
+  },
+  "port": "outlet_type",
+  "note": "the OUTLETS of a PDU. A type counts only at the start of a spec value («Tip conector PDU: Schuko», «Prize: 9 x schuko») or right after a count or the outlet noun («8 posturi C13», «7 prize Schuko», «PDU 8 prize schuko»): the PDU's own plug («alimentare prin conector Schuko», «stecher C14», «cu alimentare C14») is never read as its outlets"
+ },
+ "outlets_count": {
+  "type": "number",
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "numar de posturi",
+   "numar prize"
+  ],
+  "roles": [
+   "pdu"
+  ],
+  "re": [
+   "(?<![\\d.,])(\\d{1,2})\\s*(?:x\\s*)?(?:priz\\w*|posturi)"
+  ],
+  "to": "prize",
+  "port": "outlets_count",
+  "note": "«cu 9 prize SCHUKO», «Număr prize: 9»"
+ },
+ "cord_ends": {
+  "type": "enum",
+  "multi": true,
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "conector",
+   "capete",
+   "mufe"
+  ],
+  "roles": [
+   "power_cord"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "c13": [
+    "\\bc\\s*-?\\s*13\\b"
+   ],
+   "c14": [
+    "\\bc\\s*-?\\s*14\\b"
+   ],
+   "c19": [
+    "\\bc\\s*-?\\s*19\\b"
+   ],
+   "c20": [
+    "\\bc\\s*-?\\s*20\\b"
+   ],
+   "schuko": [
+    "schuko|cee\\s*7/7|cee\\s*7/4"
+   ]
+  },
+  "port": "cord_ends",
+  "note": "the two ends of a power cord: «Schuko - C13», «C13-C14»"
+ },
+ "compat_rack_depth_mm": {
+  "type": "enum",
+  "multi": true,
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "adancime rack compatibil"
+  ],
+  "roles": [
+   "rack_shelf",
+   "patch_panel",
+   "pdu",
+   "cable_manager",
+   "rack_accessory",
+   "rack_device",
+   "switch"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "300": [
+    "(?:^|,)\\s*300\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*300\\s*(?:mm)?\\b"
+   ],
+   "350": [
+    "(?:^|,)\\s*350\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*350\\s*(?:mm)?\\b"
+   ],
+   "400": [
+    "(?:^|,)\\s*400\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*400\\s*(?:mm)?\\b"
+   ],
+   "450": [
+    "(?:^|,)\\s*450\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*450\\s*(?:mm)?\\b"
+   ],
+   "500": [
+    "(?:^|,)\\s*500\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*500\\s*(?:mm)?\\b"
+   ],
+   "550": [
+    "(?:^|,)\\s*550\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*550\\s*(?:mm)?\\b"
+   ],
+   "600": [
+    "(?:^|,)\\s*600\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*600\\s*(?:mm)?\\b"
+   ],
+   "650": [
+    "(?:^|,)\\s*650\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*650\\s*(?:mm)?\\b"
+   ],
+   "700": [
+    "(?:^|,)\\s*700\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*700\\s*(?:mm)?\\b"
+   ],
+   "750": [
+    "(?:^|,)\\s*750\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*750\\s*(?:mm)?\\b"
+   ],
+   "800": [
+    "(?:^|,)\\s*800\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*800\\s*(?:mm)?\\b"
+   ],
+   "900": [
+    "(?:^|,)\\s*900\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*900\\s*(?:mm)?\\b"
+   ],
+   "1000": [
+    "(?:^|,)\\s*1000\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*1000\\s*(?:mm)?\\b"
+   ],
+   "1100": [
+    "(?:^|,)\\s*1100\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*1100\\s*(?:mm)?\\b"
+   ],
+   "1200": [
+    "(?:^|,)\\s*1200\\s*(?=,|$)",
+    "rack\\w*[^,|]{0,25}?\\bcu\\s+adancime\\w*(?:\\s+de\\s+gabarit)?(?:\\s+de)?\\s*1200\\s*(?:mm)?\\b"
+   ]
+  },
+  "port": "compat_rack_depth_mm",
+  "note": "the rack depths a part is MADE for, as the page lists them: shop n04 «Adâncime rack compatibil (mm)*: 900, 1000, 1100, 1200» (a pure list of numbers), or a title «pentru rack cu adâncime 800 mm» / «pentru rack 19″ cu adâncime de gabarit de 1000 mm» (one value). Rule dev_rack_depth_list (basis list, with the quote)."
+ }
+}

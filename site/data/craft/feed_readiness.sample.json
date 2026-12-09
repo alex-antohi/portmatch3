@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "market": "craft",
+  "market_name_ro": "Mărgele, fire și materiale handmade",
+  "publishable": true,
+  "reason": null,
+  "headline": { "pages_total": 340, "pages_with_markup": 176, "markup_pct": 51.8 },
+  "fields": [
+    { "id": "has_product_markup", "pages": 176, "pct": 51.8 },
+    { "id": "has_product_jsonld", "pages": 150, "pct": 44.1 },
+    { "id": "has_product_microdata", "pages": null, "pct": null },
+    { "id": "name", "pages": 176, "pct": 51.8 },
+    { "id": "image", "pages": 170, "pct": 50.0 },
+    { "id": "description", "pages": 120, "pct": 35.3 },
+    { "id": "sku", "pages": 98, "pct": 28.8 },
+    { "id": "gtin", "pages": 0, "pct": 0.0 },
+    { "id": "mpn", "pages": 0, "pct": 0.0 },
+    { "id": "brand", "pages": 0, "pct": 0.0 },
+    { "id": "offers", "pages": 176, "pct": 51.8 },
+    { "id": "price_present", "pages": 176, "pct": 51.8 },
+    { "id": "price_currency", "pages": 176, "pct": 51.8 },
+    { "id": "availability", "pages": 160, "pct": 47.1 },
+    { "id": "additional_property", "pages": 0, "pct": 0.0 }
+  ],
+  "fit_value_as_property": { "pages": 0, "pct": 0.0 },
+  "method": {
+    "shop_count": 3,
+    "crawl_date_first": "2026-11-29",
+    "crawl_date_last": "2026-11-30",
+    "min_shops": 3,
+    "min_contributing_shops": 2,
+    "max_shop_share_pct": 85,
+    "spread_min_shops": 5,
+    "data_source": "sample file for site development, made-up numbers",
+    "build_commit": "sample",
+    "generated_at": "2026-12-02T00:00:00Z",
+    "notes": ["Sample values for layout only."],
+    "min_pages_per_shop": 100,
+    "fit_property_definition": "SAMPLE DATA. A property names a fit port when a pack word matches it as a whole word."
+  }
+}

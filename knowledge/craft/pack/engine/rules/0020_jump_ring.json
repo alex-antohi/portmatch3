@@ -1,0 +1,36 @@
+{
+ "id": "jump_ring",
+ "slot": "attach",
+ "kind": "range_fit",
+ "roles": [
+  "jump_ring"
+ ],
+ "applies": {
+  "p": "sp.inner_diameter_mm.mm",
+  "truthy": true
+ },
+ "basis": "practice",
+ "from_pack_rule": 9,
+ "unit": "mm",
+ "quote": "sp.inner_diameter_mm.q",
+ "x": {
+  "expr": "v + 1",
+  "vars": {
+   "v": "h.attach_id_mm"
+  }
+ },
+ "range": {
+  "max": "sp.inner_diameter_mm.mm"
+ },
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "assumed"
+ },
+ "msgs": {
+  "ok": "Se potrivește: inelul are diametrul interior de {max} mm, peste orificiul de {v.v|fmt} mm al închizătorii.",
+  "above": "Atenție: inelul are diametrul interior de {max} mm, prea strâmt pentru orificiul de {v.v|fmt} mm al închizătorii."
+ },
+ "verified": false,
+ "evidence": "unverified"
+}

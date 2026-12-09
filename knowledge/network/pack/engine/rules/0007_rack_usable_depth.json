@@ -1,0 +1,40 @@
+{
+ "id": "rack_usable_depth",
+ "slot": "rack_depth",
+ "kind": "range_fit",
+ "roles": [
+  "rack"
+ ],
+ "applies": {
+  "p": "sp.rack_usable_depth_mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "ud - dd",
+  "vars": {
+   "ud": "sp.rack_usable_depth_mm",
+   "dd": "h.device_depth_mm"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "mm",
+ "quote": "sp.rack_usable_depth_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "physical"
+ },
+ "note": "the page gives the usable depth between the rails: strict",
+ "msgs": {
+  "ok": "Se potrivește: adâncimea utilă e {v.ud|fmt} mm, echipamentul tău {v.dd|fmt} mm.",
+  "below": "Nu se potrivește: echipamentul tău are {v.dd|fmt} mm, adâncimea utilă a rackului e {v.ud|fmt} mm."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "rack_depth_vendor",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors"
+}

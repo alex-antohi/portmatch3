@@ -1,0 +1,28 @@
+{
+ "id": "clasp_gap",
+ "slot": "cord",
+ "kind": "table",
+ "roles": [
+  "jewelry_clasp"
+ ],
+ "basis": "practice",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.attach_id_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "h.cord_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: nu am găsit pe pagină mărimea ochiului închizătorii; verifică pe pagina produsului."
+  }
+ ]
+}

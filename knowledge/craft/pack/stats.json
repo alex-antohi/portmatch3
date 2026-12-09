@@ -1,0 +1,12 @@
+{
+ "types": 43,
+ "ports": 44,
+ "rules": 54,
+ "rules_internal": 33,
+ "intents": 7,
+ "verified_rules": 0,
+ "verified_page_text_pct": 0.0,
+ "sites_used": 7,
+ "block_rules": 11,
+ "overlay": true
+}

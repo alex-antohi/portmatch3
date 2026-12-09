@@ -1,0 +1,42 @@
+{
+ "id": "cord_clasp",
+ "slot": "attach",
+ "kind": "range_fit",
+ "roles": [
+  "cord"
+ ],
+ "applies": {
+  "p": "sp.thickness_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.5,
+ "unit": "mm",
+ "quote": "sp.thickness_mm.q",
+ "from_pack_rule": 7,
+ "tolerance": {
+  "minus": 0.5,
+  "plus": 0.5,
+  "source": "assumed"
+ },
+ "note": "clearance band: block only when the thing cannot pass (physical), warn inside the assumed 0,5 mm margin",
+ "x": {
+  "expr": "v - 0.5",
+  "vars": {
+   "v": "h.attach_id_mm"
+  }
+ },
+ "range": {
+  "min": "sp.thickness_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: șnurul de {min} mm trece prin orificiul capătului tău de {v.v|fmt} mm (cu joc).",
+  "tol_lo": "Atenție: șnurul de {min} mm trece prin orificiul capătului tău de {v.v|fmt} mm, dar aproape fără joc (sub 0,5 mm); se poate bloca.",
+  "below": "Nu se potrivește: șnurul de {min} mm este mai gros decât orificiul capătului tău de {v.v|fmt} mm."
+ },
+ "verified": true,
+ "evidence": "unverified",
+ "evidence_url": "https://shop-j.example.test/learn/categories/essential-resources/charts/CORDCAPHOLES-charts.html",
+ "evidence_quote": "Glue-in Style Hole Size (mm) Best Cordage 2.5mm Rattail 2mm 3mm Rattail 2mm 4mm Rattail 2mm, doubled",
+ "evidence_note": "Chart pairs cord-cap hole with cord size: 2.5 mm hole for 2 mm cord (margin 0.5) - consistent with +0.5 for glue-in; crimp style 2.7/4 mm hole takes 'all cord 1mm and up'. Page is about cord caps, not clasp attach ring."
+}

@@ -1,0 +1,946 @@
+[
+ {
+  "key": "outer_diameter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametru exterior",
+  "rule_class": "dimension",
+  "fit_mode": "le",
+  "tolerance": {
+   "minus": null,
+   "plus": 0,
+   "unit": "mm",
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "auto",
+   "coffee",
+   "diy",
+   "garden",
+   "gardening",
+   "hobby",
+   "home",
+   "hunting",
+   "sports",
+   "tobacco"
+  ],
+  "types": {
+   "craft.seed_bead": "offer",
+   "craft.gemstone_bead": "offer",
+   "craft.pattern": "need",
+   "craft.button": "offer",
+   "craft.stud_earring_post": "offer"
+  }
+ },
+ {
+  "key": "inner_diameter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametru interior / orificiu",
+  "label_product_ro": "diametrul interior",
+  "rule_class": "dimension",
+  "fit_mode": "ge",
+  "tolerance": {
+   "minus": 0,
+   "plus": null,
+   "unit": "mm",
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "auto",
+   "coffee",
+   "diy",
+   "gardening",
+   "hobby",
+   "home",
+   "hunting",
+   "models",
+   "sports",
+   "tobacco"
+  ],
+  "types": {
+   "craft.seed_bead": "both",
+   "craft.gemstone_bead": "offer",
+   "craft.jewelry_clasp": "need",
+   "craft.jump_ring": "offer",
+   "craft.crimp_end": "need"
+  }
+ },
+ {
+  "key": "color",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "culoare",
+  "rule_class": "style",
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "electronics"
+  ],
+  "types": {
+   "craft.seed_bead": "offer",
+   "craft.jewelry_clasp": "offer",
+   "craft.jump_ring": "offer",
+   "craft.headpin": "offer",
+   "craft.embroidery_thread": "offer",
+   "craft.earring_hook": "offer",
+   "craft.crimp_end": "offer"
+  }
+ },
+ {
+  "key": "material",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "material",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "adult",
+   "art",
+   "auto",
+   "coffee",
+   "diy",
+   "electronics",
+   "garden",
+   "hobby",
+   "home",
+   "hunting",
+   "knives",
+   "models",
+   "pets"
+  ],
+  "types": {
+   "craft.seed_bead": "offer",
+   "craft.gemstone_bead": "offer",
+   "craft.cord": "offer",
+   "craft.beading_wire": "offer",
+   "craft.headpin": "offer",
+   "craft.fabric": "offer",
+   "craft.sewing_thread": "offer",
+   "craft.zipper": "offer",
+   "craft.button": "offer",
+   "craft.elastic_cord": "offer"
+  }
+ },
+ {
+  "key": "weight_g",
+  "kind": "numeric",
+  "unit": "g",
+  "label_ro": "greutate",
+  "rule_class": null,
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "electronics",
+   "garden",
+   "hunting",
+   "knives",
+   "pets",
+   "sports",
+   "supplements",
+   "tobacco"
+  ],
+  "types": {
+   "craft.seed_bead": "offer"
+  }
+ },
+ {
+  "key": "pack_count",
+  "kind": "count",
+  "unit": "pcs",
+  "label_ro": "bucăți în pachet",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "art",
+   "auto",
+   "coffee",
+   "cosmetics",
+   "diy",
+   "garden",
+   "gardening",
+   "home",
+   "models",
+   "sports",
+   "supplements",
+   "tobacco"
+  ],
+  "types": {
+   "craft.seed_bead": "offer",
+   "craft.gemstone_bead": "offer",
+   "craft.jump_ring": "offer",
+   "craft.headpin": "offer",
+   "craft.elastic_cord": "offer",
+   "craft.earring_hook": "offer",
+   "craft.crimp_end": "offer"
+  }
+ },
+ {
+  "key": "thickness_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "grosime",
+  "label_product_ro": "grosimea",
+  "rule_class": "dimension",
+  "fit_mode": "le",
+  "tolerance": {
+   "minus": null,
+   "plus": 0,
+   "unit": "mm",
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "auto",
+   "diy",
+   "garden",
+   "gardening",
+   "hunting",
+   "knives",
+   "models",
+   "sports"
+  ],
+  "types": {
+   "craft.cord": "offer",
+   "craft.beading_wire": "offer",
+   "craft.jump_ring": "offer",
+   "craft.headpin": "offer",
+   "craft.elastic_cord": "offer"
+  }
+ },
+ {
+  "key": "running_length_m",
+  "kind": "numeric",
+  "unit": "m",
+  "label_ro": "lungime la rolă",
+  "rule_class": null,
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "electronics",
+   "gardening"
+  ],
+  "types": {
+   "craft.cord": "offer",
+   "craft.beading_wire": "offer",
+   "craft.fabric": "offer",
+   "craft.sewing_thread": "offer",
+   "craft.embroidery_thread": "offer",
+   "craft.elastic_cord": "offer"
+  }
+ },
+ {
+  "key": "length_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungime",
+  "rule_class": "dimension",
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "adult",
+   "auto",
+   "diy",
+   "garden",
+   "gardening",
+   "knives",
+   "sports",
+   "tobacco"
+  ],
+  "types": {
+   "craft.jewelry_clasp": "offer",
+   "craft.headpin": "offer",
+   "craft.pattern": "need",
+   "craft.zipper": "offer",
+   "craft.stud_earring_post": "offer"
+  }
+ },
+ {
+  "key": "clasp_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tip de închizătoare",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.jewelry_clasp": "offer"
+  }
+ },
+ {
+  "key": "head_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tip de cap",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.headpin": "offer"
+  }
+ },
+ {
+  "key": "theme",
+  "kind": "style",
+  "unit": null,
+  "label_ro": "temă",
+  "rule_class": "style",
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.craft_kit": "both"
+  }
+ },
+ {
+  "key": "series",
+  "kind": "series",
+  "unit": null,
+  "label_ro": "serie",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "garden",
+   "models",
+   "supplements"
+  ],
+  "types": {
+   "craft.craft_kit": "both",
+   "craft.pattern": "offer"
+  }
+ },
+ {
+  "key": "volume_ml",
+  "kind": "capacity",
+  "unit": "ml",
+  "label_ro": "volum",
+  "rule_class": null,
+  "fit_mode": "ge",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "adult",
+   "art",
+   "coffee",
+   "garden",
+   "models",
+   "supplements",
+   "tobacco"
+  ],
+  "types": {
+   "craft.art_paint": "offer"
+  }
+ },
+ {
+  "key": "finish",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "finisaj",
+  "rule_class": "style",
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "auto",
+   "models"
+  ],
+  "types": {
+   "craft.art_paint": "offer"
+  }
+ },
+ {
+  "key": "dims_cm",
+  "kind": "sizechart",
+  "unit": "cm",
+  "label_ro": "dimensiuni",
+  "rule_class": "dimension",
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "art",
+   "electronics",
+   "home"
+  ],
+  "types": {
+   "craft.canvas": "offer"
+  }
+ },
+ {
+  "key": "width_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățime",
+  "rule_class": "dimension",
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "auto",
+   "garden",
+   "home",
+   "pets",
+   "sports"
+  ],
+  "types": {
+   "craft.fabric": "offer",
+   "craft.embroidery_fabric": "offer",
+   "craft.interfacing": "offer",
+   "craft.pattern": "need"
+  }
+ },
+ {
+  "key": "areal_weight_gsm",
+  "kind": "numeric",
+  "unit": "g/m2",
+  "label_ro": "gramaj",
+  "rule_class": null,
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "art",
+   "knives"
+  ],
+  "types": {
+   "craft.fabric": "offer",
+   "craft.interfacing": "offer"
+  }
+ },
+ {
+  "key": "fabric_construction",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tip de țesătură",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.fabric": "offer",
+   "craft.interfacing": "need"
+  }
+ },
+ {
+  "key": "needle_system",
+  "kind": "system",
+  "unit": null,
+  "label_ro": "sistemul acului",
+  "rule_class": "interface",
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "hobby"
+  ],
+  "types": {
+   "craft.sewing_machine_needle": "both"
+  }
+ },
+ {
+  "key": "needle_size_nm",
+  "kind": "numeric",
+  "unit": "Nm",
+  "label_ro": "grosime ac",
+  "rule_class": null,
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [
+   "hobby"
+  ],
+  "types": {
+   "craft.sewing_machine_needle": "both"
+  }
+ },
+ {
+  "key": "thread_weight_nm",
+  "kind": "numeric",
+  "unit": "Nm",
+  "label_ro": "grosime ață",
+  "rule_class": null,
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.sewing_thread": "offer"
+  }
+ },
+ {
+  "key": "strands_used",
+  "kind": "count",
+  "unit": null,
+  "label_ro": "fire folosite",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.embroidery_thread": "need"
+  }
+ },
+ {
+  "key": "thread_weight",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "grosime ață",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.embroidery_thread": "offer"
+  }
+ },
+ {
+  "key": "fabric_count_per_10cm",
+  "kind": "numeric",
+  "unit": "ct",
+  "label_ro": "desime",
+  "rule_class": null,
+  "fit_mode": "eq_nominal",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "assumed"
+  },
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.embroidery_fabric": "offer"
+  }
+ },
+ {
+  "key": "attach_method",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mod de prindere",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "diy"
+  ],
+  "types": {
+   "craft.interfacing": "offer"
+  }
+ },
+ {
+  "key": "apparel_size",
+  "kind": "sizechart",
+  "unit": null,
+  "label_ro": "mărime",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "garden",
+   "hunting",
+   "knives"
+  ],
+  "types": {
+   "craft.pattern": "offer"
+  }
+ },
+ {
+  "key": "weight_class",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "clasă de grosime",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "hobby"
+  ],
+  "types": {
+   "craft.pattern": "need"
+  }
+ },
+ {
+  "key": "zip_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tip de fermoar",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.zipper": "offer"
+  }
+ },
+ {
+  "key": "holes",
+  "kind": "count",
+  "unit": null,
+  "label_ro": "număr de găuri",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "diy"
+  ],
+  "types": {
+   "craft.button": "offer"
+  }
+ },
+ {
+  "key": "stretch",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "elastic",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.elastic_cord": "offer"
+  }
+ },
+ {
+  "key": "hook_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tip de tortiță",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.earring_hook": "offer"
+  }
+ },
+ {
+  "key": "fitting_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "fel de piesă",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [
+   "gardening"
+  ],
+  "types": {
+   "craft.crimp_end": "offer"
+  }
+ },
+ {
+  "key": "pliers_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tip de clește",
+  "rule_class": null,
+  "fit_mode": null,
+  "tolerance": null,
+  "vocabulary": null,
+  "shared_with_domains": [],
+  "types": {
+   "craft.pliers": "offer"
+  }
+ },
+ {
+  "key": "rec_needle_mm_range",
+  "kind": "range",
+  "unit": "mm",
+  "label_ro": "andrele recomandate (mm)",
+  "label_product_ro": "andrelele recomandate (mm)",
+  "fit_mode": "range_tol",
+  "tolerance": {
+   "minus": 0.5,
+   "plus": 0.5,
+   "source": "practice"
+  },
+  "note": "citit din descriere cu extract/yarn_parse.needle_hook; unit=assumed (fără «mm» în text) => ok devine «la limită»; fără interval => unknown",
+  "types": {
+   "craft.knitting_yarn": "offer",
+   "craft.knitting_needle": "need"
+  }
+ },
+ {
+  "key": "rec_hook_mm_range",
+  "kind": "range",
+  "unit": "mm",
+  "label_ro": "croșetă recomandată (mm)",
+  "label_product_ro": "croșeta recomandată (mm)",
+  "fit_mode": "range_tol",
+  "tolerance": {
+   "minus": 0.5,
+   "plus": 0.5,
+   "source": "practice"
+  },
+  "note": "separat de andrele chiar în aceeași propoziție (Crosete – 3,5 ; 4 Andrele – 4; 5)",
+  "types": {
+   "craft.knitting_yarn": "offer",
+   "craft.crochet_hook": "need"
+  }
+ },
+ {
+  "key": "ball_m",
+  "kind": "numeric",
+  "unit": "m",
+  "label_ro": "metri pe ghem",
+  "fit_mode": "qty_packs",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "standard"
+  },
+  "note": "lungime fir ≠ lățime țesătură ≠ lungime andrea; yarzi convertite și marcate",
+  "types": {
+   "craft.knitting_yarn": "offer"
+  }
+ },
+ {
+  "key": "ball_g",
+  "kind": "numeric",
+  "unit": "g",
+  "label_ro": "grame pe ghem",
+  "fit_mode": "qty_packs",
+  "tolerance": {
+   "minus": 0,
+   "plus": 0,
+   "source": "standard"
+  },
+  "types": {
+   "craft.knitting_yarn": "offer"
+  }
+ },
+ {
+  "key": "m_per_100g",
+  "kind": "numeric",
+  "unit": "m/100g",
+  "label_ro": "metraj la 100 g",
+  "fit_mode": "ratio_tol",
+  "tolerance": {
+   "minus": 0.15,
+   "plus": 0.15,
+   "warn": 0.3,
+   "source": "practice"
+  },
+  "note": "înlocuire fir: ±15% ok, ±30% warn, peste block",
+  "types": {
+   "craft.knitting_yarn": "offer"
+  }
+ },
+ {
+  "key": "composition_pct",
+  "kind": "composition",
+  "label_ro": "compoziție (%)",
+  "fit_mode": "none",
+  "note": "doar din procente explicite cu suma 95–105; altfel unverified",
+  "types": {
+   "craft.knitting_yarn": "offer"
+  }
+ },
+ {
+  "key": "sew_needle_system_host",
+  "kind": "enum",
+  "label_ro": "sistemul acului mașinii tale",
+  "fit_mode": "enum_compat",
+  "slot_kind": "user_host",
+  "vocabulary": [
+   "130/705 H",
+   "130/705 H-J (blugi)",
+   "130/705 H-S (stretch)",
+   "134 / 135x17 (industrial)",
+   "DBx1 / 16x231 (industrial, 1 ac)",
+   "ELx705 (overlock)",
+   "UY 128 GAS (coverstitch)",
+   "altul",
+   "nu știu"
+  ],
+  "note": "declarat de cumpărător; magazinul rar îl scrie; «pilit pe o parte» = indiciu (tija plată => casnic), nu declarație (extract/host_slot.system_from_text)",
+  "types": {
+   "craft.sewing_machine_needle": "offer"
+  }
+ },
+ {
+  "key": "host_machine_class",
+  "kind": "enum",
+  "label_ro": "ce mașină ai",
+  "fit_mode": "enum_compat",
+  "slot_kind": "user_host",
+  "vocabulary": [
+   "mașină de casă",
+   "mașină industrială",
+   "overlock",
+   "nu știu"
+  ],
+  "types": {
+   "craft.sewing_machine_needle": "need",
+   "craft.sewing_thread": "need"
+  }
+ },
+ {
+  "key": "needle_nm_us",
+  "kind": "enum",
+  "label_ro": "mărime ac Nm / US",
+  "fit_mode": "enum_compat",
+  "vocabulary": [
+   "60/8",
+   "65/9",
+   "70/10",
+   "75/11",
+   "80/12",
+   "90/14",
+   "100/16",
+   "110/18",
+   "120/19"
+  ],
+  "note": "perechi standard; o pereche ne-standard din catalog (100/10) = Nm păstrat, US unverified",
+  "types": {
+   "craft.sewing_machine_needle": "offer"
+  }
+ },
+ {
+  "key": "host_fabric_class",
+  "kind": "enum",
+  "label_ro": "materialul pe care coși",
+  "fit_mode": "range_tol",
+  "slot_kind": "user_host",
+  "vocabulary": [
+   "subțire (<120 g/mp)",
+   "mediu (120–250)",
+   "gros (>250)",
+   "blugi",
+   "elastic",
+   "nu știu"
+  ],
+  "note": "cerut cumpărătorului când catalogul nu are gramaj (areal_weight_gsm 0% pe shop-c); ac Nm după clasă = practică => warn",
+  "types": {
+   "craft.sewing_machine_needle": "need",
+   "craft.fabric": "offer"
+  }
+ },
+ {
+  "key": "cord_mm",
+  "label_ro": "grosimea șnurului tău",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "wire_mm",
+  "label_ro": "grosimea sârmei tale",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "hole_mm",
+  "label_ro": "gaura mărgelelor tale",
+  "label_product_ro": "diametrul găurii",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "attach_id_mm",
+  "label_ro": "orificiul de prindere al închizătorii",
+  "label_product_ro": "diametrul orificiului de prindere",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "strand_mult",
+  "label_ro": "câte fire intră în tub",
+  "unit": null,
+  "type": "enum"
+ },
+ {
+  "key": "needle_mm",
+  "label_ro": "mărimea andrelelor tale",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "hook_mm",
+  "label_ro": "mărimea croșetei tale",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "fabric_class",
+  "label_ro": "tipul de țesătură",
+  "unit": null,
+  "type": "enum"
+ },
+ {
+  "key": "fabric_material",
+  "label_ro": "fibra materialului",
+  "unit": null,
+  "type": "enum"
+ },
+ {
+  "key": "button_mm",
+  "label_ro": "diametrul nasturelui",
+  "unit": "mm",
+  "type": "number"
+ },
+ {
+  "key": "zip_cm",
+  "label_ro": "lungimea fermoarului",
+  "unit": "cm",
+  "type": "number"
+ }
+]

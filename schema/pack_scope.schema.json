@@ -1,0 +1,5 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "pack_scope.schema.json",
+ "title": "Pack key scope (knowledge/<market>/pack/scope.json)",
+ "description": "The roles this market judges (ports, slots, fit rules, gift candidates). Every id is in knowledge/roles.json. A product of any other catalogue role keeps its role but is not judged: no ports, never a gift candidate, the engine answers «nu știm».",
+ "type": "object", "additionalProperties": false, "required": ["in_scope"],
+ "properties": {"in_scope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}}}

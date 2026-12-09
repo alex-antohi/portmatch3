@@ -1,0 +1,7 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Review queue", "type": "object", "required": ["format", "site", "queue_version", "items"],
+ "properties": {"format": {"const": 2}, "site": {"type": "string"}, "queue_version": {"type": "integer", "minimum": 1},
+  "items": {"type": "array", "items": {"type": "object", "required": ["id", "type", "audience", "status", "question", "fields", "products", "why", "impact"],
+   "properties": {"id": {"type": "string"}, "type": {"type": "string"}, "audience": {"enum": ["owner", "expert", "portmatch"]},
+    "status": {"enum": ["open", "answered", "pending", "needs_portmatch", "resolved"]}, "question": {"type": "string", "minLength": 5},
+    "fields": {"type": "array", "items": {"type": "object", "required": ["attr", "label", "kind"], "properties": {"kind": {"enum": ["enum", "number", "text"]}}}},
+    "products": {"type": "array"}, "why": {"type": "string"}, "impact": {"type": "integer", "minimum": 0}}}}}}

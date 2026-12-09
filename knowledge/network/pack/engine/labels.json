@@ -1,0 +1,96 @@
+{
+ "rack_width_in": {
+  "19": "19″",
+  "10": "10″"
+ },
+ "device_width_in": {
+  "19": "19″",
+  "10": "10″"
+ },
+ "width_in": {
+  "19": "19″",
+  "10": "10″"
+ },
+ "rack_mount_need": {
+  "perete": "de perete",
+  "podea": "de podea"
+ },
+ "mount": {
+  "perete": "de perete",
+  "podea": "de podea"
+ },
+ "required_cat": {
+  "cat5": "Cat5",
+  "cat5e": "Cat5e",
+  "cat6": "Cat6",
+  "cat6a": "Cat6A",
+  "cat7": "Cat7",
+  "cat7a": "Cat7A",
+  "cat8": "Cat8"
+ },
+ "system_cat": {
+  "cat5": "Cat5",
+  "cat5e": "Cat5e",
+  "cat6": "Cat6",
+  "cat6a": "Cat6A",
+  "cat7": "Cat7",
+  "cat7a": "Cat7A",
+  "cat8": "Cat8"
+ },
+ "cat": {
+  "cat5": "Cat5",
+  "cat5e": "Cat5e",
+  "cat6": "Cat6",
+  "cat6a": "Cat6A",
+  "cat7": "Cat7",
+  "cat7a": "Cat7A",
+  "cat8": "Cat8"
+ },
+ "system_shield": {
+  "utp": "neecranat (UTP)",
+  "ecranat": "ecranat (FTP / STP / S-FTP)"
+ },
+ "cable_conductor": {
+  "solid": "solid",
+  "litat": "litat (multifilar)"
+ },
+ "plug_conductor": {
+  "solid": "solid",
+  "litat": "litat (multifilar)",
+  "both": "solid și litat"
+ },
+ "conductor": {
+  "solid": "solid",
+  "litat": "litat (multifilar)",
+  "both": "solid sau litat"
+ },
+ "cord_plug": {
+  "c14": "IEC C14",
+  "c20": "IEC C20",
+  "cee74": "Schuko CEE 7/4",
+  "cee77": "Schuko-francez CEE 7/7",
+  "cee716": "Europlug CEE 7/16"
+ },
+ "device_inlet": {
+  "c14": "intrare IEC C14",
+  "c20": "intrare IEC C20"
+ },
+ "pdu_outlet": {
+  "c13": "prize IEC C13",
+  "c19": "prize IEC C19",
+  "schuko": "prize Schuko"
+ },
+ "outlet": {
+  "c13": "C13",
+  "c19": "C19",
+  "schuko": "Schuko",
+  "fr": "franceze (CEE 7/5)"
+ },
+ "cord_end": {
+  "c13": "C13",
+  "c14": "C14",
+  "c19": "C19",
+  "c20": "C20",
+  "schuko": "ștecher Schuko"
+ }
+}

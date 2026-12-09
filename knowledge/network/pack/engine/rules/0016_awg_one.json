@@ -1,0 +1,51 @@
+{
+ "id": "awg_one",
+ "slot": "awg",
+ "kind": "range_fit",
+ "roles": [
+  "rj45_plug",
+  "keystone",
+  "patch_panel"
+ ],
+ "basis": "practice",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.awg",
+    "truthy": true
+   },
+   {
+    "p": "sp.awg_range",
+    "falsy": true
+   },
+   {
+    "p": "h.cable_awg",
+    "truthy": true
+   }
+  ]
+ },
+ "x": {
+  "expr": "c - p",
+  "vars": {
+   "c": "h.cable_awg",
+   "p": "sp.awg"
+  }
+ },
+ "range": {
+  "min": 0,
+  "max": 0
+ },
+ "out_lvl": "warn",
+ "unit": "AWG",
+ "note": "the page gives ONE AWG figure: equal = fits; different = a warning (one figure does not say the range the contact takes) (range_fit since 2026-12-02 so a {v, q} page value and a bare AI-read number are both read)",
+ "msgs": {
+  "ok": "Se potrivește: fire de {v.c|fmt} AWG, cât scrie pagina.",
+  "below": "Atenție: pagina scrie doar {v.p|fmt} AWG, iar cablul tău are {v.c|fmt} AWG; întreabă magazinul ce interval acceptă.",
+  "above": "Atenție: pagina scrie doar {v.p|fmt} AWG, iar cablul tău are {v.c|fmt} AWG; întreabă magazinul ce interval acceptă."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "awg_scale",
+ "evidence_url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+ "evidence_quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters."
+}

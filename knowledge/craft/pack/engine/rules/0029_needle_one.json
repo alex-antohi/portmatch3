@@ -1,0 +1,47 @@
+{
+ "id": "needle_one",
+ "slot": "needle",
+ "kind": "range_fit",
+ "roles": [
+  "knitting_yarn"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.rec_needle1.mm",
+    "truthy": true
+   },
+   {
+    "p": "sp.rec_needle",
+    "falsy": true
+   }
+  ]
+ },
+ "basis": "practice",
+ "x": "h.needle_mm",
+ "range": {
+  "min": "sp.rec_needle1.mm",
+  "max": "sp.rec_needle1.mm"
+ },
+ "tol": 0.5,
+ "unit": "mm",
+ "quote": "sp.rec_needle1.q",
+ "tolerance": {
+  "minus": 0.5,
+  "plus": 0.5,
+  "source": "assumed"
+ },
+ "from_pack_rule": 526,
+ "msgs": {
+  "ok": "Se potrivește: mărimea andrelelor ta de {x} mm este cea scrisă pe pagină ({min} mm): «{q}».",
+  "tol_lo": "Atenție: mărimea andrelelor ta de {x} mm diferă puțin de cea de pe pagină ({min} mm): «{q}».",
+  "tol_hi": "Atenție: mărimea andrelelor ta de {x} mm diferă puțin de cea de pe pagină ({min} mm): «{q}».",
+  "below": "Atenție: pagina scrie mărimea andrelelor de {min} mm, tu ai {x} mm: «{q}».",
+  "above": "Atenție: pagina scrie mărimea andrelelor de {min} mm, tu ai {x} mm: «{q}»."
+ },
+ "verified": true,
+ "evidence": "page_rule",
+ "evidence_url": "https://shop-p.example.test/standards/yarn-weight-system",
+ "evidence_quote": "GUIDELINES ONLY: The above reflect the most commonly used gauges and needle or hook sizes for specific yarn categories.",
+ "evidence_note": "Table e.g. Worsted 5.5-8 mm needle, Light DK 3.75-4.5 mm. Page states ranges as guidelines (supports warn, not block). The +-0.5 mm tolerance is not on the page; adjacent categories share boundary values."
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+<channel><title>Demo</title><link>https://shop.example.test</link>
+<item><g:id>A1</g:id><title>Drill 18V</title><link>https://shop.example.test/p/drill-18v</link>
+<description>&lt;p&gt;Great drill.&lt;/p&gt;&lt;p&gt;Voltage: 18 V. Weight 1.5 kg. Call us on a very nice day.&lt;/p&gt;</description>
+<g:price>1.299,50 RON</g:price><g:sale_price>999,00 RON</g:sale_price><g:availability>in stock</g:availability>
+<g:brand>Acme</g:brand><g:gtin>5901234123457</g:gtin><g:mpn>D-18</g:mpn><g:image_link>https://shop.example.test/i/a1.jpg</g:image_link>
+<g:product_type>Tools &gt; Drills</g:product_type><g:color>Blue</g:color><g:size>M</g:size><g:custom_label_0>sale</g:custom_label_0>
+<g:product_detail><g:section_name>Tech</g:section_name><g:attribute_name>Chuck</g:attribute_name><g:attribute_value>13 mm</g:attribute_value></g:product_detail></item>
+<item><g:id>A2</g:id><title>Saw</title><link>/p/saw</link><g:price>45.00 RON</g:price><g:availability>out_of_stock</g:availability></item>
+<item><title>No link here</title></item>
+</channel></rss>

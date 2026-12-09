@@ -1,0 +1,38 @@
+{
+ "id": "wire_clasp",
+ "slot": "attach",
+ "kind": "range_fit",
+ "roles": [
+  "beading_wire"
+ ],
+ "applies": {
+  "p": "sp.diameter_mm.mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "tol": 0.1,
+ "unit": "mm",
+ "quote": "sp.diameter_mm.q",
+ "tolerance": {
+  "minus": 0.1,
+  "plus": 0.1,
+  "source": "assumed"
+ },
+ "note": "class B22m (beads 22m): the wire through the eye of the buyer's clasp, the wire twin of cord_clasp; block only when the wire is thicker than the eye (physical), warn inside the 0,1 mm wire margin of principle M5",
+ "x": {
+  "expr": "v - 0.1",
+  "vars": {
+   "v": "h.attach_id_mm"
+  }
+ },
+ "range": {
+  "min": "sp.diameter_mm.mm"
+ },
+ "msgs": {
+  "ok": "Se potrivește: sârma de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm (cu joc).",
+  "tol_lo": "Atenție: sârma de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
+  "below": "Nu se potrivește: sârma de {min} mm este mai groasă decât ochiul închizătorii tale de {v.v|fmt} mm."
+ },
+ "verified": false,
+ "evidence": "unverified"
+}

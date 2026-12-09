@@ -1,0 +1,47 @@
+{
+ "id": "hook_one",
+ "slot": "hook",
+ "kind": "range_fit",
+ "roles": [
+  "knitting_yarn"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.rec_hook1.mm",
+    "truthy": true
+   },
+   {
+    "p": "sp.rec_hook",
+    "falsy": true
+   }
+  ]
+ },
+ "basis": "practice",
+ "x": "h.hook_mm",
+ "range": {
+  "min": "sp.rec_hook1.mm",
+  "max": "sp.rec_hook1.mm"
+ },
+ "tol": 0.5,
+ "unit": "mm",
+ "quote": "sp.rec_hook1.q",
+ "tolerance": {
+  "minus": 0.5,
+  "plus": 0.5,
+  "source": "assumed"
+ },
+ "from_pack_rule": 527,
+ "msgs": {
+  "ok": "Se potrivește: mărimea croșetei ta de {x} mm este cea scrisă pe pagină ({min} mm): «{q}».",
+  "tol_lo": "Atenție: mărimea croșetei ta de {x} mm diferă puțin de cea de pe pagină ({min} mm): «{q}».",
+  "tol_hi": "Atenție: mărimea croșetei ta de {x} mm diferă puțin de cea de pe pagină ({min} mm): «{q}».",
+  "below": "Atenție: pagina scrie mărimea croșetei de {min} mm, tu ai {x} mm: «{q}».",
+  "above": "Atenție: pagina scrie mărimea croșetei de {min} mm, tu ai {x} mm: «{q}»."
+ },
+ "verified": true,
+ "evidence": "page_rule",
+ "evidence_url": "https://shop-p.example.test/standards/yarn-weight-system",
+ "evidence_quote": "Recommended Hook in Metric Size Range ... 3.5— 4.5 mm ... 4.5— 5.5 mm ... 5.5— 6.5 mm ... 6.5— 9 mm",
+ "evidence_note": "Hook ranges differ from needle ranges for the same yarn category (e.g. Worsted needle 5.5-8, hook 5.5-6.5), confirming they must be kept separate. +-0.5 not on page."
+}

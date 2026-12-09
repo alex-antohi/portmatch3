@@ -1,0 +1,86 @@
+{
+ "site": "net3",
+ "kind": "holdout_final",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "PDU de rack 19\" pentru 8 aparate cu cablu C13-C14": {
+   "rack_width_in": "19",
+   "cord_plug": "c14",
+   "devices_count": 8
+  },
+  "Instalare Cat6 UTP": {
+   "system_cat": "cat6",
+   "system_shield": "utp"
+  },
+  "Rack 19\", adâncime 800 mm, 1 U liber": {
+   "rack_width_in": "19",
+   "rack_free_u": 1,
+   "rack_depth_mm": 800
+  },
+  "Instalare ecranată cu cerință Cat6A": {
+   "required_cat": "cat6a",
+   "system_shield": "ecranat"
+  }
+ },
+ "host_sources": {
+  "PDU de rack 19\" pentru 8 aparate cu cablu C13-C14": [
+   "invented for tests"
+  ],
+  "Instalare Cat6 UTP": [
+   "invented for tests"
+  ],
+  "Rack 19\", adâncime 800 mm, 1 U liber": [
+   "invented for tests"
+  ],
+  "Instalare ecranată cu cerință Cat6A": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Instalare ecranată cu cerință Cat6A",
+   "product": "https://server-colt.example.test/patch-cord-utp-cat-6-x-2-m",
+   "title": "Patch cord UTP cat 6 x 2 m",
+   "expect": [
+    "block"
+   ],
+   "why": "Produsul este Cat6, instalația cere Cat6A.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/patch-cord-utp-cat-6-x-2-m",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Rack 19\", adâncime 800 mm, 1 U liber",
+   "product": "https://server-colt.example.test/patch-panel-24-porturi-cat-6-utp-1u-19",
+   "title": "Patch panel 24 porturi cat 6 UTP, 1U, 19\"",
+   "expect": [
+    "fits"
+   ],
+   "why": "Ocupă 1 U, iar în rack este 1 U liber.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/patch-panel-24-porturi-cat-6-utp-1u-19",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Rack 19\", adâncime 800 mm, 1 U liber",
+   "product": "https://server-colt.example.test/patch-panel-48-porturi-cat-6-utp-2u-19",
+   "title": "Patch panel 48 porturi cat 6 UTP, 2U, 19\"",
+   "expect": [
+    "block"
+   ],
+   "why": "Ocupă 2 U, iar în rack este 1 U liber.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://server-colt.example.test/patch-panel-48-porturi-cat-6-utp-2u-19",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

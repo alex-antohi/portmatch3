@@ -1,0 +1,568 @@
+{
+ "format": "reco/1",
+ "generated_by": "gen/auto/convert_reco.py",
+ "addons": [
+  {
+   "id": "ecraft_11",
+   "from": "craft.craft_kit",
+   "to": "craft.seed_bead",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "kit.theme == 'bijuterii' and to.color in kit palette",
+   "orig": {
+    "rule_index": 11,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.bracelet_elastic",
+    "craft.cross_stitch",
+    "craft.earrings",
+    "craft.necklace"
+   ]
+  },
+  {
+   "id": "ecraft_12",
+   "from": "craft.craft_kit",
+   "to": "craft.headpin",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "kit includes pins for chosen bead hole size",
+   "orig": {
+    "rule_index": 12,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.cross_stitch",
+    "craft.earrings",
+    "craft.necklace",
+    "craft.pendant_on_cord"
+   ]
+  },
+  {
+   "id": "ecraft_13",
+   "from": "craft.craft_kit",
+   "to": "craft.jewelry_clasp",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "kit.theme == to.clasp_type family",
+   "orig": {
+    "rule_index": 13,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.cross_stitch",
+    "craft.necklace",
+    "craft.pendant_on_cord"
+   ]
+  },
+  {
+   "id": "ecraft_14",
+   "from": "craft.art_paint",
+   "to": "craft.canvas",
+   "rel": "consumes",
+   "dir": "from_to",
+   "anchor": "from",
+   "weight": 0.59,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "area_cm2(canvas.size_cm) <= paint.coverage_cm2_per_ml * paint.volume_ml",
+   "orig": {
+    "rule_index": 14,
+    "rel": "consumes",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P06_CONSUMABLE_REFILL",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.paint_canvas"
+   ]
+  },
+  {
+   "id": "ecraft_19",
+   "from": "craft.pattern",
+   "to": "craft.fabric",
+   "rel": "consumes",
+   "dir": "from_to",
+   "anchor": "from",
+   "weight": 0.65,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "from.required_width_cm <= to.width_cm and to.cut_length_m >= yardage(from.size_range, to.width_cm)",
+   "orig": {
+    "rule_index": 19,
+    "rel": "consumes",
+    "severity": "warn",
+    "basis": "practice",
+    "pattern": "P06_CONSUMABLE_REFILL",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_385",
+   "from": "craft.sewing_thread",
+   "to": "garden.band_accessory",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "to.item_type = patch (sew-on)",
+   "orig": {
+    "rule_index": 33,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_392",
+   "from": "craft.craft_kit",
+   "to": "models.figure_miniature",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "creative-hobby starter gift",
+   "orig": {
+    "rule_index": 35,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P15_GIFT_BUNDLE",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.cross_stitch"
+   ]
+  },
+  {
+   "id": "ecraft_405",
+   "from": "craft.sewing_thread",
+   "to": "hobby.sewing_machine",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "thread + bobbin for the machine",
+   "orig": {
+    "rule_index": 40,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_406",
+   "from": "craft.fabric",
+   "to": "hobby.sewing_machine",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.68,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "sewing project",
+   "orig": {
+    "rule_index": 41,
+    "rel": "completes_kit",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P13_ACTIVITY_AFFINITY",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_524",
+   "from": "craft.crimp_end",
+   "to": "craft.jewelry_clasp",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.75,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "necklace with a clasp requires 2 cord ends or crimps",
+   "orig": {
+    "rule_index": 48,
+    "rel": "completes_kit",
+    "severity": "warn",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.necklace",
+    "craft.pendant_on_cord"
+   ]
+  },
+  {
+   "id": "ecraft_525",
+   "from": "craft.earring_hook",
+   "to": "craft.headpin",
+   "rel": "completes_kit",
+   "dir": "both",
+   "anchor": "to",
+   "weight": 0.75,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "a pair of earrings requires 2 ear hooks; hook.color == pin.color is a style match",
+   "orig": {
+    "rule_index": 49,
+    "rel": "completes_kit",
+    "severity": "warn",
+    "basis": "practice",
+    "pattern": "P08_KIT_BOM_COMPLETION",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.earrings",
+    "craft.necklace",
+    "craft.pendant_on_cord"
+   ]
+  }
+ ],
+ "substitutes": [
+  {
+   "id": "ecraft_10",
+   "from": "craft.beading_wire",
+   "to": "craft.cord",
+   "rel": "replaces",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.51,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "from.material in {steel, memory} and no knot needed",
+   "orig": {
+    "rule_index": 10,
+    "rel": "replaces",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P09_VARIANT_SUBSTITUTE",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.bracelet_elastic",
+    "craft.necklace",
+    "craft.pendant_on_cord"
+   ]
+  },
+  {
+   "id": "ecraft_364",
+   "from": "craft.art_paint",
+   "to": "models.paint_acrylic",
+   "rel": "replaces",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.51,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "both acrylic: from.chemistry=acrylic == to.chemistry_system; compare volume_ml price/ml",
+   "orig": {
+    "rule_index": 27,
+    "rel": "replaces",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P09_VARIANT_SUBSTITUTE",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.paint_canvas"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "ecraft_4",
+   "from": "craft.gemstone_bead",
+   "to": "craft.seed_bead",
+   "rel": "same_work",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.47,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "abs(from.hole_mm - to.hole_mm) <= 0.2 when strung on same cord",
+   "orig": {
+    "rule_index": 4,
+    "rel": "same_work",
+    "severity": "warn",
+    "basis": "practice",
+    "pattern": "P13_ACTIVITY_AFFINITY",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.bracelet_elastic",
+    "craft.earrings",
+    "craft.necklace",
+    "craft.pendant_on_cord"
+   ]
+  },
+  {
+   "id": "ecraft_20",
+   "from": "craft.pattern",
+   "to": "craft.fabric",
+   "rel": "matches_style",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.34,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "from.style_weight_class in to.weight_class",
+   "orig": {
+    "rule_index": 20,
+    "rel": "matches_style",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P14_STYLE_MATCH",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_24",
+   "from": "craft.zipper",
+   "to": "craft.sewing_thread",
+   "rel": "matches_style",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.34,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "to.composition == from.tape_composition",
+   "orig": {
+    "rule_index": 24,
+    "rel": "matches_style",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P04_INTERFACE_MATCH",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_26",
+   "from": "craft.embroidery_fabric",
+   "to": "craft.fabric",
+   "rel": "same_work",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.42,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "to.weight_gsm >= 120 or stabilizer added",
+   "orig": {
+    "rule_index": 26,
+    "rel": "same_work",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P13_ACTIVITY_AFFINITY",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.cross_stitch",
+    "craft.sew_garment"
+   ]
+  },
+  {
+   "id": "ecraft_386",
+   "from": "craft.fabric",
+   "to": "knives.wool_clothing",
+   "rel": "matches_style",
+   "dir": "both",
+   "anchor": "from",
+   "weight": 0.34,
+   "severity": "suggest",
+   "origin": "recipe",
+   "source_rule": "from.material = wool AND abs(areal_weight_gsm diff) <= 50",
+   "orig": {
+    "rule_index": 34,
+    "rel": "matches_style",
+    "severity": "suggest",
+    "basis": "practice",
+    "pattern": "P14_STYLE_MATCH",
+    "verified": false,
+    "evidence": "unverified"
+   },
+   "intents": [
+    "craft.sew_garment"
+   ]
+  }
+ ],
+ "covers": [],
+ "intent_patches": [
+  {
+   "intent": "craft.necklace",
+   "add_slot": {
+    "role": "craft_kit",
+    "node_ids": [
+     "craft.craft_kit"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_11",
+   "weight": 0.68
+  },
+  {
+   "intent": "craft.bracelet_elastic",
+   "add_slot": {
+    "role": "craft_kit",
+    "node_ids": [
+     "craft.craft_kit"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_11",
+   "weight": 0.68
+  },
+  {
+   "intent": "craft.earrings",
+   "add_slot": {
+    "role": "craft_kit",
+    "node_ids": [
+     "craft.craft_kit"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_11",
+   "weight": 0.68
+  },
+  {
+   "intent": "craft.pendant_on_cord",
+   "add_slot": {
+    "role": "craft_kit",
+    "node_ids": [
+     "craft.craft_kit"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_12",
+   "weight": 0.68
+  },
+  {
+   "intent": "craft.pendant_on_cord",
+   "add_slot": {
+    "role": "crimp_end",
+    "node_ids": [
+     "craft.crimp_end"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_524",
+   "weight": 0.75
+  },
+  {
+   "intent": "craft.necklace",
+   "add_slot": {
+    "role": "earring_hook",
+    "node_ids": [
+     "craft.earring_hook"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_525",
+   "weight": 0.75
+  },
+  {
+   "intent": "craft.pendant_on_cord",
+   "add_slot": {
+    "role": "earring_hook",
+    "node_ids": [
+     "craft.earring_hook"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   "via_edge": "ecraft_525",
+   "weight": 0.75
+  }
+ ],
+ "counts": {
+  "addons": 11,
+  "substitutes": 2,
+  "related": 5,
+  "covers": 0,
+  "intent_patches": 7
+ },
+ "domain": "craft"
+}

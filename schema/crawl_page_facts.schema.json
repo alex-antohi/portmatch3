@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Crawl page facts (one line of page_facts.jsonl: what one page states in JSON-LD, microdata and Open Graph)",
+ "type": "object",
+ "required": ["key", "url", "kind", "jsonld", "jsonld_types", "jsonld_errors", "has_microdata_product", "microdata_product_props", "og_type", "related", "facets"],
+ "additionalProperties": false,
+ "properties": {
+  "key": {"type": ["string", "null"], "description": "portmatch.ids.key(url); null when it is empty"},
+  "url": {"type": "string"},
+  "kind": {"enum": ["product", "listing", "other"]},
+  "jsonld": {"type": "array", "items": {"type": "object"}, "description": "raw parsed JSON-LD nodes (lists and @graph flattened)"},
+  "jsonld_types": {"type": "array", "items": {"type": "string"}, "description": "sorted unique @type names (last path segment)"},
+  "jsonld_errors": {"type": "integer", "minimum": 0, "description": "ld+json scripts that did not parse"},
+  "has_microdata_product": {"type": "boolean"},
+  "microdata_product_props": {"type": "array", "items": {"type": "string"}, "description": "sorted itemprop names with a non-empty value inside the first schema.org/Product itemscope"},
+  "og_type": {"type": ["string", "null"]},
+  "related": {"type": "array", "description": "related links in document order, per block deduped, same host only", "items": {
+   "type": "object", "required": ["block", "href", "key"], "additionalProperties": false,
+   "properties": {"block": {"type": "string", "description": "block kind from the shop's related_selectors"}, "href": {"type": "string", "description": "absolute URL, no query, no fragment"}, "key": {"type": ["string", "null"], "description": "portmatch.ids.key(href)"}}}},
+  "related_blocks_found": {"type": "array", "items": {"type": "string"}, "description": "block kinds present on the page, even without links"},
+  "facets": {"type": "array", "description": "filter group names in document order, normalized, deduped (from the shop's facet_selectors; [] when none)", "items": {"type": "string"}},
+  "facet_values_count": {"type": "object", "description": "group name -> number of options (a count only; optional so older lines stay valid)", "additionalProperties": {"type": "integer", "minimum": 0}}
+ }
+}

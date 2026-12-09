@@ -1,0 +1,75 @@
+{
+ "site": "net2",
+ "kind": "holdout_final",
+ "written_by": "test author",
+ "date": "2026-12-03",
+ "hosts": {
+  "Aparat 19\" de 2U, adâncime 700 mm, 20 kg (caut un rack)": {
+   "device_width_in": "19",
+   "device_height_u": 2,
+   "device_depth_mm": 700,
+   "equipment_kg": 20
+  },
+  "Echipamente 19\" de 30U, 300 kg, rack de podea": {
+   "device_width_in": "19",
+   "device_height_u": 30,
+   "device_depth_mm": 600,
+   "equipment_kg": 300,
+   "rack_mount_need": "podea"
+  }
+ },
+ "host_sources": {
+  "Aparat 19\" de 2U, adâncime 700 mm, 20 kg (caut un rack)": [
+   "invented for tests"
+  ],
+  "Echipamente 19\" de 30U, 300 kg, rack de podea": [
+   "invented for tests"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h01",
+   "host": "Aparat 19\" de 2U, adâncime 700 mm, 20 kg (caut un rack)",
+   "product": "https://cabluri-nord.example.test/cabinet-metalic-de-perete-19-12u-600x600-mm-lambda",
+   "title": "Cabinet metalic de perete 19\", 12U 600x600 mm, Lambda",
+   "expect": [
+    "block"
+   ],
+   "why": "Aparatul de 700 mm adâncime nu încape într-un rack de 600 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://cabluri-nord.example.test/cabinet-metalic-de-perete-19-12u-600x600-mm-lambda",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h02",
+   "host": "Aparat 19\" de 2U, adâncime 700 mm, 20 kg (caut un rack)",
+   "product": "https://cabluri-nord.example.test/cabinet-metalic-de-podea-19-42u-600x1000-mm-epsilon",
+   "title": "Cabinet metalic de podea 19\", 42U 600x1000 mm, Epsilon",
+   "expect": [
+    "fits"
+   ],
+   "why": "Rack de 42 U și 1000 mm pentru un aparat de 2 U și 700 mm.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://cabluri-nord.example.test/cabinet-metalic-de-podea-19-42u-600x1000-mm-epsilon",
+   "checked": "2026-12-03",
+   "by": "test author"
+  },
+  {
+   "id": "h03",
+   "host": "Echipamente 19\" de 30U, 300 kg, rack de podea",
+   "product": "https://cabluri-nord.example.test/cabinet-metalic-de-perete-19-9u-600x450-mm-theta",
+   "title": "Cabinet metalic de perete 19\", 9U 600x450 mm, Theta",
+   "expect": [
+    "block"
+   ],
+   "why": "Echipamentele de 30 U nu încap în 9 U.",
+   "basis": "invented test case: the title states the size",
+   "source": "https://cabluri-nord.example.test/cabinet-metalic-de-perete-19-9u-600x450-mm-theta",
+   "checked": "2026-12-03",
+   "by": "test author"
+  }
+ ],
+ "doubts": [],
+ "doubts_resolved": []
+}

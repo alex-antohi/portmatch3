@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "market": "fishing",
+  "market_name_ro": "Echipament de pescuit",
+  "publishable": false,
+  "reason": "SAMPLE: fewer than 2 shops per port",
+  "headline": null,
+  "ports": [],
+  "method": {
+    "shop_count": 1,
+    "crawl_date_first": "2026-11-28",
+    "crawl_date_last": "2026-11-28",
+    "missing_definition": "SAMPLE DATA. A value is missing when the product page does not state it. We never guess it.",
+    "fit_definition": "SAMPLE DATA. A port matters for fit when the pack uses it to decide if two products work together. A product should have the port when its role carries it.",
+    "missing_definition_ro": "DATE DE PROBĂ. Unui produs îi lipsește o valoare când nu o găsim pe pagina lui. Nu ghicim nimic.",
+    "fit_definition_ro": "DATE DE PROBĂ. O valoare contează pentru potrivire când o regulă a pieței o folosește.",
+    "others_write_threshold_pct": 20,
+    "min_shops_for_spread": 5,
+    "min_shops_per_port": 2,
+    "data_source": "sample file for site development, not a real run",
+    "build_commit": "sample",
+    "generated_at": "2026-12-02T00:00:00Z",
+    "notes": [
+      "Invented values for layout only."
+    ]
+  }
+}

@@ -1,0 +1,495 @@
+[
+ {
+  "key": "rack_height_u",
+  "kind": "numeric",
+  "unit": "U",
+  "label_ro": "unități rack (U)",
+  "label_product_ro": "înălțimea rackului în unități",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.rack": "offer"
+  }
+ },
+ {
+  "key": "height_u",
+  "kind": "numeric",
+  "unit": "U",
+  "label_ro": "unități ocupate (U)",
+  "label_product_ro": "înălțimea în unități rack",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "network.rack_shelf": "offer",
+   "network.patch_panel": "offer",
+   "network.pdu": "offer",
+   "network.cable_manager": "offer",
+   "network.rack_accessory": "offer",
+   "network.rack_device": "offer",
+   "network.switch": "offer"
+  }
+ },
+ {
+  "key": "mount_width_in",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "lățime de montare (19″ / 10″)",
+  "label_product_ro": "lățimea de montare",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.rack": "offer",
+   "network.rack_shelf": "offer",
+   "network.patch_panel": "offer",
+   "network.pdu": "offer",
+   "network.cable_manager": "offer",
+   "network.rack_accessory": "offer",
+   "network.rack_device": "offer",
+   "network.switch": "offer"
+  }
+ },
+ {
+  "key": "rack_depth_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "adâncimea rackului",
+  "label_product_ro": "adâncimea exterioară a rackului",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.rack": "offer"
+  }
+ },
+ {
+  "key": "rack_usable_depth_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "adâncimea utilă a rackului",
+  "label_product_ro": "adâncimea utilă dintre șine",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.rack": "offer"
+  }
+ },
+ {
+  "key": "device_depth_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "adâncimea aparatului",
+  "label_product_ro": "adâncimea",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "network.rack_shelf": "offer",
+   "network.patch_panel": "offer",
+   "network.pdu": "offer",
+   "network.cable_manager": "offer",
+   "network.rack_accessory": "offer",
+   "network.rack_device": "offer",
+   "network.switch": "offer"
+  }
+ },
+ {
+  "key": "compat_rack_depth_mm",
+  "kind": "enum",
+  "unit": "mm",
+  "label_ro": "adâncimi de rack compatibile",
+  "label_product_ro": "adâncimile de rack pentru care e făcut",
+  "side": "product",
+  "fit_mode": "in_list",
+  "types": {
+   "network.rack_shelf": "offer",
+   "network.patch_panel": "offer",
+   "network.pdu": "offer",
+   "network.cable_manager": "offer",
+   "network.rack_accessory": "offer",
+   "network.rack_device": "offer",
+   "network.switch": "offer"
+  }
+ },
+ {
+  "key": "load_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "sarcina admisă",
+  "label_product_ro": "sarcina admisă",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.rack": "offer",
+   "network.rack_shelf": "offer"
+  }
+ },
+ {
+  "key": "rack_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "montare (perete / podea)",
+  "label_product_ro": "felul de montare",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.rack": "offer"
+  }
+ },
+ {
+  "key": "category",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "categorie (Cat5e, Cat6, Cat6A ...)",
+  "label_product_ro": "categoria",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer",
+   "network.rj45_plug": "offer",
+   "network.keystone": "offer",
+   "network.coupler": "offer",
+   "network.patch_panel": "offer",
+   "network.faceplate": "offer"
+  }
+ },
+ {
+  "key": "shield",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "ecranare (UTP / ecranat)",
+  "label_product_ro": "ecranarea",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer",
+   "network.rj45_plug": "offer",
+   "network.keystone": "offer",
+   "network.coupler": "offer",
+   "network.patch_panel": "offer",
+   "network.faceplate": "offer"
+  }
+ },
+ {
+  "key": "conductor",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "fir solid sau litat",
+  "label_product_ro": "tipul de fir",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer",
+   "network.rj45_plug": "offer",
+   "network.keystone": "offer",
+   "network.patch_panel": "offer"
+  }
+ },
+ {
+  "key": "awg",
+  "kind": "numeric",
+  "unit": "AWG",
+  "label_ro": "grosimea firului (AWG)",
+  "label_product_ro": "grosimea firului în AWG",
+  "side": "product",
+  "fit_mode": "in_range",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer",
+   "network.rj45_plug": "offer",
+   "network.keystone": "offer",
+   "network.patch_panel": "offer"
+  }
+ },
+ {
+  "key": "awg_range",
+  "kind": "range",
+  "unit": "AWG",
+  "label_ro": "interval AWG acceptat",
+  "label_product_ro": "intervalul AWG acceptat",
+  "side": "product",
+  "fit_mode": "in_range",
+  "types": {
+   "network.rj45_plug": "offer",
+   "network.keystone": "offer",
+   "network.patch_panel": "offer"
+  }
+ },
+ {
+  "key": "conductor_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul firului de cupru",
+  "label_product_ro": "diametrul firului de cupru",
+  "side": "product",
+  "fit_mode": "in_range",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer"
+  }
+ },
+ {
+  "key": "outer_diameter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul exterior al cablului",
+  "label_product_ro": "diametrul exterior",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer"
+  }
+ },
+ {
+  "key": "max_cable_od_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul maxim al cablului",
+  "label_product_ro": "diametrul maxim al cablului acceptat",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.rj45_plug": "offer",
+   "network.plug_boot": "offer"
+  }
+ },
+ {
+  "key": "jacket",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "manta (PVC / LSZH)",
+  "label_product_ro": "materialul mantalei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer"
+  }
+ },
+ {
+  "key": "outlet_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul prizelor",
+  "label_product_ro": "tipul prizelor",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.pdu": "offer"
+  }
+ },
+ {
+  "key": "outlets_count",
+  "kind": "numeric",
+  "unit": "prize",
+  "label_ro": "numărul de prize",
+  "label_product_ro": "numărul de prize",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "network.pdu": "offer"
+  }
+ },
+ {
+  "key": "cord_ends",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "capetele cablului de alimentare",
+  "label_product_ro": "capetele cablului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.power_cord": "offer"
+  }
+ },
+ {
+  "key": "rack_free_u",
+  "kind": "numeric",
+  "unit": "U",
+  "label_ro": "unități libere în rack",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "rack_width_in",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "lățimea rackului tău",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "device_height_u",
+  "kind": "numeric",
+  "unit": "U",
+  "label_ro": "unități ocupate de echipamentele tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "device_width_in",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "lățimea echipamentelor tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "equipment_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea echipamentelor tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "rack_mount_need",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "rack de perete sau de podea",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "required_cat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "categoria cerută",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "system_cat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "categoria restului instalației",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "system_shield",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "instalație ecranată sau UTP",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "cable_conductor",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "firul cablului tău",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "cable_awg",
+  "kind": "numeric",
+  "unit": "AWG",
+  "label_ro": "grosimea firului cablului tău (AWG)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "cable_od_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul exterior al cablului tău",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "need_lszh",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "se cere cablu LSZH",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "plug_conductor",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "firul pe care îl iau mufele tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "plug_awg_min",
+  "kind": "numeric",
+  "unit": "AWG",
+  "label_ro": "cel mai gros fir al mufelor tale (AWG)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "plug_awg_max",
+  "kind": "numeric",
+  "unit": "AWG",
+  "label_ro": "cel mai subțire fir al mufelor tale (AWG)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "plug_max_od_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul maxim de cablu al mufelor tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "cord_plug",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "ștecherul cablurilor tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "devices_count",
+  "kind": "numeric",
+  "unit": "aparate",
+  "label_ro": "câte aparate legi",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "device_inlet",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "intrarea de alimentare a aparatului",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "pdu_outlet",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "priza în care bagi cablul",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ }
+]

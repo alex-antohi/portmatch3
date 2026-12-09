@@ -1,0 +1,10 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Market ports", "type": "object", "required": ["format", "domain", "ports", "pairs"],
+ "properties": {"format": {"const": 1}, "domain": {"type": "string"}, "site": {"type": "string"},
+  "ports": {"type": "array", "items": {"type": "object", "required": ["id", "rule", "attr", "label", "roles", "other", "fit", "basis"],
+    "properties": {"id": {"type": "string"}, "rule": {"type": "string"}, "attr": {"type": "string"}, "label": {"type": "string"}, "roles": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+     "other": {"type": "object", "required": ["side", "attrs"], "properties": {"side": {"enum": ["buyer", "product"]}, "attrs": {"type": "array", "items": {"type": "string"}}}},
+     "fit": {"enum": ["equal", "fits_inside", "contains", "in_list", "in_range", "table", "not_excluded", "requirement"]}, "tolerance_mm": {"type": ["number", "null"]},
+     "basis": {"enum": ["physical", "standard", "safety", "identity", "list", "practice", "premise", "unknown"]}, "kind": {"type": "string"}}}},
+  "pairs": {"type": "array", "items": {"type": "object", "required": ["id", "a", "b", "fit", "basis"],
+    "properties": {"id": {"type": "string"}, "fit": {"enum": ["equal", "fits_inside", "contains"]}, "basis": {"type": "string"},
+     "a": {"type": "object", "required": ["roles", "attr"]}, "b": {"type": "object", "required": ["roles", "attr"]}}}}}}

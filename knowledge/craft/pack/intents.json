@@ -1,0 +1,742 @@
+[
+ {
+  "id": "craft.necklace",
+  "goal_ro": "Colier din mărgele, la lungimea dorită",
+  "phrases_ro": [
+   "colier",
+   "coliere",
+   "lănțișor",
+   "lanț cu mărgele",
+   "șirag de mărgele",
+   "vreau un colier"
+  ],
+  "params": {
+   "length_cm": 45
+  },
+  "slots": [
+   {
+    "role": "cord",
+    "node_ids": [
+     "craft.cord",
+     "craft.beading_wire"
+    ],
+    "required": true,
+    "qty_expr": "ceil((length_cm + 15) / 100 / cord.running_length_m)",
+    "qty_ro": "lungimea colierului plus 15 cm pentru noduri"
+   },
+   {
+    "role": "beads",
+    "node_ids": [
+     "craft.seed_bead",
+     "craft.gemstone_bead",
+     "craft.bead"
+    ],
+    "required": true,
+    "qty_expr": "ceil(length_cm * 10 / beads.outer_diameter_mm)",
+    "qty_ro": "mărgele cât să acopere lungimea colierului"
+   },
+   {
+    "role": "end_clasp",
+    "node_ids": [
+     "craft.jewelry_clasp"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "jump_ring",
+    "node_ids": [
+     "craft.jump_ring"
+    ],
+    "required": false,
+    "qty_expr": "2",
+    "qty_ro": "câte unul la fiecare capăt"
+   },
+   {
+    "role": "pendant_pin",
+    "node_ids": [
+     "craft.headpin"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "ends",
+    "node_ids": [
+     "craft.crimp_end"
+    ],
+    "required": true,
+    "qty_expr": "2",
+    "qty_ro": "câte unul la fiecare capăt"
+   },
+   {
+    "role": "pliers",
+    "node_ids": [
+     "craft.pliers"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "beads",
+    "with_role": "cord",
+    "rule": "beads.inner_diameter_mm >= cord.thickness_mm + 0.2",
+    "severity": "block",
+    "edge": 0,
+    "buyer_ro": null
+   },
+   {
+    "slot": "end_clasp",
+    "with_role": "cord",
+    "rule": "end_clasp.inner_diameter_mm >= cord.thickness_mm + 0.5",
+    "severity": "block",
+    "edge": 7,
+    "buyer_ro": null
+   },
+   {
+    "slot": "end_clasp",
+    "with_role": "beads",
+    "rule": "end_clasp.color == beads.color",
+    "severity": "suggest",
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "jump_ring",
+    "with_role": "end_clasp",
+    "rule": "jump_ring.inner_diameter_mm >= end_clasp.inner_diameter_mm + 1",
+    "severity": "warn",
+    "edge": 9,
+    "buyer_ro": null
+   },
+   {
+    "slot": "jump_ring",
+    "with_role": "end_clasp",
+    "rule": "jump_ring.color == end_clasp.color",
+    "severity": "suggest",
+    "edge": 9,
+    "buyer_ro": null
+   },
+   {
+    "slot": "pendant_pin",
+    "with_role": "beads",
+    "rule": "pendant_pin.thickness_mm <= beads.inner_diameter_mm - 0.1",
+    "severity": "block",
+    "edge": 5,
+    "buyer_ro": null
+   },
+   {
+    "slot": "ends",
+    "with_role": "cord",
+    "rule": "ends.inner_diameter_mm >= cord.thickness_mm",
+    "severity": "block",
+    "edge": 522,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [
+   "models.tool_cutter",
+   "models.glue"
+  ],
+  "need_also": [],
+  "missing_types": []
+ },
+ {
+  "id": "craft.bracelet_elastic",
+  "goal_ro": "Brățară din mărgele pe elastic, fără închizătoare",
+  "phrases_ro": [
+   "brățară",
+   "brățară elastică",
+   "brățări",
+   "bratara cu margele",
+   "brățară pe elastic"
+  ],
+  "params": {
+   "wrist_cm": 17,
+   "wearer": "adult"
+  },
+  "slots": [
+   {
+    "role": "cord",
+    "node_ids": [
+     "craft.elastic_cord",
+     "craft.cord"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "beads",
+    "node_ids": [
+     "craft.seed_bead",
+     "craft.gemstone_bead",
+     "craft.bead"
+    ],
+    "required": true,
+    "qty_expr": "ceil((wrist_cm + 1.5) * 10 / beads.outer_diameter_mm)",
+    "qty_ro": "mărgele cât să înconjoare încheietura, plus 1,5 cm de lejeritate"
+   },
+   {
+    "role": "knot_glue",
+    "node_ids": [
+     "models.glue"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "cord",
+    "with_role": "cord",
+    "rule": "cord.material == elastic",
+    "severity": "warn",
+    "edge": null,
+    "buyer_ro": "Brățara fără închizătoare trebuie să se întindă peste mână: alege un fir elastic."
+   },
+   {
+    "slot": "beads",
+    "with_role": "cord",
+    "rule": "beads.inner_diameter_mm >= cord.thickness_mm + 0.2",
+    "severity": "block",
+    "edge": 0,
+    "buyer_ro": null
+   },
+   {
+    "slot": "knot_glue",
+    "with_role": "knot_glue",
+    "rule": "knot_glue.chemistry_system == CA",
+    "severity": "suggest",
+    "edge": null,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [],
+  "need_also": [],
+  "missing_types": []
+ },
+ {
+  "id": "craft.earrings",
+  "goal_ro": "O pereche de cercei cu mărgele",
+  "phrases_ro": [
+   "cercei",
+   "cercei handmade",
+   "cercei cu mărgele",
+   "pereche de cercei"
+  ],
+  "params": {
+   "beads_per_drop": 3
+  },
+  "slots": [
+   {
+    "role": "beads",
+    "node_ids": [
+     "craft.gemstone_bead",
+     "craft.seed_bead",
+     "craft.bead"
+    ],
+    "required": true,
+    "qty_expr": "2 * beads_per_drop",
+    "qty_ro": "2 cercei × mărgele pe cercel"
+   },
+   {
+    "role": "pin",
+    "node_ids": [
+     "craft.headpin"
+    ],
+    "required": true,
+    "qty_expr": "2",
+    "qty_ro": "unul pentru fiecare cercel"
+   },
+   {
+    "role": "jump_ring",
+    "node_ids": [
+     "craft.jump_ring"
+    ],
+    "required": false,
+    "qty_expr": "2",
+    "qty_ro": "unul pentru fiecare cercel"
+   },
+   {
+    "role": "hook",
+    "node_ids": [
+     "craft.earring_hook"
+    ],
+    "required": true,
+    "qty_expr": "2",
+    "qty_ro": "una pentru fiecare cercel"
+   },
+   {
+    "role": "pliers",
+    "node_ids": [
+     "craft.pliers"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "pin",
+    "with_role": "beads",
+    "rule": "pin.thickness_mm <= beads.inner_diameter_mm - 0.1",
+    "severity": "block",
+    "edge": 6,
+    "buyer_ro": null
+   },
+   {
+    "slot": "pin",
+    "with_role": "beads",
+    "rule": "pin.length_mm >= beads.outer_diameter_mm + 10",
+    "severity": "block",
+    "edge": 6,
+    "buyer_ro": null
+   },
+   {
+    "slot": "jump_ring",
+    "with_role": "pin",
+    "rule": "jump_ring.inner_diameter_mm >= pin.thickness_mm + 1",
+    "severity": "block",
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "jump_ring",
+    "with_role": "pin",
+    "rule": "jump_ring.color == pin.color",
+    "severity": "suggest",
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "hook",
+    "with_role": "pin",
+    "rule": "hook.color == pin.color",
+    "severity": "suggest",
+    "edge": 525,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [
+   "models.tool_cutter"
+  ],
+  "need_also": [],
+  "missing_types": []
+ },
+ {
+  "id": "craft.pendant_on_cord",
+  "goal_ro": "Pandantiv pe șnur",
+  "phrases_ro": [
+   "pandantiv",
+   "pandantiv pe șnur",
+   "medalion",
+   "pandantiv piatră"
+  ],
+  "params": {},
+  "slots": [
+   {
+    "role": "stone",
+    "node_ids": [
+     "craft.pendant",
+     "craft.gemstone_bead",
+     "craft.bead"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "pin",
+    "node_ids": [
+     "craft.headpin"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "bail_ring",
+    "node_ids": [
+     "craft.jump_ring"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "cord",
+    "node_ids": [
+     "craft.cord"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "end_clasp",
+    "node_ids": [
+     "craft.jewelry_clasp"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "pin",
+    "with_role": "stone",
+    "rule": "pin.thickness_mm <= stone.inner_diameter_mm - 0.1",
+    "severity": "block",
+    "edge": 6,
+    "buyer_ro": null
+   },
+   {
+    "slot": "pin",
+    "with_role": "stone",
+    "rule": "pin.length_mm >= stone.outer_diameter_mm + 10",
+    "severity": "block",
+    "edge": 6,
+    "buyer_ro": null
+   },
+   {
+    "slot": "bail_ring",
+    "with_role": "cord",
+    "rule": "bail_ring.inner_diameter_mm >= cord.thickness_mm + 1",
+    "severity": "block",
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "bail_ring",
+    "with_role": "pin",
+    "rule": "bail_ring.thickness_mm >= pin.thickness_mm",
+    "severity": "warn",
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "end_clasp",
+    "with_role": "cord",
+    "rule": "end_clasp.inner_diameter_mm >= cord.thickness_mm + 0.5",
+    "severity": "block",
+    "edge": 7,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [
+   "models.tool_cutter"
+  ],
+  "need_also": [],
+  "missing_types": []
+ },
+ {
+  "id": "craft.sew_garment",
+  "goal_ro": "Coși o haină după un tipar",
+  "phrases_ro": [
+   "vreau să cos o rochie",
+   "croitorie",
+   "cos o fustă",
+   "tipar rochie",
+   "material pentru rochie"
+  ],
+  "params": {},
+  "slots": [
+   {
+    "role": "pattern",
+    "node_ids": [
+     "craft.pattern"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "fabric",
+    "node_ids": [
+     "craft.fabric"
+    ],
+    "required": true,
+    "qty_expr": "ceil(yardage(pattern.apparel_size, fabric.width_mm) / fabric.running_length_m)",
+    "qty_ro": null
+   },
+   {
+    "role": "interfacing",
+    "node_ids": [
+     "craft.interfacing"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "zipper",
+    "node_ids": [
+     "craft.zipper"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "buttons",
+    "node_ids": [
+     "craft.button"
+    ],
+    "required": false,
+    "qty_expr": "pattern.button_count",
+    "qty_ro": null
+   },
+   {
+    "role": "thread",
+    "node_ids": [
+     "craft.sewing_thread"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "needle",
+    "node_ids": [
+     "craft.sewing_machine_needle"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "fabric",
+    "with_role": "pattern",
+    "rule": "fabric.width_mm >= pattern.width_mm",
+    "severity": "warn",
+    "edge": 19,
+    "buyer_ro": null
+   },
+   {
+    "slot": "fabric",
+    "with_role": "pattern",
+    "rule": "fabric.weight_class == pattern.weight_class",
+    "severity": "suggest",
+    "edge": 20,
+    "buyer_ro": null
+   },
+   {
+    "slot": "interfacing",
+    "with_role": "fabric",
+    "rule": "interfacing.fabric_construction == fabric.fabric_construction",
+    "severity": "warn",
+    "edge": 18,
+    "buyer_ro": null
+   },
+   {
+    "slot": "interfacing",
+    "with_role": "fabric",
+    "rule": "interfacing.areal_weight_gsm <= fabric.areal_weight_gsm",
+    "severity": "warn",
+    "edge": 18,
+    "buyer_ro": null
+   },
+   {
+    "slot": "zipper",
+    "with_role": "pattern",
+    "rule": "zipper.length_mm >= pattern.length_mm",
+    "severity": "warn",
+    "edge": 22,
+    "buyer_ro": null
+   },
+   {
+    "slot": "buttons",
+    "with_role": "pattern",
+    "rule": "buttons.outer_diameter_mm == pattern.outer_diameter_mm",
+    "severity": "suggest",
+    "edge": 23,
+    "buyer_ro": null
+   },
+   {
+    "slot": "thread",
+    "with_role": "fabric",
+    "rule": "thread.material == fabric.material",
+    "severity": "suggest",
+    "edge": 17,
+    "buyer_ro": null
+   },
+   {
+    "slot": "needle",
+    "with_role": "thread",
+    "rule": "needle.needle_size_nm == stepmap(thread.thread_weight_nm)",
+    "severity": null,
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "needle",
+    "with_role": "fabric",
+    "rule": "needle.needle_size_nm == stepmap(fabric.areal_weight_gsm)",
+    "severity": null,
+    "edge": null,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [],
+  "need_also": [],
+  "missing_types": []
+ },
+ {
+  "id": "craft.cross_stitch",
+  "goal_ro": "Goblen / broderie în cruciulițe",
+  "phrases_ro": [
+   "goblen",
+   "broderie",
+   "vreau să brodez",
+   "punct în cruce",
+   "cusut pe etamină"
+  ],
+  "params": {},
+  "slots": [
+   {
+    "role": "aida",
+    "node_ids": [
+     "craft.embroidery_fabric"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "floss",
+    "node_ids": [
+     "craft.embroidery_thread"
+    ],
+    "required": true,
+    "qty_expr": "n_colors * skeins(area, aida.fabric_count_per_10cm)",
+    "qty_ro": null
+   },
+   {
+    "role": "backing",
+    "node_ids": [
+     "craft.interfacing"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "kit",
+    "node_ids": [
+     "craft.craft_kit"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "floss",
+    "with_role": "aida",
+    "rule": "floss.strands_used <= stepmap(aida.fabric_count_per_10cm)",
+    "severity": null,
+    "edge": null,
+    "buyer_ro": null
+   },
+   {
+    "slot": "backing",
+    "with_role": "aida",
+    "rule": "backing.width_mm >= aida.width_mm",
+    "severity": "warn",
+    "edge": null,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [],
+  "need_also": [
+   "ac de broderie",
+   "gherghef"
+  ],
+  "missing_types": [
+   "embroidery_needle",
+   "hoop"
+  ]
+ },
+ {
+  "id": "craft.paint_canvas",
+  "goal_ro": "Pictură acrilică pe pânză",
+  "phrases_ro": [
+   "pictură pe pânză",
+   "vreau să pictez",
+   "tablou acrilic",
+   "set pictură"
+  ],
+  "params": {},
+  "slots": [
+   {
+    "role": "canvas",
+    "node_ids": [
+     "craft.canvas"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "paint",
+    "node_ids": [
+     "craft.art_paint"
+    ],
+    "required": true,
+    "qty_expr": "ceil(area(canvas.dims_cm) / coverage_cm2_per_ml / paint.volume_ml) per color",
+    "qty_ro": null
+   },
+   {
+    "role": "brush",
+    "node_ids": [
+     "models.brush"
+    ],
+    "required": true,
+    "qty_expr": "3",
+    "qty_ro": null
+   },
+   {
+    "role": "varnish",
+    "node_ids": [
+     "models.varnish"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ],
+  "constraints": [
+   {
+    "slot": "brush",
+    "with_role": "paint",
+    "rule": "brush.material == synthetic",
+    "severity": "suggest",
+    "edge": 365,
+    "buyer_ro": null
+   },
+   {
+    "slot": "varnish",
+    "with_role": "paint",
+    "rule": "varnish.finish == paint.finish",
+    "severity": "suggest",
+    "edge": 367,
+    "buyer_ro": null
+   }
+  ],
+  "cross_domain_addons": [],
+  "need_also": [],
+  "missing_types": []
+ }
+]

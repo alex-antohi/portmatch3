@@ -1,0 +1,35 @@
+{
+ "id": "dev_rack_depth_list",
+ "slot": "rack_depth",
+ "kind": "enum_fit",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "pdu",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "basis": "list",
+ "applies": {
+  "p": "sp.compat_rack_depth_mm",
+  "truthy": true
+ },
+ "host": "h.rack_depth_mm",
+ "prod": "sp.compat_rack_depth_mm.k",
+ "mode": "num",
+ "tol": 0,
+ "quote": "sp.compat_rack_depth_mm.q",
+ "note": "the page LISTS the rack depths the part is made for (rails, brackets): the buyer's rack depth must be one of them; a depth not in the list blocks only with the page quote (basis list)",
+ "msgs": {
+  "fits": "Se potrivește: pagina îl dă pentru rack de {host} mm adâncime, cât are rackul tău.",
+  "block": "Nu se potrivește: pagina îl dă doar pentru rack de {prod} mm adâncime, iar rackul tău are {host} mm.",
+  "missing_prod": "Nu știm: pagina nu scrie pentru ce adâncime de rack e făcut."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "compat_rack_depth_page",
+ "evidence_url": "https://n04.example.test/",
+ "evidence_quote": "Adâncime rack compatibil (mm)*: 900, 1000, 1100, 1200"
+}

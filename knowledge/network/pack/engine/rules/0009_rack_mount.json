@@ -1,0 +1,58 @@
+{
+ "id": "rack_mount",
+ "slot": "rack_mount",
+ "kind": "enum_fit",
+ "roles": [
+  "rack"
+ ],
+ "basis": "practice",
+ "host": "h.rack_mount_need",
+ "prod": "sp.rack_mount.k",
+ "enum": [
+  "perete",
+  "podea"
+ ],
+ "labels": "mount",
+ "quote": "sp.rack_mount.q",
+ "note": "a wish of the buyer (wall or floor): practice, a warning only. A FLOOR cabinet for a buyer who needs a WALL rack is rule rack_floor_for_wall (identity, block); every other mismatch stays a warning here (a wall cabinet can stand on a floor or a plinth).",
+ "msgs": {
+  "fits": "Se potrivește: rack {prod_lab}, cum vrei.",
+  "block": "Atenție: rackul este {prod_lab}, iar tu vrei unul {host_lab}.",
+  "missing_prod": "Nu știm: pagina nu scrie dacă se montează pe perete sau pe podea."
+ },
+ "verified": true,
+ "evidence": "page_quote",
+ "evidence_id": "rack_mount_page",
+ "evidence_url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
+ "evidence_quote": "Montaj: Perete",
+ "applies": {
+  "all": [
+   {
+    "any": [
+     {
+      "p": "sp.rack_mount",
+      "falsy": true
+     },
+     {
+      "p": "sp.rack_mount.k",
+      "truthy": true
+     }
+    ]
+   },
+   {
+    "not": {
+     "all": [
+      {
+       "p": "h.rack_mount_need",
+       "eq": "perete"
+      },
+      {
+       "p": "sp.rack_mount.k",
+       "eq": "podea"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

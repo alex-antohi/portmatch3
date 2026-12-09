@@ -1,0 +1,6 @@
+jsonschema==4.26.0
+anthropic==2.16.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+pytest==9.2.0
+pytest-xdist==3.8.0

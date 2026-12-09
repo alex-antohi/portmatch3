@@ -1,0 +1,5 @@
+{"products":[{"id":101,"title":"Mug","handle":"mug","body_html":"<p>Capacity: 300 ml</p>","vendor":"Acme","product_type":"Kitchen",
+"options":[{"name":"Color","values":["Red","Blue"]}],"images":[{"src":"https://cdn.example.test/mug.jpg"}],
+"variants":[{"id":1,"sku":"MUG-R","price":"19.90","compare_at_price":"25.00","available":true,"barcode":"5901234123457"},{"id":2,"sku":"MUG-B","price":"21.90","compare_at_price":null,"available":false}]},
+{"id":102,"title":"Plate","handle":"plate","body_html":"","vendor":"","product_type":"","options":[{"name":"Title","values":["Default Title"]}],"images":[],
+"variants":[{"id":3,"sku":"","price":"5.00","compare_at_price":null,"available":false}]}]}

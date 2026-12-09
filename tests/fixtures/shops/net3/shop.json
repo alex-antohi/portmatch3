@@ -1,0 +1,11 @@
+{
+ "domain": "server-colt.example.test",
+ "name": "Server Colt",
+ "origin": "https://server-colt.example.test",
+ "url_base": "https://server-colt.example.test/",
+ "currency": "RON",
+ "pack": "network",
+ "crawled": "2026-12-01",
+ "note": "Invented shop for tests; no real page was read.",
+ "allow_missing_img": false
+}

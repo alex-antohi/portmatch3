@@ -1,0 +1,21 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Shop record (shops/<id>/shop.json): who the shop is, which pack, when and how it was crawled",
+ "type": "object",
+ "required": ["domain", "name", "origin", "currency", "pack", "crawled", "note"],
+ "properties": {
+  "domain": {"type": "string"},
+  "name": {"type": "string"},
+  "origin": {"type": "string", "pattern": "^https?://"},
+  "url_base": {"type": "string"},
+  "currency": {"type": "string"},
+  "pack": {"type": "string", "description": "the market pack (knowledge/<pack>/pack/); v2 never guesses it"},
+  "crawled": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "date of the crawl that made raw/ (the market data reads it)"},
+  "note": {"type": "string", "maxLength": 300, "pattern": "^[^\\n]*$", "description": "ONE line: how it was crawled (robots.txt read, GET only, sample or full)"},
+  "allow_missing_img": {"type": "boolean"},
+  "columns": {"type": "object"},
+  "img_base": {"type": "string"},
+  "title": {"type": "string"},
+  "h1": {"type": "string"}
+ }
+}

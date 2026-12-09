@@ -1,0 +1,40 @@
+{
+ "id": "dev_u_unknown",
+ "slot": "rack_u",
+ "kind": "table",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "pdu",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.rack_free_u",
+    "empty": false
+   },
+   {
+    "p": "sp.height_u",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion (0 free units is a value: `empty: false`, never `truthy`): the buyer gave his free units and the page does not state the units the part takes: unknown, never «se potrivește» (main slot)",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie câte unități (U) ocupă; verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "eia310_unit",
+ "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
+ "evidence_quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)"
+}

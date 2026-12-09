@@ -1,0 +1,387 @@
+[
+ {
+  "id": "network.rack",
+  "name_ro": "Rack-uri și dulapuri rack (19″ / 10″)",
+  "role": "component",
+  "aliases_ro": [
+   "dulap rack",
+   "cabinet rack",
+   "rack"
+  ],
+  "ports": [
+   "rack_height_u",
+   "mount_width_in",
+   "rack_depth_mm",
+   "rack_usable_depth_mm",
+   "load_kg",
+   "rack_mount"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.rack_shelf",
+  "name_ro": "Rafturi pentru rack",
+  "role": "component",
+  "aliases_ro": [
+   "raft rack",
+   "polita rack"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "load_kg",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.patch_panel",
+  "name_ro": "Patch panel-uri",
+  "role": "component",
+  "aliases_ro": [
+   "patch panel",
+   "panou patch"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "category",
+   "shield",
+   "conductor",
+   "awg",
+   "awg_range",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.pdu",
+  "name_ro": "Prelungitoare de rack (PDU)",
+  "role": "component",
+  "aliases_ro": [
+   "pdu",
+   "prelungitor rack",
+   "bara alimentare"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "outlet_type",
+   "outlets_count",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.cable_manager",
+  "name_ro": "Organizatoare de cabluri pentru rack",
+  "role": "component",
+  "aliases_ro": [
+   "organizator cabluri",
+   "panou ghidaj"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.rack_accessory",
+  "name_ro": "Accesorii rack (ventilatoare, panouri oarbe, șuruburi)",
+  "role": "component",
+  "aliases_ro": [
+   "accesorii rack"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.network_cable",
+  "name_ro": "Cablu de rețea la rolă (UTP / FTP)",
+  "role": "consumable",
+  "aliases_ro": [
+   "cablu utp",
+   "cablu ftp",
+   "cablu retea"
+  ],
+  "ports": [
+   "category",
+   "shield",
+   "conductor",
+   "awg",
+   "conductor_mm",
+   "outer_diameter_mm",
+   "jacket"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.patch_cord",
+  "name_ro": "Patch cord-uri (cabluri cu mufe)",
+  "role": "consumable",
+  "aliases_ro": [
+   "patch cord",
+   "cablu patch"
+  ],
+  "ports": [
+   "category",
+   "shield",
+   "conductor",
+   "awg",
+   "conductor_mm",
+   "outer_diameter_mm",
+   "jacket"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.rj45_plug",
+  "name_ro": "Mufe RJ45",
+  "role": "component",
+  "aliases_ro": [
+   "mufa rj45",
+   "conector rj45"
+  ],
+  "ports": [
+   "category",
+   "shield",
+   "conductor",
+   "awg",
+   "awg_range",
+   "max_cable_od_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.plug_boot",
+  "name_ro": "Manșoane pentru mufe",
+  "role": "component",
+  "aliases_ro": [
+   "manson mufa"
+  ],
+  "ports": [
+   "max_cable_od_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.keystone",
+  "name_ro": "Module keystone",
+  "role": "component",
+  "aliases_ro": [
+   "keystone",
+   "keystone jack"
+  ],
+  "ports": [
+   "category",
+   "shield",
+   "conductor",
+   "awg",
+   "awg_range"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.coupler",
+  "name_ro": "Cuple RJ45 (mamă-mamă)",
+  "role": "component",
+  "aliases_ro": [
+   "cupla rj45"
+  ],
+  "ports": [
+   "category",
+   "shield"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.faceplate",
+  "name_ro": "Prize de rețea și rame",
+  "role": "component",
+  "aliases_ro": [
+   "priza retea"
+  ],
+  "ports": [
+   "category",
+   "shield"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.power_cord",
+  "name_ro": "Cabluri de alimentare (IEC, Schuko)",
+  "role": "consumable",
+  "aliases_ro": [
+   "cablu alimentare"
+  ],
+  "ports": [
+   "cord_ends"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.tool",
+  "name_ro": "Scule, clești de sertizat și testere",
+  "role": "tool",
+  "aliases_ro": [
+   "cleste sertizat",
+   "tester cablu"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.telephone_part",
+  "name_ro": "Telefonie (cat3, RJ11)",
+  "role": "component",
+  "aliases_ro": [
+   "rj11"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": [
+   "shop-a.example.test"
+  ]
+ },
+ {
+  "id": "network.rack_device",
+  "name_ro": "Echipamente de montat în rack (carcase server, KVM)",
+  "role": "component",
+  "aliases_ro": [
+   "carcasa server",
+   "kvm"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "n02",
+   "n04"
+  ]
+ },
+ {
+  "id": "network.cable_install",
+  "name_ro": "Coliere și canale pentru cabluri",
+  "role": "consumable",
+  "aliases_ro": [
+   "coliere",
+   "soricei",
+   "canal cablu"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": [
+   "n02",
+   "n04"
+  ]
+ },
+ {
+  "id": "network.pc_part",
+  "name_ro": "Componente pentru carcase server (surse, adaptoare, kituri de montaj)",
+  "role": "component",
+  "aliases_ro": [
+   "sursa carcasa",
+   "adaptor hdd"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": [
+   "n02",
+   "n04"
+  ]
+ },
+ {
+  "id": "network.fiber_part",
+  "name_ro": "Fibră optică (patch cord, pigtail, conectori, cutii)",
+  "role": "component",
+  "aliases_ro": [
+   "fibra optica",
+   "pigtail"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": [
+   "n05",
+   "n06"
+  ]
+ },
+ {
+  "id": "network.switch",
+  "name_ro": "Switch-uri de rețea",
+  "role": "component",
+  "aliases_ro": [
+   "switch"
+  ],
+  "ports": [
+   "height_u",
+   "mount_width_in",
+   "device_depth_mm",
+   "compat_rack_depth_mm"
+  ],
+  "pack_size": null,
+  "seen_on": [
+   "n06",
+   "n05"
+  ]
+ }
+]

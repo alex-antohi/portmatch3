@@ -1,0 +1,12 @@
+# build outputs and big data live in store/, never in git
+store/
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+# AI settings and the API key; .env.example is the template
+.env
+.DS_Store
+Thumbs.db
+site/node_modules/
+site/dist/

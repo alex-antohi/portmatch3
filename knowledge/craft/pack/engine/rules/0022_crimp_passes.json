@@ -1,0 +1,42 @@
+{
+ "id": "crimp_passes",
+ "slot": "crimp_min",
+ "kind": "range_fit",
+ "roles": [
+  "crimp_end"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.inner_diameter_mm.mm",
+    "truthy": true
+   },
+   {
+    "p": "h.strand_mult",
+    "gte": 4
+   }
+  ]
+ },
+ "basis": "physical",
+ "unit": "mm",
+ "quote": "sp.inner_diameter_mm.q",
+ "x": {
+  "expr": "2 * d",
+  "vars": {
+   "d": "h.wire_mm"
+  }
+ },
+ "range": {
+  "max": "sp.inner_diameter_mm.mm"
+ },
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "physical"
+ },
+ "note": "class N16m (beads 19m): two strands through a crimp are at least two passes side by side: under 2x the wire they cannot enter (geometry). One strand (strand_mult 2) may be one pass: only the chart (crimp_strands) warns. Refined after set 2 (f41).",
+ "msgs": {
+  "ok": "Cele două fire ale tale de {v.d|fmt} mm ({x} mm alăturate) încap în diametrul interior de {max} mm al tubului.",
+  "above": "Nu se potrivește: două fire de {v.d|fmt} mm alăturate au {x} mm și nu încap în diametrul interior de {max} mm al tubului."
+ }
+}

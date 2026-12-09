@@ -1,0 +1,15 @@
+[
+ "rack_u",
+ "rack_width",
+ "rack_depth",
+ "rack_load",
+ "cat_req",
+ "conductor",
+ "awg",
+ "cable_od",
+ "jacket",
+ "outlet",
+ "outlet_count",
+ "cord_device",
+ "cord_supply"
+]
