@@ -1,12 +1,12 @@
 """Crawl many shops at once, one process per host.
 
-    python -m portmatch.extract.crawl_many <shop>... | --all  [--sample N | --full] [--allow-day] [--no-refresh] [--workers N]
+    python -m portmatch.extract.crawl_many <shop>... | --all  [--sample N | --full] [--no-refresh] [--workers N]
 
 Each shop runs `python -m portmatch.extract.crawl <shop> --oneline` in its own process. Shops of different hosts run at the
 same time. Shops that share a host run one after the other, so a host never sees two requests at once (the 1 s delay,
 robots.txt, Crawl-delay and every STOP rule stay inside crawl.py and fetch.py). Output: one summary line per shop (rows, requests
 sent, seconds, stop reason or done: made by crawl.one_line), then one total line (shops, stopped, wall time in seconds).
-Exit code: 0 when every shop ended with 0, else the highest child code (3 = a STOP, 4 = outside the night window).
+Exit code: 0 when every shop ended with 0, else the highest child code (3 = a STOP).
 """
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def main(argv=None, **kw):
     ap.add_argument('--sample', type=int, default=None)
     ap.add_argument('--full', action='store_true')
     ap.add_argument('--no-refresh', action='store_true')
-    ap.add_argument('--allow-day', action='store_true', help='owner\'s yes only')
+    ap.add_argument('--allow-day', action='store_true', help='no effect (kept for old scripts): there is no night window')
     ap.add_argument('--workers', type=int, default=None, help='most hosts at once (default: all)')
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
     shops = all_shops() if a.all else list(dict.fromkeys(a.shops))
@@ -83,7 +83,7 @@ def main(argv=None, **kw):
     extra = []
     if a.sample is not None:
         extra += ['--sample', str(a.sample)]
-    extra += [f for f, on in (('--full', a.full), ('--no-refresh', a.no_refresh), ('--allow-day', a.allow_day)) if on]
+    extra += [f for f, on in (('--full', a.full), ('--no-refresh', a.no_refresh)) if on]
     t0 = time.monotonic()
     results = crawl_many(shops, extra, workers=a.workers, **kw)
     for _, _, line in results:

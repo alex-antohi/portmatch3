@@ -7,7 +7,7 @@
 Steps:
   1. a shop folder with no shop.json gets shop.json (schema/shop.schema.json) and a default crawl.json (schema/shop_crawl.schema.json):
      strategy sitemap_all, a page is a product only with a JSON-LD Product, 1 s delay;
-  2. crawl: feed first, else a seeded sample of N sitemap URLs (default 50, so it may run in the day: crawl.NIGHT_LIMIT);
+  2. crawl: feed first, else a seeded sample of N sitemap URLs (default 50);
   3. the crawl's fact rows become shops/<shop>/raw/products.jsonl;
   4. build (build cache: build + export) and the owner report (portmatch.report.owner).
 An old shop (raw/ already has rows) is refused: old shops are never crawled or parsed again (AGENTS.md).
@@ -72,8 +72,8 @@ def audit(shop, origin=None, market=None, sitemap='/sitemap.xml', sample=DEFAULT
         if not origin:
             raise AuditError('new shop %s: give --origin and --market' % shop)
         new_shop(shop, origin, market, sitemap)
-    if not 0 < sample <= C.NIGHT_LIMIT:
-        raise AuditError('sample must be 1-%d for a day run' % C.NIGHT_LIMIT)
+    if sample < 1:
+        raise AuditError('sample must be 1 or more')
     s = C.crawl(shop, sample=sample, **(crawl_kw or {}))
     if s['exit'] != C.EXIT_OK:
         raise AuditError('crawl stopped: %s' % ((s.get('stop') or {}).get('reason') or 'exit %s' % s['exit']), EXIT_CRAWL)
@@ -99,7 +99,7 @@ def main(argv=None):
     ap.add_argument('--origin', help='https://host of a new shop')
     ap.add_argument('--market', help='pack of a new shop (craft, network)')
     ap.add_argument('--sitemap', default='/sitemap.xml', help='sitemap path of a new shop (default /sitemap.xml)')
-    ap.add_argument('--sample', type=int, default=DEFAULT_SAMPLE, help='products to read (default %d, at most %d)' % (DEFAULT_SAMPLE, C.NIGHT_LIMIT))
+    ap.add_argument('--sample', type=int, default=DEFAULT_SAMPLE, help='products to read (default %d)' % DEFAULT_SAMPLE)
     ap.add_argument('--out', help='report folder (default store/report/<shop>)')
     a = ap.parse_args(argv)
     try:

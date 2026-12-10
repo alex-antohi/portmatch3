@@ -136,7 +136,7 @@ def test_resume_skips_seen_and_rereads_robots(env):
     routes = {ORIGIN + '/sm.xml': sitemap(*[ORIGIN + '/p%d' % i for i in range(1, 5)]), **products(4)}
     s1, shop1 = run(env, cfg_regex(), routes, limit=2)
     assert s1['products_saved'] == 2
-    s2, shop2 = run(env, cfg_regex(), routes, limit=0, allow_day=True)
+    s2, shop2 = run(env, cfg_regex(), routes, limit=0)
     assert s2['products_saved'] == 2 and s2['exit'] == 0
     assert shop2.calls.count(ORIGIN + '/robots.txt') == 1                  # robots.txt read again on resume
     assert ORIGIN + '/p1' not in shop2.calls and ORIGIN + '/p2' not in shop2.calls
@@ -202,18 +202,6 @@ def test_errors_not_in_a_row_do_not_stop(env):
     assert s['exit'] == 0 and s['errors'] == 8 and s['products_saved'] == 3
 
 
-def test_time_guard(env):
-    routes = {ORIGIN + '/sm.xml': sitemap(ORIGIN + '/p1'), ORIGIN + '/p1': PRODUCT}
-    s, shop = run(env, cfg_regex(), routes, now=DAY, limit=0)
-    assert s['exit'] == 4 and shop.calls == [] and not (env.crawl / 's1').exists()
-    s, shop = run(env, cfg_regex(), routes, now=DAY, limit=51)
-    assert s['exit'] == 4 and shop.calls == []
-    s, shop = run(env, cfg_regex(), routes, now=DAY, limit=20)
-    assert s['exit'] == 0 and s['products_saved'] == 1
-    s, shop = run(env, cfg_regex(), routes, now=DAY, limit=0, allow_day=True, crawl_id='b', refresh=False)
-    assert s['exit'] == 0
-
-
 def many_other_routes(n_other, n_prod=3):
     urls = [ORIGIN + '/o%d' % i for i in range(n_other)] + [ORIGIN + '/p%d' % i for i in range(1, n_prod + 1)]
     return {ORIGIN + '/sm.xml': sitemap(*urls), **{u: PLAIN for u in urls if '/o' in u}, **products(n_prod)}
@@ -240,9 +228,9 @@ def test_request_cap_explicit_overrides_and_limit0_has_none(env):
     routes = many_other_routes(40)
     s, shop = run(env, cfg_all(), routes, limit=5, max_requests=1000)
     assert s['products_saved'] == 3 and not s['capped'] and s['cap'] == 1000
-    s, shop = run(env, cfg_all(), routes, limit=0, allow_day=True, crawl_id='b', refresh=False)
+    s, shop = run(env, cfg_all(), routes, limit=0, crawl_id='b', refresh=False)
     assert s['cap'] is None and not s['capped'] and len(shop.calls) == 1 + 1 + 43
-    s, shop = run(env, cfg_all(), routes, limit=0, allow_day=True, crawl_id='c', max_requests=10, refresh=False)
+    s, shop = run(env, cfg_all(), routes, limit=0, crawl_id='c', max_requests=10, refresh=False)
     assert s['capped'] and len(shop.calls) == 10
 
 
@@ -272,7 +260,7 @@ def test_priority_skips_others_and_defers_listings_in_limited_run(env):
 
 
 def test_priority_full_run_fetches_listings_and_never_skipped(env):
-    s, shop = run(env, cfg_all(product_priority=['0.9'], listing_priority=['0.8']), prio_routes(), limit=0, allow_day=True)
+    s, shop = run(env, cfg_all(product_priority=['0.9'], listing_priority=['0.8']), prio_routes(), limit=0)
     assert s['products_saved'] == 3 and s['skipped_by_priority'] == 3 and s['listings_deferred'] == 0
     for u in ('/info', '/blog1', '/x'):
         assert ORIGIN + u not in shop.calls
@@ -289,17 +277,13 @@ def test_priority_fetch_listings_config_in_limited_run(env):
 def test_priority_candidate_still_confirmed_by_product_test(env):
     routes = prio_routes()
     routes[ORIGIN + '/p2'] = PLAIN
-    s, _ = run(env, cfg_all(product_priority=['0.9']), routes, limit=0, allow_day=True)
+    s, _ = run(env, cfg_all(product_priority=['0.9']), routes, limit=0)
     assert s['products_saved'] == 2
 
 
-def test_night_window_summer_and_winter():
+def test_bucharest_time_summer_and_winter():
     u = lambda *a: datetime(*a, tzinfo=timezone.utc)
     assert C.bucharest_local(u(2026, 7, 1, 12)).hour == 15 and C.bucharest_local(u(2026, 12, 1, 12)).hour == 14
-    assert C.in_night_window(u(2026, 7, 1, 19, 0)) and not C.in_night_window(u(2026, 7, 1, 18, 59))   # 22:00 summer
-    assert C.in_night_window(u(2026, 7, 1, 3, 59)) and not C.in_night_window(u(2026, 7, 1, 4, 0))     # 07:00 summer
-    assert C.in_night_window(u(2026, 12, 1, 20, 0)) and not C.in_night_window(u(2026, 12, 1, 19, 59))  # 22:00 winter
-    assert C.in_night_window(u(2026, 12, 1, 4, 59)) and not C.in_night_window(u(2026, 12, 1, 5, 0))    # 07:00 winter
     # switch days: last Sunday of March 2026 is the 29th, of October the 25th (01:00 UTC)
     assert C.bucharest_local(u(2026, 3, 29, 0, 59)).hour == 2 and C.bucharest_local(u(2026, 3, 29, 1, 0)).hour == 4
     assert C.bucharest_local(u(2026, 10, 25, 0, 59)).hour == 3 and C.bucharest_local(u(2026, 10, 25, 1, 0)).hour == 3
@@ -316,9 +300,9 @@ def test_cli_short_output_and_exit_codes(env, capsys):
     code = C.main(['s1', '--crawl-id', 'cli', '--limit', '5'], opener=Shop(routes), now=DAY, shops_root=root, sleep=lambda s: None)
     out = capsys.readouterr().out.splitlines()
     assert code == 0 and 0 < len(out) <= 10 and out[-2] == 'done' and 'products saved 1 / requested 1' in out[1]
-    code = C.main(['s1', '--crawl-id', 'cli2'], opener=Shop(routes), now=DAY, shops_root=root, sleep=lambda s: None)
+    code = C.main(['s1', '--crawl-id', 'cli2', '--allow-day'], opener=Shop(routes), now=DAY, shops_root=root, sleep=lambda s: None)
     out = capsys.readouterr().out.splitlines()
-    assert code == 4 and len(out) <= 10
+    assert code == 0 and len(out) <= 10      # a full run in the day starts; --allow-day is accepted and does nothing
     code = C.main(['nope'], shops_root=root)
     assert code == 2 and len(capsys.readouterr().out.splitlines()) <= 10
     routes[ORIGIN + '/p2'] = (429, b'slow down')
@@ -591,13 +575,13 @@ def test_sample_cuts_a_feed(env, monkeypatch):
     assert s['fact_rows'] == 4 and s['sampled']
 
 
-def test_big_default_sample_still_waits_for_the_night(env):
-    s, shop = run(env, cfg_regex(), {ORIGIN + '/sm.xml': sitemap()}, full=False, now=DAY)       # default sample 500 = a big run
-    assert s['exit'] == 4 and shop.calls == []
-    s, shop = run(env, cfg_regex(), {ORIGIN + '/sm.xml': sitemap()}, full=False, sample=60, now=DAY)
-    assert s['exit'] == 4
-    s, shop = run(env, cfg_regex(), {ORIGIN + '/sm.xml': sitemap()}, full=False, sample=50, now=DAY, crawl_id='c')
-    assert s['exit'] == 0
+def test_big_run_starts_any_time(env):
+    """no night window (Alex, 2026-12-10): the owner starts a crawl when he wants"""
+    s, shop = run(env, cfg_regex(), {ORIGIN + '/sm.xml': sitemap()}, full=False, now=DAY)       # default sample 500
+    assert s['exit'] == 0 and shop.calls
+    s, shop = run(env, cfg_regex(), {ORIGIN + '/sm.xml': sitemap()}, limit=0, now=DAY, crawl_id='c')   # full run
+    assert s['exit'] == 0 and shop.calls
+    assert not hasattr(C, 'in_night_window') and not hasattr(C, 'EXIT_TIME')
 
 
 def test_repeat_crawl_refreshes_by_default_and_no_refresh_rereads(env):

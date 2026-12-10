@@ -25,7 +25,7 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 - A: build cache = plain memo, builds in processes on all cores, `--all [--background]`.
 - B: invented fixture shops, marker `real`, `check` tool, guard test; hash/baseline/v1 tests deleted.
 - C: lxml, one parse per page, cached validators, selector prefilter, pages over all cores: 7 -> 44 pages/s (synthetic).
-- D: crawl: feed first, `--sample N` (default 500, seeded), refresh by default, gzip, last_read saved every 50, `crawl_many` (one process per host), night window 22:00-07:00.
+- D: crawl: feed first, `--sample N` (default 500, seeded), refresh by default, gzip, last_read saved every 50, `crawl_many` (one process per host). No night window (Alex, 2026-12-10).
 - E: `value_sources`, `related_fit` dropped; aggregate guards: 3+ shops, 100+ products per row, no min/max, median with 5+ shops, derivable hidden counts hidden, placeholder labels dropped.
 - F: shop names out of `knowledge/` and docs (ids instead), README rewritten.
 - G: `portmatch/extract/feed.py`: Google Shopping XML/Atom, Facebook catalogue, Shopify, Woo Store API, CSV; owner file import `python -m portmatch.extract.feed <shop> --file <path>`.
@@ -33,13 +33,13 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 - I: build hotspots (see git log).
 
 ## What is next
-1. Try on real shops: feed discovery on the 10 shops, `crawl --sample 50 --allow-day` on 2 shops.
+1. Try on real shops: feed discovery on the 10 shops, `crawl --sample 50` on 2 shops.
    Done 2026-12-07: feed discovery (probe only, nothing saved): feeds on 17m (Google XML), n02 and n06 (Woo API). Free audit of a NEW shop: `python -m portmatch.report.audit <id> --origin https://host --market craft` (50 products, feed first -> raw/ -> build -> owner report; refuses a shop with raw rows). Not yet tried live.
 2. Alex shows the 17m owner report to one real owner.
 3. Night crawl of new shops with `crawl_many` (Alex's yes).
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
 5. Website session: point `site/` at the data folder's `public/` (`site/server/market-data.mjs` reads `store/public`).
-6. Night guard: a 500-product sample counts as a big run (night only). Raise `NIGHT_LIMIT` in `crawl.py` if Alex wants day samples.
+6. ~~Night guard~~ removed 2026-12-10 (Alex starts crawls when he wants); `--allow-day` is accepted and does nothing.
 
 ## Commands
 ```

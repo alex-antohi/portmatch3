@@ -29,7 +29,7 @@ HTML_SIGNALS = [
 CRAWLER = 'portmatch.extract.crawl'   # the one v2 crawler (GET only, robots.txt per path); config in shops/<id>/crawl.json
 EXTRACTORS = {p: CRAWLER for p in ('shopify', 'prestashop', 'opencart', 'cscart', 'woocommerce', 'html', 'jsonld')}
 CRAWL_STEPS = ['write shops/<id>/crawl.json from listing_urls and cfg below (read ONE listing page and ONE product page first)',
-               'python -m portmatch.extract.crawl <shop> --limit 20   (dry run), then the full run at night',
+               'python -m portmatch.extract.crawl <shop> --limit 20   (dry run), then the full run',
                'stop on a robots.txt disallow / 403 / 429 / bot check / login / age gate (never bypass)']
 
 # starting CFG per platform (html_crawl.js window.CFG); candidates are VERIFIED against saved html when present

@@ -1,6 +1,6 @@
 """Read-only crawl of one shop (plan: docs/CRAWL_PLAN.md, sections B, E and "Lead decisions"; docs/DATA_KEEP_DESIGN.md, Parts B and C).
 
-    python -m portmatch.extract.crawl <shop> [--sample N | --full] [--limit N] [--crawl-id YYYY-MM-DD] [--allow-day] [--no-refresh]
+    python -m portmatch.extract.crawl <shop> [--sample N | --full] [--limit N] [--crawl-id YYYY-MM-DD] [--no-refresh]
 
 Inputs: shops/<shop>/shop.json (`origin`, `pack`) and shops/<shop>/crawl.json (schema/shop_crawl.schema.json).
 Output: store/crawl/<shop>/<crawl id>/ (pages.jsonl index, page_facts.jsonl, facts.jsonl, sitemap.json, crawl_notes.json)
@@ -27,13 +27,13 @@ Rules kept here:
   pages are fetched only when limit is 0 or crawl.json has `fetch_listings: true` (else counted as deferred).
 - CrawlStop = stop the whole run at once (exit 3). UrlRefused = skip and count by reason.
   FetchError = skip and count; 5 in a row = stop.
-- Time guard: a run with limit 0 or limit > 50 (a sample counts as its size) starts only 22:00-07:00 Bucharest time, unless --allow-day (exit 4).
+- No time guard (Alex, 2026-12-10): a run of any size starts when the owner starts it.
 - Request cap: `--max-requests N` (default 3*limit+10 when limit > 0, none when limit is 0) counts EVERY request the
   fetcher sent (robots.txt, sitemaps, listings, products, retries). It is checked before each URL, so the last URL's
   retries may go 1-2 requests over. At the cap the run ends cleanly (exit 0, notes.stop reason 'request cap reached').
 - crawl_notes.json is written at the end and on every stop.
 
-Exit codes: 0 done, 2 bad config or usage, 3 stopped, 4 outside the night window (no request sent).
+Exit codes: 0 done, 2 bad config or usage, 3 stopped.
 """
 from __future__ import annotations
 
@@ -60,11 +60,10 @@ from portmatch.extract.page_facts import page_facts
 from portmatch.extract.snapshot import Snapshot
 from portmatch.ids import key as product_key
 
-EXIT_OK, EXIT_CONFIG, EXIT_STOP, EXIT_TIME = 0, 2, 3, 4
+EXIT_OK, EXIT_CONFIG, EXIT_STOP = 0, 2, 3
 MAX_ERRORS_IN_ROW = 5
 DEFAULT_SAMPLE = 500
 SAVE_EVERY = 50          # last_read.json is saved after this many products
-NIGHT_LIMIT = 50          # a run with limit 0 or above this is a "big" run: night only
 FACTS = 'page_facts.jsonl'
 FACT_ROWS = 'facts.jsonl'     # fact rows of the crawl (schema/fact_row.schema.json)
 SITEMAP = 'sitemap.json'      # product candidate URLs + <lastmod> (schema/crawl_sitemap.schema.json)
@@ -84,12 +83,6 @@ def bucharest_local(utc_dt):
     start = datetime(u.year, 3, _last_sunday(u.year, 3).day, 1, tzinfo=timezone.utc)
     end = datetime(u.year, 10, _last_sunday(u.year, 10).day, 1, tzinfo=timezone.utc)
     return u + timedelta(hours=3 if start <= u < end else 2)
-
-
-def in_night_window(utc_dt):
-    """22:00-07:00 Bucharest time"""
-    h = bucharest_local(utc_dt).hour
-    return h >= 22 or h < 7
 
 
 def _as_now(now):
@@ -332,7 +325,7 @@ def _read_feed(shop_cfg, fetcher):
     return mod.read_feed(shop_cfg, fetcher)
 
 
-def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, shops_root=None, root=None,
+def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, root=None,
           sleep=time.sleep, clock=time.monotonic, max_requests=None, refresh=None, sample=DEFAULT_SAMPLE, full=False):
     """Crawl one shop. Returns a summary dict (key `exit` = the exit code). `opener`, `now`, `sleep`, `clock`
     are for tests; `root` replaces the snapshot base folder (tests may use PORTMATCH2_CRAWL instead).
@@ -346,11 +339,6 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, allow_day=False, 
     summary = {'shop': shop, 'crawl_id': crawl_id, 'limit': limit, 'sample': sample_n, 'feed': False, 'sampled': False, 'exit': EXIT_OK, 'products_saved': 0, 'products_requested': 0,
                'other_pages': 0, 'refused': {}, 'errors': 0, 'stop': None, 'skipped_by_priority': 0, 'listings_deferred': 0, 'cap': None, 'capped': None, 'dir': None, 'requests': 0,
                'seconds': 0.0, 'refresh': refresh, 'unchanged_skipped': 0, 'unchanged_304': 0, 'fact_rows': 0, 'gone': 0, 'last_read': None}
-    size = limit or sample_n          # how many products the run reads (0 = all)
-    if (size == 0 or size > NIGHT_LIMIT) and not allow_day and not in_night_window(t0):
-        summary.update(exit=EXIT_TIME, stop={'reason': 'outside 22:00-07:00 Europe/Bucharest (big run); use --allow-day only with the owner\'s yes',
-                                             'url': None, 'at': _utc(t0)})
-        return summary
 
     snap = Snapshot(shop, crawl_id, root=root)
     summary['dir'] = str(snap.dir)
@@ -557,8 +545,6 @@ def load_sitemap(shop, crawl_id=None):
 
 def format_summary(s):
     """at most 10 short lines"""
-    if s['exit'] == EXIT_TIME:
-        return ['shop %s: not started, no request sent' % s['shop'], 'reason: %s' % s['stop']['reason']]
     top = ', '.join('%s x%d' % kv for kv in sorted(s['refused'].items(), key=lambda kv: -kv[1])[:3])
     lim = ' (limit %d)' % s['limit'] if s['limit'] else ''
     return [
@@ -578,8 +564,6 @@ def format_summary(s):
 
 def one_line(s):
     """one line for crawl_many"""
-    if s['exit'] == EXIT_TIME:
-        return '%s: not started (outside the night window)' % s['shop']
     how = 'feed' if s.get('feed') else ('sample %d' % s['sample'] if s.get('sampled') else 'pages')
     state = 'STOP %s' % s['stop']['reason'][:80] if s['stop'] else ('cap reached' if s.get('capped') else 'done')
     return '%s: %s, rows %d, requests %d, unchanged %d, gone %d, errors %d, %.1fs, %s' % (
@@ -597,10 +581,10 @@ def main(argv=None, **kw):
     ap.add_argument('--no-refresh', action='store_true', help='read every product again (default: refresh when last_read.json exists)')
     ap.add_argument('--refresh', action='store_true', help='kept for old scripts: refresh is the default')
     ap.add_argument('--oneline', action='store_true', help='print one summary line (used by crawl_many)')
-    ap.add_argument('--allow-day', action='store_true', help='allow a big run outside 22:00-07:00 Bucharest (owner\'s yes only)')
+    ap.add_argument('--allow-day', action='store_true', help='no effect (kept for old scripts): there is no night window')
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
     try:
-        s = crawl(a.shop, crawl_id=a.crawl_id, limit=a.limit, allow_day=a.allow_day, max_requests=a.max_requests,
+        s = crawl(a.shop, crawl_id=a.crawl_id, limit=a.limit, max_requests=a.max_requests,
                   refresh=False if a.no_refresh else (True if a.refresh else None), sample=a.sample, full=a.full, **kw)
     except ValueError as e:
         print('config error: %s' % str(e)[:300])

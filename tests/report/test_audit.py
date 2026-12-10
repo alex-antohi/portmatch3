@@ -82,7 +82,7 @@ def test_old_shop_refused_without_a_request(env):
 
 
 @pytest.mark.parametrize('args', [dict(origin=None, market='craft'), dict(origin='https://x.example.test/shop', market='craft'),
-                                  dict(origin=ORIGIN, market='nope'), dict(origin=ORIGIN, market='craft', sample=51)])
+                                  dict(origin=ORIGIN, market='nope'), dict(origin=ORIGIN, market='craft', sample=0)])
 def test_bad_input_sends_nothing(env, args):
     op = Opener()
     with pytest.raises(A.AuditError):
