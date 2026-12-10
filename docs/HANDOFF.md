@@ -34,6 +34,7 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 
 ## What is next
 1. Try on real shops: feed discovery on the 10 shops, `crawl --sample 50 --allow-day` on 2 shops.
+   Done 2026-12-07: feed discovery (probe only, nothing saved): feeds on 17m (Google XML), n02 and n06 (Woo API). Free audit of a NEW shop: `python -m portmatch.report.audit <id> --origin https://host --market craft` (50 products, feed first -> raw/ -> build -> owner report; refuses a shop with raw rows). Not yet tried live.
 2. Alex shows the 17m owner report to one real owner.
 3. Night crawl of new shops with `crawl_many` (Alex's yes).
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
