@@ -9,7 +9,8 @@ Steps:
      strategy sitemap_all, a page is a product only with a JSON-LD Product, 1 s delay;
   2. crawl: feed first, else a seeded sample of N sitemap URLs (default 50);
   3. the crawl's fact rows become shops/<shop>/raw/products.jsonl;
-  4. build (build cache: build + export) and the owner report (portmatch.report.owner).
+  4. build (build cache: build + export) and the owner report (portmatch.report.owner): a first report WITHOUT AI answers;
+     the AI steps that follow (portmatch next <id>, answer the jobs, report again): docs/HANDOFF.md «Free audit of a new shop».
 An old shop (raw/ already has rows) is refused: old shops are never crawled or parsed again (AGENTS.md).
 A sample of sitemap URLs may hold category or blog pages: they are fetched, fail the product test, and are not rows.
 """

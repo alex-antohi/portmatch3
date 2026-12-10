@@ -34,12 +34,23 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 
 ## What is next
 1. Try on real shops: feed discovery on the 10 shops, `crawl --sample 50` on 2 shops.
-   Done 2026-12-07: feed discovery (probe only, nothing saved): feeds on 17m (Google XML), n02 and n06 (Woo API). Free audit of a NEW shop: `python -m portmatch.report.audit <id> --origin https://host --market craft` (50 products, feed first -> raw/ -> build -> owner report; refuses a shop with raw rows). Not yet tried live.
+   Done 2026-12-07: feed discovery (probe only, nothing saved): feeds on 17m (Google XML), n02 and n06 (Woo API). Free audit of a NEW shop: see «Free audit of a new shop» below. Not yet tried live.
 2. Alex shows the 17m owner report to one real owner.
 3. Night crawl of new shops with `crawl_many` (Alex's yes).
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
 5. Website session: point `site/` at the data folder's `public/` (`site/server/market-data.mjs` reads `store/public`).
 6. ~~Night guard~~ removed 2026-12-10 (Alex starts crawls when he wants); `--allow-day` is accepted and does nothing.
+
+## Free audit of a new shop (agent steps)
+The owner gives the shop address (and maybe a feed file). No login, ever. Only markets with a pack (craft, network).
+1. `python -m portmatch.report.audit <id> --origin https://host --market craft` -> 50 products (feed first), `shops/<id>/raw/`, a first report WITHOUT AI.
+   It refuses a shop that already has raw rows. If the permission layer blocks the crawl, stop and ask Alex.
+2. `python -m portmatch next <id>` -> build, export, then STOP (ai_answers) with the job folders under `store/shops/<id>/data/` (`ai_catmap`, `ai_keymap`, `ai_jobs`).
+3. Answer each job folder by its `README.md` (session mode, free; never `PORTMATCH_AI=api` without Alex's yes on the cost). Code checks every answer.
+4. `python -m portmatch next <id>` again -> collect, rebuild, review queue (repeat 3-4 if a value_map job appears). It ends with STOP «no held-out set»: expected for an audit shop.
+5. `python -m portmatch.report.owner <id>` -> `store/report/<id>/report.html` (now with the AI answers).
+6. Keep the answers: copy `category_map.json`, `key_map.json`, `ai_reads.json` from `store/shops/<id>/data/` to `shops/<id>/ai/`.
+7. Read the report before it goes to the owner (Alex sends it, not the agent).
 
 ## Commands
 ```
