@@ -25,7 +25,7 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 - A: build cache = plain memo, builds in processes on all cores, `--all [--background]`.
 - B: invented fixture shops, marker `real`, `check` tool, guard test; hash/baseline/v1 tests deleted.
 - C: lxml, one parse per page, cached validators, selector prefilter, pages over all cores: 7 -> 44 pages/s (synthetic).
-- D: crawl: feed first, `--sample N` (default 500, seeded), refresh by default, gzip, last_read saved every 50, `crawl_many` (one process per host). No night window (Alex, 2026-12-10).
+- D: crawl: feed first, `--sample N` (default 500, seeded; a shop with at most 1500 candidates is read whole, `--full-under`), refresh by default, gzip, last_read saved every 50, `crawl_many` (one process per host). No night window (Alex, 2026-12-10).
 - E: `value_sources`, `related_fit` dropped; aggregate guards: 3+ shops, 100+ products per row, no min/max, median with 5+ shops, derivable hidden counts hidden, placeholder labels dropped.
 - F: shop names out of `knowledge/` and docs (ids instead), README rewritten.
 - G: `portmatch/extract/feed.py`: Google Shopping XML/Atom, Facebook catalogue, Shopify, Woo Store API, CSV; owner file import `python -m portmatch.extract.feed <shop> --file <path>`.

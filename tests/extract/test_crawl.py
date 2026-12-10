@@ -83,6 +83,7 @@ def run(env, cfg, routes, **kw):
     kw.setdefault('now', NIGHT)
     kw.setdefault('crawl_id', '2026-12-02')
     kw.setdefault('full', True)
+    kw.setdefault('full_under', 0)      # the sample tests use tiny shops; test_small_shop_* checks the real threshold
     s = C.crawl('s1', opener=shop, shops_root=root, sleep=lambda s: None, **kw)
     return s, shop
 
@@ -567,6 +568,23 @@ def test_full_reads_every_product_and_small_sitemap_is_not_sampled(env):
     assert s['products_saved'] == 8 and not s['sampled']
     s, _ = run(env, cfg_regex(), routes, sample=50, full=False, crawl_id='b', refresh=False)
     assert s['products_saved'] == 8 and not s['sampled']
+
+
+def test_small_shop_is_read_whole_and_a_big_one_is_sampled(env):
+    """Alex 2026-12-10: up to FULL_UNDER product candidates a shop is read whole (a sample of a small shop only adds error)"""
+    routes = {ORIGIN + '/sm.xml': sitemap(*[ORIGIN + '/p%d' % i for i in range(1, 31)]), **products(30)}
+    s, _ = run(env, cfg_regex(), routes, sample=5, full=False, full_under=40, crawl_id='a', refresh=False)
+    assert s['products_saved'] == 30 and not s['sampled']
+    s, _ = run(env, cfg_regex(), routes, sample=5, full=False, full_under=20, crawl_id='b', refresh=False)
+    assert s['products_saved'] == 5 and s['sampled']
+    s, _ = run(env, cfg_regex(), routes, sample=5, full=False, full_under=None, crawl_id='c', refresh=False)     # None = C.FULL_UNDER
+    assert C.FULL_UNDER == 1500 and s['products_saved'] == 30 and not s['sampled']
+
+
+def test_small_feed_is_kept_whole(env, monkeypatch):
+    monkeypatch.setattr(C, '_read_feed', lambda cfg, fetcher: [_feed_row(i) for i in range(1, 21)])
+    s, _ = run(env, cfg_regex(), {}, sample=4, full=False, full_under=50)
+    assert s['fact_rows'] == 20 and not s['sampled']
 
 
 def test_sample_cuts_a_feed(env, monkeypatch):

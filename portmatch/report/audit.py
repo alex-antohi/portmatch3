@@ -75,7 +75,7 @@ def audit(shop, origin=None, market=None, sitemap='/sitemap.xml', sample=DEFAULT
         new_shop(shop, origin, market, sitemap)
     if sample < 1:
         raise AuditError('sample must be 1 or more')
-    s = C.crawl(shop, sample=sample, **(crawl_kw or {}))
+    s = C.crawl(shop, sample=sample, full_under=0, **(crawl_kw or {}))     # a quick sample even of a small shop
     if s['exit'] != C.EXIT_OK:
         raise AuditError('crawl stopped: %s' % ((s.get('stop') or {}).get('reason') or 'exit %s' % s['exit']), EXIT_CRAWL)
     facts = Path(s['dir']) / C.FACT_ROWS

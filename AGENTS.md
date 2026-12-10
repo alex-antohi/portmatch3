@@ -11,7 +11,7 @@ Read `README.md` (layout), `docs/HANDOFF.md` (state, how the lead and the agents
 ## Shop data (Alex, 2026-12-03)
 - No shop data and no shop name or domain in git. Shop data lives in the data folder (`PORTMATCH2_DATA`, default `../portmatch3-data`: `shops/`, `public/`, `crawl/`). Tests use invented shops on `*.example.test` domains.
 - Old shops are never crawled or parsed again because of a code change. A build change rebuilds all shops from their saved fact rows, in the background. No compare with old output, no hashes, no "prove nothing changed". One slightly wrong shop is fine.
-- New shops: read the product feed first; crawl pages only when there is no feed. Sample about 500 products per shop for market numbers; a full catalogue only for a shop that gets its own report.
+- New shops: read the product feed first; crawl pages only when there is no feed. Sample about 500 products per shop for market numbers; a shop with at most 1500 products is read whole (Alex, 2026-12-10); a full catalogue of a big shop only for a shop that gets its own report.
 
 ## How a change is checked
 1. Fast tests (synthetic, about 20 s).
