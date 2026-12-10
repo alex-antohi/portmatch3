@@ -443,29 +443,37 @@ def _listed_feeds(fetcher, origin):
     return [u for u in urls if not (u in seen or seen.add(u)) and urllib.parse.urlsplit(u).netloc.lower() == urllib.parse.urlsplit(origin).netloc.lower()]
 
 
+def feed_attempts(shop_cfg, fetcher, max_pages=MAX_PAGES):
+    """Lazily try every feed source in order; yields (source label, raw rows) for each source that gave rows.
+    Labels: 'feed_url', 'listed' (named in robots.txt or a sitemap), 'shopify', 'woo', or a known XML path. GET only, through `fetcher`;
+    a source is requested only when the caller asks for the next one. CrawlStop from the fetcher is not caught."""
+    origin = fetcher.origin
+
+    def single(url):
+        body = _get(fetcher, url)
+        rows = parse_feed(body, origin)[1] if body else []
+        return rows if any(r['price'] is not None for r in rows) else []     # a blog RSS has items, but no prices: no feed
+    attempts = []
+    if _cfg_get(shop_cfg, 'feed_url'):
+        attempts.append(('feed_url', lambda: single(_cfg_get(shop_cfg, 'feed_url'))))
+    attempts.append(('listed', lambda: next(filter(None, (single(u) for u in _listed_feeds(fetcher, origin))), [])))
+    attempts.append(('shopify', lambda: _paged(fetcher, SHOPIFY_PATH, SHOPIFY_LIMIT, parse_shopify, origin, max_pages)))
+    attempts.append(('woo', lambda: _paged(fetcher, WOO_PATH, WOO_LIMIT, parse_woo, origin, max_pages)))
+    for path in XML_PATHS:
+        attempts.append((path, lambda path=path: single(path)))
+    for label, run in attempts:
+        raws = run()
+        if raws:
+            yield label, raws
+
+
 def read_feed(shop_cfg, fetcher, max_pages=MAX_PAGES, cues=None, market=None):
     """The product feed of a shop as fact rows, or None when there is no feed. GET only, through `fetcher`.
     `shop_cfg` may hold `feed_url`. `cues` (facts.Cues) or `market` (pack name) decide what a description fact is.
     CrawlStop from the fetcher is not caught: a stop is a stop."""
-    origin = fetcher.origin
     cues = cues or F.load_cues(market or _cfg_get(shop_cfg, 'pack'))
-    attempts = []                                   # (label, function -> raw rows)
-
-    def single(url):
-        def run():
-            body = _get(fetcher, url)
-            rows = parse_feed(body, origin)[1] if body else []
-            return rows if any(r['price'] is not None for r in rows) else []     # a blog RSS has items, but no prices: no feed
-        return run
-    if _cfg_get(shop_cfg, 'feed_url'):
-        attempts.append(('feed_url', single(_cfg_get(shop_cfg, 'feed_url'))))
-    attempts.append(('listed', lambda: next(filter(None, (single(u)() for u in _listed_feeds(fetcher, origin))), [])))
-    attempts.append(('shopify', lambda: _paged(fetcher, SHOPIFY_PATH, SHOPIFY_LIMIT, parse_shopify, origin, max_pages)))
-    attempts.append(('woo', lambda: _paged(fetcher, WOO_PATH, WOO_LIMIT, parse_woo, origin, max_pages)))
-    for p in XML_PATHS:
-        attempts.append((p, single(p)))
-    for _label, run in attempts:
-        rows, _dropped = to_fact_rows(run(), cues)
+    for _label, raws in feed_attempts(shop_cfg, fetcher, max_pages):
+        rows, _dropped = to_fact_rows(raws, cues)
         if rows:
             return rows
     return None

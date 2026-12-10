@@ -1,0 +1,21 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "feed_scan_row.schema.json",
+ "title": "One shop of a feed scan (scan/<date>/results.jsonl, portmatch.extract.feed_scan)",
+ "description": "Whether a shop has a public product feed and how many checked products have each problem. Counts only: no product data.",
+ "type": "object", "additionalProperties": false,
+ "required": ["domain", "niche", "origin", "status", "source", "kind", "products_checked", "issues", "not_exposed", "requests", "seconds", "reason"],
+ "properties": {
+  "domain": {"type": "string", "minLength": 1},
+  "niche": {"type": ["string", "null"]},
+  "origin": {"type": ["string", "null"]},
+  "status": {"enum": ["feed", "no_feed", "stop", "error"]},
+  "source": {"type": ["string", "null"], "description": "feed_attempts label: listed, shopify, woo or a known XML path"},
+  "kind": {"enum": ["merchant_feed", "shopify_api", "woo_api", null], "description": "merchant_feed = a Google/Facebook XML or CSV file; *_api = the platform's public catalogue"},
+  "products_checked": {"type": "integer", "minimum": 0},
+  "issues": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0},
+             "propertyNames": {"enum": ["no_gtin", "bad_gtin", "no_brand", "title_over_150", "no_image", "no_description", "no_price", "no_availability"]}},
+  "not_exposed": {"type": "array", "uniqueItems": true, "items": {"enum": ["no_gtin", "no_brand", "no_image", "no_description", "no_price", "no_availability"]},
+                  "description": "a platform catalogue that shows this field for no product: unknown, not missing; not counted"},
+  "requests": {"type": "integer", "minimum": 0},
+  "seconds": {"type": "number", "minimum": 0},
+  "reason": {"type": ["string", "null"], "description": "why a stop or an error happened"}
+ }}

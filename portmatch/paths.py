@@ -12,6 +12,7 @@ SCHEMA = ROOT / 'schema'
 STORE = Path(os.environ.get('PORTMATCH2_STORE') or ROOT / 'store')   # local only (not in git): builds, cache, flow state, rows
 PUBLIC = Path(os.environ.get('PORTMATCH2_PUBLIC') or DATA / 'public')   # public aggregates, in the data folder
 CACHE = Path(os.environ.get('PORTMATCH2_CACHE') or STORE / 'cache')     # build cache, keyed by input hashes (local only)
+SCAN = Path(os.environ.get('PORTMATCH2_SCAN') or DATA / 'scan')          # feed scans of many shops: shop lists and results (data folder)
 
 
 def pack_dir(market):

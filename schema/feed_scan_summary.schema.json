@@ -1,0 +1,16 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "feed_scan_summary.schema.json",
+ "title": "Summary of a feed scan (scan/<date>/summary.json, portmatch.extract.feed_scan)",
+ "type": "object", "additionalProperties": false,
+ "required": ["format", "scanned_at", "list", "shops", "by_status", "by_kind", "products_checked", "products_with_field", "issues_pct", "shops_with_issue"],
+ "properties": {
+  "format": {"const": 1},
+  "scanned_at": {"type": "string"},
+  "list": {"type": "string"},
+  "shops": {"type": "integer", "minimum": 0},
+  "by_status": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+  "by_kind": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+  "products_checked": {"type": "integer", "minimum": 0},
+  "products_with_field": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}, "description": "the base of each share: products of shops whose source shows the field"},
+  "issues_pct": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}, "description": "pooled share over products_with_field; an issue with no base is left out"},
+  "shops_with_issue": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}, "description": "shops with a feed where at least 10% of checked products have the issue"}
+ }}
