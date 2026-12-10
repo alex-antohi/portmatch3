@@ -209,3 +209,11 @@ def test_owner_import_cli(tmp_path, monkeypatch, capsys):
     junk = tmp_path / 'x.txt'
     junk.write_text('', encoding='utf-8')
     assert FD.main(['demo', '--file', str(junk), '--out', str(out)]) == 1
+
+
+def test_woo_terms_as_plain_strings():
+    """a live Woo shop (2026-12-10) sends attribute terms as strings, not objects: read them, never crash"""
+    p = {'id': 7, 'name': 'Duză 0.4 mm', 'permalink': 'https://w.example.test/p/7', 'prices': {'price': '990', 'currency_code': 'RON'},
+         'attributes': [{'name': 'Diametru', 'terms': ['0.4 mm', {'name': '0.6 mm'}, 3]}, {'name': 'Culoare', 'has_variations': True, 'terms': ['roșu']}]}
+    r = FD.parse_woo([p], 'https://w.example.test')[0]
+    assert r['spec'] == {'Diametru': '0.4 mm, 0.6 mm'} and r['variants'] == {'Culoare': ['roșu']}

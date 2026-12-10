@@ -23,7 +23,7 @@ import jsonschema
 
 from portmatch import paths
 from portmatch.extract import feed as FEED
-from portmatch.extract.fetch import DEFAULT_USER_AGENT, CrawlStop, FetchError, Fetcher
+from portmatch.extract.fetch import DEFAULT_USER_AGENT, CrawlStop, Fetcher
 
 MAX_PRODUCTS = 500
 MAX_PAGES = 5                 # Shopify 250 / Woo 100 per page: enough pages for MAX_PRODUCTS
@@ -118,7 +118,7 @@ def scan_shop(domain, niche=None, max_products=MAX_PRODUCTS, opener=None, delay=
             row.update(status='feed', source=label, kind=kind, products_checked=len(raws), issues=issues, not_exposed=hidden)
     except CrawlStop as e:
         row.update(status='stop', reason=(e.reason or 'stop')[:200])
-    except (FetchError, OSError, ValueError) as e:
+    except Exception as e:      # network, or a feed shape no parser expects: this shop is an error row, the scan goes on
         row.update(status='error', reason=('%s: %s' % (type(e).__name__, e))[:200])
     row['requests'] = getattr(f, 'requests_sent', 0) if f else 0
     row['seconds'] = round(time.monotonic() - t0, 1)

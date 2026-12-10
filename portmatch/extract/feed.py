@@ -305,7 +305,10 @@ def _woo_row(p, origin):
     old = reg if reg is not None and price is not None and reg > price and not rng else None
     spec, variants = {}, {}
     for a in p.get('attributes') or []:
-        name, terms = _s(a.get('name')), [x for x in (_s(t.get('name')) for t in a.get('terms') or []) if x]
+        if not isinstance(a, dict):
+            continue
+        name = _s(a.get('name'))     # a term is {name: ...} or, in some shops, a plain string
+        terms = [x for x in (_s(t.get('name')) if isinstance(t, dict) else (_s(t) if isinstance(t, str) else None) for t in a.get('terms') or []) if x]
         if not name or not terms:
             continue
         if a.get('has_variations'):

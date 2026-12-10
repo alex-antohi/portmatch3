@@ -38,7 +38,7 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 2. Alex shows the 17m owner report to one real owner.
 3. Night crawl of new shops with `crawl_many` (Alex's yes).
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
-5. Feed scan of many shops: `python -m portmatch.extract.feed_scan <list.csv>` (lists and results in the data folder, `scan/`). First run 2026-12-10, 50 shops: 12 public catalogues (4 Shopify, 8 Woo), 0 public merchant XML feeds, 18 stops (10 robots.txt forbid AI agents). Public Shopify/Woo catalogues hide GTIN (and Woo hides brand): counted as `not_exposed`, never as missing.
+5. Feed scan of many shops: `python -m portmatch.extract.feed_scan <list.csv>` (lists and results in the data folder, `scan/`). First run 2026-12-10, 50 shops: 12 public catalogues (4 Shopify, 8 Woo), 0 public merchant XML feeds, 18 stops (10 robots.txt forbid AI agents). Public Shopify/Woo catalogues hide GTIN (and Woo hides brand): counted as `not_exposed`, never as missing. Second run, 61 shops of the v1 markets (wheels, coffee, bike, 3dprint, irrigation, printer ink, phones, power tools): 8 public catalogues, 34 none, 19 stops. Only craft and network have a v3 pack; v1 packs live in `../portmatch/levers/pachete/` (most worked: `auto`, wheel fixing).
 6. Website session: point `site/` at the data folder's `public/` (`site/server/market-data.mjs` reads `store/public`).
 7. ~~Night guard~~ removed 2026-12-10 (Alex starts crawls when he wants); `--allow-day` is accepted and does nothing.
 

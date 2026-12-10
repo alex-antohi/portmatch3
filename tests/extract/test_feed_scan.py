@@ -115,3 +115,12 @@ def test_cli_short(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert len(out.splitlines()) <= 10 and 'no_feed 1' in out
     assert S.main([str(tmp_path / 'missing.csv')]) == 2
+
+
+def test_a_parser_crash_is_an_error_row_not_a_failed_scan(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise AttributeError('bad shape')
+        yield
+    monkeypatch.setattr(S.FEED, 'feed_attempts', boom)
+    r = S.scan_shop('d.example.test', 'yarn', opener=Opener(), delay=0, sleep=lambda x: None)
+    assert r['status'] == 'error' and 'AttributeError' in r['reason']
