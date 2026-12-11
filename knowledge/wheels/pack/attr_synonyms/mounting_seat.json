@@ -19,7 +19,8 @@
  "refine": {
   "sphere_r12": "sphere",
   "sphere_r13": "sphere",
-  "sphere_r14": "sphere"
+  "sphere_r14": "sphere",
+  "shank": "flat"
  },
  "enum": {
   "cone": [
@@ -52,6 +53,9 @@
   "flat": [
    "\\bcap\\s+drept\\b",
    "\\bplat[aei]?\\b(?!\\s*caneluri)"
+  ],
+  "shank": [
+   "\\bghidaj\\w*"
   ]
  }
 }

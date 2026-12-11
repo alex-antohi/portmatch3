@@ -6,5 +6,10 @@
  "wheel_spacer": "Distanțier roată",
  "wheel_bolt_cover": "Capace prezoane și piulițe",
  "tpms_sensor": "Senzor de presiune în roată (TPMS)",
- "valve_accessory": "Prelungitor sau adaptor de valvă"
+ "valve_accessory": "Prelungitor sau adaptor de valvă",
+ "wheel_bolt": "Prezon de roată (șurub)",
+ "wheel_nut": "Piuliță de roată",
+ "tyre_valve": "Valvă de roată",
+ "wheel_centering_ring": "Inel de centrare pentru jantă",
+ "wheel_cover": "Capace de roți și capace centrale de jantă"
 }

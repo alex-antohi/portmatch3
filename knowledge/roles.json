@@ -1,6 +1,116 @@
 {
  "roles": [
   {
+   "id": "air_pump",
+   "label_ro": "Pompe de aer pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_cleaning",
+   "label_ro": "Curățarea acvariului (sifon, magnet, raclete)",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_cooler",
+   "label_ro": "Răcire pentru acvariu (ventilatoare, chillere)",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_heater",
+   "label_ro": "Încălzitoare pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_hose",
+   "label_ro": "Furtunuri, țevi și racorduri pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_light",
+   "label_ro": "Iluminat pentru acvariu (lămpi LED, tuburi)",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_substrate",
+   "label_ro": "Substrat pentru acvariu (nisip, pietriș, sol)",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_tank",
+   "label_ro": "Acvarii",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_thermometer",
+   "label_ro": "Termometre pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "canister_filter",
+   "label_ro": "Filtre externe pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "circulation_pump",
+   "label_ro": "Pompe de apă și de curent pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "co2_accessory",
+   "label_ro": "Accesorii CO2 (numărătoare de bule, valve, electrovalve, adaptoare)",
+   "family": "aquarium"
+  },
+  {
+   "id": "co2_cylinder",
+   "label_ro": "Butelii CO2 pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "co2_diffuser",
+   "label_ro": "Difuzoare și reactoare CO2",
+   "family": "aquarium"
+  },
+  {
+   "id": "co2_regulator",
+   "label_ro": "Reductoare de presiune CO2 pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "filter_media",
+   "label_ro": "Materiale filtrante și piese pentru filtre de acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "internal_filter",
+   "label_ro": "Filtre interne pentru acvariu (cu burete, cascadă)",
+   "family": "aquarium"
+  },
+  {
+   "id": "marine_salt",
+   "label_ro": "Sare marină pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "plant_fertilizer",
+   "label_ro": "Îngrășăminte pentru plante de acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "ro_unit",
+   "label_ro": "Osmoză inversă pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "water_conditioner",
+   "label_ro": "Tratarea apei de acvariu (condiționer, bacterii)",
+   "family": "aquarium"
+  },
+  {
+   "id": "water_test",
+   "label_ro": "Teste de apă pentru acvariu",
+   "family": "aquarium"
+  },
+  {
    "id": "art_paint",
    "label_ro": "Vopsea acrilică / artistică",
    "family": "art_supply"
@@ -739,6 +849,11 @@
    "id": "wheel_spacer",
    "label_ro": "Distanțiere de roată",
    "family": "wheel_spacer"
+  },
+  {
+   "id": "wheel_cover",
+   "label_ro": "Capace de roți și capace centrale de jantă",
+   "family": "wheel_cover"
   }
  ]
 }

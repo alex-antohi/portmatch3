@@ -47,6 +47,16 @@
  {
   "kind": "terms_unmeasured",
   "intent": "wheels.wheel_spacers",
-  "detail": "terms.md: «seen in N shops» is unknown for every term until the wheels shops are built in v3 (the lead fills it)"
+  "detail": "terms.md: 22 of 59 terms are seen in fewer than 2 of the 18 built shops (marked †, title and spec lines only, 2026-12-11)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "wheels.wheel_spacers",
+  "detail": "wheel_cover (universal wheel covers and centre caps): a catalogue role outside the scope; no port for the rim diameter (R13-R16) or the centre-cap diameter"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "wheels.wheel_spacers",
+  "detail": "mounting_seat: «plat cu saiba» without «ghidaj» stays `flat`; no source tells the flat washer nut of other makes from the Japanese shank nut by these words"
  }
 ]

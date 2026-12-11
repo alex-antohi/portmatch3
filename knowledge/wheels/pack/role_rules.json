@@ -45,7 +45,12 @@
    "role": "wheel_nut"
   },
   {
-   "re": "^capace jante|^jante",
+   "re": "^capace\\s+(?:roti|jante)",
+   "role": "wheel_cover",
+   "note": "round 2 (O2): universal wheel covers and centre caps are sold by rim size, not by car model: role wheel_cover, outside the scope (no ports, «nu știm»)"
+  },
+  {
+   "re": "^jante",
    "role": "car_part"
   }
  ],
@@ -102,7 +107,12 @@
    "role": "wheel_bolt_cover"
   },
   {
-   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:capac\\w*\\s+(?:roti|jante)|surub\\w*\\s+jante\\s+modular)",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?capac\\w*\\s+(?:de\\s+)?(?:(?:roti|roata|jante?)\\b|centr\\w*)",
+   "role": "wheel_cover",
+   "note": "round 2 (O2): universal wheel covers and centre caps are sold by rim size, not by car model: role wheel_cover, outside the scope (no ports, «nu știm»)"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?surub\\w*\\s+jante\\s+modular",
    "role": "car_part"
   },
   {
@@ -127,6 +137,114 @@
   }
  ],
  "veto": [
+  {
+   "role": "wheel_cover",
+   "re": "^(?:(?:set|kit)\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:inel\\w*|banda\\w*|protecti\\w*|ornament\\w*\\s+reflect\\w*)\\b",
+   "to": "uncertain",
+   "note": "round 2: rim protection or decor rings sit in a «covers and rim decor» category: not a cover"
+  },
+  {
+   "role": "wheel_spacer",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_adapter",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_nut",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_stud",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_bolt_cover",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_centering_ring",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "valve_accessory",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "tool",
+   "re": "\\b(?:evacuar\\w*|downpipe|wastegate|v-?band|turbo\\w*|lambda|fiting\\w*|retur\\s+ulei|chiulas\\w*|volan\\w*|volant\\w*|echilibr\\w*|blow\\s*-?\\s*off|bov|galeri\\w*|vacuum)\\b|\\bpiulit\\w*\\s+(?:de\\s+fixare\\s+)?rapid\\w*",
+   "to": "uncertain",
+   "note": "round 2 (AI answers w01-w11): an exhaust or turbo flange, a cylinder-head stud, a steering-wheel hub or spacer, a balancing-machine part: not a wheel part (stays uncertain, never a wheel role)"
+  },
+  {
+   "role": "wheel_spacer",
+   "re": "\\b(?:suspensi\\w*|amortiz\\w*|brat(?:e|ul|ele)?\\s+reglabil\\w*)\\b",
+   "to": "car_part",
+   "note": "round 2: a suspension spacer or lift flange names a car model: car_part, not a wheel spacer"
+  },
+  {
+   "role": "wheel_adapter",
+   "re": "\\b(?:suspensi\\w*|amortiz\\w*|brat(?:e|ul|ele)?\\s+reglabil\\w*)\\b",
+   "to": "car_part",
+   "note": "round 2: a suspension spacer or lift flange names a car model: car_part, not a wheel spacer"
+  },
+  {
+   "role": "wheel_bolt_cover",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?valv[aăe]\\b(?!\\s+(?:capac|caps?)\\b)",
+   "to": "tyre_valve",
+   "note": "round 2: a «Capace prezoane si valve» category holds valves and valve caps too; the title names them (no wrench-size port on a valve)"
+  },
+  {
+   "role": "wheel_bolt_cover",
+   "re": "\\b(?:valv\\w*|ventil\\w*)\\b",
+   "to": "valve_accessory",
+   "note": "round 2: a «Capace prezoane si valve» category holds valves and valve caps too; the title names them (no wrench-size port on a valve)"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "^(?:scul\\w*|surubelnit\\w*|dispozitiv\\w*|cap\\s+furtun\\w*|cheie\\w*)\\b",
+   "to": "tool",
+   "note": "round 2: a valve category («Accesorii pentru valve», «Valve si accesorii») holds caps, cores, extensions, plugs, tools and patches; the title names them"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "^(?:baza\\w*|petic\\w*)\\b",
+   "to": "uncertain",
+   "note": "round 2: a valve category («Accesorii pentru valve», «Valve si accesorii») holds caps, cores, extensions, plugs, tools and patches; the title names them"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:capac\\w*|capacel\\w*|ventil\\w*|reducti\\w*|extensi\\w*|prelungit\\w*|suport\\w*|adaptor\\w*\\s+(?:de\\s+)?umflare|dop\\w*|valve\\s+caps?)\\b",
+   "to": "valve_accessory",
+   "note": "round 2: a valve category («Accesorii pentru valve», «Valve si accesorii») holds caps, cores, extensions, plugs, tools and patches; the title names them"
+  },
   {
    "role": "wheel_spacer",
    "re": "adaptor\\w*\\s+pcd|adapt\\w*\\s+(?:de\\s+)?(?:prindere|cerc)|flans\\w*\\s+adapt|\\bde la [3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)? la [3-8]\\s*[x×]|^(?=.*\\bconversi)(?=.*(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3})|(?<![\\d.,])[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)?\\s+la\\s+[3-8]\\s*[x×]\\s*\\d{2,3}|\\bflans\\w*\\s+(?:de\\s+)?trecere\\b",

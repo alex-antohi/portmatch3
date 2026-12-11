@@ -21,8 +21,8 @@
  },
  {
   "rule": "ring_inner / ring_outer (decision W5)",
-  "text": "a centring ring whose hole is more than 0,2 mm larger than the hub (or whose outer side is more than 0,2 mm smaller than the rim bore) is «Nu se potrivește»",
-  "why": "the sources say the ring must match the hub and the bore; the 0,2 mm band is wider than the rounding of two one-decimal values (0,1 mm), so the block is certain, but how much play still centres a wheel has no source. Alex decides: keep the block, or make a loose ring «Atenție»"
+  "text": "a centring ring whose hole is more than 0,2 mm larger than the hub (or whose outer side is more than 0,2 mm smaller than the rim bore) is «Atenție» (round 2, O1)",
+  "why": "no source gives the play that still centres a wheel; a block needs a maker sheet with that play. A ring too small stays a block (physical)"
  },
  {
   "rule": "valve_hole TR415 / V3.20.x",
@@ -37,6 +37,16 @@
  {
   "rule": "terms.md seen-in counts",
   "text": "how many built shops write each term",
-  "why": "unknown until the v3 builds of the wheels shops; the lead fills the column"
+  "why": "counted on 2026-12-11 over the 18 built shops (titles and specs); the terms marked † (under 2 shops) wait for more shops or a count over descriptions"
+ },
+ {
+  "rule": "mounting_seat «plat cu saiba»",
+  "text": "a nut page that writes «plat cu saiba» without «ghidaj»: flat, or the shank seat of Japanese nuts?",
+  "why": "the words also name the flat washer nuts of other makes; read as `flat` until a page set shows the difference (round 2)"
+ },
+ {
+  "rule": "wheel_cover",
+  "text": "universal wheel covers (by rim size R13-R16) and centre caps (by diameter) are outside the scope",
+  "why": "no rim-size or centre-cap port and no source yet; a rule needs the rim diameter of the car (round 2)"
  }
 ]

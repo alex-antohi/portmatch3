@@ -13,7 +13,8 @@ import pytest
 from portmatch import paths
 from portmatch.build import classify_role, make_config, make_data, map_attrs
 from portmatch.market.gap import fit_ports
-from portmatch.packs import attr_labels, in_scope, load_pack, load_roles
+from portmatch.ai.category_map import market_roles
+from portmatch.packs import NOT_ROLES, attr_labels, in_scope, judged, load_pack, load_roles
 
 MARKET = 'wheels'
 KDIR = paths.KNOWLEDGE / MARKET
@@ -277,7 +278,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     rr = pack['role_rules']
     used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
-    assert used <= cat, sorted(used - cat)
+    assert used - set(NOT_ROLES) <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
     for r in rules_of(pack):
         assert set(r.get('roles') or []) <= sc, r['id']
@@ -340,9 +341,13 @@ ROWS = [
     R(13, 'Piulita roata ATV M10x1.25 conica', ['Piulite'], {}),
     R(14, 'Bolt roata M12x1.5 cu randalina', ['Bolturi'], {}),
     R(15, 'Cheie roti in cruce 17-19-21-23', ['Chei roti'], {}),
+    R(16, 'Valva TPMS TR413R', ['Valve'], {}, 'Se potriveste jantelor din otel sau aluminiu cu un orificiu pentru valva de 11,3 mm.'),
+    R(17, 'Piulita roata M12x1.5 cheie 21', ['Piulite'], {'Tip scaun': 'ghidaj'}),
+    R(18, 'Piulita roata M12x1.25 plata cu saiba', ['Piulite'], {}),
 ]
 WANT_ROLES = ['wheel_bolt', 'wheel_bolt', 'wheel_nut', 'wheel_spacer', 'wheel_spacer', 'wheel_centering_ring', 'wheel_centering_ring',
-              'tyre_valve', 'wheel_adapter', 'tyre_valve', 'tpms_sensor', 'wheel_spacer', 'wheel_nut', 'wheel_stud', 'tool']
+              'tyre_valve', 'wheel_adapter', 'tyre_valve', 'tpms_sensor', 'wheel_spacer', 'wheel_nut', 'wheel_stud', 'tool',
+              'tyre_valve', 'wheel_nut', 'wheel_nut']
 
 
 def _val(v):
@@ -371,6 +376,9 @@ def test_shop_rows_values(built):
     assert sp['10'] == {'vehicle_kind': 'truck', 'valve_hole': '9.7'}
     assert sp['11'] == {}   # never a value the page does not give
     assert sp['14']['stud_kind'] == 'press_in'
+    assert sp['16'] == {'valve_hole': '11.3'}   # ISO 14960 / Wegmann: the passenger-car hole is 11,3 (+0,4) mm
+    assert sp['17']['mounting_seat'] == 'shank'   # «Tip scaun: ghidaj»: the flat seat with a shank (guide) of Japanese nuts
+    assert sp['18']['mounting_seat'] == 'flat'    # «plat cu saiba» alone: also the flat washer nuts of other makes (known gap), never read as shank
 
 
 HOSTS = jl(KDIR / 'hosts.json')['hosts']
@@ -389,7 +397,9 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('6', 'VW Golf 7', {}, 'warn', 'ring_od'),                        # rim bore not given (principle C6)
     ('6', 'VW Golf 7', {'center_bore_mm': 72.6}, 'fits', None),
     ('6', 'BMW 3 Series F30', {}, 'block', 'ring_id'),
-    ('7', 'VW Golf 7', {'center_bore_mm': 72.6}, 'block', 'ring_id'),  # ring hole 3 mm larger than the hub: loose
+    ('7', 'VW Golf 7', {'center_bore_mm': 72.6}, 'warn', 'ring_id'),   # ring hole 3 mm larger than the hub: loose, no source for the play (O1)
+    ('7', 'VW Golf 7', {'center_bore_mm': 72.0}, 'block', 'ring_od'),  # ring 72,6 mm outside in a 72,0 mm rim bore: does not go in
+    ('6', 'VW Golf 7', {'center_bore_mm': 73.1}, 'warn', 'ring_od'),   # ring 72,6 in a 73,1 mm rim bore: loose (O1)
     ('8', 'VW Golf 7', {}, 'warn', 'tpms_note'),
     ('9', 'VW Golf 7', {}, 'block', 'pcd'),                           # car side 5x100
     ('10', 'VW Golf 7', {}, 'block', 'vehicle'),
@@ -398,6 +408,9 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('13', 'Toyota Corolla E210', {}, 'block', 'vehicle'),
     ('14', 'Dacia Logan 2', {}, 'block', 'fastener'),                 # a press-in stud on a hub with threaded holes
     ('15', 'VW Golf 7', {}, 'unknown', 'tool'),
+    ('16', 'VW Golf 7', {}, 'warn', 'tpms_note'),                      # the 11,3 mm valve fits the 11,5 mm class (part `valve` fits)
+    ('17', 'Ford Focus 3', {}, 'block', 'seat'),                       # a shank nut on a cone seat
+    ('17', 'Ford Focus 3', {'mounting_seat': 'shank'}, 'fits', None),
 ]
 
 
@@ -418,8 +431,99 @@ def test_engine_verdicts_on_shop_rows(pack, built):
             assert r['lvl'] == lvl, (rid, h, extra, r)
             if slot:
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+        v16 = res[[e[0] for e in EXPECT].index('16')]
+        assert [x['lvl'] for x in v16['parts'] if x['slot'] == 'valve'] == ['fits'], v16
         # an empty host blocks only a part the page names for another kind of vehicle (identity, page title quoted)
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
         for r, x in zip(ROWS, empty):
             if x['lvl'] == 'block':
                 assert [q['slot'] for q in x['parts'] if q['lvl'] == 'block'] == ['vehicle'], (r['id'], x)
+
+
+# ---------------------------------------------------------------- round 2 (AI answers of w01-w11): roles and labels
+ROLE_ROWS = [   # (title, categories, role): invented rows written like the pages the AI answers flagged
+    ('Flansa evacuare F10 BMW (N57S, N57N)', ['Flanse'], 'uncertain'),
+    ('Flansa downpipe T3/T4 V-Band 63.5mm clapeta Wastegate', ['Flanse'], 'uncertain'),
+    ('Flansa pentru traseu evacuare, 54mm', ['Flanse'], 'uncertain'),
+    ('Flansa sonda lambda M18x1.5 45', ['Accesorii'], 'uncertain'),
+    ('Flansa fiting retur ulei T3 T4 AN4', ['Turbine'], 'uncertain'),
+    ('Kit prezoane chiulasa pentru BMW 520d M47D20', ['Garnituri'], 'uncertain'),
+    ('Prezoane chiulasa VW 1.9 TDI', ['Prezoane'], 'uncertain'),
+    ('Distantier butuc volan 12.5mm', ['Butuc volan'], 'uncertain'),
+    ('Flansa universala pentru echilibrat roti fara gaura centrala 3, 4, 5 prezoane', ['Conuri', 'Masini echilibrat'], 'uncertain'),
+    ('Piulita rapida 40X4mm', ['Masini echilibrat'], 'uncertain'),
+    ('Piulita de fixare rapida 36 X 3mm pentru masina de echilibrat roti', [], 'uncertain'),
+    ('Capac piulita rapida cu protectie cauciuc', ['Masini echilibrat'], 'uncertain'),
+    ('Blow Off BOV Kompact EM Toyota Yaris GR', ['Valve Blow Off'], 'uncertain'),
+    ('Adaptor vacuum Turbo Boost, VAG 1.0 TSI', ['Valve Blow Off'], 'uncertain'),
+    ('KIT FLANSE inaltare suspensie +5cm Nissan Pathfinder R51', ['Suspensii'], 'car_part'),
+    ('Distantiere amortizoare pentru Suzuki Jimny 1998-2018 +4cm', ['Suspensii'], 'car_part'),
+    ('Flanse brat reglabile (fata) drift BMW E30/E36', ['Suspensie'], 'car_part'),
+    # valves and their accessories in a «caps for bolts and valves» or a «valves» category
+    ('Set 4 Valve Metalice Cromate cu capac hexagonal', ['Capace Prezoane și Valve'], 'tyre_valve'),
+    ('Set 4 capacele auto pentru ventil, din aluminiu, model Hexagon', ['Capace Prezoane și Valve'], 'valve_accessory'),
+    ('Set 2 Capace Valva cu LED Verde', ['Capace Prezoane și Valve'], 'valve_accessory'),
+    ('Set 5 Ventile pentru valva Auto, Moto din metal', ['Capace Prezoane și Valve'], 'valve_accessory'),
+    ('Set capace prezoane 21 mm, culoare Negru', ['Capace Prezoane și Valve'], 'wheel_bolt_cover'),
+    ('Capacel negru (100buc/cutie)', ['Accesorii pentru valve', 'Valve pentru autoturisme'], 'valve_accessory'),
+    ('Ventil pentru valva vola', ['Accesorii pentru valve', 'Valve pentru agricultura'], 'valve_accessory'),
+    ('Reductie pentru valva vola', ['Accesorii pentru valve', 'Valve pentru agricultura'], 'valve_accessory'),
+    ('Adaptor umflare valve ascunse', ['Accesorii pentru valve', 'Valve pentru autoturisme'], 'valve_accessory'),
+    ('Extensie flexibila cauciuc 125 mm', ['Accesorii pentru valve', 'Valve camioane si agricole'], 'valve_accessory'),
+    ('Suport dublu pentru extensie flexibila', ['Accesorii pentru valve', 'Valve camioane si agricole'], 'valve_accessory'),
+    ('Dop pentru orificiul valvei TPMS', ['Accesorii jante', 'Valve'], 'valve_accessory'),
+    ('Valve caps aluminium Hexagonal, 5pcs - Blue', ['Wheel tuning', 'Valve caps'], 'valve_accessory'),
+    ('Scula montat valve', ['Scule si unelte', 'Valve si accesorii pentru valve'], 'tool'),
+    ('Surubelnita pentru ventil cu 2 capete', ['Accesorii pentru valve', 'Valve turisme'], 'tool'),
+    ('Dispozitiv tras valve', ['Accesorii pentru valve', 'Valve turisme'], 'tool'),
+    ('Baza pentru valve aplicate 12X90mm', ['Petice pentru valve', 'Valve pentru camere de aer'], 'uncertain'),
+    ('Valva tubeless TR413 (100buc/cutie)', ['Valve pentru autoturisme', 'Valve si accesorii pentru valve'], 'tyre_valve'),
+    # universal wheel covers and centre caps: a catalogue role outside the market scope, never car_part
+    ('Set 4 capace roti Black Core, ABS rezistent, Universal, pentru jante R14', ['Capace Roți și Ornamente Jante'], 'wheel_cover'),
+    ('Capace roti 14" model 243', ['Capace jante tabla'], 'wheel_cover'),
+    ('Set capace roti auto GTX Carbon 4buc - 15\'\'', ['Accesorii auto exterior'], 'wheel_cover'),
+    ('Set capace jante aliaj N32', ['Capace jante'], 'wheel_cover'),
+    ('Set 4 capace centrale pentru jante aliaj, diametru 77 mm', ['Capace Roți și Ornamente Jante'], 'wheel_cover'),
+    ('Inele de protectie si decor jante, adezive, din plastic flexibil', ['Capace Roți și Ornamente Jante'], 'uncertain'),
+    ('Set 16 ornamente Reflectorizante pentru jante auto, moto', ['Capace Roți și Ornamente Jante'], 'uncertain'),
+    # still wheel parts
+    ('Set 2 distantiere 20mm 5x112 CB 57,1', ['Flanse auto'], 'wheel_spacer'),
+    ('Flanse Distantiere 30mm 5x114,3 M12x1,5 cu inel de centrare', ['Flanșe Distanțiere'], 'wheel_spacer'),
+    ('Prezon roata M14x1.5 cap conic', ['Prezoane'], 'wheel_bolt'),
+    ('Piulita roata M12x1.5 conica', ['Piulite'], 'wheel_nut'),
+    ('Janta aliaj 17 5x112 ET45', ['Jante'], 'car_part'),
+]
+
+
+def test_round2_roles(pack):
+    rows = [R(100 + i, t, c, {}) for i, (t, c, _) in enumerate(ROLE_ROWS)]
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    got = [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, ROLE_ROWS)]
+    assert got == [(t, want) for t, _, want in ROLE_ROWS]
+
+
+def test_wheel_cover_is_outside_the_scope(pack):
+    assert 'wheel_cover' in load_roles() and not judged(pack, 'wheel_cover')
+
+
+def test_valves_get_no_wrench_question(pack):
+    """a valve or a valve cap in a «Capace prezoane si valve» category never gets the wrench size of a bolt cover"""
+    rows = [R(200 + i, t, c, {}) for i, (t, c, _) in enumerate(ROLE_ROWS) if 'valv' in t.lower() or 'ventil' in t.lower()]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    for r in rows:
+        assert roles[r['id']] != 'wheel_bolt_cover', r['title']   # the wrench-size port applies to bolt covers only
+        assert 'wrench_size' not in (mapped.get(r['id']) or {}).get('sp', {}), r['title']
+    assert pack['attr_synonyms']['wrench_size']['roles'] == ['wheel_bolt_cover']
+
+
+def test_role_labels_are_romanian(pack):
+    """the roles an AI category job offers and the buyer's shelves carry Romanian names, never the English id («tyre valve»)"""
+    for x in market_roles(pack):
+        assert x['label'] != x['role'].replace('_', ' '), x
+    cat = load_roles()
+    fam = {r for r, e in cat.items() if e.get('family') in ('tyre_valve', 'wheel_fastener', 'wheel_spacer', 'wheel_cover')}
+    assert fam >= in_scope(pack) - {'tool', 'car_part'} | {'wheel_cover'}
+    for r in fam:
+        lab = cat[r]['label_ro']
+        assert lab and lab.lower() != r.replace('_', ' ') and not re.search(r'\b(?:wheel|tyre|ring|bolt|nut|cover|spacer)\b', lab, re.I), (r, lab)

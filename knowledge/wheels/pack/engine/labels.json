@@ -59,7 +59,8 @@
   "sphere_r13": "cap sferic R13",
   "sphere_r14": "cap sferic R14",
   "sphere": "cap sferic, rază nescrisă",
-  "flat": "cap plat (cu șaibă)"
+  "flat": "cap plat (cu șaibă)",
+  "shank": "cap plat cu ghidaj și șaibă (tip japonez)"
  },
  "wrench_size": {
   "17": "17 mm",
@@ -73,7 +74,8 @@
   "flat": "cap plat",
   "sphere_r12": "cap sferic R12",
   "sphere_r13": "cap sferic R13",
-  "sphere_r14": "cap sferic R14"
+  "sphere_r14": "cap sferic R14",
+  "shank": "cap plat cu ghidaj și șaibă (tip japonez)"
  },
  "vehicle_kind": {
   "atv": "ATV",
@@ -82,10 +84,11 @@
   "moto": "motocicletă sau scuter"
  },
  "valve_hole": {
+  "8.3": "8,3 mm",
   "9.7": "9,7 mm",
   "11.5": "11,5 mm (0,453\")",
   "16": "16 mm (0,625\")",
   "20.5": "20,5 mm",
-  "8.3": "8,3 mm"
+  "11.3": "11,3 mm (clasa de 11,5 mm)"
  }
 }

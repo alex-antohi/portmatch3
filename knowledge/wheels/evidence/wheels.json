@@ -95,6 +95,28 @@
    "note": "German Wikipedia «Radschraube»; names DIN 74361 (Scheibenräder für Kraftwagen und Anhängefahrzeuge). The nut (or bolt) seat must match the wheel it is used on."
   },
   {
+   "id": "mcgard_seat_styles",
+   "url": "https://shop.mcgard.com/installation-removal",
+   "kind": "maker",
+   "quote": "seating surface style (cone, radius, flat, shank, etc.) and thread size match",
+   "rules": [
+    "bolt_seat"
+   ],
+   "read": "2026-12-11",
+   "note": "McGard installation sheet (lock nuts): the shank seat is a seat style of its own, next to cone, radius and flat; the value «shank» of the port mounting_seat («ghidaj», «plat cu saiba» on Romanian pages, the flat seat with a guide and a washer of Japanese nuts)."
+  },
+  {
+   "id": "lug_nut_shank",
+   "url": "https://en.wikipedia.org/wiki/Lug_nut",
+   "kind": "reference",
+   "quote": "cylindrical shank slipping into the wheel to center it",
+   "rules": [
+    "bolt_seat"
+   ],
+   "read": "2026-12-11",
+   "note": "Lug nut page: alloy wheels of this kind take a nut with a shank and «a washer that applies pressure to clamp the wheel»: another seat than a cone or a ball."
+  },
+  {
    "id": "lug_bolt_hub",
    "url": "https://en.wikipedia.org/wiki/Lug_nut",
    "kind": "reference",
@@ -282,7 +304,7 @@
     "valve_hole"
    ],
    "read": "2026-12-11",
-   "note": "Wegmann automotive TR413 (ETRTO V2.03.1), «Suitable for passenger cars.» 11,3 +0,4 mm = the pack value 11.5."
+   "note": "Wegmann automotive TR413 (ETRTO V2.03.1), «Suitable for passenger cars.» 11,3 +0,4 mm = the 11,3 .. 11,7 mm hole: a page that writes 11,3 mm gets the value 11.3, read as the class 11.5 (round 2, 2026-12-11)"
   },
   {
    "id": "wegmann_v3_20_1",

@@ -78,7 +78,8 @@
   "enum": [
    "cone",
    "sphere",
-   "flat"
+   "flat",
+   "shank"
   ],
   "aliases": {
    "conic": "cone",
@@ -100,7 +101,9 @@
   "evidence_quote": "Do not use a bolt with a different seat size or style",
   "evidence_also": [
    "wheel_sizing_seats",
-   "din_nut_fits_rim"
+   "din_nut_fits_rim",
+   "mcgard_seat_styles",
+   "lug_nut_shank"
   ]
  },
  {
@@ -946,7 +949,11 @@
    "schrader_snap_in",
    "wegmann_tr413",
    "wegmann_v3_20_1"
-  ]
+  ],
+  "aliases": {
+   "11.3": "11.5"
+  },
+  "note": "11,3 mm (ISO 14960, Wegmann «11.3 +0.4 mm») and 0,453 in = 11,5 mm (Schrader) name one passenger-car hole: the alias reads 11.3 as the 11.5 class"
  },
  {
   "id": "valve_tpms_note",
@@ -1117,13 +1124,12 @@
   },
   "unit": "mm",
   "range": {
-   "min": -0.01,
-   "max": 0.2
+   "min": -0.01
   },
   "msgs": {
    "ok": "Se potrivește: gaura inelului ({v.c|fmt} mm) e cât butucul tău ({v.k|fmt} mm).",
    "below": "Nu se potrivește: gaura inelului ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); inelul nu intră pe butuc.",
-   "above": "Nu se potrivește: gaura inelului ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm; inelul stă larg și nu centrează roata, alege inelul cu gaura de {v.k|fmt} mm."
+   "edge_hi": "Atenție: gaura inelului ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm; inelul stă larg și nu centrează bine roata, alege inelul cu gaura de {v.k|fmt} mm. Nicio sursă nu dă jocul care încă centrează (decizia O1)."
   },
   "src": {
    "rule": "c470_wheel_centering_ring_car_vehicle_hub_bore_mm",
@@ -1133,7 +1139,7 @@
    "kind": "shop_quote",
    "text": "ring.inner_diameter_mm == vehicle.hub_bore_mm"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k",
+  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k; O1 (round 2, 2026-12-11): a play over 0,2 mm is «Atenție» (a loose ring goes on but no source gives the play that still centres); a ring too small (negative play) blocks (physical)",
   "evidence_id": "ring_matches_hub",
   "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
   "evidence_quote": "a smaller and precise measurement which matches the wheel hub",
@@ -1146,7 +1152,11 @@
    "minus": 0.01,
    "plus": 0.2,
    "source": "rounding_half_unit"
-  }
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn"
  },
  {
   "id": "ring_inner_unread",
@@ -1201,13 +1211,12 @@
   },
   "unit": "mm",
   "range": {
-   "min": -0.01,
-   "max": 0.2
+   "min": -0.01
   },
   "msgs": {
    "ok": "Se potrivește: inelul are {v.k|fmt} mm la exterior, cât gaura jantei tale ({v.c|fmt} mm).",
    "below": "Nu se potrivește: inelul are {v.k|fmt} mm la exterior, mai mult decât gaura jantei tale ({v.c|fmt} mm); nu intră în jantă.",
-   "above": "Nu se potrivește: inelul are {v.k|fmt} mm la exterior, mai puțin decât gaura jantei tale ({v.c|fmt} mm) cu {x|fmt} mm; stă larg în jantă și nu centrează roata."
+   "edge_hi": "Atenție: inelul are {v.k|fmt} mm la exterior, mai puțin decât gaura jantei tale ({v.c|fmt} mm) cu {x|fmt} mm; stă larg în jantă și nu centrează bine roata. Nicio sursă nu dă jocul care încă centrează (decizia O1)."
   },
   "src": {
    "rule": "c469_wheel_centering_ring_rim_center_bore_mm",
@@ -1217,7 +1226,7 @@
    "kind": "shop_quote",
    "text": "ring.outer_diameter_mm == rim.center_bore_mm"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k",
+  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k; O1 (round 2, 2026-12-11): a play over 0,2 mm is «Atenție» (a loose ring goes on but no source gives the play that still centres); a ring too small (negative play) blocks (physical)",
   "evidence_id": "ring_matches_hub",
   "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
   "evidence_quote": "a smaller and precise measurement which matches the wheel hub",
@@ -1230,7 +1239,11 @@
    "minus": 0.01,
    "plus": 0.2,
    "source": "rounding_half_unit"
-  }
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn"
  },
  {
   "id": "ring_outer_no_rim",
