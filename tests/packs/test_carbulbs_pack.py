@@ -219,7 +219,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     sc = in_scope(pack)
     jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
     rr = pack['role_rules']
-    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] != 'uncertain'} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
@@ -525,3 +525,113 @@ def test_round2_engine_verdicts(pack):
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
             if rid in ('201', '204', '205'):
                 assert not any(x['slot'] == 'voltage' and x['lvl'] == 'block' for x in r['parts']), (rid, h, r)
+
+
+# ---------------------------------------------------------------- before the review (2026-12-11): wrong roles and false fits seen on the real builds
+def _role(title, cats=()):
+    roles, _, _, _ = classify_role.classify_all([R(950, title, list(cats), {})], load_pack(MARKET))
+    return roles['950']
+
+
+@pytest.mark.parametrize('title,cats', [
+    ('Bec LED FILAMENT E27/4W/230V 2700K', ()),            # household caps and mains voltage: never a car bulb
+    ('Bec industrial C35 E14/25W/230V 2700K', ()),
+    ('Bec LED dimabil G9/4W/230V 2000-3000K', ()),
+    ('Bec LED dimabil R7s/12W/230V 6500K', ()),
+    ('Bec LED GU10, 2,5 W, 230 V, 2700 K', ()),
+    ('Bec LED A60 10W 220-240V lumina calda', ()),
+    ('Bec infrarosu pentru pui 250W, R125 E27', ('Becuri',)),
+    ('Bec LED E14 5W', ('Becuri LED',)),
+    ('Bec LED GU5.3 MR16 12V 5W', ()),
+    ('Set 2 semnalizari dinamice LED aripa BMW E46 E90 CANBUS', ('Becuri LED',)),   # lamp assemblies and accessories: not bulbs
+    ('Bagheta acrilica led RGB lumina ambientala 110 cm', ('Becuri LED',)),
+    ('Set de 2 lampi led semnalizare dinamica oglinda BMW X3', ('Becuri LED',)),
+    ('Set 2 Lampi LED Plafoniera Fata si Spate dedicate BMW E90 + 4 Becuri LED', ('Becuri auto',)),
+    ('Plafoniera Auto LED 25cm Universala 12V-24V', ('Becuri auto',)),
+    ('Lupe pentru far Bixenon D2S 3"', ()),
+    ('Set 2 Lupe Bi-LED Laser 3 Inch', ('Becuri auto',)),
+    ('Kit 4 Lampi LED Stroboscopice pentru Grila', ('Becuri LED',)),
+    ('Kit plafon cer instelat 300 buc fibra optica RGB', ('Becuri LED',)),
+    ('Kit reparatie modul LED DRL / Semnalizare Far BMW G30', ('Becuri LED',)),
+    ('Bara leduri auto - moto 90 w', ('Becuri LED',)),
+    ('Kit de 6 benzi flexibile RGB iluminat sub masina 12V', ('Becuri LED',)),
+    ('Dispersor lampa stop compatibil Citroen Jumper', ('Becuri auto',)),
+    ('Pasta Termoconductoare 3g - Racire Module DRL Auto, LED-uri', ('Becuri LED',)),
+    ('Girofar LED Avertizare Stroboscop cu Baza Magnetica 12V/24V', ('Becuri LED',)),
+    ('Far LED 7" pt motociclete si off-road, 85W, conector H4, 12V', ('Becuri LED',)),
+    ('Faruri auto LED Devil Eyes cu control Wi-Fi si lupa de 3 inch', ('Becuri LED',)),
+    ('Set 2 Proiectoare cu logo dedicate Skoda Superb', ('Becuri auto',)),
+])
+def test_not_a_car_bulb(title, cats):
+    assert _role(title, cats) == 'uncertain'
+
+
+@pytest.mark.parametrize('title,cats,want', [
+    ('Set 2 Anulatoare eroare Led T10 (W5W) 12V', ('Becuri auto',), 'canbus_decoder'),
+    ('Kit 2 Becuri Xenon H7 35W 4300k si 2 Balasturi 12V', ('Becuri H7',), 'hid_kit'),
+    ('Kit Instalatie Xenon H4 Slim Premium 6000K', ('Becuri H4',), 'hid_kit'),
+    ('Kit Xenon H7 55W, HID, 6000K, balast slim, 12V', ('Becuri, Leduri, Xenon',), 'hid_kit'),
+    ('Set leduri H4 BGRJ20, lumina alb-rece, 6500k', ('Becuri, Leduri, Xenon',), 'led_car_bulb'),
+    ('Set 2 becuri auto, P21 W/5 W, 28 SMD, stop frana, 12-24 V, CANBUS', (), 'led_car_bulb'),
+    ('Set Becuri T10 W5W Premium Canbus Pozitie Plafoniera', ('Becuri T10 (W5W)',), 'led_car_bulb'),
+    ('Set 2 Becuri LED Auto M17 D2S CANBUS 150W', (), 'led_car_bulb'),
+    ('Sistem anulare avertizare bec ars CANBUS LEDriving 5W 2 buc/set', ('Becuri auto',), 'canbus_decoder'),
+    ('LEDriving Smart CANBUS H7 - Resistor, 12 W, anti-eroare', ('Becuri auto',), 'canbus_decoder'),
+    ('Set 2 adaptoare bec led, xenon pentru Audi, Skoda, VW', ('Xenon auto',), 'car_part'),
+    ('Set 2 Becuri LED Auto D3S 110W Compatibile Balast HID, Canbus', ('Becuri auto',), 'led_car_bulb'),
+    ('Set Becuri Auto LED Angel Eyes pentru BMW E90, Faruri Xenon, Kit Complet cu Cabluri', ('Becuri auto',), 'led_car_bulb'),
+    ('Kit becuri led cree p6 D1s, led D2s, D3s', ('Xenon auto',), 'led_car_bulb'),
+    ('Set 2 Lampi LED Numar Inmatriculare pentru Skoda Octavia II', ('Becuri LED',), 'uncertain'),
+    ('Ballast 89089352 D3R/S-35W D4R/S-35W compatibil Valeo', ('Xenon auto',), 'car_part'),
+    ('Flansa/inel de prindere bec xenon D1S D3S', ('Xenon auto',), 'car_part'),
+    ('Kit led CSP leduri canbus soclu tip H4 cu proiector ( Lupe ) integrat', ('Becuri LED',), 'led_car_bulb'),
+    ('OSRAM Motorcycle H7 Night Breaker LED GEN2 6000 K - Bec moto H7, 19 W', ('Becuri LED',), 'led_car_bulb'),
+    # stay car bulbs
+    ('Set 2 Becuri LED cu lupa T10 w5w Canbus pentru Pozitii', ('Becuri auto',), 'led_car_bulb'),
+    ('Bec led CANBUS plafoniera Sofit Feston C5W 31 mm', ('Becuri Led Auto',), 'led_car_bulb'),
+    ('Set de 2 becuri LED G13 conversie Xenon D-Series', ('Becuri Led Auto',), 'led_car_bulb'),
+    ('Bec auto, T8.4, 12v, 1 SMD, Lumina Galbena', (), 'led_car_bulb'),
+    ('Set 2 becuri Pegasus H4 Skyline Xenon Look halogen, putere 55W', ('Becuri H4',), 'car_bulb'),
+    ('Bec halogen H7 12V 55W', ('Becuri auto',), 'car_bulb'),
+    ('Bec xenon D2S 35W', ('Becuri xenon',), 'xenon_bulb'),
+    ('Set 2 Becuri Auto Xenon D3S, Bi-Xenon, 35W', ('Becuri auto',), 'xenon_bulb'),
+])
+def test_role_fixes_before_review(title, cats, want):
+    assert _role(title, cats) == want
+
+
+ROWS3 = [
+    R(301, 'Bec LED CANBUS 12V alb', ['Becuri LED'], {}),                   # no category on the page
+    R(302, 'Bec xenon 35W 6000K', ['Becuri xenon'], {}),                    # no category on the page
+    R(303, 'Bec halogen W1.2W T5 W2x4.6d 1.2W 12V pentru bord', ['Becuri auto'], {}, 'Inlocuieste W5W.'),   # another code in the title, W5W read from the text
+    R(304, 'Bec auto H7 12V 55W', ['Becuri auto'], {}),
+    R(305, 'Set 2 Becuri LED D2S Canbus Plug & Play 35W', ['Becuri LED'], {}),
+]
+EXPECT3 = [   # a fit needs the category on both sides: the check that matters most is never skipped
+    ('301', W5, {}, 'unknown', 'category'),
+    ('301', {}, {'voltage_v': '12', 'canbus': 'yes'}, 'unknown', None),
+    ('302', D2S, {}, 'unknown', 'category'),
+    ('303', W5, {}, 'unknown', 'category'),
+    ('304', {}, {'voltage_v': '12', 'power_w': 55}, 'unknown', 'category'),   # the buyer gave no category: never a fit on voltage alone
+    ('304', {}, {'voltage_v': '12', 'light_source': 'halogen'}, 'unknown', 'category'),
+    ('305', D2S, {}, 'warn', 'approval'),   # an LED in place of a gas-discharge bulb: approval per car model, never a plain fit
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_no_fit_without_the_category(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(ROWS3, pack)
+    mapped, _ = map_attrs.map_all(ROWS3, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS3, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS3}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra)} for rid, h, extra, _, _ in EXPECT3])
+        for (rid, h, extra, lvl, slot), r in zip(EXPECT3, res):
+            assert r['lvl'] == lvl, (rid, h, extra, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)

@@ -170,6 +170,36 @@
    "evidence_quote": "stands for the international category description of ECE-standardised bulbs"
   },
   {
+   "id": "category_title_other",
+   "slot": "category",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb",
+    "xenon_bulb"
+   ],
+   "note": "before the review (2026-12-11): the title names a bulb code outside the ECE list we compare (W1.2W, W2.3W, the cap W2x4.6d); a category read from the description or a table is then about another bulb: «nu știm», never a fit",
+   "cases": [
+    {
+     "when": {
+      "p": "p.t",
+      "re": "(?<![a-z0-9])w\\s?\\d+[.,]\\d+\\s?w(?![a-z0-9])|(?<![a-z0-9])w\\s?\\d+(?:[.,]\\d+)?\\s?x\\s?\\d+(?:[.,]\\d+)?\\s?d(?![a-z0-9])"
+     },
+     "lvl": "unknown",
+     "quote": "p.t",
+     "msg": "Nu știm: titlul numește un tip de bec pe care nu îl știm compara («{p.t|cut:70}»); verifică pe pagina produsului."
+    }
+   ],
+   "evidence_id": "hella_category",
+   "evidence_ids": [
+    "hella_category",
+    "wiki_cap"
+   ],
+   "evidence_url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "evidence_quote": "stands for the international category description of ECE-standardised bulbs"
+  },
+  {
    "id": "bulb_voltage",
    "slot": "voltage",
    "kind": "enum_fit",
@@ -285,7 +315,7 @@
    "roles": [
     "led_car_bulb"
    ],
-   "note": "warn only: an LED replacement in a halogen headlamp is legal only for the car models of its maker list, which the engine cannot read (no model_list kind in v3)",
+   "note": "warn only: an LED replacement in a halogen headlamp is legal only for the car models of its maker list, which the engine cannot read (no model_list kind in v3); an LED in place of a xenon (gas-discharge) bulb warns the same way (before the review, 2026-12-11)",
    "cases": [
     {
      "when": {
@@ -315,6 +345,25 @@
      },
      "lvl": "warn",
      "msg": "Atenție: un bec LED în locul becului cu halogen din far e legal doar dacă e omologat pentru modelul tău de mașină (lista producătorului); altfel farul își pierde omologarea."
+    },
+    {
+     "when": {
+      "p": "sp.bulb_category",
+      "in": [
+       "D1S",
+       "D1R",
+       "D2S",
+       "D2R",
+       "D3S",
+       "D3R",
+       "D4S",
+       "D4R",
+       "D5S",
+       "D8S"
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: un bec LED în locul becului xenon din far e legal doar dacă e omologat pentru modelul tău de mașină (lista producătorului); altfel farul își pierde omologarea."
     }
    ],
    "evidence_id": "osram_led_approval",

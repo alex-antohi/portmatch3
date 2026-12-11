@@ -8,7 +8,8 @@
    "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
    "quote": "stands for the international category description of ECE-standardised bulbs",
    "rules": [
-    "bulb_category"
+    "bulb_category",
+    "category_title_other"
    ],
    "read": "2026-12-11",
    "note": "HELLA (lamp maker) «Basic principles of car lighting technology»: «H1, H4, H7, P21 W ...» are the ECE R37 categories; the same page: «Vehicle bulbs have to be standardized in compliance with ECE-R37 or R99.» Each category has its own cap (IEC 60061)."
@@ -18,7 +19,8 @@
    "url": "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
    "quote": "Cap (base) per IEC 60061",
    "rules": [
-    "bulb_category"
+    "bulb_category",
+    "category_title_other"
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «List of automotive light bulb types», column header of the ECE tables: every category names its cap (H7 PX26d, H4 P43t, P21W BA15s, PY21W BAU15s, W5W W2.1x9.5d). Second, independent domain for the block of bulb_category."

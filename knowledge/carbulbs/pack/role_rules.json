@@ -56,17 +56,62 @@
  "veto": [
   {
    "role": "car_bulb",
-   "re": "\\bled\\b",
-   "to": "led_car_bulb"
+   "re": "(?<![a-z0-9])(?:e\\s?27|e\\s?14|e\\s?40|gu\\s?10|gu\\s?5[.,]3|mr\\s?16|r7s|b22d?|gx\\s?53|g9)(?![a-z0-9])|(?<![a-z0-9])(?:220|230|240)\\s?v(?:ac)?(?![a-z0-9])|(?<![a-z0-9])(?:100|110|220)\\s?-\\s?240\\s?v",
+   "to": "uncertain"
   },
   {
    "role": "car_bulb",
-   "re": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
-   "to": "xenon_bulb"
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s*(?:x\\s*)?(?:buc\\w*\\s+)?)?)?(?:lup[ae]|dispersor\\w*|past[ae]|girofar\\w*|far|faruri|proiectoare|lamp[ai]|plafonier\\w*|baghet\\w*|banda|benzi|bara\\s+(?:de\\s+)?led\\w*|stroboscop\\w*|stroboscoa\\w*|semnaliz\\w*|lumini|modul\\w*|proiector\\w*|reparatie|plafon|angel\\s+eyes)\\b",
+   "to": "uncertain"
   },
   {
    "role": "car_bulb",
-   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s*(?:x\\s*)?(?:buc\\w*\\s+)?)?)?(?:anulat\\w*|decodor\\w*|decoder\\w*|rezistent\\w*)\\b|\\b(?:sistem|modul)\\s+(?:de\\s+)?anular\\w*|\\b(?:resistor|rezistor)\\w*\\b.*\\bcan[\\s-]?bus\\b|\\bcan[\\s-]?bus\\b.*\\b(?:resistor|rezistor)\\w*\\b",
+   "to": "canbus_decoder"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "(?<![a-z0-9])(?:e\\s?27|e\\s?14|e\\s?40|gu\\s?10|gu\\s?5[.,]3|mr\\s?16|r7s|b22d?|gx\\s?53|g9)(?![a-z0-9])|(?<![a-z0-9])(?:220|230|240)\\s?v(?:ac)?(?![a-z0-9])|(?<![a-z0-9])(?:100|110|220)\\s?-\\s?240\\s?v",
+   "to": "uncertain"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s*(?:x\\s*)?(?:buc\\w*\\s+)?)?)?(?:lup[ae]|dispersor\\w*|past[ae]|girofar\\w*|far|faruri|proiectoare|lamp[ai]|plafonier\\w*|baghet\\w*|banda|benzi|bara\\s+(?:de\\s+)?led\\w*|stroboscop\\w*|stroboscoa\\w*|semnaliz\\w*|lumini|modul\\w*|proiector\\w*|reparatie|plafon|angel\\s+eyes)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s*(?:x\\s*)?(?:buc\\w*\\s+)?)?)?(?:anulat\\w*|decodor\\w*|decoder\\w*|rezistent\\w*)\\b|\\b(?:sistem|modul)\\s+(?:de\\s+)?anular\\w*|\\b(?:resistor|rezistor)\\w*\\b.*\\bcan[\\s-]?bus\\b|\\bcan[\\s-]?bus\\b.*\\b(?:resistor|rezistor)\\w*\\b",
+   "to": "canbus_decoder"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "(?<![a-z0-9])(?:e\\s?27|e\\s?14|e\\s?40|gu\\s?10|gu\\s?5[.,]3|mr\\s?16|r7s|b22d?|gx\\s?53|g9)(?![a-z0-9])|(?<![a-z0-9])(?:220|230|240)\\s?v(?:ac)?(?![a-z0-9])|(?<![a-z0-9])(?:100|110|220)\\s?-\\s?240\\s?v",
+   "to": "uncertain"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s*(?:x\\s*)?(?:buc\\w*\\s+)?)?)?(?:lup[ae]|dispersor\\w*|past[ae]|girofar\\w*|far|faruri|proiectoare|lamp[ai]|plafonier\\w*|baghet\\w*|banda|benzi|bara\\s+(?:de\\s+)?led\\w*|stroboscop\\w*|stroboscoa\\w*|semnaliz\\w*|lumini|modul\\w*|proiector\\w*|reparatie|plafon|angel\\s+eyes)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s*(?:x\\s*)?(?:buc\\w*\\s+)?)?)?(?:anulat\\w*|decodor\\w*|decoder\\w*|rezistent\\w*)\\b|\\b(?:sistem|modul)\\s+(?:de\\s+)?anular\\w*|\\b(?:resistor|rezistor)\\w*\\b.*\\bcan[\\s-]?bus\\b|\\bcan[\\s-]?bus\\b.*\\b(?:resistor|rezistor)\\w*\\b",
+   "to": "canbus_decoder"
+  },
+  {
+   "role": "car_bulb",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|ballast\\w*|flans\\w*|inel\\w*\\s+de\\s+prindere|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "to": "car_part"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|ballast\\w*|flans\\w*|inel\\w*\\s+de\\s+prindere|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "to": "car_part"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|ballast\\w*|flans\\w*|inel\\w*\\s+de\\s+prindere|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
    "to": "car_part"
   },
   {
@@ -75,19 +120,36 @@
    "to": "canbus_decoder"
   },
   {
-   "role": "led_car_bulb",
-   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
-   "to": "car_part"
+   "role": "car_bulb",
+   "re": "\\bkit\\w*\\b.*\\b(?:xenon|hid)\\b|\\b(?:xenon|hid)\\b.*\\bkit\\b|\\bbalast\\w*",
+   "unless": "\\bhalogen\\b|\\bled\\w*\\b",
+   "to": "hid_kit"
+  },
+  {
+   "role": "car_bulb",
+   "re": "\\bled\\w*\\b|\\bsmd\\b|\\bcob\\b|\\bcsp\\b",
+   "to": "led_car_bulb"
+  },
+  {
+   "role": "car_bulb",
+   "re": "\\bcan[\\s-]?bus\\b",
+   "unless": "\\bhalogen\\b",
+   "to": "led_car_bulb"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "\\bled\\w*\\b|\\bsmd\\b|\\bcob\\b|\\bcsp\\b",
+   "to": "led_car_bulb"
+  },
+  {
+   "role": "car_bulb",
+   "re": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
+   "to": "xenon_bulb"
   },
   {
    "role": "xenon_bulb",
    "re": "\\bkit\\b",
    "to": "hid_kit"
-  },
-  {
-   "role": "xenon_bulb",
-   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
-   "to": "car_part"
   }
  ],
  "suspect": [
