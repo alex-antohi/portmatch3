@@ -142,3 +142,10 @@ Review agent, measured on the working tree at faa04ff (fixes in 460d70b; data fo
 - Fix 1 (stale public files): republished at HEAD; the files did not change, so write_public kept the old stamps (it keeps stamps when the content is equal). The 19.4% of 2,997 is the current number on the round-2 builds; the review's scratch rebuild (22.9% of 3,135) used pre-round-2 builds.
 - Fix 2 (held-out set): queued: port the v1 golden held-out set of a wheels shop that v1 and v3 both crawled.
 - Minor: the 0.2 mm edge bands of spacer_rim, spacer_hub and adapter_hub only warn (no source); the time stamp in the 8 empty AI answer files is not a real time: to fix with the held-out task.
+
+## carbulbs pack round 2 (from the AI answers of 11 shops, 2026-12-11)
+- bulb_category: the lookahead `(?![a-z0-9/])` misses «W5W/T10/501», «PY21W/BAU15S», «C5W/Sofit», «W21W/5W»; «P21W/5W» not read as P21/5W; add H10W, WY16W, PW24W, PWY24W.
+- voltage_v: «12V - 32V» is read as 12 (it means both: a 24 V car gets a false block); ranges 8-48, 9-36, 9-60, 12-28, 12-38 (both) and 9-16 (12) not read; «DC»/«AC» forms.
+- power_w: `(?!\s?/)` blocks «55W/bec» and «10W / 24V».
+- canbus: «fara eroare de bec ars», «fără erori», «fara eroare in bord».
+- light_source carried by shop keys «Sursa lumina», «Tehnologie»: not a port (decide: value only or nothing).
