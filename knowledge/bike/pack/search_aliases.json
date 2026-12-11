@@ -1,0 +1,33 @@
+{
+ "camera": [
+  "camera bicicleta",
+  "camera de aer",
+  "valva"
+ ],
+ "anvelopa": [
+  "cauciuc",
+  "anvelope",
+  "etrto"
+ ],
+ "caseta": [
+  "pinioane",
+  "pinioane spate"
+ ],
+ "lant": [
+  "lant bicicleta"
+ ],
+ "disc frana": [
+  "rotor",
+  "center lock"
+ ],
+ "monobloc": [
+  "butuc pedalier",
+  "bottom bracket"
+ ],
+ "pipa": [
+  "pipa ghidon"
+ ],
+ "tija sa": [
+  "tija de sa"
+ ]
+}

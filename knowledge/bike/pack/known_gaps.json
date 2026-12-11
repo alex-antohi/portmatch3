@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "bike.tube_tyre",
+  "detail": "tyre width vs rim inner width (ETRTO table, v1 auto #1 needs_human): the table is not in the pack; no rule"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.drivetrain",
+  "detail": "cassette speeds vs the shifter and derailleur (indexing): no maker quote read; no rule (only the chain rule reads h.speeds)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.drivetrain",
+  "detail": "threaded freewheels (v1 other_part, list without a model list): role kept, no rule"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.brakes",
+  "detail": "brake pads vs caliper model (v1 other_part and auto pad_code, list basis; v1 rotor_list): no model list in v3; pads stay unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.cockpit",
+  "detail": "headset (SHIS codes ZS44, IS42, EC34 ...) vs the head tube and steerer: no rule; a 1\" (25.4 mm) steerer on a stem page is not read"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.tube_tyre",
+  "detail": "helmet fit (v1 rider: adult / child, safety): a head circumference range, not a part fit; helmets are out of this pack"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "bike.bottom_bracket",
+  "detail": "square taper axle length (103-127 mm) and chain line: not read"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "bike.tube_tyre",
+  "detail": "an inch size alone (26\", 28\", 29\", 27,5\") gives no BSD: such pages stay unknown"
+ }
+]

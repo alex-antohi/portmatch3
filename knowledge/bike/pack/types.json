@@ -1,0 +1,179 @@
+[
+ {
+  "id": "bike.bike_tyre",
+  "name_ro": "Anvelope de bicicletă",
+  "role": "component",
+  "aliases_ro": [
+   "anvelopa",
+   "anvelope",
+   "cauciuc bicicleta"
+  ],
+  "ports": [
+   "bsd",
+   "tyre_width_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_tube",
+  "name_ro": "Camere de bicicletă",
+  "role": "component",
+  "aliases_ro": [
+   "camera",
+   "camera bicicleta",
+   "camera de aer"
+  ],
+  "ports": [
+   "bsd",
+   "tube_width_mm",
+   "valve"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_chain",
+  "name_ro": "Lanțuri de bicicletă",
+  "role": "consumable",
+  "aliases_ro": [
+   "lant",
+   "lant bicicleta"
+  ],
+  "ports": [
+   "speeds"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_cassette",
+  "name_ro": "Casete (pinioane spate pe corp liber)",
+  "role": "component",
+  "aliases_ro": [
+   "caseta",
+   "pinioane",
+   "pinioane spate"
+  ],
+  "ports": [
+   "speeds",
+   "freehub"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_freewheel",
+  "name_ro": "Pinioane filetate (libere)",
+  "role": "component",
+  "aliases_ro": [
+   "pinion filetat",
+   "libera",
+   "freewheel"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_brake_rotor",
+  "name_ro": "Discuri de frână pentru bicicletă",
+  "role": "component",
+  "aliases_ro": [
+   "disc frana",
+   "rotor"
+  ],
+  "ports": [
+   "rotor_mount",
+   "rotor_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_brake_pad",
+  "name_ro": "Plăcuțe și saboți de frână pentru bicicletă",
+  "role": "consumable",
+  "aliases_ro": [
+   "placute frana",
+   "saboti"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_bottom_bracket",
+  "name_ro": "Monobloc / butuc pedalier (bottom bracket)",
+  "role": "component",
+  "aliases_ro": [
+   "monobloc",
+   "butuc pedalier",
+   "bottom bracket"
+  ],
+  "ports": [
+   "bb_shell",
+   "bb_width",
+   "spindle"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_crankset",
+  "name_ro": "Angrenaje (pedaliere)",
+  "role": "component",
+  "aliases_ro": [
+   "angrenaj",
+   "pedalier",
+   "brate pedalier"
+  ],
+  "ports": [
+   "spindle"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_seatpost",
+  "name_ro": "Tije de șa",
+  "role": "component",
+  "aliases_ro": [
+   "tija sa",
+   "tija de sa"
+  ],
+  "ports": [
+   "seatpost_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_handlebar",
+  "name_ro": "Ghidoane de bicicletă",
+  "role": "component",
+  "aliases_ro": [
+   "ghidon"
+  ],
+  "ports": [
+   "bar_clamp_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bike.bike_stem",
+  "name_ro": "Pipe de ghidon",
+  "role": "component",
+  "aliases_ro": [
+   "pipa",
+   "pipa ghidon"
+  ],
+  "ports": [
+   "bar_clamp_mm",
+   "steerer_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

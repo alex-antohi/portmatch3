@@ -1,0 +1,34 @@
+[
+ [
+  "Roți: anvelope și camere",
+  [
+   "bike_tyre",
+   "bike_tube"
+  ]
+ ],
+ [
+  "Transmisie",
+  [
+   "bike_chain",
+   "bike_cassette",
+   "bike_freewheel",
+   "bike_crankset",
+   "bike_bottom_bracket"
+  ]
+ ],
+ [
+  "Frâne",
+  [
+   "bike_brake_rotor",
+   "bike_brake_pad"
+  ]
+ ],
+ [
+  "Șa, ghidon și pipă",
+  [
+   "bike_seatpost",
+   "bike_handlebar",
+   "bike_stem"
+  ]
+ ]
+]

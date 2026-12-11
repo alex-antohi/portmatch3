@@ -1,0 +1,16 @@
+{
+ "in_scope": [
+  "bike_bottom_bracket",
+  "bike_brake_pad",
+  "bike_brake_rotor",
+  "bike_cassette",
+  "bike_chain",
+  "bike_crankset",
+  "bike_freewheel",
+  "bike_handlebar",
+  "bike_seatpost",
+  "bike_stem",
+  "bike_tube",
+  "bike_tyre"
+ ]
+}

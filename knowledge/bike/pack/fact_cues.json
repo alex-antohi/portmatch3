@@ -1,0 +1,33 @@
+{
+ "units": [
+  "mm",
+  "v",
+  "viteze"
+ ],
+ "cues": [
+  "\\b\\d{2,3}\\s?-\\s?(?:559|584|622|406|507)\\b",
+  "\\b700\\s?x?\\s?\\d{0,2}\\s?c\\b",
+  "\\b(?:presta|schrader|dunlop|fv|av|dv|sv)\\b",
+  "\\b(?:6|7|8|9|10|11|12)\\s?(?:v|viteze|speed)\\b",
+  "\\b(?:micro\\s?spline|xdr?|hyperglide)\\b",
+  "\\bcent(?:er|re)\\s?lock\\b",
+  "\\b(?:bsa|t47|pf30|bb30|bb92|bb86|dub|hollowtech)\\b",
+  "\\b(?:27[.,]2|30[.,]9|31[.,]6|31[.,]8)\\b",
+  "\\b1\\s?1/8\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-11 with the bike pack: ETRTO, valve, speed, freehub, rotor mount, bottom bracket and diameter words the build reads in a description"
+}

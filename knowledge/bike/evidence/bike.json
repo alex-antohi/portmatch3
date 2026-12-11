@@ -1,0 +1,517 @@
+{
+ "format": 1,
+ "market": "bike",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/bike/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page text. Quotes are short and verbatim; the note gives context. A block rule on a physical or standard basis cites two independent domains, one of them a maker (Park Tool, Schwalbe, SRAM, ENVE, White Industries). ISO 5775 and the ETRTO standards manual are not open texts; the maker pages give their notation. Shimano and SRAM support pages refused automated reading (HTTP 403) and are not cited; the v1 source was a shop blog and is not carried over.",
+ "quotes": [
+  {
+   "id": "park_bsd_mix",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "Do not attempt to mix tires and wheels with different bead seat diameters.",
+   "rules": [
+    "tyre_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool (bicycle tool maker, reference repair guide) «Tire, Wheel and Inner Tube Fit Standards»: the bead seat diameter (BSD, the larger ISO 5775 / ETRTO number) decides the tyre-rim fit."
+  },
+  {
+   "id": "park_700c",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "a 700c tire that has a bead diameter of 622 mm",
+   "rules": [
+    "tyre_bsd",
+    "tube_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «Road bicycles commonly use ...». A French size written «700 x NN C» is read as 622."
+  },
+  {
+   "id": "park_26_several",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "there are several 26-inch tires that use different bead seat diameters",
+   "rules": [
+    "tyre_bsd",
+    "tube_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «The inch size does not refer to the bead seat diameter or measurement.» An inch size alone (26\", 28\", 29\") is never read as a BSD."
+  },
+  {
+   "id": "park_tube_match",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "The tube should match the tire size diameter closely.",
+   "rules": [
+    "tube_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page; it adds that a tube for an ISO 630 tyre also fits a 622 tyre. A tube of another BSD is a warning (tubes stretch), never a block."
+  },
+  {
+   "id": "park_tube_narrow",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "If the inner tube is too narrow for the tire width",
+   "rules": [
+    "tube_width"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «... it will become very thin when inflated inside the tire body.» A tyre width outside the tube range is a warning."
+  },
+  {
+   "id": "park_valve_hole",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "The wheel rim valve hole should match the valve of the tube.",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: Schrader stems are about 8 mm, Presta stems about 6 mm."
+  },
+  {
+   "id": "park_presta_6",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "Presta stems are nominally 6mm in diameter and thinner compared to the Schrader valves.",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: a Schrader stem (8 mm) does not pass a hole drilled for Presta (about 6,5 mm)."
+  },
+  {
+   "id": "schwalbe_etrto",
+   "url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "quote": "The ETRTO size designation (e.g. 37-622) indicates the width (37 mm)",
+   "rules": [
+    "tyre_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe (tyre maker) tyre sizes FAQ: «... and the inner diameter of the tire (622 mm).» The notation NN-BSD is read for the BSD and the width."
+  },
+  {
+   "id": "schwalbe_match",
+   "url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "quote": "the inner diameter of the tire must match the diameter of the rim shoulder.",
+   "rules": [
+    "tyre_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe, same page: «Tires and rims must match.» Second, independent maker domain for the BSD block."
+  },
+  {
+   "id": "schwalbe_28",
+   "url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "quote": "622 and 635 mm are both referred to as 28 inches",
+   "rules": [
+    "tyre_bsd",
+    "tube_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe, same page: «Tires with a diameter of 622 and 635 mm ...»; also 559, 571 and 590 mm «are all labeled 26-inch». «28\"» alone proves no BSD."
+  },
+  {
+   "id": "schwalbe_700c",
+   "url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "quote": "In this case, the C stands for 622 mm.",
+   "rules": [
+    "tyre_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe, same page, French sizing «700 x 35C»: the C stands for 622 mm."
+  },
+  {
+   "id": "schwalbe_sv_narrow",
+   "url": "https://www.schwalbe.com/en/technology-faq/valve/",
+   "quote": "The Sclaverand valve is narrower than other valves (6 instead of 8 mm).",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe valve FAQ: «It needs a smaller rim hole ...». SV (Sclaverand) = Presta = FV; AV (auto) = Schrader; DV = Dunlop. Second, independent domain for the valve block."
+  },
+  {
+   "id": "schwalbe_sv_tear",
+   "url": "https://www.schwalbe.com/en/technology-faq/valve/",
+   "quote": "Sclaverand valve tubes on rims with larger valve holes",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe, same page: «Caution: Be aware that using ... often leads to a valve tear off». A Presta tube in a Schrader hole: a warning (a grommet or adapter ring is needed)."
+  },
+  {
+   "id": "schwalbe_tube_range",
+   "url": "https://www.schwalbe.com/en/technology-faq/tube/",
+   "quote": "A tube covers many tire sizes through its high elasticity and quality.",
+   "rules": [
+    "tube_width",
+    "tube_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe tube FAQ: one tube number covers a range of tyre widths (e.g. 28 to 47 mm). The range the page writes («28/47-622») is the tube range."
+  },
+  {
+   "id": "sheldon_bsd",
+   "url": "https://www.sheldonbrown.com/tire-sizing.html",
+   "quote": "if it doesn't match, the tire won't fit.",
+   "rules": [
+    "tyre_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «Tire Sizing Systems» (reference site): «The second ISO number is the critical one ... Generally, if this number matches, the tire will fit onto the rim»."
+  },
+  {
+   "id": "park_chain_cogs",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "quote": "When selecting a chain, the first consideration is the number of rear sprockets.",
+   "rules": [
+    "chain_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «Chain Compatibility»: nominal widths 6-8 cogs 7 mm, 9 cogs 6,5-7 mm, 10 cogs 6 mm, 11 cogs 5,5 mm, 12 cogs 5,3 mm. A chain for fewer speeds is wider than the cog spacing of more speeds."
+  },
+  {
+   "id": "park_chain_narrower",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "quote": "chains tend to get narrower as the number of rear cogs increases.",
+   "rules": [
+    "chain_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page. A chain for more speeds on fewer cogs is narrower: a warning (not the maker spec), not a block."
+  },
+  {
+   "id": "park_flattop",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "quote": "These SRAM 12-speed chains are proprietary and are not cross-compatible",
+   "rules": [
+    "chain_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page, SRAM Flattop: «... with other 12-speed components». 12-speed chains are not one class: 12 vs 12 stays unknown."
+  },
+  {
+   "id": "sheldon_k10_thin",
+   "url": "https://www.sheldonbrown.com/k10.shtml",
+   "quote": "10-speed sprockets are thin, and so is the chain.",
+   "rules": [
+    "chain_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «10-speed» article: the chain follows the sprocket width. Second, independent domain for the chain width block."
+  },
+  {
+   "id": "sram_xdr_longer",
+   "url": "https://sram.com/en/service/articles/sram-xd-and-xdr-driver-body-explained",
+   "quote": "The XDR interface is 1.85mm longer than XD",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "SRAM (drivetrain maker) «XD and XDR driver body explained»: «... and is designed for road hub applications.»"
+  },
+  {
+   "id": "sram_xd_spacer",
+   "url": "https://sram.com/en/service/articles/sram-xd-and-xdr-driver-body-explained",
+   "quote": "XDR driver bodies are compatible with all XD cassettes when the cassette is installed",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "SRAM, same page: «... with a 1.85mm spacer behind it.» An XD cassette on an XDR body: a warning (the spacer is needed)."
+  },
+  {
+   "id": "sram_xd_10t",
+   "url": "https://sram.com/en/service/articles/sram-xd-and-xdr-driver-body-explained",
+   "quote": "allows for expanded cassette range and lower weight with 10 tooth start cassettes",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "SRAM, same page: the XD interface exists for cassettes that start with a 10-tooth cog, which an HG body cannot carry."
+  },
+  {
+   "id": "enve_ms_only",
+   "url": "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline",
+   "quote": "only compatible with Shimano produced SLX, XT, and XTR/Micro Spline specific cassettes",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "ENVE (wheel and hub maker) «Freehubs explained»: «This unique freehub is ...» (Micro Spline)."
+  },
+  {
+   "id": "enve_xd",
+   "url": "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline",
+   "quote": "XD driver bodies will fit 11 and 12 speed drivetrains with XD specific cassettes.",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "ENVE, same page; and «XDR driver bodies will fit ... with XDR specific cassettes»."
+  },
+  {
+   "id": "enve_hg",
+   "url": "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline",
+   "quote": "the standard used for cassettes that have at least an 11-tooth cog",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "ENVE, same page, HG. Second maker domain for the freehub blocks."
+  },
+  {
+   "id": "white_hg_spacer",
+   "url": "https://www.whiteind.com/support/technical-documents/freehub-body-guide/",
+   "quote": "can be used to run 8, 9, and 10 speed HG style cassettes",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "White Industries (hub maker) «Freehub body guide»: the long road body «with an included 1.8mm spacer» takes 8-10 speed HG cassettes: a warning (spacer)."
+  },
+  {
+   "id": "white_ms",
+   "url": "https://www.whiteind.com/support/technical-documents/freehub-body-guide/",
+   "quote": "compatible with Shimano Micro Spline 11/12 speed style cassettes without the need for spacers",
+   "rules": [
+    "freehub"
+   ],
+   "read": "2026-12-11",
+   "note": "White Industries, same page: a body per cassette standard (HG, XD/XDR, Micro Spline)."
+  },
+  {
+   "id": "park_rotor_interface",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "quote": "First and foremost, the rotor and hub should have the same interface.",
+   "rules": [
+    "rotor_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «Disc Brake Rotor Removal & Installation»: 6-bolt rotors use 6 bolts, center-lock rotors a lockring."
+  },
+  {
+   "id": "park_rotor_cl",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "quote": "it is not possible to adapt a center lock to 6-bolt.",
+   "rules": [
+    "rotor_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «It is possible to adapt a 6-bolt to a center-lock rotor, but ...». A Center Lock rotor on a 6-bolt hub: block."
+  },
+  {
+   "id": "park_rotor_adapter",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "quote": "6-bolt rotor can be installed on a center-lock hub by using an adapter",
+   "rules": [
+    "rotor_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: a 6-bolt rotor on a Center Lock hub: a warning (an adapter kit is needed)."
+  },
+  {
+   "id": "park_rotor_size",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "quote": "If you are changing rotor sizes, you will likely need to make changes",
+   "rules": [
+    "rotor_size"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «... to your calipers or adapter as well.» Main sizes 140, 160, 180 and 203 mm. Another size: a warning."
+  },
+  {
+   "id": "sram_rotor_two",
+   "url": "https://www.sram.com/en/service/articles/SRAM-Brake-Rotor-Overview",
+   "quote": "SRAM disc brake rotors mount to hubs in two distinct ways: 6-bolt and Centerlock",
+   "rules": [
+    "rotor_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "SRAM «Brake rotor overview»: two distinct mounts. Second, independent maker domain for the rotor mount block."
+  },
+  {
+   "id": "sram_rotor_adapter",
+   "url": "https://www.sram.com/en/service/articles/SRAM-Brake-Rotor-Overview",
+   "quote": "determine which new adapter is required to fit the new rotor size",
+   "rules": [
+    "rotor_size"
+   ],
+   "read": "2026-12-11",
+   "note": "SRAM, same page: a new rotor size needs another caliper adapter."
+  },
+  {
+   "id": "park_bb_threads",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "various thread standards that are not interchangeable",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «Bottom Bracket Standards and Terminology»: «Threaded bottom brackets shells have been made over time in ...» (BSA 1.37\" x 24 tpi, Italian 36 mm x 24 tpi, T47 M47 x 1.0)."
+  },
+  {
+   "id": "park_bb_pf41",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "PF41 standard have a smooth bore with a nominal 41mm inside diameter.",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: PF41 (BB86, BB89.5, BB92), PF46 (PF30, BB386EVO), PF42 (BB30) are press-fit bores of different diameters."
+  },
+  {
+   "id": "park_bb_pf46",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "The term PF46 refers to a frame shell bore of 46mm.",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page; «The term PF30 is an early industry name used to distinguish this standard from the previous BB30 (PF42) standard.»"
+  },
+  {
+   "id": "park_bb_width",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "refer to the nominal width of the shell in millimeters",
+   "rules": [
+    "bb_width"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «The numbers ranging from 86 to 132 ...». The shell width is part of the standard."
+  },
+  {
+   "id": "park_bb_spindle",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "Bearing adapters are made to fit different crank spindle diameters",
+   "rules": [
+    "bb_spindle"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page: «... such as 22/24 mm, 24 mm, 28.99 mm, and 30 mm.» The bearing bore follows the crank spindle."
+  },
+  {
+   "id": "sheldon_bb_ita",
+   "url": "https://www.sheldonbrown.com/cribsheet-bottombrackets.html",
+   "quote": "Italian shells are larger diameter, all other size cups fall right through",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «Threaded Bottom Bracket Crib Sheet», «What happens if you try to mix different sizes». Second domain for the shell block."
+  },
+  {
+   "id": "sheldon_bb_width",
+   "url": "https://www.sheldonbrown.com/cribsheet-bottombrackets.html",
+   "quote": "Standard 68 mm O.S. 73 mm",
+   "rules": [
+    "bb_width"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown, same page, the British / ISO row: shell widths 68 mm (standard) and 73 mm (oversize). Second domain for the width block."
+  },
+  {
+   "id": "sheldon_bb_spindle",
+   "url": "https://www.sheldonbrown.com/cribsheet-unthreaded-bottombrackets.html",
+   "quote": "19 mm or 24 mm spindle",
+   "rules": [
+    "bb_spindle"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «Unthreaded bottom bracket crib sheet», PF41 row; the PF30 row: «30 mm OD spindle». Second domain for the spindle block."
+  },
+  {
+   "id": "park_post_large",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+   "quote": "If the post is too large, it will not fit",
+   "rules": [
+    "seatpost_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «How to Remove and Install a Seatpost»: «... or could get stuck if forced into the seat tube.»"
+  },
+  {
+   "id": "park_post_small",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+   "quote": "If the post is too small, it cannot be properly secured in the bike.",
+   "rules": [
+    "seatpost_small"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page. A smaller post: a warning (only with a shim)."
+  },
+  {
+   "id": "park_post_shim",
+   "url": "https://parktool.com/en-int/blog/repair-help/determining-dropper-post-size-and-compability",
+   "quote": "adaptor shims that can be used to adapt a smaller diameter seatpost",
+   "rules": [
+    "seatpost_small"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «Determining dropper post size»: «... to a larger diameter seat tube.»"
+  },
+  {
+   "id": "sheldon_post_ream",
+   "url": "https://www.sheldonbrown.com/seatpost-sizes.html",
+   "quote": "frames can be reamed out to take a larger-sized seatpost",
+   "rules": [
+    "seatpost_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «Seatpost sizes»: a larger post needs the frame machined. Second domain for the seatpost block."
+  },
+  {
+   "id": "park_bar_same",
+   "url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+   "quote": "the bar diameter and the stem clamp diameter are the same",
+   "rules": [
+    "handlebar_clamp",
+    "stem_bar_clamp",
+    "stem_values"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «Handlebar Removal & Installation: Flat Bars»: «When selecting a new bar it is also important that ...»."
+  },
+  {
+   "id": "park_bar_shim",
+   "url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+   "quote": "shims available to make a smaller diameter bar compatible with a larger sized stem",
+   "rules": [
+    "handlebar_small",
+    "stem_bar_small"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool, same page. A smaller bar in a larger stem clamp: a warning (only with a shim)."
+  },
+  {
+   "id": "sheldon_bar_ita",
+   "url": "https://www.sheldonbrown.com/cribsheet-handlebars.html",
+   "quote": "Italian standard for drop bars, other bars made to fit Italian stems",
+   "rules": [
+    "handlebar_clamp",
+    "stem_bar_clamp"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «Handlebar dimension crib sheet», the 26.0 mm row: 25.4, 26.0 and 31.8 mm are separate clamp sizes. Second domain for the clamp block."
+  },
+  {
+   "id": "park_steerer",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+   "quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”.",
+   "rules": [
+    "stem_steerer",
+    "stem_steerer_big",
+    "stem_values"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool «Stem Removal & Installation: Threadless»."
+  },
+  {
+   "id": "sheldon_stem_id",
+   "url": "https://www.sheldonbrown.com/cribsheet-headsets.html",
+   "quote": "Threadless Headsets/Steerers Stem I.D., Steerer O.D.",
+   "rules": [
+    "stem_steerer"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown «Headset dimension crib sheet»: the threadless table has one column for the stem inside diameter and the steerer outside diameter (1 1/8\" = 28.6 mm). Second domain for the steerer block."
+  }
+ ]
+}

@@ -1,0 +1,461 @@
+{
+ "bsd": {
+  "type": "enum",
+  "keys": [
+   "etrto",
+   "marime etrto",
+   "dimensiune etrto",
+   "iso",
+   "diametru jenta etrto"
+  ],
+  "roles": [
+   "bike_tyre",
+   "bike_tube"
+  ],
+  "enum": {
+   "203": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?203(?![\\d.,])",
+    "^\\s*203\\s*(?:mm)?\\s*$"
+   ],
+   "254": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?254(?![\\d.,])",
+    "^\\s*254\\s*(?:mm)?\\s*$"
+   ],
+   "305": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?305(?![\\d.,])",
+    "^\\s*305\\s*(?:mm)?\\s*$"
+   ],
+   "349": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?349(?![\\d.,])",
+    "^\\s*349\\s*(?:mm)?\\s*$"
+   ],
+   "355": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?355(?![\\d.,])",
+    "^\\s*355\\s*(?:mm)?\\s*$"
+   ],
+   "406": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?406(?![\\d.,])",
+    "^\\s*406\\s*(?:mm)?\\s*$"
+   ],
+   "451": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?451(?![\\d.,])",
+    "^\\s*451\\s*(?:mm)?\\s*$"
+   ],
+   "507": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?507(?![\\d.,])",
+    "^\\s*507\\s*(?:mm)?\\s*$"
+   ],
+   "540": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?540(?![\\d.,])",
+    "^\\s*540\\s*(?:mm)?\\s*$"
+   ],
+   "559": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?559(?![\\d.,])",
+    "^\\s*559\\s*(?:mm)?\\s*$"
+   ],
+   "571": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?571(?![\\d.,])",
+    "^\\s*571\\s*(?:mm)?\\s*$"
+   ],
+   "584": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?584(?![\\d.,])",
+    "^\\s*584\\s*(?:mm)?\\s*$"
+   ],
+   "590": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?590(?![\\d.,])",
+    "^\\s*590\\s*(?:mm)?\\s*$"
+   ],
+   "597": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?597(?![\\d.,])",
+    "^\\s*597\\s*(?:mm)?\\s*$"
+   ],
+   "622": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?622(?![\\d.,])",
+    "^\\s*622\\s*(?:mm)?\\s*$",
+    "\\b700\\s?[x×]\\s?\\d{2}(?:[.,]\\d+)?(?:\\s?[/-]\\s?\\d{2}(?:[.,]\\d+)?)?\\s?c\\b",
+    "\\b700\\s?c\\b"
+   ],
+   "630": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?630(?![\\d.,])",
+    "^\\s*630\\s*(?:mm)?\\s*$"
+   ],
+   "635": [
+    "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?635(?![\\d.,])",
+    "^\\s*635\\s*(?:mm)?\\s*$"
+   ]
+  },
+  "note": "only the ISO/ETRTO notation (47-622, 28/47-622), a bare BSD in the ETRTO field, or a French size «700 x NN C» (= 622). An inch size (26\", 28\", 29\", 27,5\") is never read (several BSDs)"
+ },
+ "tyre_width_mm": {
+  "type": "number",
+  "keys": [
+   "latime anvelopa",
+   "latime etrto"
+  ],
+  "roles": [
+   "bike_tyre"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,/])(\\d{2,3})\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?![\\d.,])",
+   "\\b700\\s?[x×]\\s?(\\d{2})\\s?c\\b"
+  ]
+ },
+ "tube_width_mm": {
+  "type": "range",
+  "keys": [
+   "latime anvelopa compatibila",
+   "latime compatibila"
+  ],
+  "roles": [
+   "bike_tube"
+  ],
+  "to": "mm",
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "re": [
+   "(?<![\\d.,/])(\\d{2})\\s?/\\s?(\\d{2,3})\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?![\\d.,])"
+  ]
+ },
+ "valve": {
+  "type": "enum",
+  "keys": [
+   "valva",
+   "tip valva",
+   "ventil"
+  ],
+  "roles": [
+   "bike_tube"
+  ],
+  "enum": {
+   "presta": [
+    "\\bpresta\\b",
+    "\\b(?:fv|sv)(?:\\s?\\d{2})?\\b",
+    "\\bvalv\\w*\\s+(?:franceza|sclaverand)\\b",
+    "\\bsclaverand\\b",
+    "\\bf\\s?/\\s?v\\b"
+   ],
+   "schrader": [
+    "\\bschrader\\b",
+    "\\bav(?:\\s?\\d{2})?\\b",
+    "\\bvalv\\w*\\s+(?:auto|de\\s+masina|americana)\\b",
+    "\\ba\\s?/\\s?v\\b"
+   ],
+   "dunlop": [
+    "\\bdunlop\\b",
+    "\\bdv(?:\\s?\\d{2})?\\b",
+    "\\bwoods\\b",
+    "\\bd\\s?/\\s?v\\b"
+   ]
+  }
+ },
+ "speeds": {
+  "type": "enum",
+  "keys": [
+   "numar viteze",
+   "viteze",
+   "nr viteze",
+   "nr. viteze",
+   "compatibilitate viteze"
+  ],
+  "roles": [
+   "bike_chain",
+   "bike_cassette"
+  ],
+  "enum": {
+   "c678": [
+    "(?<![\\d.,/])(?:6\\s?[/-]\\s?7\\s?[/-]\\s?8|7\\s?[/-]\\s?8|[678])\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "^\\s*[678]\\s*$"
+   ],
+   "9": [
+    "(?<![\\d.,/])9\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "^\\s*9\\s*$"
+   ],
+   "10": [
+    "(?<![\\d.,/])10\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "^\\s*10\\s*$"
+   ],
+   "11": [
+    "(?<![\\d.,/])11\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "^\\s*11\\s*$"
+   ],
+   "12": [
+    "(?<![\\d.,/])12\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "^\\s*12\\s*$"
+   ],
+   "flattop": [
+    "\\bflat\\s?top\\b"
+   ],
+   "t_type": [
+    "\\bt[\\s-]?type\\b"
+   ]
+  },
+  "note": "two speed classes on one page (10 and 11, a «9/10» list with both units) = conflict = unknown; «6/7/8» is the 6-8 class; a model code (X11, HG-X11) is not read"
+ },
+ "freehub": {
+  "type": "enum",
+  "keys": [
+   "corp liber",
+   "freehub",
+   "tip corp liber",
+   "compatibilitate butuc",
+   "standard butuc"
+  ],
+  "roles": [
+   "bike_cassette"
+  ],
+  "enum": {
+   "microspline": [
+    "\\bmicro[\\s-]?spline\\b"
+   ],
+   "xdr": [
+    "\\bxd[\\s-]?r\\b"
+   ],
+   "xd": [
+    "\\bxd\\b(?![\\s-]?r\\b)"
+   ],
+   "hg": [
+    "\\bhyperglide\\b(?!\\s?\\+)",
+    "(?<![-\\w])hg\\b(?![\\s-]?(?:\\+|l2|\\d))"
+   ]
+  },
+  "note": "only when the page names the body; «Hyperglide+», «HG L2» and model codes (CS-HG400, XG-1275) are not read"
+ },
+ "rotor_mount": {
+  "type": "enum",
+  "keys": [
+   "prindere",
+   "prindere disc",
+   "tip prindere",
+   "montare"
+  ],
+  "roles": [
+   "bike_brake_rotor"
+  ],
+  "enum": {
+   "centerlock": [
+    "\\bcent(?:er|re)\\s?-?\\s?lock\\b"
+   ],
+   "six_bolt": [
+    "\\b6\\s?-?\\s?(?:bolt\\w*|surub\\w*|gauri|holes?)\\b",
+    "\\bsix[\\s-]?bolt\\b",
+    "\\bis\\s?6\\b"
+   ]
+  }
+ },
+ "rotor_mm": {
+  "type": "number",
+  "keys": [
+   "diametru",
+   "diametru disc",
+   "marime disc"
+  ],
+  "roles": [
+   "bike_brake_rotor"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(140|160|180|200|203|220|223)\\s?mm\\b",
+   "^\\s*(140|160|180|200|203|220|223)\\s*(?:mm)?\\s*$"
+  ]
+ },
+ "bb_shell": {
+  "type": "enum",
+  "keys": [
+   "standard",
+   "tip monobloc",
+   "standard monobloc",
+   "filet",
+   "carcasa",
+   "tip carcasa"
+  ],
+  "roles": [
+   "bike_bottom_bracket"
+  ],
+  "enum": {
+   "bsa": [
+    "\\bbsa\\b",
+    "\\bfilet\\w*\\s+englez\\w*",
+    "\\benglish\\s+thread\\w*",
+    "\\b1[.,]37\\s?(?:\"|”|x|in)"
+   ],
+   "ita": [
+    "\\bita\\b",
+    "\\bfilet\\w*\\s+italian\\w*",
+    "\\bitalian\\s+thread\\w*",
+    "\\b36\\s?(?:mm\\s?)?x\\s?24\\b"
+   ],
+   "t47": [
+    "\\bt\\s?47\\b"
+   ],
+   "pf41": [
+    "\\bbb\\s?(?:86|89[.,]5|92)\\b",
+    "\\bpf\\s?(?:41|86|89[.,]5|92)\\b",
+    "\\bpress\\s?-?\\s?fit\\s?(?:86|89[.,]5|92)\\b"
+   ],
+   "pf46": [
+    "\\bpf\\s?(?:30|46)\\b",
+    "\\bpress\\s?-?\\s?fit\\s?30\\b",
+    "\\bbb\\s?386\\s?(?:evo)?\\b",
+    "\\bbbright\\b"
+   ],
+   "bb30": [
+    "\\bbb\\s?30a?\\b"
+   ]
+  },
+  "note": "two shell standards on one page (an adapter PF30 to BSA) = conflict = unknown"
+ },
+ "bb_width": {
+  "type": "enum",
+  "multi": true,
+  "keys": [
+   "latime carcasa",
+   "latime",
+   "latime butuc pedalier"
+  ],
+  "roles": [
+   "bike_bottom_bracket"
+  ],
+  "enum": {
+   "68": [
+    "(?<![\\d.,x×])68(?![\\d.,])\\s?(?:mm\\b|/)",
+    "/\\s?68(?![\\d.,])"
+   ],
+   "73": [
+    "(?<![\\d.,x×])73(?![\\d.,])\\s?(?:mm\\b|/)",
+    "/\\s?73(?![\\d.,])"
+   ],
+   "83": [
+    "(?<![\\d.,x×])83(?![\\d.,])\\s?(?:mm\\b|/)",
+    "/\\s?83(?![\\d.,])"
+   ],
+   "86.5": [
+    "(?<![\\d.,x×])86[.,]5(?![\\d.,])",
+    "\\b(?:bb|pf)\\s?86\\b"
+   ],
+   "89.5": [
+    "(?<![\\d.,x×])89[.,]5(?![\\d.,])",
+    "\\b(?:bb|pf)\\s?92\\b"
+   ],
+   "92": [
+    "(?<![\\d.,x×])92(?![\\d.,])\\s?(?:mm\\b|/)",
+    "/\\s?92(?![\\d.,])",
+    "\\b(?:bb|pf)\\s?92\\b"
+   ]
+  },
+  "note": "«68/73» is a list (both shell widths); 100 mm and up are not read (spindle lengths like 107 or 113 mm look the same)"
+ },
+ "spindle": {
+  "type": "enum",
+  "keys": [
+   "diametru ax",
+   "ax",
+   "tip ax",
+   "standard ax"
+  ],
+  "roles": [
+   "bike_bottom_bracket",
+   "bike_crankset"
+  ],
+  "enum": {
+   "dub": [
+    "\\bdub\\b",
+    "\\b28[.,]99\\b"
+   ],
+   "gxp": [
+    "\\bgxp\\b"
+   ],
+   "24": [
+    "\\bhollow\\s?tech\\s?(?:ii|2)\\b",
+    "\\b(?:ax|axul|spindle)\\w*\\s+(?:de\\s+)?24\\s?mm\\b",
+    "(?<![\\d.,])24\\s?mm\\s+(?:ax|spindle)\\b"
+   ],
+   "30": [
+    "\\b(?:ax|axul|spindle)\\w*\\s+(?:de\\s+)?30\\s?mm\\b",
+    "(?<![\\d.,])30\\s?mm\\s+(?:ax|spindle)\\b"
+   ],
+   "square": [
+    "\\bpatrat\\b",
+    "\\bsquare\\s?taper\\b",
+    "\\bjis\\b"
+   ],
+   "octalink": [
+    "\\boctalink\\b"
+   ],
+   "isis": [
+    "\\bisis\\b"
+   ]
+  }
+ },
+ "seatpost_mm": {
+  "type": "number",
+  "keys": [
+   "diametru",
+   "diametru tija",
+   "diametru tija sa"
+  ],
+  "roles": [
+   "bike_seatpost"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,x×])(2[5-9][.,]\\d|3[0-4][.,]\\d)\\s?mm\\b",
+   "(?:ø|diametru\\w*|diam\\.?)\\s*:?\\s*(2[5-9][.,]\\d|3[0-4][.,]\\d)(?![\\d])",
+   "(?<![\\d.,x×])(25[.,]4|26[.,]8|27[.,]0|27[.,]2|28[.,]6|30[.,]0|30[.,]4|30[.,]8|30[.,]9|31[.,]6|31[.,]8|34[.,]9)(?![\\d.,])"
+  ]
+ },
+ "bar_clamp_mm": {
+  "type": "number",
+  "keys": [
+   "diametru prindere",
+   "diametru ghidon",
+   "prindere ghidon",
+   "diametru clamp",
+   "clamp"
+  ],
+  "roles": [
+   "bike_handlebar",
+   "bike_stem"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,x×])(22[.,]2|25[.,]4|26[.,]0|31[.,]8|35[.,]0)(?![\\d.,])",
+   "^\\s*(22[.,]2|25[.,]4|26|31[.,]8|35)\\s*(?:mm)?\\s*$"
+  ],
+  "note": "26 and 35 are read only as 26.0 and 35.0 or in a clamp field (35 mm is also a stem length)"
+ },
+ "steerer_mm": {
+  "type": "enum",
+  "keys": [
+   "diametru furca",
+   "prindere furca",
+   "steerer",
+   "diametru tija furca"
+  ],
+  "roles": [
+   "bike_stem"
+  ],
+  "enum": {
+   "28.6": [
+    "\\b1\\s?1\\s?/\\s?8\\s?(?:\"|”|\\'\\'|inch|inci|toli)?",
+    "(?<![\\d.,])28[.,]6\\s?mm\\b"
+   ],
+   "31.8": [
+    "\\b1\\s?1\\s?/\\s?4\\s?(?:\"|”|\\'\\'|inch|inci|toli)"
+   ],
+   "38.1": [
+    "\\b1[.,]5\\s?(?:\"|”|\\'\\'|inch|inci|toli)",
+    "\\b1\\s?1\\s?/\\s?2\\s?(?:\"|”|\\'\\'|inch|inci|toli)",
+    "(?<![\\d.,])38[.,]1\\s?mm\\b"
+   ]
+  },
+  "note": "a 1\" (25.4 mm) steerer is not read: «25,4» on a stem page is usually the bar clamp"
+ }
+}

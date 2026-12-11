@@ -1,0 +1,18 @@
+{
+ "bsd": "diametrul ETRTO (mm)",
+ "tyre_width_mm": "lățimea anvelopei (mm)",
+ "tube_width_mm": "plaja de lățimi a camerei (mm)",
+ "valve": "tipul valvei",
+ "rim_valve": "gaura de valvă a jantei",
+ "speeds": "numărul de viteze",
+ "freehub": "corpul liber",
+ "rotor_mount": "prinderea discului",
+ "rotor_mm": "diametrul discului (mm)",
+ "bb_shell": "standardul carcasei de pedalier",
+ "bb_width": "lățimea carcasei (mm)",
+ "spindle": "axul (spindle)",
+ "seatpost_mm": "diametrul tijei de șa (mm)",
+ "seat_tube_mm": "diametrul țevii de șa (mm)",
+ "bar_clamp_mm": "diametrul de prindere a ghidonului (mm)",
+ "steerer_mm": "diametrul furcii (pipă)"
+}

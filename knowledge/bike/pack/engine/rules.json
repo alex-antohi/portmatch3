@@ -1,0 +1,1590 @@
+[
+ {
+  "id": "tyre_bsd",
+  "slot": "bsd",
+  "kind": "enum_fit",
+  "basis": "standard",
+  "roles": [
+   "bike_tyre"
+  ],
+  "host": "h.bsd",
+  "prod": "sp.bsd",
+  "enum": [
+   "203",
+   "254",
+   "305",
+   "349",
+   "355",
+   "406",
+   "451",
+   "507",
+   "540",
+   "559",
+   "571",
+   "584",
+   "590",
+   "597",
+   "622",
+   "630",
+   "635"
+  ],
+  "labels": "bsd",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "quote": "the inner diameter of the tire must match the diameter of the rim shoulder.",
+   "text": "v1 rule etrto (enum_fit num, standard) and auto make_engine tube_etrto: the ISO 5775 / ETRTO bead seat diameter of the tyre equals the rim one; the inch size is never read"
+  },
+  "msgs": {
+   "missing_prod": "Nu știm: pagina nu scrie diametrul ETRTO (ex. 47-622 sau 700x35C); din mărimea în inch nu se poate afla (26\" și 28\" au câte mai multe diametre).",
+   "missing_host": "Nu știm: spune diametrul ETRTO al jantei (al doilea număr scris pe anvelopă, ex. 622 din 47-622).",
+   "out_of_enum": "Nu știm: pagina scrie un diametru pe care nu îl știm compara.",
+   "fits": "Se potrivește: anvelopa are diametrul ETRTO {prod} mm, ca janta ta.",
+   "block": "Nu se potrivește: anvelopa are diametrul ETRTO {prod} mm, iar janta ta {host} mm; nu se așază pe jantă."
+  },
+  "evidence_id": "schwalbe_match",
+  "evidence_ids": [
+   "schwalbe_match",
+   "park_bsd_mix",
+   "sheldon_bsd",
+   "schwalbe_etrto",
+   "schwalbe_700c",
+   "park_700c",
+   "schwalbe_28",
+   "park_26_several"
+  ],
+  "evidence_url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+  "evidence_quote": "the inner diameter of the tire must match the diameter of the rim shoulder."
+ },
+ {
+  "id": "tube_bsd",
+  "slot": "bsd",
+  "kind": "enum_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_tube"
+  ],
+  "host": "h.bsd",
+  "prod": "sp.bsd",
+  "enum": [
+   "203",
+   "254",
+   "305",
+   "349",
+   "355",
+   "406",
+   "451",
+   "507",
+   "540",
+   "559",
+   "571",
+   "584",
+   "590",
+   "597",
+   "622",
+   "630",
+   "635"
+  ],
+  "labels": "bsd",
+  "msgs": {
+   "missing_prod": "Nu știm: pagina nu scrie diametrul ETRTO (ex. 47-622 sau 700x35C); din mărimea în inch nu se poate afla (26\" și 28\" au câte mai multe diametre).",
+   "missing_host": "Nu știm: spune diametrul ETRTO al jantei (al doilea număr scris pe anvelopă, ex. 622 din 47-622).",
+   "out_of_enum": "Nu știm: pagina scrie un diametru pe care nu îl știm compara.",
+   "fits": "Se potrivește: camera este pentru diametrul ETRTO {prod} mm, ca janta ta.",
+   "block": "Atenție: camera este pentru diametrul ETRTO {prod} mm, iar janta ta are {host} mm; camera trebuie să aibă diametrul anvelopei."
+  },
+  "note": "a tube stretches (Park Tool: a 630 tube fits a 622 tyre): another BSD is a warning, never a block",
+  "evidence_id": "park_tube_match",
+  "evidence_ids": [
+   "park_tube_match",
+   "park_700c",
+   "schwalbe_28",
+   "park_26_several",
+   "schwalbe_tube_range"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+  "evidence_quote": "The tube should match the tire size diameter closely."
+ },
+ {
+  "id": "tube_width",
+  "slot": "tube_width",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_tube"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.tube_width_mm",
+    "empty": true
+   }
+  },
+  "x": "h.tyre_width_mm",
+  "range": {
+   "min": "sp.tube_width_mm.lo",
+   "max": "sp.tube_width_mm.hi"
+  },
+  "unit": "mm",
+  "quote": "sp.tube_width_mm.q",
+  "msgs": {
+   "ok": "Se potrivește: anvelopa ta de {x} mm intră în plaja camerei ({range}).",
+   "below": "Atenție: anvelopa ta are {x} mm, sub plaja camerei ({range}); camera va fi prea largă.",
+   "above": "Atenție: anvelopa ta are {x} mm, peste plaja camerei ({range}); camera se subțiază și se poate sparge.",
+   "missing_host": "Nu știm: camera este pentru anvelope de {range}; spune lățimea anvelopei tale (primul număr din 47-622)."
+  },
+  "evidence_id": "park_tube_narrow",
+  "evidence_ids": [
+   "park_tube_narrow",
+   "schwalbe_tube_range"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+  "evidence_quote": "If the inner tube is too narrow for the tire width"
+ },
+ {
+  "id": "tube_valve",
+  "slot": "valve",
+  "kind": "table",
+  "basis": "physical",
+  "roles": [
+   "bike_tube"
+  ],
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "The wheel rim valve hole should match the valve of the tube.",
+   "text": "v1 rule valve (table; physical block, practice warn; port note only): a Schrader stem (8 mm) does not pass a Presta hole; a Presta stem in a Schrader hole needs a grommet"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "h.rim_valve",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: camera are valvă {sp.valve|lab:valve}; spune ce gaură de valvă are janta ta (Presta îngustă sau auto / Schrader largă)."
+   },
+   {
+    "when": {
+     "p": "sp.valve",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie tipul valvei (Presta / FV, auto / AV, Dunlop / DV)."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.valve",
+         "eq": "presta"
+        },
+        {
+         "p": "h.rim_valve",
+         "eq": "presta"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.valve",
+         "eq": "schrader"
+        },
+        {
+         "p": "h.rim_valve",
+         "eq": "schrader"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: camera are valvă {sp.valve|lab:valve}, pentru gaura jantei tale."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.valve",
+       "eq": "schrader"
+      },
+      {
+       "p": "h.rim_valve",
+       "eq": "presta"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: valva auto (Schrader, 8 mm) nu intră în gaura de Presta (6 mm) a jantei tale."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.valve",
+       "eq": "presta"
+      },
+      {
+       "p": "h.rim_valve",
+       "eq": "schrader"
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: valva Presta e mai subțire decât gaura de valvă auto a jantei; pune un inel adaptor, altfel valva se poate rupe."
+   },
+   {
+    "when": true,
+    "lvl": "unknown",
+    "msg": "Nu știm: camera are valvă {sp.valve|lab:valve}; sursele citite nu spun ce gaură de jantă îi trebuie; verifică."
+   }
+  ],
+  "note": "Dunlop vs the rim hole stays unknown (no source read gives the Dunlop hole); an empty page value is unknown, never a skip",
+  "evidence_id": "park_valve_hole",
+  "evidence_ids": [
+   "park_valve_hole",
+   "park_presta_6",
+   "schwalbe_sv_narrow",
+   "schwalbe_sv_tear"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+  "evidence_quote": "The wheel rim valve hole should match the valve of the tube."
+ },
+ {
+  "id": "chain_speed",
+  "slot": "chain",
+  "kind": "table",
+  "basis": "physical",
+  "roles": [
+   "bike_chain"
+  ],
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "quote": "When selecting a chain, the first consideration is the number of rear sprockets.",
+   "text": "v1 rule speeds (enum_fit num, tol 0, standard): the chain follows the number of rear cogs; a chain for fewer speeds is too wide for the cog spacing of more speeds"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "h.speeds",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: lanțul este pentru {sp.speeds|lab:speeds}; spune câte viteze are caseta (pinioanele) din spate."
+   },
+   {
+    "when": {
+     "p": "sp.speeds",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie clar pentru câte viteze este lanțul; verifică pe pagina produsului."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.speeds",
+       "eq": "12"
+      },
+      {
+       "p": "h.speeds",
+       "eq": "12"
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: la 12 viteze lanțul trebuie să fie din același sistem cu caseta (Shimano, SRAM Eagle, SRAM Flattop sau T-Type); verifică lista producătorului."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: lanțul este pentru {sp.speeds|lab:speeds}, ca transmisia ta."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: lanțul este pentru {sp.speeds|lab:speeds}, mai lat decât cere caseta ta de {h.speeds|lab:speeds}; nu intră corect între pinioane."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: lanțul este pentru {sp.speeds|lab:speeds}, mai îngust decât cel făcut pentru caseta ta de {h.speeds|lab:speeds}; producătorii recomandă lanțul cu același număr de viteze."
+   },
+   {
+    "when": true,
+    "lvl": "unknown",
+    "msg": "Nu știm: lanțul este pentru {sp.speeds|lab:speeds}, iar transmisia ta {h.speeds|lab:speeds}; sursele nu spun clar că se potrivesc."
+   }
+  ],
+  "note": "6, 7 and 8 speeds are one class (Park Tool: 7 mm for all three); 12 vs 12 is unknown (Flattop, T-Type, Eagle, Shimano)",
+  "evidence_id": "park_chain_cogs",
+  "evidence_ids": [
+   "park_chain_cogs",
+   "sheldon_k10_thin",
+   "park_chain_narrower",
+   "park_flattop"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+  "evidence_quote": "When selecting a chain, the first consideration is the number of rear sprockets."
+ },
+ {
+  "id": "freehub",
+  "slot": "freehub",
+  "kind": "table",
+  "basis": "standard",
+  "roles": [
+   "bike_cassette"
+  ],
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline",
+   "quote": "only compatible with Shimano produced SLX, XT, and XTR/Micro Spline specific cassettes",
+   "text": "v1 rule freehub (enum_fit, standard): the cassette fits the freehub body standard it names; XD on XDR and HG 8-10 on the long road body only with a spacer"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "h.freehub",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: caseta este pentru corpul {sp.freehub|lab:freehub}; spune ce corp liber (freehub) are roata ta."
+   },
+   {
+    "when": {
+     "p": "sp.freehub",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie pentru ce corp liber (HG, Micro Spline, XD, XDR) este caseta; codul modelului este doar un indiciu."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.freehub",
+         "eq": "microspline"
+        },
+        {
+         "p": "h.freehub",
+         "eq": "microspline"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.freehub",
+         "eq": "xd"
+        },
+        {
+         "p": "h.freehub",
+         "eq": "xd"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.freehub",
+         "eq": "xdr"
+        },
+        {
+         "p": "h.freehub",
+         "eq": "xdr"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: caseta este pentru corpul {sp.freehub|lab:freehub}, ca roata ta."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.freehub",
+       "eq": "hg"
+      },
+      {
+       "p": "h.freehub",
+       "eq": "hg"
+      },
+      {
+       "p": "sp.speeds",
+       "in": [
+        "c678",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: caseta HG de {sp.speeds|lab:speeds} intră pe corpul HG al roții tale."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.freehub",
+       "eq": "xd"
+      },
+      {
+       "p": "h.freehub",
+       "eq": "xdr"
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: o casetă XD se montează pe corpul XDR doar cu distanțierul de 1,85 mm în spatele ei."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.freehub",
+       "eq": "hg"
+      },
+      {
+       "p": "h.freehub",
+       "eq": "hg_road11"
+      },
+      {
+       "p": "sp.speeds",
+       "in": [
+        "c678",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: o casetă HG de {sp.speeds|lab:speeds} se montează pe corpul lung HG de 11 viteze șosea doar cu distanțier."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.freehub",
+       "eq": "hg"
+      },
+      {
+       "p": "h.freehub",
+       "in": [
+        "hg",
+        "hg_road11"
+       ]
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: caseta HG nu scrie clar câte viteze are; casetele de 11-12 viteze șosea cer corpul lung, iar cele de 8-10 viteze un distanțier pe el; verifică."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.freehub",
+         "eq": "microspline"
+        },
+        {
+         "p": "h.freehub",
+         "ne": "microspline"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "h.freehub",
+         "eq": "microspline"
+        },
+        {
+         "p": "sp.freehub",
+         "in": [
+          "hg",
+          "xd",
+          "xdr"
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.freehub",
+         "in": [
+          "xd",
+          "xdr"
+         ]
+        },
+        {
+         "p": "h.freehub",
+         "in": [
+          "hg",
+          "hg_road11"
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.freehub",
+         "eq": "hg"
+        },
+        {
+         "p": "h.freehub",
+         "in": [
+          "xd",
+          "xdr"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: caseta este pentru corpul {sp.freehub|lab:freehub}, iar roata ta are corpul {h.freehub|lab:freehub}; canelurile sunt diferite."
+   },
+   {
+    "when": true,
+    "lvl": "unknown",
+    "msg": "Nu știm: caseta este pentru corpul {sp.freehub|lab:freehub}, iar roata ta are {h.freehub|lab:freehub}; sursele nu spun clar; verifică."
+   }
+  ],
+  "note": "only a body the page names; HG with no speed count or 11-12 speeds stays unknown (short or long body)",
+  "evidence_id": "enve_ms_only",
+  "evidence_ids": [
+   "enve_ms_only",
+   "enve_xd",
+   "enve_hg",
+   "sram_xdr_longer",
+   "sram_xd_spacer",
+   "sram_xd_10t",
+   "white_hg_spacer",
+   "white_ms"
+  ],
+  "evidence_url": "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline",
+  "evidence_quote": "only compatible with Shimano produced SLX, XT, and XTR/Micro Spline specific cassettes"
+ },
+ {
+  "id": "rotor_mount",
+  "slot": "rotor_mount",
+  "kind": "table",
+  "basis": "physical",
+  "roles": [
+   "bike_brake_rotor"
+  ],
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "quote": "it is not possible to adapt a center lock to 6-bolt.",
+   "text": "v1 rule rotor_mount (enum_fit, standard, block both ways): a Center Lock rotor never goes on a 6-bolt hub; a 6-bolt rotor goes on a Center Lock hub with an adapter (warn, not block)"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "h.rotor_mount",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: discul are prinderea {sp.rotor_mount|lab:rotor_mount}; spune ce prindere are butucul tău (6 șuruburi sau Center Lock)."
+   },
+   {
+    "when": {
+     "p": "sp.rotor_mount",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie prinderea discului (6 șuruburi sau Center Lock)."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.rotor_mount",
+         "eq": "six_bolt"
+        },
+        {
+         "p": "h.rotor_mount",
+         "eq": "six_bolt"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.rotor_mount",
+         "eq": "centerlock"
+        },
+        {
+         "p": "h.rotor_mount",
+         "eq": "centerlock"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: discul are prindere {sp.rotor_mount|lab:rotor_mount}, ca butucul tău."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.rotor_mount",
+       "eq": "centerlock"
+      },
+      {
+       "p": "h.rotor_mount",
+       "eq": "six_bolt"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: un disc Center Lock nu se poate monta pe un butuc cu 6 șuruburi (nu există adaptor în acest sens)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.rotor_mount",
+       "eq": "six_bolt"
+      },
+      {
+       "p": "h.rotor_mount",
+       "eq": "centerlock"
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: un disc cu 6 șuruburi se montează pe butucul Center Lock doar cu un adaptor."
+   }
+  ],
+  "evidence_id": "park_rotor_cl",
+  "evidence_ids": [
+   "park_rotor_cl",
+   "sram_rotor_two",
+   "park_rotor_interface",
+   "park_rotor_adapter"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+  "evidence_quote": "it is not possible to adapt a center lock to 6-bolt."
+ },
+ {
+  "id": "rotor_size",
+  "slot": "rotor_size",
+  "kind": "enum_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_brake_rotor"
+  ],
+  "mode": "num",
+  "applies": {
+   "not": {
+    "p": "sp.rotor_mm",
+    "empty": true
+   }
+  },
+  "host": "h.rotor_mm",
+  "prod": "sp.rotor_mm",
+  "msgs": {
+   "fits": "Se potrivește: discul are {prod} mm, ca discul pe care îl ai acum.",
+   "block": "Atenție: discul are {prod} mm, iar tu ai acum {host} mm; altă mărime cere alt adaptor de etrier (și o furcă sau un cadru care o permit)."
+  },
+  "note": "no missing_host message: a buyer who gives no rotor size gets no part",
+  "evidence_id": "park_rotor_size",
+  "evidence_ids": [
+   "park_rotor_size",
+   "sram_rotor_adapter"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+  "evidence_quote": "If you are changing rotor sizes, you will likely need to make changes"
+ },
+ {
+  "id": "bb_shell",
+  "slot": "bb_shell",
+  "kind": "enum_fit",
+  "basis": "standard",
+  "roles": [
+   "bike_bottom_bracket"
+  ],
+  "host": "h.bb_shell",
+  "prod": "sp.bb_shell",
+  "enum": [
+   "bsa",
+   "ita",
+   "t47",
+   "pf41",
+   "pf46",
+   "bb30"
+  ],
+  "labels": "bb_shell",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "various thread standards that are not interchangeable",
+   "text": "new: the bottom bracket names the frame shell standard (thread or press-fit bore); another standard does not mount"
+  },
+  "msgs": {
+   "fits": "Se potrivește: monoblocul este pentru carcasa {prod_lab}, ca a cadrului tău.",
+   "block": "Nu se potrivește: monoblocul este pentru carcasa {prod_lab}, iar cadrul tău are {host_lab}.",
+   "missing_prod": "Nu știm: pagina nu scrie standardul carcasei (BSA, ITA, T47, PF41/BB92, PF30, BB30).",
+   "missing_host": "Nu știm: spune ce carcasă de pedalier are cadrul tău (BSA, ITA, T47, BB86/BB92, PF30, BB30)."
+  },
+  "evidence_id": "park_bb_threads",
+  "evidence_ids": [
+   "park_bb_threads",
+   "sheldon_bb_ita",
+   "park_bb_pf41",
+   "park_bb_pf46"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+  "evidence_quote": "various thread standards that are not interchangeable"
+ },
+ {
+  "id": "bb_width",
+  "slot": "bb_width",
+  "kind": "enum_fit",
+  "basis": "standard",
+  "roles": [
+   "bike_bottom_bracket"
+  ],
+  "host": "h.bb_width",
+  "prod": "sp.bb_width",
+  "enum": [
+   "68",
+   "73",
+   "83",
+   "86.5",
+   "89.5",
+   "92"
+  ],
+  "labels": "bb_width",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "refer to the nominal width of the shell in millimeters",
+   "text": "new: the shell width (68, 73, 86.5, 89.5, 92 mm) is part of the standard; «68/73» is a list"
+  },
+  "msgs": {
+   "fits": "Se potrivește: monoblocul este pentru carcasa de {prod_lab}, ca a ta.",
+   "block": "Nu se potrivește: monoblocul este pentru carcasa de {prod_lab}, iar a ta are {host_lab}.",
+   "missing_prod": "Nu știm: pagina nu scrie lățimea carcasei (ex. 68/73 mm).",
+   "missing_host": "Nu știm: spune lățimea carcasei de pedalier a cadrului tău (ex. 68 sau 73 mm)."
+  },
+  "evidence_id": "park_bb_width",
+  "evidence_ids": [
+   "park_bb_width",
+   "sheldon_bb_width"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+  "evidence_quote": "refer to the nominal width of the shell in millimeters"
+ },
+ {
+  "id": "bb_spindle",
+  "slot": "spindle",
+  "kind": "table",
+  "basis": "standard",
+  "roles": [
+   "bike_bottom_bracket",
+   "bike_crankset"
+  ],
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "Bearing adapters are made to fit different crank spindle diameters",
+   "text": "new: the bottom bracket bearings and the crank spindle have one diameter (24 mm, 30 mm, DUB 28.99 mm, GXP)"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "h.spindle",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: piesa este pentru axul {sp.spindle|lab:spindle}; spune ce ax are angrenajul (pedalierul) tău."
+   },
+   {
+    "when": {
+     "p": "sp.spindle",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie axul (24 mm Hollowtech II, 30 mm, DUB, GXP, pătrat)."
+   },
+   {
+    "when": {
+     "p": "sp.spindle",
+     "in": [
+      "square",
+      "octalink",
+      "isis"
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: la axul {sp.spindle|lab:spindle} contează și lungimea axului; verifică lungimea cerută de angrenaj."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.spindle",
+         "eq": "24"
+        },
+        {
+         "p": "h.spindle",
+         "eq": "24"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.spindle",
+         "eq": "30"
+        },
+        {
+         "p": "h.spindle",
+         "eq": "30"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.spindle",
+         "eq": "dub"
+        },
+        {
+         "p": "h.spindle",
+         "eq": "dub"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.spindle",
+         "eq": "gxp"
+        },
+        {
+         "p": "h.spindle",
+         "eq": "gxp"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: axul {sp.spindle|lab:spindle}, ca la tine."
+   },
+   {
+    "when": {
+     "p": "h.spindle",
+     "in": [
+      "24",
+      "30",
+      "dub",
+      "gxp",
+      "square",
+      "octalink",
+      "isis"
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: piesa este pentru axul {sp.spindle|lab:spindle}, iar tu ai {h.spindle|lab:spindle}."
+   },
+   {
+    "when": true,
+    "lvl": "unknown",
+    "msg": "Nu știm: piesa este pentru axul {sp.spindle|lab:spindle}; verifică."
+   }
+  ],
+  "note": "a square taper, Octalink or ISIS spindle also needs the right axle length: unknown",
+  "evidence_id": "park_bb_spindle",
+  "evidence_ids": [
+   "park_bb_spindle",
+   "sheldon_bb_spindle"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+  "evidence_quote": "Bearing adapters are made to fit different crank spindle diameters"
+ },
+ {
+  "id": "seatpost_diameter",
+  "slot": "seatpost",
+  "kind": "range_fit",
+  "basis": "physical",
+  "roles": [
+   "bike_seatpost"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.seatpost_mm",
+    "empty": true
+   }
+  },
+  "x": "h.seat_tube_mm",
+  "range": {
+   "min": "sp.seatpost_mm"
+  },
+  "unit": "mm",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+   "quote": "If the post is too large, it will not fit",
+   "text": "new: a seatpost larger than the seat tube does not go in; posts differ by tenths of a millimetre"
+  },
+  "msgs": {
+   "ok": "Se potrivește: tija de {sp.seatpost_mm|fmt} mm intră în țeava de șa a cadrului tău ({x} mm).",
+   "below": "Nu se potrivește: tija are {sp.seatpost_mm|fmt} mm, iar țeava de șa a cadrului tău are {x} mm; nu intră.",
+   "missing_host": "Nu știm: tija are {sp.seatpost_mm|fmt} mm; spune diametrul tijei de șa pe care o ai (scris pe ea, ex. 27,2 mm)."
+  },
+  "evidence_id": "park_post_large",
+  "evidence_ids": [
+   "park_post_large",
+   "sheldon_post_ream"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+  "evidence_quote": "If the post is too large, it will not fit"
+ },
+ {
+  "id": "seatpost_small",
+  "slot": "seatpost_small",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_seatpost"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.seatpost_mm",
+    "empty": true
+   }
+  },
+  "x": "h.seat_tube_mm",
+  "range": {
+   "max": "sp.seatpost_mm"
+  },
+  "unit": "mm",
+  "msgs": {
+   "ok": "Se potrivește: tija are diametrul țevii de șa.",
+   "above": "Atenție: tija are doar {sp.seatpost_mm|fmt} mm, iar țeava de șa are {x} mm; se fixează doar cu un adaptor (shim)."
+  },
+  "evidence_id": "park_post_small",
+  "evidence_ids": [
+   "park_post_small",
+   "park_post_shim"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+  "evidence_quote": "If the post is too small, it cannot be properly secured in the bike."
+ },
+ {
+  "id": "handlebar_clamp",
+  "slot": "bar_clamp",
+  "kind": "range_fit",
+  "basis": "physical",
+  "roles": [
+   "bike_handlebar"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.bar_clamp_mm",
+    "empty": true
+   }
+  },
+  "x": "h.bar_clamp_mm",
+  "range": {
+   "min": "sp.bar_clamp_mm"
+  },
+  "unit": "mm",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+   "quote": "the bar diameter and the stem clamp diameter are the same",
+   "text": "new: the bar diameter at the clamp and the stem clamp are the same; a thicker bar does not enter the stem"
+  },
+  "msgs": {
+   "ok": "Se potrivește: ghidonul de {sp.bar_clamp_mm|fmt} mm intră în pipa ta ({x} mm).",
+   "below": "Nu se potrivește: ghidonul are {sp.bar_clamp_mm|fmt} mm la prindere, iar pipa ta strânge {x} mm; nu intră.",
+   "missing_host": "Nu știm: ghidonul are {sp.bar_clamp_mm|fmt} mm la prindere; spune diametrul de prindere al pipei tale (ex. 31,8 mm)."
+  },
+  "evidence_id": "park_bar_same",
+  "evidence_ids": [
+   "park_bar_same",
+   "sheldon_bar_ita"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+  "evidence_quote": "the bar diameter and the stem clamp diameter are the same"
+ },
+ {
+  "id": "handlebar_small",
+  "slot": "bar_clamp_small",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_handlebar"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.bar_clamp_mm",
+    "empty": true
+   }
+  },
+  "x": "h.bar_clamp_mm",
+  "range": {
+   "max": "sp.bar_clamp_mm"
+  },
+  "unit": "mm",
+  "msgs": {
+   "ok": "Se potrivește: ghidonul are diametrul pipei.",
+   "above": "Atenție: ghidonul are doar {sp.bar_clamp_mm|fmt} mm, iar pipa ta {x} mm; se fixează doar cu un adaptor (shim)."
+  },
+  "evidence_id": "park_bar_shim",
+  "evidence_ids": [
+   "park_bar_shim"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+  "evidence_quote": "shims available to make a smaller diameter bar compatible with a larger sized stem"
+ },
+ {
+  "id": "stem_values",
+  "slot": "bar_clamp",
+  "kind": "table",
+  "basis": "physical",
+  "roles": [
+   "bike_stem"
+  ],
+  "mode": "all",
+  "cases": [
+   {
+    "when": {
+     "p": "sp.bar_clamp_mm",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "slot": "bar_clamp",
+    "msg": "Nu știm: pagina nu scrie diametrul de prindere a ghidonului (ex. 31,8 mm)."
+   },
+   {
+    "when": {
+     "p": "sp.steerer_mm",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "slot": "steerer",
+    "msg": "Nu știm: pagina nu scrie diametrul furcii pentru care este pipa (ex. 1 1/8\")."
+   }
+  ],
+  "note": "a stem has two fits: a missing page value is unknown on its own slot, so the other one never makes the stem fit",
+  "evidence_id": "park_bar_same",
+  "evidence_ids": [
+   "park_bar_same",
+   "park_steerer"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+  "evidence_quote": "the bar diameter and the stem clamp diameter are the same"
+ },
+ {
+  "id": "stem_bar_clamp",
+  "slot": "bar_clamp",
+  "kind": "range_fit",
+  "basis": "physical",
+  "roles": [
+   "bike_stem"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.bar_clamp_mm",
+    "empty": true
+   }
+  },
+  "x": "h.bar_clamp_mm",
+  "range": {
+   "max": "sp.bar_clamp_mm"
+  },
+  "unit": "mm",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+   "quote": "the bar diameter and the stem clamp diameter are the same",
+   "text": "new: a stem clamp smaller than the bar does not close on it"
+  },
+  "msgs": {
+   "ok": "Se potrivește: pipa strânge {sp.bar_clamp_mm|fmt} mm, cât are ghidonul tău ({x} mm).",
+   "above": "Nu se potrivește: pipa strânge {sp.bar_clamp_mm|fmt} mm, iar ghidonul tău are {x} mm; nu intră.",
+   "missing_host": "Nu știm: pipa strânge ghidoane de {sp.bar_clamp_mm|fmt} mm; spune diametrul ghidonului tău la prindere (ex. 31,8 mm)."
+  },
+  "evidence_id": "park_bar_same",
+  "evidence_ids": [
+   "park_bar_same",
+   "sheldon_bar_ita"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+  "evidence_quote": "the bar diameter and the stem clamp diameter are the same"
+ },
+ {
+  "id": "stem_bar_small",
+  "slot": "bar_clamp_small",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_stem"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.bar_clamp_mm",
+    "empty": true
+   }
+  },
+  "x": "h.bar_clamp_mm",
+  "range": {
+   "min": "sp.bar_clamp_mm"
+  },
+  "unit": "mm",
+  "msgs": {
+   "ok": "Se potrivește: pipa are diametrul ghidonului.",
+   "below": "Atenție: pipa strânge {sp.bar_clamp_mm|fmt} mm, iar ghidonul tău are doar {x} mm; se fixează doar cu un adaptor (shim)."
+  },
+  "evidence_id": "park_bar_shim",
+  "evidence_ids": [
+   "park_bar_shim"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+  "evidence_quote": "shims available to make a smaller diameter bar compatible with a larger sized stem"
+ },
+ {
+  "id": "stem_steerer",
+  "slot": "steerer",
+  "kind": "range_fit",
+  "basis": "physical",
+  "roles": [
+   "bike_stem"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.steerer_mm",
+    "empty": true
+   }
+  },
+  "x": "h.steerer_mm",
+  "range": {
+   "max": "sp.steerer_mm"
+  },
+  "unit": "mm",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+   "quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”.",
+   "text": "new: the stem inside diameter is the fork steerer outside diameter (1\", 1 1/8\", 1 1/4\", 1.5\"); a thicker steerer does not enter"
+  },
+  "msgs": {
+   "ok": "Se potrivește: pipa este pentru furcă de {sp.steerer_mm|lab:steerer_mm}, cât are furca ta.",
+   "above": "Nu se potrivește: pipa este pentru furcă de {sp.steerer_mm|lab:steerer_mm}, iar furca ta are {h.steerer_mm|lab:steerer_mm}; nu intră.",
+   "missing_host": "Nu știm: pipa este pentru furcă de {sp.steerer_mm|lab:steerer_mm}; spune diametrul tijei furcii tale (de obicei 1 1/8\")."
+  },
+  "evidence_id": "park_steerer",
+  "evidence_ids": [
+   "park_steerer",
+   "sheldon_stem_id"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+  "evidence_quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”."
+ },
+ {
+  "id": "stem_steerer_big",
+  "slot": "steerer_small",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_stem"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.steerer_mm",
+    "empty": true
+   }
+  },
+  "x": "h.steerer_mm",
+  "range": {
+   "min": "sp.steerer_mm"
+  },
+  "unit": "mm",
+  "msgs": {
+   "ok": "Se potrivește: pipa are diametrul furcii.",
+   "below": "Atenție: pipa este pentru furcă de {sp.steerer_mm|lab:steerer_mm}, iar furca ta are doar {h.steerer_mm|lab:steerer_mm}; se fixează doar cu un adaptor (shim)."
+  },
+  "evidence_id": "park_steerer",
+  "evidence_ids": [
+   "park_steerer"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+  "evidence_quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”."
+ }
+]

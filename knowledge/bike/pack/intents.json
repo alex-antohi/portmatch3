@@ -1,0 +1,163 @@
+[
+ {
+  "id": "bike.tube_tyre",
+  "goal_ro": "Cameră sau anvelopă pentru janta ta (diametru ETRTO, lățime, valvă)",
+  "phrases_ro": [
+   "camera bicicleta",
+   "camera 28",
+   "anvelopa 700x35c",
+   "valva presta",
+   "anvelopa 47-622"
+  ],
+  "slots": [
+   {
+    "role": "tube",
+    "node_ids": [
+     "bike.bike_tube"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "tyre",
+    "node_ids": [
+     "bike.bike_tyre"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bike.drivetrain",
+  "goal_ro": "Lanț și casetă pentru transmisia ta (viteze, corp liber)",
+  "phrases_ro": [
+   "lant 11 viteze",
+   "caseta 12 viteze",
+   "pinioane spate",
+   "caseta micro spline",
+   "lant 6/7/8"
+  ],
+  "slots": [
+   {
+    "role": "chain",
+    "node_ids": [
+     "bike.bike_chain"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "cassette",
+    "node_ids": [
+     "bike.bike_cassette"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bike.brakes",
+  "goal_ro": "Disc de frână pentru butucul tău (6 șuruburi sau Center Lock, diametru)",
+  "phrases_ro": [
+   "disc frana 160",
+   "disc center lock",
+   "rotor 6 suruburi",
+   "placute frana"
+  ],
+  "slots": [
+   {
+    "role": "rotor",
+    "node_ids": [
+     "bike.bike_brake_rotor"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "pads",
+    "node_ids": [
+     "bike.bike_brake_pad"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bike.bottom_bracket",
+  "goal_ro": "Monobloc și angrenaj pentru cadrul tău (carcasă, lățime, ax)",
+  "phrases_ro": [
+   "monobloc bsa",
+   "monobloc hollowtech",
+   "pedalier dub",
+   "butuc pedalier bb92"
+  ],
+  "slots": [
+   {
+    "role": "bb",
+    "node_ids": [
+     "bike.bike_bottom_bracket"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "crank",
+    "node_ids": [
+     "bike.bike_crankset"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bike.cockpit",
+  "goal_ro": "Tijă de șa, ghidon și pipă pe diametrele bicicletei tale",
+  "phrases_ro": [
+   "tija sa 27.2",
+   "tija sa 31.6",
+   "ghidon 31.8",
+   "pipa 1 1/8"
+  ],
+  "slots": [
+   {
+    "role": "seatpost",
+    "node_ids": [
+     "bike.bike_seatpost"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "bar",
+    "node_ids": [
+     "bike.bike_handlebar"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "stem",
+    "node_ids": [
+     "bike.bike_stem"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

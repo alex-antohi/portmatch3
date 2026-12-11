@@ -1,0 +1,18 @@
+{
+ "component": [
+  "bike.bike_tyre",
+  "bike.bike_tube",
+  "bike.bike_cassette",
+  "bike.bike_freewheel",
+  "bike.bike_brake_rotor",
+  "bike.bike_bottom_bracket",
+  "bike.bike_crankset",
+  "bike.bike_seatpost",
+  "bike.bike_handlebar",
+  "bike.bike_stem"
+ ],
+ "consumable": [
+  "bike.bike_chain",
+  "bike.bike_brake_pad"
+ ]
+}

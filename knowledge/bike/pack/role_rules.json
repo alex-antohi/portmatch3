@@ -1,0 +1,107 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "^anvelope(?:\\s+(?:de\\s+)?biciclet\\w*)?$",
+   "role": "bike_tyre"
+  },
+  {
+   "re": "^camere(?:\\s+(?:de\\s+)?biciclet\\w*)?$",
+   "role": "bike_tube"
+  },
+  {
+   "re": "^casete(?:\\s+pinioane)?$",
+   "role": "bike_cassette"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?camer\\w*\\b",
+   "role": "bike_tube",
+   "unless": "\\b(?:video|foto|web|supraveghere|actiune|frigorific\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+  },
+  {
+   "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?(?:anvelop\\w*|cauciuc\\w*)\\b",
+   "role": "bike_tyre",
+   "unless": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+  },
+  {
+   "re": "^(?:placut\\w*|saboti?)\\b|\\bplacut\\w*\\s+(?:de\\s+)?fran\\w*",
+   "role": "bike_brake_pad",
+   "unless": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+  },
+  {
+   "re": "^(?:disc\\w*|rotor\\w*)\\s+(?:de\\s+)?fran\\w*|\\brotor\\w*\\b.*\\b(?:center\\s?lock|centerlock|6\\s?-?\\s?bolt|6\\s+surub\\w*)\\b",
+   "role": "bike_brake_rotor",
+   "unless": "\\b(?:adaptor\\w*|etrier\\w*|placut\\w*|set\\s+fran\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+  },
+  {
+   "re": "\\bpinion\\w*\\s+filetat\\w*|\\bfreewheel\\b|^libera\\b",
+   "role": "bike_freewheel"
+  },
+  {
+   "re": "^(?:caset\\w*|pinioane)\\b",
+   "role": "bike_cassette",
+   "unless": "\\b(?:scul\\w*|extractor\\w*|cheie|bici|lant\\w*\\s+de\\s+tinere|organizator)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+  },
+  {
+   "re": "^lant\\w*\\b",
+   "role": "bike_chain",
+   "unless": "\\b(?:antifurt|lacat\\w*|ulei|lubrifiant\\w*|ceara|curat\\w*|cleste|scul\\w*|verificator\\w*|dispozitiv\\w*|missing\\s+link|quick\\s?link|drujb\\w*|fierastra\\w*|zapada|anti\\s?derapant\\w*|bijuteri\\w*|colier\\w*|chei\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+  },
+  {
+   "re": "\\bmonobloc\\w*|\\bbottom\\s?bracket\\b|\\bbb[\\s-]?(?:mt|un|r|rs|es|ms)\\d{2,3}\\b|^butuc\\s+pedalier\\b",
+   "role": "bike_bottom_bracket",
+   "unless": "\\b(?:scul\\w*|cheie|extractor\\w*|presa|adaptor\\w*)\\b"
+  },
+  {
+   "re": "^(?:angrenaj\\w*|pedalier\\w*)\\b|\\bfc[\\s-]?(?:m|r|mt|rs|a|t|u)\\d{3,4}\\b",
+   "role": "bike_crankset",
+   "unless": "\\b(?:scul\\w*|cheie|extractor\\w*|capac\\w*|surub\\w*|foaie|foi)\\b"
+  },
+  {
+   "re": "^tij\\w*\\s+(?:de\\s+)?s(?:a|ei)\\b|^tij\\w*\\s+telescopic\\w*|\\bseat\\s?post\\b",
+   "role": "bike_seatpost",
+   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|surub\\w*|capac\\w*)\\b"
+  },
+  {
+   "re": "^ghidon\\w*\\b",
+   "role": "bike_handlebar",
+   "unless": "\\b(?:mansoan\\w*|banda|ghidolin\\w*|suport\\w*|geant\\w*|cos\\b|oglind\\w*|sonerie|claxon|pipa|prelungitor\\w*|coarne|manet\\w*|capac\\w*|dopuri|husa|telefon)\\b"
+  },
+  {
+   "re": "^pip\\w*\\s+(?:de\\s+)?(?:ghidon|bicicl\\w*|mtb|sosea)\\b|^pipa\\b(?=.*\\b(?:ghidon|31[.,]8|25[.,]4|1\\s?1\\s?/\\s?8)\\b)",
+   "role": "bike_stem",
+   "unless": "\\b(?:fum\\w*|tutun|shim|distantier\\w*|capac\\w*)\\b"
+  }
+ ],
+ "veto": [
+  {
+   "role": "bike_tube",
+   "re": "^(?:anvelop\\w*|cauciuc\\w*)",
+   "to": "bike_tyre"
+  },
+  {
+   "role": "bike_tyre",
+   "re": "^camer\\w*",
+   "to": "bike_tube"
+  },
+  {
+   "role": "bike_cassette",
+   "re": "\\bpinion\\w*\\s+filetat\\w*|\\bfreewheel\\b",
+   "to": "bike_freewheel"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "bike_tyre",
+   "re": "\\bcamer\\w*\\b",
+   "what": "a tyre sold with a tube: the BSD decides both; check the valve on the page"
+  },
+  {
+   "role": "bike_bottom_bracket",
+   "re": "\\b(?:bsa|ita|t47)\\b.*\\b(?:pf\\s?30|bb\\s?30|bb\\s?9[02]|bb\\s?86)\\b",
+   "what": "a page with a thread and a press-fit name: an adapter? the shell stays unknown"
+  }
+ ]
+}

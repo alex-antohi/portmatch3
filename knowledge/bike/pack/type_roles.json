@@ -1,0 +1,14 @@
+{
+ "bike_tyre": "bike_tyre",
+ "bike_tube": "bike_tube",
+ "bike_chain": "bike_chain",
+ "bike_cassette": "bike_cassette",
+ "bike_freewheel": "bike_freewheel",
+ "bike_brake_rotor": "bike_brake_rotor",
+ "bike_brake_pad": "bike_brake_pad",
+ "bike_bottom_bracket": "bike_bottom_bracket",
+ "bike_crankset": "bike_crankset",
+ "bike_seatpost": "bike_seatpost",
+ "bike_handlebar": "bike_handlebar",
+ "bike_stem": "bike_stem"
+}

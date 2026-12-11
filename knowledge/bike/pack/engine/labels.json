@@ -1,0 +1,80 @@
+{
+ "bsd": {
+  "203": "203 mm",
+  "254": "254 mm",
+  "305": "305 mm",
+  "349": "349 mm",
+  "355": "355 mm",
+  "406": "406 mm",
+  "451": "451 mm",
+  "507": "507 mm",
+  "540": "540 mm",
+  "559": "559 mm",
+  "571": "571 mm",
+  "584": "584 mm",
+  "590": "590 mm",
+  "597": "597 mm",
+  "622": "622 mm",
+  "630": "630 mm",
+  "635": "635 mm"
+ },
+ "rim_valve": {
+  "presta": "gaură îngustă pentru Presta (FV / SV, cca 6,5 mm)",
+  "schrader": "gaură largă pentru valvă auto (Schrader / AV, cca 8,5 mm)"
+ },
+ "valve": {
+  "presta": "Presta (FV / SV)",
+  "schrader": "auto (Schrader / AV)",
+  "dunlop": "Dunlop (DV)"
+ },
+ "speeds": {
+  "c678": "6, 7 sau 8 viteze",
+  "9": "9 viteze",
+  "10": "10 viteze",
+  "11": "11 viteze",
+  "12": "12 viteze",
+  "flattop": "SRAM Flattop (12 viteze)",
+  "t_type": "SRAM T-Type (12 viteze)"
+ },
+ "freehub": {
+  "hg": "Shimano / SRAM HG (8-10 viteze, 11 viteze MTB)",
+  "hg_road11": "HG lung, 11-12 viteze șosea",
+  "microspline": "Shimano Micro Spline",
+  "xd": "SRAM XD",
+  "xdr": "SRAM XDR"
+ },
+ "rotor_mount": {
+  "six_bolt": "6 șuruburi",
+  "centerlock": "Center Lock"
+ },
+ "bb_shell": {
+  "bsa": "BSA (filet englezesc)",
+  "ita": "ITA (filet italian)",
+  "t47": "T47",
+  "pf41": "Press Fit 41 (BB86, BB89.5, BB92)",
+  "pf46": "Press Fit 46 (PF30, BB386EVO)",
+  "bb30": "BB30 (42 mm)"
+ },
+ "bb_width": {
+  "68": "68 mm",
+  "73": "73 mm",
+  "83": "83 mm",
+  "86.5": "86,5 mm",
+  "89.5": "89,5 mm",
+  "92": "92 mm"
+ },
+ "spindle": {
+  "24": "24 mm (Hollowtech II)",
+  "30": "30 mm",
+  "dub": "SRAM DUB (28,99 mm)",
+  "gxp": "SRAM GXP",
+  "square": "pătrat (square taper)",
+  "octalink": "Octalink",
+  "isis": "ISIS"
+ },
+ "steerer_mm": {
+  "28.6": "1 1/8\" (28,6 mm)",
+  "31.8": "1 1/4\" (31,8 mm)",
+  "38.1": "1,5\" (38,1 mm)"
+ }
+}

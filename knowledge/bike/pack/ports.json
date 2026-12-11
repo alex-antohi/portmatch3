@@ -1,0 +1,192 @@
+[
+ {
+  "key": "bsd",
+  "kind": "enum",
+  "unit": "mm",
+  "label_ro": "diametrul ETRTO al jantei tale (al doilea număr de pe anvelopă, ex. 622)",
+  "label_product_ro": "diametrul ETRTO (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_tyre": "offer",
+   "bike.bike_tube": "offer"
+  }
+ },
+ {
+  "key": "tyre_width_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea anvelopei tale (primul număr ETRTO, mm)",
+  "label_product_ro": "lățimea anvelopei (mm)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "bike.bike_tyre": "offer"
+  }
+ },
+ {
+  "key": "tube_width_mm",
+  "kind": "range",
+  "unit": "mm",
+  "label_ro": "lățimile de anvelopă pentru care e camera (mm)",
+  "label_product_ro": "plaja de lățimi a camerei (mm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "bike.bike_tube": "offer"
+  }
+ },
+ {
+  "key": "valve",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul valvei camerei (Presta, auto, Dunlop)",
+  "label_product_ro": "tipul valvei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_tube": "offer"
+  }
+ },
+ {
+  "key": "rim_valve",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "gaura de valvă a jantei tale (Presta sau auto)",
+  "label_product_ro": "gaura de valvă a jantei",
+  "side": "buyer",
+  "fit_mode": "eq"
+ },
+ {
+  "key": "speeds",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "câte viteze are caseta ta din spate",
+  "label_product_ro": "numărul de viteze",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_chain": "offer",
+   "bike.bike_cassette": "offer"
+  }
+ },
+ {
+  "key": "freehub",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "corpul liber (freehub) al roții tale (HG, Micro Spline, XD, XDR)",
+  "label_product_ro": "corpul liber al casetei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_cassette": "offer"
+  }
+ },
+ {
+  "key": "rotor_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prinderea discului pe butucul tău (6 șuruburi sau Center Lock)",
+  "label_product_ro": "prinderea discului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_brake_rotor": "offer"
+  }
+ },
+ {
+  "key": "rotor_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul discului de frână pe care îl ai (mm)",
+  "label_product_ro": "diametrul discului (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_brake_rotor": "offer"
+  }
+ },
+ {
+  "key": "bb_shell",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "carcasa de pedalier a cadrului tău (BSA, ITA, T47, Press Fit, BB30)",
+  "label_product_ro": "standardul carcasei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_bottom_bracket": "offer"
+  }
+ },
+ {
+  "key": "bb_width",
+  "kind": "enum",
+  "unit": "mm",
+  "label_ro": "lățimea carcasei de pedalier a cadrului tău (mm)",
+  "label_product_ro": "lățimea carcasei (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_bottom_bracket": "offer"
+  }
+ },
+ {
+  "key": "spindle",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "axul angrenajului (pedalierului) tău (24 mm, 30 mm, DUB, pătrat)",
+  "label_product_ro": "axul (spindle)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_bottom_bracket": "offer",
+   "bike.bike_crankset": "offer"
+  }
+ },
+ {
+  "key": "seatpost_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul tijei de șa",
+  "label_product_ro": "diametrul tijei de șa (mm)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "bike.bike_seatpost": "offer"
+  }
+ },
+ {
+  "key": "seat_tube_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul tijei de șa pe care o ai (= interiorul țevii de șa, mm)",
+  "label_product_ro": "diametrul țevii de șa (mm)",
+  "side": "buyer",
+  "fit_mode": "ge"
+ },
+ {
+  "key": "bar_clamp_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul de prindere ghidon-pipă la bicicleta ta (mm)",
+  "label_product_ro": "diametrul de prindere a ghidonului (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_handlebar": "offer",
+   "bike.bike_stem": "offer"
+  }
+ },
+ {
+  "key": "steerer_mm",
+  "kind": "enum",
+  "unit": "mm",
+  "label_ro": "diametrul tijei furcii tale (de obicei 1 1/8\")",
+  "label_product_ro": "diametrul furcii pentru pipă",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "bike.bike_stem": "offer"
+  }
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "rule": "tyre_bsd (attr)",
+  "text": "read «650B» as 584 and «29\"» / «29er» as 622?",
+  "why": "not read now: Sheldon Brown lists 650B = 584 and calls 29\" a marketing name for wide 622 tyres, but Schwalbe says 28\" and 29\" designations are very imprecise; no second source was read for 650B"
+ },
+ {
+  "rule": "tube_valve",
+  "text": "a Dunlop (DV) tube in a rim drilled for a car valve (Schrader): fits?",
+  "why": "unknown now: Schwalbe says the Dunlop valve passes the hole after the core and locknut are removed, but no source read gives the Dunlop rim hole size"
+ },
+ {
+  "rule": "chain_speed",
+  "text": "a 12-speed chain on a 12-speed cassette of another system (Shimano, SRAM Eagle, Flattop, T-Type)",
+  "why": "unknown now: Park Tool says SRAM Flattop chains are not cross-compatible; the other 12-speed pairs were not read"
+ },
+ {
+  "rule": "chain_speed",
+  "text": "a narrower chain (more speeds) on fewer cogs: warn or fits?",
+  "why": "warn now (Park Tool: chains get narrower as cogs increase; the maker spec asks for the same count)"
+ },
+ {
+  "rule": "freehub",
+  "text": "an XDR cassette on an XD body; an HG 11-speed cassette (road or MTB?) on an HG body",
+  "why": "unknown now: SRAM states only that XD cassettes fit XDR with a 1.85 mm spacer; the road/MTB split of HG 11-speed is not on the page"
+ },
+ {
+  "rule": "bb_spindle",
+  "text": "square taper, Octalink and ISIS bottom brackets: compare the axle length too?",
+  "why": "unknown now: the axle length decides the chain line; no port reads it yet"
+ },
+ {
+  "rule": "tube_bsd",
+  "text": "a tube for another BSD: warn (now) or block beyond some distance?",
+  "why": "Park Tool says a 630 tube fits a 622 tyre; no source gives the largest difference: no tolerance, a warning only"
+ }
+]

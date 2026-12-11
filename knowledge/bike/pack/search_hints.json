@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:roata|jant\\w*)\\s+(?:26|27[.,]5|28|29)\\b|\\b(?:26|28|29)\\s?(?:\"|inch|toli)",
+  "msg": "Mărimea în inch nu ajunge (26\" și 28\" au mai multe diametre): caută după diametrul ETRTO scris pe anvelopă, ex. 47-622, sau completează-l în stânga."
+ }
+]

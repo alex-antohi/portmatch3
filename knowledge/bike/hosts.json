@@ -1,0 +1,132 @@
+{
+ "market": "bike",
+ "note": "Reference buyers of the bike market: the bike a buyer owns, as the values he types (rim BSD and valve hole, tyre width, speeds and freehub body, rotor mount and size, bottom bracket shell, width and spindle, seat tube, bar clamp, steerer). Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts (no single bike model): common values the maker and reference pages list (622 / 584 BSD, 11 and 12 speeds, Center Lock and 6-bolt, BSA 73 and BB92, 27.2 / 31.6 posts, 31.8 bars, 1 1/8\" steerers).",
+ "slots_of_the_market": [
+  "bar_clamp_mm",
+  "bb_shell",
+  "bb_width",
+  "bsd",
+  "freehub",
+  "rim_valve",
+  "rotor_mm",
+  "rotor_mount",
+  "seat_tube_mm",
+  "speeds",
+  "spindle",
+  "steerer_mm",
+  "tyre_width_mm"
+ ],
+ "hosts": {
+  "Bicicletă de șosea 700C, valvă Presta": {
+   "bsd": "622",
+   "rim_valve": "presta",
+   "tyre_width_mm": 28
+  },
+  "MTB 29\" (622), gaură de valvă auto": {
+   "bsd": "622",
+   "rim_valve": "schrader",
+   "tyre_width_mm": 57
+  },
+  "MTB 27,5\" (584), gaură de valvă auto": {
+   "bsd": "584",
+   "rim_valve": "schrader",
+   "tyre_width_mm": 57
+  },
+  "Transmisie 11 viteze, corp HG": {
+   "speeds": "11",
+   "freehub": "hg"
+  },
+  "Transmisie MTB 12 viteze, corp Micro Spline": {
+   "speeds": "12",
+   "freehub": "microspline"
+  },
+  "Transmisie 9 viteze, corp HG": {
+   "speeds": "9",
+   "freehub": "hg"
+  },
+  "Butuc Center Lock, disc de 160 mm": {
+   "rotor_mount": "centerlock",
+   "rotor_mm": 160
+  },
+  "Butuc cu 6 șuruburi, disc de 180 mm": {
+   "rotor_mount": "six_bolt",
+   "rotor_mm": 180
+  },
+  "Cadru BSA 73 mm, angrenaj Hollowtech II": {
+   "bb_shell": "bsa",
+   "bb_width": "73",
+   "spindle": "24"
+  },
+  "Cadru Press Fit BB92, angrenaj DUB": {
+   "bb_shell": "pf41",
+   "bb_width": "92",
+   "spindle": "dub"
+  },
+  "Tijă de șa 27,2 mm": {
+   "seat_tube_mm": 27.2
+  },
+  "Tijă de șa 31,6 mm": {
+   "seat_tube_mm": 31.6
+  },
+  "Ghidon și pipă 31,8 mm, furcă 1 1/8\"": {
+   "bar_clamp_mm": 31.8,
+   "steerer_mm": "28.6"
+  }
+ },
+ "host_sources": {
+  "Bicicletă de șosea 700C, valvă Presta": [
+   "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "https://www.schwalbe.com/en/technology-faq/valve/"
+  ],
+  "MTB 29\" (622), gaură de valvă auto": [
+   "https://www.sheldonbrown.com/tire-sizing.html",
+   "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards"
+  ],
+  "MTB 27,5\" (584), gaură de valvă auto": [
+   "https://www.sheldonbrown.com/tire-sizing.html",
+   "https://www.schwalbe.com/en/technology-faq/tire-sizes/"
+  ],
+  "Transmisie 11 viteze, corp HG": [
+   "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline"
+  ],
+  "Transmisie MTB 12 viteze, corp Micro Spline": [
+   "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline",
+   "https://www.whiteind.com/support/technical-documents/freehub-body-guide/"
+  ],
+  "Transmisie 9 viteze, corp HG": [
+   "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "https://enve.com/journal/freehubs-explained-what-are-xdr-and-micro-spline"
+  ],
+  "Butuc Center Lock, disc de 160 mm": [
+   "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "https://www.sram.com/en/service/articles/SRAM-Brake-Rotor-Overview"
+  ],
+  "Butuc cu 6 șuruburi, disc de 180 mm": [
+   "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+   "https://www.sram.com/en/service/articles/SRAM-Brake-Rotor-Overview"
+  ],
+  "Cadru BSA 73 mm, angrenaj Hollowtech II": [
+   "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "https://www.sheldonbrown.com/cribsheet-bottombrackets.html"
+  ],
+  "Cadru Press Fit BB92, angrenaj DUB": [
+   "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "https://www.sheldonbrown.com/cribsheet-unthreaded-bottombrackets.html"
+  ],
+  "Tijă de șa 27,2 mm": [
+   "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+   "https://www.sheldonbrown.com/seatpost-sizes.html"
+  ],
+  "Tijă de șa 31,6 mm": [
+   "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+   "https://www.sheldonbrown.com/seatpost-sizes.html"
+  ],
+  "Ghidon și pipă 31,8 mm, furcă 1 1/8\"": [
+   "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+   "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+   "https://www.sheldonbrown.com/cribsheet-headsets.html"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "note": "every part here depends on the bike of the person who gets it (rim, drivetrain, hub, frame); no safe gift",
+ "host_roles": [],
+ "host_brands": [
+  "shimano",
+  "sram",
+  "campagnolo",
+  "schwalbe",
+  "continental",
+  "michelin",
+  "maxxis",
+  "kmc"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "O cameră, un lanț, o casetă sau un disc depinde de bicicleta celui care îl primește: diametrul jantei, vitezele, corpul liber, prinderea discului. Află-le întâi; fără ele nu există un cadou sigur aici."
+}

@@ -1,0 +1,15 @@
+{
+ "bsd": "diametrul ETRTO al jantei tale (ex. 622 din 47-622)",
+ "tyre_width_mm": "lățimea anvelopei tale (mm, ex. 47 din 47-622)",
+ "rim_valve": "gaura de valvă a jantei tale",
+ "speeds": "câte viteze are caseta ta din spate",
+ "freehub": "corpul liber (freehub) al roții tale",
+ "rotor_mount": "prinderea discului pe butucul tău",
+ "rotor_mm": "diametrul discului tău de frână (mm)",
+ "bb_shell": "carcasa de pedalier a cadrului tău",
+ "bb_width": "lățimea carcasei de pedalier (mm)",
+ "spindle": "axul angrenajului tău",
+ "seat_tube_mm": "diametrul tijei de șa pe care o ai (mm)",
+ "bar_clamp_mm": "diametrul de prindere ghidon-pipă (mm)",
+ "steerer_mm": "diametrul tijei furcii tale"
+}
