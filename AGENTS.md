@@ -31,7 +31,7 @@ Talk to the user by the user's own global instructions. Code, file names, commen
 - AI only proposes. Code checks every answer. The engine decides every fit.
 - What cannot be decided goes to the review queue, never guessed.
 - Shops are read-only: GET only, no cart, forms or logins. Never pass a CAPTCHA, bot check or age gate. Respect robots.txt.
-- Paid API calls only after the user's yes on the cost.
+- Paid API calls only after the user's yes on the cost. For now Alex starts a Claude agent for crawling, AI jobs (session mode) and the rest; the paid API is only for a future mode where the program runs fully by itself (Alex, 2026-12-11).
 - Never commit `.env` or a key.
 
 ## How code is written
