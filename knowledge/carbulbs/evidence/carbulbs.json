@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "market": "carbulbs",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/carbulbs/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page. Quotes are short and verbatim; the note gives context. A block rule cites two independent domains, one of them a lamp maker (HELLA, OSRAM).",
+ "quotes": [
+  {
+   "id": "hella_category",
+   "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "quote": "stands for the international category description of ECE-standardised bulbs",
+   "rules": [
+    "bulb_category"
+   ],
+   "read": "2026-12-11",
+   "note": "HELLA (lamp maker) «Basic principles of car lighting technology»: «H1, H4, H7, P21 W ...» are the ECE R37 categories; the same page: «Vehicle bulbs have to be standardized in compliance with ECE-R37 or R99.» Each category has its own cap (IEC 60061)."
+  },
+  {
+   "id": "wiki_cap",
+   "url": "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "quote": "Cap (base) per IEC 60061",
+   "rules": [
+    "bulb_category"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «List of automotive light bulb types», column header of the ECE tables: every category names its cap (H7 PX26d, H4 P43t, P21W BA15s, PY21W BAU15s, W5W W2.1x9.5d). Second, independent domain for the block of bulb_category."
+  },
+  {
+   "id": "hella_xenon_gen",
+   "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "quote": "D3 and D4 lamps cannot be used with the control units for D1",
+   "rules": [
+    "bulb_category"
+   ],
+   "read": "2026-12-11",
+   "note": "HELLA, same page: xenon generations are not interchangeable (D1/D2 with mercury, D3/D4 mercury-free); the category rule keeps D1S, D2S, D3S, D4S apart."
+  },
+  {
+   "id": "hella_voltage",
+   "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "quote": "stands for the rated voltage in compliance with ECE regulation 37",
+   "rules": [
+    "bulb_voltage"
+   ],
+   "read": "2026-12-11",
+   "note": "HELLA: «6 or 6 V, 12 or 12 V, 24 or 24 V stands for the rated voltage in compliance with ECE regulation 37.» A bulb is made for one rated voltage."
+  },
+  {
+   "id": "osram_24v",
+   "url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "quote": "for 24 V, a dedicated truck portfolio",
+   "rules": [
+    "bulb_voltage",
+    "voltage_24_note"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM (lamp maker) automotive FAQ: «LEDriving HL replacement lamps are compatible with 12 V vehicles», «for 24 V, a dedicated truck portfolio». Second, independent domain for the block of bulb_voltage; basis of the 24 V note."
+  },
+  {
+   "id": "wiki_power",
+   "url": "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "quote": "12 V: 55 W",
+   "rules": [
+    "bulb_power"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia list, H7 row: the category fixes the nominal power (12 V: 55 W; 24 V: 70 W). A bulb with more watts than the original is a warning (heat on the headlamp and the wiring); the size of the margin has no source, so the rule never blocks."
+  },
+  {
+   "id": "osram_led_approval",
+   "url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "quote": "legal NIGHT BREAKER LED is a very complex process for each vehicle model",
+   "rules": [
+    "led_road_approval"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM FAQ: an LED replacement for a halogen headlamp bulb is legal only for the vehicle models in the maker list; osram.co.uk: «will result in the invalidation of the operating permit»."
+  },
+  {
+   "id": "osram_canbus",
+   "url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "quote": "could be interpreted as a broken lamp by the body control unit",
+   "rules": [
+    "led_canbus"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM FAQ about LED lamps: the low power of an LED can look like a broken lamp to a car that checks its bulbs (CAN-bus)."
+  },
+  {
+   "id": "osram_offroad",
+   "url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "quote": "must not be used on public roads in any exterior application",
+   "rules": [
+    "offroad_only"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM FAQ about LED replacement lamps without ECE approval. A page that writes «off-road» or «neomologat» says the same of its bulb."
+  },
+  {
+   "id": "wiki_hid_retrofit",
+   "url": "https://en.wikipedia.org/wiki/Headlamp",
+   "quote": "type approval or certification becomes invalid with the altered light distribution",
+   "rules": [
+    "hid_kit_legal"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Headlamp»: «When a halogen headlamp is retrofitted with an HID bulb, light distribution and output are altered.»"
+  },
+  {
+   "id": "hella_ballast",
+   "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "quote": "the current is limited by a ballast",
+   "rules": [
+    "xenon_ballast"
+   ],
+   "read": "2026-12-11",
+   "note": "HELLA: a xenon (gas discharge) lamp runs only with a ballast and an ignitor; a halogen headlamp has neither."
+  },
+  {
+   "id": "wiki_hid_ballast",
+   "url": "https://en.wikipedia.org/wiki/High-intensity_discharge_lamp",
+   "quote": "HID lamps require a ballast to start and maintain their arcs",
+   "rules": [
+    "xenon_ballast"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «High-intensity discharge lamp»: second, independent domain for the block of xenon_ballast."
+  },
+  {
+   "id": "osram_resistors",
+   "url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "quote": "additional resistors are not necessary for all car models or applications",
+   "rules": [
+    "decoder_need"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM FAQ: a load resistor or CAN-bus decoder is needed only on cars that check their bulbs."
+  },
+  {
+   "id": "osram_accessories",
+   "url": "https://osram.co.uk/am/night-breaker-led.jsp",
+   "quote": "the vehicle models and light functions currently listed in the compatibility list",
+   "rules": [
+    "model_part"
+   ],
+   "read": "2026-12-11",
+   "note": "osram.co.uk Night Breaker LED page: adapters and holders are made per vehicle model (list of the maker); «Only genuine OSRAM accessories in connection with the NIGHT BREAKER LED lamps are approved for street-legal use.»"
+  }
+ ]
+}

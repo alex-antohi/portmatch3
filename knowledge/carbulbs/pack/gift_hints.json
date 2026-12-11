@@ -1,0 +1,15 @@
+{
+ "note": "a bulb depends on the car of the person who gets it (category, voltage); no safe gift",
+ "host_roles": [
+  "car_bulb",
+  "led_car_bulb",
+  "xenon_bulb",
+  "hid_kit",
+  "canbus_decoder",
+  "car_part"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Un bec depinde de mașina celui care îl primește: tipul becului (ex. H7) și tensiunea (12 V sau 24 V). Află-le întâi (de pe becul vechi sau din cartea mașinii); fără ele nu există un cadou sigur aici."
+}

@@ -1,0 +1,95 @@
+[
+ {
+  "id": "carbulbs.car_bulb",
+  "name_ro": "Bec auto cu filament (halogen, semnalizare, interior)",
+  "role": "consumable",
+  "aliases_ro": [
+   "bec auto",
+   "bec far",
+   "bec halogen",
+   "bec semnalizare",
+   "bec pozitie"
+  ],
+  "ports": [
+   "bulb_category",
+   "voltage_v",
+   "power_w",
+   "road_use"
+  ],
+  "pack_size": 2,
+  "seen_on": []
+ },
+ {
+  "id": "carbulbs.led_car_bulb",
+  "name_ro": "Bec auto LED (înlocuitor)",
+  "role": "consumable",
+  "aliases_ro": [
+   "bec led auto",
+   "led far",
+   "led pozitie"
+  ],
+  "ports": [
+   "bulb_category",
+   "voltage_v",
+   "power_w",
+   "canbus",
+   "road_use"
+  ],
+  "pack_size": 2,
+  "seen_on": []
+ },
+ {
+  "id": "carbulbs.xenon_bulb",
+  "name_ro": "Bec xenon (D1S, D2S, D3S, D4S)",
+  "role": "consumable",
+  "aliases_ro": [
+   "bec xenon",
+   "bec d2s",
+   "bec d1s"
+  ],
+  "ports": [
+   "bulb_category",
+   "road_use"
+  ],
+  "pack_size": 2,
+  "seen_on": []
+ },
+ {
+  "id": "carbulbs.hid_kit",
+  "name_ro": "Kit xenon de conversie",
+  "role": "component",
+  "aliases_ro": [
+   "kit xenon",
+   "kit hid"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "carbulbs.canbus_decoder",
+  "name_ro": "Rezistență sau decodor CAN-bus pentru LED",
+  "role": "adapter",
+  "aliases_ro": [
+   "rezistenta canbus",
+   "decodor canbus",
+   "anulator eroare"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "carbulbs.car_part",
+  "name_ro": "Piesă pentru un anumit model de mașină",
+  "role": "component",
+  "aliases_ro": [
+   "adaptor bec led",
+   "suport bec",
+   "balast xenon"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

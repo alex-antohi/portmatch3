@@ -1,0 +1,8 @@
+{
+ "bulb_category": "tipul becului (ex. H7)",
+ "voltage_v": "tensiunea (12 V / 24 V)",
+ "power_w": "puterea (W)",
+ "canbus": "becul LED e CAN-bus",
+ "road_use": "pagina scrie că becul nu e omologat pentru drum",
+ "light_source": "farul e cu halogen sau xenon"
+}

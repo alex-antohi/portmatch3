@@ -1,0 +1,22 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "colour temperature (K) of a halogen or LED headlamp bulb: no rule; ECE R37 asks for white light, a blue tint over about 4300 K has no source yet"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "bulb.bulb_category == car.bulb_category per light function (low beam, high beam, fog, indicator): the buyer gives one category at a time"
+ },
+ {
+  "kind": "missing_type",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "xenon ballast and ignitor: in car_part (model-specific), no generation rule (D1/D2 85 V, D3/D4 42 V)"
+ },
+ {
+  "kind": "v1_gap",
+  "intent": "auto.wipers_and_bulbs",
+  "detail": "v1 known gap «bulb.socket_base == car.bulb_base -> [car.bulb_base]»: the buyer slot is now h.bulb_category, typed by the buyer (no car table)"
+ }
+]

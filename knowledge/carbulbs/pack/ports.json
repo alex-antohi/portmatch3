@@ -1,0 +1,77 @@
+[
+ {
+  "key": "bulb_category",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul becului mașinii tale (ex. H7, H4, W5W, D2S)",
+  "label_product_ro": "tipul becului (ex. H7)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "carbulbs.car_bulb": "offer",
+   "carbulbs.led_car_bulb": "offer",
+   "carbulbs.xenon_bulb": "offer"
+  }
+ },
+ {
+  "key": "voltage_v",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tensiunea instalației mașinii (12 V sau 24 V)",
+  "label_product_ro": "tensiunea (12 V / 24 V)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "carbulbs.car_bulb": "offer",
+   "carbulbs.led_car_bulb": "offer"
+  }
+ },
+ {
+  "key": "power_w",
+  "kind": "numeric",
+  "unit": "W",
+  "label_ro": "puterea becului original (W, ex. 55)",
+  "label_product_ro": "puterea (W)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "carbulbs.car_bulb": "offer",
+   "carbulbs.led_car_bulb": "offer"
+  }
+ },
+ {
+  "key": "canbus",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mașina verifică becurile prin CAN-bus (arată «bec ars»)",
+  "label_product_ro": "becul LED e CAN-bus",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "carbulbs.led_car_bulb": "offer"
+  }
+ },
+ {
+  "key": "road_use",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "becul e omologat pentru drum",
+  "label_product_ro": "pagina scrie că becul nu e omologat pentru drum",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "carbulbs.car_bulb": "offer",
+   "carbulbs.led_car_bulb": "offer",
+   "carbulbs.xenon_bulb": "offer"
+  }
+ },
+ {
+  "key": "light_source",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "farul tău e cu halogen sau xenon",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ }
+]

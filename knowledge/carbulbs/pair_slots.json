@@ -1,0 +1,6 @@
+{
+ "format": 1,
+ "market": "carbulbs",
+ "note": "Market knowledge for pair judging (docs/CRAWL_PLAN.md section C). No row yet: a bulb is never the buyer host of another bulb. A future row could let an LED bulb B give its category to a CAN-bus decoder A (the decoder plug), with its basis.",
+ "rows": []
+}

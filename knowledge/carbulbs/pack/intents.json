@@ -1,0 +1,40 @@
+[
+ {
+  "id": "carbulbs.replace_bulb",
+  "goal_ro": "Bec nou pentru far, semnalizare sau interior, de tipul și tensiunea mașinii tale",
+  "phrases_ro": [
+   "bec h7",
+   "bec h4",
+   "becuri auto",
+   "bec far",
+   "bec semnalizare",
+   "bec pozitie",
+   "bec led",
+   "bec xenon",
+   "w5w",
+   "p21w"
+  ],
+  "slots": [
+   {
+    "role": "bulb",
+    "node_ids": [
+     "carbulbs.car_bulb",
+     "carbulbs.led_car_bulb",
+     "carbulbs.xenon_bulb"
+    ],
+    "required": true,
+    "qty_expr": "2",
+    "qty_ro": "două becuri (se schimbă în pereche)"
+   },
+   {
+    "role": "decoder",
+    "node_ids": [
+     "carbulbs.canbus_decoder"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

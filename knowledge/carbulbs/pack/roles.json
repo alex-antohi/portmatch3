@@ -1,0 +1,14 @@
+{
+ "consumable": [
+  "carbulbs.car_bulb",
+  "carbulbs.led_car_bulb",
+  "carbulbs.xenon_bulb"
+ ],
+ "component": [
+  "carbulbs.hid_kit",
+  "carbulbs.car_part"
+ ],
+ "adapter": [
+  "carbulbs.canbus_decoder"
+ ]
+}

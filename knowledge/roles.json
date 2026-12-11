@@ -51,6 +51,31 @@
    "family": "bead"
   },
   {
+   "id": "canbus_decoder",
+   "label_ro": "Rezistențe și decodoare CAN-bus pentru becuri LED",
+   "family": "car_lighting"
+  },
+  {
+   "id": "car_bulb",
+   "label_ro": "Becuri auto cu filament (halogen, semnalizare, interior)",
+   "family": "car_lighting"
+  },
+  {
+   "id": "hid_kit",
+   "label_ro": "Kituri xenon de conversie",
+   "family": "car_lighting"
+  },
+  {
+   "id": "led_car_bulb",
+   "label_ro": "Becuri auto LED",
+   "family": "car_lighting"
+  },
+  {
+   "id": "xenon_bulb",
+   "label_ro": "Becuri xenon (D1S, D2S, D3S, D4S)",
+   "family": "car_lighting"
+  },
+  {
    "id": "car_part",
    "label_ro": "Piese pentru un anumit model de mașină",
    "family": "car_part"

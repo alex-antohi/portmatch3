@@ -1,0 +1,36 @@
+{
+ "bec": [
+  "becuri",
+  "bec auto",
+  "lampa",
+  "lampi"
+ ],
+ "led": [
+  "becuri led",
+  "led auto"
+ ],
+ "xenon": [
+  "becuri xenon",
+  "hid"
+ ],
+ "canbus": [
+  "can-bus",
+  "can bus",
+  "fara erori"
+ ],
+ "pozitie": [
+  "lumini de pozitie",
+  "w5w",
+  "t10"
+ ],
+ "semnalizare": [
+  "semnalizari",
+  "p21w",
+  "py21w"
+ ],
+ "far": [
+  "faza scurta",
+  "faza lunga",
+  "proiector"
+ ]
+}

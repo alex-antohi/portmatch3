@@ -1,0 +1,28 @@
+[
+ [
+  "Becuri cu halogen, semnalizare și interior",
+  [
+   "car_bulb"
+  ]
+ ],
+ [
+  "Becuri LED",
+  [
+   "led_car_bulb",
+   "canbus_decoder"
+  ]
+ ],
+ [
+  "Xenon",
+  [
+   "xenon_bulb",
+   "hid_kit"
+  ]
+ ],
+ [
+  "Piese pentru un anumit model",
+  [
+   "car_part"
+  ]
+ ]
+]

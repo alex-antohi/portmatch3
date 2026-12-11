@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\bmasin\\w*\\b|\\b(?:dacia|logan|sandero|duster|golf|passat|vw|audi|bmw|mercedes|skoda|octavia|opel|ford|renault|peugeot|toyota|hyundai|kia)\\b",
+  "msg": "Aici alegi după tipul becului, nu după numele mașinii: completează în stânga tipul becului (ex. H7, scris pe becul vechi sau în cartea mașinii) și tensiunea."
+ }
+]

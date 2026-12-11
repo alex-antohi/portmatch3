@@ -1,0 +1,8 @@
+{
+ "car_bulb": "car_bulb",
+ "led_car_bulb": "led_car_bulb",
+ "xenon_bulb": "xenon_bulb",
+ "hid_kit": "hid_kit",
+ "canbus_decoder": "canbus_decoder",
+ "car_part": "car_part"
+}

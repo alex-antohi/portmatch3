@@ -1,0 +1,521 @@
+{
+ "version": 2,
+ "main_slots": [
+  "category",
+  "voltage",
+  "light_source",
+  "model"
+ ],
+ "labels": {
+  "bulb_category": {
+   "H1": "H1",
+   "H3": "H3",
+   "H4": "H4",
+   "H7": "H7",
+   "H8": "H8",
+   "H9": "H9",
+   "H11": "H11",
+   "H15": "H15",
+   "H16": "H16",
+   "H18": "H18",
+   "H19": "H19",
+   "HB3": "HB3",
+   "HB4": "HB4",
+   "HIR2": "HIR2",
+   "H27W/1": "H27W/1",
+   "H27W/2": "H27W/2",
+   "HS1": "HS1",
+   "PSX24W": "PSX24W",
+   "PSX26W": "PSX26W",
+   "PY24W": "PY24W",
+   "P21W": "P21W",
+   "PY21W": "PY21W",
+   "P21/5W": "P21/5W",
+   "W21W": "W21W",
+   "WY21W": "WY21W",
+   "W21/5W": "W21/5W",
+   "W16W": "W16W",
+   "W5W": "W5W",
+   "WY5W": "WY5W",
+   "W3W": "W3W",
+   "T4W": "T4W",
+   "R5W": "R5W",
+   "R10W": "R10W",
+   "C5W": "C5W",
+   "C10W": "C10W",
+   "H6W": "H6W",
+   "H21W": "H21W",
+   "D1S": "D1S",
+   "D1R": "D1R",
+   "D2S": "D2S",
+   "D2R": "D2R",
+   "D3S": "D3S",
+   "D3R": "D3R",
+   "D4S": "D4S",
+   "D4R": "D4R",
+   "D5S": "D5S",
+   "D8S": "D8S"
+  },
+  "voltage_v": {
+   "12": "12 V (autoturism)",
+   "24": "24 V (camion, autobuz)"
+  },
+  "canbus": {
+   "yes": "da, mașina verifică becurile (CAN-bus)",
+   "no": "nu"
+  },
+  "light_source": {
+   "halogen": "halogen (bec cu filament)",
+   "xenon": "xenon (cu balast)"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga tipul becului mașinii tale (ex. H7, scris pe becul vechi), tensiunea (12 V sau 24 V) și fiecare bec primește un verdict.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se leagă de acest produs; deschide pagina produsului."
+ },
+ "rules": [
+  {
+   "id": "bulb_category",
+   "slot": "category",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb",
+    "xenon_bulb"
+   ],
+   "host": "h.bulb_category",
+   "prod": "sp.bulb_category",
+   "enum": [
+    "H1",
+    "H3",
+    "H4",
+    "H7",
+    "H8",
+    "H9",
+    "H11",
+    "H15",
+    "H16",
+    "H18",
+    "H19",
+    "HB3",
+    "HB4",
+    "HIR2",
+    "H27W/1",
+    "H27W/2",
+    "HS1",
+    "PSX24W",
+    "PSX26W",
+    "PY24W",
+    "P21W",
+    "PY21W",
+    "P21/5W",
+    "W21W",
+    "WY21W",
+    "W21/5W",
+    "W16W",
+    "W5W",
+    "WY5W",
+    "W3W",
+    "T4W",
+    "R5W",
+    "R10W",
+    "C5W",
+    "C10W",
+    "H6W",
+    "H21W",
+    "D1S",
+    "D1R",
+    "D2S",
+    "D2R",
+    "D3S",
+    "D3R",
+    "D4S",
+    "D4R",
+    "D5S",
+    "D8S"
+   ],
+   "labels": "bulb_category",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+    "quote": "stands for the international category description of ECE-standardised bulbs",
+    "text": "v1 rule bulb_base (basis list, page title) made a standard rule: an ECE R37 / R99 category (H7, P21W, D2S) fixes the cap (IEC 60061), so a bulb of another category does not fit the holder of the car"
+   },
+   "msgs": {
+    "fits": "Se potrivește: becul e {prod_lab}, la fel ca becul mașinii tale ({host_lab}).",
+    "block": "Nu se potrivește: becul e {prod_lab}, iar mașina ta are nevoie de {host_lab}; alt tip de bec are alt soclu și nu intră în far.",
+    "missing_prod": "Nu știm: nu am găsit pe pagină tipul becului (ex. H7, W5W).",
+    "missing_host": "Nu știm: spune tipul becului mașinii tale (ex. H7, scris pe becul vechi sau în cartea mașinii).",
+    "out_of_enum": "Nu știm: pagina scrie un tip de bec pe care nu îl știm compara."
+   },
+   "note": "one value per page; a page that names two categories (a kit «H4 / H7») is a conflict = unknown",
+   "evidence_id": "hella_category",
+   "evidence_ids": [
+    "hella_category",
+    "wiki_cap",
+    "hella_xenon_gen"
+   ],
+   "evidence_url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "evidence_quote": "stands for the international category description of ECE-standardised bulbs"
+  },
+  {
+   "id": "bulb_voltage",
+   "slot": "voltage",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb"
+   ],
+   "host": "h.voltage_v",
+   "prod": "sp.voltage_v",
+   "enum": [
+    "12",
+    "24"
+   ],
+   "wildcard": [
+    "both"
+   ],
+   "labels": "voltage_v",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+    "quote": "stands for the rated voltage in compliance with ECE regulation 37",
+    "text": "v1 tester issue (auto, wipers_and_bulbs): «Un bec de 24 V într-o mașină de 12 V nu trebuie să treacă»; the rated voltage is part of the R37 marking"
+   },
+   "msgs": {
+    "fits": "Se potrivește: becul e de {prod_lab}, cât instalația mașinii tale.",
+    "fits_wild": "Se potrivește: pagina scrie că becul merge și la 12 V, și la 24 V.",
+    "block": "Nu se potrivește: becul e de {prod_lab}, iar mașina ta are {host_lab}; la altă tensiune becul se arde sau luminează slab.",
+    "missing_prod": "Nu știm: nu am găsit pe pagină tensiunea becului (12 V sau 24 V).",
+    "out_of_enum": "Nu știm: pagina scrie o tensiune pe care nu o știm compara."
+   },
+   "evidence_id": "hella_voltage",
+   "evidence_ids": [
+    "hella_voltage",
+    "osram_24v"
+   ],
+   "evidence_url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "evidence_quote": "stands for the rated voltage in compliance with ECE regulation 37"
+  },
+  {
+   "id": "voltage_24_note",
+   "slot": "voltage",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb"
+   ],
+   "note": "the buyer did not give the voltage: a 24 V bulb is a warning, never a block (no voltage given = no fact about the car)",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.voltage_v",
+        "eq": "24"
+       },
+       {
+        "p": "h.voltage_v",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: becul e de 24 V (camioane, autobuze); un autoturism are de obicei 12 V. Verifică tensiunea mașinii tale."
+    }
+   ],
+   "evidence_id": "osram_24v",
+   "evidence_ids": [
+    "osram_24v"
+   ],
+   "evidence_url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "evidence_quote": "for 24 V, a dedicated truck portfolio"
+  },
+  {
+   "id": "bulb_power",
+   "slot": "power",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb"
+   ],
+   "applies": {
+    "not": {
+     "p": "h.power_w",
+     "empty": true
+    }
+   },
+   "x": "sp.power_w",
+   "range": {
+    "max": "h.power_w"
+   },
+   "unit": "W",
+   "note": "v1 port power_w (fit eq_nominal, tolerance assumed) made a warning: more watts than the original bulb heats the headlamp and the wiring; fewer watts (an LED) fits. No source gives a margin, so it never blocks.",
+   "msgs": {
+    "ok": "Se potrivește: becul are {x} W, cel mult cât becul original ({max} W).",
+    "above": "Atenție: becul are {x} W, mai mult decât becul original ({max} W); încălzește mai tare farul și cablurile și poate să nu fie omologat."
+   },
+   "evidence_id": "wiki_power",
+   "evidence_ids": [
+    "wiki_power"
+   ],
+   "evidence_url": "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "evidence_quote": "12 V: 55 W"
+  },
+  {
+   "id": "led_road_approval",
+   "slot": "approval",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "led_car_bulb"
+   ],
+   "note": "warn only: an LED replacement in a halogen headlamp is legal only for the car models of its maker list, which the engine cannot read (no model_list kind in v3)",
+   "cases": [
+    {
+     "when": {
+      "p": "sp.bulb_category",
+      "in": [
+       "H1",
+       "H3",
+       "H4",
+       "H7",
+       "H8",
+       "H9",
+       "H11",
+       "H15",
+       "H16",
+       "H18",
+       "H19",
+       "HB3",
+       "HB4",
+       "HIR2",
+       "H27W/1",
+       "H27W/2",
+       "HS1",
+       "PSX24W",
+       "PSX26W",
+       "PY24W"
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: un bec LED în locul becului cu halogen din far e legal doar dacă e omologat pentru modelul tău de mașină (lista producătorului); altfel farul își pierde omologarea."
+    }
+   ],
+   "evidence_id": "osram_led_approval",
+   "evidence_ids": [
+    "osram_led_approval"
+   ],
+   "evidence_url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "evidence_quote": "legal NIGHT BREAKER LED is a very complex process for each vehicle model"
+  },
+  {
+   "id": "led_canbus",
+   "slot": "canbus",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "led_car_bulb"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.canbus",
+        "eq": "yes"
+       },
+       {
+        "p": "sp.canbus",
+        "eq": "yes"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pagina scrie că becul LED e CAN-bus, iar mașina ta verifică becurile."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.canbus",
+        "eq": "yes"
+       },
+       {
+        "p": "sp.canbus",
+        "eq": "no"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie că becul LED nu e CAN-bus; mașina ta verifică becurile și poate arăta «bec ars» sau semnalizarea poate clipi repede."
+    },
+    {
+     "when": {
+      "p": "h.canbus",
+      "eq": "yes"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă becul LED e CAN-bus; mașina ta verifică becurile și poate arăta «bec ars»."
+    }
+   ],
+   "evidence_id": "osram_canbus",
+   "evidence_ids": [
+    "osram_canbus"
+   ],
+   "evidence_url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "evidence_quote": "could be interpreted as a broken lamp by the body control unit"
+  },
+  {
+   "id": "hid_kit_legal",
+   "slot": "approval",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "hid_kit"
+   ],
+   "note": "warn only (one source); a block needs a second, independent source (open_questions)",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: un kit xenon montat într-un far făcut pentru becuri cu halogen schimbă lumina farului; farul își pierde omologarea și îi orbește pe ceilalți șoferi."
+    }
+   ],
+   "evidence_id": "wiki_hid_retrofit",
+   "evidence_ids": [
+    "wiki_hid_retrofit"
+   ],
+   "evidence_url": "https://en.wikipedia.org/wiki/Headlamp",
+   "evidence_quote": "type approval or certification becomes invalid with the altered light distribution"
+  },
+  {
+   "id": "offroad_only",
+   "slot": "road",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb",
+    "xenon_bulb"
+   ],
+   "cases": [
+    {
+     "when": {
+      "p": "sp.road_use",
+      "eq": "offroad"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie că becul nu e omologat pentru drumurile publice («{p.t|cut:70}»)."
+    }
+   ],
+   "evidence_id": "osram_offroad",
+   "evidence_ids": [
+    "osram_offroad"
+   ],
+   "evidence_url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "evidence_quote": "must not be used on public roads in any exterior application"
+  },
+  {
+   "id": "xenon_ballast",
+   "slot": "light_source",
+   "kind": "requires",
+   "basis": "physical",
+   "roles": [
+    "xenon_bulb"
+   ],
+   "known": {
+    "not": {
+     "p": "h.light_source",
+     "empty": true
+    }
+   },
+   "need": {
+    "p": "h.light_source",
+    "eq": "xenon"
+   },
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+    "quote": "the current is limited by a ballast",
+    "text": "a gas discharge (xenon) bulb needs a ballast and an ignitor; a halogen headlamp has none"
+   },
+   "msgs": {
+    "met": "Se potrivește: farul tău e xenon, cu balast.",
+    "unmet": "Nu se potrivește: becul xenon are nevoie de balast și de far xenon; farul tău e cu {h.light_source|lab:light_source}."
+   },
+   "evidence_id": "hella_ballast",
+   "evidence_ids": [
+    "hella_ballast",
+    "wiki_hid_ballast"
+   ],
+   "evidence_url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "evidence_quote": "the current is limited by a ballast"
+  },
+  {
+   "id": "decoder_need",
+   "slot": "canbus",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "canbus_decoder"
+   ],
+   "cases": [
+    {
+     "when": {
+      "p": "h.canbus",
+      "eq": "no"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: ai spus că mașina ta nu verifică becurile (fără CAN-bus); atunci nu ai nevoie de rezistență sau de decodor."
+    },
+    {
+     "when": {
+      "p": "h.canbus",
+      "eq": "yes"
+     },
+     "lvl": "unknown",
+     "quote": "p.t",
+     "msg": "Nu știm: decodorul trebuie să aibă mufa becului tău («{p.t|cut:70}»); verifică pe pagină."
+    }
+   ],
+   "evidence_id": "osram_resistors",
+   "evidence_ids": [
+    "osram_resistors"
+   ],
+   "evidence_url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "evidence_quote": "additional resistors are not necessary for all car models or applications"
+  },
+  {
+   "id": "model_part",
+   "slot": "model",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "car_part"
+   ],
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "quote": "p.t",
+     "msg": "Nu știm: piesa e făcută pentru anumite modele de mașină sau anumite becuri («{p.t|cut:70}»); verifică lista de pe pagină."
+    }
+   ],
+   "evidence_id": "osram_accessories",
+   "evidence_ids": [
+    "osram_accessories"
+   ],
+   "evidence_url": "https://osram.co.uk/am/night-breaker-led.jsp",
+   "evidence_quote": "the vehicle models and light functions currently listed in the compatibility list"
+  }
+ ]
+}

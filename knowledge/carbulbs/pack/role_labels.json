@@ -1,0 +1,8 @@
+{
+ "car_bulb": "Bec auto cu filament (halogen, semnalizare, interior)",
+ "led_car_bulb": "Bec auto LED (înlocuitor)",
+ "xenon_bulb": "Bec xenon (D1S, D2S, D3S, D4S)",
+ "hid_kit": "Kit xenon de conversie",
+ "canbus_decoder": "Rezistență sau decodor CAN-bus pentru LED",
+ "car_part": "Piesă pentru un anumit model de mașină"
+}

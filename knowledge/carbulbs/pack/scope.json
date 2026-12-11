@@ -1,0 +1,10 @@
+{
+ "in_scope": [
+  "canbus_decoder",
+  "car_bulb",
+  "car_part",
+  "hid_kit",
+  "led_car_bulb",
+  "xenon_bulb"
+ ]
+}

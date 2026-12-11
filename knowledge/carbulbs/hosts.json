@@ -1,0 +1,106 @@
+{
+ "market": "carbulbs",
+ "note": "Reference buyers of the car bulb market: the bulb a car holds (ECE category, rated voltage, power), whether the car checks its bulbs (CAN-bus) and the light source of the headlamp. Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts: a value a buyer reads on the old bulb, the category values from the ECE tables (no single car).",
+ "slots_of_the_market": [
+  "bulb_category",
+  "canbus",
+  "light_source",
+  "power_w",
+  "voltage_v"
+ ],
+ "hosts": {
+  "Far cu halogen H7, 12 V, 55 W": {
+   "bulb_category": "H7",
+   "voltage_v": "12",
+   "power_w": 55,
+   "light_source": "halogen"
+  },
+  "Far cu halogen H4, 12 V, 60/55 W": {
+   "bulb_category": "H4",
+   "voltage_v": "12",
+   "power_w": 60,
+   "light_source": "halogen"
+  },
+  "Camion: far H7, 24 V, 70 W": {
+   "bulb_category": "H7",
+   "voltage_v": "24",
+   "power_w": 70,
+   "light_source": "halogen"
+  },
+  "Far xenon D2S": {
+   "bulb_category": "D2S",
+   "light_source": "xenon"
+  },
+  "Far xenon D3S": {
+   "bulb_category": "D3S",
+   "light_source": "xenon"
+  },
+  "Semnalizare PY21W, 12 V, mașină cu CAN-bus": {
+   "bulb_category": "PY21W",
+   "voltage_v": "12",
+   "power_w": 21,
+   "canbus": "yes"
+  },
+  "Lumini de poziție W5W, 12 V, mașină cu CAN-bus": {
+   "bulb_category": "W5W",
+   "voltage_v": "12",
+   "power_w": 5,
+   "canbus": "yes"
+  },
+  "Stop P21/5W, 12 V, fără CAN-bus": {
+   "bulb_category": "P21/5W",
+   "voltage_v": "12",
+   "power_w": 21,
+   "canbus": "no"
+  }
+ },
+ "host_sources": {
+  "Far cu halogen H7, 12 V, 55 W": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types"
+  ],
+  "Far cu halogen H4, 12 V, 60/55 W": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types"
+  ],
+  "Camion: far H7, 24 V, 70 W": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp"
+  ],
+  "Far xenon D2S": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "https://en.wikipedia.org/wiki/High-intensity_discharge_lamp"
+  ],
+  "Far xenon D3S": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "https://en.wikipedia.org/wiki/High-intensity_discharge_lamp"
+  ],
+  "Semnalizare PY21W, 12 V, mașină cu CAN-bus": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp"
+  ],
+  "Lumini de poziție W5W, 12 V, mașină cu CAN-bus": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp"
+  ],
+  "Stop P21/5W, 12 V, fără CAN-bus": [
+   "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
+   "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+   "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp"
+  ]
+ },
+ "slot_sources": {
+  "power_w": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_automotive_light_bulb_types",
+    "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/"
+   ],
+   "note": "nominal power of the category (H7 12 V 55 W, 24 V 70 W; H4 60/55 W: the high-beam figure)"
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "^kit(?:uri)?\\s+(?:xenon|hid)",
+   "role": "hid_kit"
+  },
+  {
+   "re": "^(?:becuri\\s+)?xenon",
+   "role": "xenon_bulb"
+  },
+  {
+   "re": "^(?:decodoare|rezistente|anulatoare)",
+   "role": "canbus_decoder"
+  },
+  {
+   "re": "^(?:adaptoare|suporturi|socluri|balasturi|droser)",
+   "role": "car_part"
+  },
+  {
+   "re": "^(?:becuri\\s+(?:cu\\s+)?led|led\\s+auto|becuri\\s+auto\\s+led)",
+   "role": "led_car_bulb"
+  },
+  {
+   "re": "^becuri\\b|^lampi\\s+auto",
+   "role": "car_bulb"
+  }
+ ],
+ "title": [
+  {
+   "re": "\\b(?:decodor\\w*|decoder\\w*|rezistent\\w*|anulator\\w*|load\\s+resistor\\w*)\\b.*\\bcan[\\s-]?bus\\b|\\bcan[\\s-]?bus\\b.*\\b(?:decodor\\w*|decoder\\w*|rezistent\\w*|anulator\\w*|load\\s+resistor\\w*)\\b",
+   "role": "canbus_decoder"
+  },
+  {
+   "re": "\\bkit\\w*\\s+(?:de\\s+)?(?:conversie\\s+)?(?:xenon|hid)\\b|\\b(?:xenon|hid)\\s+kit\\b",
+   "role": "hid_kit"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "role": "car_part"
+  },
+  {
+   "re": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
+   "role": "xenon_bulb",
+   "unless": "\\bkit\\b"
+  },
+  {
+   "re": "\\bled\\b.*(?<![a-z0-9/])(?:h\\s?-?(?:[1-9]|1[0-9]|27\\s?w?\\s?/\\s?[12])|hb\\s?[34]|hir\\s?2|hs\\s?1|psx\\s?2[46]\\s?w|py\\s?2[14]\\s?w|p\\s?21\\s?(?:/\\s?5\\s?)?w|wy?\\s?(?:21|16|5|3)\\s?(?:/\\s?5\\s?)?w|t\\s?4\\s?w|r\\s?(?:5|10)\\s?w|c\\s?(?:5|10)\\s?w|h\\s?(?:6|21)\\s?w|t10|ba\\s?15s|bay\\s?15d|bau\\s?15s)(?![a-z0-9])|(?<![a-z0-9/])(?:h\\s?-?(?:[1-9]|1[0-9]|27\\s?w?\\s?/\\s?[12])|hb\\s?[34]|hir\\s?2|hs\\s?1|psx\\s?2[46]\\s?w|py\\s?2[14]\\s?w|p\\s?21\\s?(?:/\\s?5\\s?)?w|wy?\\s?(?:21|16|5|3)\\s?(?:/\\s?5\\s?)?w|t\\s?4\\s?w|r\\s?(?:5|10)\\s?w|c\\s?(?:5|10)\\s?w|h\\s?(?:6|21)\\s?w|t10|ba\\s?15s|bay\\s?15d|bau\\s?15s)(?![a-z0-9]).*\\bled\\b|^(?:set\\s+(?:de\\s+)?\\d*\\s*)?bec\\w*\\s+(?:auto\\s+)?(?:cu\\s+)?led\\b",
+   "role": "led_car_bulb"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:\\d+\\s*(?:x\\s*)?)?bec\\w*\\b|^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:h\\s?-?(?:[1-9]|1[0-9]|27\\s?w?\\s?/\\s?[12])|hb\\s?[34]|hir\\s?2|hs\\s?1|psx\\s?2[46]\\s?w|py\\s?2[14]\\s?w|p\\s?21\\s?(?:/\\s?5\\s?)?w|wy?\\s?(?:21|16|5|3)\\s?(?:/\\s?5\\s?)?w|t\\s?4\\s?w|r\\s?(?:5|10)\\s?w|c\\s?(?:5|10)\\s?w|h\\s?(?:6|21)\\s?w|t10|ba\\s?15s|bay\\s?15d|bau\\s?15s)(?![a-z0-9])",
+   "role": "car_bulb"
+  }
+ ],
+ "veto": [
+  {
+   "role": "car_bulb",
+   "re": "\\bled\\b",
+   "to": "led_car_bulb"
+  },
+  {
+   "role": "car_bulb",
+   "re": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
+   "to": "xenon_bulb"
+  },
+  {
+   "role": "car_bulb",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "to": "car_part"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "\\b(?:decodor\\w*|decoder\\w*|rezistent\\w*|anulator\\w*|load\\s+resistor\\w*)\\b.*\\bcan[\\s-]?bus\\b|\\bcan[\\s-]?bus\\b.*\\b(?:decodor\\w*|decoder\\w*|rezistent\\w*|anulator\\w*|load\\s+resistor\\w*)\\b",
+   "to": "canbus_decoder"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "to": "car_part"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "\\bkit\\b",
+   "to": "hid_kit"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:adaptor\\w*|adaptoare|suport\\w*|soclu\\w*|dulie|mufa|mufe|conector\\w*|cablu\\w*|balast\\w*|droser\\w*|igniter\\w*|capac\\w*\\s+far)\\b",
+   "to": "car_part"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "car_bulb",
+   "re": "\\bxenon\\b",
+   "unless": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
+   "what": "a halogen bulb with «xenon» in the title («efect xenon», «Xenon Vision»)? it stays car_bulb; check that it is no gas discharge bulb"
+  },
+  {
+   "role": "led_car_bulb",
+   "re": "\\bkit\\b",
+   "what": "an LED «kit» with a fan or a driver: a bulb, or a conversion kit with a ballast-like driver? look at the page"
+  }
+ ]
+}

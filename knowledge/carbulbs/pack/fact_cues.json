@@ -1,0 +1,32 @@
+{
+ "units": [
+  "w",
+  "v",
+  "k",
+  "lm",
+  "buc"
+ ],
+ "cues": [
+  "(?<![a-z0-9/])(?:h\\s?-?(?:[1-9]|1[0-9]|27\\s?w?\\s?/\\s?[12])|hb\\s?[34]|hir\\s?2|hs\\s?1|psx\\s?2[46]\\s?w|py\\s?2[14]\\s?w|p\\s?21\\s?(?:/\\s?5\\s?)?w|wy?\\s?(?:21|16|5|3)\\s?(?:/\\s?5\\s?)?w|t\\s?4\\s?w|r\\s?(?:5|10)\\s?w|c\\s?(?:5|10)\\s?w|h\\s?(?:6|21)\\s?w|t10|ba\\s?15s|bay\\s?15d|bau\\s?15s)(?![a-z0-9])",
+  "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
+  "\\bcan[\\s-]?bus\\b|\\berror[\\s-]?free\\b|\\bfara\\s+erori\\b",
+  "\\boff[\\s-]?road\\b|\\bneomologat\\w*|\\bomologat\\w*|\\be\\d{1,2}\\b",
+  "\\bhalogen\\w*|\\bxenon\\b|\\bled\\b",
+  "\\b(?:12|24)\\s?v\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-11 with the carbulbs pack: the category codes, CAN-bus, approval, light source and voltage words the build reads in a description"
+}

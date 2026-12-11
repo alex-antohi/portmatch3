@@ -1,0 +1,27 @@
+[
+ {
+  "rule": "led_road_approval",
+  "text": "an LED replacement for a halogen headlamp bulb is legal only for the car models of the maker list",
+  "why": "the v3 engine has no `model_list` kind (RULE_KINDS.md P2c); the rule warns for every headlamp category. With a model list kind it could fit or block per car."
+ },
+ {
+  "rule": "hid_kit_legal",
+  "text": "a xenon conversion kit in a halogen headlamp: block or warn?",
+  "why": "one source (Wikipedia «Headlamp»); a block needs a second, independent source from a standard body or a maker (ECE R48 / R98 text); warn until then"
+ },
+ {
+  "rule": "bulb_power",
+  "text": "how many watts above the original bulb are still fine (a 60/55 W H4 against a «100/90 W» one)",
+  "why": "no source gives a margin; any watt above the original is a warning (assumed, never blocks)"
+ },
+ {
+  "rule": "voltage (attr)",
+  "text": "a page with «12V» in a title of a xenon bulb or a kit: is it the car voltage or the bulb voltage?",
+  "why": "xenon bulbs run on 85 V / 42 V from the ballast; voltage_v is not read for xenon_bulb"
+ },
+ {
+  "rule": "bulb_category (attr)",
+  "text": "«T10» and «sofit 36 mm» on LED pages are shapes, not ECE categories (T10 is W5W or W3W)",
+  "why": "not read (unknown); decide with Alex whether «T10» alone may be read as W5W"
+ }
+]

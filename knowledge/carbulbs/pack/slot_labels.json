@@ -1,0 +1,7 @@
+{
+ "bulb_category": "tipul becului mașinii tale (ex. H7, H4, W5W, D2S; scris pe becul vechi)",
+ "voltage_v": "tensiunea instalației mașinii (12 V la autoturisme, 24 V la camioane)",
+ "power_w": "puterea becului original (W, ex. 55)",
+ "canbus": "mașina îți arată «bec ars» (CAN-bus)",
+ "light_source": "farul tău e cu halogen sau xenon"
+}
