@@ -28,5 +28,10 @@
   "rule": "sys (v1)",
   "text": "quick-click systems (Gardena original vs «compatibil Gardena» vs other click systems)",
   "why": "v1 blocked only with a page quote; no maker page says which click systems join. Left out until a maker source is read"
+ },
+ {
+  "rule": "emitter_flow",
+  "text": "the 80 % edge of the source flow (a warning «takes almost all the flow»)",
+  "why": "ASSUMED: no maker sheet gives the margin (Rain Bird asks only for the total zone flow); the edge only warns (practice basis), never blocks. A maker design guide with a margin would replace it"
  }
 ]

@@ -101,3 +101,26 @@ head keys «descărcare», «evacuare», «(H-max)», a value after « | »; the
 suction or head (`not_keys` and the pattern gap); a tee «16x16x16mm» = 16 (a «16x20x16» reducer stays unknown); «Diametru (Ø mm): 16».
 Left out on purpose: «rezistent până la 5,5 bar» and «suportă o presiune de până la 10 bari» (it may be the burst pressure; the max pressure rule
 cites the page as a maximum), a single working pressure (`ai_single: none`), «D17» / 17 mm (no maker source for a 17 mm class: unknown).
+
+## Review round 1 (2026-12-11): fixes
+
+The review found 9 false fits (7 products), all from a wrong role that skipped a key check, plus wrong values. Fixed in the pack (a test on
+invented rows for each in `tests/packs/test_irrigation_pack.py`):
+| case | before | now |
+|---|---|---|
+| a drip connector with a thread in a «picurare» category («Racord tub picurare16x1/2 fe», «Ø16×3/4″ FE») | drip_line: no thread rule, fit for the 3/4" FE tap | a drip_line title that starts with racord / conexiune / conector / cuplă / prelungitor / mufă is a `drip_fitting` (thread and pipe read: block) |
+| gaskets, rings, valves, drills, cutters, punches, stakes, hooks, micro-tube in a «picurare» category | drip_line (pipe 16 = fit) | a drip_line title must start with tub / bandă / furtun; else `uncertain` (duză / diuză / ciupercă = dripper, reductor de presiune = pressure_reducer) |
+| a PE compression adaptor «Racord FE D32x1″», «FI D32x3/4″» | threaded_fitting: no pipe rule, fit for the 25 mm pipe | «D32x» names the PE pipe: `pe_fitting`, pipe 32 read: block |
+| «Wi-Fi» / «Hi-Fi» in a controller title | FI = female thread: FI-on-FI blocks for the PE buyer | the FI pattern skips «wi-» / «hi-» |
+| a hose set «... 1/2 inch ... adaptor robinet 3/4-1/2 inch», «cu adaptor 1/2"» | hose_in 3/4 (the tap thread) = fit for a 3/4" hose | a size after «adaptor» / «robinet» is never the hose size |
+| a sprinkler stand «2 1/2" X 2"» | thread_in 2 | «2 1/2"» and «3"» are read (outside the rule enum = unknown); both sizes = a conflict |
+| «filet interior/exterior» | female only | both genders = a conflict, none read |
+| a clamp «20-32MM» | pipe 32 | a size after «N-» is a range, never read |
+| a threaded product whose page names no gender, a buyer who gave one (pumps, filters, tap timers, sprinklers, reducers) | the size alone = fit | lead decision: `thread_gender` applies where `thread_size` applies and gives unknown in the main slot `thread` (FE joins FI only) |
+| industrial and other pumps (in-line circulation, normalised process pumps, pump series pages «22-262kW», sprayer, oil, hydraulic, vacuum, grease, AC condensate pumps) | garden_pump | `uncertain` (veto) |
+| a 9 V battery, a cable, a rain sensor, an extension module | irrigation_controller (the battery fit the 9 V buyer) | `uncertain` |
+| an AC condensate drain hose, an air hose, a saw part | garden_hose (the 16 mm drain hose was a 16 mm hose) | `uncertain`; air couplings, air filters, air regulators and paint guns leave hose_connector, irrigation_filter, pressure_reducer and spray_gun |
+| boxes, covers, membranes, cables in a valve category; ball valves, fittings, stands and pipes in a sprinkler category | irrigation_valve / sprinkler | `uncertain` |
+| `emitter_flow` 80 % edge | no source, no mark | `edge_source: assumed` (warn only, practice) and an open question |
+Generic (portmatch/market/gap.py): a market_gap port row is left out when one shop gives more than 85 % of its should-have or of its missing
+count (the rule of every pooled count; `pooled` is one function for all public files). The irrigation pump rows (one shop gave 88.6 %) drop.

@@ -3,7 +3,7 @@
 Privacy rules every public file keeps (docs/MARKET_DATA_DESIGN.md):
 - a market needs MIN_SHOPS shops or more;
 - counts are pooled over shops; a pooled count is published only when MIN_CONTRIB shops or more add to it and no shop gives more
-  than MAX_SHARE_PCT of it (`pooled` returns None otherwise);
+  than MAX_SHARE_PCT of it (`pooled` returns None otherwise; market_gap drops a port row whose should-have or missing count fails it);
 - the median needs SPREAD_MIN_SHOPS shops or more; min and max are never published (they are the value of one shop);
 - a per-port row needs MIN_SHOPS_PER_ROW shops or more and a base of MIN_PRODUCTS_PER_ROW products or more;
 - when a count is hidden, a second count of the same sum is hidden too (`hide_derivable`), so it cannot be computed by subtraction;
@@ -22,8 +22,9 @@ from portmatch.market import gap
 from portmatch.packs import load_pack
 
 MIN_SHOPS = gap.MIN_SHOPS
-MIN_CONTRIB = 2
-MAX_SHARE_PCT = 85
+MIN_CONTRIB = gap.MIN_CONTRIB
+MAX_SHARE_PCT = gap.MAX_SHARE_PCT
+pooled = gap.pooled   # one rule for every pooled count (market_gap rows included)
 SPREAD_MIN_SHOPS = 5
 MIN_SHOPS_PER_ROW = gap.MIN_SHOPS_PER_PORT
 MIN_PRODUCTS_PER_ROW = gap.MIN_PRODUCTS_PER_ROW
@@ -83,16 +84,6 @@ def too_few_shops(ctx):
     return 'fewer than %d shops in the market (%d): not publishable' % (MIN_SHOPS, n) if n < MIN_SHOPS else None
 
 
-def pooled(per_shop):
-    """Sum of {shop: count}, or None when it would show one shop's number: fewer than MIN_CONTRIB shops add to it, or one shop
-    gives more than MAX_SHARE_PCT of it. A total of 0 is published (it reveals nothing)."""
-    vals = [int(v) for v in per_shop.values()]
-    total = sum(vals)
-    if total == 0:
-        return 0
-    if sum(1 for v in vals if v > 0) < MIN_CONTRIB or max(vals) * 100 > MAX_SHARE_PCT * total:
-        return None
-    return total
 
 
 def hide_derivable(values, identities):

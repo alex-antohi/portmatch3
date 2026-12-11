@@ -117,12 +117,12 @@ def test_unknown_is_never_counted_as_written(tmp_path):
     prods = [_prod('bead', 'hole_mm', 'missing') for _ in range(6)] + [_prod('bead', 'hole_mm', 'not_applicable') for _ in range(4)] \
         + [_prod('bead', 'hole_mm', 'page', None)] * 2 + [_prod('bead', 'hole_mm', 'inferred', 1.0) for _ in range(2)]
     _shop(tmp_path, 'a', prods)
-    _shop(tmp_path, 'b', _beads(10, 0))
-    _shop(tmp_path, 'c', _beads(10, 0))
+    _shop(tmp_path, 'b', _beads(9, 1))       # b and c miss one each: shop a alone would give 100 % of the missing count (row dropped)
+    _shop(tmp_path, 'c', _beads(9, 1))
     c = gap.shop_counts(prods, gap.fit_ports(gap.load_pack('craft')))
     assert c['hole_mm'] == [10, 8]            # 4 not applicable left out; 2 null values + 6 missing are missing; inferred counts as a value
     p = _port(_run(tmp_path), 'hole_mm')
-    assert p['products_should_have'] == 30 and p['products_missing'] == 8
+    assert p['products_should_have'] == 30 and p['products_missing'] == 10
 
 
 def test_role_must_carry_the_port(tmp_path):
@@ -244,3 +244,37 @@ def test_a_shop_set_up_but_not_crawled_is_not_a_market_shop(tmp_path):
     (w / 'shop.json').write_text(json.dumps({'domain': 'w.example.test', 'pack': 'craft'}), encoding='utf-8')
     (w / 'crawl.json').write_text('{}', encoding='utf-8')
     assert gap.market_shops('craft', tmp_path / 'shops') == ['s1']
+
+
+def test_one_shop_over_85_pct_of_a_row_drops_it(tmp_path):
+    """review irrigation 2026-12-11: the 85 % rule of the pooled counts holds for every port row too (should-have and missing counts)"""
+    _shop(tmp_path, 'a', _beads(80, 20))    # 100 of 106 products that should have the port: 94 % from one shop
+    _shop(tmp_path, 'b', _beads(2, 1))
+    _shop(tmp_path, 'c', _beads(2, 1))
+    out = _run(tmp_path)
+    assert _port(out, 'hole_mm') is None
+    assert any('85%' in n for n in out['method']['notes'])
+
+
+def test_one_shop_over_85_pct_of_the_missing_drops_the_row(tmp_path):
+    _shop(tmp_path, 'a', _beads(1, 18))     # 18 of 19 missing products from one shop (should-have 19 / 29 / 29: no shop over 85 %)
+    _shop(tmp_path, 'b', _beads(9, 0))
+    _shop(tmp_path, 'c', _beads(8, 1))
+    assert _port(_run(tmp_path), 'hole_mm') is None
+
+
+def test_rows_within_the_share_rule_stay(tmp_path):
+    _shop(tmp_path, 'a', _beads(40, 40))    # 80 of 100 products (80 %) and 40 of 46 missing (87 %): the missing count fails
+    _shop(tmp_path, 'b', _beads(7, 3))
+    _shop(tmp_path, 'c', _beads(7, 3))
+    assert _port(_run(tmp_path), 'hole_mm') is None
+    _shop(tmp_path, 'd', _beads(5, 5))      # 40 of 51 missing (78 %), 80 of 110 products (73 %): published
+    p = _port(_run(tmp_path), 'hole_mm')
+    assert p['products_should_have'] == 110 and p['products_missing'] == 51
+
+
+def test_pooled_is_one_rule_for_every_public_file():
+    from portmatch.market import common
+    assert common.pooled is gap.pooled and common.MAX_SHARE_PCT == gap.MAX_SHARE_PCT == 85
+    assert gap.pooled({'a': 86, 'b': 14}) is None and gap.pooled({'a': 85, 'b': 15}) == 100 and gap.pooled({'a': 5, 'b': 0}) is None
+    assert gap.pooled({'a': 0, 'b': 0}) == 0

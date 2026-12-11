@@ -573,6 +573,97 @@
    ],
    "evidence_url": "https://osram.co.uk/am/night-breaker-led.jsp",
    "evidence_quote": "the vehicle models and light functions currently listed in the compatibility list"
+  },
+  {
+   "id": "led_signal_approval",
+   "slot": "approval",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "led_car_bulb"
+   ],
+   "note": "review round 1 fix 4 (2026-12-11): warn only. The maker says its LED replacement lamps have no ECE approval for any outside lamp; inside the car (dome light, boot) it does not matter, so it never blocks",
+   "cases": [
+    {
+     "when": {
+      "p": "sp.bulb_category",
+      "in": [
+       "P21W",
+       "PY21W",
+       "P21/5W",
+       "W21W",
+       "WY21W",
+       "W21/5W",
+       "W16W",
+       "WY16W",
+       "W5W",
+       "WY5W",
+       "W3W",
+       "T4W",
+       "R5W",
+       "R10W",
+       "C5W",
+       "C10W",
+       "H6W",
+       "H21W",
+       "PW24W",
+       "PWY24W"
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: becurile LED de schimb pentru poziție, semnalizare, stop sau număr nu au, de obicei, omologare ECE pentru drumurile publice; în interiorul mașinii (plafonieră, portbagaj) se pot folosi."
+    }
+   ],
+   "evidence_id": "osram_led_signal",
+   "evidence_ids": [
+    "osram_led_signal"
+   ],
+   "evidence_url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "evidence_quote": "These products do not have ECE approval"
+  },
+  {
+   "id": "signal_colour",
+   "slot": "colour",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "car_bulb",
+    "led_car_bulb"
+   ],
+   "note": "review round 1 fix 4 (2026-12-11): warn only. The front position lights must give white light; a W5W-type bulb whose title names a colour (red, blue, amber, multicolour) is wrong for them, right for a red rear lamp: the engine does not know the lamp, so it warns. Amber (Y) categories are not checked",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.bulb_category",
+        "in": [
+         "W5W",
+         "W3W",
+         "T4W",
+         "C5W",
+         "C10W",
+         "W16W",
+         "H6W"
+        ]
+       },
+       {
+        "p": "p.t",
+        "re": "ro[sș]u|ro[sș]ie|albastr|portocal|galben|verde|\\bmov\\b|\\broz\\b|multicolor|\\brgb\\b|dual\\s*colou?r|\\bred\\b|\\bblue\\b|\\bamber\\b|\\byellow\\b|\\bgreen\\b"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "quote": "p.t",
+     "msg": "Atenție: becul dă lumină colorată («{p.t|cut:70}»); luminile de poziție din față trebuie să fie albe. Pune-l doar într-o lampă de aceeași culoare sau în interior."
+    }
+   ],
+   "evidence_id": "wiki_position_white",
+   "evidence_ids": [
+    "wiki_position_white"
+   ],
+   "evidence_url": "https://en.wikipedia.org/wiki/Automotive_lighting",
+   "evidence_quote": "The front position lights on any vehicle must emit white light"
   }
  ]
 }

@@ -32,7 +32,7 @@ Common rule fields (all kinds):
 | `basis` | `physical`, `standard`, `safety`, `identity`, `list`, `practice`, `premise` (section 2) |
 | `msgs` | Romanian message templates (section 4); each kind lists its keys |
 
-Verdict levels: `fits`, `warn`, `unknown`, `block`. Labels (`Se potrivește`, `Atenție`, `Nu știm încă`, `Nu se potrivește`), aggregation over the parts (`SiteUX.aggregateVerdict`: block beats unknown beats warn beats fits; an unknown MAIN slot is never lifted by a fitting optional one; an independent warning survives an `unknown` label) and explanation lint (`SiteUX.lintExplanation`) come from `extract/site_ux.js`. `engine.main_slots` lists the MAIN slots; every other slot is optional.
+Verdict levels: `fits`, `warn`, `unknown`, `block`. Labels (`Se potrivește`, `Atenție`, `Nu știm încă`, `Nu se potrivește`), aggregation over the parts (`SiteUX.aggregateVerdict`: block beats unknown beats warn beats fits; an explicit `unknown` part of ANY rule, main slot or not, is never lifted to `fits` or `warn` (lead decision 2026-12-11, 0 false allows: a rule that must not hold back a fit writes no part); an independent warning survives an `unknown` label) and explanation lint (`SiteUX.lintExplanation`) come from `extract/site_ux.js`. `engine.main_slots` lists the MAIN slots; every other slot is optional.
 
 Value spec (`V`) accepted wherever a kind says "value": a number/boolean literal; a path string (`"h.pres"`); `{"const": "bar"}`; `{"path": "sp.thr.bsp", "map": {"true": "bsp"}}` (map after reading, key = String(value)); `{"path": "sp.flow.lph", "agg": "min"|"max"|"sum"|"first"|"count"}`; add `"num": true` to force `Number()`. v16: `{"lookup": "sp.feed", "by": "h.body_weight_kg", "lo": "lo", "hi": "hi", "val": "g"}` reads a value from a TABLE of the product (rows `{lo, hi, g}`; the first row with `lo <= by <= hi`; no row or no `by` = missing). A data value written as `{v, q}` (value + its page quote) is read through `.v` by `range_fit`, `enum_fit` num mode and the cart checks.
 
@@ -136,7 +136,7 @@ A standard-defined value of the host against the product's: BSP/NPT, USB-C/Light
 
 | key | meaning |
 |---|---|
-| `main_slots` | slots whose `unknown` is never lifted by a fitting optional slot (aggregation, `SiteUX.aggregateVerdict`) |
+| `main_slots` | slots that are never skipped when they have no level (aggregation, `SiteUX.aggregateVerdict`); an explicit `unknown` part holds back a fit on every slot |
 | `labels` | `{key: {value: text}}` used by `{x\|lab:key}` and by `enum_fit.labels` |
 | `calc.rules[]` | recipe rules (RecipeCalc format) for the calculator box; the first rule whose required inputs are given runs. Output ids are `{out.<id>}` in `SITE.calc_ui.result` |
 | `calc.sizes` | `{output_key: {path, noun, roles}}`: where the pack sizes of the products for an output live (`sp.roll.m`); falls back to `calc.sizes_path` / `calc.noun` |

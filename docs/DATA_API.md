@@ -30,7 +30,7 @@ Update cadence: run it after each build of any shop of the market. The site read
 | `publishable` | boolean | `false`: do not show any number. Show nothing, or a neutral text. |
 | `reason` | string or null | Why the market is not publishable. `null` when it is. |
 | `headline` | object or null | The one big number. `null` when not publishable. |
-| `ports` | array | One row per listed port, sorted by `missing_pct_pooled`, highest first. Empty when not publishable. |
+| `ports` | array | One row per listed port, sorted by `missing_pct_pooled`, highest first. Empty when not publishable. A port is left out when one shop gives more than 85% of its `products_should_have` or of its `products_missing`, or fewer than 2 shops add to either count (the same rule as every pooled count; stated in `method.notes`). |
 | `method` | object | The method notes. The site must show them (or a link to them) next to the numbers. |
 
 ### `headline`

@@ -7,7 +7,7 @@
 //  5. parseBudget                     'sub 150 lei' / 'pret 150 lei' / 'maxim 1.000 lei' set the price field and are removed from the words
 //  6. noResultsMessage                0 hits -> 'Nu am găsit «q»' + what the shop does sell + a way on; for things the shop does not sell: 'nu avem'
 //  7. explainUnits                    W/l, l/h, lph, x pe oră, M10x1, W21.8, mm interior/exterior get one plain sentence next to the first use
-//  9. aggregateVerdict / labelProblems  (iter 07, L72) one verdict from several slots: empty optional slot skipped; fits on an optional attribute + unknown on the MAIN one = unknown; label must match the explanation; self-comparison never 'nu știm'
+//  9. aggregateVerdict / labelProblems  (iter 07, L72) one verdict from several slots: empty optional slot skipped; fits on an optional attribute + unknown on the MAIN one = unknown; an explicit unknown on ANY slot = unknown, never warn or fits (lead decision 2026-12-11, 0 false allows); label must match the explanation; self-comparison never 'nu știm'
 // 10. packCount                      whole-pack count ALWAYS shown when a quantity is entered (72 cards -> 2 packs of 50)
 // 11. giftPlan                       gift intent = finished, safe products first (no compat dependency), then accessories; 'alegere sigură' when the giver knows nothing
 // 12. expandQuery / parsePlayers / parseAge / offDomain / explainJargon   domain synonym packs, '2 jucători' and 'copil de 8 ani' read from the query, off-domain query -> 'nu am găsit', jargon glossary
@@ -147,13 +147,12 @@
     const used = [], skipped = [];
     (parts || []).forEach(p => { const empty = p.empty || p.lvl === null || p.lvl === undefined || p.lvl === 'empty'; if (empty && p.optional && !p.main) skipped.push(p.slot); else used.push(empty ? Object.assign({}, p, {lvl: 'unknown'}) : p); });
     if (!used.length) return {lvl: null, label: null, why: [], skipped, notes: []};
-    const any = l => used.some(p => p.lvl === l), mains = used.filter(p => p.main);
+    const any = l => used.some(p => p.lvl === l);
     let lvl;
     if (any('block')) lvl = 'block';
-    else if (mains.some(p => p.lvl === 'unknown')) lvl = 'unknown';            // fits on an optional attribute never lifts an unknown main one
+    else if (any('unknown')) lvl = 'unknown';   // fits on another attribute never lifts an explicit unknown, main or optional (lead decision 2026-12-11: 0 false allows; a rule that must not hold back a fit writes no part)
     else if (any('warn')) lvl = 'warn';
-    else if (any('unknown') && !mains.length) lvl = 'unknown';
-    else lvl = 'fits';                                                          // an unknown OPTIONAL attribute with a fitting main one stays fits, listed in notes
+    else lvl = 'fits';
     const order = {block: 0, unknown: 1, warn: 2, fits: 3}, why = used.slice().sort((a, b) => order[a.lvl] - order[b.lvl]).map(p => ({slot: p.slot, lvl: p.lvl, msg: p.msg}));
     const notes = lvl === 'unknown' ? used.filter(p => p.lvl === 'fits').map(p => p.msg) : used.filter(p => p.lvl === 'unknown').map(p => p.msg);
     const warnings = lvl === 'unknown' ? used.filter(p => p.lvl === 'warn').map(p => ({slot: p.slot, msg: p.msg})) : [];   // (iter 10, L103) a warning that does not depend on the unknown value (abrasive fibre + brass nozzle) is ALWAYS shown, even when the label is 'unknown'

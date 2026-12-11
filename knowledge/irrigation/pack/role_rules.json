@@ -32,7 +32,7 @@
  ],
  "title": [
   {
-   "re": "^(?:kit|sistem\\s+complet)\\b.*\\b(?:irigat\\w*|picurare|udare|stropire|aspersie)\\b",
+   "re": "^(?:kit|sistem\\s+complet)\\b.*\\b(?:iriga\\w*|picurare|udare|stropire|aspersie)\\b",
    "role": "irrigation_kit"
   },
   {
@@ -101,7 +101,7 @@
    "role": "pe_pipe"
   },
   {
-   "re": "^(?:cot|teu|mufa|dop|reductie|racord|cruce|colier)\\w*\\b.*\\b(?:compresiune|pehd|polietilena|(?:16|20|25|32|40|50|63)\\s?mm)\\b",
+   "re": "^(?:cot|teu|mufa|dop|reductie|racord|cruce)\\w*\\b.*(?:\\b(?:compresiune|pehd|polietilena|(?:16|20|25|32|40|50|63)\\s?mm)\\b|\\bd\\s?(?:16|20|25|32|40|50|63)\\s?[x×])|^colier\\w*\\s+(?:de\\s+)?bransa\\w*",
    "role": "pe_fitting"
   },
   {
@@ -131,6 +131,12 @@
    "to": "spray_gun"
   },
   {
+   "role": "garden_hose",
+   "re": "\\b(?:condens\\w*|dren|aer|compresor|comprimat|stihl|snec|cereale|aspirator\\w*|hidraulic\\w*|pneumatic\\w*|combustibil|benzina|motorina|ulei|gaz)\\b",
+   "to": "uncertain",
+   "note": "review 2026-12-11: an AC condensate drain hose, an air or fuel hose, a saw part is no garden hose"
+  },
+  {
    "role": "drip_line",
    "re": "^(?:teu|teuri|cot|coturi|dop|dopuri|mufa|mufe|conector\\w*|start|minivan\\w*|robinet\\w*|cruce|niplu|reductie|reductii|gromet\\w*)\\b",
    "to": "drip_fitting"
@@ -144,6 +150,28 @@
    "role": "drip_line",
    "re": "^filtr\\w*",
    "to": "irrigation_filter"
+  },
+  {
+   "role": "drip_line",
+   "re": "^(?:racord\\w*|conexiune\\w*|conector\\w*|cupla\\w*|prelungitor\\w*|mufa\\w*)\\b",
+   "to": "drip_fitting",
+   "note": "review 2026-12-11: a drip connector in a «picurare» category is a fitting (its thread and its pipe are read), never the line"
+  },
+  {
+   "role": "drip_line",
+   "re": "^(?:duza|diuza|ciuperca)\\w*\\b",
+   "to": "dripper"
+  },
+  {
+   "role": "drip_line",
+   "re": "^(?:reductor|regulator)\\w*\\s+(?:de\\s+)?presiune\\b",
+   "to": "pressure_reducer"
+  },
+  {
+   "role": "drip_line",
+   "re": "^(?!(?:tub|tubul|tuburi|banda|benzi|furtun)\\b)",
+   "to": "uncertain",
+   "note": "review 2026-12-11: a drip line title starts with tub / bandă / furtun; anything else in a «picurare» category (inel, garnitură, valvă, burghiu, freză, perforator, tijă, cârlig, micro-tub ...) is not the line"
   },
   {
    "role": "sprinkler",
@@ -164,6 +192,70 @@
    "role": "garden_pump",
    "re": "^furtun\\w*",
    "to": "garden_hose"
+  },
+  {
+   "role": "garden_pump",
+   "re": "^filtr\\w*",
+   "to": "irrigation_filter"
+  },
+  {
+   "role": "garden_pump",
+   "re": "\\b(?:stropit\\w*|vermorel|ulei|hidraulic\\w*|^pomp\\w*\\s+manual\\w*|gresa\\w*|vid|vacuum|condens\\w*|aer\\s+conditionat|circulat\\w*|in-line|inline|normalizat\\w*|anticalcar|solutie|combustibil|motorina|carburant|bicicl\\w*|sewage)\\b|\\(\\s*\\d+(?:[.,]\\d+)?\\s*-\\s*\\d+(?:[.,]\\d+)?\\s*kw\\b",
+   "to": "uncertain",
+   "note": "review 2026-12-11: sprayer, oil, hydraulic, vacuum, grease, AC condensate, in-line circulation and process (normalised) pumps and a pump series page («22-262kW») are no garden water pump"
+  },
+  {
+   "role": "irrigation_controller",
+   "re": "^(?:cablu|baterie|baterii|acumulator\\w*|senzor\\w*|modul\\w*|transformator\\w*|alimentator\\w*)\\b",
+   "to": "uncertain",
+   "note": "review 2026-12-11: a 9 V battery, a cable, a rain sensor, an extension module is no controller"
+  },
+  {
+   "role": "irrigation_valve",
+   "re": "^(?:capac|boxa|cutie|cablu|membrana|conector|surubelnita|banda)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "sprinkler",
+   "re": "^(?:robinet|niplu|reductie|dop|clema|clips|cot|teu|mufa|adaptor|ancora|suport|surubelnita|banda|furtun|teava|tronson|coloana|vana|pistol|racord|prelungitor|baza|trepied)\\b",
+   "to": "uncertain",
+   "note": "review 2026-12-11: a ball valve, a fitting, a stand or a pipe in a sprinkler category is no sprinkler"
+  },
+  {
+   "role": "dripper",
+   "re": "^(?:suport|tija|carlig|picior|perforator|dop|robinet|teu|cot|conector|furtun|tub)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "pe_pipe",
+   "re": "^(?:cleste|tambur|cheie|start|dop|mufa|racord|colier|adaptor|conector)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "hose_connector",
+   "re": "\\b(?:aer|compresor|comprimat|gel|fire|dozator|electric\\w*)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "irrigation_filter",
+   "re": "\\b(?:aer|spuma|aspirator\\w*|ulei|combustibil|benzina|motorina|uv|alge|stihl|polen|cabina|acvariu\\w*)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "pressure_reducer",
+   "re": "\\b(?:aer|vopsit|pistol|ungator|gaz|oxigen|acetilena|butelie)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "threaded_fitting",
+   "re": "\\b(?:carota|unc|biti|bit|grade|hexagonal|tubulare|aer|m10x1)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "spray_gun",
+   "re": "\\b(?:aer|vopsit|pneumatic\\w*|tornador|silicon\\w*|gresa\\w*|spuma|sablat\\w*)\\b",
+   "to": "uncertain",
+   "note": "review 2026-12-11: an air, paint or grease gun is no garden spray gun"
   }
  ],
  "suspect": [

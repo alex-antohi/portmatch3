@@ -165,6 +165,26 @@
    ],
    "read": "2026-12-11",
    "note": "OSRAM product page: «ECE category» WY16W, lamp base W2.1x9.5d, 16 W. Same cap as W16W but amber light: its own ECE category (ECE R37 sheet «CATEGORIES W16W AND WY16W»), so a separate value (round 2)."
+  },
+  {
+   "id": "osram_led_signal",
+   "url": "https://osram.com/am/services/faqs-for-automotive-lighting/am_com_faqs_automotive_lighting_3.jsp",
+   "quote": "These products do not have ECE approval",
+   "rules": [
+    "led_signal_approval"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM FAQ, «What are the legal risks when using LEDriving replacement lamps?»: «These products do not have ECE approval and must not be used on public roads in any exterior application.» The listed uses include position, brake and dome lights."
+  },
+  {
+   "id": "wiki_position_white",
+   "url": "https://en.wikipedia.org/wiki/Automotive_lighting",
+   "quote": "The front position lights on any vehicle must emit white light",
+   "rules": [
+    "signal_colour"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Automotive lighting», front position lamps (UN/ECE); the same article: «side-facing lights and all turn signals must emit amber light», rearward lights red."
   }
  ]
 }

@@ -213,7 +213,7 @@ function evalFit(p, h0) {
 function evalFit1(p, h0) {
   const h = h0 && h0._prepped ? h0 : Object.assign(prepHost(h0), {_prepped: true}), sp = p.sp || {}, parts = [], H = h.H, role = p.r;
   const ctx = {p, sp, h, H, src: h._src, vars: {}, append: [], xnotes: [], conflicts: [], bridge: false, cls: clsOf(p)};
-  const add = (slot, lvl, msg, quote, basis) => { const l2 = capBasis(basis, lvl, quote); const mn = MAIN.has(slot) || !!ctx.mainRule; parts.push({slot, rule: slot, lvl: l2, msg, quote: quote || null, basis: basis || null, main: mn, optional: !mn}); };   // v19: a rule of kind host_requirement is always MAIN: an unknown host value for something the page demands is never lifted by a fitting optional slot
+  const add = (slot, lvl, msg, quote, basis) => { const l2 = capBasis(basis, lvl, quote); const mn = MAIN.has(slot) || !!ctx.mainRule; parts.push({slot, rule: slot, lvl: l2, msg, quote: quote || null, basis: basis || null, main: mn, optional: !mn}); };   // v19: a rule of kind host_requirement is always MAIN. Any explicit unknown part (main or not) keeps the verdict from fits (SiteUX.aggregateVerdict, lead decision 2026-12-11)
   const cfDone = {};   // class N38w (wheels 30w): a value the page gives TWICE, different (p.cf), is «nu știm» for the rules that read it, never dropped with them
   for (const r of E.rules || []) {
     if (r.roles && !r.roles.includes(role)) continue;

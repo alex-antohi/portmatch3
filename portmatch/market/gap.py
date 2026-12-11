@@ -30,6 +30,8 @@ MIN_SHOPS_PER_PORT = 3        # a port with fewer counted shops would show the e
 MIN_PRODUCTS_PER_ROW = 100    # a port row with fewer products that should have it is noise: it is left out
 MIN_SHOPS_FOR_SPREAD = 5      # the median with fewer counted shops is the exact value of a single shop: null. Min and max are never published (null).
 MIN_PRODUCTS_FOR_MEDIAN = 5   # a counted shop enters the per-shop median only with this many products that should have the port (pooled: all)
+MIN_CONTRIB = 2               # a pooled count needs this many shops that add to it (else it is one shop's number)
+MAX_SHARE_PCT = 85            # a pooled count where one shop gives more than this share is one shop's number: not published
 HAS_VALUE = ('page', 'ai_read', 'inferred', 'owner')
 SOURCE_FILE = 'data/products.json'
 
@@ -136,6 +138,18 @@ def shop_counts(products, ports):
     return out
 
 
+def pooled(per_shop):
+    """Sum of {shop: count}, or None when it would show one shop's number: fewer than MIN_CONTRIB shops add to it, or one shop
+    gives more than MAX_SHARE_PCT of it. A total of 0 is published (it reveals nothing). Every public file uses this rule."""
+    vals = [int(v) for v in per_shop.values()]
+    total = sum(vals)
+    if total == 0:
+        return 0
+    if sum(1 for v in vals if v > 0) < MIN_CONTRIB or max(vals) * 100 > MAX_SHARE_PCT * total:
+        return None
+    return total
+
+
 def _pct(a, b):
     return round(100.0 * a / b, 1)
 
@@ -168,6 +182,7 @@ def market_gap(market, shops=None, build_root=None, shops_root=None):
                         'The median is given only when %d or more such shops are counted for the port; with fewer it would be the value of a single shop (null). Min and max are not published.' % MIN_SHOPS_FOR_SPREAD,
                         'A port is listed only when %d or more shops are counted and %d or more products should have it.' % (MIN_SHOPS_PER_PORT, MIN_PRODUCTS_PER_ROW),
                         'A shop counts for a port only when at least one other shop states the port on %d%% or more of its products that should have it.' % OTHERS_WRITE_PCT,
+                        'A port is left out when one shop gives more than %d%% of its products that should have it or of its missing products, or fewer than %d shops add to either count (the row would show one shop).' % (MAX_SHARE_PCT, MIN_CONTRIB),
                         'Aggregate only: no shop, domain, product or price is named.']}
     out = {'schema_version': SCHEMA_VERSION, 'market': market, 'market_name_ro': pack.get('name_ro') or market, 'publishable': False,
            'reason': None, 'headline': None, 'ports': [], 'method': method}
@@ -186,10 +201,10 @@ def market_gap(market, shops=None, build_root=None, shops_root=None):
         counted = [s for s in share if any((1 - share[o]) * 100 >= OTHERS_WRITE_PCT for o in share if o != s)]
         if len(counted) < MIN_SHOPS_PER_PORT or is_placeholder_label(p['label_ro'], pid):
             continue
-        n = sum(counts[s][pid][0] for s in counted)
-        if n < MIN_PRODUCTS_PER_ROW:
+        n = pooled({s: counts[s][pid][0] for s in counted})
+        miss = pooled({s: counts[s][pid][1] for s in counted})
+        if n is None or miss is None or n < MIN_PRODUCTS_PER_ROW:   # one shop's number, or noise: the row is left out
             continue
-        miss = sum(counts[s][pid][1] for s in counted)
         sh = [100.0 * share[s] for s in counted if counts[s][pid][0] >= MIN_PRODUCTS_FOR_MEDIAN]
         spread = len(sh) >= MIN_SHOPS_FOR_SPREAD
         rows.append({'id': pid, 'label_ro': p['label_ro'], 'label_product_ro': p['label_product_ro'],

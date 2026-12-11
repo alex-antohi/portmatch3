@@ -221,15 +221,55 @@
     "all": [
      {
       "not": {
-       "p": "sp.thread_gender",
+       "p": "h.thread_gender",
        "empty": true
       }
      },
      {
-      "not": {
-       "p": "h.thread_gender",
-       "empty": true
-      }
+      "any": [
+       {
+        "p": "p.r",
+        "in": [
+         "threaded_fitting",
+         "tap_connector",
+         "irrigation_valve",
+         "irrigation_filter",
+         "pressure_reducer",
+         "garden_pump",
+         "sprinkler"
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "irrigation_controller"
+         },
+         {
+          "p": "p.t",
+          "re": "robinet"
+         }
+        ]
+       },
+       {
+        "not": {
+         "p": "sp.thread_in",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "sp.thread_gender",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "sp.thread_std",
+         "empty": true
+        }
+       }
+      ]
      }
     ]
    },
@@ -241,6 +281,15 @@
     "text": "v1 rule thread (thread_pair, the gender part, basis standard): a joint is a male thread in a female one; two male or two female ends do not join"
    },
    "cases": [
+    {
+     "when": {
+      "p": "sp.thread_gender",
+      "empty": true
+     },
+     "slot": "thread",
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă filetul piesei este exterior (FE) sau interior (FI); FE intră doar în FI, deci nu putem spune că piesa se potrivește cu capătul tău cu filet {h.thread_gender|lab:thread_gender}. Verifică pe pagina produsului."
+    },
     {
      "when": {
       "all": [
@@ -304,7 +353,7 @@
    ],
    "evidence_url": "https://committee.iso.org/standard/33777.html",
    "evidence_quote": "Both internal and external threads are parallel threads",
-   "note": "round 2 (2026-12-11): two male or two female ends block whatever the size; a fit needs the size read on the page and given by the buyer (else unknown in the main slot thread)"
+   "note": "round 2 (2026-12-11): two male or two female ends block whatever the size; a fit needs the size read on the page and given by the buyer (else unknown in the main slot thread); lead decision (2026-12-11): a buyer who gave a gender gets unknown in the main slot thread on a threaded product whose page names no gender (a pump, filter, tap timer or sprinkler port), never a fit on the size alone; the rule applies where thread_size applies"
   },
   {
    "id": "thread_standard",
@@ -840,7 +889,7 @@
    },
    "edge_lvl": "warn",
    "quote": "sp.flow_lph.q",
-   "note": "v1 rule flow (range_fit, practice): n emitters × the flow of one against the flow of the source; 80 % is a practice margin (warn only)",
+   "note": "v1 rule flow (range_fit, practice): n emitters × the flow of one against the flow of the source; the 80 % edge is ASSUMED (no source gives the margin), so it only warns (edge_lvl warn), never blocks",
    "msgs": {
     "ok": "Se potrivește: {v.n} × {v.q} l/h rămâne sub debitul sursei tale ({v.flow} l/h).",
     "edge_hi": "Atenție: {v.n} × {v.q} l/h ia aproape tot debitul sursei tale ({v.flow} l/h); presiunea poate scădea la capăt.",
@@ -853,7 +902,8 @@
     "rainbird_xfd_flow"
    ],
    "evidence_url": "https://rainbird.com/sites/default/files/media/documents/2018-06/XFSeriesDesignGuide_3.pdf",
-   "evidence_quote": "you will need to identify total zone flow"
+   "evidence_quote": "you will need to identify total zone flow",
+   "edge_source": "assumed"
   },
   {
    "id": "pump_suction",

@@ -510,14 +510,14 @@ V6, UM, NX = ('Imprimantă FDM 1,75 mm, duză V6 din alamă de 0,4 mm, fără in
 SMALL, HOT, RESIN = ('Imprimantă FDM 1,75 mm, duză de 0,25 mm până la 240 °C, pat până la 60 °C',
                      'Imprimantă FDM 1,75 mm, duză până la 300 °C, pat până la 110 °C', 'Imprimantă cu rășină 405 nm')
 EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or None)
-    ('1', V6, {}, 'fits', None),
+    ('1', V6, {}, 'unknown', 'hotend_temp'),          # the page writes the print temperature, the buyer gave no nozzle maximum: an explicit «nu știm», never a fit (lead decision 2026-12-11)
     ('1', UM, {}, 'block', 'filament'),                 # 1,75 mm filament on a 2,85 mm printer
     ('1', HOT, {}, 'fits', None),
     ('1', RESIN, {}, 'block', 'tech'),                  # filament on a resin printer
     ('2', UM, {}, 'fits', None),
     ('2', V6, {}, 'block', 'filament'),
-    ('3', V6, {}, 'warn', 'enclosure'),                 # ABS without an enclosure: a warning, never a block
-    ('3', NX, {}, 'fits', None),
+    ('3', V6, {}, 'unknown', 'hotend_temp'),            # ABS without an enclosure: the warning stays in the notes; the nozzle maximum is not given (lead decision 2026-12-11)
+    ('3', NX, {}, 'unknown', 'hotend_temp'),
     ('3', SMALL, {}, 'warn', 'bed_temp'),               # the page asks 90-110 °C, the bed reaches 60 °C: one maker source, a warning (review round 1)
     ('3', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 220}, 'block', 'hotend_temp'),
     ('4', V6, {}, 'block', 'nozzle_wear'),              # the page says the hardened nozzle is required, the nozzle is brass
@@ -538,7 +538,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('14', NX, {}, 'fits', None),
     ('16', V6, {}, 'unknown', 'filament'),              # no diameter on the page: never «nu se potrivește»
     # round 2
-    ('17', V6, {}, 'warn', 'enclosure'),                # PC-ABS without an enclosure: the warning stays
+    ('17', V6, {}, 'unknown', 'hotend_temp'),           # PC-ABS without an enclosure: the warning stays in the notes; the nozzle maximum is not given
     ('17', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 230}, 'block', 'hotend_temp'),   # «240-260 ℃»
     ('18', V6, {}, 'warn', 'nozzle_wear'),              # PET-CF on brass
     ('18', NX, {}, 'fits', None),

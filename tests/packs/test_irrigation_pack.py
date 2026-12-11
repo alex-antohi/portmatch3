@@ -223,7 +223,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     sc = in_scope(pack)
     jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
     rr = pack['role_rules']
-    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] != 'uncertain'} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
@@ -348,6 +348,37 @@ ROWS = [
     R(67, 'Pompa de suprafata 600W', [], {'Inaltime maxima de aspiratie': '8 m'}),
     R(68, "Adaptor cupla rapida 1/2'' FE", [], {}),                     # a thread, not a hose size
     R(69, 'Pompa centrifugala 1,5 kW', [], {}, 'Pompa are rotor dublu. | Debit maxim, m3/h | 46 m | Presiunea maxima de lucru | 4,6 bar'),   # a lone «46 m» is neither suction nor head
+    # review round 1 (2026-12-11): false fits from wrong roles and wrong values (wordings of the real shops, invented rows)
+    R(70, 'Racord tub picurare16x1/2 fe cu cupla, albastru', ['Irigatii', 'Picurare'], {}),        # a drip connector with a thread is no drip line
+    R(71, 'Racord tub picurare Ø16×3/4″ FE cu cuplă – conector drept', ['Picurare'], {}),
+    R(72, 'Racord FE D50x1″', [], {}),                                                              # a PE compression adaptor named by «D50x»
+    R(73, 'Racord FI D32x3/4″', [], {}),
+    R(74, 'Set rola 15m furtun gradina PVC impletit 1/2 inch cu duza, conectori si adaptor robinet 3/4-1/2 inch', ['Furtunuri'], {}),   # the 3/4 is the tap
+    R(75, 'Furtun Lay-Flat PE ECO3 - cu adaptor 1/2"', ['Furtunuri'], {}),
+    R(76, 'Programator de exterior 4 zone, Wi-Fi ready', [], {}),                                  # «Wi-Fi» is no FI
+    R(77, 'Garnitura racord 16 mm', ['Picurare'], {}),
+    R(78, 'Inel prindere tub 16 mm', ['Picurare'], {}),
+    R(79, 'Burghiu perforare manual 16 mm', ['Picurare'], {}),
+    R(80, 'Tijă fixare tub picurare', ['Picurare'], {}),
+    R(81, 'Valva auto-curatire tub + clips 16mm', ['Picurare'], {}),
+    R(82, 'Freza manuala pentru picurare', ['Picurare'], {}),
+    R(83, 'Cârlig suport tub picurare 16 mm', ['Picurare'], {}),
+    R(84, 'Duza picurare la radacina 3.8l/h', ['Picurare'], {}),
+    R(85, 'Reductor de presiune la 2.8 bari', ['Picurare'], {}),
+    R(86, 'Prelungitor picurare 17mm', ['Picurare'], {}),
+    R(87, 'Conexiune cot cu inel de blocare pentru banda de picurare', ['Picurare'], {}),
+    R(88, 'Baterie 9V alcalina', ['Programatoare'], {}),                                            # a battery is no controller
+    R(89, 'Pompă de condens pentru aer condiționat', [], {}),
+    R(90, 'Furtun condens spiralat (DREN) 16 mm', [], {}),
+    R(91, 'Pompa Circulatie In-Line 25/60-180', [], {}),
+    R(92, 'Pompă submersibilă Ns4 Noryl (1.5-7.5kW, H=27-120m)', [], {}),                          # a pump series page
+    R(93, 'Motopompa apa diesel - pornire electrica / manuala', [], {}),
+    R(94, 'Aspersor tun cu reductor', [], {'Racord': '2 1/2" X 2"'}),                                # a list of two sizes: never 2
+    R(95, 'Cot metalic 90° cu filet interior/exterior', [], {}),                                    # both genders: none read
+    R(96, 'Colier metalic, 20-32MM', [], {}),                                                       # a clamp range, never a 32 mm part
+    R(97, 'Colier branșare 32 mm x 3/4”', [], {}),
+    R(98, 'Filtru aer si ungator cu regulator de presiune', [], {}),
+    R(99, 'Robinet 1" cu bila si filet', ['Aspersoare'], {}),                                     # a ball valve in a sprinkler category
 ]
 WANT_ROLES = ['drip_line', 'drip_fitting', 'drip_fitting', 'pe_pipe', 'pe_fitting', 'pe_fitting', 'threaded_fitting', 'threaded_fitting', 'garden_hose',
               'hose_connector', 'hose_connector', 'tap_connector', 'irrigation_valve', 'irrigation_valve', 'irrigation_controller', 'irrigation_controller',
@@ -357,7 +388,11 @@ WANT_ROLES = ['drip_line', 'drip_fitting', 'drip_fitting', 'pe_pipe', 'pe_fittin
               'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'tap_connector',
               'tap_connector', 'irrigation_valve', 'sprinkler', 'sprinkler', 'sprinkler', 'sprinkler', 'dripper', 'dripper', 'dripper', 'drip_line',
               'drip_line', 'garden_hose', 'garden_pump', 'garden_pump', 'garden_pump', 'garden_pump', 'drip_fitting', 'drip_fitting', 'drip_fitting',
-              'drip_fitting', 'pe_fitting', 'sprinkler', 'irrigation_controller', 'garden_pump', 'garden_pump', 'hose_connector', 'garden_pump']
+              'drip_fitting', 'pe_fitting', 'sprinkler', 'irrigation_controller', 'garden_pump', 'garden_pump', 'hose_connector', 'garden_pump',
+              'drip_fitting', 'drip_fitting', 'pe_fitting', 'pe_fitting', 'garden_hose', 'garden_hose', 'irrigation_controller', 'uncertain', 'uncertain',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'dripper', 'pressure_reducer', 'drip_fitting', 'drip_fitting', 'uncertain',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'garden_pump', 'sprinkler', 'threaded_fitting', 'uncertain', 'pe_fitting', 'uncertain',
+              'uncertain']
 
 
 def _val(v):
@@ -420,6 +455,24 @@ def test_round2_values(built):
     assert sp['59'] == {'pipe_od_mm': '16'} and sp['60'] == {'pipe_od_mm': '16'} and sp['61'] == {} and sp['62'] == {}
     assert sp['63'] == {'pipe_od_mm': '32', 'thread_gender': 'male'}
     assert sp['68'] == {} and 'suction_m' not in sp['69'] and 'head_m' not in sp['69']
+
+
+def test_review_round1_values(built):
+    """review round 1 (2026-12-11): «Wi-Fi» is no FI; a size after «adaptor (robinet)» is the tap thread, never the hose; «2 1/2" X 2"» is two
+    sizes (never 2); «filet interior/exterior» names both genders; «20-32MM» is a range; «D32x» names the PE pipe of a compression adaptor"""
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    assert sp['70'] == {'pipe_od_mm': '16', 'thread_in': '1/2', 'thread_gender': 'male'}
+    assert sp['71'] == {'pipe_od_mm': '16', 'thread_in': '3/4', 'thread_gender': 'male'}
+    assert sp['72'] == {'pipe_od_mm': '50', 'thread_in': '1', 'thread_gender': 'male'}
+    assert sp['73'] == {'pipe_od_mm': '32', 'thread_in': '3/4', 'thread_gender': 'female'}
+    assert sp['74'] == {'hose_in': ['1/2']} and sp['75'] == {}
+    assert sp['76'] == {}
+    assert 'thread_in' not in sp['94'] and 'thread_gender' not in sp['95'] and sp['97'] == {'pipe_od_mm': '32', 'thread_in': '3/4'}
+    syn = load_pack(MARKET)['attr_synonyms']
+    for t in ('Programator Wi-Fi 6 zone', 'Modul WI-FI integrat', 'Programator cu wi fi', 'Boxa Hi-Fi'):
+        assert map_attrs.enum_hits(syn['thread_gender'], t) == {}, t
+    assert set(map_attrs.enum_hits(syn['thread_gender'], 'Mufa 3/4 FI')) == {'female'}
+    assert map_attrs.enum_hits(syn['pipe_od_mm'], 'Colier metalic 20-32MM') == {}
 
 
 AI_QUOTES = [   # (attr, quote of a real AI answer, reworded where it named a shop; the value the pack patterns must read, None = nothing)
@@ -522,10 +575,10 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('19', DRIP, {}, 'fits', None),
     ('19', {}, {'supply_bar': 4, 'source_lph': 300, 'emitter_count': 100}, 'warn', 'flow'),   # 400 l/h on a 300 l/h source: practice, a warning
     ('20', DRIP, {}, 'block', 'thread'),
-    ('20', {}, {'thread_in': '1/2', 'thread_gender': 'female', 'supply_bar': 1.5}, 'warn', 'pressure'),
+    ('20', {}, {'thread_in': '1/2', 'thread_gender': 'female', 'supply_bar': 1.5}, 'unknown', 'flow'),   # the pressure warning stays in the notes; the source flow is not given: «nu știm» (engine lead decision 2026-12-11)
     ('21', DRIP, {}, 'block', 'thread'),
     ('22', NPT, {}, 'block', 'thread_std'),
-    ('22', DRIP, {}, 'fits', None),
+    ('22', DRIP, {}, 'unknown', 'thread'),         # lead decision 2026-12-11: the buyer gave a gender, the page names none: unknown, never fit
     ('26', {}, {'thread_std': 'bsp', 'thread_in': '1/2'}, 'block', 'thread_std'),
     ('26', NPT, {}, 'block', 'thread'),
     # round 2: a fit never rests on a side check alone while the key value is unread (review of the other markets, 2026-12-11)
@@ -557,6 +610,21 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('12', NPT, {}, 'unknown', 'thread'),            # a 3/4" page with no BSP / NPT for an NPT buyer
     ('12', {}, {'thread_in': '3/4', 'thread_gender': 'male', 'thread_std': 'bsp'}, 'unknown', 'thread'),
     ('22', {}, {'thread_in': '3/4', 'thread_std': 'bsp'}, 'fits', None),
+    # review round 1 (2026-12-11): the false fits of the real shops now block or are unknown
+    ('70', DRIP, {}, 'block', 'thread'),             # 1/2" FE drip connector on the 3/4" FE tap (was a drip line: fit)
+    ('71', DRIP, {}, 'block', 'gender'),             # FE on FE
+    ('72', PE25, {}, 'block', 'pipe'),               # a D50 compression adaptor on a 25 mm pipe (was a threaded fitting: fit)
+    ('73', DRIP, {}, 'block', 'pipe'),
+    ('73', HOSE12, {}, 'unknown', 'pipe'),
+    ('74', HOSE34, {}, 'block', 'hose'),             # a 1/2" hose set for a 3/4" hose (the 3/4 of the tap adaptor was read as the hose)
+    ('74', HOSE12, {}, 'fits', None),
+    ('75', HOSE12, {}, 'unknown', 'hose'),
+    ('76', PE25, {}, 'unknown', None),               # «Wi-Fi»: no FI read, so no FI-on-FI block
+    ('17', PE25, {}, 'unknown', 'thread'),           # lead decision: a 1" pump port with no gender on the page, the buyer's end is FI 1": never fit
+    ('17', {}, {'thread_in': '1'}, 'unknown', 'suction'),    # no gender given by the buyer: the size decides the thread (fits); suction and head not given: «nu știm», never a fit (engine lead decision 2026-12-11)
+    ('21', PE25, {}, 'unknown', 'thread'),           # a 1" filter, gender unread
+    ('12', HOSE12, {}, 'fits', None),                # the page names the gender: the size and the gender fit
+    ('99', PE25, {}, 'unknown', None),               # a ball valve is no sprinkler (no role, no verdict)
 ]
 
 
@@ -583,3 +651,13 @@ def test_engine_verdicts_on_shop_rows(pack, built):
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
         assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks
+
+
+def test_assumed_edges_are_marked(pack):
+    """review round 1 (2026-12-11): an edge with no source (the 80 % of emitter_flow) is marked assumed, warns only and is an open question"""
+    oq = ' '.join(q['rule'] for q in pack['open_questions'])
+    for r in rules_of(pack):
+        if r.get('edge'):
+            assert r.get('edge_source') == 'assumed' and r.get('edge_lvl') == 'warn' and r['basis'] == 'practice', r['id']
+            assert r['id'] in oq, r['id']
+    assert 'branșare' in (KDIR / 'terms.md').read_text(encoding='utf-8')

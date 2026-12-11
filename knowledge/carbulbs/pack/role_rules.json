@@ -28,6 +28,26 @@
  ],
  "title": [
   {
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?led\\s+marker\\b",
+   "role": "car_part",
+   "note": "review round 1: an angel-eyes LED marker for one car model"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*(?:bucati\\s+)?)?(?:anulator\\w*|rezistent\\w*)\\b.*\\b(?:eroare|erori)\\b",
+   "role": "canbus_decoder",
+   "note": "review round 1: a bulb-out error canceller or resistor, with no CAN-bus word"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*(?:bucati\\s+)?)?(?:modul|module|cablaj\\w*|unitate\\s+(?:de\\s+)?control)\\b",
+   "role": "car_part",
+   "note": "review round 1: a headlamp module or wiring for one car model (the light-word vetoes keep radio and CarPlay modules out)"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:leduri|led\\s+auto)\\b",
+   "role": "led_car_bulb",
+   "note": "review round 1: «Set 2 leduri H1», «Led auto T20 7443» name LED bulbs"
+  },
+  {
    "re": "\\b(?:decodor\\w*|decoder\\w*|rezistent\\w*|anulator\\w*|load\\s+resistor\\w*)\\b.*\\bcan[\\s-]?bus\\b|\\bcan[\\s-]?bus\\b.*\\b(?:decodor\\w*|decoder\\w*|rezistent\\w*|anulator\\w*|load\\s+resistor\\w*)\\b",
    "role": "canbus_decoder"
   },
@@ -150,6 +170,38 @@
    "role": "xenon_bulb",
    "re": "\\bkit\\b",
    "to": "hid_kit"
+  },
+  {
+   "role": "car_part",
+   "re": "\\btelefon\\w*|\\busb\\b|\\btype-?c\\b|\\blightning\\b|\\bhdmi\\b|\\bvga\\b|\\bsata\\b|\\blan\\b|\\bethernet\\b|\\bnavigat\\w*|\\bbluetooth\\b|\\bremorc\\w*|\\brulot\\w*|\\btv\\b|\\bincarcator\\w*|\\bpriz\\w*|\\bjack\\b|\\bantifurt\\b|\\bbicicl\\w*|\\bprosoap\\w*|\\bmotor\\b|\\bfrana\\b|\\bbara\\s+protectie\\b|\\bcentur\\w*|\\bpomp\\w*|\\bantena\\b|\\bcarplay\\b|\\bandroid\\b|\\bobd2?\\b|\\bdiagnoz\\w*|\\badmisie\\b|\\binjectie\\b|\\bambiental\\w*|\\bfm\\b",
+   "to": "uncertain",
+   "note": "review round 1 fix 2 (2026-12-11): phone holders, USB / HDMI / network / trailer cables, engine mounts, chargers are not light parts, even with a light word"
+  },
+  {
+   "role": "car_part",
+   "re": "^",
+   "unless": "\\bbec\\w*|\\bled\\b|\\bxenon\\b|\\bbi-?xenon\\b|\\bhid\\b|\\bbal+ast\\w*|\\bigniter\\w*|\\bdroser\\w*|\\bfar\\b|\\bfaruri\\w*|\\bfarului\\b|\\bdrl\\b|\\blumin\\w*|\\blamp\\w*|\\bangel\\s+eyes\\b|\\bsoclu\\w*|\\bdulie\\b|\\bcan[\\s-]?bus\\b|\\btms\\b|\\bafs\\b|\\bstop\\w*|\\bsemnaliz\\w*|\\bpozitie\\b|(?<![a-z0-9/])(?:h\\s?-?(?:[1-9]|1[0-9]|27\\s?w?\\s?/\\s?[12])|hb\\s?[34]|hir\\s?2|hs\\s?1|psx\\s?2[46]\\s?w|py\\s?2[14]\\s?w|p\\s?21\\s?(?:/\\s?5\\s?)?w|wy?\\s?(?:21|16|5|3)\\s?(?:/\\s?5\\s?)?w|t\\s?4\\s?w|r\\s?(?:5|10)\\s?w|c\\s?(?:5|10)\\s?w|h\\s?(?:6|21)\\s?w|t10|t15|ba\\s?15s|bay\\s?15d|bau\\s?15s|d\\s?-?[1-8]\\s?[sr]?)(?![a-z0-9])",
+   "to": "uncertain",
+   "note": "review round 1 fix 2: a car part is a light part only when its title names a bulb, a lamp, xenon, LED, a ballast, CAN-bus or a bulb code"
+  },
+  {
+   "role": "hid_kit",
+   "re": "^(?:set\\s+(?:de\\s+)?\\d*\\s*)?(?:cablu\\w*|cabluri|conector\\w*|mufa|mufe|adaptor\\w*|adaptoare)\\b",
+   "to": "car_part",
+   "note": "review round 1 fix 5: a xenon cable or adaptor is a part, not a conversion kit"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "\\bbal+ast\\w*|\\bbalastri\\b",
+   "to": "hid_kit",
+   "note": "review round 1 fix 5: a xenon bulb sold with its own ballasts is an HID retrofit kit"
+  },
+  {
+   "role": "xenon_bulb",
+   "re": "(?<![a-z0-9])(?:h\\s?-?(?:[1-9]|1[0-9])|hb\\s?[34]|hir\\s?2|9005|9006|9012)(?![a-z0-9])",
+   "unless": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
+   "to": "hid_kit",
+   "note": "review round 1 fix 5: a xenon bulb with a halogen code (H7, H11, HB3) and no D code is an HID retrofit bulb"
   }
  ],
  "suspect": [

@@ -501,7 +501,7 @@ EXPECT2 = [
     ('205', TRUCK, {}, 'unknown', 'voltage'),
     ('206', STOP, {}, 'fits', None),
     ('206', {}, {'bulb_category': 'P21W', 'voltage_v': '12'}, 'block', 'category'),
-    ('207', W5, {}, 'fits', None),                    # CAN-bus words + W5W + 12 V
+    ('207', W5, {}, 'warn', 'approval'),              # CAN-bus words + W5W + 12 V: an LED retrofit in an outside lamp has no ECE approval (review round 1, fix 4)
 ]
 
 
@@ -635,3 +635,90 @@ def test_no_fit_without_the_category(pack):
             assert r['lvl'] == lvl, (rid, h, extra, r)
             if slot:
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+
+# ---------------------------------------------------------------- review round 1 (2026-12-11) fixes 1-6: invented rows, tests first
+ROWS4 = [
+    R(401, 'Becuri LED T10 W5W 5 SMD 12V', ['Becuri LED'], {}),                       # no CAN-bus word
+    R(402, 'Bec W5W 12V 5W rosu', ['Becuri auto'], {}),                               # a coloured position bulb
+    R(403, 'Bec W5W 12V 5W', ['Becuri auto'], {}),
+    R(404, 'Bec PY21W 12V 21W portocaliu', ['Becuri auto'], {}),                      # amber is the colour of PY21W
+    R(405, 'Set 2 becuri LED H7 6000K 50W CANBUS', ['Becuri LED'], {}, 'Instalare posibilă în mașini cu instalație de 12V și 24V (camioane). | 2000mA (12V)'),
+    R(406, 'Set Becuri LED Super Canbus T10 W5W, 12v 6W, Alb', ['Becuri LED'], {'Volti': '12-24V'}),
+]
+EXPECT4 = [
+    ('401', W5, {}, 'unknown', 'canbus'),             # fix 1: the car checks its bulbs, the page says nothing: never a fit
+    ('401', {}, {'bulb_category': 'W5W', 'voltage_v': '12'}, 'warn', 'approval'),   # no CAN-bus asked: only the LED approval warning
+    ('402', W5, {}, 'warn', 'colour'),                # fix 4: a red W5W for a position light (white light)
+    ('403', W5, {}, 'fits', None),
+    ('404', PY, {}, 'fits', None),                    # amber PY21W: no colour warning
+    ('405', TRUCK, {}, 'warn', 'approval'),           # fix 3: «12V și 24V» is both: never a voltage block for the truck
+    ('406', W5, {}, 'warn', 'approval'),              # fix 3: title «12v» and spec «12-24V»: both, the 12 V car fits the voltage
+]
+
+
+def test_review1_voltage_reads(pack):
+    """fix 3: «12V și 24V» in the text is both; a title «12v» never wins over a spec range «12-24V»"""
+    assert _read('Set 2 becuri LED H7 6000K 50W', {}, 'Instalare posibilă în mașini cu instalație de 12V și 24V (camioane). | 2000mA (12V)', pack=pack).get('voltage_v') in (None, 'both')
+    assert _read('Set Becuri LED T10 W5W, 12v 6W', {'Volti': '12-24V'}, pack=pack).get('voltage_v') == 'both'
+    assert _read('Bec LED W5W', {}, 'Funcționează la 12V / 24V.', pack=pack).get('voltage_v') == 'both'
+    assert _read('Bec LED W5W 12V', {}, 'Curent 200mA (12V).', pack=pack).get('voltage_v') == '12'
+
+
+@pytest.mark.parametrize('title,cats,want', [
+    ('Suport telefon auto magnetic pentru grila de ventilatie', (), 'uncertain'),         # fix 2: no light word
+    ('Suport Auto Telefon Ventilatie Rotire 360, Negru', ('Suporturi',), 'uncertain'),
+    ('Cablu date si incarcare USB-C la Lightning 1m', (), 'uncertain'),
+    ('Cablu HDMI tata - HDMI tata 8K 1.5m', (), 'uncertain'),
+    ('Cablu spiralat cu mufe tata-tata, 7 pini, 12V, 3m, remorca', (), 'uncertain'),
+    ('Mufa baioneta 5 pini verde, cu cablu 1m', (), 'uncertain'),
+    ('Suport motor 300 221 1114', (), 'uncertain'),
+    ('Adaptor Micro-USB la Type-C, incarcare si transfer de date', (), 'uncertain'),
+    ('Cablu alimentare ISO navigatie auto android 16 pini + canbus', (), 'uncertain'),
+    ('Suport pentru prosoape de perete 60 cm, crom', ('Adaptoare',), 'uncertain'),
+    ('Set de 2 adaptoare prindere becuri led H7 Audi, Mercedes', (), 'car_part'),          # light parts stay
+    ('Mufa conectoare ceramica H11', (), 'car_part'),
+    ('Cablu conversie bec H1 la Led si HID', (), 'car_part'),
+    ('Soclu becuri T10 w5w cu fir', (), 'car_part'),
+    ('Adaptor bec Xenon, H7, Ford Fiesta', (), 'car_part'),
+    ('Cablu conector D3S D3R D3C bec xenon', ('Kituri xenon',), 'car_part'),             # fix 5: xenon cables are parts, not kits
+    ('Cablu Adaptor Kit Xenon D2S/D2R/D2C', (), 'car_part'),
+    ('Becuri xenon H11 6000K cu 2 balastri metalici 35W Plug & Play 12V', ('Becuri xenon',), 'hid_kit'),   # fix 5: an HID retrofit with ballasts
+    ('Bec xenon H7 35W - 55W', ('Becuri xenon',), 'hid_kit'),                             # an H-code xenon bulb is an HID retrofit
+    ('Set 2 leduri H1, Canbus, 6500k, 25W, 6000 Lm, 12V-24V', (), 'led_car_bulb'),       # «leduri» names LED bulbs
+    ('Led auto Canbus ALB T20 7443 144 SMD 3014 12V cu dubla intensitate', (), 'led_car_bulb'),
+    ('Led auto 16 SMD sofit 42mm', (), 'led_car_bulb'),
+    ('Set de 2 Led Marker cree BMW E90 Non Lci 6 watti', (), 'car_part'),               # an angel-eyes marker for one car model
+    ('Set de 2 rezistente pentru anulare eroare bec ars led cu mufe rapide', (), 'canbus_decoder'),
+    ('Anulator de eroare bec led', (), 'canbus_decoder'),
+    ('Modul DRL Skoda Octavia 3 Facelift (2017-2019) - 5E0941645', (), 'car_part'),        # headlamp modules and wiring: light parts for one car model
+    ('Cablaj Far Dreapta BMW Seria 5 F10 F07 - Xenon Fara Adaptiv', (), 'car_part'),
+    ('Modul Carplay Android auto Wireless compatibil BMW', (), 'uncertain'),
+    ('Modulator FM Bluetooth MP3 USB Handsfree', (), 'uncertain'),
+    ('Modul principal pentru kit 18 in 1 lumini ambientale auto RGB acrilic', (), 'uncertain'),
+    ('Bec xenon D2S 35W', ('Becuri xenon',), 'xenon_bulb'),
+    ('Set de 2 becuri Xenon D1S D2S D3S 35w 85V soclu metalic 6000k', ('Becuri xenon',), 'xenon_bulb'),
+])
+def test_review1_roles(title, cats, want):
+    assert _role(title, cats) == want
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review1_engine_verdicts(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(ROWS4, pack)
+    mapped, _ = map_attrs.map_all(ROWS4, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS4, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS4}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra)} for rid, h, extra, _, _ in EXPECT4])
+        for (rid, h, extra, lvl, slot), r in zip(EXPECT4, res):
+            assert r['lvl'] == lvl, (rid, h, extra, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+            assert not any(x['slot'] == 'voltage' and x['lvl'] == 'block' for x in r['parts']), (rid, h, r)

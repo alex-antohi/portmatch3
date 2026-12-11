@@ -41,7 +41,7 @@ of a page matches it. «fewer than 2» = a term kept from the maker sources, not
 | H9 | bulb_category | - | H9 65W | 2 |
 | H11 | bulb_category | - | H11 55W, PGJ19-2 | 6 |
 | H15 | bulb_category | - | H15 55/15W | 4 |
-| H16 | bulb_category | - | H16 19W | 1 (fewer than 2) |
+| H16 | bulb_category | - | H16 19W | 2 (page text, review round 1) |
 | HB3 | bulb_category | - | 9005, HB3 60W | 5 |
 | HB4 | bulb_category | - | 9006, HB4 51W | 4 |
 | HIR2 | bulb_category | - | 9012 | 4 |
@@ -62,7 +62,7 @@ of a page matches it. «fewer than 2» = a term kept from the maker sources, not
 | PW24W | bulb_category | - | PW24W, WP3.3x14.5-3 (round 2) | 1 (fewer than 2) |
 | PWY24W | bulb_category | - | PWY24W portocaliu, WP3.3x14.5-4 (round 2) | 1 (fewer than 2) |
 | H10W | none (two caps: ECE H10W/1 BAU9s, maker H10W BA9s; decisions N5) | - | H10W, BA9s, BAU9s | 2 |
-| R5W | bulb_category | - | R5W, BA15s 5W | 1 (fewer than 2) |
+| R5W | bulb_category | - | R5W, BA15s 5W | 2 (page text, review round 1) |
 | C5W | bulb_category | - | C5W, sofit 36 mm | 5 |
 | T4W | bulb_category | - | T4W, BA9s | 0 (fewer than 2) |
 | 12V | voltage_v | V | 12 V, 12 volți | 9 |
@@ -72,11 +72,11 @@ of a page matches it. «fewer than 2» = a term kept from the maker sources, not
 | 9-16V | voltage_v (12) | V | 9-18V, 9-22 V, 12-18V (a range below 24 V; round 2) | 2 |
 | 12V DC | voltage_v (12) | V | DC 12V, 12VDC, 12 Vdc (round 2) | 2 |
 | 55W | power_w | W | 55 W, putere 55W | 7 |
-| 60/55W | power_w | W | 60/55 W, 60W/55W (first figure read) | 1 (fewer than 2) |
+| 60/55W | power_w | W | 60/55 W, 60W/55W (first figure read) | 2 (page text, review round 1) |
 | 55W/bec | power_w | W | 55W/bec, 10W / 24V (watts, then the voltage; round 2) | 3 |
 | 100W/set | none (a set total, not read) | W | 80W / pereche, 72W total, putere totală 90W (round 2) | 3 |
 | CANBUS | canbus | - | CAN-BUS, can bus, fără erori, error free, fără eroare de bec ars, fără eroare în bord, «fare eroare» (round 2) | 8 |
-| fără CAN-bus | canbus (no) | - | non canbus, non-canbus | 1 (fewer than 2) |
+| fără CAN-bus | canbus (no) | - | non canbus, non-canbus | 2 (page text, review round 1) |
 | off-road | road_use | - | neomologat, nu este omologat, doar pentru competiții | 5 |
 | soclu | bulb_category (spec key) | - | tip soclu, tip bec, categorie bec | 5 |
 | 6000K | none (colour temperature, no rule) | K | 4300K, 5000K, «xenon look», «efect xenon» (a halogen bulb) | 11 |

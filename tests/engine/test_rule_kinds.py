@@ -93,6 +93,25 @@ agc = [('ag_warn', 0, {'conn': 'usbc', 'len': 5}), ('ag_fits', 0, {'conn': 'usbc
 group('agg', AG, agp, agc)
 want('agg', 'ag_warn', 'warn', 'lung'); want('agg', 'ag_fits', 'fits'); want('agg', 'ag_unknown_main', 'unknown'); want('agg', 'ag_warn_kept', 'unknown', None, None, notes=r'lung'); want('agg', 'ag_block', 'block')
 
+# lead decision 2026-12-11 (0 false allows): an explicit «nu știm» part of ANY rule, main slot or not, keeps the verdict from fits (and from
+# warn): at best unknown. A rule that must not hold back a fit writes no part. Invented pack: a main size enum, an optional check table
+# (writes unknown when the product value is missing and the buyer's setup checks it), an optional practice warning, an optional silent rule.
+UK = {'main_slots': ['size'], 'rules': [
+    {'id': 'size', 'slot': 'size', 'kind': 'enum_fit', 'roles': ['gizmo'], 'basis': 'standard', 'host': 'h.size', 'prod': 'sp.size', 'msgs': {'fits': 'Mărimea {prod_lab}, ca a ta.', 'block': 'Nu se potrivește: altă mărime.', 'missing_prod': 'Nu știm: pagina nu scrie mărimea.'}},
+    {'id': 'check', 'slot': 'check', 'kind': 'table', 'roles': ['gizmo'], 'basis': 'practice', 'cases': [
+        {'when': {'all': [{'p': 'h.check', 'eq': 'yes'}, {'p': 'sp.check', 'empty': True}]}, 'lvl': 'unknown', 'msg': 'Nu știm: pagina nu scrie dacă piesa trece verificarea.'},
+        {'when': {'all': [{'p': 'h.check', 'eq': 'yes'}, {'p': 'sp.check', 'eq': 'no'}]}, 'lvl': 'warn', 'msg': 'Atenție: piesa nu trece verificarea.'}]},
+    {'id': 'tint', 'slot': 'tint', 'kind': 'table', 'roles': ['gizmo'], 'basis': 'practice', 'cases': [{'when': {'p': 'sp.tint', 'eq': 'red'}, 'lvl': 'warn', 'msg': 'Atenție: piesa e roșie.'}]},
+    {'id': 'quiet', 'slot': 'quiet', 'kind': 'table', 'roles': ['gizmo'], 'basis': 'practice', 'cases': [{'when': {'p': 'h.check', 'eq': 'yes'}}]}]}
+ukp = [P('gizmo', {'size': 'a'}), P('gizmo', {'size': 'a', 'check': 'yes'}), P('gizmo', {'size': 'a', 'tint': 'red'}), P('gizmo', {'size': 'b'})]
+ukc = [('uk_optional_unknown', 0, {'size': 'a', 'check': 'yes'}), ('uk_no_part_fits', 0, {'size': 'a', 'check': 'no'}), ('uk_value_given_fits', 1, {'size': 'a', 'check': 'yes'}),
+       ('uk_warn_and_unknown', 2, {'size': 'a', 'check': 'yes'}), ('uk_warn_only', 2, {'size': 'a'}), ('uk_block_wins', 3, {'size': 'a', 'check': 'yes'})]
+group('unknown_part', UK, ukp, ukc)
+want('unknown_part', 'uk_optional_unknown', 'unknown', r'trece verificarea', None, notes=r'ca a ta')
+want('unknown_part', 'uk_no_part_fits', 'fits'); want('unknown_part', 'uk_value_given_fits', 'fits')
+want('unknown_part', 'uk_warn_and_unknown', 'unknown', r'trece verificarea', None, notes=r'roșie')   # the independent warning is never lost (L103)
+want('unknown_part', 'uk_warn_only', 'warn', r'roșie'); want('unknown_part', 'uk_block_wins', 'block')
+
 # ============ v15 engine requests (ENGINE_REQUESTS.md 1-7); these tests were written BEFORE the engine change
 EXPR_WANT = []   # (group, id, wanted JSON value): JS expressions evaluated in the engine context (T = window.__test)
 def ex(gname, eid, js, want_value):

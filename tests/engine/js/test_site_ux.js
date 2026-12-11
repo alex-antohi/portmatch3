@@ -56,7 +56,8 @@ h = U.mergeHost({model: null}, derive); ok('H3_no_model_no_derive', h.hose === u
   a = U.aggregateVerdict(parts('block', 'fits', 'fits', null)); ok('A4_block_wins', a.lvl === 'block' && a.why[0].slot === 'game');
   a = U.aggregateVerdict([{slot: 'game', lvl: null, main: true, empty: true, msg: 'Spune-ne jocul.'}, {slot: 'players', lvl: 'fits', optional: true, msg: 'ok'}]); ok('A5_empty_main_is_unknown', a.lvl === 'unknown');
   a = U.aggregateVerdict([{slot: 'players', lvl: null, optional: true}, {slot: 'age', lvl: null, optional: true}]); ok('A6_all_empty_no_verdict', a.lvl === null);
-  a = U.aggregateVerdict(parts('fits', 'unknown', 'fits', null)); ok('A7_unknown_optional_main_fits_stays_fits_with_note', a.lvl === 'fits' && a.notes.length === 1);
+  a = U.aggregateVerdict(parts('fits', 'unknown', 'fits', null)); ok('A7_unknown_optional_is_unknown_never_fits', a.lvl === 'unknown' && a.notes.length === 2);   // lead decision 2026-12-11: an explicit unknown part is never lifted to fits
+  a = U.aggregateVerdict(parts('fits', 'unknown', 'warn', null)); ok('A7b_unknown_optional_and_warn_is_unknown_warning_kept', a.lvl === 'unknown' && a.warnings.length === 1);
   ok('A8_aggregate_never_has_label_problems', ['unknown', 'fits', 'warn', 'block'].every(x => U.labelProblems(U.aggregateVerdict(parts(x, 'fits', 'fits', null))).filter(q => !/^label_(unknown|block)_over_match/.test(q)).length === 0));
   // label vs explanation
   ok('L1_unknown_over_match_flagged', U.lintExplanation('unknown', 'Titlul numește «Karak II», ca al tău.').includes('label_unknown_over_match'));

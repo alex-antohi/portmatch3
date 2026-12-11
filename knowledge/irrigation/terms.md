@@ -43,7 +43,7 @@ seen in 2+ shops: 58 of 64.
 | PN6, PN10 | max_bar | bar | presiune nominală | 7 |
 | layflat | role pe_pipe | - | lay flat, furtun plat | 5 |
 | fiting compresiune | role pe_fitting | - | racord compresiune, cot compresiune, teu compresiune | 8 |
-| colier de branșament | role pe_fitting | - | colier prindere | 3 |
+| colier de branșament | role pe_fitting | - | colier prindere, colier (de) branșare (the shops write «branșare») | 3 |
 | niplu | role threaded_fitting | - | nipel, niplu dublu | 4 |
 | mufă | role threaded_fitting | - | mufă filetată | 9 |
 | reducție | role threaded_fitting | - | reductie, reducție FE-FI | 5 |
@@ -83,7 +83,7 @@ seen in 2+ shops: 58 of 64.
 | înălțime de refulare | head_m | m | Hmax, înălțime pompare | 6 |
 | kit irigare | role irrigation_kit | - | kit picurare, sistem complet | 6 |
 | ½, ¾ (semne) | thread_in | inch | ½″, ¾”, 1½ inch, 1,5″ (= 1 1/2"), ’’ and ″ as inch marks | 4 |
-| femelă / mascul | thread_gender | - | femelă, mascul, (F) / (M) after a size («G1/2(F)»), filet extern = male, filet intern = female | 3 |
+| femelă / mascul | thread_gender | - | femelă, mascul, (F) / (M) after a size («G1/2(F)»), filet extern = male, filet intern = female | 5 |
 | presiune de operare | work_bar | bar | presiune optimă, interval de operare, presiune lucru = 3-5 bari, 0,7 bar la 10,3 bar, între 2 și 4 bar | 6 |
 | înălțime de descărcare | head_m | m | cap de evacuare max., înălțimea max de descărcare, (H-max) | 5 |
 | absorbție | suction_m | m | cap de absorbție max., adâncime max de absorbție, adâncime aspirație: până la 9 m | 6 |
