@@ -66,3 +66,8 @@ Review agent, measured on the working tree at 6343970 (data folder: shops/w*, pu
 4. Make one wheels held-out set so line 9 can pass; make `measure.check` print OPEN, not PASS, with no held-out set.
 5. Say in the method text that valve_hole rests on 2 shops, or count a shop for a median only with 5+ products.
 6. Clear the stale flow_ai_pending.json lists in store/shops/w*.
+
+## Irrigation pack: lead decisions (2026-12-11)
+- N1 5/8" hose: a class that maps to two connector sizes (15 and 16 mm) must give unknown, not fit (0 false allows rule). Fix in pack round 2.
+- N2 «24 V» with no AC/DC: read as unknown current, not AC. Fix in pack round 2.
+- N3 pressure above the page max stays a warning. N4 a fitting with no thread named gets no thread part (unknown): kept.
