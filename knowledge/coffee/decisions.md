@@ -94,3 +94,35 @@ New in v3 (no v1 rule): `capsule_system`, `capsule_line_note`, `water_filter_sys
 | N4 | a portafilter of the same diameter | unknown (the lugs differ) | (a) keep, (b) a list rule on the machine models the page names |
 | N5 | V60 and AeroPress size mismatch | warn (one domain each) | (a) keep, (b) block with a second source |
 | N6 | a tool smaller than the portafilter | warn | (a) keep, (b) block when 1 mm or more smaller |
+
+## Round 2 (2026-12-11): roles and values from the built shops
+Measured on the 13 first builds: the pack missed many real titles, and some roles were wrong. Changed (each with a test in
+`tests/packs/test_coffee_pack.py`, rows 38-75):
+- Baskets: «Sita 58 mm IMS ...», «Sita single 58mm», «Set site»; «Sita grup» / «Sită cap preparare» is the shower screen; a moka pot plate,
+  a matcha sieve or a boiler sieve is not a basket.
+- Moka pots: ground coffee «pentru moka» / «Moka Classico», an electric moka, a handle, gaskets and funnels of a moka pot, and a Turkish
+  cezve are not moka pots; Bialetti stovetop models written without «moka» (Venus, Brikka, Rainbow, Fiammetta, Dama, ...) are.
+  «Inductie» next to a pot word, with no negation in the sentence, reads `induction = yes`; «nu este compatibil cu plita pe inductie»,
+  «nu se poate folosi pe inductie» read `no`. The material alone stays unknown (unchanged).
+- Water filters: watercoolers, under-sink, ionizer and drinking-water filters, and plumbed-in HoReCa filters (BWT best*, BRITA Purity,
+  CUNO, Everpure, microfiltration) are not a machine cartridge: no role. «BRITA Intenza» with Saeco / Philips / Gaggia reads
+  `philips_intenza`, with Bosch / Siemens / Neff `bsh_intenza` (the maker word decides; a bare «BRITA Intenza» stays unknown).
+- Distributors: a WDT needle tool with no base size, and the coffee spout of a bean-to-cup machine («Distribuitor cafea Jura / Saeco ...»),
+  are not portafilter distributors. Dosing funnels: a moka funnel and a grinder hopper funnel are not. Group gaskets: only a gasket of the
+  group / portafilter / brew head (or with its size triple), never a boiler, valve, hose or tank gasket. Burrs: «set cuțite râșniță»,
+  «cuțite de măcinare 65mm».
+- `pf_mm`: «aparat cu grup de 58 mm» and «potrivit pentru sitele cu diametru 58 mm» are the machine, not the tool (pack `other_nouns`);
+  «57 sau 57 mm» is never one size. `pf_range_mm` also reads «57 / 58 mm» and «57 sau 58 mm», and is the same port as `pf_mm`.
+- Paper filters: new information attr `paper_filter_for` (v60, aeropress, kalita, chemex, espresso, cone, other; title or spec only).
+  `v60_size` applies only to V60 papers and `aeropress_size` only to AeroPress filters (`port_applies`); the two size rules also apply
+  to a V60 / AeroPress paper with no size, which gives «Nu știm» (never a fit). `paper_filter_for` is optional (never counted as missing).
+- A size only in the URL slug is never read (the build reads the title, the spec and the description only).
+- Round 2 also: «Sită oarbă» is a blind basket; «naked portafilter» is a portafilter; a station, attachment or «set barista» is not a
+  tamper; grinder burrs also as «pietre de măcinare»; fridge, vacuum, iron and vending water filters, iron descaler cartridges and hob
+  cleaners are not coffee products; vending funnels, vending motors and instant «Moka» drink powders are not funnels, distributors or
+  moka pots; «Lavazza EP» / «Lavazza Point» reads `lavazza_ep` (not «Lavazza Firma»); a size after a dash that follows a number
+  («51 – 58 mm») is a range, not one size; «filtre de hârtie ... 58 mm» is an espresso paper.
+- Round 2 shops (2026-12-11): 10 more niche shops (espresso parts, barista tools, capsule and vending suppliers). Result: the market
+  still lists only 2 ports (pf_mm, capsule_system). Water filters (31 products in 11 shops), moka on induction (48 in 4 shops) and the
+  paper sizes (under 10) are too rare in Romanian shop catalogues to reach 100 products. `burr_mm` is read on burr sets only; grinders
+  carry their burr size but no rule asks for it (an open design question for the lead, not changed here).

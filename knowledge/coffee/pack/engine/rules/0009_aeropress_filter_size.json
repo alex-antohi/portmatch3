@@ -7,10 +7,18 @@
   "coffee_paper_filter"
  ],
  "applies": {
-  "not": {
-   "p": "sp.aeropress_size",
-   "empty": true
-  }
+  "any": [
+   {
+    "not": {
+     "p": "sp.aeropress_size",
+     "empty": true
+    }
+   },
+   {
+    "p": "sp.paper_filter_for",
+    "eq": "aeropress"
+   }
+  ]
  },
  "host": "h.aeropress_size",
  "prod": "sp.aeropress_size",

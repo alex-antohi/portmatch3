@@ -26,16 +26,17 @@
   {
    "re": "\\b(?:decalcifi\\w*|detartr\\w*|anticalcar\\w*|descal\\w*)\\b",
    "role": "coffee_descaler",
-   "unless": "^(?:espressor|aparat|filtru)\\w*"
+   "unless": "^(?:espressor|aparat|filtru)\\w*|\\b(?:calcat|fier|statie|statii|aspirator\\w*)\\b"
   },
   {
    "re": "\\b(?:tablete|pastile|solutie|praf)\\b.*\\bcuratare\\b|\\bcuratare\\b.*\\b(?:tablete|pastile)\\b",
-   "role": "coffee_cleaner"
+   "role": "coffee_cleaner",
+   "unless": "\\b(?:plit\\w*|vitroceramic\\w*|cuptor\\w*|inox\\s+frigider)\\b"
   },
   {
-   "re": "\\bfiltr\\w*\\s+(?:de\\s+)?apa\\b|\\bcartus\\w*\\s+filtr\\w*|\\baqua\\s?clean\\b|\\bclaris\\b|\\bintenza\\b|\\bdlsc\\s?002\\b|\\bpro\\s?aqua\\b",
+   "re": "\\bfiltr\\w*\\s+(?:\\w+\\s+)?(?:de\\s+)?apa\\b|\\bcartus\\w*\\s+filtr\\w*|\\baqua\\s?clean\\b|\\bclaris\\b|\\bbrita\\s+inten?za\\b|\\bintenza\\b|\\bdlsc\\s?002\\b|\\bpro\\s?aqua\\b",
    "role": "coffee_water_filter",
-   "unless": "^(?:espressor|aparat|cana|carafa)\\w*"
+   "unless": "^(?:suport|capac)\\b|\\baspirati\\w*\\b|^(?:espressor|aparat|cana|carafa|kit)\\w*|\\b(?:watercooler\\w*|chiuvet\\w*|ionizator\\w*|osmoz\\w*|purificator\\w*|abonament\\w*|robinet\\w*|dozator\\w*|potabil\\w*)\\b|\\bbwt\\b|\\bbest(?:max|taste|protect|drink|min|ico)\\b|\\bpurity\\b|\\bcuno\\b|\\beverpure\\b|\\bcap\\s+(?:de\\s+)?filtr\\w*|\\bmicrofiltr\\w*|\\b(?:profine|vending|frigider\\w*|karcher|aspirator\\w*|calcat|fier)\\b"
   },
   {
    "re": "\\bcapsul\\w*\\s+(?:\\w+\\s+)?(?:reutilizabil|reincarcabil|refolosibil)\\w*|\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*\\s+capsul\\w*",
@@ -52,68 +53,75 @@
    "unless": "\\b(?:espressor\\w*|aparat\\w*|masin\\w*|expresor\\w*)\\b|\\b(?:suport|cutie|organizator|dozator|sertar)\\w*"
   },
   {
-   "re": "\\b(?:sita|cos\\w*|filtru)\\s+orb\\w*|\\bblind\\s+(?:basket|filter)\\b|\\bbackflush\\b",
+   "re": "\\b(?:sita|cos\\w*|filtru)\\s+orb\\w*|\\bblind\\s+(?:basket|filter)\\b|\\bbackflush\\b|\\b(?:sita|cos\\w*|filtru)\\s+oarb\\w*",
    "role": "blind_basket"
   },
   {
-   "re": "\\bpuck\\s?screen\\b|\\bsita\\w*\\s+(?:de\\s+)?contact\\b",
+   "re": "\\bpuck\\s?(?:diffuser\\s+)?screen\\b|\\bsita\\w*\\s+(?:de\\s+)?contact\\b",
    "role": "puck_screen"
   },
   {
-   "re": "\\bsita\\w*\\s+(?:de\\s+)?dus\\b|\\bdus\\w*\\s+(?:de\\s+)?grup\\w*|\\bshower\\s+screen\\b",
+   "re": "\\bsita\\w*\\s+(?:de\\s+)?dus\\b|\\bdus\\w*\\s+(?:de\\s+)?grup\\w*|\\bshower\\s+screen\\b|^sit[ae]\\s+(?:de\\s+|pentru\\s+)?grup\\w*\\b|\\bsit\\w*\\s+cap\\s+(?:de\\s+)?preparare\\b",
    "role": "shower_screen"
   },
   {
-   "re": "\\bgarnitur\\w*\\b",
+   "re": "\\bgarnitur\\w*\\b.*\\b(?:grup\\w*|port\\W?a?filtr\\w*|cap\\s+(?:de\\s+)?preparare|suport\\s+filtru)\\b|\\bgarnitur\\w*\\b.*\\b\\d{2}(?:[.,]\\d)?\\s?[x×]\\s?\\d{2}|\\bgroup\\s+gasket\\b",
    "role": "group_gasket",
-   "unless": "^(?:espressor|aparat|ibric|cafetier)\\w*"
+   "unless": "^(?:espressor|aparat|ibric|cafetier)\\w*|\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\b\\d+\\s*(?:-\\s*\\d+\\s*)?(?:cesti|ceasca|cupe|cupa)\\b|\\bpiston\\b|\\bcontrapiston\\b|\\b(?:rezervor\\w*|valv\\w*|furtun\\w*|duza|duze|electroventil\\w*|electrovalv\\w*|boiler\\w*|pomp\\w*|supap\\w*|robinet\\w*|o-?ring\\w*|service|intretinere|infuz\\w*)\\b|\\bracord\\w*\\b"
   },
   {
    "re": "\\b(?:distribuitor|nivelator|leveler|distributor)\\w*\\b|\\bwdt\\b",
    "role": "coffee_distributor",
-   "unless": "^(?:tamper|presor)\\w*"
+   "unless": "^(?:tamper|presor)\\w*|^(?=.*\\b(?:wdt|ace)\\b)(?!.*(?:4[5-9]|5\\d)(?:[.,]\\d+)?\\s?mm\\b)|\\b(?:apa|lapte|duza|capac|ornament|complet|espressor\\w*|delonghi|gaggia)\\b|\\b(?:jura|saeco|philips|krups|siemens|melitta|nivona|bosch|ecam|esam|infuz\\w*)\\b|\\bautomat\\w*\\b|^motor\\w*|\\bpalete\\b"
   },
   {
    "re": "\\btamper\\w*\\b|\\bpresor\\w*\\b|\\btasator\\w*\\b",
    "role": "tamper",
-   "unless": "\\b(?:suport|statie|covor\\w*|mat|stand|husa)\\b"
+   "unless": "\\b(?:suport|statie|covor\\w*|mat|stand|husa|breloc\\w*|organizator)\\b|\\bstation\\b|\\battachment\\b|^set\\s+barista\\b"
   },
   {
    "re": "\\b(?:palnie|funnel|dosing\\s+ring)\\b|\\binel\\w*\\s+(?:de\\s+)?dozare\\b",
-   "role": "dosing_funnel"
+   "role": "dosing_funnel",
+   "unless": "\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\b\\d+\\s*(?:-\\s*\\d+\\s*)?(?:cesti|ceasca|cupe|cupa)\\b|\\b(?:rasnit\\w*|macinat\\w*|zat)\\b|\\b(?:jura|saeco|philips|krups|siemens|melitta|nivona|bosch|ecam|esam|infuz\\w*)\\b|\\bapa\\b|\\bnecta\\b|\\b(?:wittenborg|schaerer|wmf|mixer\\w*|necta|vending|bianchi)\\b"
   },
   {
-   "re": "^(?:sita|site|cos|cosuri|filtru)\\b.*\\b(?:portafiltr\\w*|port[\\s-]?filtr\\w*|espresso|\\d\\s?(?:cesti|cani|g)\\b|simpl\\w*|dubl\\w*|presurizat\\w*)|\\bfilter\\s+basket\\b",
-   "role": "filter_basket"
+   "re": "^(?:sita|site|cos|cosuri|filtru)\\b.*\\b(?:portafiltr\\w*|port[\\s-]?filtr\\w*|espresso|\\d\\s?(?:cesti|cani|g)\\b|simpl\\w*|dubl\\w*|presurizat\\w*)|\\bfilter\\s+basket\\b|^(?:set\\s+)?sit[ae]\\s+(?:\\w+\\s+){0,2}?(?:(?:4[5-9]|5\\d)(?:[.,]\\d+)?\\s?mm|single|dubl\\w*|simpl\\w*|ims|vst|b\\.?i\\.?t\\b)",
+   "role": "filter_basket",
+   "unless": "\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\bmatcha\\b|\\bceai\\b|^sit[ae]\\s+(?:de\\s+|pentru\\s+)?grup\\w*\\b|\\bdistributie\\b|\\bcheie\\b|\\bapa\\b|\\bboiler\\b|\\binfuz\\w*"
   },
   {
-   "re": "\\bportafiltr\\w*|\\bport[\\s-]filtr\\w*|\\bbottomless\\b",
+   "re": "\\bportafiltr\\w*|\\bport[\\s-]filtr\\w*|\\bbottomless\\b|\\bporta\\s?filter\\b",
    "role": "espresso_portafilter",
-   "unless": "^(?:espressor|aparat|tamper|cana)\\w*"
+   "unless": "^(?:espressor|aparat|tamper|cana|maner|sit[ae]|garnitur)\\w*|\\b(?:breloc\\w*|atasament\\w*|duza|duze)\\b"
   },
   {
-   "re": "^(?:set\\s+)?(?:frez\\w*|burrs?)\\b|\\bfreze\\s+(?:de\\s+)?(?:schimb|rezerva)\\b",
-   "role": "grinder_burr"
+   "re": "^(?:set\\s+)?(?:frez\\w*|burrs?)\\b|\\bfreze\\s+(?:de\\s+)?(?:schimb|rezerva)\\b|^(?:set\\s+|kit\\s+)?(?:\\d+\\s+)?cutit\\w*\\s+(?:\\w+\\s+){0,2}?rasnit\\w*|^(?:\\w+\\s+)?(?:set\\s+)?cutit\\w*\\s+de\\s+macinare\\b|^pietre\\s+de\\s+macinare\\b",
+   "role": "grinder_burr",
+   "unless": "^suport\\b"
   },
   {
    "re": "\\brasnit\\w*\\b|\\bgrinder\\b|\\bmorisc\\w*\\b",
-   "role": "coffee_grinder"
+   "role": "coffee_grinder",
+   "unless": "^(?:motor|angrenaj|clema|suport|buton|capac|recipient|senzor|ax|melc|placa|palnie|perie|lama|cutit\\w*)\\b"
   },
   {
-   "re": "\\bmoka\\b|\\bibric\\w*\\s+(?:\\w+\\s+)?(?:cafea|espresso)\\b|\\bcafetier\\w*\\s+(?:italian\\w*|espresso|moka)\\b|\\bespressor\\w*\\s+(?:de|pentru)\\s+aragaz\\b",
-   "role": "moka_pot"
+   "re": "\\bmoka\\b|\\bibric\\w*\\s+(?:\\w+\\s+)?(?:cafea|espresso)\\b|\\bcafetier\\w*\\s+(?:italian\\w*|espresso|moka)\\b|\\bespressor\\w*\\s+(?:de|pentru)\\s+aragaz\\b|^(?:set\\s+)?(?:espressor|cafetier)\\w*\\s+(?:\\w+\\s+)?bialetti\\s+(?:\\w+\\s+)?(?:venus|brikka|rainbow|fiammetta|dama|musa|kitty|alpina|preziosa|mini\\s+express|break)\\b",
+   "role": "moka_pot",
+   "unless": "^cafea\\b|\\bcafea\\s+(?:macinat\\w*|boabe)\\b|\\bmacinat\\w*\\b|\\bpentru\\s+moka\\b|\\belectric\\w*\\b|\\belettrika\\b|^(?:maner|garnitur\\w*|filtru|sita|palnie|blister|capac)\\b|\\bturc\\w*\\b|\\b(?:garnitur\\w*|sita|site|palnie|maner|capac)\\b|\\b(?:cappuccino|instant|ciocolat\\w*|praf)\\b"
   },
   {
-   "re": "\\bfiltr\\w*\\s+(?:de\\s+)?hartie\\b|\\bfiltre\\b.*\\b(?:v60|aero\\s?press|chemex|kalita)\\b|\\b(?:v60|aero\\s?press|chemex|kalita)\\b.*\\bfiltre\\b",
-   "role": "coffee_paper_filter"
+   "re": "\\bfiltr\\w*\\s+(?:de\\s+)?hartie\\b|\\bfiltre\\b.*\\b(?:v60|aero\\s?press|chemex|kalita)\\b|\\b(?:v60|aero\\s?press|chemex|kalita)\\b.*\\bfiltre\\b|\\baero\\s?press\\b.*\\bfiltr\\w*|\\bfiltr\\w*\\b.*\\baero\\s?press\\b",
+   "role": "coffee_paper_filter",
+   "unless": "\\bceai\\b"
   },
   {
    "re": "\\bdripper\\b|\\bv60\\b|\\bchemex\\b|\\bkalita\\b",
    "role": "coffee_dripper"
   },
   {
-   "re": "\\bcan\\w*\\s+(?:\\w+\\s+)?(?:pentru\\s+)?(?:spumare|lapte|latte\\s+art)\\b|\\bmilk\\s+(?:jug|pitcher)\\b|\\bpitcher\\b",
-   "role": "milk_jug"
+   "re": "\\bcan\\w*\\s+(?:\\w+\\s+)?(?:pentru\\s+)?(?:spumare|lapte|latte\\s+art)\\b|\\bmilk\\s+(?:jug|pitcher)\\b|\\bpitcher\\b|\\blatier\\w*\\b",
+   "role": "milk_jug",
+   "unless": "\\bbreloc\\w*\\b|^(?:cuplaj|racord|capac|furtun|duza|conector)\\b"
   },
   {
    "re": "^(?:espressor|aparat\\s+(?:de\\s+)?(?:cafea|espresso)|masin\\w*\\s+de\\s+cafea|expresor)\\w*",

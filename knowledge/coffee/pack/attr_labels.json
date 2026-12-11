@@ -10,5 +10,6 @@
  "aeropress_size": "mărimea filtrului AeroPress",
  "induction": "merge pe inducție",
  "hob": "tipul plitei",
- "milk_ml": "capacitatea canei (ml)"
+ "milk_ml": "capacitatea canei (ml)",
+ "paper_filter_for": "aparatul pentru care e filtrul"
 }

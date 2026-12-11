@@ -7,10 +7,18 @@
   "coffee_paper_filter"
  ],
  "applies": {
-  "not": {
-   "p": "sp.v60_size",
-   "empty": true
-  }
+  "any": [
+   {
+    "not": {
+     "p": "sp.v60_size",
+     "empty": true
+    }
+   },
+   {
+    "p": "sp.paper_filter_for",
+    "eq": "v60"
+   }
+  ]
  },
  "host": "h.v60_size",
  "prod": "sp.v60_size",

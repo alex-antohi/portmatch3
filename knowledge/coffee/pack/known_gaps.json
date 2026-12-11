@@ -38,5 +38,10 @@
   "kind": "missing_rule",
   "intent": "coffee.espresso_puck_prep",
   "detail": "suggestions (v1 326, 403, 409, 410, 449, 450: kits and replacements): no kit kind in v3"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.grinder_parts",
+  "detail": "grinder burr size on the grinder itself (round 2, 2026-12-11): shops write the burr diameter of a grinder («Eureka ATOM 65»), but no rule reads burr_mm on coffee_grinder, so the market gap counts burr_mm on burr sets only (2 products); a rule needs a basis (the grinder's burr size decides the spare burr set)"
  }
 ]

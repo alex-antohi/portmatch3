@@ -3,8 +3,8 @@
 A term that means something else in this market makes the checker judge the wrong object. Read these before writing any case.
 Written on 2026-12-11 from the maker pages (Nespresso, TASSIMO, NESCAFÉ Dolce Gusto, Lavazza, Breville, De'Longhi, Decent Espresso,
 Philips, Bosch, Baratza, Mahlkönig, Hario, AeroPress, Bialetti: see `evidence/coffee.json`), the v1 pack `coffee` and the way Romanian
-shops title coffee products. No v3 shop was crawled yet: the column «seen in» stays `unknown` until the first build counts each term in
-2 or more shops.
+shops title coffee products. The column «seen in» counts the built coffee shops (2026-12-11, round 2: 23 shops) that write the term or
+one of its long variants in a product title (diacritics and case ignored). 0 or 1 shop means the term is from the maker pages only.
 
 ## What the buyer fits together (the ports)
 | port | what it is | where shops write it |
@@ -23,58 +23,58 @@ shops title coffee products. No v3 shop was crawled yet: the column «seen in» 
 ## Terms
 | term | port | unit | variants | seen in |
 |---|---|---|---|---|
-| portafiltru | role espresso_portafilter / pf_mm | mm | port-filtru, portafilter, suport filtru | unknown |
-| portafiltru bottomless | role espresso_portafilter | mm | portafiltru fără fund, naked portafilter | unknown |
-| mărimea portafiltrului | pf_class | mm | 51 mm, 53 mm, 54 mm, 58 mm | unknown |
-| tamper | role tamper / pf_mm | mm | presor, tasator, tamper calibrat | unknown |
-| bază tamper | pf_mm | mm | bază plată, bază convexă, bază 58,35 mm | unknown |
-| tamper reglabil | not read (a list of sizes) | mm | tamper 51/53/58 mm | unknown |
-| distribuitor | role coffee_distributor / pf_mm | mm | nivelator, leveler, distribuitor OCD | unknown |
-| WDT | role coffee_distributor | - | ac WDT, unealtă WDT | unknown |
-| pâlnie de dozare | role dosing_funnel / pf_range_mm | mm | inel de dozare, dosing ring, pâlnie magnetică | unknown |
-| puck screen | role puck_screen / pf_mm | mm | sită de contact, sită superioară | unknown |
-| sită | role filter_basket / pf_mm | mm | coș, coș filtru, filtru portafiltru | unknown |
-| sită simplă / dublă | role filter_basket | g | 1 ceașcă, 2 cești, 7 g, 14 g, 18 g | unknown |
-| sită presurizată | role filter_basket | - | dublu perete, double wall | unknown |
-| sită oarbă | role blind_basket | mm | filtru orb, sită backflush, blind filter | unknown |
-| backflush | role blind_basket | - | curățare grup, contraspălare | unknown |
-| garnitură grup | role group_gasket | mm | garnitură portafiltru, garnitură cap grup, 73x57x8,5 | unknown |
-| sită duș | role shower_screen | mm | duș grup, sită grup | unknown |
-| E61 | not read (group head) | - | grup E61 | unknown |
-| capsule | role coffee_capsule / capsule_system | - | capsulă, capsule cafea | unknown |
-| Nespresso Original | capsule_system = nespresso_original | - | OriginalLine, Nespresso* Original | unknown |
-| Vertuo | capsule_system = nespresso_vertuo | - | Nespresso Vertuo, VertuoLine | unknown |
-| compatibil Nespresso | capsule_system = nespresso (line not written: unknown) | - | compatibile cu Nespresso | unknown |
-| Nespresso Professional | capsule_system = nespresso_pro | - | Nespresso Pro | unknown |
-| Dolce Gusto | capsule_system = dolce_gusto | - | NESCAFÉ Dolce Gusto, DG | unknown |
-| Dolce Gusto NEO | capsule_system = dolce_gusto_neo | - | NEO | unknown |
-| T DISC | capsule_system = tassimo | - | T-Disc, TASSIMO | unknown |
-| A Modo Mio | capsule_system = lavazza_amm | - | Lavazza A Modo Mio | unknown |
-| Lavazza (brand alone) | not a system | - | Lavazza compatibile Nespresso | unknown |
-| Lavazza Blue / Espresso Point | capsule_system = lavazza_blue / lavazza_ep | - | LB, EP | unknown |
-| Caffitaly / K-fee | capsule_system | - | Caffitaly System, K-fee | unknown |
-| paduri ESE | capsule_system = ese | mm | pod ESE 44 mm | unknown |
-| capsule reutilizabile | role reusable_capsule | - | reîncărcabile, refolosibile | unknown |
-| aparat cu capsule | role capsule_machine | - | espressor cu capsule | unknown |
-| filtru de apă | role coffee_water_filter / water_filter | - | cartuș filtrant, filtru anticalcar | unknown |
-| AquaClean | water_filter = philips_aquaclean | - | CA6903/10, CA6903/22 | unknown |
-| BRITA Intenza (Bosch, Siemens) | water_filter = bsh_intenza | - | TCZ7003, TZ70003 | unknown |
-| BRITA Intenza+ (Philips, Saeco) | water_filter = philips_intenza | - | CA6702 | unknown |
-| DLSC002 | water_filter = delonghi | - | SER3017 | unknown |
-| CLARIS | water_filter = jura_claris | - | CLARIS Smart, Smart+, Blue, White, Pro | unknown |
-| Krups Claris | water_filter = krups_claris | - | F088 | unknown |
-| Pro Aqua | water_filter = melitta_pro_aqua | - | Melitta Pro Aqua | unknown |
-| decalcifiant | role coffee_descaler | ml | soluție de decalcifiere, detartrant, anticalcar | unknown |
-| tablete de curățare | role coffee_cleaner | - | pastile curățare, soluție curățare | unknown |
-| râșniță | role coffee_grinder / burr_mm | mm | râșniță electrică, râșniță manuală, grinder | unknown |
-| freze | role grinder_burr / burr_mm | mm | set freze, freze conice, freze plate, burr | unknown |
-| pietre de măcinare | burr_mm | mm | mecanism de măcinare | unknown |
-| filtre de hârtie | role coffee_paper_filter | buc | filtre cafea, filtre V60 | unknown |
-| V60 01 / 02 / 03 | v60_size | - | VCF-01, VCF-02, mărimea 02 | unknown |
-| AeroPress XL | aeropress_size = xl | - | filtre XL | unknown |
-| dripper | role coffee_dripper | - | V60, Chemex, Kalita Wave | unknown |
-| ibric moka | role moka_pot / induction | cești | espressor de aragaz, cafetieră italiană | unknown |
-| inducție | induction / hob | - | plită cu inducție, compatibil inducție | unknown |
-| aluminiu | not read (material, not induction) | - | ibric din aluminiu | unknown |
-| cană de spumare | role milk_jug / milk_ml | ml | cană lapte, pitcher, cană latte art | unknown |
-| espressor | role espresso_machine | - | espressor cu portafiltru, espressor automat, expresor | unknown |
+| portafiltru | role espresso_portafilter / pf_mm | mm | port-filtru, portafilter, suport filtru | 13 of 23 shops |
+| portafiltru bottomless | role espresso_portafilter | mm | portafiltru fără fund, naked portafilter | 3 of 23 shops |
+| mărimea portafiltrului | pf_class | mm | 51 mm, 53 mm, 54 mm, 58 mm | 9 of 23 shops |
+| tamper | role tamper / pf_mm | mm | presor, tasator, tamper calibrat | 9 of 23 shops |
+| bază tamper | pf_mm | mm | bază plată, bază convexă, bază 58,35 mm | 5 of 23 shops |
+| tamper reglabil | not read (a list of sizes) | mm | tamper 51/53/58 mm | 0 of 23 shops |
+| distribuitor | role coffee_distributor / pf_mm | mm | nivelator, leveler, distribuitor OCD | 11 of 23 shops |
+| WDT | role coffee_distributor | - | ac WDT, unealtă WDT | 5 of 23 shops |
+| pâlnie de dozare | role dosing_funnel / pf_range_mm | mm | inel de dozare, dosing ring, pâlnie magnetică | 2 of 23 shops |
+| puck screen | role puck_screen / pf_mm | mm | sită de contact, sită superioară | 3 of 23 shops |
+| sită | role filter_basket / pf_mm | mm | coș, coș filtru, filtru portafiltru | 11 of 23 shops |
+| sită simplă / dublă | role filter_basket | g | 1 ceașcă, 2 cești, 7 g, 14 g, 18 g | 13 of 23 shops |
+| sită presurizată | role filter_basket | - | dublu perete, double wall | 2 of 23 shops |
+| sită oarbă | role blind_basket | mm | filtru orb, sită backflush, blind filter | 1 of 23 shops |
+| backflush | role blind_basket | - | curățare grup, contraspălare | 2 of 23 shops |
+| garnitură grup | role group_gasket | mm | garnitură portafiltru, garnitură cap grup, 73x57x8,5 | 4 of 23 shops |
+| sită duș | role shower_screen | mm | duș grup, sită grup | 2 of 23 shops |
+| E61 | not read (group head) | - | grup E61 | 3 of 23 shops |
+| capsule | role coffee_capsule / capsule_system | - | capsulă, capsule cafea | 17 of 23 shops |
+| Nespresso Original | capsule_system = nespresso_original | - | OriginalLine, Nespresso* Original | 0 of 23 shops |
+| Vertuo | capsule_system = nespresso_vertuo | - | Nespresso Vertuo, VertuoLine | 2 of 23 shops |
+| compatibil Nespresso | capsule_system = nespresso (line not written: unknown) | - | compatibile cu Nespresso | 3 of 23 shops |
+| Nespresso Professional | capsule_system = nespresso_pro | - | Nespresso Pro | 2 of 23 shops |
+| Dolce Gusto | capsule_system = dolce_gusto | - | NESCAFÉ Dolce Gusto, DG | 11 of 23 shops |
+| Dolce Gusto NEO | capsule_system = dolce_gusto_neo | - | NEO | 0 of 23 shops |
+| T DISC | capsule_system = tassimo | - | T-Disc, TASSIMO | 7 of 23 shops |
+| A Modo Mio | capsule_system = lavazza_amm | - | Lavazza A Modo Mio | 7 of 23 shops |
+| Lavazza (brand alone) | not a system | - | Lavazza compatibile Nespresso | 12 of 23 shops |
+| Lavazza Blue / Espresso Point | capsule_system = lavazza_blue / lavazza_ep | - | LB, EP | 10 of 23 shops |
+| Caffitaly / K-fee | capsule_system | - | Caffitaly System, K-fee | 7 of 23 shops |
+| paduri ESE | capsule_system = ese | mm | pod ESE 44 mm | 2 of 23 shops |
+| capsule reutilizabile | role reusable_capsule | - | reîncărcabile, refolosibile | 0 of 23 shops |
+| aparat cu capsule | role capsule_machine | - | espressor cu capsule | 1 of 23 shops |
+| filtru de apă | role coffee_water_filter / water_filter | - | cartuș filtrant, filtru anticalcar | 9 of 23 shops |
+| AquaClean | water_filter = philips_aquaclean | - | CA6903/10, CA6903/22 | 4 of 23 shops |
+| BRITA Intenza (Bosch, Siemens) | water_filter = bsh_intenza | - | TCZ7003, TZ70003 | 3 of 23 shops |
+| BRITA Intenza+ (Philips, Saeco) | water_filter = philips_intenza | - | CA6702 | 0 of 23 shops |
+| DLSC002 | water_filter = delonghi | - | SER3017 | 3 of 23 shops |
+| CLARIS | water_filter = jura_claris | - | CLARIS Smart, Smart+, Blue, White, Pro | 5 of 23 shops |
+| Krups Claris | water_filter = krups_claris | - | F088 | 0 of 23 shops |
+| Pro Aqua | water_filter = melitta_pro_aqua | - | Melitta Pro Aqua | 1 of 23 shops |
+| decalcifiant | role coffee_descaler | ml | soluție de decalcifiere, detartrant, anticalcar | 14 of 23 shops |
+| tablete de curățare | role coffee_cleaner | - | pastile curățare, soluție curățare | 9 of 23 shops |
+| râșniță | role coffee_grinder / burr_mm | mm | râșniță electrică, râșniță manuală, grinder | 14 of 23 shops |
+| freze | role grinder_burr / burr_mm | mm | set freze, freze conice, freze plate, burr | 0 of 23 shops |
+| pietre de măcinare | burr_mm | mm | mecanism de măcinare | 1 of 23 shops |
+| filtre de hârtie | role coffee_paper_filter | buc | filtre cafea, filtre V60 | 6 of 23 shops |
+| V60 01 / 02 / 03 | v60_size | - | VCF-01, VCF-02, mărimea 02 | 7 of 23 shops |
+| AeroPress XL | aeropress_size = xl | - | filtre XL | 0 of 23 shops |
+| dripper | role coffee_dripper | - | V60, Chemex, Kalita Wave | 5 of 23 shops |
+| ibric moka | role moka_pot / induction | cești | espressor de aragaz, cafetieră italiană | 0 of 23 shops |
+| inducție | induction / hob | - | plită cu inducție, compatibil inducție | 4 of 23 shops |
+| aluminiu | not read (material, not induction) | - | ibric din aluminiu | 10 of 23 shops |
+| cană de spumare | role milk_jug / milk_ml | ml | cană lapte, pitcher, cană latte art | 3 of 23 shops |
+| espressor | role espresso_machine | - | espressor cu portafiltru, espressor automat, expresor | 17 of 23 shops |

@@ -1,1 +1,12 @@
-{}
+{
+ "v60_size": {
+  "coffee_paper_filter": {
+   "paper_filter_for": "v60"
+  }
+ },
+ "aeropress_size": {
+  "coffee_paper_filter": {
+   "paper_filter_for": "aeropress"
+  }
+ }
+}

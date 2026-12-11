@@ -317,7 +317,8 @@
   ],
   "ports": [
    "v60_size",
-   "aeropress_size"
+   "aeropress_size",
+   "paper_filter_for"
   ],
   "pack_size": null,
   "seen_on": []

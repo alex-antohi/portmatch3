@@ -228,7 +228,9 @@ def test_buyer_slots_get_romanian_labels(pack):
 
 def test_fit_ports(pack):
     fp = {p['id']: p for p in fit_ports(pack)}
-    assert {'pf_mm', 'pf_range_mm', 'capsule_system', 'water_filter', 'burr_mm', 'v60_size', 'aeropress_size', 'induction'} <= set(fp)
+    assert {'pf_mm', 'capsule_system', 'water_filter', 'burr_mm', 'v60_size', 'aeropress_size', 'induction'} <= set(fp)
+    assert set(fp['pf_mm']['attrs']) == {'pf_mm', 'pf_range_mm'}   # one diameter port: a size or the range of sizes the page writes
+    assert 'paper_filter_for' not in fp                               # it only says which size port applies
     assert all(p['label_ro'] and p['label_product_ro'] for p in fp.values())
     assert not set(fp) & set(pack['port_optional'])
 
@@ -331,12 +333,70 @@ ROWS = [
     R(35, 'Suport capsule rotativ', [], {}),
     R(36, 'Ibric moka aluminiu 3 cești', [], {}),
     R(37, 'Tamper 51/53/58 mm reglabil', [], {}),
+    # round 2 (2026-12-11): title forms seen in the built shops (invented rows, Romanian with and without diacritics)
+    R(38, 'Sita 58 mm IMS Big Bang H23.5 (18-20 gr)', [], {}),
+    R(39, 'Sita single 58mm, E61, 7-8gr', [], {}),
+    R(40, 'Sită grup IMS pentru espressor de 58 mm', [], {}),                       # the group's shower screen, not a basket
+    R(41, 'Sita IMS puck diffuser screen 58.5 mm', [], {}),
+    R(42, 'Cafea măcinată Perfetto Moka Classico 250g', [], {}),                     # ground coffee for a moka pot is not a moka pot
+    R(43, 'Palnie pentru moka inox 6 cesti', [], {}),                                # a moka pot funnel is not an espresso dosing funnel
+    R(44, 'Blister 3 garnituri + sita pentru moka 3-4 cesti', [], {}),               # moka pot gaskets are not a group gasket
+    R(45, 'Espressor Bialetti Venus Inductie 4 cesti', [], {}),                      # a stovetop model without the word «moka»
+    R(46, 'Espressor Bialetti Moka Express 6 cesti', [], {}, 'Nu se poate folosi pe inductie. Functioneaza pe aragaz, nu este compatibil cu plita pe inductie.'),
+    R(47, 'Espressor electric Moka Timer 3 cesti', [], {}),                          # electric: not a stovetop pot
+    R(48, 'Filtre apa | Abonament: 2 filtre apa sub chiuveta', [], {}),               # an under-sink filter is not a machine cartridge
+    R(49, 'Watercooler cu filtre apa, apa rece si calda', [], {}),
+    R(50, 'Saeco Filtru Brita Intenza + pentru aparatul de cafea', [], {}),
+    R(51, 'Distribuitor WDT cu suport, 6 ace', [], {}),                              # a needle tool is made for no portafilter size
+    R(52, 'Distribuitor WDT cu ace, baza magnetica 58mm', [], {}),
+    R(53, 'Breloc tamper multicolor', [], {}),
+    R(54, 'Inel dozare 57 / 58 mm, magnetic', [], {}, 'Potrivit pentru portafiltre de 57 sau 57 mm.'),
+    R(55, 'Tamper dinamometric cu click, 58.35 mm', [], {}, 'Potrivit pentru orice aparat cu grup de 58 mm.'),
+    R(56, 'Filtre hartie dripper V60 Kalita Wave 185, 100 buc', [], {}),
+    R(57, 'Filtre hârtie espresso 58 mm', [], {}),
+    R(58, 'Latieră inox 350 ml', [], {}),
+    R(59, 'Filtru inox pentru AeroPress', [], {}),
+    R(60, 'Sita pentru matcha din otel inoxidabil', [], {}),
+    R(61, 'Moka Pot cu inductie 4 cupe 160 ml', [], {}),
+    R(62, 'Set cuțite ceramice râșniță cafea compatibil Saeco', [], {}),             # «cuțite» of a grinder are its burrs
+    R(63, 'Suport inferior cutit rasnita Saeco', [], {}),
+    R(64, 'Distribuitor cafea espressor Jura Ena', [], {}),                         # the coffee spout of a bean-to-cup machine
+    R(65, 'Garnitura rezistenta boiler espressor', [], {}),                         # not a group gasket
+    R(66, 'Garnitură silicon portafiltru 72x57x8.5mm', [], {}),
+    R(67, 'Sită portafiltru 2 cești pentru espressor manual', [], {}),
+    R(68, 'Filtru intern apa espressor Saeco', [], {}),                             # not a basket
+    R(69, 'BWT bestmax M filtru de apa', [], {}),                                   # a plumbed-in filter: no machine cartridge system
+    R(70, 'Motor rasnita cafea Philips', [], {}),
+    R(71, 'Ibric pentru cafea turceasca 500 ml', [], {}),                           # a cezve is not a moka pot
+    R(72, 'Set 3 garnituri + 1 sita Moka Pot Express - 2 cupe', [], {}),             # spare gaskets of a moka pot
+    R(73, 'Filtru microfiltrare apa 1500 L pentru espressor', [], {}),               # a plumbed-in filter
+    R(74, 'Inel palnie apa automat cafea', [], {}),                                 # a vending machine part
+    R(75, 'Mahlkonig Set cutite de macinare 65mm', [], {}),
+    R(76, 'Sita oarba pentru curatarea espressorului – 58mm', [], {}),             # «oarbă»; a dash before the size is no range
+    R(77, 'Naked portafilter 58 mm', [], {}),
+    R(78, 'Filtre de hârtie 100 de bucăți - 51, 53, 58 mm', [], {}),               # espresso papers; a list of sizes
+    R(79, 'Filtru de apa frigider original', [], {}),
+    R(80, 'Set filtre anticalcar statie de calcat', [], {}),
+    R(81, 'Pietre de măcinare de rezervă pentru râșniță', [], {}),
+    R(82, 'Tamper 51 – 58 mm reglabil', [], {}),                                  # a range written with a dash: no size
+    R(83, 'Capsule tip Lavazza Point – Epy Honduras (100buc)', [], {}),
+    R(84, 'Capsule Orocrema, compatibile Lavazza Firma, 100 buc', [], {}),         # Lavazza Firma is not Espresso Point
+    R(85, 'Moka Irish Cream cappuccino instant 1kg', [], {}),                       # a vending drink powder
+    R(86, 'Palnie grup cafea Wittenborg 7100', [], {}),                             # a vending machine funnel
+    R(87, 'Motoreductor distribuitor palete Opera 255314', [], {}),                 # a vending machine motor
 ]
 WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
               'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
               'coffee_capsule', 'reusable_capsule', 'coffee_water_filter', 'coffee_water_filter', 'coffee_water_filter', 'grinder_burr', 'coffee_grinder',
               'coffee_paper_filter', 'coffee_paper_filter', 'coffee_paper_filter', 'moka_pot', 'moka_pot', 'milk_jug', 'coffee_cleaner', 'coffee_descaler',
-              'espresso_machine', 'capsule_machine', 'group_gasket', 'uncertain', 'moka_pot', 'tamper']
+              'espresso_machine', 'capsule_machine', 'group_gasket', 'uncertain', 'moka_pot', 'tamper',
+              'filter_basket', 'filter_basket', 'shower_screen', 'puck_screen', 'uncertain', 'uncertain', 'uncertain', 'moka_pot', 'moka_pot',
+              'espresso_machine', 'uncertain', 'uncertain', 'coffee_water_filter', 'uncertain', 'coffee_distributor', 'uncertain', 'dosing_funnel',
+              'tamper', 'coffee_paper_filter', 'coffee_paper_filter', 'milk_jug', 'coffee_paper_filter', 'uncertain', 'moka_pot',
+              'grinder_burr', 'uncertain', 'uncertain', 'uncertain', 'group_gasket', 'filter_basket', 'coffee_water_filter', 'uncertain', 'uncertain',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'grinder_burr', 'blind_basket', 'espresso_portafilter', 'coffee_paper_filter',
+              'uncertain', 'uncertain', 'grinder_burr', 'tamper', 'coffee_capsule', 'coffee_capsule',
+              'uncertain', 'uncertain', 'uncertain']
 
 
 def _val(v):
@@ -365,12 +425,24 @@ def test_shop_rows_values(built):
     assert sp['17'] == {'capsule_system': 'lavazza_amm'} and sp['18'] == {'capsule_system': 'nespresso_original'}
     assert sp['19'] == {'water_filter': 'philips_aquaclean'} and sp['20'] == {'water_filter': 'bsh_intenza'} and sp['21'] == {'water_filter': 'delonghi'}
     assert sp['22'] == {'burr_mm': 64} and sp['23'] == {'burr_mm': 54}
-    assert sp['24'] == {'v60_size': '02'} and sp['25'] == {'aeropress_size': 'standard'} and sp['26'] == {'aeropress_size': 'xl'}
+    assert sp['24']['v60_size'] == '02' and sp['25']['aeropress_size'] == 'standard' and sp['26']['aeropress_size'] == 'xl'
     assert sp['27'] == {'induction': 'no'} and sp['28'] == {'induction': 'yes'}
     assert sp['29'] == {'milk_ml': 600}
     assert sp['36'] == {}   # «aluminiu» alone is never read as «no induction» (Moka Induction is aluminium with a steel base)
     assert sp['37'] == {}   # a list of sizes is never one size
     assert sp['30'] == {} and sp['31'] == {} and sp['34'] == {}   # never a value the page does not give
+    assert sp['24']['paper_filter_for'] == 'v60' and sp['25']['paper_filter_for'] == 'aeropress'
+    # round 2
+    assert sp['38'] == {'pf_mm': 58} and sp['39'] == {'pf_mm': 58} and sp['41'] == {'pf_mm': 58.5} and sp['52'] == {'pf_mm': 58}
+    assert sp['45'] == {'induction': 'yes'} and sp['61'] == {'induction': 'yes'}
+    assert sp['46'] == {'induction': 'no'}             # «nu se poate folosi pe inductie»: never read as yes
+    assert sp['50'] == {'water_filter': 'philips_intenza'} and sp['75'] == {'burr_mm': 65} and sp['62'] == {}
+    assert sp['54'].get('pf_mm') is None               # «57 sau 57 mm» (a list) is never one size; the title range is 57-58
+    assert sp['55'] == {'pf_mm': 58.35}                # «aparat cu grup de 58 mm» is the machine, not the tamper
+    assert sp['56'] == {'paper_filter_for': 'kalita'} and sp['57'] == {'paper_filter_for': 'espresso'}
+    assert sp['83'] == {'capsule_system': 'lavazza_ep'} and sp['84'] == {}
+    assert sp['76'] == {'pf_mm': 58} and sp['77'] == {'pf_mm': 58} and sp['78'] == {'paper_filter_for': 'espresso'} and sp['82'] == {}
+    assert sp['59'] == {'aeropress_size': 'standard', 'paper_filter_for': 'aeropress'}
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -426,6 +498,15 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('27', {}, {'hob': 'other'}, 'fits', None),
     ('28', IND, {}, 'fits', None),
     ('1', {}, {}, 'unknown', None),                                  # empty host
+    ('45', IND, {}, 'fits', None),                                   # round 2: «Venus Inductie»
+    ('46', IND, {}, 'block', 'hob'),
+    ('61', IND, {}, 'fits', None),
+    ('55', P58, {}, 'fits', None),                                   # 58,35 mm tamper for a 58 mm basket
+    ('54', P58, {}, 'unknown', None),                                # title 57/58 and text «57 sau 57»: the page disagrees, never fits
+    ('50', BSH, {}, 'block', 'water_filter'),                        # Saeco BRITA Intenza (CA6702) is not the Bosch one
+    ('59', AXL, {}, 'warn', 'paper_filter'),
+    ('56', V02, {}, 'unknown', None),                                # a Kalita filter: no V60 size, never fits a V60
+    ('59', V02, {}, 'unknown', None),                                # an AeroPress filter on a V60 host: never fits
 ]
 
 

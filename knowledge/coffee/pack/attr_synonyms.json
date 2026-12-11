@@ -22,7 +22,7 @@
   "to": "mm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<![-–])(?<![-–] )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)",
+   "(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<!\\d[-–])(?<!\\d [-–])(?<!\\d[-–] )(?<!\\d [-–] )(?<!sau )(?<!si )(?<!or )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)",
    "ø\\s?((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)(?![\\d.,])(?!\\s*[-–/]\\s*\\d)"
   ]
  },
@@ -46,8 +46,10 @@
    "q": "$q"
   },
   "re": [
-   "(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*[-–]\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b"
-  ]
+   "(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*[-–]\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b",
+   "(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*(?:/|sau|si)\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b(?!\\s*[-–/]\\s*\\d)"
+  ],
+  "port": "pf_mm"
  },
  "capsule_system": {
   "type": "enum",
@@ -101,7 +103,8 @@
     "\\blavazza\\s+blue\\b"
    ],
    "lavazza_ep": [
-    "\\bespresso\\s+point\\b"
+    "\\bespresso\\s+point\\b",
+    "\\blavazza\\s+(?:ep|point)\\b"
    ],
    "caffitaly": [
     "\\bcaffitaly\\b"
@@ -131,11 +134,15 @@
     "\\bca\\s?6903\\b"
    ],
    "philips_intenza": [
-    "\\bca\\s?6702\\b"
+    "\\bca\\s?6702\\b",
+    "\\b(?:saeco|philips|phillips|gaggia)\\b.{0,40}\\bbrita\\s+inten?za\\b",
+    "\\bbrita\\s+inten?za\\b.{0,40}\\b(?:saeco|philips|phillips|gaggia)\\b"
    ],
    "bsh_intenza": [
     "\\btcz\\s?7003\\b",
-    "\\btz\\s?70003\\b"
+    "\\btz\\s?70003\\b",
+    "\\b(?:bosch|siemens|neff)\\b.{0,40}\\bbrita\\s+inten?za\\b",
+    "\\bbrita\\s+inten?za\\b.{0,40}\\b(?:bosch|siemens|neff)\\b"
    ],
    "delonghi": [
     "\\bdlsc\\s?002\\b",
@@ -168,7 +175,7 @@
   "to": "mm",
   "no_bare_number": true,
   "re": [
-   "(?:\\bfrez\\w*|\\bburrs?\\b|\\bpietre\\s+de\\s+macinare|\\bmecanism\\w*\\s+de\\s+macinare)\\D{0,30}?(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\b",
+   "(?:\\bfrez\\w*|\\bburrs?\\b|\\bcutit\\w*\\s+(?:de\\s+)?macinare|\\bpietre\\s+de\\s+macinare|\\bmecanism\\w*\\s+de\\s+macinare)\\D{0,30}?(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\b",
    "(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\s+(?:\\w+\\s+){0,2}?(?:burrs?|frez\\w*)\\b"
   ]
  },
@@ -232,13 +239,15 @@
     "(?<!nu )(?<!nu e )(?<!nu este )\\b(?:compatibil\\w*|potrivit\\w*|merge|functioneaza)\\s+(?:si\\s+)?(?:cu\\s+|pe\\s+|pentru\\s+)?(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b",
     "\\bpentru\\s+(?:toate\\s+tipurile\\s+de\\s+plite,?\\s+)?(?:inclusiv\\s+)?inductie\\b",
     "\\binduction\\b(?!\\s+plate)",
-    "^\\s*da\\s*$"
+    "^\\s*da\\s*$",
+    "^(?![^.]*\\b(?:nu|fara|exceptia|except|not)\\b)(?=[^.]*\\b(?:espressor\\w*|moka|cafetier\\w*|ibric\\w*|venus|brikka)\\b)[^.]{0,90}\\binductie\\b"
    ],
    "no": [
-    "\\bnu\\s+(?:este\\s+|e\\s+)?(?:compatibil\\w*|potrivit\\w*|merge|functioneaza)\\s+(?:cu\\s+|pe\\s+|pentru\\s+)?(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b",
+    "\\bnu\\s+(?:este\\s+|e\\s+)?(?:compatibil\\w*|potrivit\\w*|merge|functioneaza)\\s+(?:cu\\s+|pe\\s+|pentru\\s+)?(?:plit\\w*\\s+(?:cu\\s+|pe\\s+)?)?inductie\\b",
     "\\b(?:cu\\s+)?exceptia\\s+(?:plitei?\\s+|plitelor\\s+)?(?:cu\\s+)?inductie\\b",
     "\\bnot\\s+(?:suitable|compatible)\\s+(?:for|with)\\s+induction\\b",
-    "^\\s*nu\\s*$"
+    "^\\s*nu\\s*$",
+    "\\bnu\\s+(?:se\\s+)?(?:poate\\s+)?(?:folosi|utiliza|incalzi)\\w*\\s+(?:pe|cu|pentru)\\s+(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b"
    ]
   }
  },
@@ -256,5 +265,43 @@
   "re": [
    "(?<![\\d.,])(\\d{3,4})\\s?ml\\b"
   ]
+ },
+ "paper_filter_for": {
+  "type": "enum",
+  "keys": [
+   "tip filtru",
+   "compatibil"
+  ],
+  "roles": [
+   "coffee_paper_filter"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "v60": [
+    "^(?!.*\\b(?:kalita|wave|origami|tiamo)\\b).*\\b(?:v60|vcf\\W?0[123])\\b"
+   ],
+   "aeropress": [
+    "\\baero\\s?press\\b"
+   ],
+   "kalita": [
+    "\\bkalita\\b|\\bwave\\s+\\d{3}\\b"
+   ],
+   "chemex": [
+    "\\bchemex\\b"
+   ],
+   "espresso": [
+    "\\bespresso\\b|\\bport\\W?a?filtr\\w*|\\bpuck\\b|^(?=.*\\bfiltr\\w*\\s+(?:de\\s+)?hartie\\b)(?!.*\\b(?:v60|aero\\s?press)\\b).*\\b(?:4[5-9]|5\\d)(?:[.,]\\d+)?\\s?mm\\b"
+   ],
+   "cone": [
+    "\\b(?:no\\.?|nr\\.?|marime)\\s?[1-6]\\b|\\b1\\s?x\\s?[2-6]\\b|\\bmoccamaster\\b"
+   ],
+   "other": [
+    "\\b(?:origami|varia|pulsar|clever|toddy|cold\\s+brew|ice\\s+dripper|tiamo|timemore)\\b"
+   ]
+  },
+  "note": "written 2026-12-11 (coffee round 2): the brewer a paper filter is for, from the title or a spec line only; it says which size port applies (port_applies), never a fit by itself"
  }
 }

@@ -145,5 +145,17 @@
   "types": {
    "coffee.milk_jug": "offer"
   }
+ },
+ {
+  "key": "paper_filter_for",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "aparatul pentru care e filtrul de hârtie (V60, AeroPress, Chemex, Kalita, espresso)",
+  "label_product_ro": "aparatul pentru care e filtrul",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "coffee.coffee_paper_filter": "offer"
+  }
  }
 ]
