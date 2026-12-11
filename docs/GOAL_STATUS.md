@@ -71,3 +71,8 @@ Review agent, measured on the working tree at 6343970 (data folder: shops/w*, pu
 - N1 5/8" hose: a class that maps to two connector sizes (15 and 16 mm) must give unknown, not fit (0 false allows rule). Fix in pack round 2.
 - N2 «24 V» with no AC/DC: read as unknown current, not AC. Fix in pack round 2.
 - N3 pressure above the page max stays a warning. N4 a fitting with no thread named gets no thread part (unknown): kept.
+
+## Queue (lead, 2026-12-11)
+- 3dprint: 10 shops built (p01-p03, p07-p12, p14; 6,186 rows), about 2,800 AI questions open: start an AI-jobs agent when a slot frees.
+- Crawler bug: p13 crashed with http.client.IncompleteRead (chunked body cut): must be a fetch error, not a crash. Test first, then fix in portmatch/extract.
+- p06 out: the crawl stopped on a redirect to a login URL (rule: no logins).
