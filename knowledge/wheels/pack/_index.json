@@ -17,6 +17,7 @@
   "search_aliases",
   "gift_hints",
   "open_questions",
+  "known_gaps",
   "role_labels",
   "slot_labels",
   "groups",
@@ -189,6 +190,9 @@
    "mode": "file"
   },
   "open_questions": {
+   "mode": "file"
+  },
+  "known_gaps": {
    "mode": "file"
   },
   "role_labels": {

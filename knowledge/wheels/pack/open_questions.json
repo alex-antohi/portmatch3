@@ -18,5 +18,25 @@
   "rule": "valve_accessory",
   "text": "valve extensions, caps, cores have no fit rule",
   "why": "class N1w of the v1 rounds, still open"
+ },
+ {
+  "rule": "ring_inner / ring_outer (decision W5)",
+  "text": "a centring ring whose hole is more than 0,2 mm larger than the hub (or whose outer side is more than 0,2 mm smaller than the rim bore) is «Nu se potrivește»",
+  "why": "the sources say the ring must match the hub and the bore; the 0,2 mm band is wider than the rounding of two one-decimal values (0,1 mm), so the block is certain, but how much play still centres a wheel has no source. Alex decides: keep the block, or make a loose ring «Atenție»"
+ },
+ {
+  "rule": "valve_hole TR415 / V3.20.x",
+  "text": "the 16 mm and 9,7 mm hole values read from the valve code",
+  "why": "one maker source each in v3 (see known_gaps); the code table keeps them until a second source is read"
+ },
+ {
+  "rule": "vehicle_kind_car",
+  "text": "a part the page names for trucks, ATVs, tractors or motorcycles blocks on a passenger car",
+  "why": "identity basis with the page title as the quote; ISO 4107 covers only trucks and buses. ATV, tractor and motorcycle rest on the page title alone"
+ },
+ {
+  "rule": "terms.md seen-in counts",
+  "text": "how many built shops write each term",
+  "why": "unknown until the v3 builds of the wheels shops; the lead fills the column"
  }
 ]

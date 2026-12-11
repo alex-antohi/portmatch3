@@ -1,0 +1,357 @@
+{
+ "format": 1,
+ "market": "wheels",
+ "note": "One entry per source quote for the basis of the engine rules of knowledge/wheels/pack (rule fields evidence_id and evidence_also). Read with GET only on 2026-12-11; quotes are verbatim and short (under 15 words); `kind` is standard (a standard body page), maker (a maker sheet) or reference (an encyclopedia or reference site). No shop page is a source here. The v1 shop quotes stay in the rule field `src` as history.",
+ "quotes": [
+  {
+   "id": "iso_thread_designation",
+   "url": "https://en.wikipedia.org/wiki/ISO_metric_screw_thread",
+   "kind": "reference",
+   "quote": "designated by the letter M followed by the value of the nominal diameter",
+   "rules": [
+    "bolt_thread",
+    "spacer_thread",
+    "spacer_thread_list",
+    "spacer_thread_unknown",
+    "adapter_thread_unknown",
+    "inch_thread_nut",
+    "inch_thread_spacer"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 68-1 / ISO 261 / ISO 965 (named on the page). M14x1.5 and M14x1.25 are two threads of one diameter with another pitch: they do not screw together. The page: «one or two smaller fine pitches are defined»."
+  },
+  {
+   "id": "mcgard_thread",
+   "url": "https://shop.mcgard.com/installation-removal",
+   "kind": "maker",
+   "quote": "Verify that the thread size and shank measurement of your current fasteners match",
+   "rules": [
+    "bolt_thread",
+    "spacer_thread",
+    "spacer_thread_list",
+    "inch_thread_nut",
+    "inch_thread_spacer"
+   ],
+   "read": "2026-12-11",
+   "note": "McGard (wheel fastener maker) installation sheet. Same page: «Minimum thread engagement must be equal to the thread diameter of the wheel stud.»"
+  },
+  {
+   "id": "uts_inch",
+   "url": "https://en.wikipedia.org/wiki/Unified_Thread_Standard",
+   "kind": "reference",
+   "quote": "Unified Inch Screw Threads (UN, UNR, & UNJ Thread Forms)",
+   "rules": [
+    "inch_thread_nut",
+    "inch_thread_spacer"
+   ],
+   "read": "2026-12-11",
+   "note": "ASME B1.1 (named on the page as the related standard). A 1/2 in thread is 12,7 mm across (size table 0.5000 in): neither M12 nor M14. en.wikipedia «Lug nut»: «Some older American cars use inch threads»."
+  },
+  {
+   "id": "mcgard_seat",
+   "url": "https://mcgard.com/automotive/lug-nutslug-bolts/lug-bolts/",
+   "kind": "maker",
+   "quote": "Do not use a bolt with a different seat size or style",
+   "rules": [
+    "bolt_seat",
+    "seat_radius"
+   ],
+   "read": "2026-12-11",
+   "note": "McGard lug bolt sheet, WARNING box; the tables list radius seats of 13 mm and 14 mm for one thread M14x1.5. «seat size» is the radius (R12 / R13 / R14), «style» is cone / radius / flat."
+  },
+  {
+   "id": "mcgard_length",
+   "url": "https://mcgard.com/automotive/lug-nutslug-bolts/lug-bolts/",
+   "kind": "maker",
+   "quote": "Do not use a bolt longer than the lug bolt",
+   "rules": [
+    "bolt_length_check"
+   ],
+   "read": "2026-12-11",
+   "note": "Same WARNING box: the length of a bolt is chosen against the original one. Practice for us (the page asks the buyer to check): warn only."
+  },
+  {
+   "id": "wheel_sizing_seats",
+   "url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+   "kind": "reference",
+   "quote": "Lug nuts (or bolts) will have either flat, tapered (conical), or ball (radius) seats.",
+   "rules": [
+    "bolt_seat",
+    "seat_radius"
+   ],
+   "read": "2026-12-11",
+   "note": "The three seat families of the port mounting_seat."
+  },
+  {
+   "id": "din_nut_fits_rim",
+   "url": "https://de.wikipedia.org/wiki/Radschraube",
+   "kind": "reference",
+   "quote": "Die Radmutter muss stets zur jeweils verwendeten Felge passen.",
+   "rules": [
+    "bolt_seat",
+    "seat_radius"
+   ],
+   "read": "2026-12-11",
+   "note": "German Wikipedia «Radschraube»; names DIN 74361 (Scheibenräder für Kraftwagen und Anhängefahrzeuge). The nut (or bolt) seat must match the wheel it is used on."
+  },
+  {
+   "id": "lug_bolt_hub",
+   "url": "https://en.wikipedia.org/wiki/Lug_nut",
+   "kind": "reference",
+   "quote": "screw into a tapped (threaded) hole in the wheel's hub",
+   "rules": [
+    "fastener_type",
+    "spacer_fixing"
+   ],
+   "read": "2026-12-11",
+   "note": "Lug bolts go into threaded hub holes; the same page: lug nuts «secure a wheel to threaded wheel studs». A hub has one or the other: a nut needs a stud, a bolt needs a threaded hole."
+  },
+  {
+   "id": "hr_dra_threads",
+   "url": "https://hrsprings.com/products/detail/trak",
+   "kind": "maker",
+   "quote": "provide new threaded holes for the existing wheel bolts.",
+   "rules": [
+    "fastener_type",
+    "spacer_fixing",
+    "spacer_thread_unknown"
+   ],
+   "read": "2026-12-11",
+   "note": "H&R TRAK+ DRA Series (double mount, bolt car): «spacers bolt to the hub with special wheel bolts (included)»."
+  },
+  {
+   "id": "hr_drm_studs",
+   "url": "https://hrsprings.com/products/detail/trak",
+   "kind": "maker",
+   "quote": "bolt to the hub with existing wheel studs and special nuts (included).",
+   "rules": [
+    "fastener_type",
+    "spacer_fixing",
+    "spacer_thread_unknown",
+    "adapter_thread_unknown"
+   ],
+   "read": "2026-12-11",
+   "note": "H&R TRAK+ DRM Series (double mount, stud car): «Wheel is bolted to new DRM wheel studs.» Its own fasteners must take the car thread."
+  },
+  {
+   "id": "hr_dr_longer",
+   "url": "https://hrsprings.com/products/detail/trak",
+   "kind": "maker",
+   "quote": "fit between the wheel and hub, and require longer wheel bolts",
+   "rules": [
+    "spacer_bolt_length",
+    "bolt_length_check"
+   ],
+   "read": "2026-12-11",
+   "note": "H&R TRAK+ DR Series (single mount): «Please verify bolt specifics before ordering (taper or round bolt head and shaft length).» How much longer is a practice matter (the spacer thickness): warn only."
+  },
+  {
+   "id": "hr_adapter_pattern",
+   "url": "https://hrsprings.com/products/detail/trak",
+   "kind": "maker",
+   "quote": "allow you to change bolt patterns for different wheel fitments.",
+   "rules": [
+    "adapter_pcd",
+    "spacer_pattern"
+   ],
+   "read": "2026-12-11",
+   "note": "H&R TRAK+ Wheel Adapters: a car side and a wheel side with different bolt patterns."
+  },
+  {
+   "id": "wheel_sizing_pcd",
+   "url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+   "kind": "reference",
+   "quote": "This means there are 5 bolts evenly spaced about a 100 mm bolt circle.",
+   "rules": [
+    "spacer_pattern",
+    "adapter_pcd"
+   ],
+   "read": "2026-12-11",
+   "note": "Bolt pattern = number of bolts x bolt circle (PCD) in mm; both must be the car values."
+  },
+  {
+   "id": "wheel_sizing_bore",
+   "url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+   "kind": "reference",
+   "quote": "must be equal to or greater than that of the hub",
+   "rules": [
+    "spacer_hub",
+    "spacer_hub_dec1",
+    "spacer_hub_int",
+    "spacer_hub_unread",
+    "adapter_hub",
+    "adapter_hub_dec1",
+    "adapter_hub_int",
+    "spacer_rim",
+    "ring_inner",
+    "ring_outer",
+    "ring_inner_unread"
+   ],
+   "read": "2026-12-11",
+   "note": "The page: «Centerbore on aftermarket wheels must be equal to or greater than that of the hub». The physical relation of every centre-bore rule: a hole smaller than the collar or hub it goes on does not go on."
+  },
+  {
+   "id": "hr_hubcentric",
+   "url": "https://hrsprings.com/products/detail/trak",
+   "kind": "maker",
+   "quote": "H&R TRAK+® Wheel Spacers are hubcentric and feature a full contact hub",
+   "rules": [
+    "spacer_hub",
+    "spacer_hub_dec1",
+    "spacer_hub_int",
+    "spacer_hub_unread",
+    "spacer_rim"
+   ],
+   "read": "2026-12-11",
+   "note": "A hub-centric spacer sits on the car hub (its centre hole) and carries a hub collar for the wheel (its collar in the rim bore)."
+  },
+  {
+   "id": "hr_hub_adapter",
+   "url": "https://hrsprings.com/products/detail/trak",
+   "kind": "maker",
+   "quote": "fit wheels of like bolt patterns but different hub center bores",
+   "rules": [
+    "adapter_hub",
+    "adapter_hub_dec1",
+    "adapter_hub_int",
+    "ring_inner",
+    "ring_outer"
+   ],
+   "read": "2026-12-11",
+   "note": "H&R Hub Adapters «convert the vehicle hub to fit wheels of like bolt patterns but different hub center bores»: a hub and a wheel bore of different size need a part sized for both. Same role as a centring ring."
+  },
+  {
+   "id": "ring_matches_hub",
+   "url": "https://www.wheel-size.com/articles/hub-centric-rings/",
+   "kind": "reference",
+   "quote": "a smaller and precise measurement which matches the wheel hub",
+   "rules": [
+    "ring_inner",
+    "ring_outer",
+    "ring_inner_unread",
+    "ring_outer_unread",
+    "ring_outer_no_rim"
+   ],
+   "read": "2026-12-11",
+   "note": "Rings «convert the rim center bore to a smaller and precise measurement which matches the wheel hub»: the ring inner side is the hub, its outer side the rim bore."
+  },
+  {
+   "id": "rounding_half_unit",
+   "url": "https://en.wikipedia.org/wiki/Significant_figures",
+   "kind": "reference",
+   "quote": "The implied uncertainty is ± the half of the minimum scale",
+   "rules": [
+    "spacer_hub_dec1",
+    "spacer_hub_int",
+    "adapter_hub_dec1",
+    "adapter_hub_int",
+    "ring_inner",
+    "ring_outer"
+   ],
+   "read": "2026-12-11",
+   "note": "Basis of the tolerances of the centre-bore rules: a value written with one decimal may be 0,05 mm off, a whole number 0,5 mm. The warn bands (0,15 / 0,99 / 0,2 mm) are wider than that, so a block outside a band is certain (decision W5)."
+  },
+  {
+   "id": "iso14960_valve_hole",
+   "url": "https://committee.iso.org/standard/82016.html",
+   "kind": "standard",
+   "quote": "the tyre valve assembled on the rim hole with diameter of 11,3 mm",
+   "rules": [
+    "valve_hole"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 14960-2:2024 Tubeless tyres - Valves and components - Part 2: Clamp-in tubeless tyre valve - Test methods; «for passenger cars or for light duty vehicles»."
+  },
+  {
+   "id": "schrader_snap_in",
+   "url": "https://schrader-pacific.com/wp-content/uploads/2020/08/Snap-in-Tire-Valves.pdf",
+   "kind": "maker",
+   "quote": "Snap-in Tire Valves for 0.453\" Rim Holes",
+   "rules": [
+    "valve_hole"
+   ],
+   "read": "2026-12-11",
+   "note": "Schrader-Pacific snap-in catalogue: TR412, TR413, TR414, TR418, TR423 for 0.453 in (11,5 mm) holes; TR415 under «Snap-in Tire Valves for 0.625\" Rim Holes»."
+  },
+  {
+   "id": "wegmann_tr413",
+   "url": "https://wegmann-automotive.com/en/OE-passenger-car-valve-snap-in-TR413-V2.03.1-assembled/9-522445",
+   "kind": "maker",
+   "quote": "The valve is suitable for rims with a valve hole of 11.3 +0.4 mm.",
+   "rules": [
+    "valve_hole"
+   ],
+   "read": "2026-12-11",
+   "note": "Wegmann automotive TR413 (ETRTO V2.03.1), «Suitable for passenger cars.» 11,3 +0,4 mm = the pack value 11.5."
+  },
+  {
+   "id": "wegmann_v3_20_1",
+   "url": "https://wegmann-automotive.com/en/Valve-V3.20.1-assembled-truck/0401-5133-001",
+   "kind": "maker",
+   "quote": "Ø 9,7 mm ETRTO: V3.20.1",
+   "rules": [
+    "valve_hole",
+    "vehicle_kind_car"
+   ],
+   "read": "2026-12-11",
+   "note": "Wegmann automotive truck valve V3.20.1, «Vehicle type: Truck»: the truck clamp-in valve hole is 9,7 mm, not the 11,3 mm of a passenger car."
+  },
+  {
+   "id": "iso24163_tpms_valve",
+   "url": "https://committee.iso.org/standard/77965.html",
+   "kind": "standard",
+   "quote": "assembled on a valve hole of rim with diameter 11,3 mm",
+   "rules": [
+    "valve_tpms_note"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 24163-1:2024 Clamp-in tyre valves for tyre pressure monitoring systems - Part 1: a TPMS valve is its own valve type with its own interface to the sensor."
+  },
+  {
+   "id": "tpms_vehicle_signals",
+   "url": "https://en.wikipedia.org/wiki/Tire-pressure_monitoring_system",
+   "kind": "reference",
+   "quote": "must ignore the signals from other vehicles",
+   "rules": [
+    "tpms_fit",
+    "valve_tpms_note"
+   ],
+   "read": "2026-12-11",
+   "note": "Direct TPMS: the car learns its own sensors; the page also: «the sensor module that is mounted to the valve stem». A sensor is chosen by car model, year and protocol: «Nu știm» without a model list."
+  },
+  {
+   "id": "iso4107_commercial",
+   "url": "https://committee.iso.org/standard/83258.html",
+   "kind": "standard",
+   "quote": "specifies the dimensions necessary for the attachment of a commercial road vehicle wheel",
+   "rules": [
+    "vehicle_kind_car"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 4107:2023 Commercial vehicles - Wheel-hub attachment dimensions (6, 8 or 10 fixing holes): truck wheel fixing is its own standard, not the passenger-car one."
+  },
+  {
+   "id": "iso4107_not_interchangeable",
+   "url": "https://committee.iso.org/standard/83258.html",
+   "kind": "standard",
+   "quote": "do not imply that the wheel is interchangeable from one vehicle to another",
+   "rules": [
+    "vehicle_part"
+   ],
+   "read": "2026-12-11",
+   "note": "Same page. A part made for named car models is checked against that list; without the buyer model the answer is «Nu știm»."
+  },
+  {
+   "id": "din_wrench_size",
+   "url": "https://de.wikipedia.org/wiki/Radschraube",
+   "kind": "reference",
+   "quote": "Auch M12 × 1,25 mit Schlüsselweite 17 mm ist verbreitet.",
+   "rules": [
+    "cover_wrench",
+    "tool_fit"
+   ],
+   "read": "2026-12-11",
+   "note": "The wrench size (Schlüsselweite 17 / 19 / 21 mm) is a property of the bolt or nut head; a cover or a wrench fits one size. Practice for a cover (warn), «Nu știm» for a tool."
+  }
+ ]
+}

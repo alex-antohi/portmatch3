@@ -1,0 +1,52 @@
+[
+ {
+  "kind": "missing_type",
+  "intent": "wheels.wheel_spacers",
+  "detail": "rim: no role and no rule (v1 rim_bolts, rim_pcd, rim_hub_bore, rim_et, rim_vehicle, rim_oem_size dropped); rim pages go to car_part"
+ },
+ {
+  "kind": "missing_type",
+  "intent": "wheels.wheel_spacers",
+  "detail": "tyre: no role and no rule (v1 tyre_rim, tyre_oem dropped); tyre pages are outside the market"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "wheels.wheel_spacers",
+  "detail": "bolt.thread_length_mm >= original length + spacer.thickness_mm -> ['car.bolt_length_mm']: no car gives the length of its original bolt; rules spacer_bolt_length and bolt_length_check only warn"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "wheels.wheel_spacers",
+  "detail": "thread engagement >= thread diameter (McGard: «Minimum thread engagement must be equal to the thread diameter») -> ['rim.seat_depth_mm', 'bolt.thread_length_mm']: no port"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "wheels.wheel_spacers",
+  "detail": "tpms_sensor against the car model and year -> ['car.model', 'car.year', 'tpms.protocol']: the v3 engine has no model_list kind; rule tpms_fit answers «Nu știm»"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "wheels.wheel_spacers",
+  "detail": "valve_accessory (extensions, caps, cores, valve tools): no fit rule (v1 class N1w)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "wheels.pcd_conversion",
+  "detail": "the wheel side of a PCD adapter (its second pattern and its own studs) against the new wheel: the buyer gives one car, not the wheel"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "wheels.wheel_spacers",
+  "detail": "a centring-ring maker sheet could not be read (the maker pages answered HTTP 429 on 2026-12-11): ring_inner / ring_outer rest on a reference site, Wikipedia and the H&R hub-adapter sheet"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "wheels.wheel_spacers",
+  "detail": "TR415 (16 mm hole) and V3.20.x (9,7 mm) have one maker source each on 2026-12-11 (Schrader-Pacific, Wegmann); the v1 second sources (an auto-parts retailer listing, a shop) are not sources in v3"
+ },
+ {
+  "kind": "terms_unmeasured",
+  "intent": "wheels.wheel_spacers",
+  "detail": "terms.md: «seen in N shops» is unknown for every term until the wheels shops are built in v3 (the lead fills it)"
+ }
+]

@@ -67,7 +67,8 @@ def test_files_are_json_and_lf():
 
 def test_only_test_domains_or_reference_sources():
     """an evidence link to a shop page is an invented *.example.test host; only reference sources (no shop) keep their host"""
-    keep = {'cararac.com', 'schrader-pacific.com', 'www.tirereview.com', 'en.wikipedia.org'}
+    keep = {'cararac.com', 'schrader-pacific.com', 'www.tirereview.com', 'en.wikipedia.org', 'de.wikipedia.org', 'committee.iso.org',
+            'hrsprings.com', 'mcgard.com', 'shop.mcgard.com', 'wegmann-automotive.com', 'www.wheel-size.com'}
     for f in KDIR.rglob('*.json'):
         for host in re.findall(r'https?://([^/"\s]+)', f.read_text(encoding='utf-8')):
             assert host.endswith('.example.test') or host in keep, (f.name, host)
@@ -97,6 +98,86 @@ def test_every_rule_that_can_block_has_a_source(pack):
     for r in rules_of(pack):
         if _can_block(r):
             assert (r.get('src') or {}).get('text') or (r.get('src') or {}).get('quote'), r['id']
+
+
+def _evidence():
+    return {q['id']: q for q in jl(KDIR / 'evidence' / 'wheels.json')['quotes']}
+
+
+def _site(url):
+    """the registered domain of a source (en. and de.wikipedia.org are one source; mcgard.com and shop.mcgard.com too)"""
+    return '.'.join(re.match(r'https://([^/]+)/', url).group(1).split('.')[-2:])
+
+
+def test_evidence_file_entries():
+    ev = jl(KDIR / 'evidence' / 'wheels.json')
+    assert ev['market'] == MARKET and ev['quotes']
+    ids = [q['id'] for q in ev['quotes']]
+    assert len(ids) == len(set(ids))
+    for q in ev['quotes']:
+        assert q['url'].startswith('https://') and not q['url'].split('/')[2].endswith('.example.test'), q['id']   # never a shop page
+        assert q['kind'] in ('standard', 'maker', 'reference'), q['id']
+        assert 0 < len(q['quote'].split()) < 15, q['id']
+        assert re.fullmatch(r'\d{4}-\d\d-\d\d', q['read']) and q['rules'], q['id']
+
+
+def test_every_rule_has_evidence(pack):
+    """every engine rule names a quote of evidence/wheels.json, and that quote names the rule back"""
+    ev = _evidence()
+    ids = {r['id'] for r in rules_of(pack)}
+    for r in rules_of(pack):
+        e = ev.get(r.get('evidence_id'))
+        assert e, r['id']
+        assert r['id'] in e['rules'] and e['url'] == r['evidence_url'] and e['quote'] == r['evidence_quote'], r['id']
+        for x in r.get('evidence_also') or []:
+            assert x in ev and r['id'] in ev[x]['rules'], (r['id'], x)
+    for e in ev.values():
+        assert set(e['rules']) <= ids, e['id']
+        for rid in e['rules']:
+            r = next(x for x in rules_of(pack) if x['id'] == rid)
+            assert e['id'] in [r['evidence_id']] + (r.get('evidence_also') or []), (e['id'], rid)
+
+
+def test_no_block_without_a_blocking_basis(pack):
+    """practice and premise never block (the engine caps them to warn): no block case, and the messages say «Atenție»"""
+    for r in rules_of(pack):
+        if r['basis'] in ('practice', 'premise'):
+            assert all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
+            assert not str((r.get('msgs') or {}).get('block', 'Atenție:')).startswith('Nu se potrivește'), r['id']
+
+
+def test_blocking_rules_have_two_sources(pack):
+    """a rule that can block: 2 independent sites, one of them a standard body or a maker sheet; a warn rule needs 1"""
+    ev = _evidence()
+    for r in rules_of(pack):
+        qs = [ev[i] for i in [r['evidence_id']] + (r.get('evidence_also') or [])]
+        if _can_block(r):
+            assert len({_site(q['url']) for q in qs}) >= 2, r['id']
+            assert any(q['kind'] in ('standard', 'maker') for q in qs), r['id']
+
+
+def test_tolerances_have_a_source(pack):
+    """a warn band (tol) cites a quote id; an `assumed` band never sits on a rule that can block"""
+    ev = _evidence()
+    for r in rules_of(pack):
+        t = r.get('tolerance')
+        if r.get('tol'):
+            assert t and t['minus'] == r['tol'], r['id']
+        if t:
+            assert t['source'] in ev or t['source'] == 'assumed', r['id']
+            if t['source'] == 'assumed':
+                assert not _can_block(r), r['id']
+
+
+def test_deep_research_files(pack):
+    """decisions.md names every rule; terms.md has 40 terms or more; the gaps and the open questions are not empty"""
+    dec = (KDIR / 'decisions.md').read_text(encoding='utf-8')
+    for r in rules_of(pack):
+        assert '`%s`' % r['id'] in dec, r['id']
+    terms = [ln for ln in (KDIR / 'terms.md').read_text(encoding='utf-8').splitlines()
+             if ln.startswith('| ') and ln.rstrip().endswith('| unknown |') or re.search(r'\|\s*\d+\s*\|$', ln)]
+    assert len(terms) >= 40
+    assert pack['known_gaps'] and pack['open_questions']
 
 
 def test_list_basis_blocks_cite_the_page(pack):

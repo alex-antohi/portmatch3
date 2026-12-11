@@ -48,7 +48,13 @@
     "p": "sp.thread_size",
     "eq": "1/2"
    }
-  }
+  },
+  "evidence_id": "mcgard_thread",
+  "evidence_url": "https://shop.mcgard.com/installation-removal",
+  "evidence_quote": "Verify that the thread size and shank measurement of your current fasteners match",
+  "evidence_also": [
+   "iso_thread_designation"
+  ]
  },
  {
   "id": "bolt_seat",
@@ -88,7 +94,14 @@
    "missing_prod": "Nu știm: nu am găsit pe pagină tipul de așezare.",
    "missing_host": "Nu știm: spune tipul de așezare ca să verificăm.",
    "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (tipul de așezare)."
-  }
+  },
+  "evidence_id": "mcgard_seat",
+  "evidence_url": "https://mcgard.com/automotive/lug-nutslug-bolts/lug-bolts/",
+  "evidence_quote": "Do not use a bolt with a different seat size or style",
+  "evidence_also": [
+   "wheel_sizing_seats",
+   "din_nut_fits_rim"
+  ]
  },
  {
   "id": "seat_radius",
@@ -133,7 +146,14 @@
    "block": "Nu se potrivește: produsul are {prod_lab}, iar mașina ta are {host_lab}; o sferă cu altă rază nu strânge corect roata.",
    "out_of_enum": "Nu știm: capul e sferic, dar raza (R12, R13 sau R14) nu e scrisă pe pagină sau nu ai ales-o; o sferă cu altă rază nu strânge corect roata, verifică raza.",
    "missing_prod": "Nu știm: nu am găsit pe pagină forma capului."
-  }
+  },
+  "evidence_id": "mcgard_seat",
+  "evidence_url": "https://mcgard.com/automotive/lug-nutslug-bolts/lug-bolts/",
+  "evidence_quote": "Do not use a bolt with a different seat size or style",
+  "evidence_also": [
+   "wheel_sizing_seats",
+   "din_nut_fits_rim"
+  ]
  },
  {
   "id": "fastener_type",
@@ -205,7 +225,14 @@
    "kind": "decision",
    "verified": true,
    "text": "Alex 2026-11-28 (decisions_wheels.md): a press-in stud on a hub with threaded holes, a nut on a hub with threaded holes, a bolt on a hub with studs do not fit (physical: the hub has threaded holes or fixed studs)"
-  }
+  },
+  "evidence_id": "lug_bolt_hub",
+  "evidence_url": "https://en.wikipedia.org/wiki/Lug_nut",
+  "evidence_quote": "screw into a tapped (threaded) hole in the wheel's hub",
+  "evidence_also": [
+   "hr_dra_threads",
+   "hr_drm_studs"
+  ]
  },
  {
   "id": "inch_thread_nut",
@@ -255,6 +282,13 @@
     "lvl": "warn",
     "msg": "Atenție: pagina scrie filet 1/2\" fără pas; mașina ta are 1/2\" UNF (pas 20): verifică pasul."
    }
+  ],
+  "evidence_id": "uts_inch",
+  "evidence_url": "https://en.wikipedia.org/wiki/Unified_Thread_Standard",
+  "evidence_quote": "Unified Inch Screw Threads (UN, UNR, & UNJ Thread Forms)",
+  "evidence_also": [
+   "iso_thread_designation",
+   "mcgard_thread"
   ]
  },
  {
@@ -283,6 +317,12 @@
     "lvl": "warn",
     "msg": "Atenție: pagina cere să verifici lungimea filetului față de prezonul original al mașinii tale, înainte să comanzi."
    }
+  ],
+  "evidence_id": "mcgard_length",
+  "evidence_url": "https://mcgard.com/automotive/lug-nutslug-bolts/lug-bolts/",
+  "evidence_quote": "Do not use a bolt longer than the lug bolt",
+  "evidence_also": [
+   "hr_dr_longer"
   ]
  },
  {
@@ -343,7 +383,13 @@
    "missing_prod": "Nu știm: nu am găsit pe pagină prinderea roții (ex. 5×112).",
    "missing_host": "Nu știm: spune prinderea roții (ex. 5×112) ca să verificăm.",
    "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (prinderea roții (ex. 5×112))."
-  }
+  },
+  "evidence_id": "wheel_sizing_pcd",
+  "evidence_url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+  "evidence_quote": "This means there are 5 bolts evenly spaced about a 100 mm bolt circle.",
+  "evidence_also": [
+   "hr_adapter_pattern"
+  ]
  },
  {
   "id": "spacer_fixing",
@@ -392,7 +438,14 @@
    "kind": "decision",
    "verified": true,
    "text": "same physical fact as fastener_type: a double-mount spacer fixed with bolts needs threaded hub holes, one fixed with nuts needs studs (terms_wheels.md, DISTANȚIER)"
-  }
+  },
+  "evidence_id": "hr_dra_threads",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "provide new threaded holes for the existing wheel bolts.",
+  "evidence_also": [
+   "lug_bolt_hub",
+   "hr_drm_studs"
+  ]
  },
  {
   "id": "spacer_bolt_length",
@@ -483,7 +536,10 @@
     "lvl": "warn",
     "msg": "Atenție: nu am găsit pe pagină cum se prinde distanțierul. Dacă roata se strânge prin el cu prezoanele mașinii (prindere simplă), ai nevoie de prezoane mai lungi cu grosimea lui; dacă are prezoanele sau piulițele lui (prindere dublă), verifică filetul lor."
    }
-  ]
+  ],
+  "evidence_id": "hr_dr_longer",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "fit between the wheel and hub, and require longer wheel bolts"
  },
  {
   "id": "spacer_thread",
@@ -541,7 +597,13 @@
    "missing_prod": "Nu știm: nu am găsit pe pagină filetul cu care distanțierul se prinde pe mașină.",
    "missing_host": "Nu știm: spune filetul prezoanelor mașinii ca să verificăm.",
    "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (filetul prezoanelor mașinii)."
-  }
+  },
+  "evidence_id": "mcgard_thread",
+  "evidence_url": "https://shop.mcgard.com/installation-removal",
+  "evidence_quote": "Verify that the thread size and shank measurement of your current fasteners match",
+  "evidence_also": [
+   "iso_thread_designation"
+  ]
  },
  {
   "id": "spacer_thread_list",
@@ -590,7 +652,13 @@
    "block": "Nu se potrivește: pagina scrie că distanțierul merge doar cu șuruburi {prod_lab} («{q}»), iar mașina ta are {host_lab}.",
    "missing_host": "Nu știm: spune filetul prezoanelor mașinii ca să verificăm.",
    "out_of_enum": "Nu știm: pagina scrie șuruburi pe care nu le știm compara («{q}»); verifică filetul mașinii tale."
-  }
+  },
+  "evidence_id": "mcgard_thread",
+  "evidence_url": "https://shop.mcgard.com/installation-removal",
+  "evidence_quote": "Verify that the thread size and shank measurement of your current fasteners match",
+  "evidence_also": [
+   "iso_thread_designation"
+  ]
  },
  {
   "id": "spacer_thread_unknown",
@@ -623,6 +691,13 @@
     "lvl": "warn",
     "msg": "Atenție: distanțierul cu prindere dublă se prinde pe mașină cu prezoanele sau piulițele lui, iar pagina nu le scrie filetul; verifică să fie {h.thread_size|lab:thread_size}, ca la mașina ta."
    }
+  ],
+  "evidence_id": "hr_dra_threads",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "provide new threaded holes for the existing wheel bolts.",
+  "evidence_also": [
+   "iso_thread_designation",
+   "hr_drm_studs"
   ]
  },
  {
@@ -672,6 +747,13 @@
     "lvl": "warn",
     "msg": "Atenție: pagina scrie filet 1/2\" fără pas; mașina ta are 1/2\" UNF (pas 20): verifică pasul."
    }
+  ],
+  "evidence_id": "uts_inch",
+  "evidence_url": "https://en.wikipedia.org/wiki/Unified_Thread_Standard",
+  "evidence_quote": "Unified Inch Screw Threads (UN, UNR, & UNJ Thread Forms)",
+  "evidence_also": [
+   "iso_thread_designation",
+   "mcgard_thread"
   ]
  },
  {
@@ -755,7 +837,13 @@
    "kind": "standard",
    "verified": true,
    "text": "a PCD adapter has a car side and a wheel side; the first pattern of «de la X la Y», «A-B», «A/B» is the car side (terms_wheels.md, ADAPTOR PCD); the car side must be the car pattern (bolt count x circle)"
-  }
+  },
+  "evidence_id": "hr_adapter_pattern",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "allow you to change bolt patterns for different wheel fitments.",
+  "evidence_also": [
+   "wheel_sizing_pcd"
+  ]
  },
  {
   "id": "adapter_thread_unknown",
@@ -784,6 +872,12 @@
     "lvl": "warn",
     "msg": "Atenție: adaptorul se prinde pe mașină cu prezoanele sau piulițele lui, iar pagina nu scrie filetul lor; verifică să fie {h.thread_size|lab:thread_size}, ca la mașina ta."
    }
+  ],
+  "evidence_id": "hr_drm_studs",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "bolt to the hub with existing wheel studs and special nuts (included).",
+  "evidence_also": [
+   "iso_thread_designation"
   ]
  },
  {
@@ -808,7 +902,10 @@
     "lvl": "warn",
     "msg": "Atenție: nu am găsit pe pagină diametrul exterior al inelului; verifică să fie cât gaura centrală a jantei tale (scrisă pe jantă sau în fișa ei)."
    }
-  ]
+  ],
+  "evidence_id": "ring_matches_hub",
+  "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
+  "evidence_quote": "a smaller and precise measurement which matches the wheel hub"
  },
  {
   "id": "valve_hole",
@@ -841,7 +938,15 @@
    "missing_prod": "Nu știm: nu am găsit pe pagină pentru ce gaură de jantă e făcută valva.",
    "missing_host": "Nu știm: spune gaura de valvă a jantei tale (11,5 mm la aproape toate jantele de autoturism) ca să verificăm.",
    "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (gaura de valvă)."
-  }
+  },
+  "evidence_id": "iso14960_valve_hole",
+  "evidence_url": "https://committee.iso.org/standard/82016.html",
+  "evidence_quote": "the tyre valve assembled on the rim hole with diameter of 11,3 mm",
+  "evidence_also": [
+   "schrader_snap_in",
+   "wegmann_tr413",
+   "wegmann_v3_20_1"
+  ]
  },
  {
   "id": "valve_tpms_note",
@@ -857,6 +962,12 @@
     "lvl": "warn",
     "msg": "Atenție: dacă roțile tale au senzori de presiune (TPMS), valva face parte din senzor și nu se înlocuiește cu o valvă simplă."
    }
+  ],
+  "evidence_id": "iso24163_tpms_valve",
+  "evidence_url": "https://committee.iso.org/standard/77965.html",
+  "evidence_quote": "assembled on a valve hole of rim with diameter 11,3 mm",
+  "evidence_also": [
+   "tpms_vehicle_signals"
   ]
  },
  {
@@ -874,7 +985,10 @@
     "quote": "p.t",
     "msg": "Nu știm: un senzor de presiune (TPMS) se alege după modelul și anul mașinii și după frecvență; verifică lista de mașini de pe pagina produsului."
    }
-  ]
+  ],
+  "evidence_id": "tpms_vehicle_signals",
+  "evidence_url": "https://en.wikipedia.org/wiki/Tire-pressure_monitoring_system",
+  "evidence_quote": "must ignore the signals from other vehicles"
  },
  {
   "id": "cover_wrench",
@@ -897,7 +1011,10 @@
    "fits": "Se potrivește: pagina scrie {prod_lab}, iar tu ai {host_lab}.",
    "block": "Atenție: pagina scrie {prod_lab}, iar tu ai {host_lab}.",
    "missing_prod": "Nu știm: nu am găsit pe pagină cheia."
-  }
+  },
+  "evidence_id": "din_wrench_size",
+  "evidence_url": "https://de.wikipedia.org/wiki/Radschraube",
+  "evidence_quote": "Auch M12 × 1,25 mit Schlüsselweite 17 mm ist verbreitet."
  },
  {
   "id": "tool_fit",
@@ -914,7 +1031,10 @@
     "quote": "p.t",
     "msg": "Nu știm: cheia trebuie să se potrivească pe capul prezoanelor sau piulițelor tale («{p.t|cut:70}»); verifică mărimea și forma capului."
    }
-  ]
+  ],
+  "evidence_id": "din_wrench_size",
+  "evidence_url": "https://de.wikipedia.org/wiki/Radschraube",
+  "evidence_quote": "Auch M12 × 1,25 mit Schlüsselweite 17 mm ist verbreitet."
  },
  {
   "id": "vehicle_part",
@@ -931,7 +1051,10 @@
     "quote": "p.t",
     "msg": "Nu știm: piesa e făcută pentru anumite mașini («{p.t|cut:70}»); verifică pe pagina produsului modelul, anul și motorizarea mașinii tale."
    }
-  ]
+  ],
+  "evidence_id": "iso4107_not_interchangeable",
+  "evidence_url": "https://committee.iso.org/standard/83258.html",
+  "evidence_quote": "do not imply that the wheel is interchangeable from one vehicle to another"
  },
  {
   "id": "vehicle_kind_car",
@@ -969,6 +1092,12 @@
     "quote": "p.t",
     "msg": "Nu se potrivește la un autoturism: pagina scrie că produsul e pentru {sp.vehicle_kind|lab:vehicle_kind} («{p.t|cut:70}»)."
    }
+  ],
+  "evidence_id": "iso4107_commercial",
+  "evidence_url": "https://committee.iso.org/standard/83258.html",
+  "evidence_quote": "specifies the dimensions necessary for the attachment of a commercial road vehicle wheel",
+  "evidence_also": [
+   "wegmann_v3_20_1"
   ]
  },
  {
@@ -1004,7 +1133,20 @@
    "kind": "shop_quote",
    "text": "ring.inner_diameter_mm == vehicle.hub_bore_mm"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k"
+  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k",
+  "evidence_id": "ring_matches_hub",
+  "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
+  "evidence_quote": "a smaller and precise measurement which matches the wheel hub",
+  "evidence_also": [
+   "wheel_sizing_bore",
+   "hr_hub_adapter",
+   "rounding_half_unit"
+  ],
+  "tolerance": {
+   "minus": 0.01,
+   "plus": 0.2,
+   "source": "rounding_half_unit"
+  }
  },
  {
   "id": "ring_inner_unread",
@@ -1034,6 +1176,12 @@
     "lvl": "unknown",
     "msg": "Nu știm: nu am găsit pe pagină diametrul interior al inelului."
    }
+  ],
+  "evidence_id": "ring_matches_hub",
+  "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
+  "evidence_quote": "a smaller and precise measurement which matches the wheel hub",
+  "evidence_also": [
+   "wheel_sizing_bore"
   ]
  },
  {
@@ -1069,7 +1217,20 @@
    "kind": "shop_quote",
    "text": "ring.outer_diameter_mm == rim.center_bore_mm"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k"
+  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k",
+  "evidence_id": "ring_matches_hub",
+  "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
+  "evidence_quote": "a smaller and precise measurement which matches the wheel hub",
+  "evidence_also": [
+   "wheel_sizing_bore",
+   "hr_hub_adapter",
+   "rounding_half_unit"
+  ],
+  "tolerance": {
+   "minus": 0.01,
+   "plus": 0.2,
+   "source": "rounding_half_unit"
+  }
  },
  {
   "id": "ring_outer_no_rim",
@@ -1099,7 +1260,10 @@
     "lvl": "warn",
     "msg": "Atenție: inelul are {sp.outer_diameter_mm|fmt} mm la exterior; janta ta trebuie să aibă gaura centrală de {sp.outer_diameter_mm|fmt} mm (scrisă pe jantă sau în fișa ei)."
    }
-  ]
+  ],
+  "evidence_id": "ring_matches_hub",
+  "evidence_url": "https://www.wheel-size.com/articles/hub-centric-rings/",
+  "evidence_quote": "a smaller and precise measurement which matches the wheel hub"
  },
  {
   "id": "spacer_rim",
@@ -1137,7 +1301,13 @@
    "kind": "shop_quote",
    "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k",
+  "evidence_id": "hr_hubcentric",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "H&R TRAK+® Wheel Spacers are hubcentric and feature a full contact hub",
+  "evidence_also": [
+   "wheel_sizing_bore"
+  ]
  },
  {
   "id": "spacer_hub",
@@ -1187,7 +1357,13 @@
    "kind": "shop_quote",
    "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; two decimals written: strict"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; two decimals written: strict",
+  "evidence_id": "wheel_sizing_bore",
+  "evidence_url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+  "evidence_quote": "must be equal to or greater than that of the hub",
+  "evidence_also": [
+   "hr_hubcentric"
+  ]
  },
  {
   "id": "spacer_hub_dec1",
@@ -1239,7 +1415,19 @@
    "kind": "shop_quote",
    "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with one decimal: a short of up to 0.15 mm is rounding, warn (decision 2026-11-28)"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with one decimal: a short of up to 0.15 mm is rounding, warn (decision 2026-11-28)",
+  "evidence_id": "wheel_sizing_bore",
+  "evidence_url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+  "evidence_quote": "must be equal to or greater than that of the hub",
+  "evidence_also": [
+   "hr_hubcentric",
+   "rounding_half_unit"
+  ],
+  "tolerance": {
+   "minus": 0.15,
+   "plus": 0,
+   "source": "rounding_half_unit"
+  }
  },
  {
   "id": "spacer_hub_int",
@@ -1291,7 +1479,19 @@
    "kind": "shop_quote",
    "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with no decimal: a short of up to 0.99 mm is rounding, warn (decision 2026-11-28)"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with no decimal: a short of up to 0.99 mm is rounding, warn (decision 2026-11-28)",
+  "evidence_id": "wheel_sizing_bore",
+  "evidence_url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+  "evidence_quote": "must be equal to or greater than that of the hub",
+  "evidence_also": [
+   "hr_hubcentric",
+   "rounding_half_unit"
+  ],
+  "tolerance": {
+   "minus": 0.99,
+   "plus": 0,
+   "source": "rounding_half_unit"
+  }
  },
  {
   "id": "spacer_hub_unread",
@@ -1321,6 +1521,12 @@
     "lvl": "unknown",
     "msg": "Nu știm: nu am găsit pe pagină gaura centrală (NLB / CB) a distanțierului; butucul tău are {h.hub_bore|fmt} mm."
    }
+  ],
+  "evidence_id": "wheel_sizing_bore",
+  "evidence_url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+  "evidence_quote": "must be equal to or greater than that of the hub",
+  "evidence_also": [
+   "hr_hubcentric"
   ]
  },
  {
@@ -1368,7 +1574,13 @@
    "verified": true,
    "text": "as spacer_hub: the car-side hole of the adapter must take the hub (physical); one decimal = rounded (decision 2026-11-28)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; two decimals written: strict"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; two decimals written: strict",
+  "evidence_id": "hr_hub_adapter",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "fit wheels of like bolt patterns but different hub center bores",
+  "evidence_also": [
+   "wheel_sizing_bore"
+  ]
  },
  {
   "id": "adapter_hub_dec1",
@@ -1417,7 +1629,19 @@
    "verified": true,
    "text": "as spacer_hub: the car-side hole of the adapter must take the hub (physical); one decimal = rounded (decision 2026-11-28)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with one decimal: a short of up to 0.15 mm is rounding, warn (decision 2026-11-28)"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with one decimal: a short of up to 0.15 mm is rounding, warn (decision 2026-11-28)",
+  "evidence_id": "hr_hub_adapter",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "fit wheels of like bolt patterns but different hub center bores",
+  "evidence_also": [
+   "wheel_sizing_bore",
+   "rounding_half_unit"
+  ],
+  "tolerance": {
+   "minus": 0.15,
+   "plus": 0,
+   "source": "rounding_half_unit"
+  }
  },
  {
   "id": "adapter_hub_int",
@@ -1466,6 +1690,18 @@
    "verified": true,
    "text": "as spacer_hub: the car-side hole of the adapter must take the hub (physical); one decimal = rounded (decision 2026-11-28)"
   },
-  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with no decimal: a short of up to 0.99 mm is rounding, warn (decision 2026-11-28)"
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with no decimal: a short of up to 0.99 mm is rounding, warn (decision 2026-11-28)",
+  "evidence_id": "hr_hub_adapter",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "fit wheels of like bolt patterns but different hub center bores",
+  "evidence_also": [
+   "wheel_sizing_bore",
+   "rounding_half_unit"
+  ],
+  "tolerance": {
+   "minus": 0.99,
+   "plus": 0,
+   "source": "rounding_half_unit"
+  }
  }
 ]
