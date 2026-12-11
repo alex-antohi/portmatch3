@@ -85,8 +85,18 @@
   "below": "Atenție: produsul este {sp.category.k|lab:cat}, restul instalației tale {h.system_cat|lab:cat}; merge, dar tot canalul lucrează doar ca {sp.category.k|lab:cat}."
  },
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "cat_lowest",
- "evidence_url": "https://shop-26.example.test/blogs/cable-academy/cat5e-vs-cat6-ethernet-cable",
- "evidence_quote": "the channel is only as good as its lowest‑rated component."
+ "evidence": "maker_quote",
+ "evidence_id": "belden_lowest",
+ "evidence_url": "https://www.belden.com/blog/why-hasnt-category-7-and-category-8-cable-taken-off",
+ "evidence_quote": "the system drops to the performance level of the lowest Category",
+ "evidence_ids": [
+  "belden_lowest"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.belden.com/blog/why-hasnt-category-7-and-category-8-cable-taken-off",
+  "quote": "the system drops to the performance level of the lowest Category",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
 }

@@ -33,10 +33,10 @@
   "missing_prod": "Nu știm: pagina nu scrie dacă firul e solid sau litat."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "plug_contacts",
- "evidence_url": "https://shop-27.example.test/resource/blog/all-contacts-are-not-created-equal",
- "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables.",
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_solid",
+ "evidence_url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+ "evidence_quote": "Terminates both solid and stranded cable",
  "applies": {
   "all": [
    {
@@ -56,5 +56,16 @@
     "ne": "both"
    }
   ]
+ },
+ "evidence_ids": [
+  "leviton_solid",
+  "pt_solid"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+  "quote": "Terminates both solid and stranded cable",
+  "text": "the cable conductor against the conductor kinds the buyer plugs take; blocks only with the page quote (basis list)"
  }
 }

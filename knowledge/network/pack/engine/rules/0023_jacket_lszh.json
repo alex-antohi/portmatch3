@@ -55,7 +55,18 @@
  ],
  "verified": true,
  "evidence": "standard_quote",
- "evidence_id": "lszh",
- "evidence_url": "https://en.wikipedia.org/wiki/Low_smoke_zero_halogen",
- "evidence_quote": "cable considerably reduces the amount of toxic and corrosive gas emitted during combustion."
+ "evidence_id": "iec_60754",
+ "evidence_url": "https://webstore.iec.ch/en/publication/3401",
+ "evidence_quote": "Test on gases evolved during combustion of materials from cables",
+ "evidence_ids": [
+  "iec_60754",
+  "lszh"
+ ],
+ "src": {
+  "kind": "standard",
+  "verified": true,
+  "url": "https://webstore.iec.ch/en/publication/3401",
+  "quote": "Test on gases evolved during combustion of materials from cables",
+  "text": "a building that demands LSZH (IEC 60754 / IEC 61034 tests) does not take a PVC jacket (safety)"
+ }
 }

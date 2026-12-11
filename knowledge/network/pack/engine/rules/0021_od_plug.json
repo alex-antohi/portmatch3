@@ -34,8 +34,19 @@
   "below": "Nu se potrivește: cablul tău are {v.od|fmt} mm, iar pagina scrie maxim {v.mx|fmt} mm."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "plug_contacts",
- "evidence_url": "https://shop-27.example.test/resource/blog/all-contacts-are-not-created-equal",
- "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables."
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_od",
+ "evidence_url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+ "evidence_quote": "Max cable OD: 0.275\" (6.985 mm)",
+ "evidence_ids": [
+  "leviton_od",
+  "pt_od"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+  "quote": "Max cable OD: 0.275\" (6.985 mm)",
+  "text": "a jacket thicker than the plug or boot opening does not enter (physical; makers give the maximum)"
+ }
 }

@@ -44,8 +44,18 @@
   "above": "Atenție: pagina scrie doar {v.p|fmt} AWG, iar cablul tău are {v.c|fmt} AWG; întreabă magazinul ce interval acceptă."
  },
  "verified": true,
- "evidence": "standard_quote",
+ "evidence": "reference_quote",
  "evidence_id": "awg_scale",
  "evidence_url": "https://en.wikipedia.org/wiki/American_wire_gauge",
- "evidence_quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters."
+ "evidence_quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters",
+ "evidence_ids": [
+  "awg_scale"
+ ],
+ "src": {
+  "kind": "reference",
+  "verified": true,
+  "url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+  "quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
 }

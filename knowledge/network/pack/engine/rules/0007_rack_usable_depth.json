@@ -33,8 +33,21 @@
   "below": "Nu se potrivește: echipamentul tău are {v.dd|fmt} mm, adâncimea utilă a rackului e {v.ud|fmt} mm."
  },
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "rack_depth_vendor",
- "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
- "evidence_quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors"
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_usable",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "Usable depth is always a little bit less.",
+ "evidence_ids": [
+  "vertiv_usable",
+  "vertiv_depth",
+  "rack_depth_vendor",
+  "tl_wall_depth"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "Usable depth is always a little bit less.",
+  "text": "the usable depth between the rails is the limit when the page writes it (physical)"
+ }
 }

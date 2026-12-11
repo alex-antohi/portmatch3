@@ -1,0 +1,46 @@
+{
+ "id": "od_cable_unknown",
+ "slot": "cable_od",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.plug_max_od_mm",
+    "truthy": true
+   },
+   {
+    "p": "sp.outer_diameter_mm",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of od_cable (review network round 1, 2026-12-11): the buyer's plugs take a cable up to a diameter and the cable page gives no outer diameter: unknown, never «se potrivește» (a main slot). A Cat6A F/FTP cable is often over 7 mm.",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie diametrul exterior al cablului; mufele tale iau până la {h.plug_max_od_mm|fmt} mm."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_od",
+ "evidence_url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+ "evidence_quote": "Max cable OD: 0.275\" (6.985 mm)",
+ "evidence_ids": [
+  "leviton_od",
+  "pt_od"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+  "quote": "Max cable OD: 0.275\" (6.985 mm)",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

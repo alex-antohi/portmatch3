@@ -4,22 +4,49 @@ These are rules for the WHOLE market (every shop of `network`). A shop admin doe
 product gives an owner answer (an exception, stored with its source), and we review the rule only if several admins contest it.
 Market created on 2026-12-02 by the market agent. Nothing below is decided by Alex yet: the prudent verdict is used until he decides.
 
-## Applied as written (with a basis; the source is in `evidence/network.json`)
-| id | principle | applied as |
+## Principles (the sources are in `evidence/network.json`; checked live 2026-12-11)
+| id | principle | standard (name and number) | rules | basis |
+|---|---|---|---|---|
+| P1 | Height in rack units: a device needs as many free U as it takes; a cabinet must have the U of the equipment (1U = 44,45 mm) | EIA-310-E (EIA/ECA-310), IEC 60297-3-100 | `dev_u_fit`, `rack_u_fit`, `dev_u_unknown`, `rack_u_unknown` | physical |
+| P2 | Width class: 19″ parts need a 19″ rack, 10″ parts a 10″ rack | IEC 60297-3-100 (482,6 mm series), EIA-310 | `dev_width`, `rack_width` | standard |
+| P3 | Depth: a device deeper than the depth the rack page writes does not fit; no depth on the page = **Nu știm** | none (no standard for equipment depth; maker sheets: Vertiv, Tripp Lite) | `dev_depth`, `rack_depth`, `rack_usable_depth`, `dev_depth_unknown`, `rack_depth_unknown`, `dev_rack_depth_list` | physical (list for the page list) |
+| P4 | Load: the rated load on the page is the limit | UL 2416 (cited on Rittal sheets); maker rating | `rack_load`, `rack_load_unknown` | safety (page quote) |
+| P5 | Category: a channel performs to its lowest category. A lower part = **Atenție**; **Nu se potrivește** only when the buyer case DEMANDS a category | ANSI/TIA-568.2-D, ISO/IEC 11801, IEEE 802.3an (10GBASE-T), TIA TSB-155 | `cat_system` (warn), `cat_required` (block) | standard |
+| P6 | Shield: an unshielded part in a shielded system breaks the shield = **Atenție** | TIA-568.2-D, ISO/IEC 11801 (screened classes) | `shield` | standard (warn only) |
+| P7 | Conductor kind (solid / litat): blocks only with the product page quote; «solid sau litat» fits both | maker sheets (Leviton, Platinum Tools) | `conductor`, `conductor_cable` | list |
+| P8 | AWG: a conductor thicker than the contact range = **Nu se potrivește**; thinner = **Atenție**; one AWG figure only = **Atenție** when different | ASTM B258 (AWG diameters) | `awg_range`, `cable_awg_thick`, `cable_awg_mm_thick`, `cable_awg_thin`, `cable_awg_mm_thin`, `awg_one` | physical (thin and one figure: practice) |
+| P9 | Outer diameter: a jacket thicker than the maximum the plug or boot page writes = **Nu se potrivește**; no diameter on the page = **Nu știm** | maker sheets (Leviton 6,985 mm, Platinum Tools 6,98 mm) | `od_plug`, `od_cable`, `od_plug_unknown`, `od_cable_unknown` | physical |
+| P10 | Couplers: C14 into C13, C20 into C19; CEE 7/4 into Schuko only, CEE 7/7 and CEE 7/16 into Schuko and French | IEC 60320-1 / IEC 60320-3, CEE 7 (IEC TR 60083) | `pdu_outlet`, `cord_device_end`, `cord_supply_end` | standard |
+| P11 | Outlet count: one plug per outlet | maker sheets (Tripp Lite, Rittal) | `pdu_count` | physical |
+| P12 | LSZH: only when the buyer case demands it; a PVC jacket on the page then = **Nu se potrivește**; no jacket on the page = **Nu știm** | IEC 60754-1/-2, IEC 61034-2 | `jacket_lszh` | safety |
+| P13 | A wall or floor wish: practice, a warning; a floor cabinet for a wall need is a different product | maker sheets (Tripp Lite, Rittal) | `rack_mount` (warn), `rack_floor_for_wall` (block) | practice / identity |
+| P14 | Unknown is never a fit: a main slot the buyer filled and the page does not state gives **Nu știm** (twin rules `*_unknown`) | lead decision 2026-12-11 | all `*_unknown` rules | physical |
+
+## Rule table: round 1 pack (v1 of this market, 2026-12-02) against this version (2026-12-11)
+No pack existed before 2026-12-02, so «v1» here is the round 1 pack the review read. Status: kept (same verdicts, new sources), changed (verdicts change), refuted, dropped.
+| rule | status | why |
 |---|---|---|
-| P1 | Height in rack units: a device needs as many free U as it takes; a cabinet must have the U of the equipment (EIA-310 / IEC 60297, 1U = 44,45 mm) | rules `dev_u_fit`, `rack_u_fit` (physical) |
-| P2 | Width class: 19″ parts need a 19″ rack, 10″ parts a 10″ rack (IEC 60297 / EIA-310) | rules `dev_width`, `rack_width` (standard) |
-| P3 | Depth: a device deeper than the depth the rack sheet writes does not fit | rules `dev_depth`, `rack_depth` (physical); `rack_usable_depth` when the page writes the usable depth |
-| P4 | Load: the rated load on the page is the limit | rule `rack_load` (safety, with the page quote) |
-| P5 | Category: a channel performs to its lowest category. A lower part = **Atenție**; **Nu se potrivește** only when the buyer case DEMANDS a category (`required_cat`) | rules `cat_system` (warn), `cat_required` (standard, block) |
-| P6 | Shield: an unshielded part in a shielded system breaks the shield = **Atenție**; a shielded part in a UTP system = **Se potrivește** | rule `shield` |
-| P7 | Conductor kind (solid / litat) of a plug, keystone or panel: blocks only with the product page quote that names it (basis list); «solid sau litat» fits both | rules `conductor`, `conductor_cable` |
-| P8 | AWG: a conductor thicker (smaller AWG number) than the contact range = **Nu se potrivește** (physical); thinner = **Atenție** | rules `awg_range`, `cable_awg_thick`, `cable_awg_thin`, `cable_awg_mm_*` |
-| P9 | One AWG figure only on the page: equal = fits, different = **Atenție** (one figure is not a range) | rule `awg_one` |
-| P10 | Outer diameter: a jacket thicker than the maximum the plug or boot page writes = **Nu se potrivește** | rules `od_plug`, `od_cable` |
-| P11 | IEC 60320 pairs: C14 into C13, C20 into C19; CEE 7: CEE 7/4 into Schuko only, CEE 7/7 and CEE 7/16 into Schuko and French | rules `pdu_outlet`, `cord_device_end`, `cord_supply_end` (standard) |
-| P12 | LSZH: only when the buyer case demands it; a PVC jacket on the page then = **Nu se potrivește**; no jacket on the page = **Nu știm** | rule `jacket_lszh` (safety) |
-| P13 | A wall or floor wish: practice, never a block | rule `rack_mount` |
+| dev_u_fit, rack_u_fit, dev_u_unknown, rack_u_unknown | kept | sources now Vertiv (maker) + Wikipedia (EIA-310) |
+| dev_width, rack_width | kept | sources now IEC 60297-3-100 (IEC webstore) + Wikipedia + Vertiv |
+| dev_depth | changed | a part with no depth gave «se potrivește» for any rack depth (false fit: 4 KVM consoles 585-689 mm deep in a 450 mm rack). New twin `dev_depth_unknown`; the depth is read from «Dimensiuni: A x B x C mm (adâncime x lățime x înălțime)» under the key «Date tehnice» (only the labelled order) |
+| rack_depth, rack_usable_depth, rack_depth_unknown | kept | sources now Vertiv + Tripp Lite + Wikipedia; the 100 mm margin stays assumed (warn only) |
+| rack_load, rack_load_unknown | kept | the shop page source (placeholder) replaced by Tripp Lite + Rittal sheets; still blocks only with the product page quote |
+| rack_mount | kept | practice, warn; source Tripp Lite (a wall cabinet can stand on the floor) |
+| rack_floor_for_wall | kept | the one-shop page source replaced by Rittal (floor base frame) + Tripp Lite (wall-mount cabinet) |
+| cat_required | kept | sources now Leviton + Fluke Networks (TSB-155) + Wikipedia |
+| cat_system | kept | warn; the placeholder blog replaced by Belden |
+| shield | kept | warn; the placeholder study guide replaced by Belden |
+| conductor, conductor_cable | kept | basis list; the placeholder blog replaced by Leviton and Platinum Tools plug sheets |
+| awg_range, cable_awg_thick, cable_awg_mm_thick | kept | sources now ASTM B258 + Wikipedia + Leviton |
+| awg_one, cable_awg_thin, cable_awg_mm_thin | kept | practice, warn; Wikipedia |
+| od_plug | changed | a plug with no largest jacket gave «se potrivește» for a buyer cable diameter: new twin `od_plug_unknown`; sources Leviton + Platinum Tools |
+| od_cable | changed | 82 cable and patch-cord fits with no diameter for the Ø 7 mm plug buyer: new twin `od_cable_unknown` |
+| jacket_lszh | kept | sources now IEC 60754-1 + Wikipedia |
+| pdu_outlet, cord_device_end | kept | sources now IEC 60320-1 + Wikipedia + Tripp Lite |
+| cord_supply_end | kept | sources now Interpower (cord maker) + Wikipedia + Rittal |
+| pdu_count | kept | the shop page source replaced by Tripp Lite + Rittal |
+| dev_rack_depth_list | kept | basis list; source Rittal slide rail (+ Tripp Lite) instead of a placeholder shop page |
+No rule was refuted or dropped: every block rule found a standard body or a maker sheet plus a second domain, so no block rule became a warning.
 
 ## Decided by the market agent, waiting for Alex (prudent; change only with his yes)
 | id | principle | prudent verdict now | choices |

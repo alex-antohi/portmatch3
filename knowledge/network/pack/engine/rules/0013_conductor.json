@@ -28,10 +28,10 @@
   "missing_prod": "Nu știm: pagina nu scrie dacă e pentru fir solid sau litat."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "plug_contacts",
- "evidence_url": "https://shop-27.example.test/resource/blog/all-contacts-are-not-created-equal",
- "evidence_quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables.",
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_solid",
+ "evidence_url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+ "evidence_quote": "Terminates both solid and stranded cable",
  "applies": {
   "any": [
    {
@@ -43,5 +43,16 @@
     "truthy": true
    }
   ]
+ },
+ "evidence_ids": [
+  "leviton_solid",
+  "pt_solid"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+  "quote": "Terminates both solid and stranded cable",
+  "text": "a plug or IDC contact is made for solid, stranded or both; blocks only with the product page quote (basis list)"
  }
 }

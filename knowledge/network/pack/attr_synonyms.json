@@ -24,8 +24,7 @@
    "dulap",
    "cabinet",
    "″",
-   "\"",
-   "lankatt"
+   "\""
   ],
   "to": "U",
   "port": "height_u",
@@ -184,7 +183,8 @@
    "q": "$q"
   },
   "keys": [
-   "adancime"
+   "adancime",
+   "date tehnice"
   ],
   "roles": [
    "rack_shelf",
@@ -207,7 +207,7 @@
   },
   "to": "mm",
   "port": "device_depth_mm",
-  "note": "depth of a rack device: «1U, adâncime 48 mm», shop n04 «Dimensiuni de gabarit: 630 x 483 x 88 mm (adâncime x lățime x înălțime)» (the number at «adâncime»). NOT the depth of the RACK the part is made for: «pentru rack cu adâncime 800 mm», «rack 19″ cu adâncime de gabarit de 800 mm» give no device depth (they go to compat_rack_depth_mm). no_bare_number: a value with several numbers and no axis names gives nothing. The shop n04 key «Dimensiuni de gabarit» is NOT a key: its overall depth (with handles) disagrees with the title depth on server cases, and the template-key guard of the build then drops every «adâncime…» key of the shop. No one-number spec rule: the key «adancime» also matches «Adâncime rack compatibil (mm): 800» (the rack depth, not the part).",
+  "note": "depth of a rack device: «1U, adâncime 48 mm», shop n04 «Dimensiuni de gabarit: 630 x 483 x 88 mm (adâncime x lățime x înălțime)» (the number at «adâncime»). NOT the depth of the RACK the part is made for: «pentru rack cu adâncime 800 mm», «rack 19″ cu adâncime de gabarit de 800 mm» give no device depth (they go to compat_rack_depth_mm). no_bare_number: a value with several numbers and no axis names gives nothing. The shop n04 key «Dimensiuni de gabarit» is NOT a key: its overall depth (with handles) disagrees with the title depth on server cases, and the template-key guard of the build then drops every «adâncime…» key of the shop. No one-number spec rule: the key «adancime» also matches «Adâncime rack compatibil (mm): 800» (the rack depth, not the part). Key «Date tehnice» (2026-12-11, review network round 1): a technical text that holds «Dimensiuni: 640.2 x 483 x 44 mm (adâncime x lățime x înălțime)»; only the labelled order is read (no_bare_number), a «A x B x C mm» with no axis names gives nothing.",
   "no_bare_number": true
  },
  "load_kg": {

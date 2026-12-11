@@ -1,184 +1,471 @@
 {
  "format": 1,
  "market": "network",
- "note": "One quote with its source URL for the basis of every engine rule of knowledge/network/pack (rule field evidence_id). Read with GET only on 2026-12-02. Quotes are short and verbatim; the note gives context.",
+ "note": "The sources of every engine rule of knowledge/network/pack (rule fields evidence_id = the first of evidence_ids). Each URL was read with GET on 2026-12-11 and the quote was found on the page (verbatim, under 15 words; the note gives context). A rule that can block cites 2 or more domains, one of them a standard body (IEC, ASTM) or a maker sheet (Vertiv, Rittal, Tripp Lite, Leviton, Platinum Tools, Fluke Networks, Belden, Interpower).",
  "quotes": [
   {
    "id": "eia310_unit",
+   "kind": "reference",
    "url": "https://en.wikipedia.org/wiki/19-inch_rack",
-   "quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)",
+   "quote": "standardized as multiples of 1.75 inches (44.45 mm)",
    "rules": [
     "dev_u_fit",
+    "dev_u_unknown",
     "rack_u_fit",
-    "rack_u_unknown",
-    "dev_u_unknown"
+    "rack_u_unknown"
    ],
-   "read": "2026-12-02",
-   "note": "EIA-310-D / IEC 60297 (named on the same page as the formal standards): 1U = 44,45 mm. Basis of dev_u_fit and rack_u_fit (physical: whole units)."
+   "read": "2026-12-11",
+   "note": "Wikipedia «19-inch rack»; the same page names EIA-310 and IEC 60297 as the formal standards. 1U = 44,45 mm."
+  },
+  {
+   "id": "vertiv_unit",
+   "kind": "maker_sheet",
+   "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+   "quote": "One rack unit or U is equivalent to 1.75 inches or 44.45 millimeters.",
+   "rules": [
+    "dev_u_fit",
+    "dev_u_unknown",
+    "rack_u_fit",
+    "rack_u_unknown"
+   ],
+   "read": "2026-12-11",
+   "note": "Vertiv (rack maker), «Server rack sizes matter». A device takes whole units."
+  },
+  {
+   "id": "vertiv_height",
+   "kind": "maker_sheet",
+   "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+   "quote": "ensuring they do not exceed the height dimensions of your rack",
+   "rules": [
+    "dev_u_fit",
+    "rack_u_fit"
+   ],
+   "read": "2026-12-11",
+   "note": "Vertiv, same page: «Determining how many devices can fit inside the rack is simply a matter of adding up the sizes of each device ...». More units than the rack has free = no fit (physical)."
+  },
+  {
+   "id": "tl_pdu_1u",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+   "quote": "mounts in 1U of space in EIA-standard 19-inch racks",
+   "rules": [
+    "dev_u_fit",
+    "dev_width"
+   ],
+   "read": "2026-12-11",
+   "note": "Tripp Lite (PDU maker) sheet PDUMH15HVAT: a rack part is sold for a width class (19″) and a number of units."
+  },
+  {
+   "id": "iec_19in",
+   "kind": "standard",
+   "url": "https://webstore.iec.ch/en/publication/1283",
+   "quote": "Dimensions of mechanical structures of the 482,6 mm (19 in) series",
+   "rules": [
+    "dev_width",
+    "rack_width"
+   ],
+   "read": "2026-12-11",
+   "note": "IEC 60297-3-100:2008 (IEC webstore abstract): the basic dimensions of front panels, racks and cabinets of the 482,6 mm (19 in) series."
   },
   {
    "id": "eia310_width",
+   "kind": "reference",
    "url": "https://en.wikipedia.org/wiki/19-inch_rack",
    "quote": "Each module has a front panel that is 19 inches (482.6 mm) wide.",
    "rules": [
     "dev_width",
     "rack_width"
    ],
-   "read": "2026-12-02",
-   "note": "Same page: «The formal standards for a 19-inch (482.6 mm) rack ... EIA-310-D ... IEC 60297»; and «Some telecommunications and networking equipment is available in a narrower 10-inch format with the same unit height as a standard 19-inch rack.» Basis of dev_width / rack_width (standard)."
+   "read": "2026-12-11",
+   "note": "Wikipedia «19-inch rack»; also «a narrower 10-inch format with the same unit height». A 19″ part does not mount in a 10″ rack and the other way round."
+  },
+  {
+   "id": "vertiv_width",
+   "kind": "maker_sheet",
+   "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+   "quote": "it refers to the mounting width specifically",
+   "rules": [
+    "dev_width",
+    "rack_width"
+   ],
+   "read": "2026-12-11",
+   "note": "Vertiv: the 19-inch figure is the mounting width (between the rails), not the outside width of the cabinet."
+  },
+  {
+   "id": "vertiv_depth",
+   "kind": "maker_sheet",
+   "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+   "quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+   "rules": [
+    "dev_depth",
+    "dev_depth_unknown",
+    "rack_depth",
+    "rack_depth_unknown",
+    "rack_usable_depth"
+   ],
+   "read": "2026-12-11",
+   "note": "Vertiv: the rack must be deeper than the deepest device (physical). How much deeper is not given: the 100 mm warning margin stays assumed (decision N1)."
+  },
+  {
+   "id": "vertiv_usable",
+   "kind": "maker_sheet",
+   "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+   "quote": "Usable depth is always a little bit less.",
+   "rules": [
+    "rack_usable_depth"
+   ],
+   "read": "2026-12-11",
+   "note": "Vertiv: the usable depth (between the rails) is less than the outside depth: the doors and the rails take space."
   },
   {
    "id": "rack_depth_vendor",
+   "kind": "reference",
    "url": "https://en.wikipedia.org/wiki/19-inch_rack",
-   "quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors",
+   "quote": "the spacing between the front and rear mounting posts may differ between rack vendors",
    "rules": [
     "dev_depth",
+    "dev_depth_unknown",
     "rack_depth",
-    "rack_usable_depth",
-    "rack_depth_unknown"
+    "rack_depth_unknown",
+    "rack_usable_depth"
    ],
-   "read": "2026-12-02",
-   "note": "Same page: «Although there is no standard for the depth of equipment». So the depth rules block only when the device is deeper than the depth the page writes; the 100 mm warning margin is assumed (decision N1). shop-a 9U page: «Adâncimea mai mică cere atenție la lungimea echipamentelor: verificați-o înainte de comandă.»"
+   "read": "2026-12-11",
+   "note": "Wikipedia «19-inch rack»: «Although there is no standard for the depth of equipment»: the depth rules read the depths the pages write."
   },
   {
-   "id": "rack_load_page",
-   "url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
-   "quote": "Încărcare admisă 75 kg (uniform distribuită)",
+   "id": "tl_wall_depth",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+   "quote": "Houses network switches and patch panels up to 20.5 inches deep.",
+   "rules": [
+    "dev_depth",
+    "dev_rack_depth_list",
+    "rack_depth",
+    "rack_usable_depth"
+   ],
+   "read": "2026-12-11",
+   "note": "Tripp Lite sheet SRW12US (wall cabinet): the maker gives the deepest equipment the cabinet takes."
+  },
+  {
+   "id": "tl_wall_load",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+   "quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
    "rules": [
     "rack_load",
     "rack_load_unknown"
    ],
-   "read": "2026-12-02",
-   "note": "The rated load is a maker value on the product page; shop-a 42U page: «Sarcină statică 850 kg, distribuită uniform». The rule cites the page quote of each product (sp.load_kg.q)."
+   "read": "2026-12-11",
+   "note": "Tripp Lite SRW12US: the rated load of a cabinet is a maker value; more weight than the rating is a safety block with the page quote of the product."
   },
   {
-   "id": "rack_mount_page",
-   "url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
-   "quote": "Montaj: Perete",
+   "id": "rittal_load",
+   "kind": "maker_sheet",
+   "url": "https://www.rittal.com/com-en/products/PG20231215ITI101/PG20240402ITI203/PRO106268?variantId=5329111",
+   "quote": "The total static load capacity when using only one mounting level",
+   "rules": [
+    "rack_load",
+    "rack_load_unknown"
+   ],
+   "read": "2026-12-11",
+   "note": "Rittal (rack maker) VX IT 5329111: «Static load capacity up to 7,500 N ... acc. to UL 2416». The load is rated by the maker."
+  },
+  {
+   "id": "tl_wall_floor",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+   "quote": "Mounts to wall or rolls on floor with optional SRCASTER caster kit",
    "rules": [
     "rack_mount"
    ],
-   "read": "2026-12-02",
-   "note": "shop-a spec row; floor cabinets write «Montaj: Pardoseală». A buyer wish: practice, never a block."
+   "read": "2026-12-11",
+   "note": "Tripp Lite SRW12US: a wall cabinet can also stand on the floor (with a kit), so a wall or floor wish is a warning only (practice)."
   },
   {
-   "id": "cat_channel",
-   "url": "https://en.wikipedia.org/wiki/Category_6_cable",
-   "quote": "If Cat-6–rated patch cables, jacks and connectors are not used with Cat 6 wiring, overall performance is degraded.",
+   "id": "tl_wall_mount",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+   "quote": "Wall-mount cabinet secures and organizes 12U of 19-inch rack equipment",
+   "rules": [
+    "rack_floor_for_wall"
+   ],
+   "read": "2026-12-11",
+   "note": "Tripp Lite SRW12US: a wall cabinet is a product of its own kind, with wall-mounting holes."
+  },
+  {
+   "id": "rittal_floor",
+   "kind": "maker_sheet",
+   "url": "https://www.rittal.com/com-en/products/PG20231215ITI101/PG20240402ITI203/PRO106268?variantId=5329111",
+   "quote": "to enable direct boltin to the floor",
+   "rules": [
+    "rack_floor_for_wall"
+   ],
+   "read": "2026-12-11",
+   "note": "Rittal VX IT (floor rack): «Welded base frame with integrated reinforcement to enable direct boltin to the floor» (the page writes «boltin»). A floor cabinet is not a wall cabinet (identity)."
+  },
+  {
+   "id": "rittal_rails",
+   "kind": "maker_sheet",
+   "url": "https://www.rittal.com/com-en/products/PG20231215ZUB101/PG20240408ZUB109/PG20240409ZUB102/PRO14947?variantId=7063752",
+   "quote": "The slide rails are pulled out to the required length",
+   "rules": [
+    "dev_rack_depth_list"
+   ],
+   "read": "2026-12-11",
+   "note": "Rittal slide rail 7063752: «distance between levels: 550-750 mm». A rail or bracket is made for a range or a list of rack depths; the rule blocks only with the product page list (basis list)."
+  },
+  {
+   "id": "leviton_6a",
+   "kind": "maker_sheet",
+   "url": "https://leviton.com/products/network-solutions/copper-systems/cat-6a-systems",
+   "quote": "supports 10 Gigabit Ethernet (10GBASE-T) over a maximum channel length of 100 meters",
    "rules": [
     "cat_required"
    ],
-   "read": "2026-12-02",
-   "note": "Wikipedia «Category 6 cable» (TIA-568, ISO/IEC 11801). Also: «backward compatible with the Category 5/5e and Category 3 cable standards»; Cat 6A «allowing 10GBASE-T to be run for the same 100-metre (330 ft) maximum distance» while Cat 6 «has a reduced maximum length of 55 metres (180 ft) when used for 10GBASE-T»: why a buyer case can DEMAND a category (cat_required, block)."
+   "read": "2026-12-11",
+   "note": "Leviton (cabling maker), Cat 6A systems (TIA-568 / ISO 11801; IEEE 802.3an 10GBASE-T). A case that DEMANDS Cat6A is not met by a lower part."
   },
   {
-   "id": "cat_lowest",
-   "url": "https://shop-26.example.test/blogs/cable-academy/cat5e-vs-cat6-ethernet-cable",
-   "quote": "the channel is only as good as its lowest‑rated component.",
+   "id": "cat_channel",
+   "kind": "reference",
+   "url": "https://en.wikipedia.org/wiki/Category_6_cable",
+   "quote": "are not used with Cat 6 wiring, overall performance is degraded",
+   "rules": [
+    "cat_required"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Category 6 cable»: «If Cat-6–rated patch cables, jacks and connectors ...»; Cat 6 runs 10GBASE-T only to 55 m, Cat 6A to 100 m."
+  },
+  {
+   "id": "fluke_55",
+   "kind": "maker_sheet",
+   "url": "https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/10gbase-t-field-testing-requirements",
+   "quote": "Channel lengths over 55 meters may require mitigation.",
+   "rules": [
+    "cat_required"
+   ],
+   "read": "2026-12-11",
+   "note": "Fluke Networks (tester maker) quotes TIA TSB-155: 10GBASE-T over Category 6 only to 37-55 m."
+  },
+  {
+   "id": "belden_lowest",
+   "kind": "maker_sheet",
+   "url": "https://www.belden.com/blog/why-hasnt-category-7-and-category-8-cable-taken-off",
+   "quote": "the system drops to the performance level of the lowest Category",
    "rules": [
     "cat_system"
    ],
-   "read": "2026-12-02",
-   "note": "TrueCable FAQ «Can I mix Categories»: «You can, but ...»: mixing works, the channel drops to the lowest part (cat_system: warn, never block)."
+   "read": "2026-12-11",
+   "note": "Belden (cable maker): mixing categories works, the channel drops to the lowest part (cat_system: warning, never a block)."
   },
   {
-   "id": "shield_continuity",
-   "url": "https://shop-28.example.test/study-guides/bicsi-inst2-copper/troubleshooting/shielding-ground-faults",
-   "quote": "Accidentally using a UTP patch cord on a shielded link immediately breaks the end-to-end shield continuity.",
+   "id": "belden_shield",
+   "kind": "maker_sheet",
+   "url": "https://www.belden.com/blog/effective-shielding-cabling-system",
+   "quote": "Removing the shield at one end simply leaves it exposed",
    "rules": [
     "shield"
    ],
-   "read": "2026-12-02",
-   "note": "BICSI INST2 study guide; same page: shielded systems «require continuous, end-to-end electrical continuity of the shield». An unshielded part in a shielded system = warn (the link works, the shield does not)."
+   "read": "2026-12-11",
+   "note": "Belden: an unshielded part in a shielded channel does not keep the shield (warning; the link still works)."
   },
   {
-   "id": "plug_contacts",
-   "url": "https://shop-27.example.test/resource/blog/all-contacts-are-not-created-equal",
-   "quote": "Each contact is designed for a specific cable type and not all plugs will work on all cables.",
+   "id": "leviton_solid",
+   "kind": "maker_sheet",
+   "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+   "quote": "Terminates both solid and stranded cable",
    "rules": [
     "conductor",
-    "conductor_cable",
-    "od_plug",
-    "od_cable"
+    "conductor_cable"
    ],
-   "read": "2026-12-02",
-   "note": "L-com blog «All contacts are not created equal»; also «Some contacts can be used on both solid and stranded cable.» and «Always check the manufacturer's datasheet to determine if the plug/contact can be used with your cable type.» So the conductor rules block only with the product page quote (basis list), and the outer-diameter rules only with the maximum the page writes."
+   "read": "2026-12-11",
+   "note": "Leviton EZ-RJ45 Cat 6 plug sheet: the maker writes which conductor kinds a plug takes. The conductor rules block only with the product page quote (basis list)."
+  },
+  {
+   "id": "pt_solid",
+   "kind": "maker_sheet",
+   "url": "https://www.platinumtools.com/products/connectors/ez-rj45-cat6-connectors-100010c/",
+   "quote": "Solid or Stranded, 24",
+   "rules": [
+    "conductor",
+    "conductor_cable"
+   ],
+   "read": "2026-12-11",
+   "note": "Platinum Tools EZ-RJ45 Cat6 plug page: «Solid or Stranded, 24 – 23 AWG» (the dash shows as mojibake on the page, so the quote stops before it)."
+  },
+  {
+   "id": "leviton_insul",
+   "kind": "maker_sheet",
+   "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+   "quote": "For insulated conductors with OD range of 0.037\" to 0.042\"",
+   "rules": [
+    "awg_range",
+    "cable_awg_mm_thick",
+    "cable_awg_thick"
+   ],
+   "read": "2026-12-11",
+   "note": "Leviton plug sheet: the contacts take a range of conductor sizes; a thicker conductor does not enter (physical)."
   },
   {
    "id": "awg_scale",
+   "kind": "reference",
    "url": "https://en.wikipedia.org/wiki/American_wire_gauge",
-   "quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters.",
+   "quote": "Increasing gauge numbers denote logarithmically decreasing wire diameters",
+   "rules": [
+    "awg_one",
+    "awg_range",
+    "cable_awg_mm_thick",
+    "cable_awg_mm_thin",
+    "cable_awg_thick",
+    "cable_awg_thin"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «American wire gauge» (ASTM B258 table): 22 AWG 0,644 mm, 23 AWG 0,573 mm, 24 AWG 0,511 mm, 26 AWG 0,405 mm."
+  },
+  {
+   "id": "astm_awg",
+   "kind": "standard",
+   "url": "https://www.astm.org/b0258-18.html",
+   "quote": "diameters and cross-sectional areas of American Wire Gage (AWG) sizes of solid round wires",
    "rules": [
     "awg_range",
-    "awg_one",
-    "cable_awg_thick",
-    "cable_awg_thin",
     "cable_awg_mm_thick",
-    "cable_awg_mm_thin"
+    "cable_awg_thick"
    ],
-   "read": "2026-12-02",
-   "note": "Wikipedia «American wire gauge», table (solid wire): 22 AWG 0.644 mm, 23 AWG 0.573 mm, 24 AWG 0.511 mm, 26 AWG 0.405 mm (ASTM B258). A smaller AWG number is a thicker conductor: thicker than the contact range does not enter (physical). Cat 6 page: «The diameter of the wires in Cat 6 cables ranges from 22 to 26 AWG.»"
+   "read": "2026-12-11",
+   "note": "ASTM B258-18 (standard body abstract): the nominal diameter of each AWG size."
   },
   {
-   "id": "iec60320_pairs",
-   "url": "https://en.wikipedia.org/wiki/IEC_60320",
-   "quote": "the standard sheet for the appliance inlet is 1 higher than the sheet for the corresponding cable connector.",
+   "id": "leviton_od",
+   "kind": "maker_sheet",
+   "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+   "quote": "Max cable OD: 0.275\" (6.985 mm)",
    "rules": [
-    "pdu_outlet",
-    "cord_device_end"
+    "od_cable",
+    "od_cable_unknown",
+    "od_plug",
+    "od_plug_unknown"
    ],
-   "read": "2026-12-02",
-   "note": "Wikipedia «IEC 60320»: the inlet sheet is the connector sheet + 1 (C13 connector / C14 inlet; C19 connector / C20 inlet, «Earthed, 16 A, polarized»). «The C13 connector and C14 inlet are also commonly found on servers, routers, and switches.» Identity of the standard pairs: another pair does not mate."
+   "read": "2026-12-11",
+   "note": "Leviton EZ-RJ45 Cat 6 plug: the largest cable jacket the plug takes. A thicker cable does not enter (physical)."
   },
   {
-   "id": "schuko_hybrid",
-   "url": "https://en.wikipedia.org/wiki/Schuko",
-   "quote": "It can therefore achieve an earth contact with both CEE 7/3 (Schuko) and CEE 7/5 sockets.",
+   "id": "pt_od",
+   "kind": "maker_sheet",
+   "url": "https://www.platinumtools.com/products/connectors/ez-rj45-cat6-connectors-100010c/",
+   "quote": "Max Cable Outer Diameter: 0.275",
    "rules": [
-    "cord_supply_end"
+    "od_cable",
+    "od_cable_unknown",
+    "od_plug",
+    "od_plug_unknown"
    ],
-   "read": "2026-12-02",
-   "note": "Wikipedia «Schuko»: Schuko = «CEE 7/3» (sockets) and «CEE 7/4» (plugs); the hybrid CEE 7/7 plug fits CEE 7/3 and CEE 7/5; «Schuko sockets can accept two-pin unearthed Europlug (CEE 7/16) and CEE 7/17.» A plain CEE 7/4 plug is not mapped to French sockets (they have an earth pin, the 7/4 plug has no hole for it)."
+   "read": "2026-12-11",
+   "note": "Platinum Tools EZ-RJ45 Cat6: «Max Cable Outer Diameter: 0.275» (6.98mm)»; a second maker gives the same kind of limit."
+  },
+  {
+   "id": "iec_60754",
+   "kind": "standard",
+   "url": "https://webstore.iec.ch/en/publication/3401",
+   "quote": "Test on gases evolved during combustion of materials from cables",
+   "rules": [
+    "jacket_lszh"
+   ],
+   "read": "2026-12-11",
+   "note": "IEC 60754-1:2011 (halogen acid gas): the test behind «zero halogen» (LSZH) cable claims."
   },
   {
    "id": "lszh",
+   "kind": "reference",
    "url": "https://en.wikipedia.org/wiki/Low_smoke_zero_halogen",
    "quote": "cable considerably reduces the amount of toxic and corrosive gas emitted during combustion.",
    "rules": [
     "jacket_lszh"
    ],
-   "read": "2026-12-02",
-   "note": "Wikipedia «Low smoke zero halogen». The block applies only when the buyer case demands LSZH (a building rule) and the page writes a PVC jacket; no jacket on the page = unknown."
+   "read": "2026-12-11",
+   "note": "Wikipedia «Low smoke zero halogen»: a building that demands LSZH does not take a PVC jacket (safety); no jacket on the page = unknown."
   },
   {
-   "id": "pdu_outlets_page",
-   "url": "https://shop-a.example.test/produs/bara-alimentare-profesionala-pdu-rack-19-l-ba-9al-s/",
-   "quote": "Număr prize: 9",
+   "id": "iec_60320",
+   "kind": "standard",
+   "url": "https://webstore.iec.ch/en/publication/64901",
+   "quote": "general requirements for appliance couplers for two poles and two poles with earth contact",
+   "rules": [
+    "cord_device_end",
+    "pdu_outlet"
+   ],
+   "read": "2026-12-11",
+   "note": "IEC 60320-1:2021 (IEC webstore abstract): the appliance couplers C13/C14, C19/C20; the standard sheets are in IEC 60320-3."
+  },
+  {
+   "id": "iec60320_pairs",
+   "kind": "reference",
+   "url": "https://en.wikipedia.org/wiki/IEC_60320",
+   "quote": "the appliance inlet is 1 higher than the sheet for the corresponding cable connector",
+   "rules": [
+    "cord_device_end",
+    "pdu_outlet"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «IEC 60320»: C13 connector / C14 inlet, C19 connector / C20 inlet. Another pair does not mate (standard)."
+  },
+  {
+   "id": "tl_cords",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+   "quote": "C13 to C14 power cords",
+   "rules": [
+    "cord_device_end",
+    "pdu_outlet"
+   ],
+   "read": "2026-12-11",
+   "note": "Tripp Lite PDUMH15HVAT: a PDU with C13 outlets takes cords with a C14 plug."
+  },
+  {
+   "id": "tl_pdu_outlets",
+   "kind": "maker_sheet",
+   "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+   "quote": "features 10 C13 outlets",
    "rules": [
     "pdu_count"
    ],
-   "read": "2026-12-02",
-   "note": "shop-a PDU spec row. One plug per outlet (physical); the count is the page value with its quote."
+   "read": "2026-12-11",
+   "note": "Tripp Lite PDUMH15HVAT: the maker gives the number of outlets; one plug per outlet (physical)."
   },
   {
-   "id": "compat_rack_depth_page",
-   "url": "https://n04.example.test/",
-   "quote": "Adâncime rack compatibil (mm)*: 900, 1000, 1100, 1200",
+   "id": "rittal_strip",
+   "kind": "maker_sheet",
+   "url": "https://www.rittal.com/us-en_US/products/PG20231215POW101/PG20240419STR003/PRO13843?variantId=7604000",
+   "quote": "8-way socket strip for Schuko connector type (type F, CEE 7/4).",
    "rules": [
-    "dev_rack_depth_list"
+    "cord_supply_end",
+    "pdu_count",
+    "pdu_outlet"
    ],
-   "read": "2026-12-02",
-   "note": "shop n04 server case spec row: the maker lists the rack depths its rails fit; a rack depth outside the list is not offered (basis list: block with the page quote)"
+   "read": "2026-12-11",
+   "note": "Rittal socket strip 7604000: the number and the type of the outlets are maker values."
   },
   {
-   "id": "rack_floor_page",
-   "url": "https://n04.example.test/",
-   "quote": "Se montează pe patru picioare cu reglaj de nivel",
+   "id": "interpower_75",
+   "kind": "maker_sheet",
+   "url": "https://www.interpower.com/ic/designers/designing-for-export/national-power-mains/france-belgium.html",
+   "quote": "CEE 7/5, which is not compatible with the CEE 7/4",
    "rules": [
-    "rack_floor_for_wall"
+    "cord_supply_end"
    ],
-   "read": "2026-12-02",
-   "note": "shop n04 floor cabinet page (crawl 2026-12-02): the title says «de podea ... stand alone»; the cabinet stands on four levelling feet. Basis of rack_floor_for_wall (identity: a floor cabinet is not a wall cabinet)."
+   "read": "2026-12-11",
+   "note": "Interpower (power cord maker): a CEE 7/4 plug does not go into a French CEE 7/5 socket; the CEE 7/7 plug fits both."
+  },
+  {
+   "id": "schuko_hybrid",
+   "kind": "reference",
+   "url": "https://en.wikipedia.org/wiki/Schuko",
+   "quote": "achieve an earth contact with both CEE 7/3 (Schuko) and CEE 7/5 sockets",
+   "rules": [
+    "cord_supply_end"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Schuko»: the hybrid CEE 7/7 plug; «Schuko sockets can accept two-pin unearthed Europlug (CEE 7/16)»."
   }
  ]
 }

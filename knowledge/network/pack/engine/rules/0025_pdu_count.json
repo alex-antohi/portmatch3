@@ -32,8 +32,19 @@
   "below": "Nu se potrivește: are {v.n|fmt} prize, iar tu ai {v.d|fmt} aparate."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "pdu_outlets_page",
- "evidence_url": "https://shop-a.example.test/produs/bara-alimentare-profesionala-pdu-rack-19-l-ba-9al-s/",
- "evidence_quote": "Număr prize: 9"
+ "evidence": "maker_quote",
+ "evidence_id": "tl_pdu_outlets",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+ "evidence_quote": "features 10 C13 outlets",
+ "evidence_ids": [
+  "tl_pdu_outlets",
+  "rittal_strip"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+  "quote": "features 10 C13 outlets",
+  "text": "one plug per outlet: fewer outlets than devices does not fit (physical, page count)"
+ }
 }

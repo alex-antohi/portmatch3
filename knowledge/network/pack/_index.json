@@ -17,6 +17,7 @@
   "search_aliases",
   "gift_hints",
   "open_questions",
+  "known_gaps",
   "role_labels",
   "slot_labels",
   "groups",
@@ -114,7 +115,10 @@
       "0032_rack_load_unknown.json",
       "0033_dev_u_unknown.json",
       "0034_dev_rack_depth_list.json",
-      "0035_rack_floor_for_wall.json"
+      "0035_rack_floor_for_wall.json",
+      "0036_dev_depth_unknown.json",
+      "0037_od_plug_unknown.json",
+      "0038_od_cable_unknown.json"
      ]
     }
    }
@@ -135,6 +139,9 @@
    "mode": "file"
   },
   "open_questions": {
+   "mode": "file"
+  },
+  "known_gaps": {
    "mode": "file"
   },
   "role_labels": {

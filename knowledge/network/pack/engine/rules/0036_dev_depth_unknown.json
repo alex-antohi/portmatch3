@@ -1,0 +1,55 @@
+{
+ "id": "dev_depth_unknown",
+ "slot": "rack_depth",
+ "kind": "table",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "pdu",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.rack_depth_mm",
+    "truthy": true
+   },
+   {
+    "p": "sp.device_depth_mm",
+    "falsy": true
+   },
+   {
+    "p": "sp.compat_rack_depth_mm",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of dev_depth (review network round 1, 2026-12-11): the buyer gave the depth of his rack and the page states neither the depth of the part nor the rack depths it is made for: unknown, never «se potrivește» (a main slot). A KVM console 640 mm deep fitted a 450 mm rack before.",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie adâncimea; verifică dacă încape în rackul tău de {h.rack_depth_mm|fmt} mm."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_depth",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+ "evidence_ids": [
+  "vertiv_depth",
+  "rack_depth_vendor"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

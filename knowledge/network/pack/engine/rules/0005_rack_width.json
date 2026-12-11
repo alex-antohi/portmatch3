@@ -22,9 +22,9 @@
  },
  "verified": true,
  "evidence": "standard_quote",
- "evidence_id": "eia310_width",
- "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
- "evidence_quote": "Each module has a front panel that is 19 inches (482.6 mm) wide.",
+ "evidence_id": "iec_19in",
+ "evidence_url": "https://webstore.iec.ch/en/publication/1283",
+ "evidence_quote": "Dimensions of mechanical structures of the 482,6 mm (19 in) series",
  "applies": {
   "any": [
    {
@@ -36,5 +36,17 @@
     "truthy": true
    }
   ]
+ },
+ "evidence_ids": [
+  "iec_19in",
+  "eia310_width",
+  "vertiv_width"
+ ],
+ "src": {
+  "kind": "standard",
+  "verified": true,
+  "url": "https://webstore.iec.ch/en/publication/1283",
+  "quote": "Dimensions of mechanical structures of the 482,6 mm (19 in) series",
+  "text": "the rack width class must be the width class of the equipment (IEC 60297-3-100, EIA-310)"
  }
 }

@@ -76,8 +76,20 @@
   "below": "Nu se potrivește: produsul este {sp.category.k|lab:cat}, iar instalația ta cere {h.required_cat|lab:cat}; un canal are categoria celei mai slabe piese."
  },
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "cat_channel",
- "evidence_url": "https://en.wikipedia.org/wiki/Category_6_cable",
- "evidence_quote": "If Cat-6–rated patch cables, jacks and connectors are not used with Cat 6 wiring, overall performance is degraded."
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_6a",
+ "evidence_url": "https://leviton.com/products/network-solutions/copper-systems/cat-6a-systems",
+ "evidence_quote": "supports 10 Gigabit Ethernet (10GBASE-T) over a maximum channel length of 100 meters",
+ "evidence_ids": [
+  "leviton_6a",
+  "cat_channel",
+  "fluke_55"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/products/network-solutions/copper-systems/cat-6a-systems",
+  "quote": "supports 10 Gigabit Ethernet (10GBASE-T) over a maximum channel length of 100 meters",
+  "text": "a case that demands a category (10GBASE-T to 100 m needs Cat6A) is not met by a lower part (TIA-568, ISO 11801, IEEE 802.3an)"
+ }
 }

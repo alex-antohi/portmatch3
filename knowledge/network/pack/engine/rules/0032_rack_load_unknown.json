@@ -27,8 +27,19 @@
   }
  ],
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "rack_load_page",
- "evidence_url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
- "evidence_quote": "Încărcare admisă 75 kg (uniform distribuită)"
+ "evidence": "maker_quote",
+ "evidence_id": "tl_wall_load",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+ "evidence_quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
+ "evidence_ids": [
+  "tl_wall_load",
+  "rittal_load"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+  "quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
 }

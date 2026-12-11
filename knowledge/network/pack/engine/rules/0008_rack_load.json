@@ -34,9 +34,20 @@
   "below": "Nu se potrivește: echipamentele tale au {v.kg|fmt} kg, iar pagina scrie că duce {v.load|fmt} kg."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "rack_load_page",
- "evidence_url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
- "evidence_quote": "Încărcare admisă 75 kg (uniform distribuită)",
- "evidence_note": "the rated load is the maker value written on the page (quote sp.load_kg.q); the page quote is the basis of each block"
+ "evidence": "maker_quote",
+ "evidence_id": "tl_wall_load",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+ "evidence_quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
+ "evidence_note": "the rated load is the maker value written on the page (quote sp.load_kg.q); the page quote is the basis of each block",
+ "evidence_ids": [
+  "tl_wall_load",
+  "rittal_load"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+  "quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
+  "text": "the maker rates the load of a cabinet or shelf; more weight than the rating is unsafe (safety, with the product page quote)"
+ }
 }

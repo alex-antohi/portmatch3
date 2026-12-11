@@ -21,10 +21,10 @@
   "missing_prod": "Nu știm: pagina nu scrie dacă se montează pe perete sau pe podea."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "rack_mount_page",
- "evidence_url": "https://shop-a.example.test/produs/dulap-rack-19-9u-600x450-l-wm9u6045/",
- "evidence_quote": "Montaj: Perete",
+ "evidence": "maker_quote",
+ "evidence_id": "tl_wall_floor",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+ "evidence_quote": "Mounts to wall or rolls on floor with optional SRCASTER caster kit",
  "applies": {
   "all": [
    {
@@ -54,5 +54,15 @@
     }
    }
   ]
+ },
+ "evidence_ids": [
+  "tl_wall_floor"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+  "quote": "Mounts to wall or rolls on floor with optional SRCASTER caster kit",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
  }
 }

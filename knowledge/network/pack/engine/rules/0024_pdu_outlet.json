@@ -40,9 +40,9 @@
  },
  "verified": true,
  "evidence": "standard_quote",
- "evidence_id": "iec60320_pairs",
- "evidence_url": "https://en.wikipedia.org/wiki/IEC_60320",
- "evidence_quote": "the standard sheet for the appliance inlet is 1 higher than the sheet for the corresponding cable connector.",
+ "evidence_id": "iec_60320",
+ "evidence_url": "https://webstore.iec.ch/en/publication/64901",
+ "evidence_quote": "general requirements for appliance couplers for two poles and two poles with earth contact",
  "applies": {
   "any": [
    {
@@ -54,5 +54,18 @@
     "truthy": true
    }
   ]
+ },
+ "evidence_ids": [
+  "iec_60320",
+  "iec60320_pairs",
+  "tl_cords",
+  "rittal_strip"
+ ],
+ "src": {
+  "kind": "standard",
+  "verified": true,
+  "url": "https://webstore.iec.ch/en/publication/64901",
+  "quote": "general requirements for appliance couplers for two poles and two poles with earth contact",
+  "text": "IEC 60320 pairs: a C14 plug goes into a C13 outlet, a C20 plug into a C19 outlet; CEE 7 for Schuko (standard)"
  }
 }

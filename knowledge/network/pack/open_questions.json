@@ -8,5 +8,20 @@
   "rule": "category (attr)",
   "text": "a LIST of compatible categories on a plug page («Categorie: Cat5e, Cat6, Cat6A, Cat7») is not read as the category",
   "why": "unknown until Alex decides (decision N2 open): a list says what it accepts, not what it performs to"
+ },
+ {
+  "rule": "dev_depth_unknown",
+  "text": "a patch panel, blank panel or cable manager with no depth on the page is «Nu știm» for a buyer who gave his rack depth",
+  "why": "these parts are usually under 100 mm deep, but no page value and no source gives a maximum: never invented. Alex may accept a role-level «shallow part» premise (warn only) later"
+ },
+ {
+  "rule": "od_plug_unknown / od_cable_unknown",
+  "text": "a plug or cable with no diameter on the page is «Nu știm» for a buyer who gave the other side",
+  "why": "makers give the largest jacket on the plug sheet (Leviton 6,985 mm, Platinum Tools 6,98 mm); Romanian shop pages rarely copy it"
+ },
+ {
+  "rule": "rack_floor_for_wall",
+  "text": "a floor cabinet for a buyer who needs a wall cabinet blocks (identity); a wall cabinet for a floor wish is a warning",
+  "why": "some wall cabinets also stand on the floor with a caster kit (Tripp Lite SRW12US); the opposite is not seen"
  }
 ]

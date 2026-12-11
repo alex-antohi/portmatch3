@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "network.rack_setup",
+  "detail": "PoE budget (IEEE 802.3af/at/bt): a PoE switch against the power of cameras and access points. Switches and PoE devices are mostly role other_device or switch with no PoE port; no PoE rule and no source read yet"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "network.rack_setup",
+  "detail": "equipment weight against a shelf load: the shelf load is read (load_kg), the buyer slot equipment_kg is judged only for racks and shelves; a device page rarely gives its own weight"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "network.rack_setup",
+  "detail": "device depth: most patch panels, PDUs, shelves and switches give no depth on the page; since 2026-12-11 (dev_depth_unknown) they are «Nu știm» for a buyer who gave his rack depth, so many rack verdicts are unknown, never a false fit"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "network.structured_cabling",
+  "detail": "cable outer diameter: few cable and patch cord pages write it, few plug pages write the largest jacket; since 2026-12-11 (od_plug_unknown, od_cable_unknown) the pair is «Nu știm» when the buyer gave the other side"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "network.structured_cabling",
+  "detail": "fibre: connector type (LC, SC), mode (OM3, OS2) and polish (UPC, APC) of patch cords, adapters and SFP modules: roles out of the pack (about 500 products in the n* shops), no rule"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "network.structured_cabling",
+  "detail": "copper-clad aluminium (CCA) against PoE or standard cabling: read as a word, no rule (TIA-568 asks for copper); a warning would need a maker or standard quote"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "network.structured_cabling",
+  "detail": "a plug page that LISTS cable categories («pentru cabluri cat6/6a/7») is not read as its category (decision N2): such plugs are «Nu știm» for the category"
+ },
+ {
+  "kind": "out_of_market",
+  "intent": "network.rack_setup",
+  "detail": "most «no fit port» products of the n* shops are security and active-network gear (cameras, alarms, access control, gate automation, access points, solar): role other_device, outside this market"
+ }
+]

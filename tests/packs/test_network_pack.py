@@ -6,6 +6,7 @@ import re
 import shutil
 import tempfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 import jsonschema
 import pytest
@@ -77,18 +78,67 @@ def test_rules_kind_basis_unique(pack):
     assert set(pack['engine']['main_slots']) <= {r['slot'] for r in rules_of(pack)}
 
 
-def test_every_blocking_rule_has_a_basis_and_an_evidence_quote(pack):
-    ev = {q['id']: q for q in jl(KDIR / 'evidence' / 'network.json')['quotes']}
+MAKERS_OR_STANDARDS = {'webstore.iec.ch', 'www.astm.org', 'www.vertiv.com', 'www.rittal.com', 'assets.tripplite.com', 'leviton.com',
+                       'www.platinumtools.com', 'www.flukenetworks.com', 'www.belden.com', 'www.interpower.com'}
+REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'en.wikipedia.org'}
+
+
+def evidence():
+    return {q['id']: q for q in jl(KDIR / 'evidence' / 'network.json')['quotes']}
+
+
+def _can_block(r):
+    if r['basis'] not in CAN_BLOCK or r.get('out_lvl') == 'warn':   # out_lvl warn: out of range is a warning only
+        return False
+    if r['kind'] == 'table':
+        return any(c['lvl'] == 'block' for c in r['cases'])
+    return True
+
+
+def test_every_rule_has_evidence(pack):
+    ev = evidence()
+    ids = {r['id'] for r in rules_of(pack)}
     for r in rules_of(pack):
-        if r['basis'] not in CAN_BLOCK:
-            continue
-        assert r.get('evidence_url', '').startswith('https://') and len(r.get('evidence_quote') or '') >= 10, r['id']
-        e = ev.get(r.get('evidence_id'))
-        assert e, r['id']
+        assert r.get('evidence_id') in ev, r['id']
+        assert r['evidence_id'] == r['evidence_ids'][0] and set(r['evidence_ids']) <= set(ev), r['id']
+        e = ev[r['evidence_id']]
         assert e['url'] == r['evidence_url'] and e['quote'] == r['evidence_quote'], r['id']
-        assert r['id'] in e['rules'], r['id']
-    for e in ev.values():   # every quote names rules that exist
-        assert e['rules'] and set(e['rules']) <= {r['id'] for r in rules_of(pack)}, e['id']
+        for i in r['evidence_ids']:
+            assert r['id'] in ev[i]['rules'], (r['id'], i)
+    for e in ev.values():
+        assert e['rules'] and set(e['rules']) <= ids, e['id']
+        assert len(e['quote'].split()) < 15, e['id']
+        assert e['url'].startswith('https://') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', e['read']), e['id']
+
+
+def test_block_rules_cite_two_independent_domains(pack):
+    """review network round 1: a rule that can block has 2 domains, one a standard body or a maker sheet (a list rule blocks only with the page quote)"""
+    ev = evidence()
+    for r in rules_of(pack):
+        if _can_block(r) and r['basis'] != 'list':
+            hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
+            assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, (r['id'], hosts)
+            assert (r.get('src') or {}).get('text'), r['id']
+
+
+def test_no_block_on_practice_or_premise(pack):
+    for r in rules_of(pack):
+        if r['basis'] in ('practice', 'premise'):
+            assert r.get('out_lvl') in (None, 'warn') and all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
+
+
+def test_only_reference_sources_or_test_domains():
+    """no shop page, shop name or shop brand in the knowledge: a link is a standard body, a maker or Wikipedia; a shop is an invented *.example.test host"""
+    for f in KDIR.rglob('*'):
+        if f.is_file():
+            t = f.read_text(encoding='utf-8')
+            for host in re.findall(r'https?://([^/"\s)»]+)', t):
+                assert host.endswith('.example.test') or host in REFERENCE_HOSTS, (f.name, host)
+            assert 'lankatt' not in t.lower(), f.name
+
+
+def test_known_gaps_and_open_questions_are_not_empty(pack):
+    assert pack.get('known_gaps') and pack.get('open_questions')
 
 
 def test_list_basis_blocks_cite_the_page(pack):
@@ -202,7 +252,7 @@ def test_pair_slots_schema_and_pack(pack):
 
 # ---------------------------------------------------------------- terms: Romanian shop words -> ports
 TERM_ROWS = [   # (title, spec, desc, role, {attr: value})
-    ('Cablu UTP cat6 LanKATT, fir solid 0.57mm, rolă 305m', {}, '', 'network_cable', {'category': 'cat6', 'shield': 'utp', 'conductor': 'solid', 'conductor_mm': 0.57}),
+    ('Cablu UTP cat6, fir solid 0.57mm, rolă 305m', {}, '', 'network_cable', {'category': 'cat6', 'shield': 'utp', 'conductor': 'solid', 'conductor_mm': 0.57}),
     ('Cablu S/FTP cat7 LSZH', {}, '', 'network_cable', {'category': 'cat7', 'shield': 'ecranat', 'jacket': 'lszh'}),
     ('Cablu FTP cat. 5e', {'Fir': 'Litat', 'Manta': 'PVC'}, '', 'network_cable', {'category': 'cat5e', 'shield': 'ecranat', 'conductor': 'litat', 'jacket': 'pvc'}),
     ('Patch cord cat6A ecranat 2m', {}, 'Cupru 100% litat, 26AWG.', 'patch_cord', {'category': 'cat6a', 'shield': 'ecranat', 'conductor': 'litat', 'awg': 26}),
@@ -267,27 +317,27 @@ def R(i, t, cats, spec, desc=''):
 
 
 ROWS = [   # written from real product pages (spec rows and description sentences as the pages give them)
-    R(1, 'Dulap rack LanKATT 19″ 42U 600×800, echipat, montare pe podea (free standing), metalic, negru, dezasamblat', ['Rack-uri și accesorii', 'Cabinete rack 19″'],
+    R(1, 'Dulap rack 19″ 42U 600×800, echipat, montare pe podea (free standing), metalic, negru, dezasamblat', ['Rack-uri și accesorii', 'Cabinete rack 19″'],
       {'Număr unități': '42U', 'Dimensiuni exterioare (l × a)': '600 × 800 mm', 'Montaj': 'Pardoseală', 'Ventilatoare': '4'},
       'Cabinet cu înălțime de 204 cm și adâncime de 80 cm. | Sarcină statică 850 kg, distribuită uniform | Adâncime de 80 cm, cu șine reglabile față și spate.'),
-    R(2, 'Dulap rack LanKATT 19″ 9U 600×450, montare pe perete, metalic, negru, asamblat', ['Cabinete rack 19″'],
+    R(2, 'Dulap rack 19″ 9U 600×450, montare pe perete, metalic, negru, asamblat', ['Cabinete rack 19″'],
       {'Număr unități': '9U', 'Dimensiuni exterioare (l × a)': '600 × 450 mm', 'Montaj': 'Perete'}, 'Nouă unități de 19″ cu adâncime exterioară de numai 45 cm | Încărcare admisă 75 kg (uniform distribuită)'),
-    R(3, 'Bară alimentare profesională PDU rack 19″ din aluminiu LanKATT, cu 9 prize SCHUKO, siguranță 16A și alimentare prin conector Schuko', ['Prelungitoare rackabile (PDU) 19″'],
+    R(3, 'Bară alimentare profesională PDU rack 19″ din aluminiu, cu 9 prize SCHUKO, siguranță 16A și alimentare prin conector Schuko', ['Prelungitoare rackabile (PDU) 19″'],
       {'Număr prize': '9', 'Tip conector PDU': 'Schuko', 'Conector cablu': 'Schuko', 'Prize': '9 x schuko', 'Flanșe de montaj': '19″'}, 'Carcasă din aluminiu, 1U. | Ocupă 1U.'),
-    R(4, 'Cablu FTP (ecranat) cat5e LanKATT, cupru 100%, ideal supraveghere și cablare structurată, fir solid 0.51mm, rolă 305m', ['Cabluri'],
+    R(4, 'Cablu FTP (ecranat) cat5e, cupru 100%, ideal supraveghere și cablare structurată, fir solid 0.51mm, rolă 305m', ['Cabluri'],
       {'Categorie': 'Cat5e', 'Ecranare': 'Ecranat (FTP/STP)', 'Fir': 'Solid', 'Lungime': '305 m', 'Tip cablu': 'FTP'}, 'Cupru 100% solid, 0,51 mm, pe toate cele 4 perechi. | izolație PE nou (Ø 0,88 mm ± 0,02 mm) | manta PVC nou, gri.'),
-    R(5, 'Cablu UTP LanKATT Patch cord cat. 5e, 0.5m, cupru 100%, neecranat, mufă turnată (molded type)', ['Patch cord'],
+    R(5, 'Cablu UTP Patch cord cat. 5e, 0.5m, cupru 100%, neecranat, mufă turnată (molded type)', ['Patch cord'],
       {'Categorie': 'Cat5e', 'Ecranare': 'Neecranat (UTP)', 'Lungime': '0,5 m', 'Tip cablu': 'UTP', 'Conector': '2 x RJ45'}, 'Cupru 100% litat, mufe turnate.'),
-    R(6, 'Patch Panel 19″ cat6 LanKATT UTP 24port x RJ45 - 1U, Gigabit', ['Patch panel'],
+    R(6, 'Patch Panel 19″ cat6 UTP 24port x RJ45 - 1U, Gigabit', ['Patch panel'],
       {'Categorie': 'Cat6', 'Ecranare': 'Neecranat (UTP)', 'Număr unități': '1U', 'Număr porturi': '24', 'Tip cablu': 'UTP', 'Dimensiuni (L × Î × A, mm)': '482 × 43 × 48'},
       'Fire solide de 22AWG până la 26AWG, diagrame T568A și T568B | 1U, adâncime 48 mm'),
-    R(7, 'Mufă conector RJ45 LanKATT cat6A ecranată (compatibilitate cu cabluri cat7/6A/6/5e) cu fire groase 23AWG, AutoSertizare', ['Mufe RJ45'],
+    R(7, 'Mufă conector RJ45 cat6A ecranată (compatibilitate cu cabluri cat7/6A/6/5e) cu fire groase 23AWG, AutoSertizare', ['Mufe RJ45'],
       {'Categorie': 'Cat5e, Cat6, Cat6A, Cat7', 'Ecranare': 'Ecranat (FTP/STP)', 'Montaj': 'Cu autosertizare'}, 'Fire de 23AWG sau 24AWG, solide ori litate.'),
-    R(8, 'Conector modul Keystone Jack cat6A 10GB LanKATT FTP/STP ecranat (full shield) - Autosertizare (toolless), 500Mhz, suport de cabluri integrat - 10 Gigabit',
+    R(8, 'Conector modul Keystone Jack cat6A 10GB FTP/STP ecranat (full shield) - Autosertizare (toolless), 500Mhz, suport de cabluri integrat - 10 Gigabit',
       ['Conectori, keystone jack, adaptori, cuple'], {'Categorie': 'Cat6A', 'Ecranare': 'Ecranat (FTP/STP)', 'Montaj': 'Cu autosertizare'},
       'Fire solide de 22AWG până la 26AWG, cu diagrame color T568A și T568B'),
-    R(9, 'Cuplă conector modul Keystone Jack cat5e LanKATT FTP/STP ecranat (full shield), Mamă - Mamă (RJ45-RJ45), modular, Snap in', ['Conectori, keystone jack, adaptori, cuple'], {'Categorie': 'Cat5e'}),
-    R(10, 'Clește profesional LanKATT sertizat modular RJ45 / RJ11 / RJ12 / RJ9', ['Scule, testere și clești de sertizat'], {}),
+    R(9, 'Cuplă conector modul Keystone Jack cat5e FTP/STP ecranat (full shield), Mamă - Mamă (RJ45-RJ45), modular, Snap in', ['Conectori, keystone jack, adaptori, cuple'], {'Categorie': 'Cat5e'}),
+    R(10, 'Clește profesional sertizat modular RJ45 / RJ11 / RJ12 / RJ9', ['Scule, testere și clești de sertizat'], {}),
     R(11, 'Cablu alimentare Schuko - C13, 1,8m', ['Cabluri'], {}),
 ]
 WANT_ROLES = ['rack', 'rack', 'pdu', 'network_cable', 'patch_cord', 'patch_panel', 'rj45_plug', 'keystone', 'coupler', 'tool', 'power_cord']
@@ -328,12 +378,12 @@ EXPECT = [   # (row id, host name start, level, slot that decides or None)
     ('4', 'Instalare Cat6 UTP', 'warn', 'cat_sys'),
     ('4', 'Instalare Cat6A ecranată', 'block', 'cat_req'),
     ('4', 'Clădire care cere cablu LSZH', 'block', 'jacket'),
-    ('4', 'Am mufe pentru fir 23-24 AWG', 'fits', None),          # 0,51 mm = 24 AWG nominal
+    ('4', 'Am mufe pentru fir 23-24 AWG', 'unknown', 'cable_od'),   # 0,51 mm = 24 AWG fits, but no outer diameter on the page (review round 1)
     ('5', 'Cablu FTP Cat5e', 'warn', 'shield'),
     ('5', 'Clădire care cere cablu LSZH', 'unknown', 'jacket'),
     ('6', 'Patch cord făcut din cablu Cat5e UTP litat', 'block', 'conductor'),
     ('6', 'Instalare Cat6 UTP', 'fits', None),
-    ('7', 'Instalare Cat6A ecranată', 'fits', None),
+    ('7', 'Instalare Cat6A ecranată', 'unknown', 'cable_od'),   # category, shield and AWG fit; the plug page gives no largest jacket for the 7,5 mm cable
     ('7', 'Patch cord făcut din cablu Cat5e UTP litat', 'warn', 'awg'),   # 26 AWG thinner than 23-24
     ('8', 'Patch cord făcut din cablu Cat5e UTP litat', 'block', 'conductor'),
     ('9', 'Instalare Cat6A ecranată', 'block', 'cat_req'),
@@ -386,3 +436,61 @@ def test_full_rack_zero_free_units_is_a_value(pack):
         full = {'rack_width_in': '19', 'rack_free_u': 0, 'rack_depth_mm': 800}
         res = run.evaluate(p, [{'u': r['url'][len(shop['url_base']):], 'host': full} for r in rows])
     assert [r['lvl'] for r in res] == ['unknown', 'block'], res
+
+
+# ---------------------------------------------------------------- no depth / no diameter on the page = «nu știm» (review network round 1)
+KVM_TEXT = ('LCD: 17" TFT-LCD Rezoluție: 1280 x 1024 @ 75 Hz Carcasă: metal + plastic cu o pereche de șine pentru instalare în rack '
+            'Dimensiuni: 640.2 x 483 x 44 mm (adâncime x lățime x înălțime)')
+
+
+@pytest.mark.parametrize('spec,want', [
+    ({'Date tehnice': KVM_TEXT}, 640.2),                                   # the page labels the order: the number at «adâncime»
+    ({'Date tehnice': 'Dimensiuni: 640.2 x 483 x 44 mm'}, None),          # no axis names: which number is the depth? not read
+    ({'Date tehnice': 'Dimensiuni: 483 x 44 x 640 mm (lățime x înălțime x adâncime)'}, 640),
+])
+def test_device_depth_from_labelled_dimensions(pack, spec, want):
+    row = {'id': '1', 'title': 'Consolă KVM cu monitor LCD 17″, 8 porturi, 1U pe standard 19″', 'spec': spec, 'desc': '', 'categories': []}
+    sp = map_attrs.map_all([row], pack, {'1': 'rack_device'})[0]['1']['sp']
+    assert (_val(sp['device_depth_mm']) if 'device_depth_mm' in sp else None) == want, sp
+
+
+UNKNOWN_ROWS = [
+    R(31, 'Consolă KVM cu monitor LCD 17″, 8 porturi, 1U pe standard 19″', ['Accesorii cabinete rack 19″', 'LCD, KVM switch'], {'Date tehnice': KVM_TEXT}),
+    R(32, 'Consolă KVM cu monitor LCD 17″, 16 porturi, 1U pe standard 19″', ['Accesorii cabinete rack 19″', 'LCD, KVM switch'], {}),
+    R(33, 'Patch cord cat6 UTP 2m, cupru 100% litat 24AWG', ['Patch cord'], {'Categorie': 'Cat6', 'Ecranare': 'Neecranat (UTP)'}),
+    R(34, 'Patch cord cat6 UTP 3m, cupru 100% litat 24AWG', ['Patch cord'], {'Categorie': 'Cat6', 'Ecranare': 'Neecranat (UTP)', 'Diametru exterior': '6,2 mm'}),
+    R(35, 'Mufă RJ45 cat6 UTP pentru fir solid 23AWG', ['Mufe RJ45'], {'Categorie': 'Cat6'}),
+    R(36, 'Mufă RJ45 cat6 UTP pentru fir solid 23AWG, pass through', ['Mufe RJ45'], {'Categorie': 'Cat6', 'Diametru maxim cablu': '6,5 mm'}),
+]
+UNKNOWN_EXPECT = [   # (row id, host name start, level, slot that decides or None)
+    ('31', 'Rack de perete 19″ 9U', 'block', 'rack_depth'),    # 640 mm deep in a 450 mm rack
+    ('31', 'Rack 19″ 42U', 'fits', None),                      # 640 mm in an 800 mm rack (160 mm to spare)
+    ('32', 'Rack de perete 19″ 9U', 'unknown', 'rack_depth'),  # no depth on the page: never «se potrivește»
+    ('32', 'Rack 19″ 42U', 'unknown', 'rack_depth'),
+    ('33', 'Am mufe pentru fir 23-24 AWG', 'unknown', 'cable_od'),   # no diameter on the page, the buyer's plugs take up to 7 mm
+    ('34', 'Am mufe pentru fir 23-24 AWG', 'fits', None),
+    ('35', 'Instalare Cat6 UTP', 'unknown', 'cable_od'),        # the buyer's cable is 6 mm, the plug page gives no maximum
+    ('36', 'Instalare Cat6 UTP', 'fits', None),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_no_depth_or_diameter_on_the_page_is_unknown(pack):
+    from portmatch.engine import bundle, run
+    rows = UNKNOWN_ROWS
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    assert [roles[r['id']] for r in rows] == ['rack_device', 'rack_device', 'patch_cord', 'patch_cord', 'rj45_plug', 'rj45_plug']
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in rows}
+    cases = [(rid, next(h for h in HOSTS if h.startswith(hs)), lvl, slot) for rid, hs, lvl, slot in UNKNOWN_EXPECT]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': HOSTS[h]} for rid, h, _, _ in cases])
+    for (rid, h, lvl, slot), r in zip(cases, res):
+        assert r['lvl'] == lvl, (rid, h, r)
+        if slot:
+            assert any(p['slot'] == slot and p['lvl'] == lvl for p in r['parts']), (rid, h, r)

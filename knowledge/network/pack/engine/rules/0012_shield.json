@@ -104,8 +104,18 @@
   }
  ],
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "shield_continuity",
- "evidence_url": "https://shop-28.example.test/study-guides/bicsi-inst2-copper/troubleshooting/shielding-ground-faults",
- "evidence_quote": "Accidentally using a UTP patch cord on a shielded link immediately breaks the end-to-end shield continuity."
+ "evidence": "maker_quote",
+ "evidence_id": "belden_shield",
+ "evidence_url": "https://www.belden.com/blog/effective-shielding-cabling-system",
+ "evidence_quote": "Removing the shield at one end simply leaves it exposed",
+ "evidence_ids": [
+  "belden_shield"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.belden.com/blog/effective-shielding-cabling-system",
+  "quote": "Removing the shield at one end simply leaves it exposed",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
 }

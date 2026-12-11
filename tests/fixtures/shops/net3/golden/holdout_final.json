@@ -58,10 +58,10 @@
    "product": "https://server-colt.example.test/patch-panel-24-porturi-cat-6-utp-1u-19",
    "title": "Patch panel 24 porturi cat 6 UTP, 1U, 19\"",
    "expect": [
-    "fits"
+    "unknown"
    ],
-   "why": "Ocupă 1 U, iar în rack este 1 U liber.",
-   "basis": "invented test case: the title states the size",
+   "why": "Ocupă 1 U și în rack este 1 U liber, dar pagina nu scrie adâncimea panoului: nu știm dacă încape în rackul de 800 mm.",
+   "basis": "invented test case: the title states the size, not the depth; changed 2026-12-11 (review network round 1: no depth on the page = unknown, rule dev_depth_unknown)",
    "source": "https://server-colt.example.test/patch-panel-24-porturi-cat-6-utp-1u-19",
    "checked": "2026-12-03",
    "by": "test author"

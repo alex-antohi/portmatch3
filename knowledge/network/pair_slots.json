@@ -31,7 +31,7 @@
   {"roles": ["network_cable", "patch_cord"], "attr": "outer_diameter_mm", "value_key": "v", "slot": "cable_od_mm",
    "with_roles": ["rj45_plug", "plug_boot"],
    "basis": "physical",
-   "source": "L-com «All contacts are not created equal» («not all plugs will work on all cables»); pack rule od_plug reads h.cable_od_mm against the maximum the plug page writes.",
+   "source": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf («Max cable OD: 0.275\" (6.985 mm)»); pack rule od_plug reads h.cable_od_mm against the maximum the plug page writes.",
    "note": "the jacket of cable B against the largest jacket plug or boot A takes"},
   {"roles": ["rj45_plug", "plug_boot"], "attr": "max_cable_od_mm", "value_key": "v", "slot": "plug_max_od_mm",
    "with_roles": ["network_cable", "patch_cord"],

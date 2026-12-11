@@ -39,8 +39,21 @@
   "below": "Nu se potrivește: ocupă {v.u|fmt} U, iar în rack ai doar {v.free|fmt} U libere."
  },
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "eia310_unit",
- "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
- "evidence_quote": "The height of the mountable equipment is standardized as multiples of 1.75 inches (44.45 mm)"
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_unit",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "One rack unit or U is equivalent to 1.75 inches or 44.45 millimeters.",
+ "evidence_ids": [
+  "vertiv_unit",
+  "eia310_unit",
+  "vertiv_height",
+  "tl_pdu_1u"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "One rack unit or U is equivalent to 1.75 inches or 44.45 millimeters.",
+  "text": "a device needs as many free units as it takes (EIA-310 / IEC 60297, 1U = 44,45 mm)"
+ }
 }

@@ -28,8 +28,19 @@
   }
  ],
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "rack_floor_page",
- "evidence_url": "https://n04.example.test/",
- "evidence_quote": "Se montează pe patru picioare cu reglaj de nivel"
+ "evidence": "maker_quote",
+ "evidence_id": "rittal_floor",
+ "evidence_url": "https://www.rittal.com/com-en/products/PG20231215ITI101/PG20240402ITI203/PRO106268?variantId=5329111",
+ "evidence_quote": "to enable direct boltin to the floor",
+ "evidence_ids": [
+  "rittal_floor",
+  "tl_wall_mount"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.rittal.com/com-en/products/PG20231215ITI101/PG20240402ITI203/PRO106268?variantId=5329111",
+  "quote": "to enable direct boltin to the floor",
+  "text": "a floor cabinet (base frame, feet) is a different product from a wall cabinet (wall-mount holes) (identity)"
+ }
 }

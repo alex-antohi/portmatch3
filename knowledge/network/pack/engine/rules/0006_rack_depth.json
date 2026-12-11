@@ -46,8 +46,20 @@
   "below": "Nu se potrivește: echipamentul tău are {v.dd|fmt} mm adâncime, cel puțin cât rackul ({v.rd|fmt} mm exterior); pereții și ușa ocupă și ei loc."
  },
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "rack_depth_vendor",
- "evidence_url": "https://en.wikipedia.org/wiki/19-inch_rack",
- "evidence_quote": "Since the spacing between the front and rear mounting posts may differ between rack vendors"
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_depth",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+ "evidence_ids": [
+  "vertiv_depth",
+  "rack_depth_vendor",
+  "tl_wall_depth"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+  "text": "a rack shallower than the equipment does not take it (physical)"
+ }
 }

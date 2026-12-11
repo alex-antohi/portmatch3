@@ -28,8 +28,19 @@
   "missing_prod": "Nu știm: pagina nu scrie pentru ce adâncime de rack e făcut."
  },
  "verified": true,
- "evidence": "page_quote",
- "evidence_id": "compat_rack_depth_page",
- "evidence_url": "https://n04.example.test/",
- "evidence_quote": "Adâncime rack compatibil (mm)*: 900, 1000, 1100, 1200"
+ "evidence": "maker_quote",
+ "evidence_id": "rittal_rails",
+ "evidence_url": "https://www.rittal.com/com-en/products/PG20231215ZUB101/PG20240408ZUB109/PG20240409ZUB102/PRO14947?variantId=7063752",
+ "evidence_quote": "The slide rails are pulled out to the required length",
+ "evidence_ids": [
+  "rittal_rails",
+  "tl_wall_depth"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.rittal.com/com-en/products/PG20231215ZUB101/PG20240408ZUB109/PG20240409ZUB102/PRO14947?variantId=7063752",
+  "quote": "The slide rails are pulled out to the required length",
+  "text": "a rail or bracket made for listed rack depths: another depth blocks only with the page list (basis list)"
+ }
 }

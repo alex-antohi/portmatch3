@@ -31,10 +31,10 @@
   "missing_prod": "Nu știm: pagina nu scrie ce capete are cablul."
  },
  "verified": true,
- "evidence": "standard_quote",
- "evidence_id": "schuko_hybrid",
- "evidence_url": "https://en.wikipedia.org/wiki/Schuko",
- "evidence_quote": "It can therefore achieve an earth contact with both CEE 7/3 (Schuko) and CEE 7/5 sockets.",
+ "evidence": "maker_quote",
+ "evidence_id": "interpower_75",
+ "evidence_url": "https://www.interpower.com/ic/designers/designing-for-export/national-power-mains/france-belgium.html",
+ "evidence_quote": "CEE 7/5, which is not compatible with the CEE 7/4",
  "applies": {
   "any": [
    {
@@ -46,5 +46,17 @@
     "truthy": true
    }
   ]
+ },
+ "evidence_ids": [
+  "interpower_75",
+  "schuko_hybrid",
+  "rittal_strip"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.interpower.com/ic/designers/designing-for-export/national-power-mains/france-belgium.html",
+  "quote": "CEE 7/5, which is not compatible with the CEE 7/4",
+  "text": "the cord plug must fit the socket: CEE 7/4 only Schuko, CEE 7/7 Schuko and French (standard)"
  }
 }
