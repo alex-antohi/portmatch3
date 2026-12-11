@@ -623,3 +623,4 @@ Review agent, measured at HEAD 756bdc2 (fixes in cb85838 and 31b9815) in a `git 
 2. Read «compatibil cu fire de 23 până la 26 AWG» as an AWG range (the keystone page); do not read a conductor kind from a power-pair line («Cablul de alimentare: ... LITAT»).
 3. Say in the funnel method text that most «no fit port» products are outside the market (cameras, alarms, access control, gate automation).
 4. Minor: keep furniture, hubcaps, smart-home items (n13, n07) out of rack_accessory and an alarm-panel cabinet out of rack; decide whether the PDU buyers should see non-PDU parts.
+- Alex (2026-12-11): the brand word removed from knowledge/network in cb85838 stays in the git history (no rewrite, no force push). Current files are clean.
