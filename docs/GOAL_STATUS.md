@@ -5,7 +5,7 @@
 | craft | published (36 shops) | not reviewed | deep-research files to check |
 | network | published (9 shops) | not reviewed | deep-research files to check |
 | wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
-| carbulbs | pack + research done; 12 of 29 shops passed dry run; crawl running | not reviewed | ECE R37 text not reachable (maker sheets cite it); hid_kit_legal 1 source |
+| carbulbs | 12 shops built (6,288 products), round 2 and pre-review fixes in, published: 4 ports, 29.3% of 2,583 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: 10 LED bulbs with no CAN-bus word fit the CAN-bus buyer (the pack's own «nu știm» is dropped: canbus is not a main slot); about 330 of 516 car_part products are phone holders, USB/PC cables, engine mounts (real scope about 925, under 1,000); 3 of 12 shops sell no car bulb; «12V și 24V» read as 12 (false block) |
 | 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
 | aquarium | 13 shops built (6,269 products), round 2 in, published: 5 ports, 76.6% of 3,311 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a filter or pump with no rated volume read fits any tank (page max 60 l fits 400 l); role errors (pet food, dishwasher, terrarium lamp); rated_volume_upto 1 domain; terms «seen in» unknown |
 | irrigation | 12 shops built (5,457 products), round 2 in, published: 9 ports, 80.3% of 5,472 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits from role errors: threaded drip connectors as drip_line (thread not checked), D32-D50 compression adaptors as threaded_fitting (pipe not checked), a 1/2" hose set fits the 3/4" hose buyer; «Wi-Fi» read as FI on 34 controllers (59 false blocks); pump rows 88.6% from one shop; fits on thread size with the product gender unread |
@@ -310,3 +310,58 @@ Review agent, measured at HEAD e8448ad (a `git archive` copy of HEAD with its ow
 - The 85% risk is generic: market_gap must apply the same «no shop over 85% of a count» rule per port row as the pooled counts (drop the row or the shop's share), with a test.
 - powertools: 15 of 26 candidates passed the dry run (t04-t06, t08-t15, t17, t19-t21); full crawl running. A redirect to the www host of the same shop is accepted (origin set to www).
 - Bug: the --max-requests cap did not hold on one sitemap (150 cap, 729 requests): test first, then fix in portmatch/extract.
+
+## Review carbulbs (2026-12-11, round 1)
+Review agent, measured at HEAD 3604552 (includes 0fee087; a `git archive` copy of HEAD with its own store, build cache and public folder in scratch, because other agents had uncommitted irrigation and market edits). Data folder: shops/l*, public/carbulbs/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (false fits found; line 9 OPEN).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS (weak) | 18 shop.json with pack `carbulbs`; 12 with raw rows and a build (l01-l04, l07, l09, l12-l14, l16-l18). But 3 of the 12 sell no car bulb: l09 and l13 are general car-parts shops (0 bulb roles), l14 is a home-lighting shop (230 V fixtures, 0 bulb roles); l07 and l12 have 8 bulbs each. 9 shops add to the port rows. |
+| 2 | PASS (weak) | 6,288 built (6,289 raw rows); 11 shops with 200+ (l01 108). Top shop 23.6% of built. Only 1 shop has 200+ products with a bulb role (l02 268). |
+| 3 | PASS | Publishable; 4 ports (bulb_category, power_w, canbus, voltage_v), shops_counted 9 each, products_should_have 533-712; 4 non-null medians. A HEAD rebuild gives the same 4 files (only the stamps differ; the stamp says build_commit 3177530). |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index (public_index) schema-valid; the three data files publishable. feed_readiness not publishable (crawls under 100 product pages). |
+| 5 | PASS | 12 rules: standard 6, practice 4, physical 1, list 1. Block rules: bulb_category, bulb_voltage (standard), xenon_ballast (physical). Practice is capped to warn; category_title_other, hid_kit_legal, led_road_approval, offroad_only, model_part give only warn or unknown. No tolerance (bulb_power has none). |
+| 6 | PASS | 12/12 evidence_id and every evidence_ids entry in evidence/carbulbs.json (16 quotes, none unused); evidence_url and evidence_quote equal the file. |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,295 passed, 2 skipped (485 s). test_carbulbs_pack.py exists (35 tests); test_no_shop_data and the generic-engine tests pass. No test for an LED page with no CAN-bus word against a CAN-bus buyer. |
+| 8 | PASS | 12 built shops have category_map, key_map, ai_reads in shops/<id>/ai/. Every store job file has an answer (l02 2, l04 1, l16 1, l17 1 jobs: all answered); catmap, keymap (and l03 valuemap) answered. l14: no job file left (9 reads). |
+| 9 | OPEN | `measure.check l03 --no-save`: build hit, no held-out set, products 495, role known 39.6%, port fill 76.0%, «OPEN», exit 3. No carbulbs shop has a golden folder. |
+| 10 | FAIL | Funnel scope 1,256 (544 no fit port + 712 checkable): passes on paper. But about 330 of the 516 car_part products are not light parts: phone holders («Suport auto/telefon», 60+), USB, HDMI, network, PC power and trailer cables («Cablu ...», 100+), engine and gearbox mounts, a towel holder, a TV mount, bike items. The title rule `^(?:adaptor|suport|soclu|mufa|conector|cablu...)` has no light word. Without them the scope is about 925. Unknown-role share 80.0% (5,032 of 6,288). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 16 quotes, all fields; 1-13 words; every listed rule exists. Weak: osram_pw24w quote is one table word («PWY24W»); osram_24v is about LED retrofits, not filament bulbs. |
+| block rule: 2 domains, 1 standard or maker | PASS | ECE R37 / R99 text not read; every block rule still has 2 independent domains with a maker: bulb_category (hella.com, osram.com, wikipedia.org), bulb_voltage (hella.com, osram.com), xenon_ballast (hella.com, wikipedia.org). hid_kit_legal has 1 domain and only warns. |
+| URLs live + quote on page | PASS | 8 GETs (all evidence URLs), all 200, all 16 quotes found on the page text: HELLA basic principles (4), Wikipedia bulb list (2), OSRAM FAQ (5), OSRAM PSX table, OSRAM glass wedge (URL now redirects to another path, quote still there), Wikipedia HID lamp, Wikipedia Headlamp, OSRAM UK Night Breaker LED. |
+| decisions.md | PASS | 11 principles with standard, rule ids, basis, quotes; 7 v1 rows kept / changed / dropped with reasons; N1-N5; round 2 (R2-1 to R2-6); pre-review B-1 to B-9. B-9 («0 fits with no category») is true, but see the CAN-bus false fits below. |
+| terms.md | PASS | 62 rows, 52 in 2+ shops (10 marked «fewer than 2»). Own recount of 15 terms from raw text (title, categories, spec, facts, variants; diacritics folded): every row the file puts at 2+ is at 2+ (kit xenon 7, off-road 10, soclu 10, 55W/bec 5, 100W/set 6, 12V DC 8, 9-16V 6, decodor 6, plafonieră 8, H10W 2). The file counts lower for value terms (it counts built values, not text). 4 rows marked under 2 are in 2 shops by text: H16, R5W, 60/55W, «fără CAN-bus» (4). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 8 (each with 2-3 host_sources), known_gaps 8, open_questions 7; rounds 0, pair_slots 0 rows. |
+| tolerances | PASS | No tolerance field; the v1 assumed tolerances are dropped. |
+
+### Risks
+- **False fits (most important).** Read all 86 fit verdicts (86 products). 10 are false fits by the pack's own rule: an LED bulb with no CAN-bus word on the page fits the W5W and PY21W buyers whose car checks its bulbs (l01 3, l02 3, l03 2, l04 2). `led_canbus` writes «Nu știm: pagina nu scrie dacă becul LED e CAN-bus», but the slot `canbus` is not in main_slots, so engine.js marks the part optional and drops it: the verdict is «Se potrivește» with no CAN-bus word. decisions B6 and N3 say «unknown». Same pattern as the irrigation gender case (lead: unknown, never fit).
+- Doubtful fits (colour, no rule): 6 W5W bulbs for the position-light buyer are amber, red, blue or multicolour («portocaliu», «Rosu», «Dual color (rosu si alb)», «Multicolor»); ECE W5W is white. LED W5W, P21/5W and PY21W bulbs fit with no road-approval warning (led_road_approval covers only headlamp and D categories; the OSRAM source is about headlamps).
+- Power unread: 20 fit verdicts have no power on the product while the buyer gave one (practice, warn only; e.g. «H4 12V 60W / 55W» with power not read).
+- The other 70 fits are right: category, voltage and power on the page match the buyer (H7, H4, H7 24 V, D2S, D3S, W5W, PY21W, P21/5W).
+- **Wrong values (false blocks).** «Instalare posibilă în mașini cu instalație de 12V și 24V (camioane)» on an LED H7 (l07) is read as 12: false block for the 24 V truck H7 buyer. A W5W with title «12v» and spec «Volti: 12-24V» reads 12. Only 2 of 399 «12» values; 128 «both» and 11 «24» values checked: all have a range or 24 V on the page.
+- 2 HID retrofit bulbs with their own ballasts («Becuri xenon H11 ... cu 2 balastri», «Bec xenon H7 35W - 55W») are xenon_bulb, so the halogen buyer gets «needs a xenon headlamp» (block) instead of the hid_kit warning. 2 xenon cables are hid_kit.
+- Sample of 20 checkable products (random, seed 20261211): roles 19 of 20 right (1 doubtful: an Angel Eyes marker set for one car model as led_car_bulb). Every value in the sample is on the page (category, voltage, power, CAN-bus, off-road); 9 ai_read values carry a quote and the code check `quoted`. Pages that list several categories give «nu știm» (conflict), as decided (N4).
+- Blocks: 3,291; reasons are category (2,900+), voltage 12 vs 24 (216), xenon in a halogen headlamp (59). None from a missing value.
+- Shop name or domain in git or public files: none (219 domains of all shops/*/shop.json and 12 carbulbs name stems vs every git ls-files file and public/carbulbs).
+- Port row under 3 shops / median under 5 / min or max: none (min/max only as method thresholds). Pooled count over 85% from one shop: none; top shop share per port row 34-38% of should-have, 33-37% of present values, 36-50% of missing. One shop over 50% of products: no (23.6% built, 37.2% of role-known).
+- Thin market: most port rows rest on 4 shops (l02, l03, l16, l17 give 79% of bulb products).
+- Robots recorded in all 18 crawl.json; no POST in portmatch/; AI reads all `claude-desktop-agent`; no paid API call.
+- Status row before this review quoted 36.0% of 3,167 pairs; the published files (equal to HEAD) say 29.3% of 2,583.
+
+### Fixes needed (most important first)
+1. Stop the CAN-bus false fits: an LED bulb with no CAN-bus value for a buyer whose car checks its bulbs must give unknown, not fit (put `canbus` in main_slots for led_car_bulb, or apply the irrigation lead decision generically). Test: «Becuri LED T10 W5W 5 SMD 12V» against the W5W CAN-bus buyer gives unknown.
+2. car_part role: require a light word (bec, LED, xenon, far, balast, H-/D-code, CAN-bus) next to «suport», «cablu», «adaptor», «mufă», «conector»; keep phone holders, USB/HDMI/network/PC cables, engine mounts and trailer cables out. Recount line 10 after (now about 925 real).
+3. Read «12V și 24V» (and «12V / 24V» in prose) as both; when the title says 12 V and a spec says a 12-24 V range, take the range or unknown. Test with the two pages above.
+4. Decide colour (an amber, red or blue W5W for a white position light) and LED approval for signal categories: a warn rule with a source, or state it in the method text.
+5. HID retrofit bulbs with ballasts as hid_kit (warn), not xenon_bulb; xenon cables as car_part.
+6. Say in the method text that 3 of 12 shops add no bulb; then make one carbulbs held-out set so line 9 can pass. Minor: mark H16, R5W, 60/55W and «fără CAN-bus» as seen in 2 shops.
+
+### Lead decision after the carbulbs review (2026-12-11)
+- Generic engine rule (0 false allows): when any rule writes an explicit «nu știm» part for a pair, the verdict can never be «Se potrivește»; at best it is unknown. Today a part in a slot that is not a main slot is dropped, so a pack's own unknown turns into a fit (carbulbs led_canbus: 10 false fits; irrigation thread gender: same pattern). A rule that should not hold back a fit must write no part, not an unknown. Next free work slot: an engine agent makes this change with a test, then re-measures every published market (fit counts before/after) and fixes any pack whose wanted fits drop.
+- Then a carbulbs fix agent: review fixes 2-6.
