@@ -74,7 +74,7 @@ def test_port_with_two_counted_shops_is_not_listed(tmp_path):
 
 
 def test_min_and_max_are_never_published(tmp_path):
-    for sid, (w, m) in zip('abcde', [(5, 5), (8, 2), (1, 3), (6, 4), (9, 1)]):
+    for sid, (w, m) in zip('abcde', [(5, 5), (8, 2), (2, 3), (6, 4), (9, 1)]):
         _shop(tmp_path, sid, _beads(w, m))
     out = _run(tmp_path)
     p = _port(out, 'hole_mm')
@@ -184,7 +184,7 @@ def test_missing_build_is_a_loud_error(tmp_path):
 
 def test_median_only_with_five_counted_shops(tmp_path):
     """with fewer than 5 counted shops the median is the exact value of a single shop, so it is null"""
-    for sid, (w, m) in zip('abcde', [(5, 5), (8, 2), (1, 3), (6, 4), (9, 1)]):
+    for sid, (w, m) in zip('abcde', [(5, 5), (8, 2), (2, 3), (6, 4), (9, 1)]):
         _shop(tmp_path, sid, _beads(w, m))
     out = _run(tmp_path)
     p = _port(out, 'hole_mm')
@@ -193,6 +193,24 @@ def test_median_only_with_five_counted_shops(tmp_path):
     jsonschema.validate(out, SCHEMA)
     q = _port(_run(tmp_path, ids=['a', 'b', 'c', 'd']), 'hole_mm')
     assert q['shops_counted'] == 4 and q['missing_pct_median'] is None
+
+
+def test_median_counts_only_shops_with_five_products(tmp_path):
+    """a shop with 1-2 products for a port would weigh as much as a big shop in the median: it counts in the pooled share only"""
+    for sid, (w, m) in zip('abcde', [(5, 5), (8, 2), (2, 3), (6, 4), (9, 1)]):
+        _shop(tmp_path, sid, _beads(w, m))
+    _shop(tmp_path, 'f', _beads(0, 1))       # 1 product, 100 % missing
+    _shop(tmp_path, 'g', _beads(0, 4))       # 4 products, 100 % missing
+    out = _run(tmp_path)
+    p = _port(out, 'hole_mm')
+    assert gap.MIN_PRODUCTS_FOR_MEDIAN == 5
+    assert p['shops_counted'] == 7 and p['products_should_have'] == 50 and p['products_missing'] == 20
+    assert p['missing_pct_pooled'] == round(100 * 20 / 50, 1)
+    assert p['missing_pct_median'] == 40.0           # a..e only; with f and g it would be 50.0
+    assert any('%d or more products' % gap.MIN_PRODUCTS_FOR_MEDIAN in n for n in out['method']['notes'])
+    jsonschema.validate(out, SCHEMA)
+    q = _port(_run(tmp_path, ids=['a', 'b', 'c', 'd', 'f', 'g']), 'hole_mm')
+    assert q['shops_counted'] == 6 and q['missing_pct_median'] is None   # only 4 shops with 5+ products
 
 
 def test_romanian_definitions(tmp_path):

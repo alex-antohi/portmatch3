@@ -139,6 +139,8 @@ class Flow:
                 data = json.loads(f.read_text(encoding='utf-8'))
             except (OSError, ValueError):
                 return 1, 'no result file %s (the command printed: %s)' % (f, out.strip()[-120:]), None
+        if f.exists():
+            f.unlink()   # read once: a file left behind would later show answered jobs as open
         return code, out, data
 
     def _stop(self, kind, waiting_for, resume):

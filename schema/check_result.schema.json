@@ -8,7 +8,7 @@
   "format": {"const": 1},
   "shop": {"type": "string", "minLength": 1},
   "at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
-  "status": {"enum": ["pass", "fail"], "description": "fail = at least one false allow"},
+  "status": {"enum": ["pass", "fail", "open"], "description": "fail = at least one false allow; open = no held-out set (the gate did not run)"},
   "build": {"enum": ["hit", "miss", "cold"], "description": "how the build came from the build cache"},
   "seconds": {"type": "number", "minimum": 0},
   "first_run": {"type": "boolean", "description": "true = no earlier numbers, so no moves"},

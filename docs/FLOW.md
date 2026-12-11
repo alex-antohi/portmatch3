@@ -9,7 +9,7 @@ State: `store/flow/<shop>.json` (not in git, schema `schema/state_enrich.schema.
 (command, exit code, short result, time), open stops. Scores are NOT copied: the gate reads the held-out result and `data_site.json`.
 Every command the flow runs is in ONE table, `COMMANDS` in `portmatch/flow/enrich.py`.
 Every module CLI prints a SHORT summary (at most ~10 lines, the summary last) and writes its details to a file. The flow reads those files, never stdout:
-`<build>/flow_ai_ask.json`, `flow_ai_pending.json`, `flow_ai_collect.json` (`ai.ai --out`; each is deleted before its run, so a stale file never counts; a missing file after exit 0 = `step_failed`)
+`<build>/flow_ai_ask.json`, `flow_ai_pending.json`, `flow_ai_collect.json` (`ai.ai --out`; each is deleted before its run and after the flow reads it, so a stale file never counts or stays behind; a missing file after exit 0 = `step_failed`)
 and `<build>/flow_result.json` (`measure.golden --out`). The flow keeps only the LAST output line of a command as `result` in the state history.
 
 | State (next step) | Runs | Goes on when | STOP (kind) and what waits | Resume |

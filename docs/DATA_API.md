@@ -54,7 +54,7 @@ Update cadence: run it after each build of any shop of the market. The site read
 | `products_should_have` | integer | Products of the counted shops whose role carries the port. |
 | `products_missing` | integer | Of those, the products with no value for the port. |
 | `missing_pct_pooled` | number | `products_missing / products_should_have`, in percent. |
-| `missing_pct_median` | number or null | The same share per shop (each shop counts once), then the median. **Null when fewer than `method.min_shops_for_spread` (5) shops are counted.** Min and max are not published (schema version 2): they would be the values of single shops. |
+| `missing_pct_median` | number or null | The same share per shop (each shop counts once), then the median. Only counted shops with 5 or more products that should have the port enter the median (`MIN_PRODUCTS_FOR_MEDIAN` in `portmatch/market/gap.py`, also in `method.notes`); the pooled share counts every counted shop. **Null when fewer than `method.min_shops_for_spread` (5) such shops are left.** Min and max are not published (schema version 2): they would be the values of single shops. |
 
 ### `method`
 

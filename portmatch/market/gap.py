@@ -29,6 +29,7 @@ OTHERS_WRITE_PCT = 20         # port P counts for shop S only if one OTHER shop 
 MIN_SHOPS_PER_PORT = 3        # a port with fewer counted shops would show the exact values of single shops: it is left out
 MIN_PRODUCTS_PER_ROW = 100    # a port row with fewer products that should have it is noise: it is left out
 MIN_SHOPS_FOR_SPREAD = 5      # the median with fewer counted shops is the exact value of a single shop: null. Min and max are never published (null).
+MIN_PRODUCTS_FOR_MEDIAN = 5   # a counted shop enters the per-shop median only with this many products that should have the port (pooled: all)
 HAS_VALUE = ('page', 'ai_read', 'inferred', 'owner')
 SOURCE_FILE = 'data/products.json'
 
@@ -163,7 +164,8 @@ def market_gap(market, shops=None, build_root=None, shops_root=None):
               'data_source': 'product records of each shop after the build and the export (%s); the review queue is not used' % SOURCE_FILE,
               'build_commit': _git_short(), 'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               'notes': ['Percentages are shares of products that should have the port; each shop counts once in the median.',
-                        'The median is given only when %d or more shops are counted for the port; with fewer it would be the value of a single shop (null). Min and max are not published.' % MIN_SHOPS_FOR_SPREAD,
+                        'A shop enters the median of a port only with %d or more products that should have the port; the pooled share counts every counted shop.' % MIN_PRODUCTS_FOR_MEDIAN,
+                        'The median is given only when %d or more such shops are counted for the port; with fewer it would be the value of a single shop (null). Min and max are not published.' % MIN_SHOPS_FOR_SPREAD,
                         'A port is listed only when %d or more shops are counted and %d or more products should have it.' % (MIN_SHOPS_PER_PORT, MIN_PRODUCTS_PER_ROW),
                         'A shop counts for a port only when at least one other shop states the port on %d%% or more of its products that should have it.' % OTHERS_WRITE_PCT,
                         'Aggregate only: no shop, domain, product or price is named.']}
@@ -188,8 +190,8 @@ def market_gap(market, shops=None, build_root=None, shops_root=None):
         if n < MIN_PRODUCTS_PER_ROW:
             continue
         miss = sum(counts[s][pid][1] for s in counted)
-        sh = [100.0 * share[s] for s in counted]
-        spread = len(counted) >= MIN_SHOPS_FOR_SPREAD
+        sh = [100.0 * share[s] for s in counted if counts[s][pid][0] >= MIN_PRODUCTS_FOR_MEDIAN]
+        spread = len(sh) >= MIN_SHOPS_FOR_SPREAD
         rows.append({'id': pid, 'label_ro': p['label_ro'], 'label_product_ro': p['label_product_ro'],
                      'roles': [{'id': r, 'label_ro': role_label(pack, r)} for r in p['roles']],
                      'shops_counted': len(counted), 'products_should_have': n, 'products_missing': miss,

@@ -288,3 +288,12 @@ def test_roles_gate_counts_every_catalogue_role(env):
     (env / 'build' / 's1' / 'data_site.json').write_text(json.dumps({'P': P}), encoding='utf-8')
     st = enrich.Flow('s1', fake).next()
     assert st['metrics']['roles_pct'] == 75.0
+
+
+def test_ai_result_files_do_not_stay_behind(env):
+    """the flow reads each flow_ai_<step>.json once; a file left behind would later list answered jobs as open (stale)"""
+    fake = Fake()
+    fake.pending = [{'site': 's1', 'task': 'category_map', 'folder': 'x', 'open': 3, 'of': 3, 'answered': False}]
+    st = enrich.Flow('s1', fake).next()
+    assert st['stops'][0]['kind'] == 'ai_answers'
+    assert not list((env / 'build' / 's1').glob('flow_ai_*.json'))

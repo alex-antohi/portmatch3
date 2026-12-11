@@ -54,3 +54,24 @@ def test_check_runs_on_an_invented_shop_and_saves_numbers(tmp_path, monkeypatch,
     assert check.main(['craft1']) == 0
     saved = json.loads((tmp_path / 'check' / 'craft1.json').read_text(encoding='utf-8'))
     assert not saved['first_run'] and saved['moves'] == []
+
+
+def test_no_held_out_set_is_open_not_pass(tmp_path, monkeypatch, capsys):
+    """with no held-out set the gate did not run: the check says OPEN (exit 3), never PASS"""
+    b = stub_build(tmp_path, ['bead'], [{'a': {'value': 1, 'source': 'page'}}], 0)
+    monkeypatch.setattr(check.cache, 'cached_build_info', lambda shop, cold=False: (b, 'hit'))
+    monkeypatch.setattr(check, 'check_path', lambda shop: tmp_path / 'check' / ('%s.json' % shop))
+    assert check.main(['nogold']) == check.EXIT_OPEN == 3
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out[-1].startswith('OPEN') and not any(ln.startswith('PASS') for ln in out)
+    saved = json.loads((tmp_path / 'check' / 'nogold.json').read_text(encoding='utf-8'))
+    assert saved['status'] == 'open'
+    jsonschema.validate(saved, json.loads((paths.SCHEMA / 'check_result.schema.json').read_text(encoding='utf-8')))
+
+
+def test_false_allow_fails_with_exit_one(tmp_path, monkeypatch, capsys):
+    rows = [{'id': 'h1', 'result': 'false allow'}]
+    b = stub_build(tmp_path, [], [], 0, {'cases': 1, 'correct': 0, 'false_allows': 1, 'rows': rows})
+    monkeypatch.setattr(check.cache, 'cached_build_info', lambda shop, cold=False: (b, 'hit'))
+    assert check.main(['bad', '--no-save']) == 1
+    assert capsys.readouterr().out.strip().splitlines()[-1].startswith('FAIL')

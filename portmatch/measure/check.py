@@ -4,7 +4,8 @@
   python -m portmatch.measure.check <shop> [--cold] [--no-save]
 
 1  the build of the shop from the build cache (a hit when nothing changed; a miss builds it),
-2  the held-out gate on the golden results of that build: a false allow FAILS (exit 1); lost cases (a case that is not right) are printed,
+2  the held-out gate on the golden results of that build: a false allow FAILS (exit 1); lost cases (a case that is not right) are printed;
+   a shop with no held-out set is OPEN (exit 3), never PASS: the gate did not run,
 3  the aggregate check: products, role-known %, port fill % and review queue size against the numbers saved by the last run
    (store/check/<shop>.json, schema/check_result.schema.json). A move over 1 percentage point (percent values), or over 1 % (counts), is
    printed. A move never fails the check. The numbers of this run replace the saved ones (unless --no-save).
@@ -20,6 +21,7 @@ from portmatch.build import cache
 
 MOVE_PP = 1.0          # percentage points (role-known %, port fill %); for counts: percent of the old value
 MAX_LOST_SHOWN = 4
+EXIT_OPEN = 3          # exit code when the shop has no held-out set (0 = pass, 1 = false allow)
 PCT_KEYS = (('roles_known_pct', 'role known'), ('port_fill_pct', 'port fill'))
 COUNT_KEYS = (('products', 'products'), ('review_queue_open', 'review queue'))
 
@@ -89,7 +91,7 @@ def check(shop, cold=False, save=True):
     old = (_load(check_path(shop)) or {}).get('numbers') or {}
     mv = moves(old, numbers)
     fa = sum(r['false_allows'] for r in g.values())
-    res = {'shop': shop, 'status': 'fail' if fa else 'pass', 'build': how, 'seconds': round(time.time() - t, 1), 'numbers': numbers, 'gate': g,
+    res = {'shop': shop, 'status': 'fail' if fa else ('pass' if g else 'open'), 'build': how, 'seconds': round(time.time() - t, 1), 'numbers': numbers, 'gate': g,
            'moves': [{'what': a, 'old': o, 'new': n, 'change': round(c, 1), 'unit': u} for a, o, n, c, u in mv], 'false_allows': fa}
     if save:
         p = check_path(shop)
@@ -114,7 +116,12 @@ def lines(res):
         L.append('moved: %s %s -> %s (%+.1f %s)' % (m['what'], m['old'], m['new'], m['change'], m['unit']))
     if not res['moves']:
         L.append('no number moved over %g pp' % MOVE_PP)
-    L.append('FAIL: %d false allows' % res['false_allows'] if res['false_allows'] else 'PASS: 0 false allows')
+    if res['false_allows']:
+        L.append('FAIL: %d false allows' % res['false_allows'])
+    elif not g:
+        L.append('OPEN: no held-out set, the gate did not run')
+    else:
+        L.append('PASS: 0 false allows')
     return L[:10]
 
 
@@ -126,7 +133,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     res = check(a.shop, cold=a.cold, save=not a.no_save)
     print('\n'.join(lines(res)))
-    return 1 if res['false_allows'] else 0
+    return 1 if res['false_allows'] else (EXIT_OPEN if res['status'] == 'open' else 0)
 
 
 if __name__ == '__main__':
