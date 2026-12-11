@@ -36,7 +36,8 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 1. Try on real shops: feed discovery on the 10 shops, `crawl --sample 50` on 2 shops.
    Done 2026-12-07: feed discovery (probe only, nothing saved): feeds on 17m (Google XML), n02 and n06 (Woo API). Free audit of a NEW shop: see «Free audit of a new shop» below. Not yet tried live.
 2. Alex shows the 17m owner report to one real owner.
-3. Night crawl of new shops with `crawl_many` (Alex's yes).
+3. Crawl of new shops with `crawl_many`. No yes needed (Alex, 2026-12-11): a dry run first (`crawl <id> --sample 20 --full-under 0 --max-requests 150`); a shop that passes it is crawled, a shop that fails or blocks stays out.
+   Done 2026-12-10/11: 35 new shops (25m-61m, n07, n11, n13, n16, n17), 18,112 fact rows, AI answers in `shops/<id>/ai/`, all built (end: «no held-out set»).
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
 5. Feed scan of many shops: `python -m portmatch.extract.feed_scan <list.csv>` (lists and results in the data folder, `scan/`). First run 2026-12-10, 50 shops: 12 public catalogues (4 Shopify, 8 Woo), 0 public merchant XML feeds, 18 stops (10 robots.txt forbid AI agents). Public Shopify/Woo catalogues hide GTIN (and Woo hides brand): counted as `not_exposed`, never as missing. Second run, 61 shops of the v1 markets (wheels, coffee, bike, 3dprint, irrigation, printer ink, phones, power tools): 8 public catalogues, 34 none, 19 stops. Only craft and network have a v3 pack; v1 packs live in `../portmatch/levers/pachete/` (most worked: `auto`, wheel fixing).
 6. Website session: point `site/` at the data folder's `public/` (`site/server/market-data.mjs` reads `store/public`).
