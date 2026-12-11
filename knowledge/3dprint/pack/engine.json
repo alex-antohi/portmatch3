@@ -27,7 +27,8 @@
    "nextruder": "Nextruder (Prusa MK4 / XL / CORE One)",
    "revo": "E3D Revo",
    "bambu": "Bambu Lab",
-   "ultimaker_core": "UltiMaker (print core)"
+   "ultimaker_core": "UltiMaker (print core)",
+   "creality_k2_plus": "Creality K2 Plus (duză Unicorn quick-swap)"
   },
   "enclosed": {
    "yes": "da, cu incintă",
@@ -216,10 +217,11 @@
     "nextruder",
     "revo",
     "bambu",
-    "ultimaker_core"
+    "ultimaker_core",
+    "creality_k2_plus"
    ],
    "labels": "nozzle_family",
-   "note": "v1 rule thr (thread_family, basis standard): a warning until a second, independent maker source (E3D, Bambu Lab) is read; see open_questions",
+   "note": "v1 rule thr (thread_family, basis standard): a warning until a second, independent maker source (E3D, Bambu Lab) is read; see open_questions; round 2: creality_k2_plus from the Creality store page (one more maker domain, still practice = warn); MK10, MK7, Flashforge Creator 3 and UltiMaker 2+ have no family yet (known_gaps)",
    "msgs": {
     "fits": "Se potrivește: duza este din familia {prod_lab}, ca a imprimantei tale.",
     "block": "Atenție: duza este din familia {prod_lab}, iar imprimanta ta folosește {host_lab}; familiile au prindere sau lungime diferite (uneori un adaptor face puntea).",
@@ -229,7 +231,8 @@
    "evidence_id": "prusa_v6_fit",
    "evidence_ids": [
     "prusa_v6_fit",
-    "prusa_nextruder_adapter"
+    "prusa_nextruder_adapter",
+    "creality_k2_unicorn"
    ],
    "evidence_url": "https://help.prusa3d.com/article/e3d-v6-nozzles_920168",
    "evidence_quote": "V6 nozzles fit into the MK3, MK3S, MK3S+"
@@ -348,7 +351,8 @@
      "ASA",
      "PC",
      "PA",
-     "PEEK"
+     "PEEK",
+     "PC-ABS"
     ]
    },
    "known": {
@@ -361,7 +365,7 @@
     "p": "h.enclosed",
     "eq": "yes"
    },
-   "note": "v1 rule encl (practice): a warning, never a block",
+   "note": "v1 rule encl (practice): a warning, never a block; round 2 (2026-12-11): PC-ABS added (a blend of two materials of the set); PCTG, PET, PPS, PPA, PPSU, PEI and the rest are not in the set (no maker source read): see open_questions",
    "msgs": {
     "met": "Se potrivește: imprimanta ta are incintă, potrivită pentru {sp.material}.",
     "unmet": "Atenție: {sp.material} se deformează sau crapă ușor fără incintă (carcasă închisă), iar imprimanta ta nu are incintă; poți încerca, dar riști crăpături."

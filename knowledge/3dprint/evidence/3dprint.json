@@ -186,6 +186,16 @@
    ],
    "read": "2026-12-11",
    "note": "Prusa knowledge base «Textured steel sheet», «Supported printers»: build plates, nozzles and parts are made for the printer models a maker lists; the page list decides."
+  },
+  {
+   "id": "creality_k2_unicorn",
+   "url": "https://store.creality.com/products/unicorn-k2-plus-quick-swap-nozzle-kit",
+   "quote": "Quick-Swap Nozzle Kit (Compatible with K2/K2 Plus/Creality Hi",
+   "rules": [
+    "nozzle_family"
+   ],
+   "read": "2026-12-11",
+   "note": "Creality (printer maker) official store, product title of the «Unicorn» quick-swap nozzle kit. The same store sells another «Unicorn» quick-swap kit for K1C / Ender-3 V3: the name «Unicorn» or «quick-swap» alone is no family. A search snippet of the Creality wiki (the page renders with script; not readable here) says the K2 Plus nozzle is only for the K2 Plus; so the family holds only the K2 Plus tokens (K2 Plus, K2P), never K2 or Hi alone."
   }
  ]
 }

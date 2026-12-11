@@ -28,20 +28,31 @@ build counts each term in 2 or more shops.
 | 2,85 mm | filament_dia_mm | mm | 2.85mm, 3.00 mm, «3 mm» | unknown |
 | diametru filament | filament_dia_mm | mm | diametru, diametrul filamentului | unknown |
 | PLA | material | - | PLA+, PLA Basic, PLA Matte, PLA Silk | unknown |
-| PETG | material | - | PET-G, PET | unknown |
+| PETG | material | - | PET-G, PETG-CF (never «PET» alone: PET is its own material) | unknown |
+| PET | material | - | PET CF, PET-CF (round 2: not PETG) | unknown |
+| PCTG | material | - | PCTG | unknown |
 | ABS | material | - | ABS+, ABS-X | unknown |
 | ASA | material | - | ASA-CF | unknown |
 | PC | material | - | policarbonat, polycarbonate, PC Blend | unknown |
 | nylon | material PA | - | PA, PA6, PA12, PAHT, poliamidă | unknown |
-| TPU | material | - | flexibil, TPE, TPU 95A | unknown |
+| TPU | material | - | TPU 95A, TPU flexibil (TPU wins over «flexibil») | unknown |
+| TPE | material | - | TPE (round 2: no longer read as TPU) | unknown |
+| flexibil | material flexible | - | Flex 98A, Flexible 95A, filament flexibil (TPU or TPE not said) | unknown |
+| PC-ABS | material | - | PC ABS, PC/ABS (never PC or ABS alone) | unknown |
+| PEI | material | - | ULTEM, PEI 1010, PEI 9085 (a plate «placă PEI» is not a material) | unknown |
+| PPA, PPS, PPSU | material | - | PPA-CF, PPA-GF, PPS-CF | unknown |
+| PVB, LDPE, PCL | material | - | PVB, LDPE, PCL | unknown |
 | PVA | material | - | BVOH, suport solubil | unknown |
 | fibră de carbon | abrasive | - | CF, carbon fiber, PLA-CF, PETG-CF | unknown |
 | fibră de sticlă | abrasive | - | GF, glass fiber, PA-GF | unknown |
 | glow | abrasive | - | fosforescent, glow in the dark | unknown |
-| abraziv | abrasive | - | filament abraziv | unknown |
-| oțel călit | hardened_required / nozzle_material | - | oțel întărit, hardened steel | unknown |
+| abraziv | abrasive | - | filament abraziv, particule abrazive | unknown |
+| nu este abraziv | abrasive no | - | neabraziv, «Abraziv: Nu», non-abrasive | unknown |
+| oțel călit | hardened_required / nozzle_material | - | oțel întărit, duză întărită, oțel durificat, rezistentă la uzură, hardened steel | unknown |
+| obligatoriu | hardened_required yes (with a nozzle word) | - | necesită, are nevoie de, esențial, trebuie, «(obligatoriu)» | unknown |
+| nu necesită | hardened_required no | - | nu are nevoie de, does not require | unknown |
 | alamă | nozzle_material | - | brass | unknown |
-| temperatura duzei | print_temp_c | °C | temperatura de printare, temperatura de imprimare, temperatura de extrudare | unknown |
+| temperatura duzei | print_temp_c | °C | temperatura de printare, temperatura de imprimare, temperatura de extrudare, se imprimă între X și Y; signs °C, ° C, ⁰C, ℃ | unknown |
 | temperatura patului | bed_temp_c | °C | temperatura pat, temperatura mesei, bed temperature | unknown |
 | duză | role print_nozzle | - | duze, nozzle, vârf | unknown |
 | diametru duză | nozzle_mm | mm | 0.4mm, 0,4 mm, orificiu | unknown |
@@ -50,7 +61,9 @@ build counts each term in 2 or more shops.
 | Volcano | nozzle_family | - | duză Volcano | unknown |
 | Nextruder | nozzle_family | - | duză Nextruder, MK4 | unknown |
 | Revo | nozzle_family | - | E3D Revo, Revo Six | unknown |
-| print core | nozzle_family ultimaker_core | - | AA 0.4, BB 0.4, CC 0.6 | unknown |
+| print core | nozzle_family ultimaker_core | - | AA 0.4, BB 0.4, CC 0.6 («Ultimaker» alone is no family) | unknown |
+| K2 Plus | nozzle_family creality_k2_plus | - | K2P, Unicorn K2 Plus quick-swap (not K2, K2 Pro, Hi, K1C) | unknown |
+| MK10, MK7 | none (known_gaps) | - | filet M7 (MK10) | unknown |
 | hotend | role hotend | - | hot end, cap de printare | unknown |
 | placă PEI | role build_plate | - | placă de printare, foaie PEI, pat de printare, build plate | unknown |
 | texturată | role build_plate | - | textured PEI, satin, smooth | unknown |
@@ -63,7 +76,10 @@ build counts each term in 2 or more shops.
 | incintă | role printer_enclosure / enclosed | - | carcasă, enclosure, cameră închisă | unknown |
 | uscător filament | role filament_dryer | - | dryer, dry box, cutie uscare | unknown |
 | rășină | role print_resin | - | rășină UV, resin, rășină standard | unknown |
-| 405 nm | resin_nm | nm | 405nm, lungime de undă | unknown |
+| 405 nm | resin_nm | nm | 405nm, lungime de undă, 395-405 nm | unknown |
+| 385-405 nm | resin_nm both | nm | 355-405, 365-410, 385-420, «385 și 405 nm» | unknown |
 | imprimantă 3D | role printer_3d | - | imprimantă FDM, printer 3D | unknown |
 | MSLA | print_tech resin | - | LCD, SLA, DLP | unknown |
 | FDM | print_tech fdm | - | FFF | unknown |
+| stilou 3D | role pen_3d (out of scope) | - | pix 3D, creion 3D, 3D pen | unknown |
+| scaner 3D | role scanner_3d (out of scope) | - | scanner 3D, 3D scanner | unknown |

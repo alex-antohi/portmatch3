@@ -7,11 +7,11 @@
   "c"
  ],
  "cues": [
-  "\\b(?:pla|petg|abs|asa|tpu|pa\\d*|pc|pva|hips|peek|nylon)\\b",
-  "\\b(?:cf|gf)\\d*\\b|\\bfibr\\w*\\s+(?:de\\s+)?(?:carbon|sticla)\\b|\\babraziv\\w*|\\bglow\\b",
-  "\\botel\\s+(?:calit|intarit)\\w*|\\bhardened\\b|\\balama\\b|\\bbrass\\b",
+  "\\b(?:pla|petg|pet|pctg|abs|asa|tpu|tpe|pa\\d*|ppa|pps|ppsu|pc|pc-abs|pva|pvb|hips|peek|pei|ultem|ldpe|pcl|nylon)\\b|\\bflex\\s?\\d{2}\\s?a\\b",
+  "\\b(?:cf|gf)\\d*\\b|\\bfibr\\w*\\s+(?:de\\s+)?(?:carbon|sticla)\\b|\\babraziv\\w*|\\bglow\\b|\\bneabraziv\\w*",
+  "\\botel\\s+(?:calit|intarit)\\w*|\\bhardened\\b|\\balama\\b|\\bbrass\\b|\\bdurificat\\w*|\\brezistent\\w*\\s+la\\s+uzur\\w*",
   "\\bincint\\w*|\\benclosure\\b|\\bcamer\\w*\\s+incalzit\\w*",
-  "\\b(?:v6|mk8|volcano|nextruder|revo)\\b",
+  "\\b(?:v6|mk8|volcano|nextruder|revo|k2\\s?(?:plus|p))\\b",
   "\\b(?:fdm|fff|msla|sla|lcd)\\b"
  ],
  "context": [],
@@ -28,5 +28,5 @@
   "insa",
   "care"
  ],
- "note": "written 2026-12-11 with the 3dprint pack: the materials, fibres, nozzle materials and families, enclosure and technology words the build reads in a description"
+ "note": "written 2026-12-11 with the 3dprint pack: the materials, fibres, nozzle materials and families, enclosure and technology words the build reads in a description; round 2 (2026-12-11): the new materials, «neabraziv», wear-resistant nozzle words and the Creality K2 Plus family"
 }

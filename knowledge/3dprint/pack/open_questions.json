@@ -28,5 +28,20 @@
   "rule": "abrasive (attr)",
   "text": "«glow» (phosphorescent) filament counted as abrasive",
   "why": "v1 counted it; Prusa says a glow filament wears brass; the rule only warns"
+ },
+ {
+  "rule": "enclosure_material",
+  "text": "the round 2 materials (PCTG, PET, PPS, PPA, PPSU, PEI, PVB, LDPE, PCL, TPE): which need an enclosure?",
+  "why": "not in the set (no maker page read); their pages give no warning now, as before round 2 when they had no value. PPA is a polyamide (PA family) and PEI / PPSU / PPS are high-temperature plastics: likely candidates; add only with a maker source"
+ },
+ {
+  "rule": "material (attr)",
+  "text": "a fibre filament (PET-CF, PPA-GF): material = the base polymer, the fibre goes to `abrasive`",
+  "why": "the same as PLA-CF -> PLA since round 1; a separate value «PET-CF» would split one plastic in two for the enclosure set. Decide with Alex if a fibre grade must be its own material"
+ },
+ {
+  "rule": "resin_wavelength",
+  "text": "a page range (395-405 nm, 385-420 nm) read as the wavelengths it holds (decisions R2)",
+  "why": "a range that holds 385 and 405 fits both printers; one that holds only 405 fits a 405 printer and warns a 385 one. A range above 420 nm or below 355 nm is not read"
  }
 ]

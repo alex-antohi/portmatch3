@@ -24,7 +24,7 @@ BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'prem
 V1_RULES = ['tech', 'model', 'thr', 'fil', 'excl_page', 'nozd_excl', 'kit_model', 'nozmat', 'nozd', 'encl', 'mstd_nozzle', 'req_nozzle',
             'req_bed', 'req_chamber', 'encl_parts', 'size_plate', 'size_volume']   # the 17 engine rules of the v1 pack
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
-MAKERS_OR_STANDARDS = {'help.prusa3d.com', 'ultimaker.com', 'iso.org', 'www.iso.org'}
+MAKERS_OR_STANDARDS = {'help.prusa3d.com', 'ultimaker.com', 'store.creality.com', 'iso.org', 'www.iso.org'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'en.wikipedia.org'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
@@ -292,9 +292,23 @@ ROWS = [
     R(14, 'Filament PLA Wood 1.75mm', [], {}, 'Recomandăm o duză de minim 0,6 mm.'),
     R(15, 'Filament Nylon PA12 1.75mm', [], {}),
     R(16, 'Filament PLA', ['Filamente 3D'], {}),
+    # round 2 (2026-12-11, from the AI answers of 10 real shops; the rows are invented)
+    R(17, 'Filament PC-ABS 1.75mm 1kg', [], {'Temperatura de printare': '240-260 ℃'}),
+    R(18, 'Filament PET-CF 1.75mm 500g', [], {}),
+    R(19, 'Unicorn K2 Plus Quick-Swap Nozzle 0.4mm', [], {}),
+    R(20, 'Rășină standard 1kg', [], {'Lungime de undă': '395 – 405 nm'}),
+    R(21, 'Rășină ABS-like 500g', [], {'Lungime de undă': '385 - 420 nm'}),
+    R(22, 'Filament PLA Matte 1.75mm', [], {'Abraziv': 'Nu'}),
+    R(23, 'Filament PA-CF 1.75mm', [], {}, 'Filamentul necesită o duză rezistentă la uzură.'),
+    R(24, 'Filament ASA 1.75mm', [], {}, 'Temperatura Printare: 230-250⁰C. Temperatura pat de printare: 90-110 ℃.'),
+    R(25, 'Stilou 3D pentru copii cu 3 filamente', [], {}),
+    R(26, 'Scaner 3D portabil 0,1 mm', [], {}),
+    R(27, 'Stilou 3D profesional', ['Imprimante 3D'], {}),
 ]
 WANT_ROLES = ['filament', 'filament', 'filament', 'filament', 'print_resin', 'print_nozzle', 'print_nozzle', 'hotend', 'build_plate',
-              'printer_part', 'filament_dryer', 'printer_3d', 'filament', 'filament', 'filament', 'filament']
+              'printer_part', 'filament_dryer', 'printer_3d', 'filament', 'filament', 'filament', 'filament',
+              'filament', 'filament', 'print_nozzle', 'print_resin', 'print_resin', 'filament', 'filament', 'filament', 'pen_3d',
+              'scanner_3d', 'pen_3d']
 
 
 def _val(v):
@@ -326,6 +340,164 @@ def test_shop_rows_values(built):
     assert sp['14']['min_nozzle_mm'] == 0.6
     assert sp['15']['material'] == 'PA'
     assert sp['16'] == {'material': 'PLA'}   # never a value the page does not give
+    # round 2
+    assert sp['17']['material'] == 'PC-ABS' and sp['17']['print_temp_c']['lo'] == 240   # «℃» is read; PC-ABS is neither PC nor ABS
+    assert sp['18']['material'] == 'PET' and sp['18']['abrasive'] == 'yes'   # PET-CF: the base polymer is the material, the fibre is abrasive
+    assert sp['19'] == {'nozzle_family': 'creality_k2_plus', 'nozzle_mm': 0.4}
+    assert sp['20']['resin_nm'] == '405' and sp['21']['resin_nm'] == 'both'   # a page range holds 405 only / 385 and 405
+    assert sp['22']['abrasive'] == 'no'
+    assert sp['23']['hardened_required']['k'] == 'yes' and sp['23']['material'] == 'PA'
+    assert sp['24']['print_temp_c']['lo'] == 230 and sp['24']['bed_temp_c']['lo'] == 90   # «⁰C» and «℃»
+    for k in ('25', '26', '27'):
+        assert sp[k] == {}   # 3D pens and scanners: out of scope, no ports
+
+
+def _map(rows, role='filament'):
+    mapped, _ = map_attrs.map_all(rows, load_pack(MARKET), {r['id']: role for r in rows})
+    return {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in mapped.items()}
+
+
+MATERIALS = [   # (title, material) - round 2: new materials; PET is never PETG, PC-ABS is never PC or ABS, a flexible word alone is «flexible»
+    ('Filament PCTG 1.75mm', 'PCTG'), ('Filament PET 1.75mm', 'PET'), ('Filament PETG 1.75mm', 'PETG'), ('Filament PET-G 1.75mm', 'PETG'),
+    ('Filament PETG-CF 1.75mm', 'PETG'), ('Filament PET CF 1.75mm', 'PET'), ('Filament PPS-CF 1.75mm', 'PPS'), ('Filament PPA-CF 1.75mm', 'PPA'),
+    ('Filament PPSU 1.75mm', 'PPSU'), ('Filament PVB 1.75mm', 'PVB'), ('Filament PEI 1010 1.75mm', 'PEI'), ('Filament ULTEM 9085 1.75mm', 'PEI'),
+    ('Filament LDPE 1.75mm', 'LDPE'), ('Filament PCL 1.75mm', 'PCL'), ('Filament PC/ABS 1.75mm', 'PC-ABS'), ('Filament PC 1.75mm', 'PC'),
+    ('Filament ABS 1.75mm', 'ABS'), ('Filament TPE 1.75mm', 'TPE'), ('Filament TPU 95A flexibil 1.75mm', 'TPU'),
+    ('Sample Filament Flexible 98A Black', 'flexible'), ('Filament Flex 98A 1.75mm', 'flexible'), ('Filament flexibil 1.75mm', 'flexible'),
+    ('Filament PA12 1.75mm', 'PA'), ('Filament PP 1.75mm', 'PP'),
+]
+
+
+def test_round2_materials():
+    rows = [R(100 + i, t, [], {}) for i, (t, _) in enumerate(MATERIALS)]
+    sp = _map(rows)
+    for i, (t, want) in enumerate(MATERIALS):
+        assert sp[str(100 + i)].get('material') == want, t
+
+
+def test_round2_materials_keep_the_enclosure_warning(pack):
+    """a material that is a blend of two enclosure materials keeps the warning; no material read by round 2 lifts it"""
+    rule = next(r for r in rules_of(pack) if r['id'] == 'enclosure_material')
+    assert {'ABS', 'ASA', 'PC', 'PA', 'PEEK', 'PC-ABS'} <= set(rule['applies']['in'])
+    assert set(rule['applies']['in']) <= set(pack['attr_synonyms']['material']['enum'])
+
+
+def _reads(attr, text):
+    """the values the pack's own patterns read from a text: what a spec value gives, and what checks an AI quote (claude_read check 3)"""
+    return set(map_attrs.enum_hits(load_pack(MARKET)['attr_synonyms'][attr], text))
+
+
+ABRASIVE = [   # (spec, title, abrasive or None): the description is not read for this port (`sources`); a page «no» comes by spec or AI quote
+    ({'Abraziv': 'Nu'}, 'Filament PLA 1.75mm', 'no'),
+    ({'Abraziv': 'Da'}, 'Filament PLA 1.75mm', 'yes'),
+    ({'Abraziv': 'Nu'}, 'Filament PLA-CF 1.75mm', None),   # the title says fibres, the spec says no: a conflict = unknown
+]
+ABRASIVE_QUOTES = [   # (AI quote, values the patterns read)
+    ('Nu este abraziv', {'no'}), ('Acest filament nu e abraziv.', {'no'}), ('Un filament neabraziv, ușor de printat.', {'no'}),
+    ('Fiind abraziv', {'yes'}), ('din cauza particulelor abrazive', {'yes'}), ('Usor mai abraziv decat PLA-ul obisnuit', {'yes'}),
+    ('Non-abrasive formula', {'no'}),
+]
+
+
+def test_round2_abrasive_no():
+    rows = [R(200 + i, t, [], s) for i, (s, t, _) in enumerate(ABRASIVE)]
+    sp = _map(rows)
+    for i, (s, t, want) in enumerate(ABRASIVE):
+        assert sp[str(200 + i)].get('abrasive') == want, (s, t)
+    for q, want in ABRASIVE_QUOTES:
+        assert _reads('abrasive', q) == want, q
+
+
+HARDENED = [   # (page text, values the patterns read): «yes» blocks a brass nozzle with the quote; «no» changes no verdict
+    ('Are nevoie de incintă închisă, pat încălzit și duză călită', {'yes'}),
+    ('folosiți obligatoriu duză din oțel călit sau rubin', {'yes'}),
+    ('Material foarte abraziv: necesită duză întărită', {'yes'}),
+    ('Este esentiala folosirea unei duze rezistente la uzura, cum ar fi cele din otel durificat sau carbura de tungsten', {'yes'}),
+    ('Duza din oțel întărit este obligatorie.', {'yes'}),
+    ('Nozzle recomandat: Oțel întărit sau rezistent la uzură (obligatoriu)', {'yes'}),
+    ('Cerințe pentru a lucra cu filamente PET CF: | Duză întărită', set()),   # a list of needs split by «|»: not read (no verb in its cell)
+    ('Filamentul nu necesită duză călită; merge pe duza de alamă.', {'no'}),
+    ('Nu are nevoie de duză din oțel întărit.', {'no'}),
+    ('Recomandăm o duză din oțel călit pentru o viață mai lungă.', set()),   # a recommendation is not a requirement
+    ('Compatibil cu duze întărite ≥ 0,4 mm', set()),
+    ('Folosiți o duză din oțel întărit', set()),   # advice, not «obligatoriu»: stays a warning through `abrasive`
+]
+
+
+def test_round2_hardened_wording():
+    for q, want in HARDENED:
+        assert _reads('hardened_required', q) == want, q
+    rows = [R(300, 'Filament PA Special 1.75mm', [], {}, 'Filamentul necesită o duză rezistentă la uzură.'),
+            R(301, 'Filament PA Special 1.75mm', [], {}, 'Acest filament nu necesită duză călită.')]
+    sp = _map(rows)
+    assert sp['300']['hardened_required']['k'] == 'yes' and sp['301']['hardened_required']['k'] == 'no'
+
+
+RESIN_TEXTS = [   # (page text, resin_nm or None): convention R2 in decisions.md: the value is what the page range holds (385, 405 or both)
+    ('405 nm', '405'), ('385 nm', '385'), ('395 – 405 nm', '405'), ('lumina UV intre 395 si 405 nm', '405'), ('395-405 nm', '405'),
+    ('Sensibilă la lumina UV de 355–405 nm', 'both'), ('365-410 nm', 'both'), ('în intervalul 385 - 420 nm', 'both'),
+    ('LCD (385 - 405nm)', 'both'), ('385 nm și 405 nm', 'both'), ('385 nm - 405 nm', 'both'), ('365/405nm', 'both'),
+    ('405-450 nm', None),   # a range that reaches above our values: not read
+    ('365-385 nm', '385'),
+]
+
+
+def test_round2_resin_ranges():
+    for q, want in RESIN_TEXTS:
+        got = _reads('resin_nm', q)
+        assert got == ({want} if want else set()), q
+    rows = [R(400 + i, 'Rășină standard 1kg', [], {'Lungime de undă': q}) for i, (q, _) in enumerate(RESIN_TEXTS)]
+    sp = _map(rows, 'print_resin')
+    for i, (q, want) in enumerate(RESIN_TEXTS):
+        assert sp[str(400 + i)].get('resin_nm') == want, q
+
+
+TEMPS = [   # (spec, description, print lo, bed lo)
+    ({'Temperatura duzei': '190-215⁰C'}, '', 190, None),
+    ({'Temperatura duzei': '200-230 ℃'}, '', 200, None),
+    ({'Temperatura patului': '70 – 90 ° C'}, '', None, 70),
+    ({}, 'Temperatura Printare: 190-230⁰C.', 190, None),
+    ({}, 'Temperatura pat de printare: 60-80 ℃.', None, 60),
+    ({}, 'Temperatura de printare 220 - 250 ° C.', 220, None),
+    ({}, 'Se imprimă între 220 și 250 °C.', 220, None),
+    ({}, 'Patul trebuie încălzit între 60 și 80 °C.', None, 60),
+    ({}, 'Temperatura duzei 210 ± 10 °C.', None, None),   # one number with a tolerance: no range from the pack (known_gaps)
+]
+
+
+def test_round2_temperature_signs():
+    rows = [R(500 + i, 'Filament PETG 1.75mm', [], s, d) for i, (s, d, _, _) in enumerate(TEMPS)]
+    sp = _map(rows)
+    for i, (s, d, lo, blo) in enumerate(TEMPS):
+        got = sp[str(500 + i)]
+        assert (got.get('print_temp_c') or {}).get('lo') == lo, (s, d, got)
+        assert (got.get('bed_temp_c') or {}).get('lo') == blo, (s, d, got)
+
+
+NOZZLES = [   # (title, nozzle_family or None): a family only with a maker source (evidence); else none (known_gaps)
+    ('Unicorn Creality K2 Plus Quick-Swap Nozzle', 'creality_k2_plus'), ('Duză Creality K2P quick swap 0.6mm', 'creality_k2_plus'),
+    ('Unicorn Quick-Swap Nozzle Kit for K1C/Ender-3 V3', None), ('Duză Creality K2 Pro 0.4mm', None),
+    ('Duză MK10 0.4 mm', None), ('Duza MK7 0.4mm', None), ('Duza originala Flashforge Creator 3 - 0.4', None),
+    ('Pachet 5 duze 0,40 mm UltiMaker 2+', None), ('Duza imprimanta 3D Ultimaker, 0.6mm, filet M6', None),
+]
+
+
+def test_round2_nozzle_families():
+    rows = [R(600 + i, t, [], {}) for i, (t, _) in enumerate(NOZZLES)]
+    sp = _map(rows, 'print_nozzle')
+    for i, (t, want) in enumerate(NOZZLES):
+        assert sp[str(600 + i)].get('nozzle_family') == want, t
+
+
+def test_round2_pens_and_scanners_are_out_of_scope(pack):
+    cat = load_roles()
+    for r in ('pen_3d', 'scanner_3d'):
+        assert r in cat and r not in in_scope(pack)
+        assert not [x for x in rules_of(pack) if r in (x.get('roles') or [])]
+    rows = [R(700, 'Filament PLA pentru stilou 3D 1.75mm 10 culori', [], {}), R(701, 'Pix 3D cu ecran LCD', [], {}),
+            R(702, '3D Scanner portabil', [], {}), R(703, 'Imprimantă 3D FDM cu scaner laser', [], {})]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [roles[r['id']] for r in rows] == ['filament', 'pen_3d', 'scanner_3d', 'printer_3d']
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -361,6 +533,21 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('14', V6, {}, 'block', 'nozzle_size'),             # the page asks a 0,6 mm nozzle at least
     ('14', NX, {}, 'fits', None),
     ('16', V6, {}, 'unknown', 'filament'),              # no diameter on the page: never «nu se potrivește»
+    # round 2
+    ('17', V6, {}, 'warn', 'enclosure'),                # PC-ABS without an enclosure: the warning stays
+    ('17', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 230}, 'block', 'hotend_temp'),   # «240-260 ℃»
+    ('18', V6, {}, 'warn', 'nozzle_wear'),              # PET-CF on brass
+    ('18', NX, {}, 'fits', None),
+    ('19', {}, {'print_tech': 'fdm', 'nozzle_family': 'creality_k2_plus'}, 'fits', None),   # the same family (one maker source: a fit, a mismatch only warns)
+    ('19', V6, {}, 'warn', 'nozzle'),
+    ('20', RESIN, {}, 'fits', None),                    # 395-405 nm holds 405
+    ('20', {}, {'print_tech': 'resin', 'resin_nm': '385'}, 'warn', 'wavelength'),
+    ('21', {}, {'print_tech': 'resin', 'resin_nm': '385'}, 'fits', None),   # 385-420 nm holds 385 and 405
+    ('22', V6, {}, 'fits', None),                       # «Abraziv: Nu»: no wear warning, no block
+    ('23', V6, {}, 'block', 'nozzle_wear'),             # «necesită o duză rezistentă la uzură», a brass nozzle
+    ('24', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 300, 'bed_max_c': 60, 'enclosed': 'yes'}, 'block', 'bed_temp'),
+    ('25', V6, {}, 'unknown', None),                    # a 3D pen: out of scope, never judged
+    ('26', V6, {}, 'unknown', None),
 ]
 
 

@@ -23,5 +23,45 @@
   "kind": "unfillable_port",
   "intent": "3dprint.replace_nozzle",
   "detail": "printer model of the buyer: no host table in v3 yet; the buyer types the filament diameter, the nozzle family and the temperatures"
+ },
+ {
+  "kind": "engine_gap",
+  "intent": "3dprint.filament_for_printer",
+  "detail": "an AI reading of a RANGE port (print_temp_c, bed_temp_c) is one number: claude_read asks a range port as kind «number», and export_data.ai_value keeps the number as read (no {lo, hi, q}). The rules read sp.print_temp_c.lo; on a number that path is undefined, so range_fit adds no part (no verdict, no false allow). In the AI answers of round 2 (10 shops) about 600 print and bed temperatures came this way, among them «190-215⁰C» (lo given as 190) and «210 ± 10 °C». The reads count as filled in the coverage numbers but never reach a verdict. Possible engine fix (lead's call): ask a range port for lo and hi, or store {lo: n, q} only when the quote holds one range; a single recommended temperature is not a minimum: as a lower bound it may only give a fit (x >= n), never a block"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "3dprint.filament_for_printer",
+  "detail": "«210 ± 10 °C» (one temperature with a tolerance) is not read as a range: a pack pattern gives lo and hi as written, it cannot compute 210 - 10; the page value stays unknown (about 300 AI quotes in round 2)"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "nozzle family MK10: no maker page read (Micro Swiss store pages were only seen through resellers); a reseller page of Micro Swiss says its all-metal MK10 nozzle fits ONLY its own MK10 all-metal kit (other inner size than the PTFE-lined MK10): one «mk10» family could give a false fit. No family until a maker source splits it"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "nozzle family MK7: no maker page found; not added"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "nozzle family Flashforge Creator 3 (and Creator 3 Pro / Creator 4 nozzle assemblies): flashforge.com answered HTTP 429 twice on 2026-12-11; not added"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "nozzle family UltiMaker 2+ (Olsson block nozzle packs): no ultimaker.com page found (support URL 404, only reseller pages); not added. A title with «Ultimaker» alone is never a family: shops sell M6 clone nozzles named «Ultimaker» (1.75 mm), and the print core family stays only «print core» / «AA 0.4»"
+ },
+ {
+  "kind": "missing_source",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "Creality CR-10S Pro nozzle and the «Unicorn» quick-swap nozzle for K1C / Ender-3 V3: no maker page read; not families (only K2 Plus / K2P is read, from the Creality store page)"
+ },
+ {
+  "kind": "note",
+  "intent": "3dprint.filament_for_printer",
+  "detail": "«Cerințe ...: | Duză întărită» (a list cell with no verb) is not read as hardened_required: a «|» ends the pattern on purpose (a table cell may belong to another line)"
  }
 ]

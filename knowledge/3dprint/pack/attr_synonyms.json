@@ -46,7 +46,7 @@
     "\\bpet-?g\\b"
    ],
    "ABS": [
-    "\\babs\\b"
+    "(?<!\\bpc[\\s/-])(?<!\\bpc)\\babs\\b"
    ],
    "ASA": [
     "\\basa\\b"
@@ -63,9 +63,7 @@
     "\\bpoliamid\\w*"
    ],
    "TPU": [
-    "\\btpu\\b",
-    "\\btpe\\b",
-    "\\bflexibil\\w*\\b"
+    "\\btpu\\b"
    ],
    "PVA": [
     "\\bpva\\b",
@@ -81,7 +79,52 @@
    "PEEK": [
     "\\bpeek\\b",
     "\\bpekk\\b"
+   ],
+   "PET": [
+    "\\bpet\\b(?![\\s-]?g\\b)"
+   ],
+   "PCTG": [
+    "\\bpctg\\b"
+   ],
+   "PPS": [
+    "\\bpps\\b"
+   ],
+   "PPA": [
+    "\\bppa\\b"
+   ],
+   "PPSU": [
+    "\\bppsu\\b"
+   ],
+   "PVB": [
+    "\\bpvb\\b"
+   ],
+   "PEI": [
+    "\\bpei\\s?\\d{4}\\b",
+    "\\bultem\\b",
+    "^\\s*pei\\s*$",
+    "^(?:\\d+\\s*x\\s*)?filament\\w*\\s+(?:\\w+\\s+)?pei\\b"
+   ],
+   "LDPE": [
+    "\\bldpe\\b"
+   ],
+   "PCL": [
+    "\\bpcl\\b"
+   ],
+   "PC-ABS": [
+    "\\bpc[\\s/-]?abs\\b"
+   ],
+   "TPE": [
+    "\\btpe\\b"
+   ],
+   "flexible": [
+    "\\bflexibil\\w*",
+    "\\bflex\\s?\\d{2}\\s?a\\b",
+    "\\bflexible\\s?\\d{2}\\s?a\\b"
    ]
+  },
+  "refine": {
+   "TPU": "flexible",
+   "TPE": "flexible"
   }
  },
  "abrasive": {
@@ -109,7 +152,15 @@
     "\\bkevlar\\b",
     "\\bglow\\b",
     "\\bfosforescent\\w*",
-    "\\babraziv\\w*"
+    "(?<!\\bnu\\s)(?<!\\bnu\\seste\\s)(?<!\\bnu\\se\\s)(?<!\\bdeloc\\s)\\babraziv\\w*",
+    "^\\s*da\\s*$"
+   ],
+   "no": [
+    "\\bnu\\s+(?:este|e)\\s+(?:deloc\\s+)?abraziv\\w*",
+    "\\bneabraziv\\w*",
+    "\\bnon[\\s-]?abrasive\\b",
+    "\\bnot\\s+abrasive\\b",
+    "^\\s*nu\\s*$"
    ]
   }
  },
@@ -129,10 +180,15 @@
   },
   "enum": {
    "yes": [
-    "\\b(?:necesit\\w*|obligatori\\w*|necesar\\w*|trebuie|cere|doar\\s+cu)\\b[^.|]{0,40}\\bduz\\w*[^.|]{0,25}\\b(?:calit\\w*|intarit\\w*|hardened)",
+    "(?<!\\bnu\\s)\\b(?:necesit\\w*|obligatori\\w*|necesar\\w*|trebuie|cere|doar\\s+cu|are\\s+nevoie\\s+de|esential\\w*)\\b[^.|]{0,40}\\bduz\\w*[^.|]{0,25}\\b(?:calit\\w*|intarit\\w*|hardened|durificat\\w*|rezistent\\w*\\s+la\\s+uzur\\w*)",
     "\\bduz\\w*\\s+(?:din\\s+)?otel\\w*\\s+(?:calit|intarit)\\w*\\s+(?:este\\s+|e\\s+)?(?:obligatori\\w*|necesar\\w*)",
+    "\\b(?:duz\\w*|nozzle)\\b[^.|]{0,30}\\b(?:otel\\s+)?(?:calit|intarit)\\w*[^.|]{0,40}\\(\\s*obligatori\\w*\\s*\\)",
     "\\bhardened\\s+(?:steel\\s+)?nozzle\\s+(?:is\\s+)?(?:required|mandatory|necessary)",
-    "\\brequires?\\s+(?:a\\s+)?hardened\\s+(?:steel\\s+)?nozzle"
+    "(?<!\\bnot\\s)(?<!n't\\s)\\brequires?\\s+(?:a\\s+)?hardened\\s+(?:steel\\s+)?nozzle"
+   ],
+   "no": [
+    "\\bnu\\s+(?:necesit\\w*|are\\s+nevoie\\s+de|cere|este\\s+necesar\\w*)\\b[^.|]{0,40}\\bduz\\w*[^.|]{0,25}\\b(?:calit\\w*|intarit\\w*|hardened|durificat\\w*|rezistent\\w*\\s+la\\s+uzur\\w*)",
+    "\\b(?:does\\s+not|doesn't)\\s+require\\s+(?:a\\s+)?hardened\\s+(?:steel\\s+)?nozzle"
    ]
   }
  },
@@ -166,8 +222,8 @@
   ],
   "to": "°C",
   "re": [
-   "^\\s*[±~]?\\s*(\\d{3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{3})\\s*°?\\s*c?\\s*$",
-   "(?:duz\\w*|printare|imprimare|tip.rire|extrudare|nozzle|hotend|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{3})\\s*°?\\s*c\\b"
+   "^\\s*[±~]?\\s*(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$",
+   "(?:duz\\w*|printare|imprimare|se\\s+imprim\\w*|tip.rire|extrudare|nozzle|hotend|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
   ],
   "shape": {
    "lo": "$lo",
@@ -190,8 +246,8 @@
   ],
   "to": "°C",
   "re": [
-   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{2,3})\\s*°?\\s*c?\\s*$",
-   "(?:\\bpat\\w*|\\bbed\\b|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{2,3})\\s*°?\\s*c\\b"
+   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$",
+   "(?:\\bpat\\w*|\\bbed\\b|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
   ],
   "shape": {
    "lo": "$lo",
@@ -257,6 +313,9 @@
    "ultimaker_core": [
     "\\bprint\\s?core\\b",
     "\\b(?:aa|bb|cc)\\s?0[.,]\\d\\b"
+   ],
+   "creality_k2_plus": [
+    "\\bk2\\s?(?:plus|p)\\b"
    ]
   }
  },
@@ -290,13 +349,15 @@
   ],
   "enum": {
    "405": [
-    "(?<![\\-–/~\\d])(?<![\\-–/~]\\s)405\\s?nm"
+    "(?<![\\d\\-–/~])(?<![\\-–/~]\\s)(?<!\\bsi\\s)(?<!\\bla\\s)(?<!\\band\\s)(?<!\\bto\\s)405\\s?nm(?!\\s?(?:[-–/~]|si\\b|and\\b|to\\b|pana\\b))",
+    "(?<!\\d)(?:38[6-9]|39\\d|40[0-4])\\s?(?:nm\\s?)?(?:[-–/~]|\\bsi\\b|\\band\\b|\\bto\\b|\\bpana\\s+la\\b)\\s?(?:40[5-9]|41\\d|420)\\s?nm"
    ],
    "385": [
-    "(?<!\\d)385\\s?nm"
+    "(?<![\\d\\-–/~])(?<![\\-–/~]\\s)(?<!\\bsi\\s)(?<!\\bla\\s)(?<!\\band\\s)(?<!\\bto\\s)385\\s?nm(?!\\s?(?:[-–/~]|si\\b|and\\b|to\\b|pana\\b))",
+    "(?<!\\d)(?:3[0-7]\\d|38[0-5])\\s?(?:nm\\s?)?(?:[-–/~]|\\bsi\\b|\\band\\b|\\bto\\b|\\bpana\\s+la\\b)\\s?(?:38[5-9]|39\\d|40[0-4])\\s?nm"
    ],
    "both": [
-    "(?<!\\d)(?:365|385)\\s?(?:nm)?\\s?[-–/~]\\s?405\\s?nm"
+    "(?<!\\d)(?:3[0-7]\\d|38[0-5])\\s?(?:nm\\s?)?(?:[-–/~]|\\bsi\\b|\\band\\b|\\bto\\b|\\bpana\\s+la\\b)\\s?(?:40[5-9]|41\\d|420)\\s?nm"
    ]
   }
  },

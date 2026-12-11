@@ -2,6 +2,14 @@
  "drop": "^$",
  "categories": [
   {
+   "re": "^(?:stilou\\w*|creio\\w*|pixuri)\\s+3d|^3d\\s+pens?",
+   "role": "pen_3d"
+  },
+  {
+   "re": "^scann?er\\w*\\s+3d|^3d\\s+scann?er",
+   "role": "scanner_3d"
+  },
+  {
    "re": "^uscat\\w*|^dryer",
    "role": "filament_dryer"
   },
@@ -39,6 +47,15 @@
   }
  ],
  "title": [
+  {
+   "re": "\\b(?:stilou\\w*|creion\\w*|pix(?:uri|ul|ului)?)\\s+3d\\b|\\b3d\\s+pens?\\b",
+   "role": "pen_3d",
+   "unless": "^(?:\\d+\\s*x\\s*)?filament\\w*|\\brezerv\\w*|\\brefill\\b"
+  },
+  {
+   "re": "\\bscan(?:er|n?er)\\w*\\s+3d\\b|\\b3d\\s+scann?er\\w*\\b",
+   "role": "scanner_3d"
+  },
   {
    "re": "\\b(?:uscator\\w*|dryer|dry\\s?box)\\b",
    "role": "filament_dryer"
@@ -105,6 +122,16 @@
    "role": "printer_3d",
    "re": "\\b(?:kit\\s+upgrade|upgrade\\s+kit|conversion\\s+kit|kit\\s+de\\s+conversie)\\b",
    "to": "printer_part"
+  },
+  {
+   "role": "printer_3d",
+   "re": "\\b(?:stilou\\w*|creion\\w*|pix(?:uri|ul|ului)?)\\s+3d\\b|\\b3d\\s+pens?\\b",
+   "to": "pen_3d"
+  },
+  {
+   "role": "printer_3d",
+   "re": "\\bscan(?:er|n?er)\\w*\\s+3d\\b|\\b3d\\s+scann?er\\w*\\b",
+   "to": "scanner_3d"
   }
  ],
  "suspect": [
