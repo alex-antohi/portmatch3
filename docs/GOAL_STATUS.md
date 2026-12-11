@@ -5,10 +5,10 @@
 | craft | 36 shops built (48,314 products), published: 6 ports, 55.2% of 30,572 pairs missing | FAIL (review round 1, 2026-12-11; line 9 PASS: 6 held-out shops, 0 false allows) | deep research never ported to the goal format: evidence is the v1 file (no id, no rules[], placeholder URLs, 11 of 18 quotes 15+ words), 0 of 36 rules have an evidence_id; terms.md 30 rows; no test_craft_pack.py; decisions.md has no v1 rule table and an M6 row that the pack no longer follows; 448 oval holes «AxB mm» read as the larger side |
 | network | 9 shops built (5,909 products), published: 14 ports, 47.3% of 5,207 pairs missing | FAIL (review round 1, 2026-12-11; line 9 PASS: 4 held-out shops, 0 false allows) | false fits: a rack device with an unread depth fits every rack depth (4 KVM consoles 585-689 mm deep, depth on the page, fit the 450 mm rack); 23 block rules rest on 1 source each (Wikipedia or a placeholder URL); 7 of 16 quotes 15+ words; terms.md 33 rows; no known_gaps.json |
 | wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
-| carbulbs | 12 shops built (6,288 products), round 2 and pre-review fixes in, published: 4 ports, 29.3% of 2,583 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: 10 LED bulbs with no CAN-bus word fit the CAN-bus buyer (the pack's own «nu știm» is dropped: canbus is not a main slot); about 330 of 516 car_part products are phone holders, USB/PC cables, engine mounts (real scope about 925, under 1,000); 3 of 12 shops sell no car bulb; «12V și 24V» read as 12 (false block) |
+| carbulbs | 12 shops built (6,288 products), review round 1 fixes in (31b9815), published: 4 ports, 28.8% of 2,621 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 43; scope 1,003 (about 1,001 real: the margin over 1,000 is 1 to 3 products); one shop gives 48.3% of the products in scope; no held-out set; method line «3 of 12 shops add no bulb» not written; 254 of 720 bulbs have no category (other codes from related-product text in the description: a conflict, unknown) |
 | 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
 | aquarium | 13 shops built (6,269 products), round 2 in, published: 5 ports, 76.6% of 3,311 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a filter or pump with no rated volume read fits any tank (page max 60 l fits 400 l); role errors (pet food, dishwasher, terrarium lamp); rated_volume_upto 1 domain; terms «seen in» unknown |
-| irrigation | 12 shops built (5,457 products), round 2 in, published: 9 ports, 80.3% of 5,472 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits from role errors: threaded drip connectors as drip_line (thread not checked), D32-D50 compression adaptors as threaded_fitting (pipe not checked), a 1/2" hose set fits the 3/4" hose buyer; «Wi-Fi» read as FI on 34 controllers (59 false blocks); pump rows 88.6% from one shop; fits on thread size with the product gender unread |
+| irrigation | 12 shops built (5,457 products), round 3 and review round 1 fixes in (31b9815), published: 7 ports, 76.3% of 4,052 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 186; doubtful: pop-up rotors and a pressure regulator fit the drip and hose buyers through the tap thread (host meaning still open); garden_pump: 300 of 328 from one shop, with about 67 drainage/sewage, 12 pond and 32 normalised process pumps (real scope about 1,020 of 1,130); no held-out set |
 | powertools | not started | | |
 | coffee | not started | | |
 | bike | not started | | |
@@ -466,3 +466,108 @@ Review agent, measured at HEAD 0088405 (same HEAD copy; the 9 network shops had 
 ### Lead notes after the engine change (2026-12-11, 31b9815)
 - Engine: an explicit «nu știm» part now holds back a fit. Fits over the reference buyers: craft, aquarium, wheels unchanged; network -1; carbulbs 86 → 76 (the 10 review cases); irrigation 206 → 186; 3dprint 5,591 → 4,382 (buyers carry no hotend/bed maximum, so temperature checks are unknown). Lead decision: keep the 3dprint unknowns (honest); adding hotend/bed maxima to the 3dprint reference buyers needs two sources each and is optional.
 - Carbulbs fix 6 (method line «3 of 12 shops add no bulb»): generic note to add in portmatch/market/common.py later (shops with 0 products in scope are listed as a count in method.notes).
+
+## Review irrigation (2026-12-11, round 2)
+Review agent, measured at HEAD e511099 (fixes in 31b9815) in a `git archive` copy of HEAD with its own store, cache, build and publish folders in scratch (other agents edit network, coffee, powertools and roles.json). Data folder: shops/i*, public/irrigation/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **PASS with line 9 OPEN**.
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 23 shop.json with pack `irrigation`; 12 with raw rows and a build (i06, i08, i10-i12, i14, i16-i19, i22, i23). Weak: i17 adds 6 and i19 2 products in scope. |
+| 2 | PASS | 5,457 built; 10 shops with 200+ (i14 132, i23 74 under). Top shop 16.9% of built. |
+| 3 | PASS | Publishable; 7 ports (thread_std, max_bar, thread_gender, work_bar, thread_in, pipe_od_mm, valve_v), shops_counted 6-12, products_should_have 177-874; 6 non-null medians (valve_v null). The pump rows (suction_m, head_m) are gone: one shop gave over 85%. |
+| 4 | PASS | market_gap, fit_funnel, value_sources and index pass their schemas. The published files equal a HEAD rebuild (content equal; only stamps differ). feed_readiness not publishable (crawls under 100 product pages). |
+| 5 | PASS | 12 rules: standard 4, physical 2, list 5, practice 1. The list rules block only with a page quote; emitter_flow (practice) warns, its 80% edge is now `edge_source: assumed`. |
+| 6 | PASS | 12/12 evidence_id and every evidence id in evidence/irrigation.json (27 quotes, none unused). |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,341 passed, 1 skipped (113 s). test_irrigation_pack.py has tests for every round-1 case («Racord tub picurare16x1/2 fe», «Racord FE D50x1″», «Wi-Fi ready», the hose set, gender unread). test_no_shop_data, the generic-engine test and test_gap (85% row rule) pass. |
+| 8 | PASS | 12 built shops have category_map, key_map, ai_reads in shops/<id>/ai/. Every store job file has an answer (catmap, keymap, i12 valuemap); no open jobs_*.jsonl. |
+| 9 | OPEN | `measure.check i06 --no-save`: build hit, no held-out set, products 521, role known 43.8%, port fill 33.7%, «OPEN», exit 3. No irrigation shop has a golden folder. |
+| 10 | PASS (weak) | Funnel scope 1,130 (51 no fit port + 1,079 checkable). Not irrigation: about 67 drainage and sewage pumps, 12 pond and aquarium pumps, about 32 normalised process pumps (all garden_pump): real scope about 1,020. Unknown-role share 79.3% (4,327 of 5,457). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields, quotes, domains | PASS | Unchanged since round 1 (27 quotes, 3-13 words; URLs live then). Every block rule has 2+ domains with ISO or a maker. |
+| decisions.md | PASS | New table «Review round 1: fixes» lists each case before / now, and the generic 85% row rule. |
+| terms.md | PASS | «colier de branșament» now has the variant «branșare» (round-1 minor fix). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 8 (8 host_sources), known_gaps 11, open_questions 7; rounds 0, pair_slots 0 rows. |
+| tolerances | PASS | The emitter_flow edge is marked `assumed` and only warns. |
+
+### Risks
+- **False fits: none.** Read all 186 fit verdicts (8 buyers): 9 V buyer 37, 24 V AC buyer 34, drip buyer 62, 1/2" hose buyer 28, 3/4" hose buyer 12, PE 25 mm buyer 11, well buyer 2, NPT buyer 0. Each key value is on the page (title, spec, description or an AI read with a quote found in the row text). No thread fit lacks the product gender when the buyer gave one (0 of 186).
+- Doubtful fits (no rule is broken; listed for the lead):
+  - 10 pop-up rotors and spray sprinklers (3/4" FI) and 1 pressure regulator fit the drip buyer and the 1/2" hose buyer through the tap thread (3/4" FE). A buyer joins a rotor to a buried pipe, not to the tap; the host meaning (round 1) is still open. Some of these makers also sell NPT inlets; the thread standard is unread, and the drip and hose buyers give none.
+  - A tap adaptor («Adaptor robinet ... 3/4" FI») and a hose adaptor («13/16X3/4" cu FI») fit the drip buyer on the tap end only; the other end is a hose click or barb, not the 16 mm tube.
+  - 3 drip products fit the 25 mm PE pipe buyer (drip tape ⌀25, a blind drip tube ⌀25, a drip tape valve 25x25): the pipe rule compares the diameter only.
+- Role errors (no false fit from them now): garden_pump is 328 products, 300 from one shop; drainage, sewage («ape murdare», «drenaj»), pond and normalised process pumps (EN 733 types, titles with no «normalizat») stay garden_pump. An elbow «Cot 25 x 1″ FI ... pentru electrovalve» and a manifold «Distribuitor pentru 4 electrovane» are irrigation_valve. Sample of 20 checkable products (seed 20261211): roles 19 of 20 right (the manifold doubtful); every value is on the page.
+- Blocks: 1,215; reasons are thread size (about 660), pipe size (262), valve voltage (120), thread gender (about 95), hose size (45), pump suction or head (19), thread standard (6). The 35 blocks «24 V with no AC/DC» are only against the 9 V buyer (right). No block from a missing value; 0 «Wi-Fi» FI reads.
+- Shop name or domain in git or public files: none (232 domains of all shops/*/shop.json and the 41 irrigation and carbulbs stems vs every file of HEAD and public/irrigation).
+- Port row under 3 shops / median under 5 / min or max: none. Pooled count over 85% from one shop: none (market_gap now applies the rule). One shop over 50% of products: no (16.9% built; 31.0% of the products in scope).
+- Robots recorded in all 12 crawls; no POST in portmatch/; no paid API call.
+
+### Round-1 fixes re-checked
+1. Role errors that skipped a key check: done. «Racord tub picurare16x1/2 fe» and «Ø16×3/4″ FE» are drip_fitting and block the drip buyer; «Racord FE D32x1″», «D40x1″», «D50x1″», «FI D32x3/4″» are pe_fitting with the pipe read and block the 25 mm buyer; drip_line holds only tubes and tapes (67).
+2. «Wi-Fi» as FI: done (0 controllers with a gender).
+3. hose_in after «adaptor robinet»: done (the hose set reads 1/2, fits only the 1/2" buyer).
+4. Gender unread: done (unknown, lead decision).
+5. Industrial pumps and 9 V batteries: partly. In-line circulation, condensate pumps and the battery are out; drainage, sewage, pond and normalised process pumps stay in (see risks). The pump rows left market_gap by the 85% rule.
+6. Republish: done (equal to HEAD). Held-out set: not made. Minor: emitter_flow `assumed` and «branșare»: done.
+
+### Fixes needed (most important first)
+1. Decide the host meaning of the drip and hose buyers' tap thread: should a pop-up rotor, a pressure regulator or a tap adaptor fit on the tap thread alone? If not, limit the tap check to the roles that join a tap (tap_connector, tap timer, hose set) or give unknown.
+2. Keep drainage and sewage pumps, pond and aquarium pumps and EN 733 process pumps out of garden_pump (or state in the method text that the pump role rests on one shop), then recount line 10.
+3. Make one irrigation held-out set so line 9 can pass.
+4. Minor: «Cot ... pentru electrovalve» and «Distribuitor pentru N electrovane» out of irrigation_valve.
+
+## Review carbulbs (2026-12-11, round 2)
+Review agent, measured at HEAD e511099 (fixes in 31b9815) in the same `git archive` copy of HEAD with its own store, cache, build and publish folders. Data folder: shops/l*, public/carbulbs/. Verdict: **PASS with line 9 OPEN** (line 10 passes by 1 to 3 products).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS (weak) | 18 shop.json with pack `carbulbs`; 12 with raw rows and a build. 3 of the 12 add no product in scope (l09, l13, l14); l12 adds 9. 9 shops add to the port rows. |
+| 2 | PASS (weak) | 6,288 built; 11 shops with 200+ (l01 108). Top shop 23.6% of built. Only 1 shop has 200+ products in scope (l02 484). |
+| 3 | PASS | Publishable; 4 ports (bulb_category, power_w, canbus, voltage_v), shops_counted 9 each, products_should_have 543-720; 4 non-null medians. |
+| 4 | PASS | market_gap, fit_funnel, value_sources and index pass their schemas. The published files equal a HEAD rebuild (content equal; only stamps differ). feed_readiness not publishable. |
+| 5 | PASS | 14 rules: standard 8, practice 4, physical 1, list 1. Block rules: bulb_category, bulb_voltage (standard), xenon_ballast (physical). The new signal_colour and led_signal_approval only warn; category_title_other and led_canbus give only unknown. |
+| 6 | PASS | 14/14 evidence_id and every evidence id in evidence/carbulbs.json (18 quotes, none unused). |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,341 passed, 1 skipped. test_carbulbs_pack.py has the CAN-bus case («Becuri LED T10 W5W 5 SMD 12V» = unknown), the voltage and role fixes; test_rule_kinds tests the engine change. |
+| 8 | PASS | 12 built shops have category_map, key_map, ai_reads. l04 had 3 new page-read jobs (18:52): all 3 answered and in shops/l04/ai/ai_reads.json. No open job. |
+| 9 | OPEN | `measure.check l03 --no-save`: build hit, no held-out set, products 495, role known 35.2%, port fill 75.1%, «OPEN», exit 3. No carbulbs shop has a golden folder. |
+| 10 | PASS (weak) | Funnel scope 1,003 (283 no fit port + 720 checkable). I read all 283 no-fit-port titles (car_part 250, hid_kit 18, canbus_decoder 15) and scanned the 720 bulbs: all are vehicle light parts except a phone holder («Suport auto ... „H3 Shiny” pentru bord», the «H3» is read as a bulb code) and maybe one trailer plug. Real scope about 1,001. Unknown-role share 84.0% (5,285 of 6,288). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 18 quotes, 1-13 words, all fields; every listed rule exists. |
+| block rule: 2 domains, 1 standard or maker | PASS | Unchanged: bulb_category, bulb_voltage, xenon_ballast each have 2+ domains with a maker. The two new warn rules have 1 domain each (allowed for warn). |
+| URLs live + quote on page | PASS | The 2 new quotes checked today: Wikipedia «Automotive lighting» (front position lights white) and the OSRAM FAQ (LEDriving: no ECE approval): both found. The other 16 were checked in round 1. |
+| decisions.md | PASS | New table F-1 to F-6 (one row per round-1 fix, with why). |
+| terms.md | PASS | H16, R5W, 60/55W and «fără CAN-bus» now say 2 shops (round-1 minor fix). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 8, known_gaps 8, open_questions 7; rounds 0, pair_slots 0 rows. |
+| tolerances | PASS | No tolerance field. |
+
+### Risks
+- **False fits: none.** Read all 43 fit verdicts (was 86): H7 12 V 15, H4 12 V 8, H7 24 V 1, D2S 9, D3S 6, W5W CAN-bus 3 (halogen), PY21W CAN-bus 1 (halogen), P21/5W 0. Category, voltage and power are on the page (title, spec or description) for each; I checked the description values of 7 by hand. Before/after on the largest shop: the lost fits are LED signal bulbs that now warn (no ECE approval) or are unknown (no CAN-bus word), as decided.
+- Doubtful fit: a halogen «W5 W/T10, B12.3D, 12 V, 2 W» fits the W5W buyer (a W5W is 5 W; this may be another bulb).
+- LED bulbs against the two CAN-bus buyers: 0 fits (923 block, 667 unknown, 39 warn).
+- Values: the voltage fix holds: of 397 products read 12 V, only 1 page names 24 V, and it says «nu este potrivit pentru 24V». The two round-1 pages read `both`. Sample of 20 checkable products (seed 20261211): roles 20 of 20 right; every value is on the page. Gaps (unknown, not wrong): 254 of 720 bulbs have no category, mostly because the description carries related-product text with other codes (a conflict, N4); some «HIR2» titles too.
+- Blocks: 3,285; reasons are category (about 3,000), voltage 12 vs 24 (219), xenon in a halogen headlamp (51). None from a missing value.
+- Shop name or domain in git or public files: none (same scan as irrigation). Some product titles carry a shop or brand name: they stay in the data folder.
+- Port row under 3 shops / median under 5 / min or max: none. Pooled count over 85%: none. One shop over 50% of products: no, but close: 23.6% of built, **48.3% of the products in scope** (l02); the method text does not say it.
+- Thin market: 9 shops add, one gives about half.
+- Robots recorded in all 12 crawls; no POST in portmatch/; no paid API call.
+
+### Round-1 fixes re-checked
+1. CAN-bus false fits: done (engine change; 0 LED fits for the CAN-bus buyers; test).
+2. car_part: done. 516 → 250, all light parts except one phone holder (the «H3» bulb code in its title).
+3. «12V și 24V» and title 12 + spec 12-24 V: done (`both`; test).
+4. Colour and LED signal approval: done (two warn rules with a source).
+5. HID retrofit bulbs as hid_kit, xenon cables as car_part: done («... cu 2 balastri» and «Bec xenon H7 35W - 55W» are hid_kit).
+6. Method line «3 of 12 shops add no bulb»: not done (lead: a generic note in portmatch/market/common.py later). Held-out set: not made.
+
+### Fixes needed (most important first)
+1. Make one carbulbs held-out set so line 9 can pass.
+2. Write the method line for shops that add no product in scope, and say that one shop gives about half the products in scope.
+3. Line 10 has no margin (about 1,001): one more shop with car bulbs, or more bulbs from the current shops, before any role is tightened.
+4. Minor: keep «Suport auto ... pentru bord» (phone holders) out of car_part even with an H-code; read the title category when the description conflict comes from related-product text, if a rule can tell them apart.
