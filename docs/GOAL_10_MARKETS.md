@@ -18,7 +18,8 @@ Reserves, in order: `electronics`, `pets`. Excluded: adult, tobacco, supplements
 7. `pytest -q tests` passes; `tests/packs/test_<market>_pack.py` exists; the generic-engine and no-shop-data tests pass.
 8. AI jobs: no open `ai_*` job folder; `shops/<id>/ai/` holds `category_map.json`, `key_map.json`, `ai_reads.json` for each shop.
 9. `python -m portmatch.measure.check <shop>` on 1 shop: 0 false allows with a held-out set; "no held-out set" is reported as open, not passed.
-10. Role quality: unknown-role products at most 15% of the funnel's products.
+10. Role quality: at least 1,000 products in scope (funnel `products_no_fit_port + products_checkable`). The unknown-role share is reported, not a gate:
+    a general shop sells much outside the market (craft 19%, network 20%, wheels 70% on 2026-12-11). Changed by the lead 2026-12-11: the 15% gate failed every market.
 
 ## Deep research (files under `knowledge/<market>/`)
 - `evidence/<market>.json`: per rule: `id`, `url`, verbatim `quote` (under 15 words), `rules[]`, `read` date. A block rule has 2 independent domains, 1 of them a standard body or a maker sheet; a warn rule has 1.
