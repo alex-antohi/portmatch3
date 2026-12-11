@@ -1,0 +1,115 @@
+{
+ "market": "coffee",
+ "note": "Reference buyers of the coffee market: the machine a buyer owns, as the values he types (portafilter size, capsule system, water filter type, grinder burr diameter, V60 size, AeroPress size, hob). Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts (no single machine model): values the maker pages give (Breville 54 mm, De'Longhi 51 mm, 58 mm baskets; Nespresso Original and Vertuo; TASSIMO; Dolce Gusto; A Modo Mio; Philips AquaClean; Bosch BRITA Intenza; Mahlkönig 54 mm burrs; Hario V60 02; AeroPress XL; induction hob).",
+ "slots_of_the_market": [
+  "aeropress_size",
+  "capsule_system",
+  "grinder_burr",
+  "hob",
+  "pf_class",
+  "v60_size",
+  "water_filter"
+ ],
+ "hosts": {
+  "Espressor cu portafiltru de 58 mm": {
+   "pf_class": "58"
+  },
+  "Espressor cu portafiltru de 54 mm": {
+   "pf_class": "54"
+  },
+  "Espressor cu portafiltru de 51 mm": {
+   "pf_class": "51"
+  },
+  "Aparat Nespresso Original": {
+   "capsule_system": "nespresso_original"
+  },
+  "Aparat Nespresso Vertuo": {
+   "capsule_system": "nespresso_vertuo"
+  },
+  "Aparat NESCAFÉ Dolce Gusto": {
+   "capsule_system": "dolce_gusto"
+  },
+  "Aparat TASSIMO": {
+   "capsule_system": "tassimo"
+  },
+  "Aparat Lavazza A Modo Mio": {
+   "capsule_system": "lavazza_amm"
+  },
+  "Espressor automat Philips cu filtru AquaClean": {
+   "water_filter": "philips_aquaclean"
+  },
+  "Espressor automat Bosch cu filtru BRITA Intenza": {
+   "water_filter": "bsh_intenza"
+  },
+  "Râșniță cu freze de 54 mm": {
+   "grinder_burr": "54"
+  },
+  "Dripper V60 02": {
+   "v60_size": "02"
+  },
+  "AeroPress XL": {
+   "aeropress_size": "xl"
+  },
+  "Plită cu inducție": {
+   "hob": "induction"
+  }
+ },
+ "host_sources": {
+  "Espressor cu portafiltru de 58 mm": [
+   "https://decentespresso.com/baskets",
+   "https://www.breville.com/en-ca/product/BES870"
+  ],
+  "Espressor cu portafiltru de 54 mm": [
+   "https://www.breville.com/en-ca/product/BES870",
+   "https://www.breville.com/en-au/product/BEA202WLW0ZAN1"
+  ],
+  "Espressor cu portafiltru de 51 mm": [
+   "https://www.delonghi.com/en-au/p/tampers-and-knock-boxes-coffee-tamper/DLSC058.html",
+   "https://decentespresso.com/baskets"
+  ],
+  "Aparat Nespresso Original": [
+   "https://www.contact.nespresso.com/faq/pl/en/detail/7062",
+   "https://www.which.co.uk/reviews/coffee-machines/article/nespresso-original-vs-vertuo-which-one-should-you-buy-aDhrl1R47IcZ"
+  ],
+  "Aparat Nespresso Vertuo": [
+   "https://www.nespresso.com/dk/en/order/capsules",
+   "https://www.which.co.uk/reviews/coffee-machines/article/nespresso-original-vs-vertuo-which-one-should-you-buy-aDhrl1R47IcZ"
+  ],
+  "Aparat NESCAFÉ Dolce Gusto": [
+   "https://nescafe.com/au/nescafe-dolce-gusto-faqs",
+   "https://www.tassimo.com/gb/compatible-coffee-pods"
+  ],
+  "Aparat TASSIMO": [
+   "https://www.tassimo.com/gb/compatible-coffee-pods",
+   "https://www.which.co.uk/reviews/coffee-machines/article/nespresso-original-vs-vertuo-which-one-should-you-buy-aDhrl1R47IcZ"
+  ],
+  "Aparat Lavazza A Modo Mio": [
+   "https://lavazza.co.uk/en/a-modo-mio-collection",
+   "https://lavazza.com/en/coffee-capsules-pods/a-modo-mio"
+  ],
+  "Espressor automat Philips cu filtru AquaClean": [
+   "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
+   "https://www.bosch-home.com/us/en/product/countertop-fully-automatic-espresso-machines/accessories/TCZ7003US"
+  ],
+  "Espressor automat Bosch cu filtru BRITA Intenza": [
+   "https://www.bosch-home.com/us/en/product/countertop-fully-automatic-espresso-machines/accessories/TCZ7003US",
+   "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter"
+  ],
+  "Râșniță cu freze de 54 mm": [
+   "https://mahlkoenig.com/products/x54-home-special-steel-burrs-54-mm",
+   "https://www.baratza.com/en-fi/product/ring-burr-and-holder-for-conical-burr-grinders-sp0100801"
+  ],
+  "Dripper V60 02": [
+   "https://www.hario.co.uk/products/v60-filter-papers-100s",
+   "https://aeropress.com/blogs/blog/a-complete-guide-to-filters-for-your-aeropress"
+  ],
+  "AeroPress XL": [
+   "https://aeropress.com/blogs/blog/a-complete-guide-to-filters-for-your-aeropress",
+   "https://www.hario.co.uk/products/v60-filter-papers-100s"
+  ],
+  "Plită cu inducție": [
+   "https://www.bosch-home.co.uk/customer-service/get-support/hobs/induction-hob-pans",
+   "https://www.bialetti.co.nz/products/bialetti-induction-plate"
+  ]
+ }
+}

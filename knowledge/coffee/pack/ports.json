@@ -1,0 +1,149 @@
+[
+ {
+  "key": "pf_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul portafiltrului (mm)",
+  "label_product_ro": "diametrul produsului (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.tamper": "offer",
+   "coffee.coffee_distributor": "offer",
+   "coffee.puck_screen": "offer",
+   "coffee.espresso_portafilter": "offer",
+   "coffee.filter_basket": "offer",
+   "coffee.blind_basket": "offer",
+   "coffee.dosing_funnel": "offer"
+  }
+ },
+ {
+  "key": "pf_range_mm",
+  "kind": "range",
+  "unit": "mm",
+  "label_ro": "intervalul de diametre scris pe pagină (mm)",
+  "label_product_ro": "intervalul de diametre (mm)",
+  "side": "product",
+  "fit_mode": "in",
+  "types": {
+   "coffee.dosing_funnel": "offer",
+   "coffee.filter_basket": "offer",
+   "coffee.puck_screen": "offer",
+   "coffee.coffee_distributor": "offer"
+  }
+ },
+ {
+  "key": "pf_class",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimea portafiltrului tău (49, 51, 53, 54, 57 sau 58 mm)",
+  "label_product_ro": "mărimea portafiltrului",
+  "side": "buyer",
+  "fit_mode": "eq"
+ },
+ {
+  "key": "capsule_system",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "sistemul aparatului tău de capsule (ex. Nespresso Original, Vertuo, Dolce Gusto, Tassimo)",
+  "label_product_ro": "sistemul de capsule",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.coffee_capsule": "offer",
+   "coffee.reusable_capsule": "offer",
+   "coffee.capsule_machine": "offer"
+  }
+ },
+ {
+  "key": "water_filter",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filtrul de apă al espressorului tău (ex. AquaClean, BRITA Intenza, DLSC002, CLARIS)",
+  "label_product_ro": "tipul filtrului de apă",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.coffee_water_filter": "offer"
+  }
+ },
+ {
+  "key": "burr_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul frezelor (mm)",
+  "label_product_ro": "diametrul frezelor (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.grinder_burr": "offer",
+   "coffee.coffee_grinder": "offer"
+  }
+ },
+ {
+  "key": "grinder_burr",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "diametrul frezelor râșniței tale (mm)",
+  "label_product_ro": "diametrul frezelor râșniței",
+  "side": "buyer",
+  "fit_mode": "eq"
+ },
+ {
+  "key": "v60_size",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimea dripperului tău V60 (01, 02, 03)",
+  "label_product_ro": "mărimea filtrului V60",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.coffee_paper_filter": "offer"
+  }
+ },
+ {
+  "key": "aeropress_size",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "AeroPress-ul tău (standard sau XL)",
+  "label_product_ro": "mărimea filtrului AeroPress",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.coffee_paper_filter": "offer"
+  }
+ },
+ {
+  "key": "induction",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "merge pe inducție (da / nu)",
+  "label_product_ro": "merge pe inducție",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "coffee.moka_pot": "offer"
+  }
+ },
+ {
+  "key": "hob",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "plita ta (cu inducție sau alta)",
+  "label_product_ro": "tipul plitei",
+  "side": "buyer",
+  "fit_mode": "eq"
+ },
+ {
+  "key": "milk_ml",
+  "kind": "numeric",
+  "unit": "ml",
+  "label_ro": "capacitatea canei de lapte (ml)",
+  "label_product_ro": "capacitatea canei (ml)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "coffee.milk_jug": "offer"
+  }
+ }
+]

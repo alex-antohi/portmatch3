@@ -1,0 +1,14 @@
+{
+ "pf_mm": "diametrul (mm)",
+ "pf_range_mm": "intervalul de diametre (mm)",
+ "pf_class": "mărimea portafiltrului",
+ "capsule_system": "sistemul de capsule",
+ "water_filter": "tipul filtrului de apă",
+ "burr_mm": "diametrul frezelor (mm)",
+ "grinder_burr": "diametrul frezelor râșniței",
+ "v60_size": "mărimea filtrului V60",
+ "aeropress_size": "mărimea filtrului AeroPress",
+ "induction": "merge pe inducție",
+ "hob": "tipul plitei",
+ "milk_ml": "capacitatea canei (ml)"
+}

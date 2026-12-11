@@ -1,0 +1,454 @@
+"""The coffee market pack (knowledge/coffee: portafilter size of tampers, distributors, puck screens, baskets and funnels; capsules per
+system; water filter cartridges per machine maker; grinder burrs; V60 and AeroPress paper filters; moka pots on induction; ported from the
+v1 pack `coffee` plus new research): it loads, it validates, every rule has a v3 kind, a basis and an evidence id; a rule that can block
+cites two independent domains (one a maker); every port has a unit or an enum and a Romanian label; every role is in the catalogue
+and in the scope; the shop words map to ports; and the engine gives the expected verdicts on invented rows (0 false allows)."""
+import json
+import re
+import shutil
+import tempfile
+from pathlib import Path
+from urllib.parse import urlparse
+
+import jsonschema
+import pytest
+
+from portmatch import paths
+from portmatch.build import classify_role, make_config, make_data, map_attrs
+from portmatch.market.gap import fit_ports
+from portmatch.packs import attr_labels, in_scope, load_pack, load_roles
+
+MARKET = 'coffee'
+KDIR = paths.KNOWLEDGE / MARKET
+KINDS = {'table', 'range_fit', 'requires', 'enum_fit'}   # the kinds engine.js interprets (RULE_KINDS.md)
+BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
+V1_RULES = ['pf_dia', 'pf_range', 'handle_thread', 'filter_size', 'filter_family', 'aero_filter', 'moka_induction',   # the 7 engine rules of the v1 pack `coffee`
+            'r310', 'r311', 'r312', 'r313', 'r314', 'r315', 'r316', 'r317', 'r318', 'r319', 'r320', 'r321', 'r322', 'r323', 'r324', 'r325',
+            'r326', 'r403', 'r407', 'r408', 'r409', 'r410', 'r449', 'r450', 'r9301', 'r9302', 'r9303']   # and its 27 graph rules
+CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
+MAKERS_OR_STANDARDS = {'www.contact.nespresso.com', 'www.nespresso.com', 'www.tassimo.com', 'nescafe.com', 'lavazza.co.uk', 'lavazza.com',
+                       'www.breville.com', 'www.delonghi.com', 'decentespresso.com', 'www.usa.philips.com', 'www.bosch-home.com', 'www.bosch-home.co.uk',
+                       'www.baratza.com', 'mahlkoenig.com', 'www.hario.co.uk', 'aeropress.com', 'www.bialetti.co.nz', 'www.iso.org', 'www.cen.eu'}
+REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'www.which.co.uk'}   # Which? is a consumer association, never a block source alone
+HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
+SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
+
+
+@pytest.fixture(scope='module')
+def pack():
+    return load_pack(MARKET)
+
+
+def jl(p):
+    return json.loads(Path(p).read_text(encoding='utf-8'))
+
+
+def rules_of(pack):
+    return pack['engine']['rules']
+
+
+def type_roles(pack):
+    return {t['id'].split('.', 1)[1] for t in pack['types']}
+
+
+def host_slots(pack):
+    return set(HOST_RE.findall(json.dumps(rules_of(pack), ensure_ascii=False)))
+
+
+def evidence():
+    return {q['id']: q for q in jl(KDIR / 'evidence' / (MARKET + '.json'))['quotes']}
+
+
+# ---------------------------------------------------------------- loads and validates
+def test_loads_and_index_schema(pack):
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / '_index.json'), jl(paths.SCHEMA / 'pack_index.schema.json'))
+    assert pack['domain'] == MARKET
+    for k in ('attr_synonyms', 'role_rules', 'types', 'roles', 'ports', 'groups', 'name_ro', 'scope', 'open_questions', 'known_gaps'):
+        assert pack.get(k), k
+    assert rules_of(pack) and set(pack['engine']['msgs']) >= {'empty_host', 'nothing_related'}
+    assert pack['blocked_sites'] == [] and pack['readable_sites'] == []   # no shop named in git
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / 'fact_cues.json'), jl(paths.SCHEMA / 'pack_fact_cues.schema.json'))
+    jsonschema.validate(pack['other_nouns'], jl(paths.SCHEMA / 'pack_other_nouns.schema.json'))
+
+
+def test_files_are_json_and_lf():
+    files = [f for f in KDIR.rglob('*') if f.is_file()] + [Path(__file__)]
+    assert len(files) > 30
+    for f in files:
+        b = f.read_bytes()
+        assert b'\r\n' not in b, f
+        if f.suffix == '.json':
+            json.loads(b.decode('utf-8'))
+
+
+def test_only_reference_sources_or_test_domains():
+    """a link is a machine, part or hob maker, a consumer association or a standard body; a shop page would be an invented *.example.test host"""
+    for f in KDIR.rglob('*'):
+        if f.is_file():
+            for host in re.findall(r'https?://([^/"\s)]+)', f.read_text(encoding='utf-8')):
+                assert host.endswith('.example.test') or host in REFERENCE_HOSTS, (f.name, host)
+
+
+# ---------------------------------------------------------------- rules: kind, basis, evidence
+def test_enough_rules_and_ports(pack):
+    assert len(rules_of(pack)) >= 8
+    assert len(fit_ports(pack)) >= 4
+
+
+def test_rules_kind_basis_unique(pack):
+    ids = [r['id'] for r in rules_of(pack)]
+    assert len(ids) == len(set(ids))
+    for r in rules_of(pack):
+        assert r['kind'] in KINDS, r['id']
+        assert r.get('basis') in BASES, r['id']
+        assert r.get('slot'), r['id']
+        assert set(r.get('roles') or []) <= type_roles(pack), r['id']
+    assert set(pack['engine']['main_slots']) <= {r['slot'] for r in rules_of(pack)}
+
+
+def _can_block(r):
+    if r['basis'] not in CAN_BLOCK:
+        return False
+    if r['kind'] == 'table':
+        return any(c['lvl'] == 'block' for c in r['cases'])
+    return True
+
+
+def test_no_block_on_practice_or_premise(pack):
+    for r in rules_of(pack):
+        if r['basis'] in ('practice', 'premise'):
+            assert r.get('out_lvl') in (None, 'warn') and all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
+
+
+def test_no_tolerance_in_the_pack(pack):
+    """the v1 tolerances (+-0,6 mm web_claim, 0 mm assumed) are not kept: no rule has a tol"""
+    assert not [r['id'] for r in rules_of(pack) if r.get('tol') or r.get('tolerance')]
+
+
+def test_every_rule_has_evidence(pack):
+    ev = evidence()
+    ids = {r['id'] for r in rules_of(pack)}
+    for r in rules_of(pack):
+        assert r.get('evidence_id') in ev, r['id']
+        assert r['evidence_id'] == r['evidence_ids'][0] and set(r['evidence_ids']) <= set(ev), r['id']
+        e = ev[r['evidence_id']]
+        assert e['url'] == r['evidence_url'] and e['quote'] == r['evidence_quote'], r['id']
+        for i in r['evidence_ids']:
+            assert r['id'] in ev[i]['rules'], (r['id'], i)
+    for e in ev.values():
+        assert e['rules'] and set(e['rules']) <= ids, e['id']
+        assert len(e['quote'].split()) < 15, e['id']
+        assert e['url'].startswith('https://') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', e['read']), e['id']
+
+
+def test_block_rules_cite_two_independent_domains(pack):
+    ev = evidence()
+    for r in rules_of(pack):
+        if _can_block(r) and r['basis'] != 'list':
+            hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
+            assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, (r['id'], hosts)
+            assert (r.get('src') or {}).get('text'), r['id']
+
+
+def test_list_basis_never_blocks_without_the_page(pack):
+    for r in rules_of(pack):
+        if r['basis'] == 'list':
+            assert all(c['lvl'] != 'block' or c.get('quote') for c in r.get('cases') or []), r['id']
+            assert r['kind'] != 'range_fit' or r.get('quote'), r['id']
+
+
+def test_messages_follow_the_label_words(pack):
+    for r in rules_of(pack):
+        m = r.get('msgs') or {}
+        for k in ('below', 'above', 'block', 'unmet'):
+            if k in m:
+                start = 'Atenție:' if r['basis'] in ('practice', 'premise') or r.get('out_lvl') == 'warn' else 'Nu se potrivește:'
+                assert m[k].startswith(start), (r['id'], k)
+        for k in ('ok', 'fits', 'fits_wild', 'met'):
+            if k in m:
+                assert m[k].startswith('Se potrivește:') and 'nu știm' not in m[k].lower(), (r['id'], k)
+        for k in ('missing_prod', 'missing_host', 'unknown', 'out_of_enum'):
+            if k in m:
+                assert m[k].startswith('Nu știm:'), (r['id'], k)
+        for c in r.get('cases') or []:
+            want = {'block': ('Nu se potrivește',), 'warn': ('Atenție:',), 'unknown': ('Nu știm:',), 'fits': ('Se potrivește:',)}[c['lvl']]
+            assert c['msg'].startswith(want), r['id']
+
+
+def test_same_burr_or_portafilter_diameter_never_fits(pack):
+    """burrs and portafilters are model-specific: the same diameter is unknown, never a fit"""
+    rs = {r['id']: r for r in rules_of(pack)}
+    assert not [c for c in rs['burr_size']['cases'] if c['lvl'] == 'fits']
+    pf = [c for c in rs['pf_class']['cases'] if 'espresso_portafilter' in json.dumps(c['when'])]
+    assert pf and all(c['lvl'] == 'unknown' for c in pf)
+
+
+# ---------------------------------------------------------------- ports: unit or enum, labels
+def test_no_port_without_a_unit_or_an_enum(pack):
+    syn = pack['attr_synonyms']
+    for a, e in syn.items():
+        assert e['type'] in ('number', 'range', 'enum', 'bool'), a
+        assert set(e.get('roles') or []) <= type_roles(pack), a
+        if e['type'] in ('number', 'range'):
+            assert e.get('to') is not None, a
+            for rx in e['re']:
+                re.compile(rx)
+        for rxs in (e.get('enum') or {}).values():
+            for rx in rxs:
+                re.compile(rx)
+    ports = {p['key']: p for p in pack['ports']}
+    for p in ports.values():
+        assert p['kind'] in ('numeric', 'enum', 'range', 'bool'), p['key']
+        assert p['kind'] not in ('numeric', 'range') or p.get('unit'), p['key']
+        assert p.get('label_ro'), p['key']
+        assert p['side'] == 'buyer' or p.get('label_product_ro'), p['key']
+    labels = pack['engine']['labels']
+    for a in set(SP_RE.findall(json.dumps(rules_of(pack)))):
+        assert a in syn and a in ports, a
+    for s in host_slots(pack):
+        assert s in ports, 'buyer slot %s has no port (label, unit)' % s
+        assert ports[s]['kind'] != 'enum' or s in labels, 'enum buyer slot %s has no engine.labels (select options)' % s
+
+
+def test_every_attr_has_a_romanian_label(pack):
+    keys = {p['key'] for p in pack['ports']} | set(pack['attr_synonyms'])
+    for product in (False, True):
+        lab = attr_labels(pack, product=product)
+        assert sorted(k for k in keys if not lab.get(k)) == []
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / 'attr_labels.json'), jl(paths.SCHEMA / 'pack_attr_labels.schema.json'))
+
+
+def test_buyer_slots_get_romanian_labels(pack):
+    slots = make_config.infer_slots(pack)
+    assert set(slots) == host_slots(pack)
+    for n, s in slots.items():
+        assert not s['label'].lower().startswith(n.replace('_', ' ')), n
+    assert all(slots[s]['type'] == 'select' for s in ('pf_class', 'capsule_system', 'water_filter', 'grinder_burr', 'v60_size', 'aeropress_size', 'hob'))
+
+
+def test_fit_ports(pack):
+    fp = {p['id']: p for p in fit_ports(pack)}
+    assert {'pf_mm', 'pf_range_mm', 'capsule_system', 'water_filter', 'burr_mm', 'v60_size', 'aeropress_size', 'induction'} <= set(fp)
+    assert all(p['label_ro'] and p['label_product_ro'] for p in fp.values())
+    assert not set(fp) & set(pack['port_optional'])
+
+
+# ---------------------------------------------------------------- roles: catalogue, scope, groups
+def test_roles_are_in_the_catalogue_and_the_scope(pack):
+    cat = set(load_roles())
+    sc = in_scope(pack)
+    jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
+    rr = pack['role_rules']
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
+    used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
+    assert used <= cat, sorted(used - cat)
+    assert sc == type_roles(pack) and sc <= cat
+    for r in rules_of(pack):
+        assert set(r.get('roles') or []) <= sc, r['id']
+    assert {r for _, rs in pack['groups'] for r in rs} == sc
+    assert 'other' not in used and not [r for r in used if r.startswith('other')]
+
+
+def test_role_rules_compile(pack):
+    rr = pack['role_rules']
+    for part in ('categories', 'title', 'veto', 'suspect'):
+        for x in rr[part]:
+            re.compile(x['re'])
+            for k in ('page_re', 'unless'):
+                if x.get(k):
+                    re.compile(x[k])
+
+
+def test_hosts_use_rule_slots(pack):
+    h = jl(KDIR / 'hosts.json')
+    slots = host_slots(pack)
+    labels = pack['engine']['labels']
+    assert set(h['slots_of_the_market']) == slots
+    for name, host in h['hosts'].items():
+        assert host and set(host) <= slots, name
+        assert len(h['host_sources'].get(name) or []) >= 2, name
+        for s, v in host.items():
+            if s in labels:
+                assert str(v) in labels[s], (name, s, v)
+            else:
+                assert isinstance(v, (int, float)) and v > 0, (name, s)
+
+
+def test_rounds_pair_slots_and_research_files():
+    r = jl(KDIR / 'rounds.json')
+    assert r['market'] == MARKET and r['thresholds']['max_false_allows'] == 0 and r['rounds'] == []
+    doc = jl(KDIR / 'pair_slots.json')
+    jsonschema.validate(doc, jl(paths.SCHEMA / 'pair_slots.schema.json'))
+    assert doc['market'] == MARKET
+    assert jl(paths.pack_dir(MARKET) / 'known_gaps.json') and jl(paths.pack_dir(MARKET) / 'open_questions.json')
+    terms = (KDIR / 'terms.md').read_text(encoding='utf-8')
+    assert len([ln for ln in terms.splitlines() if ln.startswith('| ') and not ln.startswith('| term')]) >= 40
+    dec = (KDIR / 'decisions.md').read_text(encoding='utf-8')
+    for rid in [r['id'] for r in rules_of(load_pack(MARKET))] + V1_RULES:
+        assert '`%s`' % rid in dec, rid
+
+
+# ---------------------------------------------------------------- shop rows (invented)
+def R(i, t, cats, spec, desc=''):
+    return {'id': str(i), 'title': t, 'categories': cats, 'spec': spec, 'desc': desc, 'url': 'https://shop.example.test/produs/p%d/' % i}
+
+
+ROWS = [
+    R(1, 'Tamper din oțel inoxidabil 58 mm', [], {}),
+    R(2, 'Tamper 58,35 mm cu mâner din lemn', [], {}),
+    R(3, 'Tamper 58.5 mm', [], {}),
+    R(4, 'Tamper 51 mm cu bază plată', [], {}),
+    R(5, 'Distribuitor cafea 53 mm', [], {}),
+    R(6, 'Puck screen 58.5 mm inox', [], {}),
+    R(7, 'Portafiltru bottomless 54 mm', [], {}),
+    R(8, 'Sită dublă pentru portafiltru 58 mm', [], {}),
+    R(9, 'Sită oarbă 58 mm pentru backflush', [], {}),
+    R(10, 'Pâlnie dozare magnetică 57-58,4 mm', [], {}),
+    R(11, 'Capsule Nespresso Original Ristretto, 10 buc', [], {}),
+    R(12, 'Capsule compatibile Nespresso, 10 buc', [], {}),
+    R(13, 'Capsule Nespresso Vertuo Double Espresso', [], {}),
+    R(14, 'Capsule NESCAFÉ Dolce Gusto Cappuccino', [], {}),
+    R(15, 'T DISC TASSIMO Latte Macchiato', [], {}),
+    R(16, 'Capsule Lavazza compatibile Nespresso Original', [], {}),
+    R(17, 'Capsule Lavazza A Modo Mio Passionale', [], {}),
+    R(18, 'Capsule reutilizabile pentru Nespresso Original', [], {}),
+    R(19, 'Filtru de apă Philips AquaClean CA6903/10', [], {}),
+    R(20, 'Filtru apă Bosch BRITA Intenza TCZ7003', [], {}),
+    R(21, 'Filtru de apă DeLonghi DLSC002', [], {}),
+    R(22, 'Set freze 64 mm pentru râșniță', [], {}),
+    R(23, 'Râșniță electrică cu freze plate de 54 mm', [], {}),
+    R(24, 'Filtre hârtie Hario V60 02, 100 buc', [], {}),
+    R(25, 'Filtre hârtie AeroPress, 350 buc', [], {}),
+    R(26, 'Filtre hârtie AeroPress XL, 200 buc', [], {}),
+    R(27, 'Ibric moka 6 cești', [], {}, 'Ibricul nu este compatibil cu plita cu inducție.'),
+    R(28, 'Ibric moka inox pentru inducție 4 cești', [], {}),
+    R(29, 'Cană spumare lapte 600 ml', [], {}),
+    R(30, 'Tablete curățare espressor, 10 buc', [], {}),
+    R(31, 'Soluție decalcifiere espressor 500 ml', [], {}),
+    R(32, 'Espressor cu portafiltru 58 mm, 15 bar', [], {}),
+    R(33, 'Espressor cu capsule Nespresso Vertuo Pop', [], {}),
+    R(34, 'Garnitură grup 73x57x8,5 mm', [], {}),
+    R(35, 'Suport capsule rotativ', [], {}),
+    R(36, 'Ibric moka aluminiu 3 cești', [], {}),
+    R(37, 'Tamper 51/53/58 mm reglabil', [], {}),
+]
+WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
+              'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
+              'coffee_capsule', 'reusable_capsule', 'coffee_water_filter', 'coffee_water_filter', 'coffee_water_filter', 'grinder_burr', 'coffee_grinder',
+              'coffee_paper_filter', 'coffee_paper_filter', 'coffee_paper_filter', 'moka_pot', 'moka_pot', 'milk_jug', 'coffee_cleaner', 'coffee_descaler',
+              'espresso_machine', 'capsule_machine', 'group_gasket', 'uncertain', 'moka_pot', 'tamper']
+
+
+def _val(v):
+    return v['v'] if isinstance(v, dict) and 'v' in v else v
+
+
+@pytest.fixture(scope='module')
+def built(pack):
+    roles, why, _, _ = classify_role.classify_all(ROWS, pack)
+    mapped, _ = map_attrs.map_all(ROWS, pack, roles)
+    return roles, why, mapped
+
+
+def test_shop_rows_roles(built):
+    assert [built[0][r['id']] for r in ROWS] == WANT_ROLES
+
+
+def test_shop_rows_values(built):
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    assert sp['1'] == {'pf_mm': 58} and sp['2'] == {'pf_mm': 58.35} and sp['3'] == {'pf_mm': 58.5} and sp['4'] == {'pf_mm': 51}
+    assert sp['5'] == {'pf_mm': 53} and sp['6'] == {'pf_mm': 58.5} and sp['7'] == {'pf_mm': 54} and sp['8'] == {'pf_mm': 58} and sp['9'] == {'pf_mm': 58}
+    assert sp['10']['pf_range_mm']['lo'] == 57 and sp['10']['pf_range_mm']['hi'] == 58.4 and 'pf_mm' not in sp['10']   # a range is never one size
+    assert sp['11'] == {'capsule_system': 'nespresso_original'} and sp['12'] == {'capsule_system': 'nespresso'}   # «Nespresso» alone: no line
+    assert sp['13'] == {'capsule_system': 'nespresso_vertuo'} and sp['14'] == {'capsule_system': 'dolce_gusto'} and sp['15'] == {'capsule_system': 'tassimo'}
+    assert sp['16'] == {'capsule_system': 'nespresso_original'}   # «Lavazza» is a brand, not the A Modo Mio system
+    assert sp['17'] == {'capsule_system': 'lavazza_amm'} and sp['18'] == {'capsule_system': 'nespresso_original'}
+    assert sp['19'] == {'water_filter': 'philips_aquaclean'} and sp['20'] == {'water_filter': 'bsh_intenza'} and sp['21'] == {'water_filter': 'delonghi'}
+    assert sp['22'] == {'burr_mm': 64} and sp['23'] == {'burr_mm': 54}
+    assert sp['24'] == {'v60_size': '02'} and sp['25'] == {'aeropress_size': 'standard'} and sp['26'] == {'aeropress_size': 'xl'}
+    assert sp['27'] == {'induction': 'no'} and sp['28'] == {'induction': 'yes'}
+    assert sp['29'] == {'milk_ml': 600}
+    assert sp['36'] == {}   # «aluminiu» alone is never read as «no induction» (Moka Induction is aluminium with a steel base)
+    assert sp['37'] == {}   # a list of sizes is never one size
+    assert sp['30'] == {} and sp['31'] == {} and sp['34'] == {}   # never a value the page does not give
+
+
+HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
+P58, P54, P51 = 'Espressor cu portafiltru de 58 mm', 'Espressor cu portafiltru de 54 mm', 'Espressor cu portafiltru de 51 mm'
+ORIG, VERT, DG, TAS, AMM = 'Aparat Nespresso Original', 'Aparat Nespresso Vertuo', 'Aparat NESCAFÉ Dolce Gusto', 'Aparat TASSIMO', 'Aparat Lavazza A Modo Mio'
+AQC, BSH = 'Espressor automat Philips cu filtru AquaClean', 'Espressor automat Bosch cu filtru BRITA Intenza'
+G54, V02, AXL, IND = 'Râșniță cu freze de 54 mm', 'Dripper V60 02', 'AeroPress XL', 'Plită cu inducție'
+EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or None)
+    ('1', P58, {}, 'fits', None),
+    ('1', P54, {}, 'block', 'pf'),                                   # a 58 mm tamper does not enter a 54 mm basket
+    ('1', P51, {}, 'block', 'pf'),
+    ('2', P58, {}, 'fits', None),                                    # 58,35 mm: the size the maker recommends for 58 mm baskets
+    ('3', P58, {}, 'unknown', 'pf'),                                 # 58,5 mm: maybe too close, never fits
+    ('4', P58, {}, 'warn', 'pf'),                                    # a smaller tamper leaves a ring
+    ('4', P51, {}, 'fits', None),
+    ('5', P54, {}, 'warn', 'pf'),
+    ('6', P58, {}, 'unknown', 'pf'),                                 # the 58,35 band is for tampers only
+    ('7', P54, {}, 'unknown', 'pf'),                                 # same diameter, the lugs differ: never fits
+    ('7', P58, {}, 'block', 'pf'),
+    ('8', P58, {}, 'warn', 'pf'),                                    # a basket fits MOST portafilters of its size
+    ('8', P54, {}, 'block', 'pf'),
+    ('9', P58, {}, 'warn', 'pf'),
+    ('10', P58, {}, 'fits', None),                                   # 58 inside the page range 57-58,4
+    ('10', P54, {}, 'block', 'pf_range'),                            # outside the page range, the page quote is the basis
+    ('11', ORIG, {}, 'fits', None),
+    ('11', VERT, {}, 'block', 'capsule'),                            # Original and Vertuo never mix
+    ('12', ORIG, {}, 'unknown', 'capsule'),                          # «Nespresso» alone: never fits
+    ('12', VERT, {}, 'unknown', 'capsule'),
+    ('13', VERT, {}, 'warn', 'capsule_note'),                        # not every Vertuo capsule fits every Vertuo machine
+    ('13', ORIG, {}, 'block', 'capsule'),
+    ('14', DG, {}, 'fits', None),
+    ('14', TAS, {}, 'block', 'capsule'),
+    ('14', {}, {'capsule_system': 'dolce_gusto_neo'}, 'unknown', 'capsule'),   # NEO vs classic: not proven
+    ('15', TAS, {}, 'fits', None),
+    ('15', DG, {}, 'block', 'capsule'),
+    ('16', ORIG, {}, 'warn', 'capsule_note'),                        # a third-party capsule: most Original machines, not all
+    ('16', AMM, {}, 'block', 'capsule'),
+    ('17', AMM, {}, 'warn', 'capsule_note'),                         # Lavazza: not every A Modo Mio machine
+    ('17', ORIG, {}, 'block', 'capsule'),
+    ('18', ORIG, {}, 'fits', None),
+    ('19', AQC, {}, 'fits', None),
+    ('19', BSH, {}, 'block', 'water_filter'),
+    ('19', {}, {'water_filter': 'philips_intenza'}, 'unknown', 'water_filter'),   # same maker, another type
+    ('20', BSH, {}, 'fits', None),
+    ('21', AQC, {}, 'block', 'water_filter'),
+    ('22', G54, {}, 'block', 'burr'),
+    ('22', {}, {'grinder_burr': '64'}, 'unknown', 'burr'),           # same diameter: burrs are model-specific, never fits
+    ('24', V02, {}, 'fits', None),
+    ('24', {}, {'v60_size': '01'}, 'warn', 'paper_filter'),
+    ('25', AXL, {}, 'warn', 'paper_filter'),
+    ('26', AXL, {}, 'fits', None),
+    ('27', IND, {}, 'block', 'hob'),
+    ('27', {}, {'hob': 'other'}, 'fits', None),
+    ('28', IND, {}, 'fits', None),
+    ('1', {}, {}, 'unknown', None),                                  # empty host
+]
+
+
+def _host(h, extra):
+    return dict(HOSTS[h] if isinstance(h, str) else h, **extra)
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts_on_shop_rows(pack, built):
+    from portmatch.engine import bundle, run
+    roles, why, mapped = built
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra)} for rid, h, extra, _, _ in EXPECT])
+        for (rid, h, extra, lvl, slot), r in zip(EXPECT, res):
+            assert r['lvl'] == lvl, (rid, h, extra, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+        empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS if roles[r['id']] != 'uncertain'])
+        assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks

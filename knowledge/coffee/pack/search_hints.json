@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:delonghi|breville|sage|gaggia|rancilio|philips|saeco|jura|krups|melitta|siemens)\\b",
+  "msg": "Aici alegi după aparatul tău, nu după marcă: completează în stânga mărimea portafiltrului, sistemul de capsule, filtrul de apă sau frezele râșniței."
+ }
+]

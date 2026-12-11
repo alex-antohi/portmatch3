@@ -1,0 +1,558 @@
+{
+ "id": "pf_class",
+ "slot": "pf",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "espresso_portafilter",
+  "filter_basket",
+  "blind_basket",
+  "dosing_funnel"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.pf_mm",
+   "empty": true
+  }
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.breville.com/en-ca/product/BES870",
+  "quote": "54 mm stainless steel portafilter delivers full flavor",
+  "text": "v1 rules r323, r324, r325 and r310 (portafilter and basket size, tolerance 0 assumed): a machine has one portafilter size; a portafilter, basket, blind basket or funnel of another class does not fit; the same class is a warning for a basket (most, not all) and unknown for a portafilter (the lugs differ)"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.pf_class",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul e de {sp.pf_mm|fmt} mm; spune mărimea portafiltrului tău (ex. 51, 54 sau 58 mm)."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 49
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "espresso_portafilter"
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: portafiltrul are {sp.pf_mm|fmt} mm, ca al tău, dar urechile de prindere diferă de la o mașină la alta; verifică modelele scrise pe pagină."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 49
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "filter_basket",
+       "blind_basket"
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: coșul are {sp.pf_mm|fmt} mm, ca portafiltrul tău; producătorii spun că se potrivește în majoritatea portafiltrelor de această mărime, nu în toate."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 49
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul e de {sp.pf_mm|fmt} mm, cât portafiltrul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 51
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "espresso_portafilter"
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: portafiltrul are {sp.pf_mm|fmt} mm, ca al tău, dar urechile de prindere diferă de la o mașină la alta; verifică modelele scrise pe pagină."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 51
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "filter_basket",
+       "blind_basket"
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: coșul are {sp.pf_mm|fmt} mm, ca portafiltrul tău; producătorii spun că se potrivește în majoritatea portafiltrelor de această mărime, nu în toate."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 51
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul e de {sp.pf_mm|fmt} mm, cât portafiltrul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 53
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "espresso_portafilter"
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: portafiltrul are {sp.pf_mm|fmt} mm, ca al tău, dar urechile de prindere diferă de la o mașină la alta; verifică modelele scrise pe pagină."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 53
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "filter_basket",
+       "blind_basket"
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: coșul are {sp.pf_mm|fmt} mm, ca portafiltrul tău; producătorii spun că se potrivește în majoritatea portafiltrelor de această mărime, nu în toate."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 53
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul e de {sp.pf_mm|fmt} mm, cât portafiltrul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 54
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "espresso_portafilter"
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: portafiltrul are {sp.pf_mm|fmt} mm, ca al tău, dar urechile de prindere diferă de la o mașină la alta; verifică modelele scrise pe pagină."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 54
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "filter_basket",
+       "blind_basket"
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: coșul are {sp.pf_mm|fmt} mm, ca portafiltrul tău; producătorii spun că se potrivește în majoritatea portafiltrelor de această mărime, nu în toate."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 54
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul e de {sp.pf_mm|fmt} mm, cât portafiltrul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 57
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "espresso_portafilter"
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: portafiltrul are {sp.pf_mm|fmt} mm, ca al tău, dar urechile de prindere diferă de la o mașină la alta; verifică modelele scrise pe pagină."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 57
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "filter_basket",
+       "blind_basket"
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: coșul are {sp.pf_mm|fmt} mm, ca portafiltrul tău; producătorii spun că se potrivește în majoritatea portafiltrelor de această mărime, nu în toate."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 57
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul e de {sp.pf_mm|fmt} mm, cât portafiltrul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 58
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "espresso_portafilter"
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: portafiltrul are {sp.pf_mm|fmt} mm, ca al tău, dar urechile de prindere diferă de la o mașină la alta; verifică modelele scrise pe pagină."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 58
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "filter_basket",
+       "blind_basket"
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: coșul are {sp.pf_mm|fmt} mm, ca portafiltrul tău; producătorii spun că se potrivește în majoritatea portafiltrelor de această mărime, nu în toate."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 58
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul e de {sp.pf_mm|fmt} mm, cât portafiltrul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pf_mm",
+        "gte": 50
+       },
+       {
+        "p": "sp.pf_mm",
+        "lte": 48
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul e de {sp.pf_mm|fmt} mm, iar portafiltrul tău are {h.pf_class} mm; o mașină are o singură mărime de portafiltru."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pf_mm",
+        "gte": 52
+       },
+       {
+        "p": "sp.pf_mm",
+        "lte": 50
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul e de {sp.pf_mm|fmt} mm, iar portafiltrul tău are {h.pf_class} mm; o mașină are o singură mărime de portafiltru."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pf_mm",
+        "gte": 54
+       },
+       {
+        "p": "sp.pf_mm",
+        "lte": 52
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul e de {sp.pf_mm|fmt} mm, iar portafiltrul tău are {h.pf_class} mm; o mașină are o singură mărime de portafiltru."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pf_mm",
+        "gte": 55
+       },
+       {
+        "p": "sp.pf_mm",
+        "lte": 53
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul e de {sp.pf_mm|fmt} mm, iar portafiltrul tău are {h.pf_class} mm; o mașină are o singură mărime de portafiltru."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pf_mm",
+        "gte": 58
+       },
+       {
+        "p": "sp.pf_mm",
+        "lte": 56
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul e de {sp.pf_mm|fmt} mm, iar portafiltrul tău are {h.pf_class} mm; o mașină are o singură mărime de portafiltru."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pf_mm",
+        "gte": 59
+       },
+       {
+        "p": "sp.pf_mm",
+        "lte": 57
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul e de {sp.pf_mm|fmt} mm, iar portafiltrul tău are {h.pf_class} mm; o mașină are o singură mărime de portafiltru."
+  },
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, aproape de portafiltrul tău de {h.pf_class} mm, dar nu exact; verifică pe pagina produsului."
+  }
+ ],
+ "evidence_id": "breville_pf_54",
+ "evidence_ids": [
+  "breville_pf_54",
+  "delonghi_tamper_51",
+  "decent_baskets_most"
+ ],
+ "evidence_url": "https://www.breville.com/en-ca/product/BES870",
+ "evidence_quote": "54 mm stainless steel portafilter delivers full flavor"
+}

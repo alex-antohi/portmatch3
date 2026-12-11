@@ -1,0 +1,79 @@
+{
+ "id": "capsule_line_note",
+ "slot": "capsule_note",
+ "kind": "table",
+ "basis": "practice",
+ "roles": [
+  "coffee_capsule",
+  "reusable_capsule"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.capsule_system",
+   "empty": true
+  }
+ },
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.capsule_system",
+      "eq": "nespresso_vertuo"
+     },
+     {
+      "p": "h.capsule_system",
+      "eq": "nespresso_vertuo"
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: nu orice capsulă Vertuo merge în orice aparat Vertuo (mărimile mari, ex. Carafe); verifică lista aparatelor pe pagina produsului."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.capsule_system",
+      "eq": "lavazza_amm"
+     },
+     {
+      "p": "h.capsule_system",
+      "eq": "lavazza_amm"
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: Lavazza spune că unele capsule A Modo Mio nu merg în aparatele Espria, Magia și Fantasia; verifică modelul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.capsule_system",
+      "eq": "nespresso_original"
+     },
+     {
+      "p": "h.capsule_system",
+      "eq": "nespresso_original"
+     },
+     {
+      "p": "p.t",
+      "re": "compatib"
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: capsulele compatibile (nu Nespresso) merg în majoritatea aparatelor Original, nu în toate; verifică modelul tău pe pagina produsului."
+  }
+ ],
+ "note": "a same-system capsule that the sources say does not fit EVERY machine of the system: a warning",
+ "evidence_id": "which_vertuo_sizes",
+ "evidence_ids": [
+  "which_vertuo_sizes",
+  "which_third_party",
+  "lavazza_amm_exceptions"
+ ],
+ "evidence_url": "https://www.which.co.uk/reviews/coffee-machines/article/nespresso-original-vs-vertuo-which-one-should-you-buy-aDhrl1R47IcZ",
+ "evidence_quote": "not all are compatible with every Vertuo machine"
+}

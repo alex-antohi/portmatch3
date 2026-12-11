@@ -1,0 +1,81 @@
+{
+ "id": "moka_induction",
+ "slot": "hob",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "moka_pot"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.induction",
+   "empty": true
+  }
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.bosch-home.co.uk/customer-service/get-support/hobs/induction-hob-pans",
+  "quote": "only ferromagnetic cookware is suitable",
+  "text": "v1 rules r9301 / moka_induction (physical): a moka pot the page says does not work on induction does not work on an induction hob without an adapter plate"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.hob",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: spune ce plită ai (cu inducție sau alta); pagina scrie dacă ibricul merge pe inducție."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.hob",
+      "eq": "induction"
+     },
+     {
+      "p": "sp.induction",
+      "eq": "yes"
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: pagina spune că ibricul merge pe inducție."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.hob",
+      "eq": "induction"
+     },
+     {
+      "p": "sp.induction",
+      "eq": "no"
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: pagina spune că ibricul nu merge pe inducție; pe plita ta îți trebuie o placă adaptoare."
+  },
+  {
+   "when": {
+    "p": "h.hob",
+    "eq": "other"
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: plita ta nu e cu inducție; ibricul merge pe ea."
+  }
+ ],
+ "note": "the material alone (aluminiu) is not read: the Bialetti Moka Induction is aluminium with a steel base; only the page's yes / no on induction",
+ "evidence_id": "bosch_ferromagnetic",
+ "evidence_ids": [
+  "bosch_ferromagnetic",
+  "bosch_aluminium",
+  "bialetti_plate"
+ ],
+ "evidence_url": "https://www.bosch-home.co.uk/customer-service/get-support/hobs/induction-hob-pans",
+ "evidence_quote": "only ferromagnetic cookware is suitable"
+}

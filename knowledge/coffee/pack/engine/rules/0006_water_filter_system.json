@@ -1,0 +1,163 @@
+{
+ "id": "water_filter_system",
+ "slot": "water_filter",
+ "kind": "table",
+ "basis": "identity",
+ "roles": [
+  "coffee_water_filter"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.water_filter",
+   "empty": true
+  }
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
+  "quote": "Please use only Philips AquaClean water filter",
+  "text": "v1 rule 410 (water filter cartridge, practice suggestion, unverified) changed: a cartridge fits the machines of its maker system (Philips AquaClean, Bosch / Siemens BRITA Intenza, De'Longhi DLSC002, JURA CLARIS, Krups F088, Melitta Pro Aqua); two types of one maker are unknown"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.water_filter",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: filtrul e {sp.water_filter|lab:water_filter}; spune ce filtru folosește espressorul tău (scris în manual sau pe filtrul vechi)."
+  },
+  {
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "philips_aquaclean"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "philips_aquaclean"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "philips_intenza"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "philips_intenza"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "bsh_intenza"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "bsh_intenza"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "delonghi"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "delonghi"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "jura_claris"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "jura_claris"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "krups_claris"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "krups_claris"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "melitta_pro_aqua"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "melitta_pro_aqua"
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: filtrul e {sp.water_filter|lab:water_filter}, cel pe care îl folosește espressorul tău."
+  },
+  {
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "in": [
+         "philips_aquaclean",
+         "philips_intenza"
+        ]
+       },
+       {
+        "p": "h.water_filter",
+        "in": [
+         "philips_aquaclean",
+         "philips_intenza"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: filtrul e {sp.water_filter|lab:water_filter}, iar espressorul tău folosește {h.water_filter|lab:water_filter}; același producător, alt tip; verifică lista de modele."
+  },
+  {
+   "when": true,
+   "lvl": "block",
+   "msg": "Nu se potrivește: filtrul e {sp.water_filter|lab:water_filter}, iar espressorul tău folosește {h.water_filter|lab:water_filter}; cartușul e făcut pentru aparatele producătorului lui."
+  }
+ ],
+ "note": "only part codes and system names are read; a bare «BRITA Intenza» or «Claris» is not read (two makers use the name)",
+ "evidence_id": "philips_aquaclean_only",
+ "evidence_ids": [
+  "philips_aquaclean_only",
+  "bosch_filter_bosch"
+ ],
+ "evidence_url": "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
+ "evidence_quote": "Please use only Philips AquaClean water filter"
+}

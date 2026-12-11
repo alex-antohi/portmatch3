@@ -1,0 +1,37 @@
+{
+ "id": "v60_filter_size",
+ "slot": "paper_filter",
+ "kind": "enum_fit",
+ "basis": "practice",
+ "roles": [
+  "coffee_paper_filter"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.v60_size",
+   "empty": true
+  }
+ },
+ "host": "h.v60_size",
+ "prod": "sp.v60_size",
+ "enum": [
+  "01",
+  "02",
+  "03"
+ ],
+ "labels": "v60_size",
+ "msgs": {
+  "fits": "Se potrivește: filtrele sunt V60 {prod_lab}, ca dripperul tău.",
+  "block": "Atenție: filtrele sunt V60 {prod_lab}, iar dripperul tău e V60 {host_lab}; hârtia nu are forma dripperului tău.",
+  "missing_prod": "Nu știm: pagina nu scrie mărimea filtrelor V60 (01, 02 sau 03).",
+  "missing_host": "Nu știm: spune mărimea dripperului tău V60 (01, 02 sau 03).",
+  "out_of_enum": "Nu știm: pagina scrie o mărime de filtru pe care nu o știm compara."
+ },
+ "note": "v1 rules r319 / filter_size (standard, block) changed to practice: one maker domain only (Hario)",
+ "evidence_id": "hario_v60_sizes",
+ "evidence_ids": [
+  "hario_v60_sizes"
+ ],
+ "evidence_url": "https://www.hario.co.uk/products/v60-filter-papers-100s",
+ "evidence_quote": "Hario V60 dripper in sizes 01, 02 or 03"
+}

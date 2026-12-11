@@ -1,0 +1,33 @@
+{
+ "note": "capsules, filters, baskets and tampers depend on the machine of the person who gets it; no safe gift",
+ "host_roles": [
+  "espresso_machine",
+  "capsule_machine",
+  "coffee_grinder"
+ ],
+ "host_brands": [
+  "delonghi",
+  "breville",
+  "sage",
+  "gaggia",
+  "rancilio",
+  "la marzocco",
+  "nespresso",
+  "krups",
+  "philips",
+  "saeco",
+  "bosch",
+  "siemens",
+  "jura",
+  "melitta",
+  "lavazza",
+  "tassimo",
+  "dolce gusto",
+  "baratza",
+  "eureka",
+  "mahlkonig"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Capsulele, filtrele de apă, sitele și tamperele depind de aparatul celui care le primește: sistemul de capsule, mărimea portafiltrului, filtrul folosit. Află-le întâi; fără ele nu există un cadou sigur aici."
+}

@@ -1,0 +1,260 @@
+{
+ "pf_mm": {
+  "type": "number",
+  "keys": [
+   "diametru",
+   "diametru baza",
+   "diametrul bazei",
+   "marime",
+   "dimensiune",
+   "diametru portafiltru",
+   "diametru sita"
+  ],
+  "roles": [
+   "tamper",
+   "coffee_distributor",
+   "puck_screen",
+   "espresso_portafilter",
+   "filter_basket",
+   "blind_basket",
+   "dosing_funnel"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<![-–])(?<![-–] )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)",
+   "ø\\s?((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)(?![\\d.,])(?!\\s*[-–/]\\s*\\d)"
+  ]
+ },
+ "pf_range_mm": {
+  "type": "range",
+  "keys": [
+   "diametru",
+   "compatibil",
+   "potrivit pentru"
+  ],
+  "roles": [
+   "dosing_funnel",
+   "filter_basket",
+   "puck_screen",
+   "coffee_distributor"
+  ],
+  "to": "mm",
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "re": [
+   "(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*[-–]\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b"
+  ]
+ },
+ "capsule_system": {
+  "type": "enum",
+  "keys": [
+   "sistem",
+   "compatibil",
+   "compatibilitate",
+   "tip capsula",
+   "sistem capsule"
+  ],
+  "roles": [
+   "coffee_capsule",
+   "reusable_capsule",
+   "capsule_machine"
+  ],
+  "refine": {
+   "nespresso_original": "nespresso",
+   "nespresso_vertuo": "nespresso",
+   "nespresso_pro": "nespresso",
+   "dolce_gusto_neo": "dolce_gusto"
+  },
+  "enum": {
+   "nespresso": [
+    "\\bnespresso\\b"
+   ],
+   "nespresso_original": [
+    "\\bnespresso\\W{0,3}original\\w*",
+    "\\boriginal\\s?line\\b"
+   ],
+   "nespresso_vertuo": [
+    "\\bvertuo\\w*"
+   ],
+   "nespresso_pro": [
+    "\\bnespresso\\W{0,3}pro(?:fessional)?\\b"
+   ],
+   "dolce_gusto": [
+    "\\bdolce\\s?gusto\\b"
+   ],
+   "dolce_gusto_neo": [
+    "\\bdolce\\s?gusto\\W{0,3}neo\\b",
+    "\\bneo\\W{0,3}(?:nescafe\\W{0,3})?dolce\\s?gusto\\b"
+   ],
+   "tassimo": [
+    "\\btassimo\\b",
+    "\\bt[\\s-]?dis[ck]s?\\b"
+   ],
+   "lavazza_amm": [
+    "\\ba\\s?modo\\s?mio\\b"
+   ],
+   "lavazza_blue": [
+    "\\blavazza\\s+blue\\b"
+   ],
+   "lavazza_ep": [
+    "\\bespresso\\s+point\\b"
+   ],
+   "caffitaly": [
+    "\\bcaffitaly\\b"
+   ],
+   "k_fee": [
+    "\\bk[\\s-]?fee\\b"
+   ],
+   "ese": [
+    "\\bese\\b"
+   ]
+  }
+ },
+ "water_filter": {
+  "type": "enum",
+  "keys": [
+   "cod filtru",
+   "tip filtru",
+   "compatibil",
+   "model filtru"
+  ],
+  "roles": [
+   "coffee_water_filter"
+  ],
+  "enum": {
+   "philips_aquaclean": [
+    "\\baqua\\s?clean\\b",
+    "\\bca\\s?6903\\b"
+   ],
+   "philips_intenza": [
+    "\\bca\\s?6702\\b"
+   ],
+   "bsh_intenza": [
+    "\\btcz\\s?7003\\b",
+    "\\btz\\s?70003\\b"
+   ],
+   "delonghi": [
+    "\\bdlsc\\s?002\\b",
+    "\\bser\\s?3017\\b"
+   ],
+   "jura_claris": [
+    "\\bclaris\\s+(?:smart|blue|white|pro)\\w*"
+   ],
+   "krups_claris": [
+    "\\bf\\s?088\\b"
+   ],
+   "melitta_pro_aqua": [
+    "\\bpro\\s?aqua\\b"
+   ]
+  }
+ },
+ "burr_mm": {
+  "type": "number",
+  "keys": [
+   "diametru freze",
+   "freze",
+   "diametru rasnita",
+   "marime freze",
+   "burr"
+  ],
+  "roles": [
+   "grinder_burr",
+   "coffee_grinder"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?:\\bfrez\\w*|\\bburrs?\\b|\\bpietre\\s+de\\s+macinare|\\bmecanism\\w*\\s+de\\s+macinare)\\D{0,30}?(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\b",
+   "(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\s+(?:\\w+\\s+){0,2}?(?:burrs?|frez\\w*)\\b"
+  ]
+ },
+ "v60_size": {
+  "type": "enum",
+  "keys": [
+   "marime",
+   "marime filtru",
+   "dimensiune"
+  ],
+  "roles": [
+   "coffee_paper_filter"
+  ],
+  "enum": {
+   "01": [
+    "\\bv60\\W{0,3}(?:\\w+\\W{1,3}){0,2}?01\\b",
+    "\\bvcf\\W?01\\b"
+   ],
+   "02": [
+    "\\bv60\\W{0,3}(?:\\w+\\W{1,3}){0,2}?02\\b",
+    "\\bvcf\\W?02\\b"
+   ],
+   "03": [
+    "\\bv60\\W{0,3}(?:\\w+\\W{1,3}){0,2}?03\\b",
+    "\\bvcf\\W?03\\b"
+   ]
+  }
+ },
+ "aeropress_size": {
+  "type": "enum",
+  "keys": [],
+  "roles": [
+   "coffee_paper_filter"
+  ],
+  "refine": {
+   "xl": "standard"
+  },
+  "enum": {
+   "xl": [
+    "\\baero\\s?press\\b.{0,30}\\bxl\\b",
+    "\\bxl\\b.{0,30}\\baero\\s?press\\b"
+   ],
+   "standard": [
+    "\\baero\\s?press\\b"
+   ]
+  }
+ },
+ "induction": {
+  "type": "enum",
+  "keys": [
+   "inductie",
+   "compatibil inductie",
+   "tip plita",
+   "plite compatibile"
+  ],
+  "roles": [
+   "moka_pot"
+  ],
+  "enum": {
+   "yes": [
+    "(?<!nu )(?<!nu e )(?<!nu este )\\b(?:compatibil\\w*|potrivit\\w*|merge|functioneaza)\\s+(?:si\\s+)?(?:cu\\s+|pe\\s+|pentru\\s+)?(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b",
+    "\\bpentru\\s+(?:toate\\s+tipurile\\s+de\\s+plite,?\\s+)?(?:inclusiv\\s+)?inductie\\b",
+    "\\binduction\\b(?!\\s+plate)",
+    "^\\s*da\\s*$"
+   ],
+   "no": [
+    "\\bnu\\s+(?:este\\s+|e\\s+)?(?:compatibil\\w*|potrivit\\w*|merge|functioneaza)\\s+(?:cu\\s+|pe\\s+|pentru\\s+)?(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b",
+    "\\b(?:cu\\s+)?exceptia\\s+(?:plitei?\\s+|plitelor\\s+)?(?:cu\\s+)?inductie\\b",
+    "\\bnot\\s+(?:suitable|compatible)\\s+(?:for|with)\\s+induction\\b",
+    "^\\s*nu\\s*$"
+   ]
+  }
+ },
+ "milk_ml": {
+  "type": "number",
+  "keys": [
+   "capacitate",
+   "volum"
+  ],
+  "roles": [
+   "milk_jug"
+  ],
+  "to": "ml",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(\\d{3,4})\\s?ml\\b"
+  ]
+ }
+}

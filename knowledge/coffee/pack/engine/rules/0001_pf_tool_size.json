@@ -1,0 +1,455 @@
+{
+ "id": "pf_tool_size",
+ "slot": "pf",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "tamper",
+  "coffee_distributor",
+  "puck_screen"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.pf_mm",
+   "empty": true
+  }
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.breville.com/en-au/product/BEA202WLW0ZAN1",
+  "quote": "Compatible with 54mm Breville portafilters.",
+  "text": "v1 rules pf_dia (c311, r9303, c321, c316, r314, r315), tolerance +-0,6 mm (web_claim, dropped): a tamper, a distributor or a puck screen is made for one portafilter size; 1 mm or more over the size does not enter the basket; a smaller one is a warning; a tamper base of 58,35 mm fits a 58 mm basket (Decent)"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.pf_class",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm; spune mărimea portafiltrului tău (ex. 51, 54 sau 58 mm)."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 49
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul are {sp.pf_mm|fmt} mm, cât portafiltrul tău de {h.pf_class} mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 51
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul are {sp.pf_mm|fmt} mm, cât portafiltrul tău de {h.pf_class} mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 53
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul are {sp.pf_mm|fmt} mm, cât portafiltrul tău de {h.pf_class} mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 54
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul are {sp.pf_mm|fmt} mm, cât portafiltrul tău de {h.pf_class} mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 57
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul are {sp.pf_mm|fmt} mm, cât portafiltrul tău de {h.pf_class} mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "eq": 58
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: produsul are {sp.pf_mm|fmt} mm, cât portafiltrul tău de {h.pf_class} mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "p.r",
+      "in": [
+       "tamper"
+      ]
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 58
+     },
+     {
+      "p": "sp.pf_mm",
+      "lte": 58.35
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: o bază de tamper de {sp.pf_mm|fmt} mm e mărimea pe care producătorii o recomandă pentru coșurile de 58 mm."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gte": 50
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul are {sp.pf_mm|fmt} mm, iar portafiltrul tău {h.pf_class} mm; nu intră în coș."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gte": 52
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul are {sp.pf_mm|fmt} mm, iar portafiltrul tău {h.pf_class} mm; nu intră în coș."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gte": 54
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul are {sp.pf_mm|fmt} mm, iar portafiltrul tău {h.pf_class} mm; nu intră în coș."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gte": 55
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul are {sp.pf_mm|fmt} mm, iar portafiltrul tău {h.pf_class} mm; nu intră în coș."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gte": 58
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul are {sp.pf_mm|fmt} mm, iar portafiltrul tău {h.pf_class} mm; nu intră în coș."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gte": 59
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: produsul are {sp.pf_mm|fmt} mm, iar portafiltrul tău {h.pf_class} mm; nu intră în coș."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 49
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, puțin peste portafiltrul tău de {h.pf_class} mm; poate fi prea strâns în coșul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 51
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, puțin peste portafiltrul tău de {h.pf_class} mm; poate fi prea strâns în coșul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 53
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, puțin peste portafiltrul tău de {h.pf_class} mm; poate fi prea strâns în coșul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 54
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, puțin peste portafiltrul tău de {h.pf_class} mm; poate fi prea strâns în coșul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 57
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, puțin peste portafiltrul tău de {h.pf_class} mm; poate fi prea strâns în coșul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "gt": 58
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: produsul are {sp.pf_mm|fmt} mm, puțin peste portafiltrul tău de {h.pf_class} mm; poate fi prea strâns în coșul tău."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "49"
+     },
+     {
+      "p": "sp.pf_mm",
+      "lt": 49
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: produsul are {sp.pf_mm|fmt} mm, mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "51"
+     },
+     {
+      "p": "sp.pf_mm",
+      "lt": 51
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: produsul are {sp.pf_mm|fmt} mm, mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "53"
+     },
+     {
+      "p": "sp.pf_mm",
+      "lt": 53
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: produsul are {sp.pf_mm|fmt} mm, mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "54"
+     },
+     {
+      "p": "sp.pf_mm",
+      "lt": 54
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: produsul are {sp.pf_mm|fmt} mm, mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "57"
+     },
+     {
+      "p": "sp.pf_mm",
+      "lt": 57
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: produsul are {sp.pf_mm|fmt} mm, mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "eq": "58"
+     },
+     {
+      "p": "sp.pf_mm",
+      "lt": 58
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: produsul are {sp.pf_mm|fmt} mm, mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine."
+  }
+ ],
+ "note": "the buyer picks the portafilter class (49, 51, 53, 54, 57, 58 mm); a product a little over the class (58,5 for 58) is unknown, never fits",
+ "evidence_id": "breville_tamper_54",
+ "evidence_ids": [
+  "breville_tamper_54",
+  "delonghi_tamper_51",
+  "decent_58_35",
+  "decent_no_58_5",
+  "decent_smaller"
+ ],
+ "evidence_url": "https://www.breville.com/en-au/product/BEA202WLW0ZAN1",
+ "evidence_quote": "Compatible with 54mm Breville portafilters."
+}

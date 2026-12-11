@@ -1,0 +1,26 @@
+{
+ "in_scope": [
+  "blind_basket",
+  "capsule_machine",
+  "coffee_capsule",
+  "coffee_cleaner",
+  "coffee_descaler",
+  "coffee_distributor",
+  "coffee_dripper",
+  "coffee_grinder",
+  "coffee_paper_filter",
+  "coffee_water_filter",
+  "dosing_funnel",
+  "espresso_machine",
+  "espresso_portafilter",
+  "filter_basket",
+  "grinder_burr",
+  "group_gasket",
+  "milk_jug",
+  "moka_pot",
+  "puck_screen",
+  "reusable_capsule",
+  "shower_screen",
+  "tamper"
+ ]
+}

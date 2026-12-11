@@ -1,0 +1,69 @@
+{
+ "pf_class": {
+  "49": "49 mm",
+  "51": "51 mm",
+  "53": "53 mm",
+  "54": "54 mm",
+  "57": "57 mm",
+  "58": "58 mm"
+ },
+ "capsule_system": {
+  "nespresso": "Nespresso (linia nescrisă)",
+  "nespresso_original": "Nespresso Original",
+  "nespresso_vertuo": "Nespresso Vertuo",
+  "nespresso_pro": "Nespresso Professional",
+  "dolce_gusto": "NESCAFÉ Dolce Gusto",
+  "dolce_gusto_neo": "NESCAFÉ Dolce Gusto NEO",
+  "tassimo": "TASSIMO (T DISC)",
+  "lavazza_amm": "Lavazza A Modo Mio",
+  "lavazza_blue": "Lavazza Blue",
+  "lavazza_ep": "Lavazza Espresso Point",
+  "caffitaly": "Caffitaly",
+  "k_fee": "K-fee",
+  "ese": "paduri ESE (44 mm)"
+ },
+ "water_filter": {
+  "philips_aquaclean": "Philips / Saeco AquaClean (CA6903)",
+  "philips_intenza": "Philips / Saeco BRITA Intenza+ (CA6702)",
+  "bsh_intenza": "Bosch / Siemens BRITA Intenza (TCZ7003, TZ70003)",
+  "delonghi": "De'Longhi (DLSC002)",
+  "jura_claris": "JURA CLARIS (Smart, Blue, White, Pro)",
+  "krups_claris": "Krups Claris (F088)",
+  "melitta_pro_aqua": "Melitta Pro Aqua"
+ },
+ "grinder_burr": {
+  "38": "38 mm",
+  "40": "40 mm",
+  "47": "47 mm",
+  "48": "48 mm",
+  "50": "50 mm",
+  "54": "54 mm",
+  "55": "55 mm",
+  "58": "58 mm",
+  "60": "60 mm",
+  "63": "63 mm",
+  "64": "64 mm",
+  "65": "65 mm",
+  "68": "68 mm",
+  "71": "71 mm",
+  "74": "74 mm",
+  "75": "75 mm",
+  "78": "78 mm",
+  "80": "80 mm",
+  "83": "83 mm",
+  "98": "98 mm"
+ },
+ "v60_size": {
+  "01": "01",
+  "02": "02",
+  "03": "03"
+ },
+ "aeropress_size": {
+  "standard": "standard (Original, Clear, Premium, Go, Go Plus)",
+  "xl": "XL"
+ },
+ "hob": {
+  "induction": "plită cu inducție",
+  "other": "altă plită (gaz, electrică, vitroceramică)"
+ }
+}

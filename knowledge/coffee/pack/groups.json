@@ -1,0 +1,54 @@
+[
+ [
+  "Aparate",
+  [
+   "espresso_machine",
+   "capsule_machine",
+   "coffee_grinder",
+   "coffee_dripper",
+   "moka_pot"
+  ]
+ ],
+ [
+  "Pregătirea espresso-ului",
+  [
+   "tamper",
+   "coffee_distributor",
+   "dosing_funnel",
+   "puck_screen"
+  ]
+ ],
+ [
+  "Piese pentru espressor",
+  [
+   "espresso_portafilter",
+   "filter_basket",
+   "blind_basket",
+   "group_gasket",
+   "shower_screen",
+   "grinder_burr"
+  ]
+ ],
+ [
+  "Capsule",
+  [
+   "coffee_capsule",
+   "reusable_capsule"
+  ]
+ ],
+ [
+  "Întreținere",
+  [
+   "coffee_water_filter",
+   "coffee_descaler",
+   "coffee_cleaner"
+  ]
+ ],
+ [
+  "Filtre și lapte",
+  [
+   "coffee_paper_filter",
+   "milk_jug"
+  ]
+ ]
+]

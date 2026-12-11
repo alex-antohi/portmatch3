@@ -1,0 +1,32 @@
+{
+ "units": [
+  "mm",
+  "ml",
+  "g"
+ ],
+ "cues": [
+  "\\bportafiltr\\w*\\b",
+  "\\b(?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?\\s?mm\\b",
+  "\\b(?:nespresso|vertuo|dolce\\s?gusto|tassimo|a\\s?modo\\s?mio)\\b",
+  "\\binductie\\b",
+  "\\b(?:aqua\\s?clean|claris|intenza)\\b",
+  "\\bfrez\\w*\\b",
+  "\\bv60\\b",
+  "\\baero\\s?press\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-11 with the coffee pack: portafilter size, capsule system, water filter, burr, paper filter and induction words the build reads in a description"
+}

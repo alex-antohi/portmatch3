@@ -1,0 +1,32 @@
+{
+ "host": [
+  "coffee.espresso_machine",
+  "coffee.capsule_machine",
+  "coffee.coffee_grinder",
+  "coffee.coffee_dripper",
+  "coffee.moka_pot"
+ ],
+ "tool": [
+  "coffee.tamper",
+  "coffee.coffee_distributor",
+  "coffee.dosing_funnel",
+  "coffee.milk_jug"
+ ],
+ "component": [
+  "coffee.espresso_portafilter",
+  "coffee.filter_basket",
+  "coffee.blind_basket",
+  "coffee.puck_screen",
+  "coffee.group_gasket",
+  "coffee.shower_screen",
+  "coffee.grinder_burr"
+ ],
+ "consumable": [
+  "coffee.coffee_capsule",
+  "coffee.reusable_capsule",
+  "coffee.coffee_water_filter",
+  "coffee.coffee_descaler",
+  "coffee.coffee_cleaner",
+  "coffee.coffee_paper_filter"
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "id": "capsule_system",
+ "slot": "capsule",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "coffee_capsule",
+  "reusable_capsule"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.capsule_system",
+   "empty": true
+  }
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.contact.nespresso.com/faq/pl/en/detail/7062",
+  "quote": "Vertuo capsules are only suitable for Vertuo coffee machines",
+  "text": "new (v1 had no capsule rule): a capsule fits the machines of its own system; Nespresso Original and Vertuo never mix; a T DISC works only in TASSIMO; a page with a bare «Nespresso», Dolce Gusto vs NEO, Nespresso Professional and Lavazza Blue vs Espresso Point stay unknown"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.capsule_system",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: capsula e pentru sistemul {sp.capsule_system|lab:capsule_system}; spune ce aparat de capsule ai (ex. Nespresso Original, Vertuo, Dolce Gusto, Tassimo)."
+  },
+  {
+   "when": {
+    "p": "sp.capsule_system",
+    "eq": "nespresso"
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina scrie doar «Nespresso», nu și linia (Original sau Vertuo); capsulele celor două linii nu se potrivesc între ele."
+  },
+  {
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_original"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_original"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_vertuo"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_vertuo"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_pro"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_pro"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "dolce_gusto"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "dolce_gusto"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "dolce_gusto_neo"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "dolce_gusto_neo"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "tassimo"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "tassimo"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "lavazza_amm"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "lavazza_amm"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "lavazza_blue"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "lavazza_blue"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "lavazza_ep"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "lavazza_ep"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "caffitaly"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "caffitaly"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "k_fee"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "k_fee"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "ese"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "ese"
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: capsula e pentru {sp.capsule_system|lab:capsule_system}, ca aparatul tău."
+  },
+  {
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "dolce_gusto"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "dolce_gusto_neo"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "dolce_gusto_neo"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "dolce_gusto"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_original"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_pro"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_pro"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_original"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_vertuo"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_pro"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "nespresso_pro"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "nespresso_vertuo"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "lavazza_blue"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "lavazza_ep"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.capsule_system",
+        "eq": "lavazza_ep"
+       },
+       {
+        "p": "h.capsule_system",
+        "eq": "lavazza_blue"
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: capsula e pentru {sp.capsule_system|lab:capsule_system}, iar aparatul tău e {h.capsule_system|lab:capsule_system}; sursele nu spun clar dacă se potrivesc."
+  },
+  {
+   "when": {
+    "not": {
+     "p": "sp.capsule_system",
+     "in": [
+      "nespresso_original",
+      "nespresso_vertuo",
+      "nespresso_pro",
+      "dolce_gusto",
+      "dolce_gusto_neo",
+      "tassimo",
+      "lavazza_amm",
+      "lavazza_blue",
+      "lavazza_ep",
+      "caffitaly",
+      "k_fee",
+      "ese"
+     ]
+    }
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina scrie un sistem de capsule pe care nu îl știm compara."
+  },
+  {
+   "when": true,
+   "lvl": "block",
+   "msg": "Nu se potrivește: capsula e pentru {sp.capsule_system|lab:capsule_system}, iar aparatul tău e {h.capsule_system|lab:capsule_system}; fiecare sistem are capsula lui."
+  }
+ ],
+ "note": "a page that names two systems is a conflict (unknown); «compatibil Nespresso» without Original or Vertuo is unknown",
+ "evidence_id": "nespresso_lines",
+ "evidence_ids": [
+  "nespresso_lines",
+  "nespresso_interact",
+  "nespresso_vertuo_only",
+  "which_two_systems",
+  "tassimo_only",
+  "tassimo_own_design",
+  "nescafe_designed",
+  "lavazza_for_nespresso"
+ ],
+ "evidence_url": "https://www.contact.nespresso.com/faq/pl/en/detail/7062",
+ "evidence_quote": "Vertuo capsules are only suitable for Vertuo coffee machines"
+}

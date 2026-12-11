@@ -1,0 +1,179 @@
+[
+ {
+  "id": "coffee.espresso_puck_prep",
+  "goal_ro": "Tamper, distribuitor, sită și pâlnie pentru mărimea portafiltrului tău",
+  "phrases_ro": [
+   "tamper 58 mm",
+   "tamper 51 mm",
+   "distribuitor cafea",
+   "puck screen",
+   "palnie dozare",
+   "sita portafiltru"
+  ],
+  "slots": [
+   {
+    "role": "tamper",
+    "node_ids": [
+     "coffee.tamper"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "leveler",
+    "node_ids": [
+     "coffee.coffee_distributor"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "screen",
+    "node_ids": [
+     "coffee.puck_screen"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "funnel",
+    "node_ids": [
+     "coffee.dosing_funnel"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "basket",
+    "node_ids": [
+     "coffee.filter_basket",
+     "coffee.blind_basket",
+     "coffee.espresso_portafilter"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "coffee.capsules",
+  "goal_ro": "Capsule pentru aparatul tău (Nespresso Original sau Vertuo, Dolce Gusto, Tassimo, A Modo Mio)",
+  "phrases_ro": [
+   "capsule nespresso",
+   "capsule vertuo",
+   "capsule dolce gusto",
+   "t disc tassimo",
+   "capsule a modo mio",
+   "capsule reutilizabile"
+  ],
+  "slots": [
+   {
+    "role": "capsule",
+    "node_ids": [
+     "coffee.coffee_capsule",
+     "coffee.reusable_capsule"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "machine",
+    "node_ids": [
+     "coffee.capsule_machine"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "coffee.machine_care",
+  "goal_ro": "Filtru de apă, decalcifiant și curățare pentru espressorul tău",
+  "phrases_ro": [
+   "filtru apa espressor",
+   "aquaclean",
+   "claris",
+   "decalcifiant espressor",
+   "tablete curatare"
+  ],
+  "slots": [
+   {
+    "role": "filter",
+    "node_ids": [
+     "coffee.coffee_water_filter"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "descaler",
+    "node_ids": [
+     "coffee.coffee_descaler",
+     "coffee.coffee_cleaner"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "coffee.grinder_parts",
+  "goal_ro": "Freze de schimb pentru râșnița ta",
+  "phrases_ro": [
+   "freze rasnita",
+   "set freze 64 mm",
+   "freze conice"
+  ],
+  "slots": [
+   {
+    "role": "burr",
+    "node_ids": [
+     "coffee.grinder_burr"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "coffee.filter_brew",
+  "goal_ro": "Filtre de hârtie pentru dripperul V60 sau AeroPress-ul tău; ibric moka pentru plita ta",
+  "phrases_ro": [
+   "filtre v60 02",
+   "filtre aeropress",
+   "ibric moka inductie",
+   "dripper v60"
+  ],
+  "slots": [
+   {
+    "role": "filters",
+    "node_ids": [
+     "coffee.coffee_paper_filter"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "brewer",
+    "node_ids": [
+     "coffee.coffee_dripper",
+     "coffee.moka_pot"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

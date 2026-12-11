@@ -1,0 +1,37 @@
+[
+ {
+  "rule": "capsule_system (attr)",
+  "text": "a capsule page that says only «compatibil Nespresso» (no Original, no Vertuo): read it as Original?",
+  "why": "not read now (unknown). Most third-party capsules are for Original (Which?), but «most» is not proof and Vertuo-compatible third-party capsules may appear"
+ },
+ {
+  "rule": "capsule_system",
+  "text": "NESCAFÉ Dolce Gusto NEO capsules in a classic Dolce Gusto machine, and the reverse",
+  "why": "unknown now: only retailer pages say NEO pods are for NEO machines only; the maker pages read (NEO start adapter) refused automated reading (HTTP 403)"
+ },
+ {
+  "rule": "capsule_system",
+  "text": "Nespresso Professional capsules on an Original machine; Lavazza Blue vs Espresso Point",
+  "why": "unknown now: no maker quote read on 2026-12-11"
+ },
+ {
+  "rule": "pf_tool_size",
+  "text": "a tamper base a little over the class (58,5 mm for a 58 mm basket; 53,3 mm for a 53 mm basket): fits?",
+  "why": "unknown now: Decent recommends 58,35 mm and not 58,5 mm; other makers sell 58,5 mm for «most» 58 mm baskets. Only 58,0-58,35 mm fits a 58 mm class"
+ },
+ {
+  "rule": "pf_class",
+  "text": "a portafilter of the same diameter from another machine maker: the lugs (ears) differ",
+  "why": "unknown now; a list of the machine models the page names could be a list rule (basis list, page quote)"
+ },
+ {
+  "rule": "water_filter_system",
+  "text": "JURA CLARIS Smart vs CLARIS Blue+, Philips AquaClean vs BRITA Intenza+: which machine takes which?",
+  "why": "unknown now (same maker, another type); the maker pages list machine series; a machine-series host table would decide it"
+ },
+ {
+  "rule": "v60_filter_size, aeropress_filter_size",
+  "text": "block a size mismatch?",
+  "why": "warn now: one maker domain each (Hario, AeroPress); a second independent source would make it a block"
+ }
+]

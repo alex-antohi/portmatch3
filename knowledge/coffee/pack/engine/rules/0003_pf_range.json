@@ -1,0 +1,41 @@
+{
+ "id": "pf_range",
+ "slot": "pf_range",
+ "kind": "range_fit",
+ "basis": "list",
+ "roles": [
+  "dosing_funnel",
+  "filter_basket",
+  "puck_screen",
+  "coffee_distributor"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.pf_range_mm",
+   "empty": true
+  }
+ },
+ "x": {
+  "path": "h.pf_class",
+  "num": true
+ },
+ "range_from": {
+  "min": "sp.pf_range_mm.lo",
+  "max": "sp.pf_range_mm.hi"
+ },
+ "unit": "mm",
+ "quote": "sp.pf_range_mm.q",
+ "msgs": {
+  "ok": "Se potrivește: pagina scrie «{q}», iar portafiltrul tău are {x} mm.",
+  "below": "Nu se potrivește: pagina scrie «{q}», iar portafiltrul tău are doar {x} mm.",
+  "above": "Nu se potrivește: pagina scrie «{q}», iar portafiltrul tău are {x} mm.",
+  "missing_host": "Nu știm: pagina scrie «{sp.pf_range_mm.q}»; spune mărimea portafiltrului tău (mm)."
+ },
+ "note": "v1 rules c317 / c318 (funnel ranges 57-58,4 and 57-60 mm, web_claim tolerance 0,6 mm dropped): the range the page writes, basis list: a block cites the page",
+ "evidence_id": "delonghi_tamper_51",
+ "evidence_ids": [
+  "delonghi_tamper_51"
+ ],
+ "evidence_url": "https://www.delonghi.com/en-au/p/tampers-and-knock-boxes-coffee-tamper/DLSC058.html",
+ "evidence_quote": "fits 51mm portafilters"
+}

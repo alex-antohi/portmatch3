@@ -1,0 +1,147 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "^capsule\\b",
+   "role": "coffee_capsule"
+  },
+  {
+   "re": "^tampere?\\b|^tampere\\b",
+   "role": "tamper"
+  },
+  {
+   "re": "^rasnite\\b",
+   "role": "coffee_grinder"
+  },
+  {
+   "re": "^filtre\\s+(?:de\\s+)?apa\\b",
+   "role": "coffee_water_filter"
+  },
+  {
+   "re": "^decalcifi\\w*",
+   "role": "coffee_descaler"
+  }
+ ],
+ "title": [
+  {
+   "re": "\\b(?:decalcifi\\w*|detartr\\w*|anticalcar\\w*|descal\\w*)\\b",
+   "role": "coffee_descaler",
+   "unless": "^(?:espressor|aparat|filtru)\\w*"
+  },
+  {
+   "re": "\\b(?:tablete|pastile|solutie|praf)\\b.*\\bcuratare\\b|\\bcuratare\\b.*\\b(?:tablete|pastile)\\b",
+   "role": "coffee_cleaner"
+  },
+  {
+   "re": "\\bfiltr\\w*\\s+(?:de\\s+)?apa\\b|\\bcartus\\w*\\s+filtr\\w*|\\baqua\\s?clean\\b|\\bclaris\\b|\\bintenza\\b|\\bdlsc\\s?002\\b|\\bpro\\s?aqua\\b",
+   "role": "coffee_water_filter",
+   "unless": "^(?:espressor|aparat|cana|carafa)\\w*"
+  },
+  {
+   "re": "\\bcapsul\\w*\\s+(?:\\w+\\s+)?(?:reutilizabil|reincarcabil|refolosibil)\\w*|\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*\\s+capsul\\w*",
+   "role": "reusable_capsule",
+   "unless": "^(?:suport|cutie|organizator|dozator)\\w*"
+  },
+  {
+   "re": "^(?:espressor|aparat|masin|expresor)\\w*\\b.*\\b(?:capsul\\w*|nespresso|vertuo|dolce\\s?gusto|tassimo|a\\s?modo\\s?mio|caffitaly)\\b",
+   "role": "capsule_machine"
+  },
+  {
+   "re": "\\bcapsul\\w*\\b|\\bt[\\s-]?dis[ck]s?\\b|\\bpaduri\\s+ese\\b",
+   "role": "coffee_capsule",
+   "unless": "\\b(?:espressor\\w*|aparat\\w*|masin\\w*|expresor\\w*)\\b|\\b(?:suport|cutie|organizator|dozator|sertar)\\w*"
+  },
+  {
+   "re": "\\b(?:sita|cos\\w*|filtru)\\s+orb\\w*|\\bblind\\s+(?:basket|filter)\\b|\\bbackflush\\b",
+   "role": "blind_basket"
+  },
+  {
+   "re": "\\bpuck\\s?screen\\b|\\bsita\\w*\\s+(?:de\\s+)?contact\\b",
+   "role": "puck_screen"
+  },
+  {
+   "re": "\\bsita\\w*\\s+(?:de\\s+)?dus\\b|\\bdus\\w*\\s+(?:de\\s+)?grup\\w*|\\bshower\\s+screen\\b",
+   "role": "shower_screen"
+  },
+  {
+   "re": "\\bgarnitur\\w*\\b",
+   "role": "group_gasket",
+   "unless": "^(?:espressor|aparat|ibric|cafetier)\\w*"
+  },
+  {
+   "re": "\\b(?:distribuitor|nivelator|leveler|distributor)\\w*\\b|\\bwdt\\b",
+   "role": "coffee_distributor",
+   "unless": "^(?:tamper|presor)\\w*"
+  },
+  {
+   "re": "\\btamper\\w*\\b|\\bpresor\\w*\\b|\\btasator\\w*\\b",
+   "role": "tamper",
+   "unless": "\\b(?:suport|statie|covor\\w*|mat|stand|husa)\\b"
+  },
+  {
+   "re": "\\b(?:palnie|funnel|dosing\\s+ring)\\b|\\binel\\w*\\s+(?:de\\s+)?dozare\\b",
+   "role": "dosing_funnel"
+  },
+  {
+   "re": "^(?:sita|site|cos|cosuri|filtru)\\b.*\\b(?:portafiltr\\w*|port[\\s-]?filtr\\w*|espresso|\\d\\s?(?:cesti|cani|g)\\b|simpl\\w*|dubl\\w*|presurizat\\w*)|\\bfilter\\s+basket\\b",
+   "role": "filter_basket"
+  },
+  {
+   "re": "\\bportafiltr\\w*|\\bport[\\s-]filtr\\w*|\\bbottomless\\b",
+   "role": "espresso_portafilter",
+   "unless": "^(?:espressor|aparat|tamper|cana)\\w*"
+  },
+  {
+   "re": "^(?:set\\s+)?(?:frez\\w*|burrs?)\\b|\\bfreze\\s+(?:de\\s+)?(?:schimb|rezerva)\\b",
+   "role": "grinder_burr"
+  },
+  {
+   "re": "\\brasnit\\w*\\b|\\bgrinder\\b|\\bmorisc\\w*\\b",
+   "role": "coffee_grinder"
+  },
+  {
+   "re": "\\bmoka\\b|\\bibric\\w*\\s+(?:\\w+\\s+)?(?:cafea|espresso)\\b|\\bcafetier\\w*\\s+(?:italian\\w*|espresso|moka)\\b|\\bespressor\\w*\\s+(?:de|pentru)\\s+aragaz\\b",
+   "role": "moka_pot"
+  },
+  {
+   "re": "\\bfiltr\\w*\\s+(?:de\\s+)?hartie\\b|\\bfiltre\\b.*\\b(?:v60|aero\\s?press|chemex|kalita)\\b|\\b(?:v60|aero\\s?press|chemex|kalita)\\b.*\\bfiltre\\b",
+   "role": "coffee_paper_filter"
+  },
+  {
+   "re": "\\bdripper\\b|\\bv60\\b|\\bchemex\\b|\\bkalita\\b",
+   "role": "coffee_dripper"
+  },
+  {
+   "re": "\\bcan\\w*\\s+(?:\\w+\\s+)?(?:pentru\\s+)?(?:spumare|lapte|latte\\s+art)\\b|\\bmilk\\s+(?:jug|pitcher)\\b|\\bpitcher\\b",
+   "role": "milk_jug"
+  },
+  {
+   "re": "^(?:espressor|aparat\\s+(?:de\\s+)?(?:cafea|espresso)|masin\\w*\\s+de\\s+cafea|expresor)\\w*",
+   "role": "espresso_machine"
+  }
+ ],
+ "veto": [
+  {
+   "role": "coffee_capsule",
+   "re": "^(?:espressor|aparat)\\w*",
+   "to": "capsule_machine"
+  },
+  {
+   "role": "tamper",
+   "re": "^(?:espressor|aparat|rasnit)\\w*",
+   "to": "espresso_machine"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "tamper",
+   "re": "\\b(?:distribuitor|nivelator)\\w*\\b",
+   "what": "a 2-in-1 tamper and distributor: both sides have one size; look at the page"
+  },
+  {
+   "role": "coffee_capsule",
+   "re": "\\bcafea\\s+(?:boabe|macinata)\\b",
+   "what": "a bundle of capsules and coffee beans or ground coffee"
+  }
+ ]
+}

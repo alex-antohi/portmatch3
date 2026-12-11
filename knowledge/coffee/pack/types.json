@@ -1,0 +1,325 @@
+[
+ {
+  "id": "coffee.espresso_machine",
+  "name_ro": "Espressoare (cu portafiltru și automate)",
+  "role": "host",
+  "aliases_ro": [
+   "espressor",
+   "espressor cu portafiltru",
+   "espressor automat",
+   "aparat de cafea"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.capsule_machine",
+  "name_ro": "Aparate de cafea cu capsule",
+  "role": "host",
+  "aliases_ro": [
+   "espressor cu capsule",
+   "aparat nespresso",
+   "aparat dolce gusto",
+   "aparat tassimo"
+  ],
+  "ports": [
+   "capsule_system"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_grinder",
+  "name_ro": "Râșnițe de cafea",
+  "role": "host",
+  "aliases_ro": [
+   "rasnita",
+   "rasnita cafea",
+   "grinder"
+  ],
+  "ports": [
+   "burr_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_dripper",
+  "name_ro": "Drippere pentru cafea la filtru (V60, Chemex, Kalita)",
+  "role": "host",
+  "aliases_ro": [
+   "dripper",
+   "v60",
+   "chemex",
+   "kalita"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.moka_pot",
+  "name_ro": "Ibrice moka (espressoare de aragaz)",
+  "role": "host",
+  "aliases_ro": [
+   "ibric moka",
+   "espressor de aragaz",
+   "cafetiera italiana",
+   "bialetti"
+  ],
+  "ports": [
+   "induction"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.tamper",
+  "name_ro": "Tampere (presoare) pentru cafea",
+  "role": "tool",
+  "aliases_ro": [
+   "tamper",
+   "presor",
+   "tasator"
+  ],
+  "ports": [
+   "pf_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_distributor",
+  "name_ro": "Distribuitoare și nivelatoare de cafea (WDT)",
+  "role": "tool",
+  "aliases_ro": [
+   "distribuitor cafea",
+   "nivelator",
+   "wdt"
+  ],
+  "ports": [
+   "pf_mm",
+   "pf_range_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.dosing_funnel",
+  "name_ro": "Pâlnii și inele de dozare",
+  "role": "tool",
+  "aliases_ro": [
+   "palnie dozare",
+   "inel dozare",
+   "dosing ring"
+  ],
+  "ports": [
+   "pf_mm",
+   "pf_range_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.milk_jug",
+  "name_ro": "Căni pentru spumarea laptelui",
+  "role": "tool",
+  "aliases_ro": [
+   "cana spumare lapte",
+   "pitcher",
+   "milk jug"
+  ],
+  "ports": [
+   "milk_ml"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.espresso_portafilter",
+  "name_ro": "Portafiltre (port-filtre)",
+  "role": "component",
+  "aliases_ro": [
+   "portafiltru",
+   "port filtru",
+   "portafiltru bottomless"
+  ],
+  "ports": [
+   "pf_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.filter_basket",
+  "name_ro": "Site (coșuri) pentru portafiltru",
+  "role": "component",
+  "aliases_ro": [
+   "sita portafiltru",
+   "cos filtru",
+   "sita dubla"
+  ],
+  "ports": [
+   "pf_mm",
+   "pf_range_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.blind_basket",
+  "name_ro": "Site oarbe pentru curățare (backflush)",
+  "role": "component",
+  "aliases_ro": [
+   "sita oarba",
+   "filtru orb",
+   "backflush"
+  ],
+  "ports": [
+   "pf_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.puck_screen",
+  "name_ro": "Site de contact (puck screen)",
+  "role": "component",
+  "aliases_ro": [
+   "puck screen",
+   "sita de contact"
+  ],
+  "ports": [
+   "pf_mm",
+   "pf_range_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.group_gasket",
+  "name_ro": "Garnituri pentru grupul espressorului",
+  "role": "component",
+  "aliases_ro": [
+   "garnitura grup",
+   "garnitura portafiltru"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.shower_screen",
+  "name_ro": "Site de duș pentru grupul espressorului",
+  "role": "component",
+  "aliases_ro": [
+   "sita dus",
+   "dus grup"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.grinder_burr",
+  "name_ro": "Freze (seturi de măcinare) pentru râșnițe",
+  "role": "component",
+  "aliases_ro": [
+   "freze",
+   "set freze",
+   "burr"
+  ],
+  "ports": [
+   "burr_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_capsule",
+  "name_ro": "Capsule de cafea",
+  "role": "consumable",
+  "aliases_ro": [
+   "capsule",
+   "capsule cafea",
+   "t disc"
+  ],
+  "ports": [
+   "capsule_system"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.reusable_capsule",
+  "name_ro": "Capsule reutilizabile",
+  "role": "consumable",
+  "aliases_ro": [
+   "capsule reutilizabile",
+   "capsule reincarcabile"
+  ],
+  "ports": [
+   "capsule_system"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_water_filter",
+  "name_ro": "Filtre de apă pentru espressoare",
+  "role": "consumable",
+  "aliases_ro": [
+   "filtru apa espressor",
+   "cartus filtrant",
+   "aquaclean",
+   "claris"
+  ],
+  "ports": [
+   "water_filter"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_descaler",
+  "name_ro": "Soluții de decalcifiere pentru espressoare",
+  "role": "consumable",
+  "aliases_ro": [
+   "decalcifiant",
+   "solutie decalcifiere",
+   "detartrant"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_cleaner",
+  "name_ro": "Tablete și soluții de curățare pentru espressoare",
+  "role": "consumable",
+  "aliases_ro": [
+   "tablete curatare",
+   "pastile curatare espressor"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "coffee.coffee_paper_filter",
+  "name_ro": "Filtre de hârtie pentru cafea (V60, AeroPress, Chemex)",
+  "role": "consumable",
+  "aliases_ro": [
+   "filtre hartie",
+   "filtre v60",
+   "filtre aeropress"
+  ],
+  "ports": [
+   "v60_size",
+   "aeropress_size"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

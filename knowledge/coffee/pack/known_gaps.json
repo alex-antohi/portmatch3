@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.espresso_puck_prep",
+  "detail": "tamper handle thread M8 / M6 (v1 r313, handle_thread, thread_family kind removed in v3, no source): dropped"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.espresso_puck_prep",
+  "detail": "tamper handle head 53 / 58 (v1 r314, no page): dropped"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.machine_care",
+  "detail": "group gasket and shower screen size per group head (E61 and others): the size triple (73 x 57 x 8,5 mm) is not a buyer value; no maker quote read; roles without a rule"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.machine_care",
+  "detail": "descaler and cleaning tablets per machine maker (v1 407, 408, premise, not searched): a maker asks for its own descaler (warranty); no fit basis; roles without a rule"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.filter_brew",
+  "detail": "paper filter family V60 vs Kalita vs Chemex vs Moccamaster (v1 r9302, filter_family): no second source; only the V60 size and the AeroPress size are judged"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.espresso_puck_prep",
+  "detail": "milk jug size vs the drink (v1: volume_ml capacity, assumed tolerance): no fit basis; milk_ml is an information port"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "coffee.capsules",
+  "detail": "the buyer's machine model: no host table in v3; the buyer picks the capsule system, the portafilter size, the filter type and the burr size himself"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.espresso_puck_prep",
+  "detail": "suggestions (v1 326, 403, 409, 410, 449, 450: kits and replacements): no kit kind in v3"
+ }
+]

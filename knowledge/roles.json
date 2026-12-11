@@ -1099,6 +1099,176 @@
    "id": "aquarium_decor",
    "label_ro": "Decorațiuni pentru acvariu",
    "family": "aquarium"
+  },
+  {
+   "id": "espresso_machine",
+   "label_ro": "Espressoare (cu portafiltru și automate)",
+   "family": "coffee"
+  },
+  {
+   "id": "capsule_machine",
+   "label_ro": "Aparate de cafea cu capsule",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_grinder",
+   "label_ro": "Râșnițe de cafea",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_dripper",
+   "label_ro": "Drippere pentru cafea la filtru (V60, Chemex, Kalita)",
+   "family": "coffee"
+  },
+  {
+   "id": "moka_pot",
+   "label_ro": "Ibrice moka (espressoare de aragaz)",
+   "family": "coffee"
+  },
+  {
+   "id": "tamper",
+   "label_ro": "Tampere (presoare) pentru cafea",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_distributor",
+   "label_ro": "Distribuitoare și nivelatoare de cafea (WDT)",
+   "family": "coffee"
+  },
+  {
+   "id": "dosing_funnel",
+   "label_ro": "Pâlnii și inele de dozare",
+   "family": "coffee"
+  },
+  {
+   "id": "milk_jug",
+   "label_ro": "Căni pentru spumarea laptelui",
+   "family": "coffee"
+  },
+  {
+   "id": "espresso_portafilter",
+   "label_ro": "Portafiltre (port-filtre)",
+   "family": "coffee"
+  },
+  {
+   "id": "filter_basket",
+   "label_ro": "Site (coșuri) pentru portafiltru",
+   "family": "coffee"
+  },
+  {
+   "id": "blind_basket",
+   "label_ro": "Site oarbe pentru curățare (backflush)",
+   "family": "coffee"
+  },
+  {
+   "id": "puck_screen",
+   "label_ro": "Site de contact (puck screen)",
+   "family": "coffee"
+  },
+  {
+   "id": "group_gasket",
+   "label_ro": "Garnituri pentru grupul espressorului",
+   "family": "coffee"
+  },
+  {
+   "id": "shower_screen",
+   "label_ro": "Site de duș pentru grupul espressorului",
+   "family": "coffee"
+  },
+  {
+   "id": "grinder_burr",
+   "label_ro": "Freze (seturi de măcinare) pentru râșnițe",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_capsule",
+   "label_ro": "Capsule de cafea",
+   "family": "coffee"
+  },
+  {
+   "id": "reusable_capsule",
+   "label_ro": "Capsule reutilizabile",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_water_filter",
+   "label_ro": "Filtre de apă pentru espressoare",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_descaler",
+   "label_ro": "Soluții de decalcifiere pentru espressoare",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_cleaner",
+   "label_ro": "Tablete și soluții de curățare pentru espressoare",
+   "family": "coffee"
+  },
+  {
+   "id": "coffee_paper_filter",
+   "label_ro": "Filtre de hârtie pentru cafea (V60, AeroPress, Chemex)",
+   "family": "coffee"
+  },
+  {
+   "id": "bike_tyre",
+   "label_ro": "Anvelope de bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_tube",
+   "label_ro": "Camere de bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_chain",
+   "label_ro": "Lanțuri de bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_cassette",
+   "label_ro": "Casete (pinioane spate pe corp liber)",
+   "family": "bike"
+  },
+  {
+   "id": "bike_freewheel",
+   "label_ro": "Pinioane filetate (libere) de bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_brake_rotor",
+   "label_ro": "Discuri de frână pentru bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_brake_pad",
+   "label_ro": "Plăcuțe și saboți de frână pentru bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_bottom_bracket",
+   "label_ro": "Monobloc / butuc pedalier (bottom bracket)",
+   "family": "bike"
+  },
+  {
+   "id": "bike_crankset",
+   "label_ro": "Angrenaje (pedaliere) de bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_seatpost",
+   "label_ro": "Tije de șa",
+   "family": "bike"
+  },
+  {
+   "id": "bike_handlebar",
+   "label_ro": "Ghidoane de bicicletă",
+   "family": "bike"
+  },
+  {
+   "id": "bike_stem",
+   "label_ro": "Pipe de ghidon",
+   "family": "bike"
   }
  ]
 }

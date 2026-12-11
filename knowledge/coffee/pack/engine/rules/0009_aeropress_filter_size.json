@@ -1,0 +1,36 @@
+{
+ "id": "aeropress_filter_size",
+ "slot": "paper_filter",
+ "kind": "enum_fit",
+ "basis": "practice",
+ "roles": [
+  "coffee_paper_filter"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.aeropress_size",
+   "empty": true
+  }
+ },
+ "host": "h.aeropress_size",
+ "prod": "sp.aeropress_size",
+ "enum": [
+  "standard",
+  "xl"
+ ],
+ "labels": "aeropress_size",
+ "msgs": {
+  "fits": "Se potrivește: filtrele {prod_lab} sunt pentru AeroPress-ul tău ({host_lab}).",
+  "block": "Atenție: filtrele sunt {prod_lab}, iar AeroPress-ul tău e {host_lab}; producătorul cere alte filtre.",
+  "missing_prod": "Nu știm: pagina nu scrie mărimea filtrelor AeroPress.",
+  "missing_host": "Nu știm: spune ce AeroPress ai (Original, Clear, Premium, Go, Go Plus sau XL)."
+ },
+ "note": "v1 rule r320 (model equality Go -> Go) refuted by AeroPress; aero_filter (standard vs XL, XL half assumed) now with the XL quote; one domain: practice",
+ "evidence_id": "aeropress_standard",
+ "evidence_ids": [
+  "aeropress_standard",
+  "aeropress_xl"
+ ],
+ "evidence_url": "https://aeropress.com/blogs/blog/a-complete-guide-to-filters-for-your-aeropress",
+ "evidence_quote": "The standard size filters fit the AeroPress Original, Clear, Premium, Go, and Go Plus."
+}

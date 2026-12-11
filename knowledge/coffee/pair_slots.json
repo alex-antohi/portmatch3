@@ -1,0 +1,6 @@
+{
+ "format": 1,
+ "market": "coffee",
+ "note": "Market knowledge for pair judging (docs/CRAWL_PLAN.md section C). No row yet: a future row could let a machine B give its portafilter size, capsule system or water filter to an accessory A, with its basis.",
+ "rows": []
+}
