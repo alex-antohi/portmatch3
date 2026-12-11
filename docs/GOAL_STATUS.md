@@ -729,3 +729,7 @@ Review agent, measured at HEAD e4997f0 (round 2 fixes in e891b20) in a `git arch
 8. Second sources: replace the heading and the threaded-table quote under stem_steerer with a threadless steerer quote (a second maker or standard); a sentence, not a cell, for bb_width.
 9. terms.md: recount «pipă cu pană (quill)» and «dropper» without the broad variants; mark the 1-shop rows.
 10. Minor: fill the bb_spindle message when both values are missing; make one bike held-out set so line 9 can pass.
+
+### Lead resume notes (2026-12-11, usage limit)
+- PASS (line 9 open): wheels, irrigation, carbulbs, powertools. FAIL/in work: craft (open AI questions; export stale-value fix), network (round 3 fixes committed b965834, needs review round 3), aquarium and 3dprint (twins committed b965834, need review round 2), coffee (review round 1 was running; 9 rules fail test_unknown_twins), bike (round 3 was running: tyre width).
+- Agents cut by the usage limit (uncommitted work may be in the tree): powertools round 3 (+ unknown twins), bike round 3 (+ twins), AI export stale values + craft AI questions, wheels/irrigation twins, coffee review. On resume: `git status`, run the full fast suite, finish or redo each piece, then review.
