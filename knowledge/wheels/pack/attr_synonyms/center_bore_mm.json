@@ -1,0 +1,30 @@
+{
+ "type": "number",
+ "keys": [
+  "(nlb) diametru guler ghidare",
+  "diametru guler ghidare",
+  "alezaj central",
+  "nlb",
+  "cb",
+  "diametru de centrare",
+  "diametru de centrare interior",
+  "gaura centrala",
+  "diametru centrare butuc",
+  "diametru central interior",
+  "diametru interior",
+  "interior",
+  "gaura centrare",
+  "gaura de centrare"
+ ],
+ "roles": [
+  "wheel_spacer",
+  "wheel_adapter"
+ ],
+ "re": [
+  "\\b(?:cb|nlb)\\s*(\\d{2,3}(?:[.,]\\d{1,2})?)(?![\\d])",
+  "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)?\\s+(\\d{2,3}[.,]\\d)\\b",
+  "\\bdiametru\\s+centrare\\s*[-–:]?\\s*(\\d{2,3}(?:[.,]\\d{1,2})?)(?![\\d.,])(?!\\s*(?:mm)?\\s*[-–/]\\s*\\d)",
+  "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s+(?:m?\\s?\\d{2}\\s?[x×]\\s?\\d[.,]\\d{1,2}|\\d{1,2}/\\d{1,2}(?:\\s*unf)?)\\s+\\d{1,2}(?:[.,]\\d)?\\s*mm\\s+(\\d{2,3}(?:[.,]\\d{1,2})?)\\s*mm\\b"
+ ],
+ "to": "mm"
+}

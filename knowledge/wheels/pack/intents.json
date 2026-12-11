@@ -1,0 +1,87 @@
+[
+ {
+  "id": "wheels.wheel_spacers",
+  "goal_ro": "Distanțiere pentru roți: distanțierul potrivit, prezoane mai lungi și inele de centrare",
+  "phrases_ro": [
+   "distantiere",
+   "distanțiere roți",
+   "distantiere 20 mm",
+   "flanse distantiere",
+   "spacer",
+   "wheel spacer",
+   "distantier"
+  ],
+  "slots": [
+   {
+    "role": "spacer",
+    "node_ids": [
+     "wheels.wheel_spacer"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "bolts",
+    "node_ids": [
+     "wheels.wheel_bolt",
+     "wheels.wheel_nut"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "rings",
+    "node_ids": [
+     "wheels.wheel_centering_ring"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "wheels.pcd_conversion",
+  "goal_ro": "Jante cu altă prindere (ex. jante BMW pe Audi): distanțier de conversie, prezoane sau piulițe și inele de centrare",
+  "phrases_ro": [
+   "conversie",
+   "distantier conversie",
+   "adaptor pcd",
+   "jante bmw pe audi",
+   "alta prindere",
+   "adaptoare jante"
+  ],
+  "slots": [
+   {
+    "role": "adapter",
+    "node_ids": [
+     "wheels.wheel_adapter"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "distanțier de conversie (altă prindere)"
+   },
+   {
+    "role": "bolts",
+    "node_ids": [
+     "wheels.wheel_bolt",
+     "wheels.wheel_nut"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "rings",
+    "node_ids": [
+     "wheels.wheel_centering_ring"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "type": "number",
+ "keys": [
+  "diametru exterior"
+ ],
+ "roles": [
+  "wheel_centering_ring"
+ ],
+ "re": [
+  "(\\d{2,3}[.,]\\d)\\s*[-–/]\\s*\\d{2,3}[.,]\\d(?![\\d])"
+ ],
+ "to": "mm"
+}

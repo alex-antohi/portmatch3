@@ -1,0 +1,25 @@
+{
+ "type": "enum",
+ "keys": [
+  "tip montaj",
+  "tip distantier",
+  "sistem fixare"
+ ],
+ "roles": [
+  "wheel_spacer"
+ ],
+ "enum": {
+  "single": [
+   "\\bprindere\\s+simpl",
+   "\\bprezon\\s+lung",
+   "\\bslip[\\s-]?on\\b",
+   "\\bdistantier\\w*\\s*\\+\\s*(?:\\d+\\s+)?prezoan",
+   "\\bdistantier\\w*\\s*\\+\\s*(?:\\d+\\s+)?bolt"
+  ],
+  "double": [
+   "\\bprindere\\s+dubl",
+   "\\bdubla\\s+prindere",
+   "\\bbolt[\\s-]?on\\b"
+  ]
+ }
+}

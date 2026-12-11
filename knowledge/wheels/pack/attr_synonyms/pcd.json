@@ -1,0 +1,17 @@
+{
+ "type": "number",
+ "keys": [
+  "(pdc) distanta intre prezoane",
+  "distanta intre prezoane",
+  "prindere",
+  "pcd"
+ ],
+ "roles": [
+  "wheel_spacer",
+  "wheel_adapter"
+ ],
+ "re": [
+  "\\b[3-8]\\s*[x×]\\s*(\\d{2,3}(?:[.,]\\d)?)(?![\\d,.]*\\s*mm)"
+ ],
+ "to": "mm"
+}

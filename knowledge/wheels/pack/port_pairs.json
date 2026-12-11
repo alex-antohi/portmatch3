@@ -1,0 +1,64 @@
+[
+ {
+  "id": "nut_on_stud",
+  "a": {
+   "roles": [
+    "wheel_nut"
+   ],
+   "attr": "thread_size"
+  },
+  "b": {
+   "roles": [
+    "wheel_stud"
+   ],
+   "attr": "thread_size"
+  },
+  "fit": "equal",
+  "basis": "standard",
+  "why_ro": "piulița se înfiletează pe știft: filetul trebuie să fie același"
+ },
+ {
+  "id": "nut_fixes_spacer",
+  "a": {
+   "roles": [
+    "wheel_nut"
+   ],
+   "attr": "thread_size"
+  },
+  "b": {
+   "roles": [
+    "wheel_spacer",
+    "wheel_adapter"
+   ],
+   "attr": "car_thread_size",
+   "when": {
+    "car_fixing": "nut"
+   }
+  },
+  "fit": "equal",
+  "basis": "standard",
+  "why_ro": "distanțierul cu prindere dublă se fixează pe știfturile mașinii cu piulițe de același filet"
+ },
+ {
+  "id": "bolt_fixes_spacer",
+  "a": {
+   "roles": [
+    "wheel_bolt"
+   ],
+   "attr": "thread_size"
+  },
+  "b": {
+   "roles": [
+    "wheel_spacer",
+    "wheel_adapter"
+   ],
+   "attr": "car_thread_size",
+   "when": {
+    "car_fixing": "bolt"
+   }
+  },
+  "fit": "equal",
+  "basis": "standard",
+  "why_ro": "distanțierul cu prindere dublă se fixează în butuc cu prezoane de același filet"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "type": "enum",
+ "keys": [],
+ "sources": [
+  "spec",
+  "desc"
+ ],
+ "roles": [
+  "wheel_bolt",
+  "wheel_nut",
+  "wheel_stud"
+ ],
+ "enum": {
+  "yes": [
+   "\\bverifica\\w*\\s+(?:[\\w,]+\\s+){0,8}?(?:lungim\\w*|prezon\\w*\\s+original\\w*|surub\\w*\\s+original\\w*)",
+   "\\bverificar\\w*\\s+(?:\\w+\\s+){0,3}?(?:prezon\\w*|surub\\w*)\\s+original\\w*",
+   "\\blungim\\w*[^|.]{0,40}?\\btrebuie\\s+verificat\\w*"
+  ]
+ }
+}

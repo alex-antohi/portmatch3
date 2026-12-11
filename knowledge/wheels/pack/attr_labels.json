@@ -1,0 +1,20 @@
+{
+ "thread_size": "filetul (ex. M14x1.5)",
+ "mounting_seat": "forma capului care stă pe jantă (conic / sferic R12-R14 / plat)",
+ "center_bore_mm": "gaura centrală (mm)",
+ "inner_diameter_mm": "diametrul interior (mm)",
+ "outer_diameter_mm": "diametrul exterior (mm)",
+ "bolt_pattern": "prinderea (ex. 5x112)",
+ "thickness_mm": "grosimea (mm)",
+ "mount": "prindere simplă sau dublă",
+ "car_thread_size": "filetul cu care se prinde pe mașină",
+ "car_fixing": "se prinde pe mașină cu prezoane sau cu piulițe",
+ "car_side_pattern": "prinderea părții dinspre mașină",
+ "car_side_hub_mm": "gaura părții dinspre mașină (mm)",
+ "stud_kind": "știft presat sau înfiletat (pentru conversie)",
+ "wrench_size": "mărimea cheii (mm)",
+ "accepted_thread": "șuruburile acceptate (filet)",
+ "vehicle_kind": "pentru ce fel de vehicul (ATV / camion)",
+ "valve_hole": "gaura din jantă pentru care e făcută valva",
+ "length_check": "pagina cere să verifici lungimea față de prezonul original"
+}

@@ -1,0 +1,28 @@
+{
+ "prezon": [
+  "prezoane",
+  "surub roata",
+  "suruburi roti"
+ ],
+ "piulita": [
+  "piulite",
+  "piulite roti"
+ ],
+ "distantier": [
+  "distantiere",
+  "flanse",
+  "spacer"
+ ],
+ "inel": [
+  "inele centrare",
+  "inele de centrare"
+ ],
+ "valva": [
+  "valve",
+  "ventil"
+ ],
+ "senzor": [
+  "senzori presiune",
+  "tpms"
+ ]
+}

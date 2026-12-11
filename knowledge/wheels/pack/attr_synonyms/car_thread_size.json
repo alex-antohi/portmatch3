@@ -1,0 +1,166 @@
+{
+ "type": "enum",
+ "keys": [
+  "filet",
+  "tip montaj",
+  "dimensiune bolt si piulita",
+  "dimensiune prezon"
+ ],
+ "roles": [
+  "wheel_spacer",
+  "wheel_adapter"
+ ],
+ "enum": {
+  "M10x1.25": [
+   "\\bm\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*10\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?10\\s*pas\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "^\\s*m\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "(?<![\\d.,])10\\s*[x×]\\s*1[.,]25(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])"
+  ],
+  "M10x1.5": [
+   "\\bm\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*10\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?10\\s*pas\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "^\\s*m\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "(?<![\\d.,])10\\s*[x×]\\s*1[.,]50?(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])"
+  ],
+  "M12x1.25": [
+   "\\bm\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*12\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?12\\s*pas\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "^\\s*m\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "(?<![\\d.,])12\\s*[x×]\\s*1[.,]25(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])"
+  ],
+  "M12x1.5": [
+   "\\bm\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*12\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?12\\s*pas\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "^\\s*m\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "(?<![\\d.,])12\\s*[x×]\\s*1[.,]50?(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])"
+  ],
+  "M12x1.75": [
+   "\\bm\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*12\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]75(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?12\\s*pas\\s*1[.,]75(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])",
+   "^\\s*m\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])",
+   "(?<![\\d.,])12\\s*[x×]\\s*1[.,]75(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])"
+  ],
+  "M14x1.25": [
+   "\\bm\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*14\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?14\\s*pas\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "^\\s*m\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "(?<![\\d.,])14\\s*[x×]\\s*1[.,]25(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])"
+  ],
+  "M14x1.5": [
+   "\\bm\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*14\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?14\\s*pas\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "^\\s*m\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "(?<![\\d.,])14\\s*[x×]\\s*1[.,]50?(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])"
+  ],
+  "M14x2": [
+   "\\bm\\s?14\\s?[x×]\\s?2(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*14\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*2(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?14\\s*pas\\s*2(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?14\\s?[x×]\\s?2(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?14\\s?[x×]\\s?2(?![\\d])",
+   "^\\s*m\\s?14\\s?[x×]\\s?2(?![\\d])\\s*$"
+  ],
+  "M15x1.25": [
+   "\\bm\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*15\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?15\\s*pas\\s*1[.,]25(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "^\\s*m\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "(?<![\\d.,])15\\s*[x×]\\s*1[.,]25(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])"
+  ],
+  "M15x1.5": [
+   "\\bm\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*15\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?15\\s*pas\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "^\\s*m\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "(?<![\\d.,])15\\s*[x×]\\s*1[.,]50?(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])"
+  ],
+  "M16x1.5": [
+   "\\bm\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bmetric\\s*16\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bm\\s?16\\s*pas\\s*1[.,]50?(?![\\d])[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+m\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*m\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "^\\s*m\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])\\s*$",
+   "\\b\\d+\\s+(?:prezoan|bolt|surub)\\w*\\s+\\d+(?:[.,]\\d)?\\s*(?:cm|mm)\\s*,\\s*m\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\b\\d+\\s*x?\\s*piulit\\w*\\s+m\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "(?<![\\d.,])16\\s*[x×]\\s*1[.,]50?(?![\\d])\\s*\\(\\s*pas\\w*\\s+filet",
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*m\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])"
+  ],
+  "1/2UNF": [
+   "\\b(?:m\\s?)?1/2\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+(?:m\\s?)?1/2\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*(?:m\\s?)?1/2\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b",
+   "^\\s*(?:m\\s?)?1/2\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b\\s*$"
+  ],
+  "7/16UNF": [
+   "\\b7/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+7/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*7/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b",
+   "^\\s*7/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b\\s*$"
+  ],
+  "9/16UNF": [
+   "\\b9/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*18\\s*)?unf\\b[^|(]{0,8}\\(\\s*(?:prezon|piulit|bolt|surub)\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier\\w*\\s+pe\\s+masin",
+   "\\bprezoan\\w*\\s+9/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*18\\s*)?unf\\b\\s+inclus",
+   "\\bdimensiune\\s+bolt\\s+si\\s+piulit\\w*\\s*:\\s*9/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*18\\s*)?unf\\b",
+   "^\\s*9/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*18\\s*)?unf\\b\\s*$"
+  ],
+  "1/2": [
+   "\\b[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s*[-–]?\\s*(?<![\\d/.,])1/2(?![\\d/])(?!\\s*(?:unf|unc|-\\s*\\d))\\s*(?:[-–]|\\d{1,2}\\s*mm|cu\\b|$)",
+   "\\bcb\\s*\\d{2,3}(?:[.,]\\d{1,2})?\\s+(?<![\\d/.,])1/2(?![\\d/])(?!\\s*(?:unf|unc|-\\s*\\d))",
+   "(?<![\\d/.,])1/2(?![\\d/])(?!\\s*(?:unf|unc|-\\s*\\d))\\s*\\(\\s*pas\\w*\\s+filet"
+  ]
+ }
+}

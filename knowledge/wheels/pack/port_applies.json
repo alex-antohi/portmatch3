@@ -1,0 +1,12 @@
+{
+ "car_fixing": {
+  "wheel_spacer": {
+   "mount": "double"
+  }
+ },
+ "car_thread_size": {
+  "wheel_spacer": {
+   "mount": "double"
+  }
+ }
+}

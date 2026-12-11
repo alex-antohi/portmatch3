@@ -1,0 +1,16 @@
+{
+ "in_scope": [
+  "car_part",
+  "tool",
+  "tpms_sensor",
+  "tyre_valve",
+  "valve_accessory",
+  "wheel_adapter",
+  "wheel_bolt",
+  "wheel_bolt_cover",
+  "wheel_centering_ring",
+  "wheel_nut",
+  "wheel_spacer",
+  "wheel_stud"
+ ]
+}

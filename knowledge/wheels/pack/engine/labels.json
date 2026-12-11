@@ -1,0 +1,91 @@
+{
+ "bolt_pattern": {
+  "3x98": "3×98",
+  "3x112": "3×112",
+  "4x98": "4×98",
+  "4x100": "4×100",
+  "4x108": "4×108",
+  "4x110": "4×110",
+  "4x114.3": "4×114,3",
+  "4x136": "4×136",
+  "4x137": "4×137",
+  "4x156": "4×156",
+  "5x98": "5×98",
+  "5x100": "5×100",
+  "5x108": "5×108",
+  "5x110": "5×110",
+  "5x112": "5×112",
+  "5x114.3": "5×114,3",
+  "5x115": "5×115",
+  "5x118": "5×118",
+  "5x120": "5×120",
+  "5x120.65": "5×120,65",
+  "5x127": "5×127",
+  "5x130": "5×130",
+  "5x139.7": "5×139,7",
+  "5x150": "5×150",
+  "5x160": "5×160",
+  "5x165": "5×165",
+  "6x114.3": "6×114,3",
+  "6x130": "6×130",
+  "6x135": "6×135",
+  "6x137.9": "6×137,9",
+  "6x139.7": "6×139,7"
+ },
+ "fastener": {
+  "bolt": "prezoane (șuruburi care intră în butuc)",
+  "nut": "piulițe (pe știfturi fixe în butuc)"
+ },
+ "thread_size": {
+  "M10x1.25": "M10 x 1,25",
+  "M10x1.5": "M10 x 1,5",
+  "M12x1.25": "M12 x 1,25",
+  "M12x1.5": "M12 x 1,5",
+  "M12x1.75": "M12 x 1,75",
+  "M14x1.25": "M14 x 1,25",
+  "M14x1.5": "M14 x 1,5",
+  "M14x2": "M14 x 2",
+  "M15x1.25": "M15 x 1,25",
+  "M15x1.5": "M15 x 1,5",
+  "M16x1.5": "M16 x 1,5",
+  "1/2UNF": "1/2\" UNF",
+  "7/16UNF": "7/16\" UNF",
+  "9/16UNF": "9/16\" UNF",
+  "1/2": "1/2\" (pasul nescris)"
+ },
+ "mounting_seat": {
+  "cone": "cap conic (60°)",
+  "sphere_r12": "cap sferic R12",
+  "sphere_r13": "cap sferic R13",
+  "sphere_r14": "cap sferic R14",
+  "sphere": "cap sferic, rază nescrisă",
+  "flat": "cap plat (cu șaibă)"
+ },
+ "wrench_size": {
+  "17": "17 mm",
+  "19": "19 mm",
+  "21": "21 mm",
+  "22": "22 mm"
+ },
+ "seat_family": {
+  "cone": "cap conic",
+  "sphere": "cap sferic",
+  "flat": "cap plat",
+  "sphere_r12": "cap sferic R12",
+  "sphere_r13": "cap sferic R13",
+  "sphere_r14": "cap sferic R14"
+ },
+ "vehicle_kind": {
+  "atv": "ATV",
+  "truck": "camion",
+  "agri": "tractor sau utilaj",
+  "moto": "motocicletă sau scuter"
+ },
+ "valve_hole": {
+  "9.7": "9,7 mm",
+  "11.5": "11,5 mm (0,453\")",
+  "16": "16 mm (0,625\")",
+  "20.5": "20,5 mm",
+  "8.3": "8,3 mm"
+ }
+}

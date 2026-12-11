@@ -1,0 +1,90 @@
+{
+ "type": "enum",
+ "multi": true,
+ "same_list": true,
+ "keep_quote": true,
+ "sources": [
+  "spec",
+  "desc"
+ ],
+ "keys": [
+  "suruburi compatibile",
+  "compatibil cu suruburi",
+  "compatibile cu suruburi",
+  "prezoane compatibile",
+  "suruburi acceptate",
+  "filete compatibile",
+  "filet compatibil"
+ ],
+ "list_cue": "\\baccept\\w*\\s[^|:]{0,40}?(?:suruburi|prezoane|filete?)\\s*:|\\b(?:suruburi|prezoane|filete?)\\s+compatibil\\w*\\s*:|\\bcompatibil\\w*\\s+cu\\s+(?:suruburi|prezoane|filete?)\\s*:",
+ "roles": [
+  "wheel_spacer",
+  "wheel_adapter"
+ ],
+ "enum": {
+  "M10x1.25": [
+   "\\bm\\s?10\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\bmetric\\s*10\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])",
+   "\\bm\\s?10\\s*pas\\s*1[.,]25(?![\\d])"
+  ],
+  "M10x1.5": [
+   "\\bm\\s?10\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\bmetric\\s*10\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])",
+   "\\bm\\s?10\\s*pas\\s*1[.,]50?(?![\\d])"
+  ],
+  "M12x1.25": [
+   "\\bm\\s?12\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\bmetric\\s*12\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])",
+   "\\bm\\s?12\\s*pas\\s*1[.,]25(?![\\d])"
+  ],
+  "M12x1.5": [
+   "\\bm\\s?12\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\bmetric\\s*12\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])",
+   "\\bm\\s?12\\s*pas\\s*1[.,]50?(?![\\d])"
+  ],
+  "M12x1.75": [
+   "\\bm\\s?12\\s?[x×]\\s?1[.,]75(?![\\d])",
+   "\\bmetric\\s*12\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]75(?![\\d])",
+   "\\bm\\s?12\\s*pas\\s*1[.,]75(?![\\d])"
+  ],
+  "M14x1.25": [
+   "\\bm\\s?14\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\bmetric\\s*14\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])",
+   "\\bm\\s?14\\s*pas\\s*1[.,]25(?![\\d])"
+  ],
+  "M14x1.5": [
+   "\\bm\\s?14\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\bmetric\\s*14\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])",
+   "\\bm\\s?14\\s*pas\\s*1[.,]50?(?![\\d])"
+  ],
+  "M14x2": [
+   "\\bm\\s?14\\s?[x×]\\s?2(?![\\d])",
+   "\\bmetric\\s*14\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*2(?![\\d])",
+   "\\bm\\s?14\\s*pas\\s*2(?![\\d])"
+  ],
+  "M15x1.25": [
+   "\\bm\\s?15\\s?[x×]\\s?1[.,]25(?![\\d])",
+   "\\bmetric\\s*15\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]25(?![\\d])",
+   "\\bm\\s?15\\s*pas\\s*1[.,]25(?![\\d])"
+  ],
+  "M15x1.5": [
+   "\\bm\\s?15\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\bmetric\\s*15\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])",
+   "\\bm\\s?15\\s*pas\\s*1[.,]50?(?![\\d])"
+  ],
+  "M16x1.5": [
+   "\\bm\\s?16\\s?[x×]\\s?1[.,]50?(?![\\d])",
+   "\\bmetric\\s*16\\s*(?:mm\\s*)?(?:pas\\s*filet|pas)\\s*1[.,]50?(?![\\d])",
+   "\\bm\\s?16\\s*pas\\s*1[.,]50?(?![\\d])"
+  ],
+  "1/2UNF": [
+   "\\b(?:m\\s?)?1/2\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b"
+  ],
+  "7/16UNF": [
+   "\\b7/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*20\\s*)?unf\\b"
+  ],
+  "9/16UNF": [
+   "\\b9/16\\s*(?:\"|inch|inci)?\\s*(?:-?\\s*18\\s*)?unf\\b"
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "type": "enum",
+ "keys": [
+  "tip produs",
+  "destinatie",
+  "destinate pentru",
+  "destinat pentru"
+ ],
+ "sources": [
+  "spec",
+  "title"
+ ],
+ "roles": [
+  "wheel_bolt",
+  "wheel_nut",
+  "wheel_stud",
+  "wheel_spacer",
+  "wheel_adapter",
+  "wheel_centering_ring",
+  "wheel_bolt_cover",
+  "tyre_valve",
+  "tpms_sensor",
+  "valve_accessory"
+ ],
+ "enum": {
+  "atv": [
+   "\\batv\\b",
+   "\\bquad\\b"
+  ],
+  "truck": [
+   "\\bcamio(?:n|ane|anelor|nului)\\b",
+   "\\btrucks?\\b"
+  ],
+  "agri": [
+   "\\btractor\\w*",
+   "\\butilaj\\w*"
+  ],
+  "moto": [
+   "\\bmoto\\b",
+   "\\bmotociclet\\w*",
+   "\\bscuter\\w*",
+   "\\btrotinet\\w*"
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "type": "enum",
+ "keys": [
+  "tip cap",
+  "cap",
+  "asezare",
+  "tip prezon",
+  "tip piulita",
+  "tip prindere",
+  "tip con",
+  "tip scaun",
+  "tip scaun piulita",
+  "tip scaun prezon"
+ ],
+ "roles": [
+  "wheel_bolt",
+  "wheel_nut"
+ ],
+ "refine": {
+  "sphere_r12": "sphere",
+  "sphere_r13": "sphere",
+  "sphere_r14": "sphere"
+ },
+ "enum": {
+  "cone": [
+   "\\bconic\\w*",
+   "\\bcap\\s+con\\b",
+   "\\bcon\\s+drept\\b",
+   "\\bprindere\\s+conic\\w*",
+   "^\\s*con\\s*$"
+  ],
+  "sphere_r12": [
+   "\\bsferic\\w*[^|]{0,20}?\\(?\\s*r\\s?12\\b",
+   "\\bcon\\s+rotund\\s*\\(?\\s*r\\s?12\\b",
+   "\\br\\s?12\\s+con\\s+rotund\\b"
+  ],
+  "sphere_r13": [
+   "\\bsferic\\w*[^|]{0,20}?\\(?\\s*r\\s?13\\b",
+   "\\bcon\\s+rotund\\s*\\(?\\s*r\\s?13\\b",
+   "\\br\\s?13\\s+con\\s+rotund\\b"
+  ],
+  "sphere_r14": [
+   "\\bsferic\\w*[^|]{0,20}?\\(?\\s*r\\s?14\\b",
+   "\\bcon\\s+rotund\\s*\\(?\\s*r\\s?14\\b",
+   "\\br\\s?14\\s+con\\s+rotund\\b"
+  ],
+  "sphere": [
+   "\\bsferic\\w*(?![^|]{0,20}?\\(?\\s*r\\s?1[234]\\b)",
+   "\\bbombat\\w*",
+   "(?<!r1[234]\\s)(?<!r\\s1[234]\\s)\\bcon\\s+rotund\\b(?!\\s*\\(?\\s*r\\s?1[234]\\b)"
+  ],
+  "flat": [
+   "\\bcap\\s+drept\\b",
+   "\\bplat[aei]?\\b(?!\\s*caneluri)"
+  ]
+ }
+}

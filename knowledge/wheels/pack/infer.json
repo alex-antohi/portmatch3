@@ -1,0 +1,25 @@
+[
+ {
+  "id": "spacer_thickness_from_code",
+  "attr": "thickness_mm",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "re": "\\bcod\\s+ds0?(\\d{2})",
+  "to": "number"
+ },
+ {
+  "id": "seat_from_code_letter",
+  "attr": "mounting_seat",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut"
+  ],
+  "re": "\\bcod\\s+[pn]\\d{4,6}([csr])",
+  "map": {
+   "c": "cone",
+   "s": "sphere",
+   "r": "flat"
+  }
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "note": "wheel parts depend on the car of the person who gets them; only tools are close to finished goods",
+ "host_roles": [
+  "wheel_bolt",
+  "wheel_nut",
+  "wheel_stud",
+  "wheel_spacer",
+  "wheel_adapter",
+  "wheel_centering_ring",
+  "wheel_bolt_cover",
+  "tyre_valve",
+  "tpms_sensor",
+  "valve_accessory"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Aproape tot ce vinde acest magazin depinde de mașina celui care primește: prinderea roții (ex. 5x112), filetul prezoanelor și diametrul butucului. Află-le întâi (din cartea mașinii sau de pe janta lui); fără ele nu există un cadou sigur aici."
+}

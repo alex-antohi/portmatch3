@@ -1,0 +1,1471 @@
+[
+ {
+  "id": "bolt_thread",
+  "slot": "thread",
+  "kind": "enum_fit",
+  "basis": "standard",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut",
+   "wheel_stud"
+  ],
+  "host": "h.thread_size",
+  "prod": "sp.thread_size",
+  "src": {
+   "rule": "r472_wheel_bolt_car_vehicle_bolt_thread",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "Bolt are selected according to the vehicle parameters, such as thread diameter and thread pitch",
+   "kind": "shop_quote",
+   "text": "bolt.thread_diameter+pitch == vehicle.bolt_thread"
+  },
+  "enum": [
+   "M10x1.25",
+   "M10x1.5",
+   "M12x1.25",
+   "M12x1.5",
+   "M12x1.75",
+   "M14x1.25",
+   "M14x1.5",
+   "M14x2",
+   "M15x1.25",
+   "M15x1.5",
+   "M16x1.5",
+   "1/2UNF",
+   "7/16UNF",
+   "9/16UNF"
+  ],
+  "labels": "thread_size",
+  "msgs": {
+   "fits": "Se potrivește: pagina scrie {prod_lab}, iar tu ai {host_lab}.",
+   "block": "Nu se potrivește: pagina scrie {prod_lab}, iar tu ai {host_lab}.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină filetul.",
+   "missing_host": "Nu știm: spune filetul ca să verificăm.",
+   "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (filetul)."
+  },
+  "applies": {
+   "not": {
+    "p": "sp.thread_size",
+    "eq": "1/2"
+   }
+  }
+ },
+ {
+  "id": "bolt_seat",
+  "slot": "seat",
+  "kind": "enum_fit",
+  "basis": "physical",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut"
+  ],
+  "host": "h.mounting_seat",
+  "prod": "sp.mounting_seat",
+  "src": {
+   "rule": "c471_wheel_bolt_rim_mounting_seat",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "The wheel must have a seat - Cone",
+   "kind": "shop_quote",
+   "text": "bolt.mounting_seat == rim.mounting_seat (Cone|Sphere|Flat washer|Ampoule cone)"
+  },
+  "enum": [
+   "cone",
+   "sphere",
+   "flat"
+  ],
+  "aliases": {
+   "conic": "cone",
+   "sferic": "sphere",
+   "sphere_r12": "sphere",
+   "sphere_r13": "sphere",
+   "sphere_r14": "sphere"
+  },
+  "labels": "seat_family",
+  "msgs": {
+   "fits": "Se potrivește: {prod_lab}, la fel ca la mașina ta.",
+   "block": "Nu se potrivește: produsul are {prod_lab}, iar mașina ta are {host_lab}; un cap de altă formă nu strânge corect roata.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină tipul de așezare.",
+   "missing_host": "Nu știm: spune tipul de așezare ca să verificăm.",
+   "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (tipul de așezare)."
+  }
+ },
+ {
+  "id": "seat_radius",
+  "slot": "seat_r",
+  "kind": "enum_fit",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut"
+  ],
+  "basis": "physical",
+  "host": "h.mounting_seat",
+  "prod": "sp.mounting_seat",
+  "labels": "mounting_seat",
+  "applies": {
+   "all": [
+    {
+     "p": "sp.mounting_seat",
+     "re": "^sphere"
+    },
+    {
+     "p": "h.mounting_seat",
+     "re": "^sphere"
+    }
+   ]
+  },
+  "enum": [
+   "sphere_r12",
+   "sphere_r13",
+   "sphere_r14"
+  ],
+  "src": {
+   "rule": "c471_wheel_bolt_rim_mounting_seat",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "The wheel must have a seat - Cone",
+   "kind": "shop_quote",
+   "text": "bolt.mounting_seat == rim.mounting_seat (Cone|Sphere|Flat washer|Ampoule cone)",
+   "note": "v20 (L121): spherical seats come in radii R12 / R13 / R14 (11b page: «cap sferic (R14)»)"
+  },
+  "msgs": {
+   "fits": "Se potrivește: {prod_lab}, aceeași rază ca la mașina ta.",
+   "block": "Nu se potrivește: produsul are {prod_lab}, iar mașina ta are {host_lab}; o sferă cu altă rază nu strânge corect roata.",
+   "out_of_enum": "Nu știm: capul e sferic, dar raza (R12, R13 sau R14) nu e scrisă pe pagină sau nu ai ales-o; o sferă cu altă rază nu strânge corect roata, verifică raza.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină forma capului."
+  }
+ },
+ {
+  "id": "fastener_type",
+  "slot": "fastener",
+  "kind": "table",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut",
+   "wheel_stud"
+  ],
+  "basis": "physical",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "wheel_nut"
+      },
+      {
+       "p": "h.fastener",
+       "eq": "bolt"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: e o piuliță, iar roata mașinii tale se strânge cu prezoane (șuruburi în butuc, fără știfturi)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "wheel_bolt"
+      },
+      {
+       "p": "h.fastener",
+       "eq": "nut"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: e un prezon, iar roata mașinii tale se strânge cu piulițe pe știfturi fixe."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "wheel_stud"
+      },
+      {
+       "p": "h.fastener",
+       "eq": "bolt"
+      },
+      {
+       "not": {
+        "p": "sp.stud_kind",
+        "eq": "screw_in"
+       }
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: e un știft presat în butuc, pentru roți strânse cu piulițe, iar mașina ta are prezoane."
+   }
+  ],
+  "src": {
+   "kind": "decision",
+   "verified": true,
+   "text": "Alex 2026-11-28 (decisions_wheels.md): a press-in stud on a hub with threaded holes, a nut on a hub with threaded holes, a bolt on a hub with studs do not fit (physical: the hub has threaded holes or fixed studs)"
+  }
+ },
+ {
+  "id": "inch_thread_nut",
+  "slot": "thread",
+  "kind": "table",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut",
+   "wheel_stud"
+  ],
+  "basis": "physical",
+  "src": {
+   "kind": "standard",
+   "verified": true,
+   "text": "an inch thread 1/2\" is 12,7 mm across; a metric M12 / M14 thread is 12 / 14 mm: they never screw together (ISO 261 vs ASME B1.1)"
+  },
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.thread_size",
+       "eq": "1/2"
+      },
+      {
+       "p": "h.thread_size",
+       "re": "^M"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: pagina scrie filet 1/2\" (în țoli, 12,7 mm), iar mașina ta are {h.thread_size|lab:thread_size} (metric)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.thread_size",
+       "eq": "1/2"
+      },
+      {
+       "p": "h.thread_size",
+       "eq": "1/2UNF"
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: pagina scrie filet 1/2\" fără pas; mașina ta are 1/2\" UNF (pas 20): verifică pasul."
+   }
+  ]
+ },
+ {
+  "id": "bolt_length_check",
+  "slot": "length",
+  "kind": "table",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut",
+   "wheel_stud"
+  ],
+  "basis": "practice",
+  "src": {
+   "kind": "page_quote",
+   "verified": true,
+   "url": "https://shop-w2.example.test/",
+   "quote": "Verificați prezonul original",
+   "text": "Alex 2026-11-29 (decisions_wheels.md): when the page asks to check the length against the original bolt, a fitting bolt is «Atenție»"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "sp.length_check",
+     "eq": "yes"
+    },
+    "lvl": "warn",
+    "msg": "Atenție: pagina cere să verifici lungimea filetului față de prezonul original al mașinii tale, înainte să comanzi."
+   }
+  ]
+ },
+ {
+  "id": "spacer_pattern",
+  "slot": "pcd",
+  "kind": "enum_fit",
+  "basis": "standard",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "host": "h.bolt_pattern",
+  "prod": "sp.bolt_pattern",
+  "src": {
+   "rule": "r466_rim_car_vehicle_bolt_count_1",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "The spacing determines the number of mounting holes and their spacing, measured in millimeters.",
+   "kind": "shop_quote",
+   "text": "rim.bolt_count==vehicle.bolt_count AND rim.pcd_mm==vehicle.pcd_mm"
+  },
+  "enum": [
+   "3x98",
+   "3x112",
+   "4x98",
+   "4x100",
+   "4x108",
+   "4x110",
+   "4x114.3",
+   "4x136",
+   "4x137",
+   "4x156",
+   "5x98",
+   "5x100",
+   "5x108",
+   "5x110",
+   "5x112",
+   "5x114.3",
+   "5x115",
+   "5x118",
+   "5x120",
+   "5x120.65",
+   "5x127",
+   "5x130",
+   "5x139.7",
+   "5x150",
+   "5x160",
+   "5x165",
+   "6x114.3",
+   "6x130",
+   "6x135",
+   "6x137.9",
+   "6x139.7"
+  ],
+  "labels": "bolt_pattern",
+  "msgs": {
+   "fits": "Se potrivește: prinderea {host_lab} e una dintre prinderile scrise pe pagină ({prod_lab}).",
+   "block": "Nu se potrivește: pagina scrie prinderea {prod_lab}, iar mașina ta are {host_lab}.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină prinderea roții (ex. 5×112).",
+   "missing_host": "Nu știm: spune prinderea roții (ex. 5×112) ca să verificăm.",
+   "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (prinderea roții (ex. 5×112))."
+  }
+ },
+ {
+  "id": "spacer_fixing",
+  "slot": "fastener",
+  "kind": "table",
+  "roles": [
+   "wheel_spacer",
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.car_fixing",
+       "eq": "bolt"
+      },
+      {
+       "p": "h.fastener",
+       "eq": "nut"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: distanțierul se prinde pe mașină cu prezoane înfiletate în butuc, iar mașina ta are știfturi fixe cu piulițe."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.car_fixing",
+       "eq": "nut"
+      },
+      {
+       "p": "h.fastener",
+       "eq": "bolt"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: distanțierul se prinde pe mașină cu piulițe pe știfturi, iar butucul mașinii tale are găuri filetate pentru prezoane, fără știfturi."
+   }
+  ],
+  "src": {
+   "kind": "decision",
+   "verified": true,
+   "text": "same physical fact as fastener_type: a double-mount spacer fixed with bolts needs threaded hub holes, one fixed with nuts needs studs (terms_wheels.md, DISTANȚIER)"
+  }
+ },
+ {
+  "id": "spacer_bolt_length",
+  "slot": "length",
+  "kind": "table",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "practice",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.mount",
+       "eq": "single"
+      },
+      {
+       "p": "sp.thickness_mm",
+       "gte": 8
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: la prinderea simplă, roata se strânge prin distanțier cu prezoanele sau piulițele mașinii; ai nevoie de prezoane (sau știfturi) mai lungi cu cel puțin {sp.thickness_mm|fmt} mm decât cele originale."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.mount",
+       "eq": "single"
+      },
+      {
+       "p": "sp.thickness_mm",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: distanțierul nu are prezoane proprii (prindere simplă); roata se strânge prin el, deci ai nevoie de prezoane sau știfturi mai lungi cu grosimea distanțierului."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.mount",
+       "empty": true
+      },
+      {
+       "p": "sp.car_thread_size",
+       "empty": true
+      },
+      {
+       "p": "sp.car_fixing",
+       "empty": true
+      },
+      {
+       "p": "sp.thickness_mm",
+       "gte": 8
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: nu am găsit pe pagină cum se prinde distanțierul. Dacă roata se strânge prin el cu prezoanele mașinii (prindere simplă), ai nevoie de prezoane mai lungi cu grosimea lui ({sp.thickness_mm|fmt} mm); dacă are prezoanele sau piulițele lui (prindere dublă), verifică filetul lor."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.mount",
+       "empty": true
+      },
+      {
+       "p": "sp.car_thread_size",
+       "empty": true
+      },
+      {
+       "p": "sp.car_fixing",
+       "empty": true
+      },
+      {
+       "p": "sp.thickness_mm",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: nu am găsit pe pagină cum se prinde distanțierul. Dacă roata se strânge prin el cu prezoanele mașinii (prindere simplă), ai nevoie de prezoane mai lungi cu grosimea lui; dacă are prezoanele sau piulițele lui (prindere dublă), verifică filetul lor."
+   }
+  ]
+ },
+ {
+  "id": "spacer_thread",
+  "slot": "thread",
+  "kind": "enum_fit",
+  "basis": "standard",
+  "roles": [
+   "wheel_spacer",
+   "wheel_adapter"
+  ],
+  "host": "h.thread_size",
+  "prod": "sp.car_thread_size",
+  "src": {
+   "rule": "r472_wheel_bolt_car_vehicle_bolt_thread",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "Bolt are selected according to the vehicle parameters, such as thread diameter and thread pitch",
+   "kind": "shop_quote",
+   "text": "bolt.thread_diameter+pitch == vehicle.bolt_thread"
+  },
+  "enum": [
+   "M10x1.25",
+   "M10x1.5",
+   "M12x1.25",
+   "M12x1.5",
+   "M12x1.75",
+   "M14x1.25",
+   "M14x1.5",
+   "M14x2",
+   "M15x1.25",
+   "M15x1.5",
+   "M16x1.5",
+   "1/2UNF",
+   "7/16UNF",
+   "9/16UNF"
+  ],
+  "labels": "thread_size",
+  "applies": {
+   "all": [
+    {
+     "p": "sp.car_thread_size",
+     "truthy": true
+    },
+    {
+     "not": {
+      "p": "sp.car_thread_size",
+      "eq": "1/2"
+     }
+    }
+   ]
+  },
+  "msgs": {
+   "fits": "Se potrivește: prezoanele cu care distanțierul se prinde pe mașină au filet {prod_lab}, ca ale tale.",
+   "block": "Nu se potrivește: distanțierul se prinde pe mașină cu filet {prod_lab}, iar mașina ta are {host_lab}.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină filetul cu care distanțierul se prinde pe mașină.",
+   "missing_host": "Nu știm: spune filetul prezoanelor mașinii ca să verificăm.",
+   "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (filetul prezoanelor mașinii)."
+  }
+ },
+ {
+  "id": "spacer_thread_list",
+  "slot": "thread",
+  "kind": "enum_fit",
+  "basis": "list",
+  "roles": [
+   "wheel_spacer",
+   "wheel_adapter"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.accepted_thread",
+    "empty": true
+   }
+  },
+  "host": "h.thread_size",
+  "prod": "sp.accepted_thread",
+  "quote": "sp.accepted_thread_q",
+  "labels": "thread_size",
+  "enum": [
+   "M10x1.25",
+   "M10x1.5",
+   "M12x1.25",
+   "M12x1.5",
+   "M12x1.75",
+   "M14x1.25",
+   "M14x1.5",
+   "M14x2",
+   "M15x1.25",
+   "M15x1.5",
+   "M16x1.5",
+   "1/2UNF",
+   "7/16UNF",
+   "9/16UNF"
+  ],
+  "src": {
+   "kind": "page_quote",
+   "verified": true,
+   "url": "https://shop-w3.example.test/",
+   "quote": "Acceptă două tipuri de șuruburi: M14 x 1.50 și M12 x 1.25, în funcție de modelul mașinii.",
+   "text": "the page lists the bolt threads the spacer takes: the car thread must be one of them (basis list: a block cites the page)"
+  },
+  "msgs": {
+   "fits": "Se potrivește: pagina scrie că distanțierul merge cu șuruburi {prod_lab}; mașina ta are {host_lab}.",
+   "block": "Nu se potrivește: pagina scrie că distanțierul merge doar cu șuruburi {prod_lab} («{q}»), iar mașina ta are {host_lab}.",
+   "missing_host": "Nu știm: spune filetul prezoanelor mașinii ca să verificăm.",
+   "out_of_enum": "Nu știm: pagina scrie șuruburi pe care nu le știm compara («{q}»); verifică filetul mașinii tale."
+  }
+ },
+ {
+  "id": "spacer_thread_unknown",
+  "slot": "thread",
+  "kind": "table",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "practice",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.mount",
+       "eq": "double"
+      },
+      {
+       "p": "sp.car_thread_size",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.thread_size",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: distanțierul cu prindere dublă se prinde pe mașină cu prezoanele sau piulițele lui, iar pagina nu le scrie filetul; verifică să fie {h.thread_size|lab:thread_size}, ca la mașina ta."
+   }
+  ]
+ },
+ {
+  "id": "inch_thread_spacer",
+  "slot": "thread",
+  "kind": "table",
+  "roles": [
+   "wheel_spacer",
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "src": {
+   "kind": "standard",
+   "verified": true,
+   "text": "an inch thread 1/2\" is 12,7 mm across; a metric M12 / M14 thread is 12 / 14 mm: they never screw together (ISO 261 vs ASME B1.1)"
+  },
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.car_thread_size",
+       "eq": "1/2"
+      },
+      {
+       "p": "h.thread_size",
+       "re": "^M"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: pagina scrie filet 1/2\" (în țoli, 12,7 mm), iar mașina ta are {h.thread_size|lab:thread_size} (metric)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.car_thread_size",
+       "eq": "1/2"
+      },
+      {
+       "p": "h.thread_size",
+       "eq": "1/2UNF"
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: pagina scrie filet 1/2\" fără pas; mașina ta are 1/2\" UNF (pas 20): verifică pasul."
+   }
+  ]
+ },
+ {
+  "id": "adapter_pcd",
+  "slot": "pcd",
+  "kind": "table",
+  "roles": [
+   "wheel_adapter"
+  ],
+  "basis": "standard",
+  "cases": [
+   {
+    "when": {
+     "p": "h.bolt_pattern",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: adaptorul trece roata de la o prindere la alta («{p.t|cut:70}»); spune prinderea mașinii tale."
+   },
+   {
+    "when": {
+     "p": "sp.bolt_pattern",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: nu am găsit pe pagină clar prinderile adaptorului («{p.t|cut:70}»)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "not": {
+        "p": "sp.car_side_pattern",
+        "empty": true
+       }
+      },
+      {
+       "not": {
+        "p": "sp.car_side_pattern",
+        "includes": {
+         "path": "h.bolt_pattern"
+        }
+       }
+      }
+     ]
+    },
+    "lvl": "block",
+    "quote": "p.t",
+    "msg": "Nu se potrivește: adaptorul se prinde pe o mașină cu prinderea {sp.car_side_pattern|lab:bolt_pattern} («{p.t|cut:70}»), iar mașina ta are {h.bolt_pattern|lab:bolt_pattern}."
+   },
+   {
+    "when": {
+     "p": "sp.car_side_pattern",
+     "includes": {
+      "path": "h.bolt_pattern"
+     }
+    },
+    "lvl": "fits",
+    "quote": "p.t",
+    "msg": "Se potrivește: partea dinspre mașină a adaptorului are prinderea mașinii tale ({h.bolt_pattern|lab:bolt_pattern})."
+   },
+   {
+    "when": {
+     "p": "sp.bolt_pattern",
+     "includes": {
+      "path": "h.bolt_pattern"
+     }
+    },
+    "lvl": "unknown",
+    "quote": "p.t",
+    "msg": "Nu știm: adaptorul are și prinderea mașinii tale ({h.bolt_pattern|lab:bolt_pattern}), pe una dintre părți («{p.t|cut:70}»); verifică pe pagină că partea dinspre mașină e a ta."
+   },
+   {
+    "when": true,
+    "lvl": "block",
+    "quote": "p.t",
+    "msg": "Nu se potrivește: adaptorul face trecerea între prinderile din «{p.t|cut:70}», iar niciuna nu e prinderea mașinii tale ({h.bolt_pattern|lab:bolt_pattern})."
+   }
+  ],
+  "src": {
+   "kind": "standard",
+   "verified": true,
+   "text": "a PCD adapter has a car side and a wheel side; the first pattern of «de la X la Y», «A-B», «A/B» is the car side (terms_wheels.md, ADAPTOR PCD); the car side must be the car pattern (bolt count x circle)"
+  }
+ },
+ {
+  "id": "adapter_thread_unknown",
+  "slot": "thread",
+  "kind": "table",
+  "roles": [
+   "wheel_adapter"
+  ],
+  "basis": "practice",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.car_thread_size",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.thread_size",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: adaptorul se prinde pe mașină cu prezoanele sau piulițele lui, iar pagina nu scrie filetul lor; verifică să fie {h.thread_size|lab:thread_size}, ca la mașina ta."
+   }
+  ]
+ },
+ {
+  "id": "ring_outer_unread",
+  "slot": "ring_od",
+  "kind": "table",
+  "roles": [
+   "wheel_centering_ring"
+  ],
+  "basis": "practice",
+  "src": {
+   "kind": "decision",
+   "verified": true,
+   "text": "principle C6 (Alex, 2026-11-28): the rim side of a ring not checked = «Atenție»"
+  },
+  "cases": [
+   {
+    "when": {
+     "p": "sp.outer_diameter_mm",
+     "empty": true
+    },
+    "lvl": "warn",
+    "msg": "Atenție: nu am găsit pe pagină diametrul exterior al inelului; verifică să fie cât gaura centrală a jantei tale (scrisă pe jantă sau în fișa ei)."
+   }
+  ]
+ },
+ {
+  "id": "valve_hole",
+  "slot": "valve",
+  "kind": "enum_fit",
+  "basis": "physical",
+  "roles": [
+   "tyre_valve"
+  ],
+  "host": "h.valve_hole",
+  "prod": "sp.valve_hole",
+  "enum": [
+   "8.3",
+   "9.7",
+   "11.5",
+   "16",
+   "20.5"
+  ],
+  "labels": "valve_hole",
+  "src": {
+   "kind": "page_rule",
+   "verified": true,
+   "url": "https://schrader-pacific.com/wp-content/uploads/2020/08/Snap-in-Tire-Valves.pdf",
+   "quote": "TR412, TR413, TR414: 0.453\" rim hole",
+   "text": "a valve is made for one rim hole diameter (.453 in = 11.5 mm, .625 in = 16 mm, 9.7 mm, 20.5 mm); sources per code in levers/pachete/evidence/valves_wheels.md"
+  },
+  "msgs": {
+   "fits": "Se potrivește: valva e făcută pentru gaura de valvă de {prod_lab}, cât are janta ta.",
+   "block": "Nu se potrivește: valva e făcută pentru gaura de valvă de {prod_lab}, iar janta ta are {host_lab}.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină pentru ce gaură de jantă e făcută valva.",
+   "missing_host": "Nu știm: spune gaura de valvă a jantei tale (11,5 mm la aproape toate jantele de autoturism) ca să verificăm.",
+   "out_of_enum": "Nu știm: valoarea de pe pagină nu e una pe care o știm compara (gaura de valvă)."
+  }
+ },
+ {
+  "id": "valve_tpms_note",
+  "slot": "tpms_note",
+  "kind": "table",
+  "roles": [
+   "tyre_valve"
+  ],
+  "basis": "practice",
+  "cases": [
+   {
+    "when": true,
+    "lvl": "warn",
+    "msg": "Atenție: dacă roțile tale au senzori de presiune (TPMS), valva face parte din senzor și nu se înlocuiește cu o valvă simplă."
+   }
+  ]
+ },
+ {
+  "id": "tpms_fit",
+  "slot": "valve",
+  "kind": "table",
+  "roles": [
+   "tpms_sensor"
+  ],
+  "basis": "list",
+  "cases": [
+   {
+    "when": true,
+    "lvl": "unknown",
+    "quote": "p.t",
+    "msg": "Nu știm: un senzor de presiune (TPMS) se alege după modelul și anul mașinii și după frecvență; verifică lista de mașini de pe pagina produsului."
+   }
+  ]
+ },
+ {
+  "id": "cover_wrench",
+  "slot": "wrench",
+  "kind": "enum_fit",
+  "basis": "practice",
+  "roles": [
+   "wheel_bolt_cover"
+  ],
+  "host": "h.wrench_size",
+  "prod": "sp.wrench_size",
+  "src": {
+   "rule": "r484_wheel_bolt_cover_wheel_bolt_wrench",
+   "verified": false,
+   "kind": "unverified",
+   "text": "cover size (K17/K19) == bolt.wrench_size"
+  },
+  "labels": "wrench_size",
+  "msgs": {
+   "fits": "Se potrivește: pagina scrie {prod_lab}, iar tu ai {host_lab}.",
+   "block": "Atenție: pagina scrie {prod_lab}, iar tu ai {host_lab}.",
+   "missing_prod": "Nu știm: nu am găsit pe pagină cheia."
+  }
+ },
+ {
+  "id": "tool_fit",
+  "slot": "tool",
+  "kind": "table",
+  "roles": [
+   "tool"
+  ],
+  "basis": "list",
+  "cases": [
+   {
+    "when": true,
+    "lvl": "unknown",
+    "quote": "p.t",
+    "msg": "Nu știm: cheia trebuie să se potrivească pe capul prezoanelor sau piulițelor tale («{p.t|cut:70}»); verifică mărimea și forma capului."
+   }
+  ]
+ },
+ {
+  "id": "vehicle_part",
+  "slot": "model",
+  "kind": "table",
+  "roles": [
+   "car_part"
+  ],
+  "basis": "list",
+  "cases": [
+   {
+    "when": true,
+    "lvl": "unknown",
+    "quote": "p.t",
+    "msg": "Nu știm: piesa e făcută pentru anumite mașini («{p.t|cut:70}»); verifică pe pagina produsului modelul, anul și motorizarea mașinii tale."
+   }
+  ]
+ },
+ {
+  "id": "vehicle_kind_car",
+  "slot": "vehicle",
+  "kind": "table",
+  "roles": [
+   "wheel_bolt",
+   "wheel_nut",
+   "wheel_stud",
+   "wheel_spacer",
+   "wheel_adapter",
+   "wheel_centering_ring",
+   "wheel_bolt_cover",
+   "tyre_valve",
+   "tpms_sensor",
+   "valve_accessory"
+  ],
+  "basis": "identity",
+  "src": {
+   "kind": "page_quote",
+   "verified": true,
+   "url": "https://shop-w4.example.test/",
+   "quote": "Destinate pentru: camioane, autoutilitare grele, vehicule comerciale",
+   "text": "a part the page names for ATVs or for trucks is not a passenger-car part (basis identity: the block cites the page title); principle for Alex in decisions_wheels.md"
+  },
+  "cases": [
+   {
+    "when": {
+     "not": {
+      "p": "sp.vehicle_kind",
+      "empty": true
+     }
+    },
+    "lvl": "block",
+    "quote": "p.t",
+    "msg": "Nu se potrivește la un autoturism: pagina scrie că produsul e pentru {sp.vehicle_kind|lab:vehicle_kind} («{p.t|cut:70}»)."
+   }
+  ]
+ },
+ {
+  "id": "ring_inner",
+  "slot": "ring_id",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_centering_ring"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.inner_diameter_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "range": {
+   "min": -0.01,
+   "max": 0.2
+  },
+  "msgs": {
+   "ok": "Se potrivește: gaura inelului ({v.c|fmt} mm) e cât butucul tău ({v.k|fmt} mm).",
+   "below": "Nu se potrivește: gaura inelului ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); inelul nu intră pe butuc.",
+   "above": "Nu se potrivește: gaura inelului ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm; inelul stă larg și nu centrează roata, alege inelul cu gaura de {v.k|fmt} mm."
+  },
+  "src": {
+   "rule": "c470_wheel_centering_ring_car_vehicle_hub_bore_mm",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "inner diameter of the ring (hub) = 60.1 mm",
+   "kind": "shop_quote",
+   "text": "ring.inner_diameter_mm == vehicle.hub_bore_mm"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k"
+ },
+ {
+  "id": "ring_inner_unread",
+  "slot": "ring_id",
+  "kind": "table",
+  "roles": [
+   "wheel_centering_ring"
+  ],
+  "basis": "physical",
+  "note": "the `missing` text of the v1 contain rule ring_inner: the ring hole not read and the hub given = unknown",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.inner_diameter_mm",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.hub_bore",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: nu am găsit pe pagină diametrul interior al inelului."
+   }
+  ]
+ },
+ {
+  "id": "ring_outer",
+  "slot": "ring_od",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_centering_ring"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "h.center_bore_mm",
+    "k": "sp.outer_diameter_mm"
+   }
+  },
+  "unit": "mm",
+  "range": {
+   "min": -0.01,
+   "max": 0.2
+  },
+  "msgs": {
+   "ok": "Se potrivește: inelul are {v.k|fmt} mm la exterior, cât gaura jantei tale ({v.c|fmt} mm).",
+   "below": "Nu se potrivește: inelul are {v.k|fmt} mm la exterior, mai mult decât gaura jantei tale ({v.c|fmt} mm); nu intră în jantă.",
+   "above": "Nu se potrivește: inelul are {v.k|fmt} mm la exterior, mai puțin decât gaura jantei tale ({v.c|fmt} mm) cu {x|fmt} mm; stă larg în jantă și nu centrează roata."
+  },
+  "src": {
+   "rule": "c469_wheel_centering_ring_rim_center_bore_mm",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "outer diameter of the ring (rim) = 63.4 mm",
+   "kind": "shop_quote",
+   "text": "ring.outer_diameter_mm == rim.center_bore_mm"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm, loose_lvl block) written as range_fit over the play c - k"
+ },
+ {
+  "id": "ring_outer_no_rim",
+  "slot": "ring_od",
+  "kind": "table",
+  "roles": [
+   "wheel_centering_ring"
+  ],
+  "basis": "practice",
+  "note": "principle C6 (Alex, 2026-11-28): the rim bore not given = «Atenție» (the v1 contain rule ring_outer, missing_lvl warn)",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.center_bore_mm",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "sp.outer_diameter_mm",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: inelul are {sp.outer_diameter_mm|fmt} mm la exterior; janta ta trebuie să aibă gaura centrală de {sp.outer_diameter_mm|fmt} mm (scrisă pe jantă sau în fișa ei)."
+   }
+  ]
+ },
+ {
+  "id": "spacer_rim",
+  "slot": "rim_bore",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "h.center_bore_mm",
+    "k": "sp.center_bore_mm"
+   }
+  },
+  "unit": "mm",
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "msgs": {
+   "ok": "Se potrivește: gulerul distanțierului ({v.k|fmt} mm) intră exact în gaura jantei tale ({v.c|fmt} mm).",
+   "edge_hi": "Atenție: gaura jantei tale ({v.c|fmt} mm) e mai mare decât gulerul distanțierului ({v.k|fmt} mm) cu {x|fmt} mm; ai nevoie de un inel de centrare între ele.",
+   "below": "Nu se potrivește: gulerul distanțierului ({v.k|fmt} mm) e mai mare decât gaura jantei tale ({v.c|fmt} mm); janta nu intră pe el."
+  },
+  "src": {
+   "rule": "c467_rim_car_vehicle_hub_bore_mm",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "If your car has a smaller hub diameter, centric rings can be used.",
+   "kind": "shop_quote",
+   "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k"
+ },
+ {
+  "id": "spacer_hub",
+  "slot": "hub",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.center_bore_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "applies": {
+   "any": [
+    {
+     "p": "sp.center_bore_mm.v",
+     "re": "^\\d+\\.\\d\\d+$"
+    },
+    {
+     "p": "sp.center_bore_mm",
+     "re": "^\\d+\\.\\d\\d+$"
+    }
+   ]
+  },
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "msgs": {
+   "ok": "Se potrivește: gaura centrală a distanțierului ({v.c|fmt} mm) e cât butucul tău ({v.k|fmt} mm).",
+   "edge_hi": "Atenție: gaura centrală a distanțierului ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm; ai nevoie de un inel de centrare, altfel roata nu stă centrată pe butuc.",
+   "below": "Nu se potrivește: gaura centrală a distanțierului ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); nu intră pe butuc."
+  },
+  "src": {
+   "rule": "c467_rim_car_vehicle_hub_bore_mm",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "If your car has a smaller hub diameter, centric rings can be used.",
+   "kind": "shop_quote",
+   "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; two decimals written: strict"
+ },
+ {
+  "id": "spacer_hub_dec1",
+  "slot": "hub",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.center_bore_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "applies": {
+   "any": [
+    {
+     "p": "sp.center_bore_mm.v",
+     "re": "^\\d+\\.\\d$"
+    },
+    {
+     "p": "sp.center_bore_mm",
+     "re": "^\\d+\\.\\d$"
+    }
+   ]
+  },
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "tol": 0.15,
+  "msgs": {
+   "ok": "Se potrivește: gaura centrală a distanțierului ({v.c|fmt} mm) e cât butucul tău ({v.k|fmt} mm).",
+   "edge_hi": "Atenție: gaura centrală a distanțierului ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm; ai nevoie de un inel de centrare, altfel roata nu stă centrată pe butuc.",
+   "below": "Nu se potrivește: gaura centrală a distanțierului ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); nu intră pe butuc.",
+   "tol_lo": "Atenție: pagina scrie gaura centrală a distanțierului {v.c|fmt} mm, poate rotunjit; butucul tău are {v.k|fmt} mm. Verifică la producător valoarea exactă înainte să comanzi."
+  },
+  "src": {
+   "rule": "c467_rim_car_vehicle_hub_bore_mm",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "If your car has a smaller hub diameter, centric rings can be used.",
+   "kind": "shop_quote",
+   "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with one decimal: a short of up to 0.15 mm is rounding, warn (decision 2026-11-28)"
+ },
+ {
+  "id": "spacer_hub_int",
+  "slot": "hub",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.center_bore_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "applies": {
+   "any": [
+    {
+     "p": "sp.center_bore_mm.v",
+     "re": "^\\d+$"
+    },
+    {
+     "p": "sp.center_bore_mm",
+     "re": "^\\d+$"
+    }
+   ]
+  },
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "tol": 0.99,
+  "msgs": {
+   "ok": "Se potrivește: gaura centrală a distanțierului ({v.c|fmt} mm) e cât butucul tău ({v.k|fmt} mm).",
+   "edge_hi": "Atenție: gaura centrală a distanțierului ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm; ai nevoie de un inel de centrare, altfel roata nu stă centrată pe butuc.",
+   "below": "Nu se potrivește: gaura centrală a distanțierului ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); nu intră pe butuc.",
+   "tol_lo": "Atenție: pagina scrie gaura centrală a distanțierului {v.c|fmt} mm, poate rotunjit; butucul tău are {v.k|fmt} mm. Verifică la producător valoarea exactă înainte să comanzi."
+  },
+  "src": {
+   "rule": "c467_rim_car_vehicle_hub_bore_mm",
+   "verified": true,
+   "url": "https://shop-w1.example.test/",
+   "quote": "If your car has a smaller hub diameter, centric rings can be used.",
+   "kind": "shop_quote",
+   "text": "rim.center_bore_mm >= vehicle.hub_bore_mm (larger -> ring needed)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with no decimal: a short of up to 0.99 mm is rounding, warn (decision 2026-11-28)"
+ },
+ {
+  "id": "spacer_hub_unread",
+  "slot": "hub",
+  "kind": "table",
+  "roles": [
+   "wheel_spacer"
+  ],
+  "basis": "physical",
+  "note": "the `missing` text of the v1 contain rule spacer_hub",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.center_bore_mm",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.hub_bore",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: nu am găsit pe pagină gaura centrală (NLB / CB) a distanțierului; butucul tău are {h.hub_bore|fmt} mm."
+   }
+  ]
+ },
+ {
+  "id": "adapter_hub",
+  "slot": "hub",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.car_side_hub_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "applies": {
+   "any": [
+    {
+     "p": "sp.car_side_hub_mm.v",
+     "re": "^\\d+\\.\\d\\d+$"
+    },
+    {
+     "p": "sp.car_side_hub_mm",
+     "re": "^\\d+\\.\\d\\d+$"
+    }
+   ]
+  },
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "msgs": {
+   "ok": "Se potrivește: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e cât butucul tău.",
+   "edge_hi": "Atenție: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm.",
+   "below": "Nu se potrivește: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); nu intră pe butuc."
+  },
+  "src": {
+   "kind": "decision",
+   "verified": true,
+   "text": "as spacer_hub: the car-side hole of the adapter must take the hub (physical); one decimal = rounded (decision 2026-11-28)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; two decimals written: strict"
+ },
+ {
+  "id": "adapter_hub_dec1",
+  "slot": "hub",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.car_side_hub_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "applies": {
+   "any": [
+    {
+     "p": "sp.car_side_hub_mm.v",
+     "re": "^\\d+\\.\\d$"
+    },
+    {
+     "p": "sp.car_side_hub_mm",
+     "re": "^\\d+\\.\\d$"
+    }
+   ]
+  },
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "tol": 0.15,
+  "msgs": {
+   "ok": "Se potrivește: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e cât butucul tău.",
+   "edge_hi": "Atenție: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm.",
+   "below": "Nu se potrivește: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); nu intră pe butuc.",
+   "tol_lo": "Atenție: pagina scrie {v.c|fmt} mm (rotunjit) pentru gaura adaptorului; butucul tău are {v.k|fmt} mm, verifică pe pagină."
+  },
+  "src": {
+   "kind": "decision",
+   "verified": true,
+   "text": "as spacer_hub: the car-side hole of the adapter must take the hub (physical); one decimal = rounded (decision 2026-11-28)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with one decimal: a short of up to 0.15 mm is rounding, warn (decision 2026-11-28)"
+ },
+ {
+  "id": "adapter_hub_int",
+  "slot": "hub",
+  "kind": "range_fit",
+  "roles": [
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "x": {
+   "expr": "c - k",
+   "vars": {
+    "c": "sp.car_side_hub_mm",
+    "k": "h.hub_bore"
+   }
+  },
+  "unit": "mm",
+  "applies": {
+   "any": [
+    {
+     "p": "sp.car_side_hub_mm.v",
+     "re": "^\\d+$"
+    },
+    {
+     "p": "sp.car_side_hub_mm",
+     "re": "^\\d+$"
+    }
+   ]
+  },
+  "range": {
+   "min": -0.01
+  },
+  "edge": {
+   "hi": 0.2
+  },
+  "edge_lvl": "warn",
+  "tol": 0.99,
+  "msgs": {
+   "ok": "Se potrivește: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e cât butucul tău.",
+   "edge_hi": "Atenție: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e mai mare decât butucul tău ({v.k|fmt} mm) cu {x|fmt} mm.",
+   "below": "Nu se potrivește: gaura adaptorului dinspre mașină ({v.c|fmt} mm) e mai mică decât butucul tău ({v.k|fmt} mm); nu intră pe butuc.",
+   "tol_lo": "Atenție: pagina scrie {v.c|fmt} mm (rotunjit) pentru gaura adaptorului; butucul tău are {v.k|fmt} mm, verifică pe pagină."
+  },
+  "src": {
+   "kind": "decision",
+   "verified": true,
+   "text": "as spacer_hub: the car-side hole of the adapter must take the hub (physical); one decimal = rounded (decision 2026-11-28)"
+  },
+  "note": "v1 kind `contain` (play_warn 0.2 mm) written as range_fit over the play c - k; value written with no decimal: a short of up to 0.99 mm is rounding, warn (decision 2026-11-28)"
+ }
+]

@@ -1,0 +1,221 @@
+{
+ "categories": [
+  {
+   "re": "^ornamente prez|^capace prez",
+   "role": "wheel_bolt_cover"
+  },
+  {
+   "re": "^capacele valv|^capace valv",
+   "role": "valve_accessory"
+  },
+  {
+   "re": "^prelungitoare|^extensii valv|^adaptoare valv|^accesorii valv",
+   "role": "valve_accessory"
+  },
+  {
+   "re": "^senzori presiune|^senzori tp?mp?s",
+   "role": "tpms_sensor"
+  },
+  {
+   "re": "^inele (?:de )?(?:ghidaj|centrare)",
+   "role": "wheel_centering_ring"
+  },
+  {
+   "re": "^chei roti",
+   "role": "tool"
+  },
+  {
+   "re": "^valve\\b",
+   "role": "tyre_valve"
+  },
+  {
+   "re": "^bolturi",
+   "role": "wheel_stud"
+  },
+  {
+   "re": "^distantiere",
+   "role": "wheel_spacer"
+  },
+  {
+   "re": "^prezoane",
+   "role": "wheel_bolt"
+  },
+  {
+   "re": "^pi(?:ul|lu)ite",
+   "role": "wheel_nut"
+  },
+  {
+   "re": "^capace jante|^jante",
+   "role": "car_part"
+  }
+ ],
+ "title": [
+  {
+   "re": "adaptor\\w*\\s+pcd|adapt\\w*\\s+(?:de\\s+)?(?:prindere|cerc)|flans\\w*\\s+adapt|\\bde la [3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)? la [3-8]\\s*[x×]|^(?=.*\\bconversi)(?=.*(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3})|(?<![\\d.,])[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)?\\s+la\\s+[3-8]\\s*[x×]\\s*\\d{2,3}|\\bflans\\w*\\s+(?:de\\s+)?trecere\\b",
+   "role": "wheel_adapter",
+   "unless": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:bolt\\w*|prezo\\w*|piulit\\w*)\\b"
+  },
+  {
+   "re": "(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3}",
+   "page_re": "(?:alezaj\\w*|butuc\\w*|centr\\w*|\\bcb\\b|bore|nlb)[^|]{0,40}?(?<![\\d.,])\\d{2,3}[.,]\\d{1,2}\\s*/\\s*\\d{2,3}[.,]\\d{1,2}(?!\\d)",
+   "role": "wheel_adapter",
+   "unless": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:bolt\\w*|prezo\\w*|piulit\\w*)\\b"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:distantier\\w*|flans\\w*)|\\bspacers?\\b",
+   "role": "wheel_spacer"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?inel\\w*\\s+(?:de\\s+)?(?:ghid|centr)",
+   "role": "wheel_centering_ring"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?bolt\\w*\\s+(?:de\\s+)?butuc",
+   "role": "wheel_stud"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?prezo\\w*\\s+(?:\\w+\\s+){0,2}cu\\s+caneluri\\b",
+   "role": "wheel_stud"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?ornament\\w*\\s+(?:de\\s+)?(?:prezo|piulit)",
+   "role": "wheel_bolt_cover"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:ornament\\w*\\s+)?capac\\w*\\s+(?:de\\s+)?(?:\\w+\\s+){0,2}valv",
+   "role": "valve_accessory"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?bolt\\w*\\s+roat",
+   "role": "wheel_stud"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:prezo\\w*|surub\\w*\\s+roat)",
+   "role": "wheel_bolt"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?piulit\\w*",
+   "role": "wheel_nut"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?capac\\w*(?:\\s*/\\s*ornament\\w*)?\\s+(?:prezo|piulit)",
+   "role": "wheel_bolt_cover"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:capac\\w*\\s+(?:roti|jante)|surub\\w*\\s+jante\\s+modular)",
+   "role": "car_part"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:cheie|chei\\b)",
+   "role": "tool"
+  },
+  {
+   "re": "prelungitor\\w*\\s+(?:de\\s+)?valv|extensi\\w*\\s+(?:\\w+\\s+){0,2}(?:prelungitor\\w*\\s+)?valv|adaptor\\w*\\s+(?:de\\s+)?(?:prelungire\\s+)?valv",
+   "role": "valve_accessory"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:valv\\w*\\s+)?senzor\\w*\\s+(?:de\\s+)?presiune",
+   "role": "tpms_sensor"
+  },
+  {
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:valv\\w*|senzor\\w*\\s+presiune)",
+   "role": "tyre_valve"
+  },
+  {
+   "re": "^suspensi|^faruri|^far\\b|^stopuri|^grila|^biel\\w*|^brat\\w*|^amortiz|^arcuri|^bara|^spoiler|^praguri|^oglinzi",
+   "role": "car_part"
+  }
+ ],
+ "veto": [
+  {
+   "role": "wheel_spacer",
+   "re": "adaptor\\w*\\s+pcd|adapt\\w*\\s+(?:de\\s+)?(?:prindere|cerc)|flans\\w*\\s+adapt|\\bde la [3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)? la [3-8]\\s*[x×]|^(?=.*\\bconversi)(?=.*(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3})|(?<![\\d.,])[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)?\\s+la\\s+[3-8]\\s*[x×]\\s*\\d{2,3}|\\bflans\\w*\\s+(?:de\\s+)?trecere\\b",
+   "to": "wheel_adapter"
+  },
+  {
+   "role": "wheel_spacer",
+   "re": "(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3}",
+   "page_re": "(?:alezaj\\w*|butuc\\w*|centr\\w*|\\bcb\\b|bore|nlb)[^|]{0,40}?(?<![\\d.,])\\d{2,3}[.,]\\d{1,2}\\s*/\\s*\\d{2,3}[.,]\\d{1,2}(?!\\d)",
+   "to": "wheel_adapter"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^bolt\\w*\\s+roat",
+   "to": "wheel_stud"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?capac\\w*(?:\\s*/\\s*ornament\\w*)?\\s+(?:prezo|piulit|surub)",
+   "to": "wheel_bolt_cover"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:(?:set|kit)\\s+(?:de\\s+)?)?chei[ae]?\\b",
+   "to": "tool"
+  },
+  {
+   "role": "wheel_nut",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?capac\\w*(?:\\s*/\\s*ornament\\w*)?\\s+(?:prezo|piulit|surub)",
+   "to": "wheel_bolt_cover"
+  },
+  {
+   "role": "wheel_nut",
+   "re": "^(?:(?:set|kit)\\s+(?:de\\s+)?)?chei[ae]?\\b",
+   "to": "tool"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "prelungitor\\w*\\s+(?:de\\s+)?valv|extensi\\w*\\s+(?:\\w+\\s+){0,2}(?:prelungitor\\w*\\s+)?valv|adaptor\\w*\\s+(?:de\\s+)?(?:prelungire\\s+)?valv",
+   "to": "valve_accessory"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?(?:valv\\w*\\s+)?senzor\\w*\\s+(?:de\\s+)?presiune",
+   "to": "tpms_sensor"
+  },
+  {
+   "role": "tyre_valve",
+   "re": "^(?:(?:set|kit)\\s+(?:de\\s+)?)?chei[ae]?\\b",
+   "to": "tool"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:kit|set)\\b(?=.*\\b(?:reparati\\w*|demontar\\w*|curata\\w*|perii)\\b)",
+   "to": "tool"
+  },
+  {
+   "role": "wheel_nut",
+   "re": "^(?:kit|set)\\b(?=.*\\b(?:reparati\\w*|demontar\\w*|curata\\w*|perii)\\b)",
+   "to": "tool"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?piulit\\w*",
+   "to": "wheel_nut"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?prezo\\w*\\s+(?:\\w+\\s+){0,2}cu\\s+caneluri\\b",
+   "to": "wheel_stud"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?ornament\\w*\\s+(?:de\\s+)?(?:prezo|piulit)",
+   "to": "wheel_bolt_cover"
+  },
+  {
+   "role": "wheel_bolt",
+   "re": "^(?:(?:set|kit|pachet)\\s+(?:de\\s+)?(?:\\d+\\s+)?(?:buc\\w*\\s+)?)?bolt\\w*\\s+(?:de\\s+)?butuc",
+   "to": "wheel_stud"
+  }
+ ],
+ "drop": "^$",
+ "suspect": [
+  {
+   "role": "wheel_spacer",
+   "re": "(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3}",
+   "unless": "(?<![\\d.,])[3-8]\\s*[x×/]\\s*\\d{2,3}(?:[.,]\\d)?\\s*(?:[-–/]|\\bla\\b)\\s*[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)?\\s*/\\s*\\d{2,3}[.,]\\d|\\buniversal\\w*",
+   "what": "spacer with two bolt patterns in the title and no adapter signal: one disc drilled for both, or a PCD adapter (car side + wheel side)? look at the page; add the signal to role_rules"
+  }
+ ]
+}

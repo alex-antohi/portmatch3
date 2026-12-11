@@ -1,0 +1,22 @@
+[
+ {
+  "rule": "auto #30 / #31 / #32",
+  "text": "bolt thread length vs rim seat depth + spacer; engaged thread >= 12 mm",
+  "why": "needs_human: rim thickness, spacer thickness and base bolt length are not ports"
+ },
+ {
+  "rule": "rim_vehicle (v1 model_list)",
+  "text": "a rim or a TPMS sensor against the car model list of its page",
+  "why": "left out: the v3 engine has no `model_list` kind (RULE_KINDS.md P2c); TPMS stays «Nu știm» (rule tpms_fit)"
+ },
+ {
+  "rule": "rims and tyres",
+  "text": "rims (bolt pattern, centre bore, ET) and tyres (size) are not judged",
+  "why": "the v1 wheel rounds sent rim pages to `car_part` and had no tyre case; a rim role needs its own rules and a round"
+ },
+ {
+  "rule": "valve_accessory",
+  "text": "valve extensions, caps, cores have no fit rule",
+  "why": "class N1w of the v1 rounds, still open"
+ }
+]

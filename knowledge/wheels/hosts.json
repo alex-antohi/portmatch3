@@ -1,0 +1,123 @@
+{
+ "market": "wheels",
+ "note": "Reference cars of the wheel market, from the v1 file hosts_wheels.json (2026-11-29). A value is added or changed only with two sources in host_sources. Slot names are the buyer slots of the pack (h.<slot>): the v1 slot hub_bore keeps its name.",
+ "slots_of_the_market": [
+  "bolt_pattern",
+  "center_bore_mm",
+  "fastener",
+  "hub_bore",
+  "mounting_seat",
+  "thread_size",
+  "valve_hole",
+  "wrench_size"
+ ],
+ "hosts": {
+  "VW Golf 7": {
+   "bolt_pattern": "5x112",
+   "hub_bore": 57.1,
+   "thread_size": "M14x1.5",
+   "mounting_seat": "sphere_r13",
+   "fastener": "bolt",
+   "valve_hole": "11.5"
+  },
+  "BMW 3 Series F30": {
+   "bolt_pattern": "5x120",
+   "hub_bore": 72.6,
+   "thread_size": "M14x1.25",
+   "mounting_seat": "cone",
+   "fastener": "bolt",
+   "valve_hole": "11.5"
+  },
+  "Dacia Logan 2": {
+   "bolt_pattern": "4x100",
+   "hub_bore": 60.1,
+   "thread_size": "M12x1.5",
+   "mounting_seat": "cone",
+   "fastener": "bolt",
+   "valve_hole": "11.5"
+  },
+  "Mercedes C-Class W205": {
+   "bolt_pattern": "5x112",
+   "hub_bore": 66.6,
+   "thread_size": "M14x1.5",
+   "mounting_seat": "sphere_r14",
+   "fastener": "bolt",
+   "valve_hole": "11.5"
+  },
+  "Ford Focus 3": {
+   "bolt_pattern": "5x108",
+   "hub_bore": 63.4,
+   "thread_size": "M12x1.5",
+   "mounting_seat": "cone",
+   "fastener": "nut",
+   "valve_hole": "11.5"
+  },
+  "Toyota Corolla E210": {
+   "bolt_pattern": "5x114.3",
+   "hub_bore": 60.1,
+   "thread_size": "M12x1.5",
+   "mounting_seat": "cone",
+   "fastener": "nut",
+   "valve_hole": "11.5"
+  },
+  "Toyota Hilux VIII (2015-2021)": {
+   "bolt_pattern": "6x139.7",
+   "hub_bore": 106.1,
+   "thread_size": "M12x1.5",
+   "fastener": "nut"
+  },
+  "Jeep Wrangler JK (2007-2018)": {
+   "bolt_pattern": "5x127",
+   "hub_bore": 71.5,
+   "thread_size": "1/2UNF",
+   "fastener": "nut"
+  }
+ },
+ "host_sources": {
+  "VW Golf 7": [
+   "https://shop-w5.example.test/",
+   "https://shop-w6.example.test/"
+  ],
+  "BMW 3 Series F30": [
+   "https://shop-w5.example.test/",
+   "https://shop-w7.example.test/",
+   "https://shop-w8.example.test/"
+  ],
+  "Dacia Logan 2": [
+   "https://shop-w9.example.test/",
+   "https://cararac.com/bolts_sizes/dacia/logan.html"
+  ],
+  "Mercedes C-Class W205": [
+   "https://shop-w10.example.test/",
+   "https://shop-w5.example.test/"
+  ],
+  "Ford Focus 3": [
+   "https://cararac.com/bolts_sizes/ford/focus.html",
+   "https://shop-w11.example.test/"
+  ],
+  "Toyota Corolla E210": [
+   "https://shop-w5.example.test/",
+   "https://shop-w12.example.test/"
+  ],
+  "Toyota Hilux VIII (2015-2021)": [
+   "https://shop-w9.example.test/",
+   "https://shop-w13.example.test/",
+   "https://cararac.com/bolts_sizes/toyota/hilux.html",
+   "https://shop-w14.example.test/"
+  ],
+  "Jeep Wrangler JK (2007-2018)": [
+   "https://shop-w15.example.test/",
+   "https://shop-w16.example.test/",
+   "https://shop-w5.example.test/"
+  ]
+ },
+ "slot_sources": {
+  "valve_hole": {
+   "sources": [
+    "https://www.tirereview.com/make-the-right-call-selecting-the-right-valve-stem-not-as-easy-as-it-seem",
+    "https://schrader-pacific.com/wp-content/uploads/2020/08/Snap-in-Tire-Valves.pdf"
+   ],
+   "note": "valve_hole: one value for every passenger car from GENERAL sources (passenger-car rims use the 0.453 in = 11.5 mm hole), not a per-car source; set by Alex's decision of 2026-11-29 (levers/pachete/evidence/decisions_wheels.md)"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "component": [
+  "wheels.wheel_bolt",
+  "wheels.wheel_nut",
+  "wheels.wheel_stud",
+  "wheels.wheel_bolt_cover",
+  "wheels.tyre_valve",
+  "wheels.tpms_sensor",
+  "wheels.valve_accessory",
+  "wheels.car_part"
+ ],
+ "adapter": [
+  "wheels.wheel_spacer",
+  "wheels.wheel_adapter",
+  "wheels.wheel_centering_ring"
+ ],
+ "tool": [
+  "wheels.tool"
+ ]
+}

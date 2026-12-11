@@ -1,0 +1,18 @@
+{
+ "type": "enum",
+ "keys": [],
+ "roles": [
+  "wheel_stud"
+ ],
+ "enum": {
+  "press_in": [
+   "\\brandalin\\w*",
+   "\\bcanelur\\w*",
+   "\\bpresat\\w*"
+  ],
+  "screw_in": [
+   "\\bconversie\\b",
+   "\\binsurub\\w*"
+  ]
+ }
+}

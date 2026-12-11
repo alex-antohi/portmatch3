@@ -1,0 +1,35 @@
+{
+ "type": "number",
+ "keys": [
+  "grosime"
+ ],
+ "roles": [
+  "wheel_spacer",
+  "wheel_adapter"
+ ],
+ "re": [
+  "\\bgrosime\\s*(?:de\\s*)?(\\d{1,2}(?:[.,]\\d)?)\\s*mm",
+  "(?<![\\d.,x×])(?<![x×]\\s)(50|[1-4]?\\d(?:[.,]\\d)?)\\s*mm\\b",
+  "(?:\\bgrosime\\w*(?:\\s+distantier\\w*)?\\s*[-–:]?\\s*|(?:^|\\s)[-–]\\s|,\\s)(\\d(?:[.,]\\d{1,2})?)\\s*(?=cm\\b)"
+ ],
+ "to": "mm",
+ "not_keys": [
+  "lungime",
+  "diametru",
+  "cheie",
+  "filet",
+  "centru",
+  "cb",
+  "alezaj",
+  "inaltime",
+  "latime",
+  "greutate",
+  "surub",
+  "suruburi",
+  "prezon",
+  "prezoane"
+ ],
+ "unit_in": {
+  "cm": 10
+ }
+}

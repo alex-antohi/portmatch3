@@ -1,0 +1,44 @@
+[
+ [
+  "Prezoane, piulițe și știfturi",
+  [
+   "wheel_bolt",
+   "wheel_nut",
+   "wheel_stud"
+  ]
+ ],
+ [
+  "Distanțiere și adaptoare",
+  [
+   "wheel_spacer",
+   "wheel_adapter"
+  ]
+ ],
+ [
+  "Inele de centrare",
+  [
+   "wheel_centering_ring"
+  ]
+ ],
+ [
+  "Valve și senzori",
+  [
+   "tyre_valve",
+   "tpms_sensor",
+   "valve_accessory"
+  ]
+ ],
+ [
+  "Capace și chei",
+  [
+   "wheel_bolt_cover",
+   "tool"
+  ]
+ ],
+ [
+  "Piese pentru un anumit model",
+  [
+   "car_part"
+  ]
+ ]
+]

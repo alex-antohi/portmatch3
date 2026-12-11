@@ -1,0 +1,282 @@
+[
+ {
+  "key": "thread_size",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filetul prezoanelor sau piulițelor (ex. M14x1.5)",
+  "label_product_ro": "filetul",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_bolt": "offer",
+   "wheels.wheel_nut": "offer",
+   "wheels.wheel_stud": "offer"
+  }
+ },
+ {
+  "key": "mounting_seat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "forma capului care stă pe jantă (conic / sferic / plat)",
+  "label_product_ro": "forma capului (conic / sferic R12-R14 / plat)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_bolt": "offer",
+   "wheels.wheel_nut": "offer"
+  }
+ },
+ {
+  "key": "bolt_pattern",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prinderea roții, număr de prezoane x PCD (ex. 5x112)",
+  "label_product_ro": "prinderea (ex. 5x112)",
+  "side": "product",
+  "fit_mode": "in_list",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "pcd",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "distanța dintre prezoane, PCD (ex. 112 din 5x112)",
+  "label_product_ro": "distanța dintre prezoane (PCD)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "bolt_count",
+  "kind": "numeric",
+  "unit": "buc",
+  "label_ro": "numărul de prezoane (ex. 5 din 5x112)",
+  "label_product_ro": "numărul de prezoane",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "center_bore_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "gaura centrală (mm)",
+  "label_product_ro": "gaura centrală (mm)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "inner_diameter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul interior al inelului (partea dinspre butuc)",
+  "label_product_ro": "diametrul interior (mm)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "wheels.wheel_centering_ring": "offer"
+  }
+ },
+ {
+  "key": "outer_diameter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul exterior al inelului (partea dinspre jantă)",
+  "label_product_ro": "diametrul exterior (mm)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "wheels.wheel_centering_ring": "offer"
+  }
+ },
+ {
+  "key": "thickness_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "grosimea distanțierului (mm)",
+  "label_product_ro": "grosimea (mm)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "car_thread_size",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filetul cu care se prinde pe mașină",
+  "label_product_ro": "filetul cu care se prinde pe mașină",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "accepted_thread",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "șuruburile acceptate (filet)",
+  "label_product_ro": "șuruburile acceptate (filet)",
+  "side": "product",
+  "fit_mode": "in_list",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prindere simplă sau dublă",
+  "label_product_ro": "prinderea (simplă sau dublă)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "wheels.wheel_spacer": "offer"
+  }
+ },
+ {
+  "key": "car_fixing",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "se prinde pe mașină cu prezoane sau cu piulițe",
+  "label_product_ro": "se prinde pe mașină cu prezoane sau cu piulițe",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "car_side_pattern",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prinderea părții dinspre mașină",
+  "label_product_ro": "prinderea părții dinspre mașină",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "car_side_hub_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "gaura părții dinspre mașină (mm)",
+  "label_product_ro": "gaura părții dinspre mașină (mm)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "wheels.wheel_adapter": "offer"
+  }
+ },
+ {
+  "key": "stud_kind",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "știft presat sau înfiletat (pentru conversie)",
+  "label_product_ro": "știft presat sau înfiletat",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "wheels.wheel_stud": "offer"
+  }
+ },
+ {
+  "key": "wrench_size",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimea cheii (mm)",
+  "label_product_ro": "mărimea cheii (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.wheel_bolt_cover": "offer"
+  }
+ },
+ {
+  "key": "vehicle_kind",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "pentru ce fel de vehicul (ATV / camion)",
+  "label_product_ro": "vehiculul pentru care e făcut",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "wheels.wheel_bolt": "offer",
+   "wheels.wheel_nut": "offer",
+   "wheels.wheel_stud": "offer",
+   "wheels.wheel_spacer": "offer",
+   "wheels.wheel_adapter": "offer",
+   "wheels.wheel_centering_ring": "offer",
+   "wheels.wheel_bolt_cover": "offer",
+   "wheels.tyre_valve": "offer",
+   "wheels.tpms_sensor": "offer",
+   "wheels.valve_accessory": "offer"
+  }
+ },
+ {
+  "key": "valve_hole",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "gaura de valvă a jantei (11,5 mm la aproape toate jantele de autoturism)",
+  "label_product_ro": "gaura din jantă pentru care e făcută valva",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "wheels.tyre_valve": "offer"
+  }
+ },
+ {
+  "key": "length_check",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "pagina cere să verifici lungimea față de prezonul original",
+  "label_product_ro": "pagina cere să verifici lungimea față de prezonul original",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "wheels.wheel_bolt": "offer",
+   "wheels.wheel_nut": "offer",
+   "wheels.wheel_stud": "offer"
+  }
+ },
+ {
+  "key": "hub_bore",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul butucului mașinii (ex. 57,1)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "fastener",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "roata se strânge cu prezoane sau cu piulițe",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ }
+]

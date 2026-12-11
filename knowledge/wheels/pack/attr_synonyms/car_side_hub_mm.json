@@ -1,0 +1,28 @@
+{
+ "type": "number",
+ "keys": [
+  "diametru de centrare interior",
+  "diametru central interior"
+ ],
+ "roles": [
+  "wheel_adapter"
+ ],
+ "re": [
+  "\\bde\\s+la\\s+[3-8]\\s*[x×]\\s*\\d{2,3}(?:[.,]\\d)?\\s+cu\\s+diametru\\s+butuc\\s+(?:diametru\\s+)?(\\d{2,3}[.,]\\d)",
+  "(?:alezaj\\w*|butuc\\w*)[^|]{0,40}?(?<![\\d.,])(\\d{2,3}[.,]\\d{1,2})\\s*/\\s*\\d{2,3}[.,]\\d{1,2}(?!\\d)"
+ ],
+ "to": "mm",
+ "pair_keys": {
+  "keys": [
+   "alezajul orificiului butucului",
+   "alezaj butuc",
+   "alezaj central",
+   "diametru de centrare",
+   "diametru centrare butuc",
+   "gaura centrala",
+   "cb",
+   "nlb"
+  ],
+  "pick": 0
+ }
+}

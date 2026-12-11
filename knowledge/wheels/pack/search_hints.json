@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\bmasin\\w*\\b|\\b(?:dacia|logan|sandero|duster|golf|passat|polo|vw|volkswagen|audi|bmw|mercedes|skoda|octavia|seat|opel|astra|ford|focus|renault|peugeot|toyota|honda|hyundai|kia|nissan|fiat|tesla|volvo|mazda)\\b",
+  "msg": "Aici alegi după roată, nu după numele mașinii: completează în stânga prinderea (ex. 5x112), filetul prezoanelor sau piulițelor și diametrul butucului; le găsești în cartea mașinii sau pe janta veche."
+ }
+]

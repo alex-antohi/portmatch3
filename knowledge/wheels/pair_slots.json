@@ -1,0 +1,6 @@
+{
+ "format": 1,
+ "market": "wheels",
+ "note": "no pair row yet: a wheel part never acts as the buyer host of another in the v1 rounds",
+ "rows": []
+}

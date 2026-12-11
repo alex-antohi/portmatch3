@@ -1,0 +1,162 @@
+[
+ {
+  "id": "wheels.wheel_bolt",
+  "name_ro": "Prezon roată",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "thread_size",
+   "mounting_seat",
+   "vehicle_kind",
+   "length_check"
+  ],
+  "pack_size": 4,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.wheel_nut",
+  "name_ro": "Piuliță roată",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "thread_size",
+   "mounting_seat",
+   "vehicle_kind",
+   "length_check"
+  ],
+  "pack_size": 4,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.wheel_stud",
+  "name_ro": "Știft de roată, presat în butuc",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "thread_size",
+   "stud_kind",
+   "vehicle_kind",
+   "length_check"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.wheel_spacer",
+  "name_ro": "Distanțier roată",
+  "role": "adapter",
+  "aliases_ro": [],
+  "ports": [
+   "pcd",
+   "bolt_count",
+   "center_bore_mm",
+   "thickness_mm",
+   "car_thread_size",
+   "bolt_pattern",
+   "mount",
+   "car_fixing",
+   "accepted_thread",
+   "vehicle_kind"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.wheel_adapter",
+  "name_ro": "Distanțier de conversie (altă prindere)",
+  "role": "adapter",
+  "aliases_ro": [],
+  "ports": [
+   "pcd",
+   "bolt_count",
+   "center_bore_mm",
+   "thickness_mm",
+   "car_thread_size",
+   "bolt_pattern",
+   "car_fixing",
+   "car_side_pattern",
+   "car_side_hub_mm",
+   "accepted_thread",
+   "vehicle_kind"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.wheel_centering_ring",
+  "name_ro": "Inel de centrare jantă",
+  "role": "adapter",
+  "aliases_ro": [],
+  "ports": [
+   "outer_diameter_mm",
+   "inner_diameter_mm",
+   "vehicle_kind"
+  ],
+  "pack_size": 4,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.wheel_bolt_cover",
+  "name_ro": "Capace prezoane",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "wrench_size",
+   "vehicle_kind"
+  ],
+  "pack_size": 20,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.tyre_valve",
+  "name_ro": "Valvă roată auto",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "vehicle_kind",
+   "valve_hole"
+  ],
+  "pack_size": 4,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.tpms_sensor",
+  "name_ro": "Senzor presiune roți (TPMS)",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "vehicle_kind"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.valve_accessory",
+  "name_ro": "Prelungitor sau adaptor de valvă",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "vehicle_kind"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.tool",
+  "name_ro": "Cheie pentru prezoane și piulițe",
+  "role": "tool",
+  "aliases_ro": [],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "wheels.car_part",
+  "name_ro": "Piesă pentru un anumit model de mașină",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

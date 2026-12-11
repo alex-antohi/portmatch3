@@ -1,0 +1,20 @@
+{
+ "type": "enum",
+ "keys": [
+  "filet",
+  "tip montaj"
+ ],
+ "roles": [
+  "wheel_spacer",
+  "wheel_adapter"
+ ],
+ "enum": {
+  "bolt": [
+   "\\(\\s*prezo\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier",
+   "\\bprezo\\w*[^|]{0,40}?prinderea\\s+distantier\\w*\\s+de\\s+butuc"
+  ],
+  "nut": [
+   "\\(\\s*piulit\\w*\\s+(?:de\\s+)?fixare\\w*\\s+distantier"
+  ]
+ }
+}

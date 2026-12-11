@@ -51,6 +51,11 @@
    "family": "bead"
   },
   {
+   "id": "car_part",
+   "label_ro": "Piese pentru un anumit model de mașină",
+   "family": "car_part"
+  },
+  {
    "id": "beading_wire",
    "label_ro": "Sârmă pentru bijuterii",
    "family": "cord_wire"
@@ -614,6 +619,56 @@
    "id": "tool",
    "label_ro": "Unelte",
    "family": "tool"
+  },
+  {
+   "id": "tpms_sensor",
+   "label_ro": "Senzori de presiune în roți (TPMS)",
+   "family": "tyre_valve"
+  },
+  {
+   "id": "tyre_valve",
+   "label_ro": "Valve de roată",
+   "family": "tyre_valve"
+  },
+  {
+   "id": "valve_accessory",
+   "label_ro": "Prelungitoare, adaptoare și capace de valvă",
+   "family": "tyre_valve"
+  },
+  {
+   "id": "wheel_bolt",
+   "label_ro": "Prezoane (șuruburi de roată)",
+   "family": "wheel_fastener"
+  },
+  {
+   "id": "wheel_bolt_cover",
+   "label_ro": "Capace pentru prezoane și piulițe",
+   "family": "wheel_fastener"
+  },
+  {
+   "id": "wheel_nut",
+   "label_ro": "Piulițe de roată",
+   "family": "wheel_fastener"
+  },
+  {
+   "id": "wheel_stud",
+   "label_ro": "Știfturi de roată, presate în butuc",
+   "family": "wheel_fastener"
+  },
+  {
+   "id": "wheel_adapter",
+   "label_ro": "Distanțiere de conversie (altă prindere)",
+   "family": "wheel_spacer"
+  },
+  {
+   "id": "wheel_centering_ring",
+   "label_ro": "Inele de centrare pentru jante",
+   "family": "wheel_spacer"
+  },
+  {
+   "id": "wheel_spacer",
+   "label_ro": "Distanțiere de roată",
+   "family": "wheel_spacer"
   }
  ]
 }

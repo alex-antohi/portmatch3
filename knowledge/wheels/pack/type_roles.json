@@ -1,0 +1,14 @@
+{
+ "wheel_bolt": "wheel_bolt",
+ "wheel_nut": "wheel_nut",
+ "wheel_stud": "wheel_stud",
+ "wheel_spacer": "wheel_spacer",
+ "wheel_adapter": "wheel_adapter",
+ "wheel_centering_ring": "wheel_centering_ring",
+ "wheel_bolt_cover": "wheel_bolt_cover",
+ "tyre_valve": "tyre_valve",
+ "tpms_sensor": "tpms_sensor",
+ "valve_accessory": "valve_accessory",
+ "tool": "tool",
+ "car_part": "car_part"
+}
