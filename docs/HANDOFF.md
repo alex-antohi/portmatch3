@@ -37,7 +37,7 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
    Done 2026-12-07: feed discovery (probe only, nothing saved): feeds on 17m (Google XML), n02 and n06 (Woo API). Free audit of a NEW shop: see «Free audit of a new shop» below. Not yet tried live.
 2. Alex shows the 17m owner report to one real owner.
 3. Crawl of new shops with `crawl_many`. No yes needed (Alex, 2026-12-11): a dry run first (`crawl <id> --sample 20 --full-under 0 --max-requests 150`); a shop that passes it is crawled, a shop that fails or blocks stays out.
-   Done 2026-12-10/11: 35 new shops (25m-61m, n07, n11, n13, n16, n17), 18,112 fact rows, AI answers in `shops/<id>/ai/`, all built (end: «no held-out set»).
+   Done 2026-12-10/11: 35 new shops (25m-61m, n07, n11, n13, n16, n17), 18,112 fact rows, AI answers in `shops/<id>/ai/`, all built (end: «no held-out set»). Public files rebuilt on 45 shops with `python -m portmatch.market.publish <market>` (craft 36 shops: gap 55.2% of 30,572 pairs missing, was 46.7% on 6; network 9 shops: 47.3%, was 42.9% on 4). Feed readiness is not publishable on the new shops (feed shops have no product pages); network keeps its old file from 4 shops.
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
 5. Feed scan of many shops: `python -m portmatch.extract.feed_scan <list.csv>` (lists and results in the data folder, `scan/`). First run 2026-12-10, 50 shops: 12 public catalogues (4 Shopify, 8 Woo), 0 public merchant XML feeds, 18 stops (10 robots.txt forbid AI agents). Public Shopify/Woo catalogues hide GTIN (and Woo hides brand): counted as `not_exposed`, never as missing. Second run, 61 shops of the v1 markets (wheels, coffee, bike, 3dprint, irrigation, printer ink, phones, power tools): 8 public catalogues, 34 none, 19 stops. Only craft and network have a v3 pack; v1 packs live in `../portmatch/levers/pachete/` (most worked: `auto`, wheel fixing).
 6. Website session: point `site/` at the data folder's `public/` (`site/server/market-data.mjs` reads `store/public`).
@@ -60,6 +60,7 @@ The owner gives the shop address (and maybe a feed file). No login, ever. Only m
 .venv/Scripts/python.exe -m portmatch.measure.check 17m
 .venv/Scripts/python.exe -m portmatch.build.cache --all --background
 .venv/Scripts/python.exe -m portmatch.report.owner 17m
+.venv/Scripts/python.exe -m portmatch.market.publish craft
 .venv/Scripts/python.exe -m portmatch.extract.feed <shop> --file feed.xml
 .venv/Scripts/python.exe -m portmatch.extract.crawl_many <shop>... --sample 500
 ```

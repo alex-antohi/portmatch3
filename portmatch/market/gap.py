@@ -58,11 +58,14 @@ def _jload(path):
 
 
 def market_shops(market, shops_root=None):
-    """ids of the shops whose shop.json names this market's pack"""
+    """ids of the shops whose shop.json names this market's pack. A shop set up for a crawl (crawl.json) with no raw rows yet
+    (its dry run failed, or the shop blocks us) waits for its crawl: it is not a market shop."""
     root = shops_root or paths.SHOPS
     out = []
     for d in sorted(root.iterdir()) if root.is_dir() else []:
         f = d / 'shop.json'
+        if (d / 'crawl.json').is_file() and not any((d / 'raw').glob('*.jsonl')):
+            continue
         if f.is_file() and json.loads(f.read_text(encoding='utf-8')).get('pack') == market:
             out.append(d.name)
     return out

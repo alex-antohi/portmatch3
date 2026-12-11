@@ -214,3 +214,15 @@ def test_product_label_from_the_pack(tmp_path):
     for s in 'abc':
         _shop(tmp_path, s, _beads(6, 4))
     assert _port(_run(tmp_path), 'hole_mm')['label_product_ro'] == 'diametrul găurii'
+
+
+def test_a_shop_set_up_but_not_crawled_is_not_a_market_shop(tmp_path):
+    """a shop with a crawl.json and no raw rows waits for its crawl (dry run failed, or blocked): it is not in the market yet"""
+    _shop(tmp_path, 's1', _beads(2, 1))
+    (tmp_path / 'shops' / 's1' / 'raw').mkdir()
+    (tmp_path / 'shops' / 's1' / 'raw' / 'products.jsonl').write_text('{}\n', encoding='utf-8')
+    w = tmp_path / 'shops' / 'w1'
+    w.mkdir(parents=True)
+    (w / 'shop.json').write_text(json.dumps({'domain': 'w.example.test', 'pack': 'craft'}), encoding='utf-8')
+    (w / 'crawl.json').write_text('{}', encoding='utf-8')
+    assert gap.market_shops('craft', tmp_path / 'shops') == ['s1']
