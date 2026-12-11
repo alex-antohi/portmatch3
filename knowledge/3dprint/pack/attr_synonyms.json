@@ -1,0 +1,325 @@
+{
+ "filament_dia_mm": {
+  "type": "enum",
+  "keys": [
+   "diametru filament",
+   "diametru",
+   "diametrul filamentului",
+   "filament diameter",
+   "diameter"
+  ],
+  "roles": [
+   "filament",
+   "hotend",
+   "filament_dryer"
+  ],
+  "enum": {
+   "1.75": [
+    "(?<![\\d.,])1[.,]75\\s?(?:mm)?(?![\\d])"
+   ],
+   "2.85": [
+    "(?<![\\d.,])2[.,]85\\s?(?:mm)?(?![\\d])",
+    "(?<![\\d.,])3[.,]00?\\s?mm\\b"
+   ]
+  }
+ },
+ "material": {
+  "type": "enum",
+  "keys": [
+   "material",
+   "tip material",
+   "tip filament",
+   "material filament"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "PLA": [
+    "\\bpla\\b"
+   ],
+   "PETG": [
+    "\\bpet-?g\\b"
+   ],
+   "ABS": [
+    "\\babs\\b"
+   ],
+   "ASA": [
+    "\\basa\\b"
+   ],
+   "PC": [
+    "\\bpc\\b(?![\\s/-]?abs)",
+    "\\bpolicarbonat\\w*",
+    "\\bpolycarbonate\\b"
+   ],
+   "PA": [
+    "\\bpa\\s?(?:6|11|12|66)?\\b",
+    "\\bpaht\\b",
+    "\\bnylon\\b",
+    "\\bpoliamid\\w*"
+   ],
+   "TPU": [
+    "\\btpu\\b",
+    "\\btpe\\b",
+    "\\bflexibil\\w*\\b"
+   ],
+   "PVA": [
+    "\\bpva\\b",
+    "\\bbvoh\\b"
+   ],
+   "HIPS": [
+    "\\bhips\\b"
+   ],
+   "PP": [
+    "\\bpp\\b",
+    "\\bpolipropilen\\w*"
+   ],
+   "PEEK": [
+    "\\bpeek\\b",
+    "\\bpekk\\b"
+   ]
+  }
+ },
+ "abrasive": {
+  "type": "enum",
+  "keys": [
+   "abraziv",
+   "umplutura",
+   "fibra",
+   "aditiv"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "yes": [
+    "\\b(?:pla|petg|pet|abs|asa|pa\\d*|pc|nylon|pp|paht)[\\s-]?(?:cf|gf)\\d*\\b",
+    "\\b(?:cf|gf)\\d*\\b",
+    "\\bfibr\\w*\\s+(?:de\\s+)?(?:carbon|sticla)\\b",
+    "\\bcarbon\\s+fib(?:er|re)\\b",
+    "\\bglass\\s+fib(?:er|re)\\b",
+    "\\bkevlar\\b",
+    "\\bglow\\b",
+    "\\bfosforescent\\w*",
+    "\\babraziv\\w*"
+   ]
+  }
+ },
+ "hardened_required": {
+  "type": "enum",
+  "keys": [
+   "duza recomandata",
+   "duza necesara",
+   "tip duza"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "enum": {
+   "yes": [
+    "\\b(?:necesit\\w*|obligatori\\w*|necesar\\w*|trebuie|cere|doar\\s+cu)\\b[^.|]{0,40}\\bduz\\w*[^.|]{0,25}\\b(?:calit\\w*|intarit\\w*|hardened)",
+    "\\bduz\\w*\\s+(?:din\\s+)?otel\\w*\\s+(?:calit|intarit)\\w*\\s+(?:este\\s+|e\\s+)?(?:obligatori\\w*|necesar\\w*)",
+    "\\bhardened\\s+(?:steel\\s+)?nozzle\\s+(?:is\\s+)?(?:required|mandatory|necessary)",
+    "\\brequires?\\s+(?:a\\s+)?hardened\\s+(?:steel\\s+)?nozzle"
+   ]
+  }
+ },
+ "print_temp_c": {
+  "type": "range",
+  "keys": [
+   "temperatura duza",
+   "temperatura duzei",
+   "temperatura de printare",
+   "temperatura printare",
+   "temperatura de imprimare",
+   "temperatura imprimare",
+   "temperatura de extrudare",
+   "temperatura extrudare",
+   "temperatura de tiparire",
+   "print temperature",
+   "printing temperature",
+   "nozzle temperature",
+   "temperatura hotend"
+  ],
+  "not_keys": [
+   "pat",
+   "patului",
+   "bed",
+   "masa",
+   "uscare",
+   "drying"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "to": "°C",
+  "re": [
+   "^\\s*[±~]?\\s*(\\d{3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{3})\\s*°?\\s*c?\\s*$",
+   "(?:duz\\w*|printare|imprimare|tip.rire|extrudare|nozzle|hotend|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{3})\\s*°?\\s*c\\b"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  }
+ },
+ "bed_temp_c": {
+  "type": "range",
+  "keys": [
+   "temperatura pat",
+   "temperatura patului",
+   "temperatura masa",
+   "temperatura mesei",
+   "bed temperature",
+   "temperatura placii"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "to": "°C",
+  "re": [
+   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{2,3})\\s*°?\\s*c?\\s*$",
+   "(?:\\bpat\\w*|\\bbed\\b|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:°\\s*c\\s*)?[-–~]\\s*(\\d{2,3})\\s*°?\\s*c\\b"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  }
+ },
+ "min_nozzle_mm": {
+  "type": "number",
+  "keys": [
+   "diametru minim duza",
+   "duza minima",
+   "duza minim",
+   "minimum nozzle",
+   "diametru duza recomandat"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?:duz\\w*|nozzle)[^.|\\d]{0,30}?(?:minim\\w*|min\\.|cel\\s+pu[tț]in|at\\s+least|>=|≥)\\s*(\\d[.,]\\d{1,2})\\s*mm",
+   "(?:minim\\w*|cel\\s+pu[tț]in|at\\s+least)\\s*(\\d[.,]\\d{1,2})\\s*mm\\s+(?:pentru\\s+)?(?:duz\\w*|nozzle)",
+   "^\\s*(?:minim\\w*\\s*|>=\\s*|≥\\s*)?(\\d[.,]\\d{1,2})\\s*mm\\s*$"
+  ],
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  }
+ },
+ "nozzle_family": {
+  "type": "enum",
+  "keys": [
+   "tip duza",
+   "familie duza",
+   "sistem duza",
+   "compatibilitate duza",
+   "nozzle type"
+  ],
+  "roles": [
+   "print_nozzle"
+  ],
+  "enum": {
+   "e3d_v6": [
+    "\\b(?:e3d\\s*)?v6\\b"
+   ],
+   "mk8": [
+    "\\bmk\\s?8\\b"
+   ],
+   "volcano": [
+    "\\bvolcano\\b"
+   ],
+   "nextruder": [
+    "\\bnextruder\\b"
+   ],
+   "revo": [
+    "\\brevo\\b"
+   ],
+   "bambu": [
+    "\\bbambu\\b"
+   ],
+   "ultimaker_core": [
+    "\\bprint\\s?core\\b",
+    "\\b(?:aa|bb|cc)\\s?0[.,]\\d\\b"
+   ]
+  }
+ },
+ "nozzle_mm": {
+  "type": "number",
+  "keys": [
+   "diametru duza",
+   "diametru",
+   "nozzle diameter",
+   "orificiu"
+  ],
+  "roles": [
+   "print_nozzle"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(0[.,]\\d{1,2})\\s?mm\\b",
+   "^\\s*(0[.,]\\d{1,2})\\s*(?:mm)?\\s*$"
+  ]
+ },
+ "resin_nm": {
+  "type": "enum",
+  "keys": [
+   "lungime de unda",
+   "lungimea de unda",
+   "wavelength"
+  ],
+  "roles": [
+   "print_resin"
+  ],
+  "enum": {
+   "405": [
+    "(?<![\\-–/~\\d])(?<![\\-–/~]\\s)405\\s?nm"
+   ],
+   "385": [
+    "(?<!\\d)385\\s?nm"
+   ],
+   "both": [
+    "(?<!\\d)(?:365|385)\\s?(?:nm)?\\s?[-–/~]\\s?405\\s?nm"
+   ]
+  }
+ },
+ "spool_g": {
+  "type": "number",
+  "keys": [
+   "greutate",
+   "greutate neta",
+   "greutate filament",
+   "cantitate",
+   "net weight"
+  ],
+  "roles": [
+   "filament",
+   "print_resin"
+  ],
+  "to": "g",
+  "no_bare_number": true,
+  "unit_in": {
+   "kg": 1000.0
+  },
+  "re": [
+   "(?<![\\d.,])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?=(?:kg|g)\\b)"
+  ]
+ }
+}

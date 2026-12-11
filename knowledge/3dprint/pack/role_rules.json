@@ -1,0 +1,122 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "^uscat\\w*|^dryer",
+   "role": "filament_dryer"
+  },
+  {
+   "re": "^filament\\w*",
+   "role": "filament"
+  },
+  {
+   "re": "^rasin\\w*|^resin",
+   "role": "print_resin"
+  },
+  {
+   "re": "^imprimant\\w*\\s+3d|^imprimante$|^3d\\s+printer",
+   "role": "printer_3d"
+  },
+  {
+   "re": "^duz\\w*|^nozzle",
+   "role": "print_nozzle"
+  },
+  {
+   "re": "^hot\\s?end",
+   "role": "hotend"
+  },
+  {
+   "re": "^(?:placi|suprafete|foi)\\b.*\\b(?:printare|pei)\\b|^build\\s+plate",
+   "role": "build_plate"
+  },
+  {
+   "re": "^incint\\w*|^enclosure",
+   "role": "printer_enclosure"
+  },
+  {
+   "re": "^piese\\b|^componente\\b|^spare\\s+parts",
+   "role": "printer_part"
+  }
+ ],
+ "title": [
+  {
+   "re": "\\b(?:uscator\\w*|dryer|dry\\s?box)\\b",
+   "role": "filament_dryer"
+  },
+  {
+   "re": "\\b(?:incint\\w*|enclosure)\\b",
+   "role": "printer_enclosure",
+   "unless": "^filament"
+  },
+  {
+   "re": "\\b(?:plac\\w*|foaie|foi)\\s+(?:\\w+\\s+){0,2}(?:pei|printare|magnetic\\w*|flexibil\\w*)\\b|\\bbuild\\s+plate\\b|\\bprint\\s+sheet\\b|\\bsteel\\s+sheet\\b|\\bpat\\s+(?:de\\s+)?printare\\b|\\b(?:textured|smooth|satin)\\s+pei\\b",
+   "role": "build_plate"
+  },
+  {
+   "re": "\\bhot\\s?end\\b|\\bcap\\s+de\\s+printare\\b|\\bprint\\s?core\\b",
+   "role": "hotend"
+  },
+  {
+   "re": "\\bduz[aei]\\w*\\b|\\bnozzle\\w*\\b",
+   "role": "print_nozzle",
+   "unless": "\\b(?:perie|ace|curatare|wiper|cheie|adaptor|adapter)\\b"
+  },
+  {
+   "re": "\\brasin\\w*\\b|\\bresin\\b",
+   "role": "print_resin",
+   "unless": "\\b(?:cuva|tank|fep|wash|cure|curatare)\\b"
+  },
+  {
+   "re": "^(?:imprimant\\w*\\s+3d|3d\\s+printer)\\b|^imprimant\\w*\\b.*\\b(?:fdm|3d)\\b",
+   "role": "printer_3d"
+  },
+  {
+   "re": "^(?:\\d+\\s*x\\s*)?filament\\w*\\b|^(?:pla\\+?|petg|pet-g|abs|asa|tpu|pa\\d*|pc|pva|hips|nylon)\\b.*\\b(?:1[.,]75|2[.,]85)\\s?mm\\b",
+   "role": "filament",
+   "unless": "\\b(?:senzor\\w*|sensor|suport\\w*|holder|cutter|tub\\w*|ptfe)\\b"
+  },
+  {
+   "re": "^(?:ventilator\\w*|termistor\\w*|incalzitor\\w*|heater|motor\\w*|curea|rulment\\w*|extruder|senzor\\w*|cablu\\w*|tub\\s+ptfe|ptfe|roat\\w*|kit\\s+upgrade|kit\\s+de\\s+conversie|piesa|piese)\\b|\\b(?:heatbreak|heater\\s+block|thermistor|bowden)\\b",
+   "role": "printer_part"
+  }
+ ],
+ "veto": [
+  {
+   "role": "filament",
+   "re": "\\b(?:suport\\s+bobin\\w*|spool\\s+holder|senzor\\w*|cutter|tub\\s+ptfe)\\b",
+   "to": "printer_part"
+  },
+  {
+   "role": "filament",
+   "re": "\\b(?:uscator\\w*|dryer)\\b",
+   "to": "filament_dryer"
+  },
+  {
+   "role": "hotend",
+   "re": "\\b(?:ventilator\\w*|fan|termistor\\w*|thermistor|heater|incalzitor\\w*|silicon\\w*|sock|heatbreak|senzor\\w*|sensor|motor\\w*|cablu\\w*|husa|huse)\\b",
+   "to": "printer_part"
+  },
+  {
+   "role": "print_nozzle",
+   "re": "\\bhot\\s?end\\b",
+   "to": "hotend"
+  },
+  {
+   "role": "printer_3d",
+   "re": "\\b(?:kit\\s+upgrade|upgrade\\s+kit|conversion\\s+kit|kit\\s+de\\s+conversie)\\b",
+   "to": "printer_part"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "filament",
+   "re": "\\b(?:set|kit)\\b.*\\b(?:duz\\w*|nozzle|placa)\\b",
+   "what": "a filament kit with nozzles or a plate? the hardware is for some printer models; look at the page"
+  },
+  {
+   "role": "print_nozzle",
+   "re": "\\b(?:set|pachet)\\b",
+   "what": "a set of nozzles of several sizes or families? check that the family is one"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:prusa|bambu|creality|ender|ultimaker|anycubic|elegoo|mk3|mk4|x1c|p1s|a1)\\b",
+  "msg": "Aici alegi după ce folosește imprimanta ta, nu după nume: completează în stânga diametrul filamentului (1,75 sau 2,85 mm), familia duzei și temperaturile maxime."
+ }
+]

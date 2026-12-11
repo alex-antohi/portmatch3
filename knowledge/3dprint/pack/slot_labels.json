@@ -1,0 +1,11 @@
+{
+ "filament_dia_mm": "diametrul filamentului imprimantei tale (1,75 sau 2,85 mm)",
+ "print_tech": "imprimanta ta printează cu filament sau cu rășină",
+ "resin_nm": "lungimea de undă a imprimantei cu rășină (405 sau 385 nm)",
+ "nozzle_family": "familia duzei imprimantei tale (V6, MK8, Nextruder ...)",
+ "hotend_max_c": "temperatura maximă a duzei tale (°C)",
+ "bed_max_c": "temperatura maximă a patului tău (°C)",
+ "nozzle_mm": "diametrul duzei tale (mm, ex. 0,4)",
+ "enclosed": "imprimanta ta are incintă (carcasă închisă)",
+ "nozzle_material": "duza ta e din alamă sau din oțel călit"
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "3dprint.filament_for_printer",
+  "goal_ro": "Filament potrivit imprimantei tale (diametru, temperatură, duză, incintă)",
+  "phrases_ro": [
+   "filament pla",
+   "filament petg",
+   "filament 1.75",
+   "filament 2.85",
+   "filament abs",
+   "filament carbon",
+   "bobina filament"
+  ],
+  "slots": [
+   {
+    "role": "filament",
+    "node_ids": [
+     "3dprint.filament"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 bobină"
+   }
+  ]
+ },
+ {
+  "id": "3dprint.replace_nozzle",
+  "goal_ro": "Duză sau hotend nou pentru imprimanta ta",
+  "phrases_ro": [
+   "duza",
+   "duza v6",
+   "duza mk8",
+   "duza 0.4",
+   "duza calita",
+   "hotend"
+  ],
+  "slots": [
+   {
+    "role": "nozzle",
+    "node_ids": [
+     "3dprint.print_nozzle",
+     "3dprint.hotend"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

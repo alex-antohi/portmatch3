@@ -1,0 +1,31 @@
+[
+ [
+  "Filament și rășină",
+  [
+   "filament",
+   "print_resin",
+   "filament_dryer"
+  ]
+ ],
+ [
+  "Duze și hotend",
+  [
+   "print_nozzle",
+   "hotend"
+  ]
+ ],
+ [
+  "Plăci, piese și incinte",
+  [
+   "build_plate",
+   "printer_part",
+   "printer_enclosure"
+  ]
+ ],
+ [
+  "Imprimante",
+  [
+   "printer_3d"
+  ]
+ ]
+]

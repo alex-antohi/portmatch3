@@ -1,0 +1,70 @@
+# Market principles (FDM 3D printing)
+
+These are rules for the WHOLE market (every shop of `3dprint`). A shop admin does not decide them; an admin who disagrees for one
+product gives an owner answer (an exception, stored with its source), and we review the rule only if several admins contest it.
+Market created on 2026-12-11 by a task agent from the v1 pack `3dprint` (levers/pachete/3dprint.json) and new research. Nothing below
+is decided by Alex yet: the prudent verdict is used until he decides. Sources are in `evidence/3dprint.json` (quote ids in the last column).
+
+The market id starts with a digit (`3dprint`). Nothing breaks: the market name is only a folder name, a pack `domain` value and a type id
+prefix (`3dprint.filament`); role ids (`filament`, `print_nozzle` ...) start with a letter as `schema/roles.schema.json` asks, and
+`schema/public_index.schema.json` allows `^[a-z0-9_]+$`. The id `print3d` was not needed.
+
+## Principles
+| id | principle | standard / source | rule ids | basis | quotes |
+|---|---|---|---|---|---|
+| P1 | A printer is built for ONE filament diameter (1,75 mm or 2,85 mm); a filament or hotend of the other diameter does not fit. A page that names both is a conflict = unknown | maker sheets (Prusa 1,75 mm, UltiMaker 2,85 mm) | `filament_diameter` | standard (block) | prusa_diameters, prusa_configured, ultimaker_diameter |
+| P2 | An FDM printer melts a filament; a resin printer cures a liquid with light. Filament, nozzles and hotends do not fit a resin printer; a resin does not fit an FDM printer | FFF and stereolithography (Wikipedia), Prusa resin page | `print_technology` | physical (block) | wiki_fff_filament, wiki_sla_resin, prusa_resin_405 |
+| P3 | A resin is made for one wavelength (405 nm, 385 nm); another wavelength cures badly. A page with «385-405 nm» fits both | Prusa resin page | `resin_wavelength` | practice (warn) | prusa_resin_check, prusa_resin_405 |
+| P4 | A nozzle belongs to one family (E3D V6, MK8, Volcano, Nextruder, Revo, Bambu Lab, UltiMaker print core); another family has another mount or length | Prusa nozzle pages (one maker domain) | `nozzle_family` | practice (warn only: one maker domain) | prusa_v6_fit, prusa_nextruder_adapter |
+| P5 | A filament page that states a print temperature: the hotend must reach the lower bound | the page (filament maker sheet), Prusa material guide | `nozzle_temperature` | list (block only with the page quote) | prusa_abs_nozzle, ultimaker_nozzle_temp |
+| P6 | A filament page that states a bed temperature: the bed must reach the lower bound | the page, Prusa material guide | `bed_temperature` | list (block only with the page quote) | prusa_abs_bed |
+| P7 | A filament page that states a smallest nozzle (fibres, wood): the buyer's nozzle must not be smaller | the page, Prusa composites page | `min_nozzle_diameter` | list (block only with the page quote) | prusa_composite_nozzle_d |
+| P8 | ABS, ASA, PC, PA, PEEK warp or crack without an enclosure: a warning | Prusa ABS guide, Wikipedia FFF | `enclosure_material` | practice (warn) | prusa_abs_enclosure, wiki_fff_chamber |
+| P9 | An abrasive filament (carbon or glass fibre, glow) wears a brass nozzle: a warning; the print still runs | Prusa composites page, Wikipedia FFF | `abrasive_nozzle` | practice (warn) | prusa_composite_hardened, wiki_fff_hardened |
+| P10 | A page that SAYS the hardened nozzle is required («obligatorie», «necesită»): a brass nozzle does not fit | the page quote | `hardened_required` | list (block with the page quote) | prusa_composite_hardened, wiki_fff_hardened |
+| P11 | A nozzle with no family on the page, a hotend, a plate, a part or an enclosure is made for some printer models: unknown, read the page list | maker lists (Prusa sheets, V6 page) | `model_part` | list (unknown, never a block) | prusa_sheet_interchange, prusa_v6_fit |
+
+Block rules: `filament_diameter` (standard) and `print_technology` (physical) cite two independent domains, at least one a printer or
+filament maker (Prusa Research, UltiMaker). `nozzle_temperature`, `bed_temperature`, `min_nozzle_diameter` and `hardened_required` are list
+rules: they block only with the quote of the product page (the engine turns a list block without a quote into unknown). No block rule
+rests on practice, premise or an assumed tolerance.
+
+Main slots (an unknown there is never lifted by a fitting optional part): `filament`, `tech`, `nozzle`, `nozzle_wear`, `model`. The
+temperature slots are optional: a buyer who did not type his maximum temperatures still sees the other verdicts (see open_questions).
+
+## The v1 rules (pack `3dprint`, 17 engine rules)
+| v1 rule | what it did | v3 | why |
+|---|---|---|---|
+| `tech` (table, physical) | resin printer vs filament products and back | **kept** as `print_technology` | the host is the typed slot `h.print_tech` (no host table in v3); two domains (Wikipedia, Prusa) |
+| `fil` (table, standard) | filament diameter vs the printer's | **kept** as `filament_diameter` (enum_fit) | two maker sources (Prusa, UltiMaker); hotends added (a hotend is made for one diameter) |
+| `thr` (thread_family, standard) | nozzle family vs the printer's family | **changed** to `nozzle_family` (enum_fit, practice = warn) | no `thread_family` kind in v3; only one maker domain read (the E3D site answered HTTP 429, the Bambu Lab wiki HTTP 402); the v1 source was a shop blog, not usable. Warn until a second maker source |
+| `model` (model_list, list) | exact printer model token in the page list | **changed** to `model_part` (table, unknown) | no `model_list` kind in v3 (RULE_KINDS.md P2c); unknown with the title quote, never a block |
+| `kit_model` (model_list, list) | a filament kit with hardware for some printers | **dropped** | no `model_list` kind; the role rules mark such kits as `suspect` for review |
+| `excl_page` (excludes, list) | «nu este compatibil cu X» on a filament or resin page | **dropped** | no `excludes` kind in v3; open question for a future kind |
+| `nozd_excl` (excludes num, list) | «duza de 0,2 mm NU este compatibilă» | **dropped** | no `excludes` kind in v3 |
+| `nozmat` (table, practice + list case) | abrasive filament vs a brass nozzle | **changed**: split into `abrasive_nozzle` (requires, practice = warn) and `hardened_required` (table, list = block with the page quote) | the same verdicts as v1: brass wears (warn); a page that says «obligatoriu» blocks with its quote |
+| `nozd` (table, list) | the smallest nozzle the page states | **kept** as `min_nozzle_diameter` (range_fit, list) | the page quote is the rule's quote |
+| `encl` (table, practice) | ABS / ASA / PC / PA / PEEK without an enclosure | **kept** as `enclosure_material` (requires, practice = warn) | the material set of v1 (`enc_materials`); the v1 cases with the page words «necesită incintă» are covered by the same warning |
+| `mstd_nozzle` (host_requirement, premise) | a typical print temperature per material, from the medians of ONE shop's pages | **dropped** | a premise from one shop (tuned to one shop) and no `host_requirement` kind; known gap |
+| `req_nozzle` (host_requirement, list) | the page's print temperature vs the hotend maximum | **kept** as `nozzle_temperature` (range_fit, list) | same basis; the lower bound of the page range is the minimum |
+| `req_bed` (host_requirement, list) | the page's bed temperature vs the bed maximum | **kept** as `bed_temperature` (range_fit, list) | same basis |
+| `req_chamber` (host_requirement feature, list) | a heated chamber the page asks for | **dropped** | no feature kind in v3; known gap |
+| `encl_parts` (host_requirement feature, practice) | a part for an enclosure vs a printer without one | **dropped** | practice only and no feature kind; the part gets `model_part` (unknown) |
+| `size_plate` (contain, physical, play 3 mm) | the plate size vs the bed size | **dropped** | no `contain` kind in v3, and the play (v1 ±2 / 3 mm) was assumed: an assumed tolerance never blocks. The plate gets `model_part` (unknown); known gap |
+| `size_volume` (contain, physical) | the object vs the printer's build volume | **dropped** | no `contain` kind in v3; the object size is not a product port of a shop |
+
+Also in v1, outside the engine: the graph rules 1001-1013 (the same relations; 1006 resin vs FDM had no source, now P2 with two),
+`host_checks.obj_bed` (dropped with `contain`), `engine.technology` print_tech (covered by `print_technology`), the model alias groups
+and series tables (no `model_list` kind: not ported). Nothing was refuted: `INFIRMATE.md` of v1 holds no 3dprint rule.
+
+## Left out (no v3 kind or no source)
+- Exact printer model lists (`model_list`), page exclusions (`excludes`), plate and volume containment (`contain`), heated chamber (`host_requirement` feature): no v3 kind (RULE_KINDS.md P2c). Do not change the engine for them without Alex.
+- AMS / MMU spool size and cardboard spools: the maker page (Bambu Lab wiki) refused automated reading (HTTP 402); `spool_g` is a value only.
+
+## Decided by the task agent, waiting for Alex (prudent; change only with his yes)
+| id | question | prudent verdict now | choices |
+|---|---|---|---|
+| N1 | `nozzle_family`: block or warn? | warn (one maker domain) | (a) keep warn, (b) block after a second maker source (E3D, Bambu Lab, a standard) |
+| N2 | «3 mm» alone in a title | not read (only «3.00 mm» is 2,85 mm) | (a) keep, (b) read «3 mm» as 2,85 mm |
+| N3 | temperature slots optional or main | optional (a buyer rarely knows his maximum) | (a) keep, (b) main: a page temperature with no buyer maximum = unknown |
+| N4 | «glow» filament abrasive | yes (warn only) | (a) keep, (b) only fibres |

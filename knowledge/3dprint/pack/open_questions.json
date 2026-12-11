@@ -1,0 +1,32 @@
+[
+ {
+  "rule": "nozzle_family",
+  "text": "nozzle families (V6, MK8, Nextruder, Revo, Bambu Lab): block or warn?",
+  "why": "one maker domain read (Prusa); the E3D product pages refused automated reading (HTTP 429) and the Bambu Lab wiki answered HTTP 402. A block needs a second, independent maker or standard source; warn until then"
+ },
+ {
+  "rule": "model_part",
+  "text": "a nozzle, plate or part made for some printer models: exact model tokens (MK3 ≠ MK3S ≠ MK3.9, A1 ≠ A1 mini)",
+  "why": "the v3 engine has no `model_list` kind (RULE_KINDS.md P2c); the rule stays unknown. With a model list kind it could fit or block per printer model (v1 compat_list.py)"
+ },
+ {
+  "rule": "enclosure_material",
+  "text": "which materials need an enclosure: ABS, ASA, PC, PA, PEEK only?",
+  "why": "the set comes from v1 (enc_materials) and the Prusa ABS guide; PC and PA were not read on a maker page yet; the rule only warns"
+ },
+ {
+  "rule": "filament_diameter (attr)",
+  "text": "«3 mm» alone in a title: read as 2,85 mm?",
+  "why": "not read (a «3 mm» can be another size); only «3.00 mm» / «3,0 mm» is read as 2,85 mm. Decide with Alex"
+ },
+ {
+  "rule": "nozzle_temperature, bed_temperature",
+  "text": "a page temperature and no buyer maximum: optional (lifted) or main (unknown)?",
+  "why": "optional now: a buyer rarely knows the maximum of his hotend and bed, and no host table gives it in v3; v1 made host requirements main"
+ },
+ {
+  "rule": "abrasive (attr)",
+  "text": "«glow» (phosphorescent) filament counted as abrasive",
+  "why": "v1 counted it; Prusa says a glow filament wears brass; the rule only warns"
+ }
+]

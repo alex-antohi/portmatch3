@@ -1,0 +1,13 @@
+{
+ "in_scope": [
+  "build_plate",
+  "filament",
+  "filament_dryer",
+  "hotend",
+  "print_nozzle",
+  "print_resin",
+  "printer_3d",
+  "printer_enclosure",
+  "printer_part"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "consumable": [
+  "3dprint.filament",
+  "3dprint.print_resin"
+ ],
+ "host": [
+  "3dprint.printer_3d"
+ ],
+ "component": [
+  "3dprint.print_nozzle",
+  "3dprint.hotend",
+  "3dprint.build_plate",
+  "3dprint.printer_part",
+  "3dprint.printer_enclosure"
+ ],
+ "tool": [
+  "3dprint.filament_dryer"
+ ]
+}

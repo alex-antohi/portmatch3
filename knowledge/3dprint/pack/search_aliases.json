@@ -1,0 +1,39 @@
+{
+ "filament": [
+  "filamente",
+  "bobina",
+  "bobine"
+ ],
+ "duza": [
+  "duze",
+  "nozzle",
+  "v6",
+  "mk8"
+ ],
+ "placa": [
+  "placa pei",
+  "pat",
+  "build plate",
+  "print sheet"
+ ],
+ "rasina": [
+  "resin",
+  "lcd",
+  "msla",
+  "405 nm"
+ ],
+ "carbon": [
+  "cf",
+  "fibra de carbon",
+  "carbon fiber"
+ ],
+ "2.85": [
+  "2,85",
+  "3 mm",
+  "3.00 mm"
+ ],
+ "1.75": [
+  "1,75",
+  "1.75 mm"
+ ]
+}

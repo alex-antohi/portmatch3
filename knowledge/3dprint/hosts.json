@@ -1,0 +1,84 @@
+{
+ "market": "3dprint",
+ "note": "Reference buyers of the 3D printing market: the printer a buyer owns, as the values he types (technology, filament diameter, nozzle family and material, nozzle diameter, highest nozzle and bed temperature, enclosure, resin wavelength). Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts (no single printer model): the diameters and the families from the maker pages, the temperatures inside the ranges the maker pages give (UltiMaker S5 180 - 280 °C; Prusa ABS bed 80 to 110 °C; nozzle 0.2 to 1.0 mm).",
+ "slots_of_the_market": [
+  "bed_max_c",
+  "enclosed",
+  "filament_dia_mm",
+  "hotend_max_c",
+  "nozzle_family",
+  "nozzle_material",
+  "nozzle_mm",
+  "print_tech",
+  "resin_nm"
+ ],
+ "hosts": {
+  "Imprimantă FDM 1,75 mm, duză V6 din alamă de 0,4 mm, fără incintă": {
+   "print_tech": "fdm",
+   "filament_dia_mm": "1.75",
+   "nozzle_family": "e3d_v6",
+   "nozzle_material": "brass",
+   "nozzle_mm": 0.4,
+   "enclosed": "no"
+  },
+  "Imprimantă FDM 2,85 mm, duză până la 280 °C": {
+   "print_tech": "fdm",
+   "filament_dia_mm": "2.85",
+   "hotend_max_c": 280
+  },
+  "Imprimantă FDM 1,75 mm cu Nextruder, duză din oțel călit, cu incintă": {
+   "print_tech": "fdm",
+   "filament_dia_mm": "1.75",
+   "nozzle_family": "nextruder",
+   "nozzle_material": "hardened",
+   "enclosed": "yes"
+  },
+  "Imprimantă FDM 1,75 mm, duză de 0,25 mm până la 240 °C, pat până la 60 °C": {
+   "print_tech": "fdm",
+   "filament_dia_mm": "1.75",
+   "nozzle_mm": 0.25,
+   "hotend_max_c": 240,
+   "bed_max_c": 60
+  },
+  "Imprimantă FDM 1,75 mm, duză până la 300 °C, pat până la 110 °C": {
+   "print_tech": "fdm",
+   "filament_dia_mm": "1.75",
+   "hotend_max_c": 300,
+   "bed_max_c": 110
+  },
+  "Imprimantă cu rășină 405 nm": {
+   "print_tech": "resin",
+   "resin_nm": "405"
+  }
+ },
+ "host_sources": {
+  "Imprimantă FDM 1,75 mm, duză V6 din alamă de 0,4 mm, fără incintă": [
+   "https://help.prusa3d.com/glossary/175-mm_134813",
+   "https://help.prusa3d.com/article/e3d-v6-nozzles_920168",
+   "https://en.wikipedia.org/wiki/Fused_filament_fabrication"
+  ],
+  "Imprimantă FDM 2,85 mm, duză până la 280 °C": [
+   "https://ultimaker.com/3d-printers/s-series/ultimaker-s5/",
+   "https://help.prusa3d.com/glossary/175-mm_134813"
+  ],
+  "Imprimantă FDM 1,75 mm cu Nextruder, duză din oțel călit, cu incintă": [
+   "https://help.prusa3d.com/glossary/175-mm_134813",
+   "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993",
+   "https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387"
+  ],
+  "Imprimantă FDM 1,75 mm, duză de 0,25 mm până la 240 °C, pat până la 60 °C": [
+   "https://help.prusa3d.com/glossary/175-mm_134813",
+   "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
+   "https://help.prusa3d.com/article/abs_2058"
+  ],
+  "Imprimantă FDM 1,75 mm, duză până la 300 °C, pat până la 110 °C": [
+   "https://help.prusa3d.com/glossary/175-mm_134813",
+   "https://help.prusa3d.com/article/abs_2058",
+   "https://ultimaker.com/3d-printers/s-series/ultimaker-s5/"
+  ],
+  "Imprimantă cu rășină 405 nm": [
+   "https://help.prusa3d.com/article/resins_1977",
+   "https://en.wikipedia.org/wiki/Stereolithography"
+  ]
+ }
+}

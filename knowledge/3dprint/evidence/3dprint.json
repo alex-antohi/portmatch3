@@ -1,0 +1,191 @@
+{
+ "format": 1,
+ "market": "3dprint",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/3dprint/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page. Quotes are short and verbatim; the note gives context. A block rule on a standard or physical basis cites two independent domains, one of them a printer or filament maker (Prusa Research, UltiMaker). The E3D site (HTTP 429) and the Bambu Lab wiki (HTTP 402) refused automated reading and are not cited.",
+ "quotes": [
+  {
+   "id": "prusa_diameters",
+   "url": "https://help.prusa3d.com/glossary/175-mm_134813",
+   "quote": "3D printers mainly use two different diameters (thickness) of filament",
+   "rules": [
+    "filament_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa Research (printer and filament maker) knowledge base, glossary «1.75 mm»: «... 2.85 mm (commonly called 3 mm) and 1.75 mm.» A printer is built for one of the two."
+  },
+  {
+   "id": "prusa_configured",
+   "url": "https://help.prusa3d.com/glossary/175-mm_134813",
+   "quote": "All of our Original Prusa FFF-printers are configured for 1.75mm filament.",
+   "rules": [
+    "filament_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa, same page: the extruder and the hotend of a printer are made for one diameter."
+  },
+  {
+   "id": "ultimaker_diameter",
+   "url": "https://ultimaker.com/3d-printers/s-series/ultimaker-s5/",
+   "quote": "Compatible filament diameter",
+   "rules": [
+    "filament_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "UltiMaker (printer and filament maker) S5 specifications: «Compatible filament diameter» 2.85 mm. Second, independent domain for the block of filament_diameter: another maker builds its printers for the other diameter."
+  },
+  {
+   "id": "ultimaker_nozzle_temp",
+   "url": "https://ultimaker.com/3d-printers/s-series/ultimaker-s5/",
+   "quote": "180 - 280 °C",
+   "rules": [
+    "nozzle_temperature"
+   ],
+   "read": "2026-12-11",
+   "note": "UltiMaker S5 specifications, «Nozzle temperature»: a printer states the highest temperature its hotend reaches (here 280 °C)."
+  },
+  {
+   "id": "wiki_fff_filament",
+   "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
+   "quote": "uses a continuous filament of a thermoplastic material",
+   "rules": [
+    "print_technology"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Fused filament fabrication»: an FDM printer melts a filament; it cannot cure a liquid resin."
+  },
+  {
+   "id": "wiki_sla_resin",
+   "url": "https://en.wikipedia.org/wiki/Stereolithography",
+   "quote": "focusing an ultraviolet (UV) laser on to a vat of photopolymer resin",
+   "rules": [
+    "print_technology"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Stereolithography»: a resin printer cures a liquid photopolymer with light; it has no hotend for a filament."
+  },
+  {
+   "id": "prusa_resin_405",
+   "url": "https://help.prusa3d.com/article/resins_1977",
+   "quote": "compatible with 405nm resins",
+   "rules": [
+    "print_technology",
+    "resin_wavelength"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa knowledge base «Resins»: «The Original Prusa SL1 is a MSLA 3D printer that is compatible with 405nm resins.» Maker source for the technology split (a resin is for a resin printer) and for the wavelength."
+  },
+  {
+   "id": "prusa_resin_check",
+   "url": "https://help.prusa3d.com/article/resins_1977",
+   "quote": "always check the wavelength of the resin",
+   "rules": [
+    "resin_wavelength"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa, same page: «... it determines at which wavelength the solidifying process starts». One maker source: the rule warns."
+  },
+  {
+   "id": "prusa_v6_fit",
+   "url": "https://help.prusa3d.com/article/e3d-v6-nozzles_920168",
+   "quote": "V6 nozzles fit into the MK3, MK3S, MK3S+",
+   "rules": [
+    "nozzle_family",
+    "model_part"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa knowledge base «E3D V6 Nozzles»: a nozzle family fits the printer models its maker names (MK3 family: V6)."
+  },
+  {
+   "id": "prusa_nextruder_adapter",
+   "url": "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993",
+   "quote": "enables your Prusa printer's Nextruder to accept E3D V6 nozzles",
+   "rules": [
+    "nozzle_family"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa knowledge base «Prusa Nozzle types for Nextruder printers»: the Nextruder takes V6 nozzles only with the «Nextruder V6 Nozzle Adapter»; the families are not the same mount."
+  },
+  {
+   "id": "prusa_abs_nozzle",
+   "url": "https://help.prusa3d.com/article/abs_2058",
+   "quote": "Recommended nozzle temperature: 255 °C",
+   "rules": [
+    "nozzle_temperature"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa material guide «ABS»: a filament maker states the nozzle temperature of a material; a hotend that does not reach the lower bound the page states cannot print it as the maker says."
+  },
+  {
+   "id": "prusa_abs_bed",
+   "url": "https://help.prusa3d.com/article/abs_2058",
+   "quote": "Recommended bed temperature: 100 °C",
+   "rules": [
+    "bed_temperature"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa material guide «ABS»: the maker states the bed temperature too («between 80 to 110 °C depending on the size of an object»)."
+  },
+  {
+   "id": "prusa_abs_enclosure",
+   "url": "https://help.prusa3d.com/article/abs_2058",
+   "quote": "the printer should be inside an enclosure with a higher ambient temperature",
+   "rules": [
+    "enclosure_material"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa material guide «ABS», cons: «Requires printer enclosure»; «significant warping». Practice: it warns, it never blocks."
+  },
+  {
+   "id": "wiki_fff_chamber",
+   "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
+   "quote": "Some plastics require a heated chamber.",
+   "rules": [
+    "enclosure_material"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Fused filament fabrication»: «ABS should have a consistent chamber temperature of around 60-70 celsius.»"
+  },
+  {
+   "id": "prusa_composite_hardened",
+   "url": "https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387",
+   "quote": "it is necessary to use a hardened nozzle",
+   "rules": [
+    "abrasive_nozzle",
+    "hardened_required"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa knowledge base «Composite materials (filled with carbon, kevlar or glass)»: «Carbon, glass and kevlar fibers are highly abrasive, so it is necessary to use a hardened nozzle.»"
+  },
+  {
+   "id": "wiki_fff_hardened",
+   "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
+   "quote": "hardened steel nozzles are needed for more abrasive and tougher materials",
+   "rules": [
+    "abrasive_nozzle",
+    "hardened_required"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «Fused filament fabrication»: «Brass nozzles are sufficient for soft plastics like PLA». A brass nozzle wears, the print still runs: the generic rule warns; a page that says the hardened nozzle is required blocks (basis list, with its quote)."
+  },
+  {
+   "id": "prusa_composite_nozzle_d",
+   "url": "https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387",
+   "quote": "The lowest optimal values are 0.4mm nozzle diameter",
+   "rules": [
+    "min_nozzle_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa composites page: a filament with fibres states the smallest nozzle; a page that states a minimum is the basis of the rule (basis list, with the page quote)."
+  },
+  {
+   "id": "prusa_sheet_interchange",
+   "url": "https://help.prusa3d.com/article/textured-steel-sheet_196534",
+   "quote": "the sheets for the CORE One and the MK series sheets are interchangeable",
+   "rules": [
+    "model_part"
+   ],
+   "read": "2026-12-11",
+   "note": "Prusa knowledge base «Textured steel sheet», «Supported printers»: build plates, nozzles and parts are made for the printer models a maker lists; the page list decides."
+  }
+ ]
+}

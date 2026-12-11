@@ -1,0 +1,11 @@
+{
+ "filament": "filament",
+ "print_resin": "print_resin",
+ "printer_3d": "printer_3d",
+ "print_nozzle": "print_nozzle",
+ "hotend": "hotend",
+ "build_plate": "build_plate",
+ "printer_part": "printer_part",
+ "printer_enclosure": "printer_enclosure",
+ "filament_dryer": "filament_dryer"
+}

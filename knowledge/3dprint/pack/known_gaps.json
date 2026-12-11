@@ -1,0 +1,27 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "3dprint.filament_for_printer",
+  "detail": "heated chamber temperature (v1 req_chamber): no v3 kind for a feature host requirement; a page that asks for a heated chamber gets no part"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "3dprint.filament_for_printer",
+  "detail": "spool size for an automatic material system (AMS, MMU): no maker page could be read (Bambu Lab wiki HTTP 402); spool_g is a value only"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "build plate size against the bed (v1 size_plate, contain with an assumed ±2 mm play): no v3 contain kind and no source for the play"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "3dprint.filament_for_printer",
+  "detail": "typical print temperature per material when the page states none (v1 mstd_nozzle, premise from one shop): dropped, a premise from one shop"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "3dprint.replace_nozzle",
+  "detail": "printer model of the buyer: no host table in v3 yet; the buyer types the filament diameter, the nozzle family and the temperatures"
+ }
+]

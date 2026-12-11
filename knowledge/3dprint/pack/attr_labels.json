@@ -1,0 +1,18 @@
+{
+ "filament_dia_mm": "diametrul filamentului",
+ "material": "materialul filamentului",
+ "abrasive": "filamentul e abraziv",
+ "hardened_required": "pagina cere duză din oțel călit",
+ "print_temp_c": "temperatura de printare (°C)",
+ "bed_temp_c": "temperatura patului (°C)",
+ "min_nozzle_mm": "diametrul minim al duzei (mm)",
+ "nozzle_family": "familia duzei",
+ "nozzle_mm": "diametrul duzei (mm)",
+ "resin_nm": "lungimea de undă a rășinii",
+ "spool_g": "greutatea bobinei (g)",
+ "print_tech": "filament sau rășină",
+ "hotend_max_c": "temperatura maximă a duzei (°C)",
+ "bed_max_c": "temperatura maximă a patului (°C)",
+ "enclosed": "imprimanta are incintă",
+ "nozzle_material": "materialul duzei"
+}

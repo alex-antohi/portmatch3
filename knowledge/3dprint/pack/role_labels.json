@@ -1,0 +1,11 @@
+{
+ "filament": "Filament pentru imprimantă 3D",
+ "print_resin": "Rășină pentru imprimantă 3D",
+ "printer_3d": "Imprimantă 3D",
+ "print_nozzle": "Duză pentru imprimantă 3D",
+ "hotend": "Hotend / cap de printare",
+ "build_plate": "Placă de printare (pat, foaie PEI)",
+ "printer_part": "Piesă de schimb pentru imprimantă 3D",
+ "printer_enclosure": "Incintă pentru imprimantă 3D",
+ "filament_dryer": "Uscător de filament"
+}

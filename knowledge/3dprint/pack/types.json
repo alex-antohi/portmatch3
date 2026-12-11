@@ -1,0 +1,137 @@
+[
+ {
+  "id": "3dprint.filament",
+  "name_ro": "Filament pentru imprimantă 3D",
+  "role": "consumable",
+  "aliases_ro": [
+   "filament",
+   "filament 3d",
+   "bobina filament",
+   "pla",
+   "petg"
+  ],
+  "ports": [
+   "filament_dia_mm",
+   "material",
+   "abrasive",
+   "hardened_required",
+   "print_temp_c",
+   "bed_temp_c",
+   "min_nozzle_mm",
+   "spool_g"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.print_resin",
+  "name_ro": "Rășină pentru imprimantă 3D",
+  "role": "consumable",
+  "aliases_ro": [
+   "rasina",
+   "rasina 3d",
+   "resin"
+  ],
+  "ports": [
+   "resin_nm",
+   "spool_g"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.printer_3d",
+  "name_ro": "Imprimantă 3D",
+  "role": "host",
+  "aliases_ro": [
+   "imprimanta 3d",
+   "imprimanta fdm"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.print_nozzle",
+  "name_ro": "Duză pentru imprimantă 3D",
+  "role": "component",
+  "aliases_ro": [
+   "duza",
+   "duze",
+   "nozzle"
+  ],
+  "ports": [
+   "nozzle_family",
+   "nozzle_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.hotend",
+  "name_ro": "Hotend / cap de printare",
+  "role": "component",
+  "aliases_ro": [
+   "hotend",
+   "cap de printare"
+  ],
+  "ports": [
+   "filament_dia_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.build_plate",
+  "name_ro": "Placă de printare (pat, foaie PEI)",
+  "role": "component",
+  "aliases_ro": [
+   "placa pei",
+   "placa de printare",
+   "pat de printare",
+   "build plate"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.printer_part",
+  "name_ro": "Piesă de schimb pentru imprimantă 3D",
+  "role": "component",
+  "aliases_ro": [
+   "piese imprimanta 3d",
+   "ventilator",
+   "termistor"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.printer_enclosure",
+  "name_ro": "Incintă pentru imprimantă 3D",
+  "role": "component",
+  "aliases_ro": [
+   "incinta",
+   "enclosure"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "3dprint.filament_dryer",
+  "name_ro": "Uscător de filament",
+  "role": "tool",
+  "aliases_ro": [
+   "uscator filament",
+   "dryer"
+  ],
+  "ports": [
+   "filament_dia_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

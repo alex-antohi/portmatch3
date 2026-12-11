@@ -1,0 +1,182 @@
+[
+ {
+  "key": "filament_dia_mm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "diametrul filamentului imprimantei tale (1,75 sau 2,85 mm)",
+  "label_product_ro": "diametrul filamentului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "3dprint.filament": "offer",
+   "3dprint.hotend": "offer",
+   "3dprint.filament_dryer": "offer"
+  }
+ },
+ {
+  "key": "material",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "materialul filamentului",
+  "label_product_ro": "materialul filamentului (PLA, PETG, ABS ...)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "abrasive",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filament abraziv (fibre de carbon sau sticlă, glow)",
+  "label_product_ro": "filamentul e abraziv (fibre, glow)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "hardened_required",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "pagina cere duză din oțel călit",
+  "label_product_ro": "pagina cere duză din oțel călit",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "print_temp_c",
+  "kind": "range",
+  "unit": "°C",
+  "label_ro": "temperatura de printare (duza)",
+  "label_product_ro": "temperatura de printare (°C)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "bed_temp_c",
+  "kind": "range",
+  "unit": "°C",
+  "label_ro": "temperatura patului",
+  "label_product_ro": "temperatura patului (°C)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "min_nozzle_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul minim al duzei",
+  "label_product_ro": "diametrul minim al duzei (mm)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "nozzle_family",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "familia duzei imprimantei tale (V6, MK8, Nextruder, Revo ...)",
+  "label_product_ro": "familia duzei (V6, MK8 ...)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "3dprint.print_nozzle": "offer"
+  }
+ },
+ {
+  "key": "nozzle_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul duzei tale (mm, ex. 0,4)",
+  "label_product_ro": "diametrul duzei (mm)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "3dprint.print_nozzle": "offer"
+  }
+ },
+ {
+  "key": "resin_nm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "lungimea de undă a imprimantei cu rășină (405 sau 385 nm)",
+  "label_product_ro": "lungimea de undă a rășinii",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "3dprint.print_resin": "offer"
+  }
+ },
+ {
+  "key": "spool_g",
+  "kind": "numeric",
+  "unit": "g",
+  "label_ro": "greutatea bobinei",
+  "label_product_ro": "greutatea bobinei (g)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "3dprint.filament": "offer",
+   "3dprint.print_resin": "offer"
+  }
+ },
+ {
+  "key": "print_tech",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "imprimanta ta printează cu filament sau cu rășină",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "hotend_max_c",
+  "kind": "numeric",
+  "unit": "°C",
+  "label_ro": "temperatura maximă a duzei tale (°C)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "bed_max_c",
+  "kind": "numeric",
+  "unit": "°C",
+  "label_ro": "temperatura maximă a patului tău (°C)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "enclosed",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "imprimanta ta are incintă (carcasă închisă)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "nozzle_material",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "duza ta e din alamă sau din oțel călit",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ }
+]

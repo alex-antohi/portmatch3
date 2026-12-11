@@ -1,0 +1,31 @@
+{
+ "note": "a filament, nozzle or plate depends on the printer of the person who gets it; no safe gift",
+ "host_roles": [
+  "filament",
+  "print_resin",
+  "printer_3d",
+  "print_nozzle",
+  "hotend",
+  "build_plate",
+  "printer_part",
+  "printer_enclosure",
+  "filament_dryer"
+ ],
+ "host_brands": [
+  "prusa",
+  "bambu",
+  "bambu lab",
+  "creality",
+  "ultimaker",
+  "anycubic",
+  "elegoo",
+  "flashforge",
+  "qidi",
+  "artillery",
+  "sovol",
+  "voron"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Un filament sau o piesă depinde de imprimanta celui care o primește: diametrul filamentului (1,75 sau 2,85 mm), duza, temperatura. Află-le întâi; fără ele nu există un cadou sigur aici."
+}
