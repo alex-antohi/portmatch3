@@ -153,12 +153,13 @@
     "\\bkevlar\\b",
     "\\bglow\\b",
     "\\bfosforescent\\w*",
-    "(?<!\\bnu\\s)(?<!\\bnu\\seste\\s)(?<!\\bnu\\se\\s)(?<!\\bdeloc\\s)\\babraziv\\w*",
+    "(?<!\\bnu\\s)(?<!\\bnu\\seste\\s)(?<!\\bnu\\se\\s)(?<!\\bdeloc\\s)(?<!\\bnon)(?<!\\bnon\\s)(?<!\\bnon-)(?<!\\bne-)\\babraziv\\w*",
     "^\\s*da\\s*$"
    ],
    "no": [
     "\\bnu\\s+(?:este|e)\\s+(?:deloc\\s+)?abraziv\\w*",
-    "\\bneabraziv\\w*",
+    "\\bne-?abraziv\\w*",
+    "\\bnon[\\s-]?abraziv\\w*",
     "\\bnon[\\s-]?abrasive\\b",
     "\\bnot\\s+abrasive\\b",
     "^\\s*nu\\s*$"

@@ -437,6 +437,43 @@ def test_round2_water_patterns_with_and_without_diacritics(pack):
             assert hits == {k}, (x, hits)
 
 
+WATER_BOTH_FIX3 = [   # fix round 3: AI quotes for «both» that the patterns read as fresh, marine or both one-sided (the answer was dropped)
+    'apă dulce și sărată', 'apă sărată și dulce', 'acvariu marin și dulce', 'fresh and marine', 'freshwater & saltwater',
+    'marine and freshwater', 'saltwater or freshwater aquariums',
+    'Fabricat pentru mediile marine și mediile de apă dulce.', 'foarte eficient în toate apele dulci și sisteme marine',
+    'atât la acvariile de apă dulce cât și la cele marine', 'este un filtru pentru acvarii de apă dulce și recif',
+    'apă dulce | apă sărată', 'acvariile de apă dulce | apă sărată', 'Pot fi folosite în acvarii cu apă dulce și pe acvariile marine',
+    'din apă dulce sau din apă sărată', 'Poate fi utilizat în apă dulce, salmastră și sărată', 'din acvariile cu apă dule și apă marină',
+    'potrivit pentru orice acvariu de apă dulce (plantat sau doar cu pești) și de apă sărată', 'Se poate folosi atât la apă dulce cât și la apă sărată',
+]
+WATER_ONE_FIX3 = [   # the same words with one water only stay one-sided
+    ('foarte eficient în apele dulci', 'fresh'), ('pentru acvarii de recif', 'marine'), ('apă dulce, nu pentru apă sărată', None),
+]
+
+
+def test_fix3_water_both_in_every_order(pack):
+    enum = pack['attr_synonyms']['water_type']['enum']
+    for t in WATER_BOTH_FIX3:
+        for x in (t, t.lower(), map_attrs.fold(t)):
+            hits = {v for v, rxs in enum.items() if any(re.search(rx, x, re.I) for rx in rxs)}
+            assert hits == {'both'}, (x, hits)
+    for t, k in WATER_ONE_FIX3:
+        hits = {v for v, rxs in enum.items() if any(re.search(rx, map_attrs.fold(t), re.I) for rx in rxs)}
+        assert ('both' not in hits) and (k is None or hits == {k}), (t, hits)
+    rows = [R(500 + i, 'Anticlor', [], {'Utilizare': t}) for i, t in enumerate(WATER_BOTH_FIX3)]
+    sp = _sp(rows, 'water_conditioner')
+    assert [(sp[r['id']].get('water_type') or {}).get('k') for r in rows] == ['both'] * len(rows)
+
+
+def test_fix3_ai_both_answer_is_kept(pack):
+    """the code check of an AI answer (claude_read.verify) keeps «both» when the quote names both waters"""
+    from portmatch.ai.claude_read import verify
+    fields = [{'attr': 'water_type', 'kind': 'enum', 'allowed': ['both', 'fresh', 'marine']}]
+    for q in WATER_BOTH_FIX3:
+        ok, drop = verify({'ports': [{'attr': 'water_type', 'value': 'both', 'quote': q}]}, fields, 'Descriere: ' + q, pack)
+        assert ok.get('water_type', {}).get('value') == 'both' and not drop, (q, drop)
+
+
 def test_round2_hose_pairs(pack):
     pairs = ['2/4', '4/5.6', '6/9', '8/11', '8/12', '11/13', '13/17', '15/20', '16/20', '16/25', '18/26', '20/26']
     rows = [R(400 + i, 'Furtun %s mm pentru acvariu' % p.replace('.', ','), [], {}) for i, p in enumerate(pairs)]

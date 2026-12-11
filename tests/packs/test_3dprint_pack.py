@@ -401,6 +401,11 @@ ABRASIVE_QUOTES = [   # (AI quote, values the patterns read)
     ('Fiind abraziv', {'yes'}), ('din cauza particulelor abrazive', {'yes'}), ('Usor mai abraziv decat PLA-ul obisnuit', {'yes'}),
     ('Non-abrasive formula', {'no'}),
 ]
+ABRASIVE_NEGATED = [   # fix round 3: «non-abraziv» / «neabraziv» / «non-abrasive» are a no, never a yes (the yes pattern matched after «non-»)
+    'Filament non-abraziv', 'Filament non abraziv', 'Filament nonabraziv', 'Filament non-abrazivă', 'Filament non-abraziva',
+    'Filament neabraziv', 'Filament neabrazivă', 'Filament neabraziva', 'Filament ne-abraziv', 'Filament ne-abrazivă',
+    'Non-abrasive formula', 'non abrasive', 'NON-ABRAZIV', 'Material NEABRAZIV',
+]
 
 
 def test_round2_abrasive_no():
@@ -410,6 +415,15 @@ def test_round2_abrasive_no():
         assert sp[str(200 + i)].get('abrasive') == want, (s, t)
     for q, want in ABRASIVE_QUOTES:
         assert _reads('abrasive', q) == want, q
+
+
+def test_fix3_negated_abrasive_is_no():
+    for q in ABRASIVE_NEGATED:
+        assert _reads('abrasive', q) == {'no'}, q
+    rows = [R(260 + i, 'Filament PLA 1.75mm', [], {'Abraziv': q}) for i, q in enumerate(ABRASIVE_NEGATED)]
+    sp = _map(rows)
+    assert [sp[r['id']].get('abrasive') for r in rows] == ['no'] * len(rows)
+    assert _reads('abrasive', 'Filament abraziv cu fibră de carbon') == {'yes'}   # the plain word stays a yes
 
 
 HARDENED = [   # (page text, values the patterns read): «yes» blocks a brass nozzle with the quote; «no» changes no verdict
