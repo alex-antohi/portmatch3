@@ -308,3 +308,5 @@ Review agent, measured at HEAD e8448ad (a `git archive` copy of HEAD with its ow
 ### Lead decisions on the irrigation review (2026-12-11)
 - Fix 4: a thread check where the buyer gave a gender and the page names none gives unknown, never fit (0 false allows).
 - The 85% risk is generic: market_gap must apply the same «no shop over 85% of a count» rule per port row as the pooled counts (drop the row or the shop's share), with a test.
+- powertools: 15 of 26 candidates passed the dry run (t04-t06, t08-t15, t17, t19-t21); full crawl running. A redirect to the www host of the same shop is accepted (origin set to www).
+- Bug: the --max-requests cap did not hold on one sitemap (150 cap, 729 requests): test first, then fix in portmatch/extract.
