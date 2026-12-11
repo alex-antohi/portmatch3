@@ -367,3 +367,4 @@ Review agent, measured at HEAD 3604552 (includes 0fee087; a `git archive` copy o
 - Then a carbulbs fix agent: review fixes 2-6.
 - aquarium: 0 open AI jobs (754 page reads answered); republished: 5 ports, 71.8% of 3,105 pairs missing; 5,008 products, 2,463 in scope. Gap: 17 «both» water-type answers dropped (orders like «apă dulce şi ... marine», «apa dulce | apa sarata»). Review round 2 after the engine «unknown never fits» change.
 - coffee: 13 shops built (c03, c04, c06-c12, c15-c17, c19); bike: 12 built. AI jobs agent running.
+- 3dprint: 0 open AI jobs (1,838 page reads answered); republished: 6 ports, 50.5% of 10,644 pairs missing; 6,623 products, 3,874 in scope. Pack bug for the next 3dprint fix: the abrasive yes pattern matches inside «non-abraziv» (a false yes); add «non-abraziv»/«neabraziv» to no. Review round 2 after the engine «unknown never fits» change (5,567 fits over 6 buyers looks high: check).
