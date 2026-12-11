@@ -18,6 +18,8 @@ Rules, all enforced here and nowhere else:
 - URLs are cleaned before every request (`safe_url`): zero-width characters (also as latin-1 mojibake or %XX) are dropped,
   non-ASCII in path and query is percent-encoded, an IDN host becomes punycode. The default opener cleans a redirect
   Location the same way. Any encode error (a header or URL http.client cannot send) is a `FetchError` for that URL, never a crash.
+- Request cap (`max_requests`, None or 0 = none): EVERY GET this fetcher sends counts (robots.txt, sitemaps, feeds, pages,
+  each retry). The request that would pass the cap is not sent: `RequestCapReached` (not a CrawlStop: the caller ends cleanly).
 - The default opener uses `urllib.request` only. Tests inject a fake opener, `sleep`, `clock` and `now`.
 """
 from __future__ import annotations
@@ -84,6 +86,15 @@ class CrawlStop(Exception):
         self.reason = reason
         self.url = url
         self.status = status
+
+
+class RequestCapReached(Exception):
+    """The request cap is reached. No request was sent for `url`. Not a CrawlStop: the run ends cleanly."""
+
+    def __init__(self, url: str | None = None):
+        super().__init__('request cap reached')
+        self.reason = 'request cap reached'
+        self.url = url
 
 
 class UrlRefused(Exception):
@@ -261,6 +272,7 @@ class Fetcher:
         retries: int = 2,
         backoff: float = 2.0,
         accept_language: str = 'ro-RO,ro;q=0.9,en;q=0.5',
+        max_requests: int | None = None,
     ):
         if not user_agent:
             raise ValueError('user_agent is required (an honest bot name)')
@@ -280,6 +292,7 @@ class Fetcher:
         self.backoff = backoff
         self.accept_language = accept_language
         self.requests_sent = 0
+        self.max_requests = max_requests
         self._last: float | None = None
         self._rp: urllib.robotparser.RobotFileParser | None = None
         self.robots_text: str | None = None
@@ -365,6 +378,8 @@ class Fetcher:
         headers.update(extra or {})
         last_reason, last_status = 'no try', None
         for attempt in range(self.retries + 1):
+            if self.max_requests and self.requests_sent >= self.max_requests:
+                raise RequestCapReached(url)
             if attempt:
                 self.sleep(self.backoff * (2 ** (attempt - 1)))
             self._wait()

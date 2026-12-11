@@ -476,3 +476,24 @@ def test_default_opener_follows_a_redirect_whose_location_has_a_zero_width_space
         srv.server_close()
     assert (status, body) == (200, b'User-agent: *\n')
     assert final == 'http://127.0.0.1:%d/ok' % srv.server_port
+
+
+def test_request_cap_holds_in_the_fetcher_for_every_get():
+    """Bug (dry run 2026-12-11): --max-requests 150 sent 729 requests (feed probing used the bare fetcher).
+    The cap lives in the Fetcher: robots.txt, every page and every retry count; no request past the cap."""
+    from portmatch.extract.fetch import RequestCapReached
+    fetcher, f = make({ORIGIN + '/a': page(), ORIGIN + '/b': page(status=503)}, max_requests=3)
+    fetcher.fetch('/a')                     # robots 1 + /a 1
+    with pytest.raises(RequestCapReached) as e:
+        fetcher.fetch('/b')                 # 1 try, then the cap stops the retries
+    assert e.value.url == ORIGIN + '/b' and len(f.calls) == 3 and fetcher.requests_sent == 3
+    with pytest.raises(RequestCapReached):
+        fetcher.fetch('/a')
+    assert len(f.calls) == 3
+
+
+def test_request_cap_none_or_zero_is_no_cap():
+    fetcher, f = make({'*': page()}, max_requests=0)
+    for i in range(5):
+        fetcher.fetch('/p%d' % i)
+    assert len(f.calls) == 6

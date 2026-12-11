@@ -31,8 +31,9 @@ Rules kept here:
   FetchError = skip and count; 5 in a row = stop.
 - No time guard (Alex, 2026-12-10): a run of any size starts when the owner starts it.
 - Request cap: `--max-requests N` (default 3*limit+10 when limit > 0, none when limit is 0) counts EVERY request the
-  fetcher sent (robots.txt, sitemaps, listings, products, retries). It is checked before each URL, so the last URL's
-  retries may go 1-2 requests over. At the cap the run ends cleanly (exit 0, notes.stop reason 'request cap reached').
+  fetcher sends, in every phase (robots.txt, feed probe, sitemaps, listings, products, retries). The Fetcher itself
+  holds the cap: the request past it is never sent. At the cap the run ends cleanly (exit 0, notes.stop reason
+  'request cap reached'; a note and the summary name the phase: robots, feed probe, discovery or pages).
 - crawl_notes.json is written at the end and on every stop.
 
 Exit codes: 0 done, 2 bad config or usage, 3 stopped.
@@ -57,7 +58,7 @@ from portmatch import paths
 from portmatch.extract import facts as F
 from portmatch.extract import last_read as LR
 from portmatch.extract.discover import discover
-from portmatch.extract.fetch import DEFAULT_USER_AGENT, CrawlStop, FetchError, Fetcher, UrlRefused, safe_url
+from portmatch.extract.fetch import DEFAULT_USER_AGENT, CrawlStop, FetchError, Fetcher, RequestCapReached, UrlRefused, safe_url
 from portmatch.extract.page_facts import page_facts
 from portmatch.extract.snapshot import Snapshot
 from portmatch.ids import key as product_key
@@ -135,24 +136,14 @@ def max_age_days(cfg):
 
 
 # ---- fetch guard: counts, 5 errors in a row = stop, resume cache for discovery pages ----
-class _CapReached(Exception):
-    """the request cap is reached: end the run cleanly (not a CrawlStop)"""
-
-    def __init__(self, url):
-        super().__init__('request cap reached')
-        self.url = url
-
-
 class _Guard:
-    def __init__(self, fetcher, snap, cap=None):
-        self.fetcher, self.snap, self.cap = fetcher, snap, cap
+    def __init__(self, fetcher, snap):
+        self.fetcher, self.snap = fetcher, snap
         self.refused = Counter()
         self.errors = []
         self.streak = 0
 
     def fetch(self, url, etag=None, last_modified=None):
-        if self.cap and self.fetcher.requests_sent >= self.cap:
-            raise _CapReached(url)
         try:
             res = self.fetcher.fetch(url, etag, last_modified) if (etag or last_modified) else self.fetcher.fetch(url)
         except UrlRefused as e:
@@ -171,11 +162,13 @@ class _Guard:
 class _Discovery:
     """the fetcher of the discovery strategies; `failed` = a discovery page was refused, failed or not HTTP 200, so the candidate list may be short"""
 
-    def __init__(self, guard):
+    def __init__(self, guard, phase):
         self.guard = guard
         self.failed = False
+        self.phase = phase      # {'now': name}: the phase a request cap stop names
 
     def fetch(self, url, *a):
+        self.phase['now'] = 'discovery'
         try:
             res = self.guard.fetch(url, *a)
         except (UrlRefused, FetchError):
@@ -341,7 +334,7 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
     sample_n = 0 if (full or limit) else max(0, int(sample or 0))
     cut_above = max(sample_n, FULL_UNDER if full_under is None else max(0, int(full_under)))   # sample only above this size
     summary = {'shop': shop, 'crawl_id': crawl_id, 'limit': limit, 'sample': sample_n, 'feed': False, 'sampled': False, 'exit': EXIT_OK, 'products_saved': 0, 'products_requested': 0,
-               'other_pages': 0, 'refused': {}, 'errors': 0, 'stop': None, 'skipped_by_priority': 0, 'listings_deferred': 0, 'cap': None, 'capped': None, 'dir': None, 'requests': 0,
+               'other_pages': 0, 'refused': {}, 'errors': 0, 'stop': None, 'skipped_by_priority': 0, 'listings_deferred': 0, 'cap': None, 'capped': None, 'cap_phase': None, 'dir': None, 'requests': 0,
                'seconds': 0.0, 'refresh': refresh, 'unchanged_skipped': 0, 'unchanged_304': 0, 'fact_rows': 0, 'gone': 0, 'last_read': None}
 
     snap = Snapshot(shop, crawl_id, root=root)
@@ -356,10 +349,11 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
     keep = held_out_matcher(shop, shops_root) if sample_n else None
     age = max_age_days(cfg)
     ua = cfg.get('user_agent') or DEFAULT_USER_AGENT
-    fetcher = Fetcher(origin, user_agent=ua, delay=cfg['delay_s'], opener=opener, sleep=sleep, clock=clock, now=lambda: clock_now())
     cap = max_requests if max_requests is not None else (3 * limit + 10 if limit > 0 else None)
-    guard = _Guard(fetcher, snap, cap)
-    disc = _Discovery(guard)
+    fetcher = Fetcher(origin, user_agent=ua, delay=cfg['delay_s'], opener=opener, sleep=sleep, clock=clock, now=lambda: clock_now(), max_requests=cap)
+    guard = _Guard(fetcher, snap)
+    phase = {'now': 'robots'}
+    disc = _Discovery(guard, phase)
     stop = None
     capped = None
     limited = False
@@ -382,11 +376,14 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
             fetcher.load_robots()
         except CrawlStop as e:
             stop = {'reason': e.reason, 'url': e.url, 'at': stamp()}
+        except RequestCapReached as e:
+            capped = {'reason': e.reason, 'url': e.url, 'at': stamp()}
         if fetcher.robots_text is not None and fetcher.robots_status is not None:
             snap.save({'url': origin + '/robots.txt', 'final_url': origin + '/robots.txt', 'status': fetcher.robots_status,
                        'body': fetcher.robots_text.encode('utf-8'), 'content_type': 'text/plain', 'fetched_at': stamp()}, 'robots')
-        if stop is None:
+        if stop is None and capped is None:
             try:
+                phase['now'] = 'feed probe'
                 rows = _read_feed(dict(cfg, shop=shop, origin=origin, pack=market), fetcher)
                 if rows is not None:
                     feed_used = True
@@ -430,6 +427,7 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
                             summary['unchanged_skipped'] += 1
                             continue
                         try:
+                            phase['now'] = 'pages'
                             res = guard.fetch(url, ent and ent.get('etag'), ent and ent.get('last_modified'))
                         except UrlRefused:
                             continue          # no request was sent
@@ -457,8 +455,8 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
                             since_save = 0
             except CrawlStop as e:
                 stop = {'reason': e.reason, 'url': e.url, 'at': stamp()}
-            except _CapReached as e:
-                capped = {'reason': 'request cap reached', 'url': e.url, 'at': stamp()}
+            except RequestCapReached as e:
+                capped = {'reason': e.reason, 'url': e.url, 'at': stamp()}
     finally:
         snap.dir.mkdir(parents=True, exist_ok=True)       # the page facts were written page by page; the file exists even when no page gave one
         (snap.dir / FACTS).touch()
@@ -489,7 +487,7 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
         if refresh:
             notes.append('refresh: %d unchanged skipped, %d unchanged (304)' % (summary['unchanged_skipped'], summary['unchanged_304']))
         if cap:
-            notes.append('request cap %d%s' % (cap, ' (reached)' if capped else ''))
+            notes.append('request cap %d%s' % (cap, ' (reached) during the %s' % phase['now'] if capped else ''))
         if resumed:
             notes.append('resumed: %d pages were already saved; %d URLs skipped as seen' % (resumed, seen_skipped))
         if stats.get('skipped_by_priority'):
@@ -510,7 +508,7 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
             'stop': stop or capped, 'notes': notes,
         })
     summary.update(
-        skipped_by_priority=stats.get('skipped_by_priority', 0), listings_deferred=deferred, stop=stop, cap=cap, capped=capped, exit=EXIT_STOP if stop else EXIT_OK, feed=feed_used, sampled=sampled, refused=dict(guard.refused), errors=len(guard.errors),
+        skipped_by_priority=stats.get('skipped_by_priority', 0), listings_deferred=deferred, stop=stop, cap=cap, capped=capped, cap_phase=phase['now'] if capped else None, exit=EXIT_STOP if stop else EXIT_OK, feed=feed_used, sampled=sampled, refused=dict(guard.refused), errors=len(guard.errors),
         other_pages=sum(n for k, n in by_kind.items() if k != 'product'), requests=fetcher.requests_sent, fact_rows=reader.rows, gone=reader.gone,
         seconds=round(max(0.0, (t1 - t0).total_seconds()), 1))
     return summary
@@ -561,7 +559,7 @@ def format_summary(s):
         'skipped by priority: %d, listings deferred: %d' % (s['skipped_by_priority'], s['listings_deferred']),
         'requests sent %d, rows saved %d, time %.1f s' % (s.get('requests', 0), s.get('fact_rows', 0), s.get('seconds', 0.0)),
         'fact rows %d, gone %d%s; last read: %s' % (s.get('fact_rows', 0), s.get('gone', 0), (', unchanged skipped %d, 304 %d' % (s['unchanged_skipped'], s['unchanged_304'])) if s.get('refresh') else '', s.get('last_read')),
-        ('STOP: %s' % s['stop']['reason'][:160]) if s['stop'] else ('done (stopped cleanly: request cap %d reached)' % s['cap'] if s.get('capped') else 'done'),
+        ('STOP: %s' % s['stop']['reason'][:160]) if s['stop'] else ('done (stopped cleanly: request cap %d reached during the %s)' % (s['cap'], s.get('cap_phase') or 'run') if s.get('capped') else 'done'),
         'dir: %s' % s['dir'],
     ]
 

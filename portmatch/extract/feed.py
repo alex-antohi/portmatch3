@@ -38,6 +38,7 @@ from portmatch.extract.fetch import CrawlStop, FetchError, UrlRefused, clean_url
 
 GNS = 'http://base.google.com/ns/1.0'
 MAX_PAGES = 100
+MAX_LISTED_TRIES = 5     # feed-looking URLs from robots.txt / its sitemap tried at most (a sitemap of product pages can hold hundreds)
 MAX_SPEC = 200
 SHOPIFY_PATH = '/products.json?limit=250&page=%d'
 SHOPIFY_LIMIT = 250
@@ -424,7 +425,7 @@ def _paged(fetcher, tmpl, limit, parser, origin, max_pages):
 
 
 def _listed_feeds(fetcher, origin):
-    """feed-looking URLs named in robots.txt, or inside a sitemap index that robots.txt names (at most 3 sitemap reads)"""
+    """feed-looking URLs named in robots.txt, or inside a sitemap index that robots.txt names (at most 3 sitemap reads; at most MAX_LISTED_TRIES URLs)"""
     text = getattr(fetcher, 'robots_text', None)
     if text is None and hasattr(fetcher, 'load_robots'):
         try:
@@ -443,7 +444,7 @@ def _listed_feeds(fetcher, origin):
                 urls += [u for u in (clean_url(htmllib.unescape(m)) for m in _LOC.findall(body_text(body)))
                          if _FEED_NAME.search(u) and 'sitemap' not in u.lower().rsplit('/', 1)[-1]]
     seen = set()
-    return [u for u in urls if not (u in seen or seen.add(u)) and urllib.parse.urlsplit(u).netloc.lower() == urllib.parse.urlsplit(origin).netloc.lower()]
+    return [u for u in urls if not (u in seen or seen.add(u)) and urllib.parse.urlsplit(u).netloc.lower() == urllib.parse.urlsplit(origin).netloc.lower()][:MAX_LISTED_TRIES]
 
 
 def feed_attempts(shop_cfg, fetcher, max_pages=MAX_PAGES):

@@ -217,3 +217,14 @@ def test_woo_terms_as_plain_strings():
          'attributes': [{'name': 'Diametru', 'terms': ['0.4 mm', {'name': '0.6 mm'}, 3]}, {'name': 'Culoare', 'has_variations': True, 'terms': ['roșu']}]}
     r = FD.parse_woo([p], 'https://w.example.test')[0]
     assert r['spec'] == {'Diametru': '0.4 mm, 0.6 mm'} and r['variants'] == {'Culoare': ['roșu']}
+
+
+def test_listed_feed_tries_are_bounded():
+    """Bug (dry run 2026-12-11): a sitemap that holds hundreds of feed-looking page URLs (e.g. /catalog/... product pages)
+    made the feed probe GET every one of them. At most FD.MAX_LISTED_TRIES listed URLs are tried."""
+    robots = b'User-agent: *\nSitemap: %s/sitemap.xml\n' % ORIGIN.encode()
+    pages = ['%s/catalog/product/view/id/%d' % (ORIGIN, i) for i in range(200)]
+    sm = ('<urlset>%s</urlset>' % ''.join('<url><loc>%s</loc></url>' % u for u in pages)).encode()
+    net = Net({ORIGIN + '/sitemap.xml': sm, **{u: b'<html>item</html>' for u in pages}}, robots=robots)
+    assert FD.read_feed({}, net.fetcher()) is None
+    assert sum('/catalog/' in u for u in net.calls) == FD.MAX_LISTED_TRIES

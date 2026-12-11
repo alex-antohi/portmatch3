@@ -743,3 +743,35 @@ def test_held_out_matches_by_shop_product_id(env):
     m = C.held_out_matcher('s1', env.root)
     assert m(ORIGIN + '/index.php?route=product/product&product_id=28018') and m(ORIGIN + '/other/55-new-slug.html')
     assert not m(ORIGIN + '/index.php?route=product/product&product_id=280') and not m(ORIGIN + '/cat/56-some-slug.html')
+
+
+def index_of_nested_sitemaps(n_children, n_grand=3):
+    """a sitemap index of n children, each an index of n_grand sitemaps that hold only non-product pages"""
+    def idx(*urls):
+        return ('<sitemapindex>%s</sitemapindex>' % ''.join('<sitemap><loc>%s</loc></sitemap>' % u for u in urls)).encode()
+    routes = {ORIGIN + '/sm.xml': idx(*[ORIGIN + '/sm-%d.xml' % i for i in range(n_children)])}
+    for i in range(n_children):
+        routes[ORIGIN + '/sm-%d.xml' % i] = idx(*[ORIGIN + '/sm-%d-%d.xml' % (i, j) for j in range(n_grand)])
+        for j in range(n_grand):
+            routes[ORIGIN + '/sm-%d-%d.xml' % (i, j)] = sitemap(ORIGIN + '/info-%d-%d' % (i, j))
+    return routes
+
+
+def test_request_cap_holds_in_nested_sitemap_indexes(env):
+    s, shop = run(env, cfg_regex(), index_of_nested_sitemaps(60), max_requests=12, full=False, sample=20)
+    assert s['capped'] and len(shop.calls) == 12 and s['exit'] == 0
+    assert 'discovery' in C.format_summary(s)[-2]
+
+
+def test_request_cap_holds_in_feed_probing_of_a_shop_with_no_product_pages(env, monkeypatch):
+    """Bug (dry run 2026-12-11, --max-requests 150): 729 requests, the stop came only at the first discovery GET.
+    The feed probe got the bare fetcher, so its GETs (robots-listed sitemap, feed-looking URLs, known feed paths) were not capped."""
+    monkeypatch.setattr(C, '_read_feed', REAL_READ_FEED)
+    feedish = [ORIGIN + '/catalog/product/view/id/%d' % i for i in range(300)]
+    routes = {ORIGIN + '/sm.xml': sitemap(*feedish), **{u: PLAIN for u in feedish}}
+    robots = ROBOTS + ('Sitemap: %s/sm.xml\n' % ORIGIN).encode()
+    s, shop = run(env, cfg_regex(), routes, robots=robots, max_requests=15, full=False, sample=20)
+    assert s['capped'] and len(shop.calls) <= 15 and s['exit'] == 0 and s['products_saved'] == 0
+    notes = Snapshot('s1', '2026-12-02', root=env.crawl).read_notes()
+    assert notes['stop']['reason'] == 'request cap reached' and notes['counts']['requests'] == len(shop.calls)
+    assert any('feed' in n for n in notes['notes'] if 'cap' in n) and 'feed' in C.format_summary(s)[-2]
