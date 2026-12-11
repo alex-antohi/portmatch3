@@ -1,0 +1,81 @@
+[
+ {
+  "id": "irrigation.drip_line",
+  "goal_ro": "Irigare prin picurare: tub, conectori și picurătoare de aceeași mărime",
+  "phrases_ro": [
+   "tub picurare",
+   "banda picurare",
+   "teu 16 mm",
+   "minivana",
+   "picurator",
+   "irigare prin picurare"
+  ],
+  "slots": [
+   {
+    "role": "drip_line",
+    "node_ids": [
+     "irrigation.drip_line"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 rolă"
+   },
+   {
+    "role": "drip_fitting",
+    "node_ids": [
+     "irrigation.drip_fitting"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "irrigation.hose_fittings",
+  "goal_ro": "Furtun și conectori care se potrivesc cu robinetul tău",
+  "phrases_ro": [
+   "furtun 1/2",
+   "furtun 3/4",
+   "conector furtun",
+   "cupla rapida",
+   "adaptor robinet 3/4"
+  ],
+  "slots": [
+   {
+    "role": "hose",
+    "node_ids": [
+     "irrigation.garden_hose",
+     "irrigation.hose_connector",
+     "irrigation.tap_connector"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "irrigation.automatic",
+  "goal_ro": "Irigare automată: electrovalve și programator de aceeași tensiune",
+  "phrases_ro": [
+   "electrovana",
+   "programator irigatii",
+   "aspersor",
+   "electrovana 24v",
+   "programator baterie"
+  ],
+  "slots": [
+   {
+    "role": "control",
+    "node_ids": [
+     "irrigation.irrigation_valve",
+     "irrigation.irrigation_controller"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

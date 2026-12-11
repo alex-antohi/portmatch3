@@ -854,6 +854,96 @@
    "id": "wheel_cover",
    "label_ro": "Capace de roți și capace centrale de jantă",
    "family": "wheel_cover"
+  },
+  {
+   "id": "garden_hose",
+   "label_ro": "Furtunuri de grădină",
+   "family": "irrigation"
+  },
+  {
+   "id": "hose_connector",
+   "label_ro": "Conectori și cuple pentru furtun",
+   "family": "irrigation"
+  },
+  {
+   "id": "tap_connector",
+   "label_ro": "Adaptoare de robinet (racorduri robinet)",
+   "family": "irrigation"
+  },
+  {
+   "id": "spray_gun",
+   "label_ro": "Pistoale și lănci de stropit",
+   "family": "irrigation"
+  },
+  {
+   "id": "hose_reel",
+   "label_ro": "Tambururi și suporturi pentru furtun",
+   "family": "irrigation"
+  },
+  {
+   "id": "pe_pipe",
+   "label_ro": "Țevi PE pentru irigații",
+   "family": "irrigation"
+  },
+  {
+   "id": "pe_fitting",
+   "label_ro": "Fitinguri pentru țeavă PE (compresiune)",
+   "family": "irrigation"
+  },
+  {
+   "id": "threaded_fitting",
+   "label_ro": "Fitinguri filetate (nipluri, mufe, reducții, coturi)",
+   "family": "irrigation"
+  },
+  {
+   "id": "drip_line",
+   "label_ro": "Tub și bandă de picurare",
+   "family": "irrigation"
+  },
+  {
+   "id": "drip_fitting",
+   "label_ro": "Conectori pentru tub de picurare (teu, cot, dop, minivană)",
+   "family": "irrigation"
+  },
+  {
+   "id": "dripper",
+   "label_ro": "Picurătoare și microaspersoare",
+   "family": "irrigation"
+  },
+  {
+   "id": "sprinkler",
+   "label_ro": "Aspersoare",
+   "family": "irrigation"
+  },
+  {
+   "id": "irrigation_valve",
+   "label_ro": "Electrovalve pentru irigații",
+   "family": "irrigation"
+  },
+  {
+   "id": "irrigation_controller",
+   "label_ro": "Programatoare (controlere) de irigații",
+   "family": "irrigation"
+  },
+  {
+   "id": "irrigation_filter",
+   "label_ro": "Filtre pentru irigații",
+   "family": "irrigation"
+  },
+  {
+   "id": "pressure_reducer",
+   "label_ro": "Reductoare de presiune",
+   "family": "irrigation"
+  },
+  {
+   "id": "garden_pump",
+   "label_ro": "Pompe de apă pentru grădină",
+   "family": "irrigation"
+  },
+  {
+   "id": "irrigation_kit",
+   "label_ro": "Kituri de irigare",
+   "family": "irrigation"
   }
  ]
 }

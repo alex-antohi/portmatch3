@@ -1,0 +1,611 @@
+{
+ "version": 2,
+ "main_slots": [
+  "pipe",
+  "thread",
+  "hose",
+  "coil"
+ ],
+ "labels": {
+  "pipe_od_mm": {
+   "16": "16 mm",
+   "20": "20 mm",
+   "25": "25 mm",
+   "32": "32 mm",
+   "40": "40 mm",
+   "50": "50 mm",
+   "63": "63 mm"
+  },
+  "thread_in": {
+   "1/2": "1/2\" (G 1/2)",
+   "3/4": "3/4\" (G 3/4)",
+   "1": "1\" (G 1)",
+   "1 1/4": "1 1/4\" (5/4\")",
+   "1 1/2": "1 1/2\" (6/4\")",
+   "2": "2\""
+  },
+  "thread_gender": {
+   "male": "exterior (FE, tată)",
+   "female": "interior (FI, mamă)"
+  },
+  "thread_std": {
+   "bsp": "BSP / G (european, ISO 228)",
+   "npt": "NPT (american)"
+  },
+  "hose_in": {
+   "1/2": "1/2\" (12,5-13 mm)",
+   "5/8": "5/8\" (15-16 mm)",
+   "3/4": "3/4\" (19 mm)",
+   "1": "1\" (25 mm)"
+  },
+  "valve_v": {
+   "24vac": "24 V AC (programator la priză)",
+   "24vdc": "24 V DC",
+   "9vdc": "9 V DC latching (programator cu baterie)",
+   "12vdc": "12 V DC"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga ce ai: diametrul țevii sau al tubului, filetul, furtunul, presiunea apei; fiecare produs primește un verdict.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se leagă de acest produs; deschide pagina produsului."
+ },
+ "rules": [
+  {
+   "id": "pipe_diameter",
+   "slot": "pipe",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "pe_pipe",
+    "pe_fitting",
+    "drip_line",
+    "drip_fitting"
+   ],
+   "host": "h.pipe_od_mm",
+   "prod": "sp.pipe_od_mm",
+   "enum": [
+    "16",
+    "20",
+    "25",
+    "32",
+    "40",
+    "50",
+    "63"
+   ],
+   "labels": "pipe_od_mm",
+   "src": {
+    "kind": "standard",
+    "verified": true,
+    "url": "https://committee.iso.org/standard/72184.html",
+    "quote": "specifies the pipes made from polyethylene (PE)",
+    "text": "v1 rules tube (contain, physical) and drip_connector / 243 / 526 / 527 (nominal class, standard): a PE pipe, a drip line and their fittings are named by the outside diameter; a fitting is made for one diameter (ISO 4427-2 / EN 12201-2; Rain Bird 16 mm dripline; Gardena 25 mm connector)"
+   },
+   "msgs": {
+    "fits": "Se potrivește: piesa este pentru țeavă (tub) de {prod_lab}, ca a ta.",
+    "block": "Nu se potrivește: piesa este pentru țeavă (tub) de {prod_lab}, iar țeava ta are {host_lab}; un racord de altă mărime nu strânge sau nu intră.",
+    "missing_prod": "Nu știm: pagina nu scrie diametrul exterior al țevii (16, 20, 25, 32 mm ...); verifică pe pagina produsului.",
+    "out_of_enum": "Nu știm: pagina scrie o mărime pe care nu o știm compara (de ex. 17 mm, numită uneori pentru tubul de 16 mm)."
+   },
+   "note": "17 mm (an insert fitting class some makers give for the 16 mm OD dripline) and 13 mm (a name by the inner diameter) stay outside the enum = unknown; a reducer «25x20» is a conflict = unknown",
+   "evidence_id": "iso4427_pe",
+   "evidence_ids": [
+    "iso4427_pe",
+    "rainbird_xfd_od",
+    "rainbird_17mm",
+    "gardena_pipe25"
+   ],
+   "evidence_url": "https://committee.iso.org/standard/72184.html",
+   "evidence_quote": "specifies the pipes made from polyethylene (PE)"
+  },
+  {
+   "id": "thread_size",
+   "slot": "thread",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "threaded_fitting",
+    "pe_fitting",
+    "drip_fitting",
+    "tap_connector",
+    "irrigation_valve",
+    "irrigation_filter",
+    "pressure_reducer",
+    "garden_pump",
+    "irrigation_controller",
+    "sprinkler"
+   ],
+   "applies": {
+    "any": [
+     {
+      "p": "p.r",
+      "in": [
+       "threaded_fitting",
+       "tap_connector",
+       "irrigation_valve",
+       "irrigation_filter",
+       "pressure_reducer",
+       "garden_pump"
+      ]
+     },
+     {
+      "not": {
+       "p": "sp.thread_in",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "host": "h.thread_in",
+   "prod": "sp.thread_in",
+   "enum": [
+    "1/2",
+    "3/4",
+    "1",
+    "1 1/4",
+    "1 1/2",
+    "2"
+   ],
+   "labels": "thread_in",
+   "src": {
+    "kind": "standard",
+    "verified": true,
+    "url": "https://committee.iso.org/standard/33777.html",
+    "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
+    "text": "v1 rules thread (thread_pair, the size part) and reducer_thread (thread_family): a pipe thread is designated by its size (ISO 228-1, ISO 7-1); two sizes do not screw together"
+   },
+   "msgs": {
+    "fits": "Se potrivește: filetul piesei este de {prod_lab}, ca al tău.",
+    "block": "Nu se potrivește: piesa are filet de {prod_lab}, iar capătul tău are {host_lab}; ai nevoie de o reducție.",
+    "missing_prod": "Nu știm: pagina nu scrie mărimea filetului (1/2\", 3/4\", 1\" ...); verifică pe pagina produsului.",
+    "out_of_enum": "Nu știm: pagina scrie un filet pe care nu îl știm compara."
+   },
+   "note": "a fitting for PE pipe or drip line gets the part only when its page names a thread; a piece with two sizes («3/4 x 1/2») is a conflict = unknown",
+   "evidence_id": "iso228_scope",
+   "evidence_ids": [
+    "iso228_scope",
+    "iso7_designation",
+    "gardena_pipe25",
+    "kaercher_g1"
+   ],
+   "evidence_url": "https://committee.iso.org/standard/33777.html",
+   "evidence_quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive"
+  },
+  {
+   "id": "thread_gender",
+   "slot": "gender",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "threaded_fitting",
+    "pe_fitting",
+    "drip_fitting",
+    "tap_connector",
+    "irrigation_valve",
+    "irrigation_filter",
+    "pressure_reducer",
+    "garden_pump",
+    "irrigation_controller",
+    "sprinkler"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.thread_gender",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "h.thread_gender",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "src": {
+    "kind": "standard",
+    "verified": true,
+    "url": "https://committee.iso.org/standard/33777.html",
+    "quote": "Both internal and external threads are parallel threads",
+    "text": "v1 rule thread (thread_pair, the gender part, basis standard): a joint is a male thread in a female one; two male or two female ends do not join"
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.thread_gender",
+        "eq": "male"
+       },
+       {
+        "p": "h.thread_gender",
+        "eq": "male"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: piesa are filet exterior (FE), ca și capătul tău; două filete exterioare nu se înșurubează unul în altul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.thread_gender",
+        "eq": "female"
+       },
+       {
+        "p": "h.thread_gender",
+        "eq": "female"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: piesa are filet interior (FI), ca și capătul tău; două filete interioare nu se înșurubează unul în altul."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: piesa are filet {sp.thread_gender|lab:thread_gender}, iar capătul tău are filet {h.thread_gender|lab:thread_gender}."
+    }
+   ],
+   "evidence_id": "iso228_parallel",
+   "evidence_ids": [
+    "iso228_parallel",
+    "wiki_bsp_mating",
+    "gardena_pipe25"
+   ],
+   "evidence_url": "https://committee.iso.org/standard/33777.html",
+   "evidence_quote": "Both internal and external threads are parallel threads"
+  },
+  {
+   "id": "thread_standard",
+   "slot": "thread_std",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "threaded_fitting",
+    "pe_fitting",
+    "drip_fitting",
+    "tap_connector",
+    "irrigation_valve",
+    "irrigation_filter",
+    "pressure_reducer",
+    "garden_pump",
+    "irrigation_controller",
+    "sprinkler"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.thread_std",
+     "empty": true
+    }
+   },
+   "host": "h.thread_std",
+   "prod": "sp.thread_std",
+   "enum": [
+    "bsp",
+    "npt"
+   ],
+   "labels": "thread_std",
+   "src": {
+    "kind": "standard",
+    "verified": true,
+    "url": "https://committee.iso.org/standard/33777.html",
+    "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
+    "text": "v1 rule thread (thread_pair, the BSP / NPT part, standard, only with the page quote): BSP (ISO 228 / ISO 7, 55°) and NPT (60°) do not seal together"
+   },
+   "msgs": {
+    "fits": "Se potrivește: filetul piesei este {prod_lab}, ca al tău.",
+    "block": "Nu se potrivește: piesa are filet {prod_lab}, iar al tău este {host_lab}; au alt unghi și alt pas, nu etanșează.",
+    "out_of_enum": "Nu știm: pagina scrie un tip de filet pe care nu îl știm compara."
+   },
+   "note": "the part exists only when the page names BSP / G or NPT (a page that names nothing: no part, never a guess)",
+   "evidence_id": "wiki_bsp_55",
+   "evidence_ids": [
+    "wiki_bsp_55",
+    "wiki_bsp_npt",
+    "iso228_scope",
+    "iso7_designation"
+   ],
+   "evidence_url": "https://en.wikipedia.org/wiki/British_Standard_Pipe",
+   "evidence_quote": "the angle between the flanks is 55°"
+  },
+  {
+   "id": "hose_size",
+   "slot": "hose",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "garden_hose",
+    "hose_connector"
+   ],
+   "host": "h.hose_in",
+   "prod": "sp.hose_in",
+   "enum": [
+    "1/2",
+    "5/8",
+    "3/4",
+    "1"
+   ],
+   "labels": "hose_in",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.gardena.com/ca-en/products/watering/hose-fittings/hose-connector-13-mm-12--15-mm-58/967314001.html",
+    "quote": "Hose Connector 13 mm (1/2\") – 15 mm (5/8\")",
+    "text": "v1 rules hose (enum_fit, physical) and hose_connector (gardening 238 / 239, standard): a hose connector names the hose classes it takes (Gardena 13 mm (1/2\") – 15 mm (5/8\"); 19 mm (3/4\") / 16 mm (5/8\"); Kärcher 1/2\", 5/8\", 3/4\")"
+   },
+   "msgs": {
+    "fits": "Se potrivește: pagina numește furtunul de {host_lab} printre mărimile ei ({prod_lab}).",
+    "block": "Nu se potrivește: piesa este pentru furtun de {prod_lab}, iar furtunul tău este de {host_lab}; nu strânge sau nu intră.",
+    "missing_prod": "Nu știm: pagina nu scrie pentru ce furtun este (1/2\", 5/8\", 3/4\"); verifică pe pagina produsului.",
+    "out_of_enum": "Nu știm: pagina scrie o mărime de furtun pe care nu o știm compara."
+   },
+   "note": "a list (multi): a connector for 13-15 mm is [\"1/2\", \"5/8\"]; 12,5 / 13 mm = 1/2\", 15 / 16 mm = 5/8\", 19 mm = 3/4\", 25 mm = 1\" (inner diameter); the outer diameter is never read",
+   "evidence_id": "gardena_hose13",
+   "evidence_ids": [
+    "gardena_hose13",
+    "gardena_hose19",
+    "kaercher_hose3"
+   ],
+   "evidence_url": "https://www.gardena.com/ca-en/products/watering/hose-fittings/hose-connector-13-mm-12--15-mm-58/967314001.html",
+   "evidence_quote": "Hose Connector 13 mm (1/2\") – 15 mm (5/8\")"
+  },
+  {
+   "id": "coil_voltage",
+   "slot": "coil",
+   "kind": "enum_fit",
+   "basis": "physical",
+   "roles": [
+    "irrigation_valve",
+    "irrigation_controller"
+   ],
+   "applies": {
+    "any": [
+     {
+      "p": "p.r",
+      "eq": "irrigation_valve"
+     },
+     {
+      "not": {
+       "p": "sp.valve_v",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "host": "h.valve_v",
+   "prod": "sp.valve_v",
+   "enum": [
+    "24vac",
+    "24vdc",
+    "9vdc",
+    "12vdc"
+   ],
+   "labels": "valve_v",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+    "quote": "A DC latching solenoid used in conjunction with battery operated controllers.",
+    "text": "new (not in v1): a mains controller drives 24 V AC solenoids, a battery controller drives 9 V DC latching solenoids (Rain Bird, Gardena); a controller does not drive the other solenoid"
+   },
+   "msgs": {
+    "fits": "Se potrivește: electrovalva / programatorul lucrează la {prod_lab}, ca sistemul tău.",
+    "block": "Nu se potrivește: produsul lucrează la {prod_lab}, iar sistemul tău la {host_lab}; programatorul nu poate comanda bobina.",
+    "missing_prod": "Nu știm: pagina nu scrie tensiunea bobinei (24 V AC sau 9 V latching); verifică pe pagina produsului.",
+    "out_of_enum": "Nu știm: pagina scrie o tensiune pe care nu o știm compara."
+   },
+   "note": "«24 V» with no AC / DC is read as 24 V AC (the standard irrigation solenoid, Rain Bird); see open_questions. A controller gets the part only when its page names a voltage",
+   "evidence_id": "rainbird_dc_latching",
+   "evidence_ids": [
+    "rainbird_dc_latching",
+    "rainbird_24vac",
+    "gardena_valve24",
+    "gardena_control9"
+   ],
+   "evidence_url": "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+   "evidence_quote": "A DC latching solenoid used in conjunction with battery operated controllers."
+  },
+  {
+   "id": "pressure_max",
+   "slot": "pressure_max",
+   "kind": "range_fit",
+   "basis": "list",
+   "out_lvl": "warn",
+   "roles": [
+    "drip_line",
+    "dripper",
+    "sprinkler",
+    "garden_hose",
+    "irrigation_valve",
+    "irrigation_filter",
+    "irrigation_controller",
+    "pe_pipe",
+    "pe_fitting"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.max_bar",
+     "empty": true
+    }
+   },
+   "x": "h.supply_bar",
+   "range": {
+    "max": "sp.max_bar"
+   },
+   "unit": "bar",
+   "quote": "sp.max_bar.q",
+   "note": "v1 rules pres (quantity, physical) and drip_pressure (gardening 515, range_fit, physical on one shop premise): changed to a warning; the page value is the limit and a pressure reducer solves the gap",
+   "msgs": {
+    "ok": "Se potrivește: apa ta are {x} bar, sub maximul scris pe pagină («{q}»).",
+    "above": "Atenție: pagina scrie «{q}», iar apa ta are {x} bar; pune un reductor de presiune înainte.",
+    "missing_host": "Nu știm: pagina scrie presiunea maximă («{sp.max_bar.q}»); spune ce presiune are apa ta (bar)."
+   },
+   "evidence_id": "rainbird_xfde_max",
+   "evidence_ids": [
+    "rainbird_xfde_max",
+    "rainbird_zone_kit"
+   ],
+   "evidence_url": "https://www.rainbird.com/sites/default/files/media/documents/2023-05/d42094a_xfde_dripline_tech_spec_020123_18_spcg.pdf",
+   "evidence_quote": "Maximum Pressure: 60 psi (4,14 bar)"
+  },
+  {
+   "id": "pressure_range",
+   "slot": "pressure",
+   "kind": "range_fit",
+   "basis": "list",
+   "out_lvl": "warn",
+   "roles": [
+    "drip_line",
+    "dripper",
+    "sprinkler",
+    "irrigation_valve",
+    "irrigation_controller"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.work_bar",
+     "empty": true
+    }
+   },
+   "x": "h.supply_bar",
+   "range": {
+    "min": "sp.work_bar.lo",
+    "max": "sp.work_bar.hi"
+   },
+   "unit": "bar",
+   "quote": "sp.work_bar.q",
+   "note": "new: the working range the page states; outside it the emitter or sprinkler works badly (warn)",
+   "msgs": {
+    "ok": "Se potrivește: apa ta are {x} bar, în intervalul de lucru de pe pagină («{q}»).",
+    "below": "Atenție: pagina scrie «{q}», iar apa ta are doar {x} bar; aspersorul sau picurătorul poate lucra slab.",
+    "above": "Atenție: pagina scrie «{q}», iar apa ta are {x} bar; pune un reductor de presiune.",
+    "missing_host": "Nu știm: pagina scrie presiunea de lucru («{sp.work_bar.q}»); spune ce presiune are apa ta (bar)."
+   },
+   "evidence_id": "rainbird_xfd_range",
+   "evidence_ids": [
+    "rainbird_xfd_range",
+    "rainbird_zone_kit"
+   ],
+   "evidence_url": "https://www.rainbird.com/sites/default/files/media/documents/2020-08/xfdtechspec-d39717c-r2a.pdf",
+   "evidence_quote": "Pressure: 8.5 to 60 psi (0,58 to 4,14 bar)"
+  },
+  {
+   "id": "emitter_flow",
+   "slot": "flow",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "dripper",
+    "sprinkler"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.flow_lph",
+     "empty": true
+    }
+   },
+   "x": {
+    "expr": "n * q / flow",
+    "vars": {
+     "n": "h.emitter_count",
+     "q": "sp.flow_lph",
+     "flow": "h.source_lph"
+    }
+   },
+   "range": {
+    "max": 1
+   },
+   "edge": {
+    "hi": 0.8
+   },
+   "edge_lvl": "warn",
+   "quote": "sp.flow_lph.q",
+   "note": "v1 rule flow (range_fit, practice): n emitters × the flow of one against the flow of the source; 80 % is a practice margin (warn only)",
+   "msgs": {
+    "ok": "Se potrivește: {v.n} × {v.q} l/h rămâne sub debitul sursei tale ({v.flow} l/h).",
+    "edge_hi": "Atenție: {v.n} × {v.q} l/h ia aproape tot debitul sursei tale ({v.flow} l/h); presiunea poate scădea la capăt.",
+    "above": "Atenție: {v.n} × {v.q} l/h depășește debitul sursei tale ({v.flow} l/h); împarte în zone sau pune mai puține.",
+    "missing_host": "Nu știm: spune debitul sursei (l/h) și câte picurătoare sau aspersoare pui, ca să socotim."
+   },
+   "evidence_id": "rainbird_total_flow",
+   "evidence_ids": [
+    "rainbird_total_flow",
+    "rainbird_xfd_flow"
+   ],
+   "evidence_url": "https://rainbird.com/sites/default/files/media/documents/2018-06/XFSeriesDesignGuide_3.pdf",
+   "evidence_quote": "you will need to identify total zone flow"
+  },
+  {
+   "id": "pump_suction",
+   "slot": "suction",
+   "kind": "range_fit",
+   "basis": "list",
+   "roles": [
+    "garden_pump"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.suction_m",
+     "empty": true
+    }
+   },
+   "x": "h.water_depth_m",
+   "range": {
+    "max": "sp.suction_m"
+   },
+   "unit": "m",
+   "quote": "sp.suction_m.q",
+   "note": "new: a surface pump lifts water only up to the suction height its page states (makers: 7-8 m); the page quote is the basis",
+   "msgs": {
+    "ok": "Se potrivește: apa ta e la {x} m, în înălțimea de aspirație de pe pagină («{q}»).",
+    "above": "Nu se potrivește: pagina scrie «{q}», iar apa ta e la {x} m adâncime; pompa de suprafață nu o poate aspira (ai nevoie de pompă submersibilă).",
+    "missing_host": "Nu știm: pagina scrie aspirația («{sp.suction_m.q}»); spune la ce adâncime e apa (m)."
+   },
+   "evidence_id": "kaercher_suction",
+   "evidence_ids": [
+    "kaercher_suction",
+    "metabo_suction"
+   ],
+   "evidence_url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "evidence_quote": "draws water from a depth of 8 metres"
+  },
+  {
+   "id": "pump_head",
+   "slot": "head",
+   "kind": "range_fit",
+   "basis": "list",
+   "roles": [
+    "garden_pump"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.head_m",
+     "empty": true
+    }
+   },
+   "x": "h.lift_m",
+   "range": {
+    "max": "sp.head_m"
+   },
+   "unit": "m",
+   "quote": "sp.head_m.q",
+   "note": "new: the maximum head is reached at zero flow; a lift above it gives no water at all (the page quote is the basis)",
+   "msgs": {
+    "ok": "Se potrivește: ridici apa {x} m, sub înălțimea maximă de pe pagină («{q}»); la înălțimea maximă debitul scade spre zero.",
+    "above": "Nu se potrivește: pagina scrie «{q}», iar tu ridici apa {x} m; pompa nu ajunge acolo.",
+    "missing_host": "Nu știm: pagina scrie înălțimea de refulare («{sp.head_m.q}»); spune cât ridici apa (m, de la nivelul apei la cel mai înalt punct)."
+   },
+   "evidence_id": "kaercher_head",
+   "evidence_ids": [
+    "kaercher_head",
+    "metabo_head"
+   ],
+   "evidence_url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "evidence_quote": "Delivery head (m) max. 45"
+  }
+ ]
+}

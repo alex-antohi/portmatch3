@@ -1,0 +1,38 @@
+{
+ "note": "a fitting, a hose connector or a valve depends on the system of the person who gets it; a spray gun or a hose reel is nearly independent",
+ "host_roles": [
+  "garden_hose",
+  "hose_connector",
+  "tap_connector",
+  "spray_gun",
+  "hose_reel",
+  "pe_pipe",
+  "pe_fitting",
+  "threaded_fitting",
+  "drip_line",
+  "drip_fitting",
+  "dripper",
+  "sprinkler",
+  "irrigation_valve",
+  "irrigation_controller",
+  "irrigation_filter",
+  "pressure_reducer",
+  "garden_pump",
+  "irrigation_kit"
+ ],
+ "host_brands": [
+  "gardena",
+  "rain bird",
+  "hunter",
+  "claber",
+  "hozelock",
+  "karcher",
+  "kärcher",
+  "orbit",
+  "toro",
+  "palaplast"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "O piesă de irigare depinde de sistemul celui care o primește: diametrul țevii, filetul, mărimea furtunului, tensiunea electrovalvelor. Află-le întâi."
+}

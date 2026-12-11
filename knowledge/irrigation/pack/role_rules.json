@@ -1,0 +1,181 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "\\bpicuratori\\b|\\bmicroaspersoare\\b",
+   "role": "dripper"
+  },
+  {
+   "re": "\\bpicurare\\b",
+   "role": "drip_line"
+  },
+  {
+   "re": "\\baspersoare\\b|\\baspersie\\b|\\baripi\\s+de\\s+ploaie\\b",
+   "role": "sprinkler"
+  },
+  {
+   "re": "\\belectrovan\\w*|\\belectrovalv\\w*",
+   "role": "irrigation_valve"
+  },
+  {
+   "re": "\\bprogramatoare\\b|\\bcontrolere\\b",
+   "role": "irrigation_controller"
+  },
+  {
+   "re": "^pompe\\b|\\bhidrofoare\\b|^motopompe\\b",
+   "role": "garden_pump"
+  },
+  {
+   "re": "^furtun\\w*",
+   "role": "garden_hose"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:kit|sistem\\s+complet)\\b.*\\b(?:irigat\\w*|picurare|udare|stropire|aspersie)\\b",
+   "role": "irrigation_kit"
+  },
+  {
+   "re": "^(?:moto|electro)?pomp[aei]\\w*\\b|^hidrofor\\w*",
+   "role": "garden_pump",
+   "unless": "\\b(?:stropit\\w*\\s+manual\\w*|vermorel|dozator\\w*|piscina)\\b"
+  },
+  {
+   "re": "\\b(?:programator\\w*|controler\\w*|controller|timer|temporizator\\w*)\\b",
+   "role": "irrigation_controller"
+  },
+  {
+   "re": "\\b(?:electrovan\\w*|electrovalv\\w*|solenoid\\w*)\\b",
+   "role": "irrigation_valve"
+  },
+  {
+   "re": "\\b(?:reductor|regulator)\\w*\\s+(?:de\\s+)?presiune\\b",
+   "role": "pressure_reducer"
+  },
+  {
+   "re": "^filtr\\w*|\\bhidrociclon\\w*",
+   "role": "irrigation_filter"
+  },
+  {
+   "re": "^(?:tub|tubul|tuburi|banda|benzi|furtun)\\w*\\s+(?:\\w+\\s+){0,2}picurare\\b",
+   "role": "drip_line",
+   "unless": "\\b(?:teu|teuri|cot|coturi|dop|dopuri|mufa|mufe|conector\\w*|start|minivan\\w*|robinet\\w*|cruce|niplu|reductie|reductii|gromet\\w*)\\b"
+  },
+  {
+   "re": "\\b(?:minivan\\w*|gromet\\w*)\\b|^(?:teu|teuri|cot|coturi|dop|dopuri|mufa|mufe|conector\\w*|start|minivan\\w*|robinet\\w*|cruce|niplu|reductie|reductii|gromet\\w*)\\b.*\\b(?:picurare|banda|tub)\\b",
+   "role": "drip_fitting"
+  },
+  {
+   "re": "\\b(?:picurator\\w*|microaspersor\\w*|dripper)\\b",
+   "role": "dripper",
+   "unless": "^(?:carlig|picior|suport|tija|perforator|dop)\\b"
+  },
+  {
+   "re": "\\baspersor\\w*\\b|\\baripa\\s+de\\s+ploaie\\b",
+   "role": "sprinkler",
+   "unless": "\\b(?:prelungitor|suport|piesa|cheie)\\b"
+  },
+  {
+   "re": "\\b(?:adaptor|racord|conector|cupla)\\w*\\s+(?:\\w+\\s+){0,2}robinet\\w*\\b",
+   "role": "tap_connector"
+  },
+  {
+   "re": "\\b(?:conector|cupla|cuplaj|racord|reparator|stut|mufa)\\w*\\s+(?:\\w+\\s+){0,3}furtun\\w*\\b|\\bcupla\\s+rapida\\b|\\bconector\\s+rapid\\b",
+   "role": "hose_connector"
+  },
+  {
+   "re": "^(?:pistol|lance)\\w*\\b",
+   "role": "spray_gun"
+  },
+  {
+   "re": "^(?:tambur|derulator|carucior|suport|cutie)\\w*\\s+(?:\\w+\\s+){0,2}furtun",
+   "role": "hose_reel"
+  },
+  {
+   "re": "^furtun\\w*\\b",
+   "role": "garden_hose",
+   "unless": "\\b(?:aspirator\\w*|dus|wc|gaz|baie|chiuveta|centrala)\\b"
+  },
+  {
+   "re": "^(?:teava|tevi|tub)\\b.*\\b(?:pe|pehd|pead|ldpe|hdpe|polietilena)\\b|^teava\\b.*\\birigat\\w*|\\blay\\s?flat\\b",
+   "role": "pe_pipe"
+  },
+  {
+   "re": "^(?:cot|teu|mufa|dop|reductie|racord|cruce|colier)\\w*\\b.*\\b(?:compresiune|pehd|polietilena|(?:16|20|25|32|40|50|63)\\s?mm)\\b",
+   "role": "pe_fitting"
+  },
+  {
+   "re": "^(?:cot|teu|mufa|dop|reductie|niplu|nipel|racord|cruce|olandez|prelungitor|adaptor)\\w*\\b.*(?:\\b[135]/[248]\\b|\\bfe\\b|\\bfi\\b|\\bfilet\\w*)",
+   "role": "threaded_fitting"
+  }
+ ],
+ "veto": [
+  {
+   "role": "garden_hose",
+   "re": "\\bpicurare\\b",
+   "to": "drip_line"
+  },
+  {
+   "role": "garden_hose",
+   "re": "^(?:conector|cupla|racord|reparator|stut|mufa)\\w*\\b",
+   "to": "hose_connector"
+  },
+  {
+   "role": "garden_hose",
+   "re": "^(?:tambur|derulator|carucior|suport|cutie)\\w*\\b",
+   "to": "hose_reel"
+  },
+  {
+   "role": "garden_hose",
+   "re": "^(?:pistol|lance)\\w*\\b",
+   "to": "spray_gun"
+  },
+  {
+   "role": "drip_line",
+   "re": "^(?:teu|teuri|cot|coturi|dop|dopuri|mufa|mufe|conector\\w*|start|minivan\\w*|robinet\\w*|cruce|niplu|reductie|reductii|gromet\\w*)\\b",
+   "to": "drip_fitting"
+  },
+  {
+   "role": "drip_line",
+   "re": "^(?:picurator\\w*|microaspersor\\w*)\\b",
+   "to": "dripper"
+  },
+  {
+   "role": "drip_line",
+   "re": "^filtr\\w*",
+   "to": "irrigation_filter"
+  },
+  {
+   "role": "sprinkler",
+   "re": "^(?:programator\\w*|timer)\\b",
+   "to": "irrigation_controller"
+  },
+  {
+   "role": "pe_pipe",
+   "re": "\\bpicurare\\b",
+   "to": "drip_line"
+  },
+  {
+   "role": "threaded_fitting",
+   "re": "\\bpicurare\\b",
+   "to": "drip_fitting"
+  },
+  {
+   "role": "garden_pump",
+   "re": "^furtun\\w*",
+   "to": "garden_hose"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "threaded_fitting",
+   "re": "\\b[135]/[248]\\b.*\\b[x×-]\\s*[135]/[248]\\b",
+   "what": "a reducer with two thread sizes: both ends must be read"
+  },
+  {
+   "role": "hose_connector",
+   "re": "\\b(?:robinet|filet)\\w*\\b",
+   "what": "a tap connector (thread) or a hose connector (hose size)? check the role"
+  }
+ ]
+}

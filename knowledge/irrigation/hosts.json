@@ -1,0 +1,92 @@
+{
+ "market": "irrigation",
+ "note": "Reference buyers of the irrigation market: the system a buyer owns, as the values he types (pipe or drip line outside diameter, thread size, gender and standard, hose size, valve voltage, water pressure, source flow, number of emitters, water depth and lift for a pump). Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts (no single installation): the sizes from the standards and the maker pages (16 mm dripline, 25 mm pipe, G 3/4 tap, 1/2\" and 3/4\" hoses, 24 V AC and 9 V valves), the numbers inside the ranges the maker pages give (Rain Bird XFDe up to 4,14 bar; Kärcher and Metabo pumps 8 m suction, 45 m head).",
+ "slots_of_the_market": [
+  "emitter_count",
+  "hose_in",
+  "lift_m",
+  "pipe_od_mm",
+  "source_lph",
+  "supply_bar",
+  "thread_gender",
+  "thread_in",
+  "thread_std",
+  "valve_v",
+  "water_depth_m"
+ ],
+ "hosts": {
+  "Picurare pe tub de 16 mm, robinet cu filet exterior 3/4\", apă de la rețea 4 bar, 1200 l/h, 100 de picurătoare": {
+   "pipe_od_mm": "16",
+   "thread_in": "3/4",
+   "thread_gender": "male",
+   "supply_bar": 4,
+   "source_lph": 1200,
+   "emitter_count": 100
+  },
+  "Furtun de 1/2\" la robinet cu filet exterior 3/4\", apă 3 bar": {
+   "hose_in": "1/2",
+   "thread_in": "3/4",
+   "thread_gender": "male",
+   "supply_bar": 3
+  },
+  "Furtun de 3/4\"": {
+   "hose_in": "3/4"
+  },
+  "Conductă PE de 25 mm, capăt cu filet interior 1\"": {
+   "pipe_od_mm": "25",
+   "thread_in": "1",
+   "thread_gender": "female"
+  },
+  "Programator cu baterie 9 V (electrovalve latching)": {
+   "valve_v": "9vdc"
+  },
+  "Programator la priză, electrovalve 24 V AC": {
+   "valve_v": "24vac"
+  },
+  "Fântână: apa la 10 m adâncime, ridicare 30 m": {
+   "water_depth_m": 10,
+   "lift_m": 30
+  },
+  "Fitinguri americane NPT de 3/4\"": {
+   "thread_std": "npt",
+   "thread_in": "3/4"
+  }
+ },
+ "host_sources": {
+  "Picurare pe tub de 16 mm, robinet cu filet exterior 3/4\", apă de la rețea 4 bar, 1200 l/h, 100 de picurătoare": [
+   "https://www.rainbird.com/sites/default/files/media/documents/2023-05/d42094a_xfde_dripline_tech_spec_020123_18_spcg.pdf",
+   "https://committee.iso.org/standard/33777.html",
+   "https://rainbird.com/sites/default/files/media/documents/2018-06/XFSeriesDesignGuide_3.pdf"
+  ],
+  "Furtun de 1/2\" la robinet cu filet exterior 3/4\", apă 3 bar": [
+   "https://www.gardena.com/ca-en/products/watering/hose-fittings/hose-connector-13-mm-12--15-mm-58/967314001.html",
+   "https://www.kaercher.com/int/home-garden/watering-systems/connectors-tap-adaptors/universal-hose-connector-26451910.html",
+   "https://committee.iso.org/standard/33777.html"
+  ],
+  "Furtun de 3/4\"": [
+   "https://www.gardena.com/int/products/watering/hose-fittings/hose-connector-19-mm-34-16-mm-58/900874101.html",
+   "https://www.kaercher.com/int/home-garden/watering-systems/connectors-tap-adaptors/universal-hose-connector-26451910.html"
+  ],
+  "Conductă PE de 25 mm, capăt cu filet interior 1\"": [
+   "https://www.gardena.com/int/products/watering/pipeline/connector-25-mm-x-34-female-thread/901016001.html",
+   "https://committee.iso.org/standard/72184.html",
+   "https://committee.iso.org/standard/33777.html"
+  ],
+  "Programator cu baterie 9 V (electrovalve latching)": [
+   "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+   "https://www.gardena.com/int/products/watering/sprinklersystem/control-unit-9-v-bluetooth/970481201.html"
+  ],
+  "Programator la priză, electrovalve 24 V AC": [
+   "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+   "https://www.gardena.com/uk/products/watering/sprinklersystem/24-v-irrigation-valve/900904101.html"
+  ],
+  "Fântână: apa la 10 m adâncime, ridicare 30 m": [
+   "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "https://www.metabo.com/com/en/tools/water-and-pump-technology/irrigation/garden-pumps/p-3300-g-garden-pump/600963000"
+  ],
+  "Fitinguri americane NPT de 3/4\"": [
+   "https://en.wikipedia.org/wiki/British_Standard_Pipe",
+   "https://committee.iso.org/standard/20819.html"
+  ]
+ }
+}

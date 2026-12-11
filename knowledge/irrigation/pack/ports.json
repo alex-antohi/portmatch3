@@ -1,0 +1,225 @@
+[
+ {
+  "key": "pipe_od_mm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "diametrul exterior al țevii sau tubului tău (16, 20, 25, 32 mm ...)",
+  "label_product_ro": "diametrul exterior al țevii (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.pe_pipe": "offer",
+   "irrigation.pe_fitting": "offer",
+   "irrigation.drip_line": "offer",
+   "irrigation.drip_fitting": "offer"
+  }
+ },
+ {
+  "key": "thread_in",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimea filetului de care legi (1/2\", 3/4\", 1\" ...)",
+  "label_product_ro": "mărimea filetului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.threaded_fitting": "offer",
+   "irrigation.pe_fitting": "offer",
+   "irrigation.drip_fitting": "offer",
+   "irrigation.tap_connector": "offer",
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_filter": "offer",
+   "irrigation.pressure_reducer": "offer",
+   "irrigation.garden_pump": "offer",
+   "irrigation.irrigation_controller": "offer",
+   "irrigation.sprinkler": "offer"
+  }
+ },
+ {
+  "key": "thread_gender",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "capătul tău are filet exterior (FE) sau interior (FI)",
+  "label_product_ro": "filet exterior sau interior",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.threaded_fitting": "offer",
+   "irrigation.pe_fitting": "offer",
+   "irrigation.drip_fitting": "offer",
+   "irrigation.tap_connector": "offer",
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_filter": "offer",
+   "irrigation.pressure_reducer": "offer",
+   "irrigation.garden_pump": "offer",
+   "irrigation.irrigation_controller": "offer",
+   "irrigation.sprinkler": "offer"
+  }
+ },
+ {
+  "key": "thread_std",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul filetului tău (BSP / G european sau NPT american)",
+  "label_product_ro": "tipul filetului (BSP sau NPT)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.threaded_fitting": "offer",
+   "irrigation.pe_fitting": "offer",
+   "irrigation.drip_fitting": "offer",
+   "irrigation.tap_connector": "offer",
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_filter": "offer",
+   "irrigation.pressure_reducer": "offer",
+   "irrigation.garden_pump": "offer",
+   "irrigation.irrigation_controller": "offer",
+   "irrigation.sprinkler": "offer"
+  }
+ },
+ {
+  "key": "hose_in",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimea furtunului tău (1/2\", 5/8\", 3/4\", 1\")",
+  "label_product_ro": "mărimea furtunului (diametrul interior)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.garden_hose": "offer",
+   "irrigation.hose_connector": "offer"
+  }
+ },
+ {
+  "key": "valve_v",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tensiunea electrovalvelor sau a programatorului tău (24 V AC sau 9 V)",
+  "label_product_ro": "tensiunea bobinei sau a programatorului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_controller": "offer"
+  }
+ },
+ {
+  "key": "max_bar",
+  "kind": "numeric",
+  "unit": "bar",
+  "label_ro": "presiunea maximă",
+  "label_product_ro": "presiunea maximă (bar)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "irrigation.drip_line": "offer",
+   "irrigation.dripper": "offer",
+   "irrigation.sprinkler": "offer",
+   "irrigation.garden_hose": "offer",
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_filter": "offer",
+   "irrigation.irrigation_controller": "offer",
+   "irrigation.pe_pipe": "offer",
+   "irrigation.pe_fitting": "offer"
+  }
+ },
+ {
+  "key": "work_bar",
+  "kind": "range",
+  "unit": "bar",
+  "label_ro": "presiunea de lucru",
+  "label_product_ro": "presiunea de lucru (bar)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "irrigation.drip_line": "offer",
+   "irrigation.dripper": "offer",
+   "irrigation.sprinkler": "offer",
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_controller": "offer"
+  }
+ },
+ {
+  "key": "flow_lph",
+  "kind": "numeric",
+  "unit": "l/h",
+  "label_ro": "debitul unui picurător sau aspersor",
+  "label_product_ro": "debitul (l/h)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "irrigation.dripper": "offer",
+   "irrigation.sprinkler": "offer",
+   "irrigation.drip_line": "offer"
+  }
+ },
+ {
+  "key": "suction_m",
+  "kind": "numeric",
+  "unit": "m",
+  "label_ro": "înălțimea de aspirație a pompei",
+  "label_product_ro": "înălțimea de aspirație (m)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "irrigation.garden_pump": "offer"
+  }
+ },
+ {
+  "key": "head_m",
+  "kind": "numeric",
+  "unit": "m",
+  "label_ro": "înălțimea maximă de refulare a pompei",
+  "label_product_ro": "înălțimea de refulare (m)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "irrigation.garden_pump": "offer"
+  }
+ },
+ {
+  "key": "supply_bar",
+  "kind": "numeric",
+  "unit": "bar",
+  "label_ro": "presiunea apei tale (bar, de la rețea sau pompă)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "source_lph",
+  "kind": "numeric",
+  "unit": "l/h",
+  "label_ro": "debitul sursei tale de apă (l/h)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "emitter_count",
+  "kind": "numeric",
+  "unit": "buc",
+  "label_ro": "câte picurătoare sau aspersoare pui pe aceeași sursă",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "water_depth_m",
+  "kind": "numeric",
+  "unit": "m",
+  "label_ro": "adâncimea apei din care pompezi (m, de la pompă la nivelul apei)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ },
+ {
+  "key": "lift_m",
+  "kind": "numeric",
+  "unit": "m",
+  "label_ro": "cât ridici apa (m, de la nivelul apei la cel mai înalt punct)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null
+ }
+]

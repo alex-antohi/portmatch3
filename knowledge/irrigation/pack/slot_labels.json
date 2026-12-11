@@ -1,0 +1,13 @@
+{
+ "pipe_od_mm": "diametrul exterior al țevii sau tubului tău (16, 20, 25, 32 mm ...)",
+ "thread_in": "mărimea filetului de care legi (1/2\", 3/4\", 1\" ...)",
+ "thread_gender": "capătul tău are filet exterior (FE) sau interior (FI)",
+ "thread_std": "tipul filetului tău (BSP / G european sau NPT american)",
+ "hose_in": "mărimea furtunului tău (1/2\", 5/8\", 3/4\", 1\")",
+ "valve_v": "tensiunea electrovalvelor sau a programatorului tău",
+ "supply_bar": "presiunea apei tale",
+ "source_lph": "debitul sursei tale de apă",
+ "emitter_count": "câte picurătoare sau aspersoare pui pe aceeași sursă",
+ "water_depth_m": "adâncimea apei din care pompezi",
+ "lift_m": "cât ridici apa, de la nivelul apei la cel mai înalt punct"
+}

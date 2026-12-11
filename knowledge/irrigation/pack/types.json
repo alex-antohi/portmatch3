@@ -1,0 +1,314 @@
+[
+ {
+  "id": "irrigation.garden_hose",
+  "name_ro": "Furtun de grădină",
+  "role": "component",
+  "aliases_ro": [
+   "furtun",
+   "furtun gradina",
+   "furtun de gradina"
+  ],
+  "ports": [
+   "hose_in",
+   "max_bar"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.hose_connector",
+  "name_ro": "Conector și cuplă pentru furtun",
+  "role": "component",
+  "aliases_ro": [
+   "conector furtun",
+   "cupla rapida",
+   "racord furtun",
+   "reparator furtun"
+  ],
+  "ports": [
+   "hose_in"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.tap_connector",
+  "name_ro": "Adaptor de robinet (racord robinet)",
+  "role": "component",
+  "aliases_ro": [
+   "adaptor robinet",
+   "racord robinet",
+   "conector robinet"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.spray_gun",
+  "name_ro": "Pistol și lance de stropit",
+  "role": "tool",
+  "aliases_ro": [
+   "pistol stropit",
+   "lance stropit",
+   "pistol udat"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.hose_reel",
+  "name_ro": "Tambur și suport pentru furtun",
+  "role": "tool",
+  "aliases_ro": [
+   "tambur furtun",
+   "carucior furtun",
+   "suport furtun"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.pe_pipe",
+  "name_ro": "Țeavă PE pentru irigații",
+  "role": "consumable",
+  "aliases_ro": [
+   "teava pe",
+   "teava polietilena",
+   "teava irigatii",
+   "layflat"
+  ],
+  "ports": [
+   "pipe_od_mm",
+   "max_bar"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.pe_fitting",
+  "name_ro": "Fiting pentru țeavă PE (compresiune)",
+  "role": "component",
+  "aliases_ro": [
+   "fitinguri pe",
+   "racord compresiune",
+   "cot compresiune",
+   "teu compresiune"
+  ],
+  "ports": [
+   "pipe_od_mm",
+   "thread_in",
+   "thread_gender",
+   "thread_std",
+   "max_bar"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.threaded_fitting",
+  "name_ro": "Fiting filetat (niplu, mufă, reducție, cot)",
+  "role": "component",
+  "aliases_ro": [
+   "niplu",
+   "mufa",
+   "reductie",
+   "cot filetat"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.drip_line",
+  "name_ro": "Tub și bandă de picurare",
+  "role": "consumable",
+  "aliases_ro": [
+   "tub picurare",
+   "banda picurare",
+   "furtun picurare"
+  ],
+  "ports": [
+   "pipe_od_mm",
+   "max_bar",
+   "work_bar",
+   "flow_lph"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.drip_fitting",
+  "name_ro": "Conector pentru tub de picurare (teu, cot, dop, minivană)",
+  "role": "component",
+  "aliases_ro": [
+   "teu picurare",
+   "minivana",
+   "conector tub picurare",
+   "start conector"
+  ],
+  "ports": [
+   "pipe_od_mm",
+   "thread_in",
+   "thread_gender",
+   "thread_std"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.dripper",
+  "name_ro": "Picurător și microaspersor",
+  "role": "component",
+  "aliases_ro": [
+   "picurator",
+   "picuratori",
+   "microaspersor"
+  ],
+  "ports": [
+   "max_bar",
+   "work_bar",
+   "flow_lph"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.sprinkler",
+  "name_ro": "Aspersor",
+  "role": "component",
+  "aliases_ro": [
+   "aspersor",
+   "aspersoare",
+   "aripa de ploaie"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std",
+   "max_bar",
+   "work_bar",
+   "flow_lph"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.irrigation_valve",
+  "name_ro": "Electrovalvă pentru irigații",
+  "role": "component",
+  "aliases_ro": [
+   "electrovana",
+   "electrovalva",
+   "solenoid"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std",
+   "valve_v",
+   "max_bar",
+   "work_bar"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.irrigation_controller",
+  "name_ro": "Programator (controler) de irigații",
+  "role": "host",
+  "aliases_ro": [
+   "programator irigatii",
+   "controler irigatii",
+   "timer robinet"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std",
+   "valve_v",
+   "max_bar",
+   "work_bar"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.irrigation_filter",
+  "name_ro": "Filtru pentru irigații",
+  "role": "component",
+  "aliases_ro": [
+   "filtru irigatii",
+   "filtru disc",
+   "filtru sita",
+   "hidrociclon"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std",
+   "max_bar"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.pressure_reducer",
+  "name_ro": "Reductor de presiune",
+  "role": "component",
+  "aliases_ro": [
+   "reductor presiune",
+   "regulator presiune"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.garden_pump",
+  "name_ro": "Pompă de apă pentru grădină",
+  "role": "host",
+  "aliases_ro": [
+   "pompa apa",
+   "pompa gradina",
+   "hidrofor",
+   "pompa submersibila",
+   "motopompa"
+  ],
+  "ports": [
+   "thread_in",
+   "thread_gender",
+   "thread_std",
+   "suction_m",
+   "head_m"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.irrigation_kit",
+  "name_ro": "Kit de irigare",
+  "role": "component",
+  "aliases_ro": [
+   "kit irigare",
+   "kit picurare"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

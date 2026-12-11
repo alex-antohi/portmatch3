@@ -1,0 +1,32 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.drip_line",
+  "detail": "drip tape vs drip tube fittings (v1 tubek, practice): no maker source read; the role and the diameter are checked, not the wall"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.hose_fittings",
+  "detail": "click systems (v1 sys, identity with a page quote): no maker source on which click systems join; left out"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.hose_fittings",
+  "detail": "adapter bridge (v1 bridge, adapter_bridge kind): a reducer «3/4 x 1/2» joins two sizes; no v3 kind, the reducer is unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.drip_line",
+  "detail": "roll length calculator (v1 roll, calc kind): no v3 kind"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.automatic",
+  "detail": "pump flow against the flow of the emitters (v1 gardening 418, physical with no source): not ported; the pump curve drops with the head"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "irrigation.drip_line",
+  "detail": "the buyer has one pipe slot; a system with a 32 mm main pipe and 16 mm drip lines checks one size at a time"
+ }
+]

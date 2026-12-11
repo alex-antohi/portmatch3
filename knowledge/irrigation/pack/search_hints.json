@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:gardena|rain\\s?bird|hunter|claber|hozelock|karcher)\\b",
+  "msg": "Aici alegi după ce ai, nu după marcă: completează în stânga diametrul țevii, filetul, mărimea furtunului sau tensiunea electrovalvelor."
+ }
+]

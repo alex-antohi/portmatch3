@@ -1,0 +1,32 @@
+{
+ "units": [
+  "mm",
+  "bar",
+  "l/h",
+  "m",
+  "v"
+ ],
+ "cues": [
+  "\\b(?:1/2|3/4|5/8|5/4|6/4)\\b|\\bfilet\\w*|\\b(?:fe|fi)\\b|\\bbsp\\b|\\bnpt\\b",
+  "\\bpicurare\\b|\\bpicurator\\w*|\\baspersor\\w*",
+  "\\bfurtun\\w*|\\bcupla\\b|\\bconector\\w*",
+  "\\belectrova\\w*|\\bsolenoid\\w*|\\blatching\\b|\\b24\\s?v\\b|\\b9\\s?v\\b",
+  "\\bpresiune\\w*|\\bdebit\\w*|\\baspiratie\\b|\\brefulare\\b",
+  "\\bpe\\b|\\bpehd\\b|\\bpolietilena\\b|\\bcompresiune\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-11 with the irrigation pack: the thread, hose, drip, valve, pressure and pipe words the build reads in a description"
+}

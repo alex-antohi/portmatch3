@@ -1,0 +1,28 @@
+{
+ "component": [
+  "irrigation.garden_hose",
+  "irrigation.hose_connector",
+  "irrigation.tap_connector",
+  "irrigation.pe_fitting",
+  "irrigation.threaded_fitting",
+  "irrigation.drip_fitting",
+  "irrigation.dripper",
+  "irrigation.sprinkler",
+  "irrigation.irrigation_valve",
+  "irrigation.irrigation_filter",
+  "irrigation.pressure_reducer",
+  "irrigation.irrigation_kit"
+ ],
+ "tool": [
+  "irrigation.spray_gun",
+  "irrigation.hose_reel"
+ ],
+ "consumable": [
+  "irrigation.pe_pipe",
+  "irrigation.drip_line"
+ ],
+ "host": [
+  "irrigation.irrigation_controller",
+  "irrigation.garden_pump"
+ ]
+}

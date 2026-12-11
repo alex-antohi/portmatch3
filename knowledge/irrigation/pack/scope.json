@@ -1,0 +1,22 @@
+{
+ "in_scope": [
+  "drip_fitting",
+  "drip_line",
+  "dripper",
+  "garden_hose",
+  "garden_pump",
+  "hose_connector",
+  "hose_reel",
+  "irrigation_controller",
+  "irrigation_filter",
+  "irrigation_kit",
+  "irrigation_valve",
+  "pe_fitting",
+  "pe_pipe",
+  "pressure_reducer",
+  "spray_gun",
+  "sprinkler",
+  "tap_connector",
+  "threaded_fitting"
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "pipe_od_mm": {
+  "type": "enum",
+  "keys": [
+   "diametru",
+   "diametru exterior",
+   "diametru teava",
+   "diametru tub",
+   "dimensiune",
+   "racord teava",
+   "compatibil"
+  ],
+  "roles": [
+   "pe_pipe",
+   "pe_fitting",
+   "drip_line",
+   "drip_fitting"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "16": [
+    "(?<![\\d.,/x×])16\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?16\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])16\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|16\\b)"
+   ],
+   "20": [
+    "(?<![\\d.,/x×])20\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?20\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])20\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|20\\b)"
+   ],
+   "25": [
+    "(?<![\\d.,/x×])25\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?25\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])25\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|25\\b)"
+   ],
+   "32": [
+    "(?<![\\d.,/x×])32\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?32\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])32\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|32\\b)"
+   ],
+   "40": [
+    "(?<![\\d.,/x×])40\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?40\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])40\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|40\\b)"
+   ],
+   "50": [
+    "(?<![\\d.,/x×])50\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?50\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])50\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|50\\b)"
+   ],
+   "63": [
+    "(?<![\\d.,/x×])63\\s?mm\\b",
+    "(?:ø|⌀|\\bd)\\s?63\\b(?![.,]\\d)",
+    "(?<![\\d.,/x×])63\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|63\\b)"
+   ]
+  }
+ },
+ "thread_in": {
+  "type": "enum",
+  "keys": [
+   "filet",
+   "tip filet",
+   "dimensiune filet",
+   "diametru filet",
+   "racord",
+   "racordare",
+   "conexiune",
+   "conectare",
+   "diametru racord",
+   "intrare",
+   "iesire",
+   "thread"
+  ],
+  "roles": [
+   "threaded_fitting",
+   "pe_fitting",
+   "drip_fitting",
+   "tap_connector",
+   "irrigation_valve",
+   "irrigation_filter",
+   "pressure_reducer",
+   "garden_pump",
+   "irrigation_controller",
+   "sprinkler"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "1/2": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)(?:g\\s?|rp?\\s?)?1/2(?![\\d/])"
+   ],
+   "3/4": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)(?:g\\s?|rp?\\s?)?3/4(?![\\d/])"
+   ],
+   "1": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)",
+    "(?<![a-z0-9])g\\s?1(?![\\d/.,])"
+   ],
+   "1 1/4": [
+    "(?<![\\d/.,])1\\s?[-.\\s]\\s?1/4(?![\\d/])",
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)5/4(?![\\d/])"
+   ],
+   "1 1/2": [
+    "(?<![\\d/.,])1\\s?[-.\\s]\\s?1/2(?![\\d/])",
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)6/4(?![\\d/])"
+   ],
+   "2": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)2(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)"
+   ]
+  }
+ },
+ "thread_gender": {
+  "type": "enum",
+  "keys": [
+   "filet",
+   "tip filet",
+   "tip racord",
+   "racord",
+   "filetare",
+   "gen filet"
+  ],
+  "roles": [
+   "threaded_fitting",
+   "pe_fitting",
+   "drip_fitting",
+   "tap_connector",
+   "irrigation_valve",
+   "irrigation_filter",
+   "pressure_reducer",
+   "garden_pump",
+   "irrigation_controller",
+   "sprinkler"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "male": [
+    "\\bfilet(?:at)?\\s+(?:\\w+\\s+)?exterior\\b",
+    "\\bexterior\\s+filetat\\b",
+    "(?:^|[\\s\\-/(])fe(?=$|[\\s\\-/),.])",
+    "\\btata\\b",
+    "\\bmale\\b"
+   ],
+   "female": [
+    "\\bfilet(?:at)?\\s+(?:\\w+\\s+)?interior\\b",
+    "\\binterior\\s+filetat\\b",
+    "(?:^|[\\s\\-/(])fi(?=$|[\\s\\-/),.])",
+    "\\bmama\\b",
+    "\\bfemale\\b"
+   ]
+  }
+ },
+ "thread_std": {
+  "type": "enum",
+  "keys": [
+   "standard filet",
+   "tip filet",
+   "filet"
+  ],
+  "roles": [
+   "threaded_fitting",
+   "pe_fitting",
+   "drip_fitting",
+   "tap_connector",
+   "irrigation_valve",
+   "irrigation_filter",
+   "pressure_reducer",
+   "garden_pump",
+   "irrigation_controller",
+   "sprinkler"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "bsp": [
+    "\\bbsp[pt]?\\b",
+    "\\biso\\s?228\\b",
+    "(?<![a-z0-9])g\\s?(?:1/2|3/4|1(?![\\d/.,]))"
+   ],
+   "npt": [
+    "\\bnpt\\b",
+    "\\bnpsm?\\b",
+    "\\b[fm]pt\\b"
+   ]
+  }
+ },
+ "hose_in": {
+  "type": "enum",
+  "multi": true,
+  "keys": [
+   "diametru interior",
+   "diametru furtun",
+   "dimensiune furtun",
+   "diametru nominal",
+   "compatibil",
+   "potrivit pentru"
+  ],
+  "roles": [
+   "garden_hose",
+   "hose_connector"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "1/2": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1/2(?![\\d/])",
+    "(?<![\\d.,])(?:12[.,]5|13)\\s?mm\\b"
+   ],
+   "5/8": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)5/8(?![\\d/])",
+    "(?<![\\d.,])1[56]\\s?mm\\b"
+   ],
+   "3/4": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)3/4(?![\\d/])",
+    "(?<![\\d.,])19\\s?mm\\b"
+   ],
+   "1": [
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)",
+    "(?<![\\d.,])25\\s?mm\\b"
+   ]
+  }
+ },
+ "valve_v": {
+  "type": "enum",
+  "keys": [
+   "tensiune",
+   "tensiune bobina",
+   "alimentare",
+   "tensiune de alimentare",
+   "tensiune alimentare",
+   "voltaj",
+   "bobina",
+   "solenoid",
+   "tensiune iesire"
+  ],
+  "roles": [
+   "irrigation_valve",
+   "irrigation_controller"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "24vac": [
+    "(?<![\\d.,])24\\s?v(?:\\s?(?:ac|c\\.?a\\.?|~))?\\b(?!\\s?(?:dc|cc|c\\.c|d\\.c))",
+    "(?<![\\d.,])24\\s?vac\\b"
+   ],
+   "24vdc": [
+    "(?<![\\d.,])24\\s?v\\s?(?:dc|cc|c\\.c\\.?|d\\.c\\.?)",
+    "(?<![\\d.,])24\\s?vdc\\b"
+   ],
+   "9vdc": [
+    "(?<![\\d.,])9\\s?v\\b",
+    "\\blatching\\b",
+    "\\bbistabil\\w*"
+   ],
+   "12vdc": [
+    "(?<![\\d.,])12\\s?v(?:\\s?(?:dc|cc))?\\b"
+   ]
+  }
+ },
+ "max_bar": {
+  "type": "number",
+  "keys": [
+   "presiune maxima",
+   "presiune max",
+   "presiune maxima de lucru",
+   "presiune de lucru maxima",
+   "pmax",
+   "presiune nominala",
+   "pn"
+  ],
+  "not_keys": [
+   "spargere",
+   "rupere",
+   "explozie",
+   "minima"
+  ],
+  "roles": [
+   "drip_line",
+   "dripper",
+   "sprinkler",
+   "garden_hose",
+   "irrigation_valve",
+   "irrigation_filter",
+   "irrigation_controller",
+   "pe_pipe",
+   "pe_fitting"
+  ],
+  "to": "bar",
+  "no_bare_number": true,
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "(?:presiune\\w*\\s+(?:\\w+\\s+){0,2}(?:maxim\\w*|max\\.?|nominal\\w*)|max\\.?\\s+presiune|pmax)\\s*[:=]?\\s*(?:de\\s+)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:bar|atm)\\b",
+   "^\\s*(?:max\\.?\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar\\s*$",
+   "\\bpn\\s?(\\d{1,2})\\b"
+  ]
+ },
+ "work_bar": {
+  "type": "range",
+  "keys": [
+   "presiune de lucru",
+   "presiune de functionare",
+   "presiune functionare",
+   "presiune recomandata",
+   "domeniu presiune",
+   "presiune"
+  ],
+  "not_keys": [
+   "maxim",
+   "max",
+   "spargere",
+   "rupere"
+  ],
+  "roles": [
+   "drip_line",
+   "dripper",
+   "sprinkler",
+   "irrigation_valve",
+   "irrigation_controller"
+  ],
+  "to": "bar",
+  "re": [
+   "^\\s*(\\d(?:[.,]\\d{1,2})?)\\s*(?:bar\\s*)?[-–]\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar\\s*$",
+   "presiune\\w*\\s+(?:de\\s+)?(?:lucru|functionare|recomandat\\w*)[^|\\d]{0,20}?(\\d(?:[.,]\\d{1,2})?)\\s*(?:bar\\s*)?[-–]\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar\\b"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  }
+ },
+ "flow_lph": {
+  "type": "number",
+  "keys": [
+   "debit",
+   "debit picurator",
+   "debit nominal",
+   "debit apa"
+  ],
+  "roles": [
+   "dripper",
+   "sprinkler",
+   "drip_line"
+  ],
+  "to": "l/h",
+  "no_bare_number": true,
+  "unit_in": {
+   "l/m": 60.0
+  },
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "(?<![\\d.,])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:l/h|l/ora|litri/ora|lph|l\\s/\\sh)\\b",
+   "(?<![\\d.,])(\\d{1,3}(?:[.,]\\d{1,2})?)\\s?(?=l/min|litri/min)"
+  ]
+ },
+ "suction_m": {
+  "type": "number",
+  "keys": [
+   "inaltime de aspiratie",
+   "inaltime aspiratie",
+   "adancime de aspiratie",
+   "adancime aspiratie",
+   "aspiratie maxima",
+   "aspiratie max",
+   "inaltime maxima de aspiratie",
+   "adancime maxima de aspiratie",
+   "inaltime max. aspiratie"
+  ],
+  "roles": [
+   "garden_pump"
+  ],
+  "to": "m",
+  "no_bare_number": true,
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "aspirat\\w*[^|\\d]{0,30}?(\\d{1,2}(?:[.,]\\d)?)\\s*m\\b",
+   "^\\s*(?:max\\.?\\s*)?(\\d{1,2}(?:[.,]\\d)?)\\s*m\\s*$"
+  ]
+ },
+ "head_m": {
+  "type": "number",
+  "keys": [
+   "inaltime de refulare",
+   "inaltime refulare",
+   "inaltime maxima de pompare",
+   "inaltime de pompare",
+   "inaltime maxima de refulare",
+   "hmax",
+   "h max",
+   "refulare maxima",
+   "inaltime de ridicare",
+   "inaltime max. refulare"
+  ],
+  "not_keys": [
+   "aspiratie"
+  ],
+  "roles": [
+   "garden_pump"
+  ],
+  "to": "m",
+  "no_bare_number": true,
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "(?:refulare|pompare|ridicare|hmax|h\\s?max)[^|\\d]{0,30}?(\\d{1,3}(?:[.,]\\d)?)\\s*m\\b",
+   "^\\s*(?:max\\.?\\s*)?(\\d{1,3}(?:[.,]\\d)?)\\s*m\\s*$"
+  ]
+ }
+}

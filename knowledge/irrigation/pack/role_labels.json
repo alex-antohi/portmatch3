@@ -1,0 +1,20 @@
+{
+ "garden_hose": "Furtun de grădină",
+ "hose_connector": "Conector și cuplă pentru furtun",
+ "tap_connector": "Adaptor de robinet (racord robinet)",
+ "spray_gun": "Pistol și lance de stropit",
+ "hose_reel": "Tambur și suport pentru furtun",
+ "pe_pipe": "Țeavă PE pentru irigații",
+ "pe_fitting": "Fiting pentru țeavă PE (compresiune)",
+ "threaded_fitting": "Fiting filetat (niplu, mufă, reducție, cot)",
+ "drip_line": "Tub și bandă de picurare",
+ "drip_fitting": "Conector pentru tub de picurare (teu, cot, dop, minivană)",
+ "dripper": "Picurător și microaspersor",
+ "sprinkler": "Aspersor",
+ "irrigation_valve": "Electrovalvă pentru irigații",
+ "irrigation_controller": "Programator (controler) de irigații",
+ "irrigation_filter": "Filtru pentru irigații",
+ "pressure_reducer": "Reductor de presiune",
+ "garden_pump": "Pompă de apă pentru grădină",
+ "irrigation_kit": "Kit de irigare"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "rule": "hose_size",
+  "text": "«5/8\"» is 15 mm with one connector (Gardena 13-15 mm) and 16 mm with another (Gardena 19 mm / 16 mm)",
+  "why": "the rule treats 5/8\" as one class: a 16 mm hose on a connector for 13-15 mm would fit. Split 5/8\" into 15 and 16 mm when shops write the mm; decide with Alex"
+ },
+ {
+  "rule": "coil_voltage",
+  "text": "«24 V» with no AC or DC read as 24 V AC",
+  "why": "the standard irrigation solenoid is 24 VAC (Rain Bird); some cheap valves are 24 V DC. A false fit is possible only for a 24 V DC valve written as «24V»"
+ },
+ {
+  "rule": "pipe_diameter",
+  "text": "drip line 16 mm vs fittings «17 mm», drip tape 16 / 17 mm, Gardena Micro-Drip «13 mm»",
+  "why": "makers name the same class 16 or 17 mm (Rain Bird 17 mm insert fittings for the 16 mm OD line); 17 and 13 stay unknown. A table of classes per maker could fit them"
+ },
+ {
+  "rule": "thread_gender",
+  "text": "a two-ended piece with one gender written (a «mufă» is female at both ends, a «niplu» male)",
+  "why": "the gender is read only from the words FE / FI / exterior / interior; the noun alone is not read (never invent a value)"
+ },
+ {
+  "rule": "pressure_max, pressure_range",
+  "text": "block or warn above the maximum pressure of a drip line?",
+  "why": "warn now (list basis, out_lvl warn): a pressure reducer before the line solves it; a block would hide a product the buyer can still use"
+ },
+ {
+  "rule": "sys (v1)",
+  "text": "quick-click systems (Gardena original vs «compatibil Gardena» vs other click systems)",
+  "why": "v1 blocked only with a page quote; no maker page says which click systems join. Left out until a maker source is read"
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "pipe_od_mm": "diametrul exterior al țevii (mm)",
+ "thread_in": "mărimea filetului",
+ "thread_gender": "filet exterior sau interior",
+ "thread_std": "tipul filetului (BSP sau NPT)",
+ "hose_in": "mărimea furtunului",
+ "valve_v": "tensiunea bobinei sau a programatorului",
+ "max_bar": "presiunea maximă (bar)",
+ "work_bar": "presiunea de lucru (bar)",
+ "flow_lph": "debitul (l/h)",
+ "suction_m": "înălțimea de aspirație (m)",
+ "head_m": "înălțimea de refulare (m)",
+ "supply_bar": "presiunea apei (bar)",
+ "source_lph": "debitul sursei (l/h)",
+ "emitter_count": "numărul de picurătoare sau aspersoare",
+ "water_depth_m": "adâncimea apei (m)",
+ "lift_m": "înălțimea de ridicare a apei (m)"
+}

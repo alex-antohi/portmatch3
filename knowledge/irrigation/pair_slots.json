@@ -1,0 +1,6 @@
+{
+ "format": 1,
+ "market": "irrigation",
+ "note": "Market knowledge for pair judging (docs/CRAWL_PLAN.md section C). No row yet: a future row could let a drip line B give its outside diameter to a fitting A sold with it, with its basis.",
+ "rows": []
+}

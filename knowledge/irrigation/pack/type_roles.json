@@ -1,0 +1,20 @@
+{
+ "garden_hose": "garden_hose",
+ "hose_connector": "hose_connector",
+ "tap_connector": "tap_connector",
+ "spray_gun": "spray_gun",
+ "hose_reel": "hose_reel",
+ "pe_pipe": "pe_pipe",
+ "pe_fitting": "pe_fitting",
+ "threaded_fitting": "threaded_fitting",
+ "drip_line": "drip_line",
+ "drip_fitting": "drip_fitting",
+ "dripper": "dripper",
+ "sprinkler": "sprinkler",
+ "irrigation_valve": "irrigation_valve",
+ "irrigation_controller": "irrigation_controller",
+ "irrigation_filter": "irrigation_filter",
+ "pressure_reducer": "pressure_reducer",
+ "garden_pump": "garden_pump",
+ "irrigation_kit": "irrigation_kit"
+}

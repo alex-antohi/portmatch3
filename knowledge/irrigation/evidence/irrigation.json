@@ -1,0 +1,282 @@
+{
+ "format": 1,
+ "market": "irrigation",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/irrigation/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page (PDF sheets as text). Quotes are short and verbatim; the note gives context. A block rule on a standard or physical basis cites two independent domains, one of them a standard body (ISO, through committee.iso.org: www.iso.org answered HTTP 403 to automated reading) or a maker sheet (Gardena, Rain Bird, Kärcher, Metabo). The Hunter Industries site refused automated reading (HTTP 403) and is not cited. No shop page is cited.",
+ "quotes": [
+  {
+   "id": "iso228_scope",
+   "url": "https://committee.iso.org/standard/33777.html",
+   "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
+   "rules": [
+    "thread_size",
+    "thread_standard"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 228-1:2000 «Pipe threads where pressure-tight joints are not made on the threads», abstract: the G thread is designated by a size number (1/2, 3/4, 1 ...); two sizes do not screw together."
+  },
+  {
+   "id": "iso228_parallel",
+   "url": "https://committee.iso.org/standard/33777.html",
+   "quote": "Both internal and external threads are parallel threads",
+   "rules": [
+    "thread_gender"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 228-1 abstract: a joint is an internal (female) thread on an external (male) one; the standard defines both."
+  },
+  {
+   "id": "iso7_designation",
+   "url": "https://committee.iso.org/standard/20819.html",
+   "quote": "Specified the designation and lays down the dimensions and tolerances of pipe threads.",
+   "rules": [
+    "thread_size",
+    "thread_standard"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 7-1:1994 «Pipe threads where pressure-tight joints are made on the threads», abstract: R / Rp / Rc threads, sizes 1/16 to 6 inch; the same size numbers and the same 55° form as ISO 228."
+  },
+  {
+   "id": "iso4427_pe",
+   "url": "https://committee.iso.org/standard/72184.html",
+   "quote": "specifies the pipes made from polyethylene (PE)",
+   "rules": [
+    "pipe_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "ISO 4427-2:2019 (PE pipes for water supply; EN 12201-2 is its European twin), abstract: the pipes are specified by their outside diameter d_n (16, 20, 25, 32 ... mm). A compression or insert fitting is made for one outside diameter."
+  },
+  {
+   "id": "wiki_bsp_mating",
+   "url": "https://en.wikipedia.org/wiki/British_Standard_Pipe",
+   "quote": "mating an external (male) thread with an internal (female) thread",
+   "rules": [
+    "thread_gender"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «British Standard Pipe», lead: a pipe joint is a male thread in a female thread; two male (or two female) ends do not join."
+  },
+  {
+   "id": "wiki_bsp_55",
+   "url": "https://en.wikipedia.org/wiki/British_Standard_Pipe",
+   "quote": "the angle between the flanks is 55°",
+   "rules": [
+    "thread_standard"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «British Standard Pipe», thread form (Whitworth, 55°). The American NPT thread has a 60° flank angle and other pitches."
+  },
+  {
+   "id": "wiki_bsp_npt",
+   "url": "https://en.wikipedia.org/wiki/British_Standard_Pipe",
+   "quote": "except in North America, where NPT and related threads are used",
+   "rules": [
+    "thread_standard"
+   ],
+   "read": "2026-12-11",
+   "note": "Wikipedia «British Standard Pipe»: BSP is the standard outside North America; NPT is another thread family (a BSP and an NPT part of the same size do not seal)."
+  },
+  {
+   "id": "gardena_pipe25",
+   "url": "https://www.gardena.com/int/products/watering/pipeline/connector-25-mm-x-34-female-thread/901016001.html",
+   "quote": "GARDENA Connector 25 mm x 3/4\" female thread",
+   "rules": [
+    "pipe_diameter",
+    "thread_size",
+    "thread_gender"
+   ],
+   "read": "2026-12-11",
+   "note": "Gardena (maker) Sprinklersystem connector: one end for the 25 mm pipe, the other a 3/4\" female thread («Thread 3/4\" female thread»). The pipe size, the thread size and the gender are each named."
+  },
+  {
+   "id": "kaercher_g1",
+   "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "quote": "Connection thread G1",
+   "rules": [
+    "thread_size"
+   ],
+   "read": "2026-12-11",
+   "note": "Kärcher (maker) garden pump BP 6.000, technical data: the pump connection is the ISO 228 thread G 1 (1 inch)."
+  },
+  {
+   "id": "kaercher_suction",
+   "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "quote": "draws water from a depth of 8 metres",
+   "rules": [
+    "pump_suction"
+   ],
+   "read": "2026-12-11",
+   "note": "Kärcher BP 6.000 Garden: «Suction height (m) 8». A surface pump lifts water only up to the suction height its maker states."
+  },
+  {
+   "id": "kaercher_head",
+   "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "quote": "Delivery head (m) max. 45",
+   "rules": [
+    "pump_head"
+   ],
+   "read": "2026-12-11",
+   "note": "Kärcher BP 6.000 Garden, technical data: the maximum delivery head (at zero flow). A higher lift is beyond the pump."
+  },
+  {
+   "id": "metabo_suction",
+   "url": "https://www.metabo.com/com/en/tools/water-and-pump-technology/irrigation/garden-pumps/p-3300-g-garden-pump/600963000",
+   "quote": "Maximum suction height 8 m / 26 ft",
+   "rules": [
+    "pump_suction"
+   ],
+   "read": "2026-12-11",
+   "note": "Metabo (maker) garden pump P 3300 G, technical data. Second, independent maker for the suction limit."
+  },
+  {
+   "id": "metabo_head",
+   "url": "https://www.metabo.com/com/en/tools/water-and-pump-technology/irrigation/garden-pumps/p-3300-g-garden-pump/600963000",
+   "quote": "Maximum delivery height 45 m / 148 ft",
+   "rules": [
+    "pump_head"
+   ],
+   "read": "2026-12-11",
+   "note": "Metabo P 3300 G, technical data: the maximum delivery height."
+  },
+  {
+   "id": "rainbird_xfd_od",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2023-05/d42094a_xfde_dripline_tech_spec_020123_18_spcg.pdf",
+   "quote": "OD: 0.634\" (16 mm)",
+   "rules": [
+    "pipe_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird (maker) XFDe dripline tech spec: a dripline is named by its outside diameter, 16 mm."
+  },
+  {
+   "id": "rainbird_17mm",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2023-05/d42094a_xfde_dripline_tech_spec_020123_18_spcg.pdf",
+   "quote": "other 17 mm barbed insert fittings",
+   "rules": [
+    "pipe_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird XFDe: the 16 mm OD dripline takes «17 mm» insert fittings. Makers name the same class 16 or 17 mm: 17 mm stays outside the enum (unknown, never a block against 16)."
+  },
+  {
+   "id": "gardena_hose13",
+   "url": "https://www.gardena.com/ca-en/products/watering/hose-fittings/hose-connector-13-mm-12--15-mm-58/967314001.html",
+   "quote": "Hose Connector 13 mm (1/2\") – 15 mm (5/8\")",
+   "rules": [
+    "hose_size"
+   ],
+   "read": "2026-12-11",
+   "note": "Gardena (maker) hose connector: one connector is made for the hose classes 13 mm (1/2\") and 15 mm (5/8\"); a 19 mm (3/4\") hose needs another one."
+  },
+  {
+   "id": "gardena_hose19",
+   "url": "https://www.gardena.com/int/products/watering/hose-fittings/hose-connector-19-mm-34-16-mm-58/900874101.html",
+   "quote": "Hose Connector 19 mm (3/4\") / 16 mm (5/8\")",
+   "rules": [
+    "hose_size"
+   ],
+   "read": "2026-12-11",
+   "note": "Gardena hose connector for 19 mm (3/4\") and 16 mm (5/8\") hoses. «5/8\"» is 15 mm with one connector and 16 mm with the other: see open_questions."
+  },
+  {
+   "id": "kaercher_hose3",
+   "url": "https://www.kaercher.com/int/home-garden/watering-systems/connectors-tap-adaptors/universal-hose-connector-26451910.html",
+   "quote": "compatible with the three most common hose diameters",
+   "rules": [
+    "hose_size"
+   ],
+   "read": "2026-12-11",
+   "note": "Kärcher (maker) universal hose connector «Universal (1/2″, 5/8″, 3/4″)»: the hose classes are 1/2\", 5/8\" and 3/4\"; a connector names the classes it takes. Second, independent maker domain."
+  },
+  {
+   "id": "rainbird_dc_latching",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+   "quote": "A DC latching solenoid used in conjunction with battery operated controllers.",
+   "rules": [
+    "coil_voltage"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird (maker) «Irrigation Valve Solenoids» tech spec: the battery controllers drive a 9.0 VDC latching solenoid."
+  },
+  {
+   "id": "rainbird_24vac",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+   "quote": "Solenoid power requirement: 24 VAC",
+   "rules": [
+    "coil_voltage"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird, same sheet: the standard AC solenoid of the valves runs on 24 VAC from a mains controller. A 24 VAC solenoid and a 9 V latching solenoid are not driven by the same controller."
+  },
+  {
+   "id": "gardena_valve24",
+   "url": "https://www.gardena.com/uk/products/watering/sprinklersystem/24-v-irrigation-valve/900904101.html",
+   "quote": "Irrigation Valve 24 V for operating Irrigation Control Systems",
+   "rules": [
+    "coil_voltage"
+   ],
+   "read": "2026-12-11",
+   "note": "Gardena (maker) sells the 24 V valve for its mains irrigation control systems."
+  },
+  {
+   "id": "gardena_control9",
+   "url": "https://www.gardena.com/int/products/watering/sprinklersystem/control-unit-9-v-bluetooth/970481201.html",
+   "quote": "is used to control the GARDENA Irrigation Valve 9 V",
+   "rules": [
+    "coil_voltage"
+   ],
+   "read": "2026-12-11",
+   "note": "Gardena: the battery control unit is for the 9 V valve («For retrofitting GARDENA 9 V Irrigation Valves»). Second, independent maker domain for the voltage split."
+  },
+  {
+   "id": "rainbird_xfde_max",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2023-05/d42094a_xfde_dripline_tech_spec_020123_18_spcg.pdf",
+   "quote": "Maximum Pressure: 60 psi (4,14 bar)",
+   "rules": [
+    "pressure_max"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird XFDe tech spec: a dripline has a maximum pressure; above it a pressure regulator is needed."
+  },
+  {
+   "id": "rainbird_zone_kit",
+   "url": "https://rainbird.com/sites/default/files/media/documents/2018-06/XFSeriesDesignGuide_3.pdf",
+   "quote": "a control zone (valve, filter, and pressure regulator)",
+   "rules": [
+    "pressure_max",
+    "pressure_range"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird XF Series Design Guide: a drip zone is fed through a pressure regulator. The pressure rules only warn: a reducer solves the gap."
+  },
+  {
+   "id": "rainbird_xfd_range",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2020-08/xfdtechspec-d39717c-r2a.pdf",
+   "quote": "Pressure: 8.5 to 60 psi (0,58 to 4,14 bar)",
+   "rules": [
+    "pressure_range"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird XFD dripline tech spec, operating range: an emitter works as stated only inside the range the maker gives."
+  },
+  {
+   "id": "rainbird_total_flow",
+   "url": "https://rainbird.com/sites/default/files/media/documents/2018-06/XFSeriesDesignGuide_3.pdf",
+   "quote": "you will need to identify total zone flow",
+   "rules": [
+    "emitter_flow"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird XF Series Design Guide: the flow of all emitters of a zone is added and compared with the available flow (practice: a warning)."
+  },
+  {
+   "id": "rainbird_xfd_flow",
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2020-08/xfdtechspec-d39717c-r2a.pdf",
+   "quote": "Flow rates: 0.6 and 0.9 gph (2,3 l/hr and 3,5 l/hr)",
+   "rules": [
+    "emitter_flow"
+   ],
+   "read": "2026-12-11",
+   "note": "Rain Bird XFD: the flow of one emitter is stated in l/h."
+  }
+ ]
+}

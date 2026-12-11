@@ -1,0 +1,40 @@
+[
+ [
+  "Furtun și conectori",
+  [
+   "garden_hose",
+   "hose_connector",
+   "tap_connector",
+   "spray_gun",
+   "hose_reel"
+  ]
+ ],
+ [
+  "Țeavă, picurare și fitinguri",
+  [
+   "pe_pipe",
+   "pe_fitting",
+   "threaded_fitting",
+   "drip_line",
+   "drip_fitting",
+   "dripper"
+  ]
+ ],
+ [
+  "Aspersoare și irigare automată",
+  [
+   "sprinkler",
+   "irrigation_valve",
+   "irrigation_controller",
+   "irrigation_filter",
+   "pressure_reducer",
+   "irrigation_kit"
+  ]
+ ],
+ [
+  "Pompe",
+  [
+   "garden_pump"
+  ]
+ ]
+]
