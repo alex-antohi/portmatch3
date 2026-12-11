@@ -52,7 +52,8 @@
    "basis": "standard",
    "roles": [
     "filament",
-    "hotend"
+    "hotend",
+    "print_nozzle"
    ],
    "host": "h.filament_dia_mm",
    "prod": "sp.filament_dia_mm",
@@ -226,7 +227,8 @@
     "fits": "Se potrivește: duza este din familia {prod_lab}, ca a imprimantei tale.",
     "block": "Atenție: duza este din familia {prod_lab}, iar imprimanta ta folosește {host_lab}; familiile au prindere sau lungime diferite (uneori un adaptor face puntea).",
     "missing_prod": "Nu știm: pagina nu scrie familia duzei (V6, MK8, Nextruder, Revo ...); verifică pe pagina produsului.",
-    "out_of_enum": "Nu știm: pagina scrie o familie de duză pe care nu o știm compara."
+    "out_of_enum": "Nu știm: pagina scrie o familie de duză pe care nu o știm compara.",
+    "missing_host": "Nu știm: spune ce familie de duză folosește imprimanta ta (V6, MK8, Volcano, Nextruder, Revo ...)."
    },
    "evidence_id": "prusa_v6_fit",
    "evidence_ids": [
@@ -275,7 +277,7 @@
    "id": "bed_temperature",
    "slot": "bed_temp",
    "kind": "range_fit",
-   "basis": "list",
+   "basis": "practice",
    "roles": [
     "filament"
    ],
@@ -291,10 +293,10 @@
    },
    "unit": "°C",
    "quote": "sp.bed_temp_c.q",
-   "note": "v1 rule req_bed (host_requirement, basis list)",
+   "note": "review round 1 (2026-12-11): one maker domain only (Prusa); a second independent source was not read (UltiMaker pages give no bed temperature, Polymaker refused with HTTP 429): practice, it warns",
    "msgs": {
     "ok": "Se potrivește: patul tău ajunge la {x} °C, cel puțin cât cere pagina («{q}»).",
-    "below": "Nu se potrivește: pagina scrie «{q}», iar patul tău ajunge doar la {x} °C.",
+    "below": "Atenție: pagina scrie «{q}», iar patul tău ajunge doar la {x} °C; piesa se poate desprinde sau deforma.",
     "missing_host": "Nu știm: pagina scrie temperatura patului («{sp.bed_temp_c.q}»); spune temperatura maximă a patului tău."
    },
    "evidence_id": "prusa_abs_bed",
@@ -308,7 +310,7 @@
    "id": "min_nozzle_diameter",
    "slot": "nozzle_size",
    "kind": "range_fit",
-   "basis": "list",
+   "basis": "practice",
    "roles": [
     "filament"
    ],
@@ -324,10 +326,10 @@
    },
    "unit": "mm",
    "quote": "sp.min_nozzle_mm.q",
-   "note": "v1 rule nozd (table, basis list, the v1 page minimum): the smallest nozzle the page states",
+   "note": "review round 1 (2026-12-11): one maker domain only (Prusa); a second independent source was not read: practice, it warns",
    "msgs": {
     "ok": "Se potrivește: duza ta de {x} mm respectă minimul scris pe pagină («{q}»).",
-    "below": "Nu se potrivește: pagina scrie «{q}», iar duza ta are doar {x} mm; filamentul o poate înfunda."
+    "below": "Atenție: pagina scrie «{q}», iar duza ta are doar {x} mm; filamentul o poate înfunda."
    },
    "evidence_id": "prusa_composite_nozzle_d",
    "evidence_ids": [

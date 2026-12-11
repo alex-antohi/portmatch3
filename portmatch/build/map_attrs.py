@@ -14,6 +14,8 @@ Rules (never invent a value; unknown stays absent):
   * a NUMBER entry: `sources` without 'desc' = the description is not read; `no_bare_number` = a matching spec key whose value the `re` does not
     match gives no value (no fallback to its first bare number: «600 × 2000 × 800» is not a depth of 600)
   * `re_by_role` {role: [regex]} on a number entry: for that role these regexes are read INSTEAD of `re` (like `enum_by_role` for an enum)
+  * `spec_re` [regex] on a number or range entry: read ONLY in the value of a spec key that matches `keys` (never the title or the description):
+    a bare value («0,6 mm», «60-80 °C») means the port only under its own key; a bare description line «1.75 mm» is another value
   * the pack's `other_nouns` (regex stems) name ANOTHER product in a description (mention_scope); none = only the use cues decide
 Output mapped.json: {id: {sp, prov{key: spec|title|desc}, conflicts{key: {...}}}}, plus review items (ranked by products x (1 + rules affected))."""
 import argparse, json, re, sys
@@ -144,8 +146,9 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
                 m = re.match(r'\s*(\d{2,3}(?:[.,]\d+)?)\s*(?:mm)?\s*/\s*(\d{2,3}(?:[.,]\d+)?)\s*(?:mm)?\s*$', str(v))
                 if m: cands.append(('spec', [fnum(m.group(1 + int(pk.get('pick', 0))))], '%s: %s' % (k, v)))
         amb = []
+        spec_entry = dict(entry, re=list(entry.get('re') or []) + list(entry['spec_re'])) if entry.get('spec_re') else entry   # `spec_re`: read only in the value of a matching spec key
         for src, text in [('spec', v) for _, v in spec_items] + [('title', title)]:
-            for vals, q in find_numbers(entry, text, amb=amb):
+            for vals, q in find_numbers(spec_entry if src == 'spec' else entry, text, amb=amb):
                 cands.append((src, vals, q))
             if src == 'spec' and not any(c[0] == 'spec' for c in cands) and typ == 'number' and not entry.get('no_bare_number'):   # `no_bare_number`: a spec value with several numbers («600 × 2000 × 800») whose regex did not match gives no value
                 m = NUMRX.search(text)

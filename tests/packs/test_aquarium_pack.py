@@ -222,7 +222,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     sc = in_scope(pack)
     jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
     rr = pack['role_rules']
-    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] != 'uncertain'} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
@@ -478,7 +478,7 @@ ROLE_ROWS = [   # (title, categories, role); the new roles are outside the scope
     ('Nano ATO', [], 'auto_top_off'),
     ('Hrănitor automat pentru pești de acvariu', [], 'auto_feeder'),
     ('Dozator mancare pesti 380 ml', [], 'auto_feeder'),
-    ('Hrănitor automat câini și pisici', [], 'uncertain'),
+    ('Hrănitor automat câini și pisici', [], 'drop'),          # review round 1: pet products are out of the market
     ('Piatră de aer cilindrică 5 cm', [], 'air_stone'),
     ('Perdea de aer acvariu 60 cm', [], 'air_stone'),
     ('Difuzor aer acvariu cu bule fine', [], 'air_stone'),
@@ -504,7 +504,7 @@ ROLE_ROWS = [   # (title, categories, role); the new roles are outside the scope
     ('Wave Pump OP-2', [], 'circulation_pump'),
     ('WAV Starter Kit', [], 'uncertain'),
     ('Bacterii starter pentru acvariu', [], 'water_conditioner'),
-    ('Hrană Starter pentru câini 2 kg', [], 'uncertain'),
+    ('Hrană Starter pentru câini 2 kg', [], 'drop'),
 ]
 NEW_ROLES = ['protein_skimmer', 'uv_sterilizer', 'dosing_pump', 'auto_top_off', 'auto_feeder', 'air_stone', 'pond_pump', 'pond_filter',
              'aquarium_stand', 'aquarium_decor']
@@ -553,3 +553,93 @@ def test_round2_engine_verdicts(pack):
         res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': h} for rid, h, _ in cases])
         for (rid, h, lvl), r in zip(cases, res):
             assert r['lvl'] == lvl, (rid, h, r)
+
+
+# ---------------------------------------------------------------- review round 1 (2026-12-11): false fits and wrong roles, invented rows
+GEAR_ROWS = [
+    R(1000, 'Filtru intern Boyu EF-05', [], {}, 'Potrivit pentru acvarii de până la 40 L. Debit 300 l/h, până la 60 L.'),   # two maxima: unknown
+    R(1001, 'Filtru extern Oase BioMaster Thermo 250', [], {}, 'Pentru acvarii de până la maximum 250 L.'),
+    R(1002, 'Pompă apă acvariu 700 l/h', [], {}),
+    R(1003, 'Pompa submersibila 10000 l/h debit mare', [], {}),
+    R(1004, 'Filtru intern pentru acvariu', [], {'Tip apa': 'apa dulce si sarata'}),
+    R(1005, 'Lampă LED pentru acvariu, apă dulce', [], {}),
+    R(1006, 'Încălzitor acvariu 50 W', [], {}),
+    R(1007, 'Încălzitor acvariu', [], {}),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review1_gear_without_a_rated_volume_is_unknown(pack):
+    """a filter, pump, heater or lamp whose size check has no value is «nu știm», never «se potrivește» from the water type alone"""
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(GEAR_ROWS, pack)
+    mapped, _ = map_attrs.map_all(GEAR_ROWS, pack, roles)
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in mapped.items()}
+    assert 'rated_tank_max_l' not in sp['1000'] and sp['1001']['rated_tank_max_l'] == 250
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(GEAR_ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    cases = [('1000', FR60, 'unknown', 'volume'), ('1000', FR400, 'unknown', 'volume'),
+             ('1001', FR240, 'fits', None), ('1001', FR400, 'block', 'volume'),
+             ('1002', MAR25, 'unknown', 'volume'), ('1003', MAR25, 'unknown', 'volume'),
+             ('1004', FR60, 'unknown', 'volume'), ('1004', MAR25, 'unknown', 'volume'),
+             ('1005', FR112, 'unknown', 'light'),
+             ('1006', FR60, 'fits', None),                # 50 W on 60 l: the power check decides
+             ('1007', FR60, 'unknown', 'volume')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': HOSTS[h]} for rid, h, _, _ in cases])
+        for (rid, h, lvl, slot), r in zip(cases, res):
+            assert r['lvl'] == lvl, (rid, h, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+PET_ROWS = [   # (title, categories, role): pet, terrarium and household products are never aquarium roles
+    ('Royal Canin Sterilised 7+ | hrană uscată pisici sterilizate', ['Hrană uscată pentru pisici'], 'drop'),
+    ('Hrana umeda pentru pisici sterilizate Calibra Cat Premium', ['Petshop'], 'drop'),
+    ('SANICAT Clumping Marseille, Așternut pentru litieră, 8L', ['Nisip'], 'drop'),
+    ('Panzi nisip silicat pentru pisici cu aromă de lavandă', [], 'drop'),
+    ('Feliway Optimum difuzor și rezervă pentru pisici', [], 'drop'),
+    ('Trixie perie moale din plastic pentru câini şi pisici', [], 'drop'),
+    ('Platinum Vetactive Light hrană dietetică pentru câini', [], 'drop'),
+    ('Wolfsblut Wide Plain Light Adult Horse with Sweet Potatoes', ['Câini'], 'uncertain'),
+    ('Flexi Neon lesă retractabilă reflectorizantă', [], 'drop'),
+    ('Trixie Car Cooler cârlig de sprijin pentru ventilație', [], 'uncertain'),
+    ('Bol cu răcire pentru hrană și apă', [], 'uncertain'),
+    ('Giangarden corp iluminat terariu cu controler digital', [], 'drop'),
+    ('Trixie Reptiland lampă infraroșie de încălzire terariu', [], 'drop'),
+    ('Lampa de caldura din ceramica, Arcadia Ceramic Heater E27, 50W', ['Lumina Terariu'], 'drop'),
+    ('Bec UVB 5% 15W pentru terarii, Komodo Compact Lamp', [], 'drop'),
+    ('Exo Terra nisip terariu galben', [], 'drop'),
+    ('Pompa de spray pentru terariu, Repti Planet, 1.5 litri', [], 'drop'),
+    ('PADOVAN Turtle Sticks, Hrană pentru broaște țestoase, 330g', [], 'drop'),
+    ('Platforma testoase 21,5 X 17,5 cm', ['Broaste testoase'], 'drop'),
+    ('Masina profesionala de spalat vase cu capota si pompa de detergent K1500', [], 'drop'),
+    ('Furtun alimentare masina de spalat Reecomer, 3 m', ['Sanitare'], 'drop'),
+    ('Pompa compatibila ventilator cu apa 1500 lph 25W, H max 2m', [], 'uncertain'),
+    ('Pompa evacuare apa drenaj 2500 L/h, 1.6 m H max reglaj debit', [], 'uncertain'),
+    ('Pompa electrica cu plutitor 15000 l/h', [], 'uncertain'),
+    ('Solutie SuperFish pentru curatare pompe si UVC-uri', [], 'uncertain'),
+    ('Incalzitor iaz profesional 1kW', [], 'uncertain'),          # a pond heater: no aquarium size check
+    # kept: aquarium products that also name turtles or terrariums
+    ('Filtru acvariu pesti si broaste testoase 500 l/h', [], 'internal_filter'),
+    ('Nisip colorat pentru acvarii și terarii, 0,3–1,4 mm, 2 kg', [], 'aquarium_substrate'),
+    ('Decor butuc pentru acvariu și terariu, 18 cm', [], 'aquarium_decor'),
+    ('Sterilizator UV-C pentru acvariu 3W', [], 'uv_sterilizer'),
+    ('Pompa de valuri WM3000', [], 'circulation_pump'),
+]
+
+
+def test_review1_pet_terrarium_and_household_roles(pack):
+    rows = [R(1100 + i, t, c, {}) for i, (t, c, _) in enumerate(PET_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, PET_ROWS)] == [(t, w) for t, _, w in PET_ROWS]
+
+
+def test_review1_upto_rule_cites_two_domains(pack):
+    ev = evidence()
+    r = next(x for x in rules_of(pack) if x['id'] == 'rated_volume_upto')
+    hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
+    assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, hosts

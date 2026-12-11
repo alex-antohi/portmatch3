@@ -221,7 +221,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     sc = in_scope(pack)
     jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
     rr = pack['role_rules']
-    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] != 'uncertain'} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
@@ -304,11 +304,15 @@ ROWS = [
     R(25, 'Stilou 3D pentru copii cu 3 filamente', [], {}),
     R(26, 'Scaner 3D portabil 0,1 mm', [], {}),
     R(27, 'Stilou 3D profesional', ['Imprimante 3D'], {}),
+    # review round 1 (2026-12-11, invented rows)
+    R(28, 'Duză E3D V6 0.4mm alamă pentru filament 1.75mm', [], {}),
+    R(29, 'Duza Volcano 0.8mm – 1.75mm', [], {}),
+    R(30, 'Unicorn K2 Plus Quick-Swap Nozzle 0.4mm, filament 1.75 mm', [], {}),
 ]
 WANT_ROLES = ['filament', 'filament', 'filament', 'filament', 'print_resin', 'print_nozzle', 'print_nozzle', 'hotend', 'build_plate',
               'printer_part', 'filament_dryer', 'printer_3d', 'filament', 'filament', 'filament', 'filament',
               'filament', 'filament', 'print_nozzle', 'print_resin', 'print_resin', 'filament', 'filament', 'filament', 'pen_3d',
-              'scanner_3d', 'pen_3d']
+              'scanner_3d', 'pen_3d', 'print_nozzle', 'print_nozzle', 'print_nozzle']
 
 
 def _val(v):
@@ -514,7 +518,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('2', V6, {}, 'block', 'filament'),
     ('3', V6, {}, 'warn', 'enclosure'),                 # ABS without an enclosure: a warning, never a block
     ('3', NX, {}, 'fits', None),
-    ('3', SMALL, {}, 'block', 'bed_temp'),              # the page asks 90-110 °C, the bed reaches 60 °C
+    ('3', SMALL, {}, 'warn', 'bed_temp'),               # the page asks 90-110 °C, the bed reaches 60 °C: one maker source, a warning (review round 1)
     ('3', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 220}, 'block', 'hotend_temp'),
     ('4', V6, {}, 'block', 'nozzle_wear'),              # the page says the hardened nozzle is required, the nozzle is brass
     ('4', NX, {}, 'fits', None),
@@ -522,15 +526,15 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('5', RESIN, {}, 'fits', None),
     ('5', V6, {}, 'block', 'tech'),
     ('5', {}, {'print_tech': 'resin', 'resin_nm': '385'}, 'warn', 'wavelength'),
-    ('6', V6, {}, 'fits', None),
-    ('6', NX, {}, 'warn', 'nozzle'),                    # one maker source: a warning until a second one is read
-    ('7', V6, {}, 'warn', 'nozzle'),
+    ('6', V6, {}, 'unknown', 'filament'),               # a V6 nozzle with no filament size: V6 nozzles exist for 1,75 and 2,85 mm (review round 1)
+    ('6', NX, {}, 'unknown', 'filament'),
+    ('7', V6, {}, 'unknown', 'filament'),
     ('8', V6, {}, 'unknown', 'model'),
     ('9', V6, {}, 'unknown', 'model'),
     ('10', V6, {}, 'unknown', 'model'),
     ('13', V6, {}, 'warn', 'nozzle_wear'),              # abrasive filament on a brass nozzle: warning
     ('13', NX, {}, 'fits', None),
-    ('14', V6, {}, 'block', 'nozzle_size'),             # the page asks a 0,6 mm nozzle at least
+    ('14', V6, {}, 'warn', 'nozzle_size'),              # the page asks a 0,6 mm nozzle at least: one maker source, a warning (review round 1)
     ('14', NX, {}, 'fits', None),
     ('16', V6, {}, 'unknown', 'filament'),              # no diameter on the page: never «nu se potrivește»
     # round 2
@@ -538,16 +542,23 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('17', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 230}, 'block', 'hotend_temp'),   # «240-260 ℃»
     ('18', V6, {}, 'warn', 'nozzle_wear'),              # PET-CF on brass
     ('18', NX, {}, 'fits', None),
-    ('19', {}, {'print_tech': 'fdm', 'nozzle_family': 'creality_k2_plus'}, 'fits', None),   # the same family (one maker source: a fit, a mismatch only warns)
-    ('19', V6, {}, 'warn', 'nozzle'),
+    ('19', {}, {'print_tech': 'fdm', 'nozzle_family': 'creality_k2_plus'}, 'unknown', 'filament'),   # no filament size on the page
+    ('19', V6, {}, 'unknown', 'filament'),
     ('20', RESIN, {}, 'fits', None),                    # 395-405 nm holds 405
     ('20', {}, {'print_tech': 'resin', 'resin_nm': '385'}, 'warn', 'wavelength'),
     ('21', {}, {'print_tech': 'resin', 'resin_nm': '385'}, 'fits', None),   # 385-420 nm holds 385 and 405
     ('22', V6, {}, 'fits', None),                       # «Abraziv: Nu»: no wear warning, no block
     ('23', V6, {}, 'block', 'nozzle_wear'),             # «necesită o duză rezistentă la uzură», a brass nozzle
-    ('24', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 300, 'bed_max_c': 60, 'enclosed': 'yes'}, 'block', 'bed_temp'),
+    ('24', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'hotend_max_c': 300, 'bed_max_c': 60, 'enclosed': 'yes'}, 'warn', 'bed_temp'),
     ('25', V6, {}, 'unknown', None),                    # a 3D pen: out of scope, never judged
     ('26', V6, {}, 'unknown', None),
+    # review round 1 (2026-12-11): a nozzle needs its family AND its filament size; the buyer must give both
+    ('28', V6, {}, 'fits', None),
+    ('28', UM, {}, 'block', 'filament'),                # a 1,75 mm nozzle on a 2,85 mm printer
+    ('28', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75'}, 'unknown', 'nozzle'),   # the buyer gave no nozzle family: never «se potrivește»
+    ('28', HOT, {}, 'unknown', 'nozzle'),
+    ('29', UM, {}, 'block', 'filament'),                # «Volcano 0.8mm – 1.75mm» on a 2,85 mm printer
+    ('30', {}, {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'nozzle_family': 'creality_k2_plus'}, 'fits', None),
 ]
 
 
@@ -574,3 +585,58 @@ def test_engine_verdicts_on_shop_rows(pack, built):
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
         assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks
+
+
+# ---------------------------------------------------------------- review round 1 (2026-12-11): false fits and false blocks, invented rows
+def test_review1_nozzle_filament_size(built):
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    assert sp['28'] == {'nozzle_family': 'e3d_v6', 'nozzle_mm': 0.4, 'filament_dia_mm': '1.75'}
+    assert sp['29']['nozzle_family'] == 'volcano' and sp['29']['filament_dia_mm'] == '1.75'
+    assert sp['30']['filament_dia_mm'] == '1.75'
+
+
+def test_review1_bare_lines_are_not_min_nozzle_or_bed(pack):
+    rows = [R(900, 'Filament eSun PEBA 1.75 mm 800 g', [], {'Material': 'PEBA'}, 'Diametru 1.75 mm, 800 g | 1.75 mm'),
+            R(901, 'Filament PETG 2.85 mm', [], {}, 'Diametru | 2,85 mm'),
+            R(902, 'Filament PETG 1.75mm', [], {}, 'Temperatura de printare | 230-250°C | 215 – 230 °C'),
+            R(903, 'Filament PLA-CF 1.75mm', [], {'Diametru minim duza': '0,6 mm', 'Temperatura pat': '70 – 90 °C'}),
+            R(904, 'Filament PLA Wood 1.75mm', [], {}, 'Recomandăm o duză de minim 0,6 mm. Temperatura patului 50-60 °C.')]
+    sp = _map(rows)
+    for k in ('900', '901', '902'):
+        assert 'min_nozzle_mm' not in sp[k] and 'bed_temp_c' not in sp[k], (k, sp[k])
+    assert sp['903']['min_nozzle_mm'] == 0.6 and sp['903']['bed_temp_c']['lo'] == 70
+    assert sp['904']['min_nozzle_mm'] == 0.6 and sp['904']['bed_temp_c']['lo'] == 50
+
+
+def test_review1_one_source_list_rules_only_warn(pack):
+    """bed_temperature and min_nozzle_diameter have one maker domain: they warn until a second independent source is read"""
+    for rid in ('bed_temperature', 'min_nozzle_diameter'):
+        r = next(x for x in rules_of(pack) if x['id'] == rid)
+        assert r['basis'] == 'practice', rid
+
+
+RESIN_ROLE_ROWS = [   # (title, categories, role): print_resin only for a printing resin
+    ('Rasina tip sacaz cu flux pentru cositorit', ['Lipit si accesorii lipit'], 'uncertain'),
+    ('TermoPasty Rasina siliconica bicomponenta 100g', ['Accesorii pentru lipit'], 'uncertain'),
+    ('Prima Creator Rasina Cleaner – 5000 ml, Solutie pentru Curatare', ['Rășină Standard'], 'uncertain'),
+    ('Rășină Formfutura EasyClean Resin Cleaner', ['Rășini'], 'uncertain'),
+    ('Filtru Rasina PrimaCreator (5buc)', [], 'uncertain'),
+    ('Set filtre pentru rășină – accesorii imprimante 3D cu rășină', [], 'uncertain'),
+    ('Marime Rasina', [], 'uncertain'),
+    ('Tipuri Rasina', [], 'uncertain'),
+    ('Rășină Formfutura Spectrum Color Pigment', ['Rășini'], 'uncertain'),
+    ('Rasina epoxidica transparenta pentru turnare 1kg', [], 'uncertain'),
+    ('Film FEP Anycubic Photon / Photon S', ['Rășini 3D și consumabile SLA'], 'printer_part'),
+    ('Rezervor de rasina Creality LD-001', [], 'printer_part'),
+    ('Flashforge Foto 13.3 LCD Resin Printer', ['Rășină Standard'], 'printer_3d'),
+    ('Rășină Prusa Prusament Model+ Resin', ['Rășini'], 'print_resin'),
+    ('Rasina eSUN Hard Tough 1Kg Black', ['Rasina'], 'print_resin'),
+    ('Anycubic Normal UV Resin Gray 1Kg', [], 'print_resin'),
+    ('Rășină ABS Sunlu UV405nm', [], 'print_resin'),
+]
+
+
+def test_review1_resin_roles(pack):
+    rows = [R(950 + i, t, c, {}) for i, (t, c, _) in enumerate(RESIN_ROLE_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, RESIN_ROLE_ROWS)] == [(t, w) for t, _, w in RESIN_ROLE_ROWS]

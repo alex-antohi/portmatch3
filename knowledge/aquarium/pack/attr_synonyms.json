@@ -101,7 +101,7 @@
    "q": "$q"
   },
   "re": [
-   "(?:p[aâ]n[aă]\\s+la|max(?:im)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)"
+   "(?:p[aâ]n[aă]\\s+la(?:\\s+(?:maxim(?:um)?|max\\.?))?|max(?:im(?:um)?)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)"
   ]
  },
  "flow_lph": {

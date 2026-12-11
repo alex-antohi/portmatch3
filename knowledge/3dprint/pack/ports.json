@@ -10,7 +10,8 @@
   "types": {
    "3dprint.filament": "offer",
    "3dprint.hotend": "offer",
-   "3dprint.filament_dryer": "offer"
+   "3dprint.filament_dryer": "offer",
+   "3dprint.print_nozzle": "offer"
   }
  },
  {

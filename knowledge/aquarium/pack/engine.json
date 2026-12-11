@@ -5,7 +5,8 @@
   "hose",
   "water",
   "volume",
-  "model"
+  "model",
+  "light"
  ],
  "labels": {
   "co2_thread": {
@@ -200,10 +201,92 @@
    "evidence_id": "eheim_c250_upto",
    "evidence_ids": [
     "eheim_c250_upto",
-    "eheim_tc300_upto"
+    "eheim_tc300_upto",
+    "jbl_e902_range"
    ],
    "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
    "evidence_quote": "For aquariums up to approx.: 250l"
+  },
+  {
+   "id": "rated_volume_missing",
+   "slot": "volume",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.rated_tank_l",
+      "empty": true
+     },
+     {
+      "p": "sp.rated_tank_max_l",
+      "empty": true
+     }
+    ]
+   },
+   "note": "review round 1 (2026-12-11): the volume is the size check of this gear; a page that gives no volume (or two different ones) is «nu știm», never a fit from the water type alone",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie pentru ce volum de acvariu e produsul; verifică pe pagina produsului sau întreabă magazinul."
+    }
+   ],
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "eheim_c250_upto"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
+  },
+  {
+   "id": "heater_volume_missing",
+   "slot": "volume",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "aquarium_heater"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.rated_tank_l",
+      "empty": true
+     },
+     {
+      "p": "sp.rated_tank_max_l",
+      "empty": true
+     },
+     {
+      "p": "sp.heater_w",
+      "empty": true
+     }
+    ]
+   },
+   "note": "review round 1 (2026-12-11): a heater with no tank volume and no power on the page is «nu știm» (with a power, heater_power decides)",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie nici volumul de acvariu, nici puterea încălzitorului; verifică pe pagina produsului."
+    }
+   ],
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "eheim_c250_upto"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
   },
   {
    "id": "rated_volume_min",
@@ -332,6 +415,33 @@
     "aquael_handles",
     "aquael_plant_range",
     "aquael_marine"
+   ],
+   "evidence_url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-plant/",
+   "evidence_quote": "the extending handles allow it to be installed also on tanks of non-standard size"
+  },
+  {
+   "id": "light_tank_missing",
+   "slot": "light",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "aquarium_light"
+   ],
+   "applies": {
+    "p": "sp.light_tank_cm",
+    "empty": true
+   },
+   "note": "review round 1 (2026-12-11): the tank length is the size check of a lamp; no length on the page is «nu știm», never a fit from the water type alone",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie pentru ce lungime de acvariu e lampa; verifică pe pagina produsului."
+    }
+   ],
+   "evidence_id": "aquael_handles",
+   "evidence_ids": [
+    "aquael_handles"
    ],
    "evidence_url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-plant/",
    "evidence_quote": "the extending handles allow it to be installed also on tanks of non-standard size"

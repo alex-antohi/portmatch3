@@ -11,7 +11,8 @@
   "roles": [
    "filament",
    "hotend",
-   "filament_dryer"
+   "filament_dryer",
+   "print_nozzle"
   ],
   "enum": {
    "1.75": [
@@ -247,7 +248,6 @@
   ],
   "to": "°C",
   "re": [
-   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$",
    "(?:\\bpat\\w*|\\bbed\\b|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
   ],
   "shape": {
@@ -255,7 +255,10 @@
    "hi": "$hi",
    "q": "$q"
   },
-  "ai_single": "none"
+  "ai_single": "none",
+  "spec_re": [
+   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$"
+  ]
  },
  "min_nozzle_mm": {
   "type": "number",
@@ -273,13 +276,15 @@
   "no_bare_number": true,
   "re": [
    "(?:duz\\w*|nozzle)[^.|\\d]{0,30}?(?:minim\\w*|min\\.|cel\\s+pu[tț]in|at\\s+least|>=|≥)\\s*(\\d[.,]\\d{1,2})\\s*mm",
-   "(?:minim\\w*|cel\\s+pu[tț]in|at\\s+least)\\s*(\\d[.,]\\d{1,2})\\s*mm\\s+(?:pentru\\s+)?(?:duz\\w*|nozzle)",
-   "^\\s*(?:minim\\w*\\s*|>=\\s*|≥\\s*)?(\\d[.,]\\d{1,2})\\s*mm\\s*$"
+   "(?:minim\\w*|cel\\s+pu[tț]in|at\\s+least)\\s*(\\d[.,]\\d{1,2})\\s*mm\\s+(?:pentru\\s+)?(?:duz\\w*|nozzle)"
   ],
   "shape": {
    "v": "$v",
    "q": "$q"
-  }
+  },
+  "spec_re": [
+   "^\\s*(?:minim\\w*\\s*|>=\\s*|≥\\s*)?(\\d[.,]\\d{1,2})\\s*mm\\s*$"
+  ]
  },
  "nozzle_family": {
   "type": "enum",

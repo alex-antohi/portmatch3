@@ -1,5 +1,5 @@
 {
- "drop": "^$",
+ "drop": "^(?!.*\\b(?:acvari\\w*|aquari\\w*|pesti|fish)\\b).*(?:\\b(?:pisic\\w*|caini|caine|catel\\w*|cats?|dogs?|litier\\w*|rozatoar\\w*|hamster\\w*|pasari|papagal\\w*|blan(?:a|ii|uri)|lesa|lese|zgard\\w*|feliway|adaptil|terari\\w*|terrarium\\w*|reptil\\w*|testoas\\w*|turtle|tortoise|serpi|exo\\s+terra|habistat|komodo|arcadia|repti\\s?\\w*|uvb)\\b|\\bmasin\\w*\\s+(?:\\w+\\s+){0,2}de\\s+spalat\\b|\\bspalat\\s+vase\\b)",
  "categories": [
   {
    "re": "^filtr\\w*\\s+extern\\w*",
@@ -122,7 +122,8 @@
   },
   {
    "re": "\\b(?:difuzor\\w*|diffuser|reactor\\w*|atomizor\\w*)\\b",
-   "role": "co2_diffuser"
+   "role": "co2_diffuser",
+   "unless": "\\b(?:pisic\\w*|caini|feliway|adaptil|feromon\\w*|odorizant\\w*|parfum\\w*|aroma\\w*)\\b"
   },
   {
    "re": "\\bfiltr\\w*\\s+extern\\w*|\\bcanister\\b|\\bexternal\\s+filter\\b",
@@ -140,7 +141,7 @@
   {
    "re": "\\bsterilizat\\w*|\\bclarificat\\w*\\s+uv|\\b(?:lamp\\w*|bec\\w*|tub\\w*)\\b.*\\buv-?c?\\b|\\buv-?c?\\s+(?:sterili\\w*|clarifier|lamp\\w*)",
    "role": "uv_sterilizer",
-   "unless": "\\b(?:filtr\\w*|filter)\\b",
+   "unless": "\\b(?:filtr\\w*|filter|hrana|plic|sterilised|sterilized|pisic\\w*)\\b",
    "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
   },
   {
@@ -187,7 +188,8 @@
   },
   {
    "re": "\\b(?:test\\w*|tester|reagent\\w*|refractometr\\w*)\\b",
-   "role": "water_test"
+   "role": "water_test",
+   "unless": "\\btestoas\\w*|\\bbroas\\w*|\\bbrosc\\w*|\\bturtle"
   },
   {
    "re": "\\b(?:conditioner|declorinat\\w*|anticlor|bacteri\\w*|aquasafe|anti[\\s-]?alge|remineraliz\\w*)\\b|\\bstarter\\b(?=.*\\b(?:acvari\\w*|apa|filtr\\w*|iaz)\\b)|\\bconditionat\\w*\\s+(?:de\\s+)?apa\\b|\\bph\\s?(?:plus|minus)\\b|\\b(?:kh|gh)\\s?plus\\b",
@@ -276,6 +278,36 @@
    "re": "\\b(?:pomp\\w*|pump)\\s+(?:de\\s+)?(?:dozare|dozaj|dosing)\\b|\\bdosing\\s+pump\\b",
    "to": "dosing_pump",
    "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "circulation_pump",
+   "re": "\\b(?:drenaj|evacuare|plutitor|flotor|piscin\\w*|scos\\s+apa|ventilator\\w*|detergent|curatare|solutie)\\b",
+   "to": "uncertain",
+   "note": "review round 1 (2026-12-11): pet, terrarium and household products are no aquarium gear: drainage, pool, air-cooler pumps and cleaners"
+  },
+  {
+   "role": "aquarium_cooler",
+   "re": "\\b(?:car|bol|castron\\w*|hrana)\\b",
+   "to": "uncertain",
+   "note": "review round 1 (2026-12-11): pet, terrarium and household products are no aquarium gear"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "\\b(?:adult|senior|puppy|junior|kitten|horse|hrana|food)\\b",
+   "to": "uncertain",
+   "note": "review round 1 (2026-12-11): pet, terrarium and household products are no aquarium gear: «Light» pet food"
+  },
+  {
+   "role": "aquarium_substrate",
+   "re": "\\b(?:litier\\w*|asternut\\w*|aglomerant\\w*|bentonit\\w*)\\b",
+   "to": "uncertain",
+   "note": "review round 1 (2026-12-11): pet, terrarium and household products are no aquarium gear: cat litter"
+  },
+  {
+   "role": "aquarium_heater",
+   "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b",
+   "to": "uncertain",
+   "note": "review round 1 (2026-12-11): a pond heater has no aquarium size check"
   }
  ],
  "suspect": [

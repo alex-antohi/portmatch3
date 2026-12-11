@@ -132,6 +132,24 @@
    "role": "printer_3d",
    "re": "\\bscan(?:er|n?er)\\w*\\s+3d\\b|\\b3d\\s+scann?er\\w*\\b",
    "to": "scanner_3d"
+  },
+  {
+   "role": "print_resin",
+   "re": "\\b(?:filtr\\w*|filter|cleaner|curat\\w*|solutie|flux|sacaz|colofon\\w*|cositor\\w*|lipit\\w*|silicon\\w*|bicomponent\\w*|epox\\w*|turnare|pigment\\w*|accesori\\w*)\\b|^(?:marime|tipuri|custom)\\b",
+   "to": "uncertain",
+   "note": "review round 1 (2026-12-11): print_resin only for a printing resin; soldering flux, two-part silicone or epoxy, cleaners, filters, pigments and category pages are not"
+  },
+  {
+   "role": "print_resin",
+   "re": "\\b(?:fep|film\\w*|rezervor\\w*|cuva|vat|tank)\\b",
+   "to": "printer_part",
+   "note": "review round 1 (2026-12-11): print_resin only for a printing resin; soldering flux, two-part silicone or epoxy, cleaners, filters, pigments and category pages are not"
+  },
+  {
+   "role": "print_resin",
+   "re": "\\b(?:imprimant\\w*|printer)\\b",
+   "to": "printer_3d",
+   "note": "review round 1 (2026-12-11): print_resin only for a printing resin; soldering flux, two-part silicone or epoxy, cleaners, filters, pigments and category pages are not"
   }
  ],
  "suspect": [

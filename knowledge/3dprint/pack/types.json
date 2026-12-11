@@ -62,7 +62,8 @@
   ],
   "ports": [
    "nozzle_family",
-   "nozzle_mm"
+   "nozzle_mm",
+   "filament_dia_mm"
   ],
   "pack_size": null,
   "seen_on": []
