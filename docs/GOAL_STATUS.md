@@ -3,7 +3,7 @@
 | market | step | review | open |
 |---|---|---|---|
 | craft | 36 shops built (48,314 products), published: 6 ports, 55.2% of 30,572 pairs missing | FAIL (review round 1, 2026-12-11; line 9 PASS: 6 held-out shops, 0 false allows) | deep research never ported to the goal format: evidence is the v1 file (no id, no rules[], placeholder URLs, 11 of 18 quotes 15+ words), 0 of 36 rules have an evidence_id; terms.md 30 rows; no test_craft_pack.py; decisions.md has no v1 rule table and an M6 row that the pack no longer follows; 448 oval holes «AxB mm» read as the larger side |
-| network | 9 shops built (5,909 products), published: 14 ports, 47.3% of 5,207 pairs missing | FAIL (review round 1, 2026-12-11; line 9 PASS: 4 held-out shops, 0 false allows) | false fits: a rack device with an unread depth fits every rack depth (4 KVM consoles 585-689 mm deep, depth on the page, fit the 450 mm rack); 23 block rules rest on 1 source each (Wikipedia or a placeholder URL); 7 of 16 quotes 15+ words; terms.md 33 rows; no known_gaps.json |
+| network | 9 shops built (5,909 products), round 1 fixes in (cb85838, 31b9815), published: 15 ports, 48.7% of 5,579 pairs missing | FAIL (review round 2, 2026-12-11; line 9 PASS: n02 and n05 held-out sets, 0 false allows) | round 1 fixes hold (KVM consoles block the 450 mm rack; 8 cable fits for the Ø 7 mm plug buyer, was 82). Same false-fit pattern on two other main slots: a missing category fits the «cerută Cat6A» buyer (a patch cord whose page says both Cat6A and Cat 6), a plug or keystone with no AWG fits the AWG buyers (2 plugs with no AWG on the page fit the 26 AWG stranded buyer); fix: unknown twins for cat_required and the AWG rules. Method text does not say the «no fit port» products are mostly outside the market |
 | wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
 | carbulbs | 12 shops built (6,288 products), review round 1 fixes in (31b9815), published: 4 ports, 28.8% of 2,621 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 43; scope 1,003 (about 1,001 real: the margin over 1,000 is 1 to 3 products); one shop gives 48.3% of the products in scope; no held-out set; method line «3 of 12 shops add no bulb» not written; 254 of 720 bulbs have no category (other codes from related-product text in the description: a conflict, unknown) |
 | 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
@@ -571,3 +571,55 @@ Review agent, measured at HEAD e511099 (fixes in 31b9815) in the same `git archi
 2. Write the method line for shops that add no product in scope, and say that one shop gives about half the products in scope.
 3. Line 10 has no margin (about 1,001): one more shop with car bulbs, or more bulbs from the current shops, before any role is tightened.
 4. Minor: keep «Suport auto ... pentru bord» (phone holders) out of car_part even with an H-code; read the title category when the description conflict comes from related-product text, if a rule can tell them apart.
+
+## Review network (2026-12-11, round 2)
+Review agent, measured at HEAD 756bdc2 (fixes in cb85838 and 31b9815) in a `git archive` copy of HEAD with its own store, cache, build and publish folders in scratch (other agents edit coffee, powertools, craft, 3dprint, aquarium and roles.json). Data folder: shops/n*, public/network/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (the round 1 false fits are gone, but the same «missing value = fits» pattern stays on two other main slots; line 9 PASS).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 15 shop.json with pack `network`; 9 with raw rows and a build (n02, n04-n07, n11, n13, n16, n17). |
+| 2 | PASS | 5,909 built (= raw rows); all 9 shops 200+ (lowest 366). Top shop 18.3% of built, 31.0% of checkable (n02). |
+| 3 | PASS | Publishable; 15 ports, shops_counted 5-9, products_should_have 178-837 (all 15 have 5+ shops and 100+ products); 13 non-null medians. The published files equal a HEAD rebuild (content equal; only stamps differ). |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index pass their schemas. The stale feed_readiness.json is gone; HEAD says not publishable (crawls under 100 product pages). Funnel: 1,123 fits, 244 warn, 931 block over 15 buyers. |
+| 5 | PASS | 36 rules: physical 17, standard 8, practice 4, safety 3, list 3, identity 1. Practice rules warn; list rules block only with the page quote; cat_system and shield (standard) only warn. |
+| 6 | PASS | 36/36 rules have evidence ids, all in evidence/network.json (38 quotes, none unused; each quote lists its rules). |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,348 passed, 2 skipped (178 s). test_network_pack.py has the KVM case (640 mm in the 450 mm rack blocks, in 800 mm fits) and the «adâncime x lățime x înălțime» reading. |
+| 8 | PASS | 9 built shops have category_map, key_map, ai_reads. Store job files: n02 323, n04 203, n05 195, n06 92 jobs, every key answered and in ai_reads; n07-n17 no jobs. The HEAD build made no new job. |
+| 9 | PASS | `measure.check --no-save`: n02 holdout 57/60, holdout_final 48/50; n05 holdout 51/60, holdout_final 41/43; 0 false allows in each, exit 0. Lost: n02 g007 and n05 g028 false blocks, the rest «wrong». |
+| 10 | PASS | Funnel scope 4,753 (3,596 no fit port + 1,157 checkable). Checkable roles: rack 357, switch 246, patch_cord 151, rack_accessory 83, network_cable 55, rj45_plug 45, rack_shelf 42, pdu 36, patch_panel 35, others 107. Not in the market inside checkable: about 15 (n13 furniture, table legs and hubcaps, n07 smart thermostats and a lock as rack_accessory; an alarm-panel cabinet as rack; an earth conductor as network_cable). Real checkable about 1,140, plus network tools, fibre parts and cable fixing in «no fit port»: over 1,000 even without the 246 switches. Unknown-role share 19.6% (1,156 of 5,909). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 38 quotes with id, url, quote, rules, read, kind; 0 quotes of 15+ words; 0 placeholder URLs. |
+| block rule: 2 domains, 1 standard or maker | PASS | Every rule that can block has 2-4 domains with a maker sheet (Vertiv, Tripp Lite, Rittal, Leviton, Platinum Tools, Interpower, Fluke) or a standard page (IEC webstore, ASTM). cat_system and shield have 1 domain (Belden) and only warn. |
+| URLs live + quote on page | PASS | 17 quotes found today: Leviton PDF (3: solid and stranded, insulated OD 0.037-0.042″, max cable OD 6.985 mm), Leviton Cat6A page, Platinum Tools (2), Tripp Lite SRW12US PDF (4), Interpower, Fluke, Rittal strip, Rittal load, IEC 60754 page, Wikipedia IEC 60320. Vertiv (5 quotes), Belden (2) and ASTM answer 403 to a plain GET (bot block, not passed): not checkable today; each rule on them keeps a second domain that was checked, except the warn rules cat_system and shield. |
+| decisions.md | PASS | New table: every round-1 rule kept / changed with why; P1-P13 with standard names. |
+| terms.md | PASS | 55 terms with port, unit, variants and «seen in» (shops: products); every row 2+ shops. Some rows are general words (kg, lățime, porturi). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 15, pair_slots 7 rows, known_gaps 8, open_questions 5; rounds 0. |
+| tolerances | PASS | The 100 mm depth margin is `assumed` and only warns; a device as deep as the rack blocks (physical). |
+
+### Risks
+- **False fits.** Read all 1,123 fit verdicts, grouped by buyer and role (13 buyers have fits; the 10″ rack and the C20 cord buyers have none). Racks for the two device buyers (187 and 59): every rack has depth 100+ mm over the device, enough units and load, all from the title or spec; floor-only for the floor buyer. Rack buyers (30, 13): each device or shelf has a depth or a page list of rack depths. LSZH buyer (106): all 36 cables and patch cords have LSZH on the page. Power cords (3): C13-C14 on the page. Found:
+  - **False (1):** «Patchcord S/FTP CAT 6A» (n05) fits the «cerută Cat6A» buyer with NO category: the page says «Tip cablare: CAT6A» but also «Categorie: CAT 6» and «Patchcord Cat. 6», so the category is a conflict (unknown, right), yet cat_required applies only when the product has a category and has no unknown twin. The buyer demands Cat6A (a block rule): a missing category must give «Nu știm». Same product fits the other 4 cable buyers (warn rules there; acceptable).
+  - **Doubtful (2), same pattern:** two RJ45 plugs (n07, «Conector RJ45 Cat5e / Cat6 UTP ... camere IP») fit the «Cat5e UTP litat 26 AWG» buyer with no AWG on the page; awg_range (physical, block) applies only when the product has an AWG. Cat6 plugs are often made for 23-24 AWG. A keystone (n02, «Keystone Jack Cat6A, Toolless») fits 4 AWG buyers with no AWG read; its page says «fire de 23 până la 26 AWG» (right by luck; a missed read).
+  - **Doubtful (1):** «Patchcord UniFi CAT 6 10 cm» fits the plug buyer («caut cablu», 23-24 AWG) with no AWG and a 3 mm jacket: at worst a warn (thinner wire), and a 10 cm cord with plugs is not cable to crimp.
+  - Meaning, no rule broken: the two PDU buyers get 87 and 84 fits, but only 4 and 12 are PDUs; the rest (KVM consoles, switches, shelves, blank panels, patch panels) fit by width and units. A shelf «gabarit 450 mm» (list 450, 600) fits the 450 mm device buyer through the 600 mm entry.
+- Values: 199 AI reads with a value; every quote is in the crawled row or the crawl page facts (4 only in page_facts descriptions). Spot check of 20 (seed 20261211; 10 risky: «Tava Rack 1U 300/350/500/550/700 mm» as the tray depth, «AWG 27/7» as 27): 19 right. 1 wrong: «Cablu FTP CAT 5E 24 AWG + 2x0.75mm» read conductor `litat` from the POWER pair line «Cablul de alimentare: CUPRU MASIV LITAT 2 X 0.75»; the data conductor is «cupru masiv 0.52 mm» (solid). No false fit from it (the plug buyer takes both), but a solid-only plug buyer would get a false block.
+- Shop name or domain in git or public files: none (232 domains and stems of all shops/*/shop.json vs every HEAD file and public/network). The brand named in round 1 is gone from terms.md; no house brand in knowledge/network.
+- Port row under 3 shops / median under 5 / min or max: none. Pooled count over 85% from one shop: none (top shop at most about 62% of a row). One shop over 50% of products: no.
+- Robots recorded in all 9 crawls (round 1); no POST; no paid API call.
+
+### Round-1 fixes re-checked
+1. Depth and diameter false fits: done. dev_depth_unknown, od_plug_unknown, od_cable_unknown exist; the 4 KVM consoles block the 450 mm rack (585-689 mm read from «adâncime x lățime x înălțime»); 20 devices with no depth give «Nu știm» for that buyer; the Ø 7 mm plug buyer has 8 cable fits (was 82), each with a diameter.
+2. Second sources: done (see deep research); 0 placeholder URLs; 0 long quotes.
+3. terms.md: done (55 terms, «seen in»).
+4. known_gaps.json: done (8).
+5. Stale feed_readiness: removed. The method text still does not say that most «no fit port» products are security and active-network gear; only known_gaps says it.
+
+### Fixes needed (most important first)
+1. Add an unknown twin for cat_required (buyer demands a category, product has none: «Nu știm»), and for the AWG rules on both sides (awg_range / awg_one for plugs, keystones and patch panels when the buyer gave his AWG; cable_awg_thick when the plug buyer gave a range). Test: the n05 Cat6A/Cat 6 patch cord against the «cerută Cat6A» buyer gives unknown.
+2. Read «compatibil cu fire de 23 până la 26 AWG» as an AWG range (the keystone page); do not read a conductor kind from a power-pair line («Cablul de alimentare: ... LITAT»).
+3. Say in the funnel method text that most «no fit port» products are outside the market (cameras, alarms, access control, gate automation).
+4. Minor: keep furniture, hubcaps, smart-home items (n13, n07) out of rack_accessory and an alarm-panel cabinet out of rack; decide whether the PDU buyers should see non-PDU parts.
