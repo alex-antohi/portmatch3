@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Value sources (public aggregate: where the fit values were first read)",
+ "type": "object",
+ "required": ["schema_version", "market", "market_name_ro", "publishable", "reason", "headline", "places", "conflicts", "ports", "method"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {"const": 1},
+  "market": {"type": "string"},
+  "market_name_ro": {"type": "string"},
+  "publishable": {"type": "boolean"},
+  "reason": {"type": ["string", "null"], "description": "why the market is not publishable; null when it is"},
+  "headline": {
+   "type": ["object", "null"],
+   "required": ["values_total", "free_text_values", "structured_values", "free_text_pct"],
+   "additionalProperties": false,
+   "properties": {
+    "values_total": {"type": ["integer", "null"], "minimum": 0},
+    "free_text_values": {"type": ["integer", "null"], "minimum": 0},
+    "structured_values": {"type": ["integer", "null"], "minimum": 0},
+    "free_text_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+   }
+  },
+  "places": {"type": "array", "items": {"$ref": "#/$defs/place"}},
+  "conflicts": {
+   "type": ["object", "null"],
+   "required": ["products_conflicting"],
+   "additionalProperties": false,
+   "properties": {"products_conflicting": {"type": ["integer", "null"], "minimum": 0}}
+  },
+  "ports": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "label_ro", "values", "places"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string"},
+     "label_ro": {"type": "string"},
+     "values": {"type": ["integer", "null"], "minimum": 0},
+     "places": {"type": "array", "items": {"$ref": "#/$defs/place"}}
+    }
+   }
+  },
+  "method": {
+   "type": "object",
+   "required": ["shop_count", "crawl_date_first", "crawl_date_last", "min_shops", "min_contributing_shops", "max_shop_share_pct",
+                "spread_min_shops", "data_source", "build_commit", "generated_at", "notes", "place_definition", "place_order",
+                "crawler_note", "structured_note", "spec_table_note"],
+   "additionalProperties": false,
+   "properties": {
+    "shop_count": {"type": "integer", "minimum": 0},
+    "crawl_date_first": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "crawl_date_last": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "min_shops": {"type": "integer"},
+    "min_contributing_shops": {"type": "integer"},
+    "max_shop_share_pct": {"type": "number"},
+    "spread_min_shops": {"type": "integer"},
+    "data_source": {"type": "string"},
+    "build_commit": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "place_definition": {"type": "string"},
+    "place_order": {"type": "string"},
+    "crawler_note": {"type": "string"},
+    "structured_note": {"type": "string"},
+    "spec_table_note": {"type": "string"}
+   }
+  }
+ },
+ "$defs": {
+  "place": {
+   "type": "object",
+   "required": ["id", "values", "pct"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"enum": ["spec", "title", "desc", "variants", "ai_read", "inferred", "owner", "other"]},
+    "values": {"type": ["integer", "null"], "minimum": 0},
+    "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+   }
+  }
+ }
+}

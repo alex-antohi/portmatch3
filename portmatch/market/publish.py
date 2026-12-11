@@ -3,7 +3,7 @@
     python -m portmatch.market.publish <market>
 
 Builds live in the build cache (store/cache/build/<shop>/<key>/<shop>), not in store/shops/. This tool builds or reuses each shop
-of the market (build.cache.cached_build), copies the builds into one folder, then writes market_gap, fit_funnel, feed_readiness
+of the market (build.cache.cached_build), copies the builds into one folder, then writes market_gap, fit_funnel, value_sources, feed_readiness
 (shops whose newest crawl has a facts.jsonl) and index into public/<market>/. A file that is not publishable is not written.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from portmatch import paths
 from portmatch.build import cache
-from portmatch.market import common, funnel, gap, index, readiness
+from portmatch.market import common, funnel, gap, index, readiness, sources
 
 
 def gather_builds(shops, root):
@@ -46,7 +46,8 @@ def publish(market, work=None):
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         root = gather_builds(shops, tmp)
         out = {}
-        for name, doc in (('market_gap', gap.market_gap(market, build_root=root)), ('fit_funnel', funnel.fit_funnel(market, build_root=root))):
+        for name, doc in (('market_gap', gap.market_gap(market, build_root=root)), ('fit_funnel', funnel.fit_funnel(market, build_root=root)),
+                          ('value_sources', sources.value_sources(market, build_root=root))):
             out[name] = str(common.write_public(market, name, doc)) if doc['publishable'] else 'not publishable: %s' % doc['reason']
     rs = readiness_shops(shops)
     doc = readiness.feed_readiness(market, shops=rs) if rs else None
