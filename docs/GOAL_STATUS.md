@@ -79,3 +79,14 @@ Review agent, measured on the working tree at 6343970 (data folder: shops/w*, pu
 - carbulbs: 11 shops built (l01-l04, l07, l09, l12, l13, l16-l18; 6,077 rows), about 1,500 AI questions open; l14 still crawling. Start an AI-jobs agent when a slot frees.
 - aquarium: 13 shops built (6,770 rows), AI agent running; q16 out (HTTP 403 mid-crawl), q18 0 rows.
 - irrigation: 12 of 28 candidates passed the dry run; crawl running.
+
+## 3dprint pack round 2 (from the AI answers of p01-p14, 2026-12-11)
+- material: add PCTG, PET, PET-CF, PPS, PPA, PPSU, PVB, PEI/ULTEM, LDPE, PCL, PC-ABS, TPE; "Flexible 98A" not matched.
+- nozzle_family: MK10, MK7, Creality CR-10 / K2 quick-swap, Flashforge Creator 3, Ultimaker.
+- abrasive / hardened_required: allow "no" (a page that says «Nu este abraziv» is lost).
+- resin_nm: wide ranges (355-405, 365-410, 385-420, «X si 405 nm») have no value; one convention for all shops.
+- temperature patterns miss «⁰C» and «℃» (all p08 temperatures only quoted).
+- hardened-nozzle wording missed: «are nevoie de», «obligatoriu», «oțel întărit», «esentiala», «călit», «Duză întărită».
+- check how a single-number ai_read fills a range port (`.lo`).
+- no role for 3D pens and 3D scanners (out of scope is fine; say so).
+- p07 text extraction drops spec-table labels (engine, generic): look at portmatch/text.
