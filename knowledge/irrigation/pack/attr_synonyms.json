@@ -24,37 +24,51 @@
    "16": [
     "(?<![\\d.,/x×])16\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?16\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])16\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|16\\b)"
+    "(?<![\\d.,/x×])16\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|16(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!16(?![\\d.,]))\\d)",
+    "^\\s*16\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*16(?![\\d.,])"
    ],
    "20": [
     "(?<![\\d.,/x×])20\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?20\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])20\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|20\\b)"
+    "(?<![\\d.,/x×])20\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|20(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!20(?![\\d.,]))\\d)",
+    "^\\s*20\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*20(?![\\d.,])"
    ],
    "25": [
     "(?<![\\d.,/x×])25\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?25\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])25\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|25\\b)"
+    "(?<![\\d.,/x×])25\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|25(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!25(?![\\d.,]))\\d)",
+    "^\\s*25\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*25(?![\\d.,])"
    ],
    "32": [
     "(?<![\\d.,/x×])32\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?32\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])32\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|32\\b)"
+    "(?<![\\d.,/x×])32\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|32(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!32(?![\\d.,]))\\d)",
+    "^\\s*32\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*32(?![\\d.,])"
    ],
    "40": [
     "(?<![\\d.,/x×])40\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?40\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])40\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|40\\b)"
+    "(?<![\\d.,/x×])40\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|40(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!40(?![\\d.,]))\\d)",
+    "^\\s*40\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*40(?![\\d.,])"
    ],
    "50": [
     "(?<![\\d.,/x×])50\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?50\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])50\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|50\\b)"
+    "(?<![\\d.,/x×])50\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|50(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!50(?![\\d.,]))\\d)",
+    "^\\s*50\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*50(?![\\d.,])"
    ],
    "63": [
     "(?<![\\d.,/x×])63\\s?mm\\b",
     "(?:ø|⌀|\\bd)\\s?63\\b(?![.,]\\d)",
-    "(?<![\\d.,/x×])63\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|63\\b)"
+    "(?<![\\d.,/x×])63\\s?(?:mm\\s?)?[x×]\\s?(?:1/2|3/4|1\\b|63(?![\\d.,]))(?!\\s?(?:mm\\s?)?[x×]\\s?(?!63(?![\\d.,]))\\d)",
+    "^\\s*63\\s*$",
+    "\\bdiametru\\w*\\s*(?:\\([^)]{0,8}\\)\\s*)?[:|]\\s*63(?![\\d.,])"
    ]
   }
  },
@@ -92,10 +106,12 @@
   ],
   "enum": {
    "1/2": [
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)(?:g\\s?|rp?\\s?)?1/2(?![\\d/])"
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)(?:g\\s?|rp?\\s?)?1/2(?![\\d/])",
+    "(?<![\\d/.,½¾])(?<!\\d\\s)(?<!\\d-)½"
    ],
    "3/4": [
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)(?:g\\s?|rp?\\s?)?3/4(?![\\d/])"
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)(?:g\\s?|rp?\\s?)?3/4(?![\\d/])",
+    "(?<![\\d/.,½¾])(?<!\\d\\s)(?<!\\d-)¾"
    ],
    "1": [
     "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)",
@@ -103,11 +119,14 @@
    ],
    "1 1/4": [
     "(?<![\\d/.,])1\\s?[-.\\s]\\s?1/4(?![\\d/])",
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)5/4(?![\\d/])"
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)5/4(?![\\d/])",
+    "(?<![\\d/.,])1[.,]25\\s?(?:\"|”|″|“|\\'\\'|’’|\\s?(?:inch|inci|toli|tol)\\b)"
    ],
    "1 1/2": [
     "(?<![\\d/.,])1\\s?[-.\\s]\\s?1/2(?![\\d/])",
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)6/4(?![\\d/])"
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)6/4(?![\\d/])",
+    "(?<![\\d/.,])1\\s?½",
+    "(?<![\\d/.,])1[.,]5\\s?(?:\"|”|″|“|\\'\\'|’’|\\s?(?:inch|inci|toli|tol)\\b)"
    ],
    "2": [
     "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)2(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)"
@@ -146,14 +165,20 @@
     "\\bexterior\\s+filetat\\b",
     "(?:^|[\\s\\-/(])fe(?=$|[\\s\\-/),.])",
     "\\btata\\b",
-    "\\bmale\\b"
+    "\\bmale\\b",
+    "\\bfilet(?:at)?\\s+(?:\\w+\\s+)?extern(?:a|e)?\\b",
+    "(?:\\d|[\"”″“'’])\\s?\\((?:m|fe|male)\\)",
+    "\\bmascul\\b"
    ],
    "female": [
     "\\bfilet(?:at)?\\s+(?:\\w+\\s+)?interior\\b",
     "\\binterior\\s+filetat\\b",
     "(?:^|[\\s\\-/(])fi(?=$|[\\s\\-/),.])",
     "\\bmama\\b",
-    "\\bfemale\\b"
+    "\\bfemale\\b",
+    "\\bfilet(?:at)?\\s+(?:\\w+\\s+)?intern(?:a|e)?\\b",
+    "(?:\\d|[\"”″“'’])\\s?\\((?:f|fi|female)\\)",
+    "\\bfemel[ae]\\b"
    ]
   }
  },
@@ -214,7 +239,7 @@
   ],
   "enum": {
    "1/2": [
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1/2(?![\\d/])",
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1/2(?![\\d/])(?!\\s?(?:\"|”|″|“|\\'\\'|’’)?\\s?(?:fe|fi|filet\\w*|bsp|g)\\b)",
     "(?<![\\d.,])(?:12[.,]5|13)\\s?mm\\b"
    ],
    "15": [
@@ -224,14 +249,14 @@
     "(?<![\\d.,])16\\s?mm\\b"
    ],
    "5/8": [
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)5/8(?![\\d/])"
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)5/8(?![\\d/])(?!\\s?(?:\"|”|″|“|\\'\\'|’’)?\\s?(?:fe|fi|filet\\w*|bsp|g)\\b)"
    ],
    "3/4": [
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)3/4(?![\\d/])",
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)3/4(?![\\d/])(?!\\s?(?:\"|”|″|“|\\'\\'|’’)?\\s?(?:fe|fi|filet\\w*|bsp|g)\\b)",
     "(?<![\\d.,])19\\s?mm\\b"
    ],
    "1": [
-    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)",
+    "(?<![\\d/.,])(?<!\\d\\s)(?<!\\d-)1(?:\\s?(?:\"|”|″|“|\\'\\'|’’)|\\s?(?:inch|inci|toli|tol)\\b)(?!\\s?\\d/)(?!\\s?(?:fe|fi|filet\\w*|bsp)\\b)",
     "(?<![\\d.,])25\\s?mm\\b"
    ]
   }
@@ -270,7 +295,7 @@
     "(?<![\\d.,])24\\s?v\\b(?!\\s?(?:ac|dc|cc|ca|c\\.|d\\.|~))"
    ],
    "9vdc": [
-    "(?<![\\d.,])9\\s?v\\b",
+    "(?<![\\d.,])9\\s?v(?:\\s?(?:dc|cc|c\\.c\\.?|d\\.c\\.?))?\\b",
     "\\blatching\\b",
     "\\bbistabil\\w*"
    ],
@@ -288,7 +313,9 @@
    "presiune de lucru maxima",
    "pmax",
    "presiune nominala",
-   "pn"
+   "pn",
+   "presiune maxima recomandata",
+   "max. presiune"
   ],
   "not_keys": [
    "spargere",
@@ -314,8 +341,8 @@
    "q": "$q"
   },
   "re": [
-   "(?:presiune\\w*\\s+(?:\\w+\\s+){0,2}(?:maxim\\w*|max\\.?|nominal\\w*)|max\\.?\\s+presiune|pmax)\\s*[:=]?\\s*(?:de\\s+)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:bar|atm)\\b",
-   "^\\s*(?:max\\.?\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar\\s*$",
+   "(?:presiun\\w*\\s+(?:\\w+\\s+){0,2}?(?:maxim\\w*|max\\.?|nominal\\w*)(?:\\s+de\\s+(?:lucru|func[tțţ]ionare)|\\s+recomandat\\w*)?|max\\.?\\s+presiun\\w*(?:\\s+de\\s+lucru)?|pmax)(?:\\s*\\([^)\\d]{0,10}\\))?\\s*[:=|]?\\s*(?:de\\s+)?~?\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:bar[i]?|atm)\\b",
+   "^\\s*(?:max\\.?\\s*)?~?\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar[i]?\\s*(?:\\(\\s*\\d{1,3}\\s*psi\\s*\\))?\\s*$",
    "\\bpn\\s?(\\d{1,2})\\b"
   ]
  },
@@ -327,7 +354,12 @@
    "presiune functionare",
    "presiune recomandata",
    "domeniu presiune",
-   "presiune"
+   "presiune",
+   "presiune lucru",
+   "presiune optima",
+   "presiune de operare",
+   "interval de operare",
+   "interval de presiune"
   ],
   "not_keys": [
    "maxim",
@@ -344,8 +376,8 @@
   ],
   "to": "bar",
   "re": [
-   "^\\s*(\\d(?:[.,]\\d{1,2})?)\\s*(?:bar\\s*)?[-–]\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar\\s*$",
-   "presiune\\w*\\s+(?:de\\s+)?(?:lucru|functionare|recomandat\\w*)[^|\\d]{0,20}?(\\d(?:[.,]\\d{1,2})?)\\s*(?:bar\\s*)?[-–]\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar\\b"
+   "^\\s*(?:(?:~|≈|aprox\\.?|aproximativ|uzual|[îi]ntre|de\\s+la)\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:bar[i]?\\s*)?(?:[-–—‑]|la|[sșş]i)\\s*~?\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar[i]?\\b",
+   "(?:presiun\\w*\\s+(?:\\w+\\s+){0,2}?(?:de\\s+)?(?:lucru|func[tțţ]ionare|operare|recomandat\\w*|optim\\w*)|interval\\s+de\\s+(?:operare|lucru|presiune))(?:\\s*\\(bar\\))?[^|\\d]{0,25}?(?:\\|\\s*)?(?:(?:~|≈|aprox\\.?|aproximativ|uzual|[îi]ntre|de\\s+la)\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:bar[i]?\\s*)?(?:[-–—‑]|la|[sșş]i)\\s*~?\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*bar[i]?\\b"
   ],
   "shape": {
    "lo": "$lo",
@@ -392,21 +424,38 @@
    "aspiratie max",
    "inaltime maxima de aspiratie",
    "adancime maxima de aspiratie",
-   "inaltime max. aspiratie"
+   "inaltime max. aspiratie",
+   "inaltime maxima aspiratie",
+   "adancime maxima aspiratie",
+   "cap de absorbtie",
+   "adancime de absorbtie",
+   "adancime absorbtie",
+   "inaltime de absorbtie",
+   "inaltime absorbtie",
+   "absorbtie maxima"
   ],
   "roles": [
    "garden_pump"
   ],
   "to": "m",
-  "no_bare_number": true,
+  "no_bare_number": false,
   "shape": {
    "v": "$v",
    "q": "$q"
   },
   "re": [
-   "aspirat\\w*[^|\\d]{0,30}?(\\d{1,2}(?:[.,]\\d)?)\\s*m\\b",
-   "^\\s*(?:max\\.?\\s*)?(\\d{1,2}(?:[.,]\\d)?)\\s*m\\s*$"
-  ]
+   "(?:aspira\\w*|absorb\\w*)(?:(?!imersi|scufund)[^|\\d]){0,30}?(?:\\|\\s*(?:p[âa]n[ăa]\\s+la\\s*|~\\s*|max\\.?\\s*|aprox\\.?\\s*)?)?~?\\s*(\\d{1,2}(?:[.,]\\d)?)\\s*m\\b"
+  ],
+  "not_keys": [
+   "refulare",
+   "descarcare",
+   "evacuare",
+   "imersie",
+   "scufundare",
+   "diametru",
+   "racord"
+  ],
+  "note": "round 2: no bare-number pattern (a lone «46 m» cell of a description was read as suction and head); a spec value under one of these height keys gives its first number"
  },
  "head_m": {
   "type": "number",
@@ -418,25 +467,38 @@
    "inaltime maxima de refulare",
    "hmax",
    "h max",
+   "h-max",
    "refulare maxima",
    "inaltime de ridicare",
-   "inaltime max. refulare"
+   "inaltime max. refulare",
+   "inaltime maxima refulare",
+   "inaltime de descarcare",
+   "inaltime descarcare",
+   "inaltimea de descarcare",
+   "inaltime maxima de descarcare",
+   "cap de evacuare",
+   "inaltime de evacuare"
   ],
   "not_keys": [
-   "aspiratie"
+   "aspiratie",
+   "absorbtie",
+   "imersie",
+   "scufundare",
+   "diametru",
+   "racord"
   ],
   "roles": [
    "garden_pump"
   ],
   "to": "m",
-  "no_bare_number": true,
+  "no_bare_number": false,
   "shape": {
    "v": "$v",
    "q": "$q"
   },
   "re": [
-   "(?:refulare|pompare|ridicare|hmax|h\\s?max)[^|\\d]{0,30}?(\\d{1,3}(?:[.,]\\d)?)\\s*m\\b",
-   "^\\s*(?:max\\.?\\s*)?(\\d{1,3}(?:[.,]\\d)?)\\s*m\\s*$"
-  ]
+   "(?:refulare|pompare|ridicare|desc[ăa]rcare|evacuare|hmax|h\\s?-?\\s?max)(?:(?!imersi|scufund)[^|\\d]){0,30}?(?:\\|\\s*(?:p[âa]n[ăa]\\s+la\\s*|~\\s*|max\\.?\\s*|aprox\\.?\\s*)?)?~?\\s*(\\d{1,3}(?:[.,]\\d)?)\\s*m\\b"
+  ],
+  "note": "round 2: no bare-number pattern (a lone «46 m» cell of a description was read as suction and head); a spec value under one of these height keys gives its first number"
  }
 }

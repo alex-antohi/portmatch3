@@ -12,7 +12,7 @@ and new research. Nothing below is decided by the lead session (Alex delegated, 
 | P1 | A PE pipe, a drip line and their fittings are named by the OUTSIDE diameter (16, 20, 25, 32 ... mm); a fitting is made for one diameter. 17 mm (insert fittings for the 16 mm line) and 13 mm (a name by the inner diameter) stay unknown; a reducer with two sizes is a conflict = unknown | ISO 4427-2 (EN 12201-2), Rain Bird XFDe sheet, Gardena 25 mm connector | `pipe_diameter` | standard (block) | iso4427_pe, rainbird_xfd_od, rainbird_17mm, gardena_pipe25 |
 | P2 | A pipe thread is designated by its size (1/2", 3/4", 1" ...); two sizes do not screw together. A page with two sizes («3/4 x 1/2») is a conflict = unknown | ISO 228-1, ISO 7-1, Gardena, Kärcher (G1) | `thread_size` | standard (block) | iso228_scope, iso7_designation, gardena_pipe25, kaercher_g1 |
 | P3 | A joint is a male (FE) thread in a female (FI) one: two male or two female ends do not join | ISO 228-1, Wikipedia «British Standard Pipe», Gardena | `thread_gender` | physical (block) | iso228_parallel, wiki_bsp_mating, gardena_pipe25 |
-| P4 | BSP (G / R, 55°, ISO 228 / ISO 7) and NPT (60°, North America) do not seal together; the rule writes a part only when the page names BSP / G or NPT | ISO 228-1, ISO 7-1, Wikipedia «British Standard Pipe» | `thread_standard` | standard (block) | wiki_bsp_55, wiki_bsp_npt, iso228_scope, iso7_designation |
+| P4 | BSP (G / R, 55°, ISO 228 / ISO 7) and NPT (60°, North America) do not seal together; the rule writes a part only when the page names BSP / G or NPT; the same standard alone is never a fit (round 2) | ISO 228-1, ISO 7-1, Wikipedia «British Standard Pipe» | `thread_standard` | standard (block) | wiki_bsp_55, wiki_bsp_npt, iso228_scope, iso7_designation |
 | P5 | A hose connector names the hose classes it takes (inner diameter: 1/2" = 12,5-13 mm, 5/8" = 15 or 16 mm, 3/4" = 19 mm, 1" = 25 mm); a hose of another class does not hold. Inside 5/8" only a pair the page proves fits (15 with 15, 16 with 16, a bare 5/8" hose only on a page that names both); any other 5/8" pair is unknown (N1) | Gardena connector sheets, Kärcher universal connector | `hose_size` | standard (block) | gardena_hose13, gardena_hose19, kaercher_hose3 |
 | P6 | A mains controller drives 24 V AC solenoids; a battery controller drives 9 V DC latching solenoids; one does not drive the other. A «24 V» with no AC / DC written names no current: unknown against 24 V AC or DC, a block only against 9 V / 12 V (N2) | Rain Bird solenoid sheet, Gardena 24 V valve and 9 V control unit | `coil_voltage` | physical (block) | rainbird_dc_latching, rainbird_24vac, gardena_valve24, gardena_control9 |
 | P7 | A page that states a maximum pressure: water above it needs a pressure reducer (warning) | the page value; Rain Bird XFDe sheet and design guide | `pressure_max` | list, out_lvl warn (warn) | rainbird_xfde_max, rainbird_zone_kit |
@@ -20,6 +20,7 @@ and new research. Nothing below is decided by the lead session (Alex delegated, 
 | P9 | n emitters × the flow of one against the flow of the source; over 80 % of it is a warning | Rain Bird XF design guide | `emitter_flow` | practice (warn) | rainbird_total_flow, rainbird_xfd_flow |
 | P10 | A surface pump lifts water only up to the suction height its page states | the page quote; Kärcher, Metabo pump sheets (8 m) | `pump_suction` | list (block with the page quote) | kaercher_suction, metabo_suction |
 | P11 | A pump gives no water above the maximum delivery head its page states (the head is reached at zero flow) | the page quote; Kärcher, Metabo pump sheets (45 m) | `pump_head` | list (block with the page quote) | kaercher_head, metabo_head |
+| P12 | A pump whose page gives no suction height (a surface pump) or no head is unknown for a buyer who gave his depth or lift, in a MAIN part: never a fit on the other value or the thread alone | the page (no value = no basis); Kärcher, Metabo pump sheets | `pump_unread` | list (unknown only) | kaercher_suction, metabo_suction, kaercher_head, metabo_head |
 
 Block rules: `pipe_diameter`, `thread_size`, `thread_standard`, `hose_size` (standard) and `thread_gender`, `coil_voltage` (physical) cite
 two independent domains, at least one a standard body (ISO, read on committee.iso.org) or a maker sheet (Gardena, Rain Bird, Kärcher).
@@ -72,3 +73,31 @@ files cited shop pages; none is cited here (no shop name or domain in git).
 | N2 | «24 V» with no AC / DC | (b) unknown current, no AC assumed | `valve_v` reads a bare «24V» as `24v`; `coil_voltage` is a table: `24v` against 24 V AC / DC = unknown, against 9 V / 12 V = block; only an explicit AC / DC on the page (or a maker sheet quote for that product line, not read yet) sets the current |
 | N3 | pressure above the page maximum | (a) keep: warn (a reducer solves it) | unchanged |
 | N4 | a fitting for PE pipe or drip line with no thread on its page | (a) keep: no thread part (unknown) | unchanged |
+
+## Round 2 (2026-12-11, AI answers of 11 shops and the review of the other markets)
+A review of aquarium and 3dprint found false fits where a role's key check had no value and another rule alone said «fits». The same pattern
+in this pack, and the fix (a test on invented rows for each in `tests/packs/test_irrigation_pack.py`):
+| case | before | now |
+|---|---|---|
+| a fitting with FE / FI or BSP / NPT read and no thread size (a pe_fitting or drip_fitting «Cot compresiune 32 mm FE») | the size part was skipped; pipe + gender = fits | `thread_size` applies when the page names a gender or a standard: the size is unknown (main slot `thread`) |
+| a sprinkler or a tap timer with no thread size read | skipped; the pressure alone = fits | `thread_size` always applies to a sprinkler and to a controller whose title names a tap («robinet») |
+| a buyer who gave a gender (or BSP / NPT) and no size | the gender alone = fits | `thread_gender` and `thread_standard` (now a table) give unknown in the main slot `thread` while the size is unread on either side; two male / two female ends and BSP against NPT still block |
+| a controller with no voltage read, a buyer with a voltage | skipped; the pressure alone = fits | `coil_voltage` applies to every valve and controller when the buyer gave a voltage (unknown when the page names none) |
+| a surface pump with no suction height, or a pump with no head | skipped; the other value = fits | `pump_unread` (main): unknown; a pump titled submersible / well / drainage has no suction limit |
+| a buyer who left the pipe size empty (a hose buyer looking at a PE pipe or a drip line) | skipped; the max pressure alone = fits | `pipe_diameter` writes `missing_host`: unknown |
+| a buyer who left the hose size empty (a drip buyer looking at a garden hose) | skipped; the max pressure alone = fits | `hose_size` always applies to a hose and a hose connector: unknown |
+| a buyer who gave no voltage, a valve or a controller that names one | skipped; the thread alone = fits | `coil_voltage` always applies to a valve, and to a controller when either side names a voltage: unknown |
+| a buyer who names BSP / NPT, a threaded page that names neither | skipped; the size alone = fits (an NPT buyer and a 3/4" page) | `thread_standard`: unknown in the main slot `thread` |
+| a fraction written as a thread on a hose connector («Adaptor cuplă rapidă 1/2'' FE») | read as a 1/2" hose | `hose_in` does not read a fraction followed by FE / FI / filet / BSP |
+| a lone «46 m» cell in a description («Debit maxim, m3/h \| 46 m») | read as suction AND head (a false fit for water at 10 m) | no bare-number pattern for `suction_m` / `head_m`; a spec value under a height key gives its number |
+
+A pump keeps its verdict on depth and lift when the buyer gave no thread (the thread is not its key check). Not changed: a dripper has no key port (no rule on the barb or the microtube), so its pressure range alone can say «fits» for the pressure; a
+buyer who left a main slot empty (no pipe, no hose) gets the verdict of the slots he typed, as before.
+
+Pattern gaps read now (spec, title, description and the AI quote check): «½», «¾», «1½», «1,5″», ’’ and ″ marks; «(F)», «(M)» after a size,
+«femelă», «filet extern / intern»; «9VDC»; working ranges with «bari», «la», «între ... și», «~», «aprox.», U+2011, the keys «presiune lucru /
+optimă / de operare», «interval de operare»; the max pressure «de lucru» / «recomandată», «Max. presiune», «(Bar)», «bari», «(35 PSI)»; the
+head keys «descărcare», «evacuare», «(H-max)», a value after « | »; the suction keys «absorbție», «până la 9 m»; immersion depth is never
+suction or head (`not_keys` and the pattern gap); a tee «16x16x16mm» = 16 (a «16x20x16» reducer stays unknown); «Diametru (Ø mm): 16».
+Left out on purpose: «rezistent până la 5,5 bar» and «suportă o presiune de până la 10 bari» (it may be the burst pressure; the max pressure rule
+cites the page as a maximum), a single working pressure (`ai_single: none`), «D17» / 17 mm (no maker source for a 17 mm class: unknown).

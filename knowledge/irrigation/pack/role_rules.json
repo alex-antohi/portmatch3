@@ -105,7 +105,7 @@
    "role": "pe_fitting"
   },
   {
-   "re": "^(?:cot|teu|mufa|dop|reductie|niplu|nipel|racord|cruce|olandez|prelungitor|adaptor)\\w*\\b.*(?:\\b[135]/[248]\\b|\\bfe\\b|\\bfi\\b|\\bfilet\\w*)",
+   "re": "^(?:cot|teu|mufa|dop|reductie|niplu|nipel|racord|cruce|olandez|prelungitor|adaptor)\\w*\\b.*(?:\\b[135]/[248]\\b|[½¾]|\\b[12](?:[.,]5)?\\s?(?:\"|”|″|’’|\\'\\')|\\((?:f|m)\\)|\\bfe\\b|\\bfi\\b|\\bfilet\\w*)",
    "role": "threaded_fitting"
   }
  ],

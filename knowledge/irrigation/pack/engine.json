@@ -88,9 +88,10 @@
     "fits": "Se potrivește: piesa este pentru țeavă (tub) de {prod_lab}, ca a ta.",
     "block": "Nu se potrivește: piesa este pentru țeavă (tub) de {prod_lab}, iar țeava ta are {host_lab}; un racord de altă mărime nu strânge sau nu intră.",
     "missing_prod": "Nu știm: pagina nu scrie diametrul exterior al țevii (16, 20, 25, 32 mm ...); verifică pe pagina produsului.",
-    "out_of_enum": "Nu știm: pagina scrie o mărime pe care nu o știm compara (de ex. 17 mm, numită uneori pentru tubul de 16 mm)."
+    "out_of_enum": "Nu știm: pagina scrie o mărime pe care nu o știm compara (de ex. 17 mm, numită uneori pentru tubul de 16 mm).",
+    "missing_host": "Nu știm: spune diametrul exterior al țevii sau al tubului tău (16, 20, 25, 32 mm ...); piesa este pentru o anumită mărime."
    },
-   "note": "17 mm (an insert fitting class some makers give for the 16 mm OD dripline) and 13 mm (a name by the inner diameter) stay outside the enum = unknown; a reducer «25x20» is a conflict = unknown",
+   "note": "17 mm (an insert fitting class some makers give for the 16 mm OD dripline) and 13 mm (a name by the inner diameter) stay outside the enum = unknown; a reducer «25x20» is a conflict = unknown; round 2: a buyer with no pipe size gets unknown (missing_host), never a fit on the pressure alone",
    "evidence_id": "iso4427_pe",
    "evidence_ids": [
     "iso4427_pe",
@@ -128,12 +129,37 @@
        "irrigation_valve",
        "irrigation_filter",
        "pressure_reducer",
-       "garden_pump"
+       "garden_pump",
+       "sprinkler"
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "p.r",
+        "eq": "irrigation_controller"
+       },
+       {
+        "p": "p.t",
+        "re": "robinet"
+       }
       ]
      },
      {
       "not": {
        "p": "sp.thread_in",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.thread_gender",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.thread_std",
        "empty": true
       }
      }
@@ -163,7 +189,7 @@
     "missing_prod": "Nu știm: pagina nu scrie mărimea filetului (1/2\", 3/4\", 1\" ...); verifică pe pagina produsului.",
     "out_of_enum": "Nu știm: pagina scrie un filet pe care nu îl știm compara."
    },
-   "note": "a fitting for PE pipe or drip line gets the part only when its page names a thread; a piece with two sizes («3/4 x 1/2») is a conflict = unknown",
+   "note": "a fitting for PE pipe or drip line gets the part only when its page names a thread (a size, FE / FI or BSP / NPT: a page that names a gender or a standard and no size is unknown); a sprinkler and a tap timer always get it; a piece with two sizes («3/4 x 1/2») is a conflict = unknown",
    "evidence_id": "iso228_scope",
    "evidence_ids": [
     "iso228_scope",
@@ -248,6 +274,23 @@
      "msg": "Nu se potrivește: piesa are filet interior (FI), ca și capătul tău; două filete interioare nu se înșurubează unul în altul."
     },
     {
+     "when": {
+      "any": [
+       {
+        "p": "sp.thread_in",
+        "empty": true
+       },
+       {
+        "p": "h.thread_in",
+        "empty": true
+       }
+      ]
+     },
+     "slot": "thread",
+     "lvl": "unknown",
+     "msg": "Nu știm: FE intră în FI, dar mărimea filetului nu e scrisă pe pagină sau nu ai spus-o tu (1/2\", 3/4\", 1\" ...); fără ea nu putem spune că piesa se potrivește."
+    },
+    {
      "when": true,
      "lvl": "fits",
      "msg": "Se potrivește: piesa are filet {sp.thread_gender|lab:thread_gender}, iar capătul tău are filet {h.thread_gender|lab:thread_gender}."
@@ -260,12 +303,13 @@
     "gardena_pipe25"
    ],
    "evidence_url": "https://committee.iso.org/standard/33777.html",
-   "evidence_quote": "Both internal and external threads are parallel threads"
+   "evidence_quote": "Both internal and external threads are parallel threads",
+   "note": "round 2 (2026-12-11): two male or two female ends block whatever the size; a fit needs the size read on the page and given by the buyer (else unknown in the main slot thread)"
   },
   {
    "id": "thread_standard",
    "slot": "thread_std",
-   "kind": "enum_fit",
+   "kind": "table",
    "basis": "standard",
    "roles": [
     "threaded_fitting",
@@ -280,18 +324,37 @@
     "sprinkler"
    ],
    "applies": {
-    "not": {
-     "p": "sp.thread_std",
-     "empty": true
-    }
+    "all": [
+     {
+      "not": {
+       "p": "h.thread_std",
+       "empty": true
+      }
+     },
+     {
+      "any": [
+       {
+        "not": {
+         "p": "sp.thread_std",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "sp.thread_in",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "sp.thread_gender",
+         "empty": true
+        }
+       }
+      ]
+     }
+    ]
    },
-   "host": "h.thread_std",
-   "prod": "sp.thread_std",
-   "enum": [
-    "bsp",
-    "npt"
-   ],
-   "labels": "thread_std",
    "src": {
     "kind": "standard",
     "verified": true,
@@ -299,12 +362,72 @@
     "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
     "text": "v1 rule thread (thread_pair, the BSP / NPT part, standard, only with the page quote): BSP (ISO 228 / ISO 7, 55°) and NPT (60°) do not seal together"
    },
-   "msgs": {
-    "fits": "Se potrivește: filetul piesei este {prod_lab}, ca al tău.",
-    "block": "Nu se potrivește: piesa are filet {prod_lab}, iar al tău este {host_lab}; au alt unghi și alt pas, nu etanșează.",
-    "out_of_enum": "Nu știm: pagina scrie un tip de filet pe care nu îl știm compara."
-   },
-   "note": "the part exists only when the page names BSP / G or NPT (a page that names nothing: no part, never a guess)",
+   "cases": [
+    {
+     "when": {
+      "p": "sp.thread_std",
+      "empty": true
+     },
+     "slot": "thread",
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă filetul este BSP (G) sau NPT; un filet NPT și unul BSP de aceeași mărime nu etanșează. Verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.thread_std",
+        "nin": [
+         "bsp",
+         "npt"
+        ]
+       },
+       {
+        "p": "h.thread_std",
+        "nin": [
+         "bsp",
+         "npt"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie un tip de filet pe care nu îl știm compara."
+    },
+    {
+     "when": {
+      "p": "sp.thread_std",
+      "ne": {
+       "path": "h.thread_std"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: piesa are filet {sp.thread_std|lab:thread_std}, iar al tău este {h.thread_std|lab:thread_std}; au alt unghi și alt pas, nu etanșează."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.thread_in",
+        "empty": true
+       },
+       {
+        "p": "h.thread_in",
+        "empty": true
+       }
+      ]
+     },
+     "slot": "thread",
+     "lvl": "unknown",
+     "msg": "Nu știm: tipul filetului este același, dar mărimea filetului nu e scrisă pe pagină sau nu ai spus-o tu (1/2\", 3/4\", 1\" ...)."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: filetul piesei este {sp.thread_std|lab:thread_std}, ca al tău."
+    }
+   ],
+   "note": "the part exists only when the page names BSP / G or NPT (a page that names nothing: no part, never a guess); round 2 (2026-12-11): a table, so that BSP / NPT alone never says «fits» while the size is unread (another standard still blocks); a buyer who names BSP / NPT gets unknown on a threaded product whose page names neither (the size alone never fits an NPT buyer)",
    "evidence_id": "wiki_bsp_55",
    "evidence_ids": [
     "wiki_bsp_55",
@@ -324,12 +447,6 @@
     "garden_hose",
     "hose_connector"
    ],
-   "applies": {
-    "not": {
-     "p": "h.hose_in",
-     "empty": true
-    }
-   },
    "src": {
     "kind": "maker_sheet",
     "verified": true,
@@ -345,6 +462,14 @@
      },
      "lvl": "unknown",
      "msg": "Nu știm: pagina nu scrie pentru ce furtun este (1/2\", 5/8\", 3/4\"); verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "p": "h.hose_in",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: spune mărimea furtunului tău (1/2\", 5/8\", 3/4\", diametrul interior); piesa este pentru o anumită mărime."
     },
     {
      "when": {
@@ -443,7 +568,7 @@
      "msg": "Nu se potrivește: pagina numește alte mărimi de furtun decât {h.hose_in|lab:hose_in}; racordul nu strânge sau nu intră."
     }
    ],
-   "note": "a list (multi) of the classes the page names: 12,5 / 13 mm = 1/2\", 15 mm, 16 mm, a bare 5/8\" (15 or 16 mm), 19 mm = 3/4\", 25 mm = 1\" (inner diameter; the outer diameter is never read). Lead decision N1 (2026-12-11): a 5/8\" pair the page does not prove (15 vs 16 mm, a bare 5/8\" on either side) is unknown, never a fit; a different class (1/2\", 3/4\", 1\") is a block",
+   "note": "a list (multi) of the classes the page names: 12,5 / 13 mm = 1/2\", 15 mm, 16 mm, a bare 5/8\" (15 or 16 mm), 19 mm = 3/4\", 25 mm = 1\" (inner diameter; the outer diameter is never read). Lead decision N1 (2026-12-11): a 5/8\" pair the page does not prove (15 vs 16 mm, a bare 5/8\" on either side) is unknown, never a fit; a different class (1/2\", 3/4\", 1\") is a block. Round 2: the part is always written for a hose and a hose connector (a buyer with no hose size gets unknown, never a fit on the pressure alone)",
    "evidence_id": "gardena_hose13",
    "evidence_ids": [
     "gardena_hose13",
@@ -463,20 +588,16 @@
     "irrigation_controller"
    ],
    "applies": {
-    "all": [
+    "any": [
      {
-      "any": [
-       {
-        "p": "p.r",
-        "eq": "irrigation_valve"
-       },
-       {
-        "not": {
-         "p": "sp.valve_v",
-         "empty": true
-        }
-       }
-      ]
+      "p": "p.r",
+      "eq": "irrigation_valve"
+     },
+     {
+      "not": {
+       "p": "sp.valve_v",
+       "empty": true
+      }
      },
      {
       "not": {
@@ -500,7 +621,15 @@
       "empty": true
      },
      "lvl": "unknown",
-     "msg": "Nu știm: pagina nu scrie tensiunea bobinei (24 V AC sau 9 V latching); verifică pe pagina produsului."
+     "msg": "Nu știm: pagina nu scrie tensiunea bobinei sau a electrovalvelor comandate (24 V AC sau 9 V latching); verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "p": "h.valve_v",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: spune tensiunea programatorului sau a electrovalvelor tale (24 V AC sau 9 V latching); produsul lucrează la {sp.valve_v|lab:valve_v}."
     },
     {
      "when": {
@@ -585,7 +714,7 @@
      "msg": "Nu se potrivește: produsul lucrează la {sp.valve_v|lab:valve_v}, iar sistemul tău la {h.valve_v|lab:valve_v}; programatorul nu poate comanda bobina."
     }
    ],
-   "note": "Lead decision N2 (2026-12-11): «24 V» with no AC / DC is read as 24 V with no current (24v); it fits no one and blocks only a 9 V or 12 V system (a 24 V coil of either current). Only an explicit AC / DC on the page sets the current. A controller gets the part only when its page names a voltage",
+   "note": "Lead decision N2 (2026-12-11): «24 V» with no AC / DC is read as 24 V with no current (24v); it fits no one and blocks only a 9 V or 12 V system (a 24 V coil of either current). Only an explicit AC / DC on the page sets the current. A controller gets the part only when its page names a voltage. Round 2 (2026-12-11): a controller whose page names no voltage is unknown for a buyer who gave one (never a fit on the pressure alone); a buyer with no voltage gets unknown on a valve or a controller that names one",
    "evidence_id": "rainbird_dc_latching",
    "evidence_ids": [
     "rainbird_dc_latching",
@@ -793,6 +922,96 @@
    ],
    "evidence_url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
    "evidence_quote": "Delivery head (m) max. 45"
+  },
+  {
+   "id": "pump_unread",
+   "slot": "suction",
+   "kind": "table",
+   "basis": "list",
+   "main": true,
+   "mode": "all",
+   "roles": [
+    "garden_pump"
+   ],
+   "applies": {
+    "any": [
+     {
+      "not": {
+       "p": "h.water_depth_m",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "h.lift_m",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+    "quote": "draws water from a depth of 8 metres",
+    "text": "round 2 (2026-12-11, review of the other markets): a pump whose page gives no suction height or no head is never a fit on the other value alone"
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.suction_m",
+        "empty": true
+       },
+       {
+        "not": {
+         "p": "h.water_depth_m",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "p.t",
+         "re": "submersibil|imersat|scufundat|de\\s+pu[tțţ](?![a-z])|foraj|drenaj|vidanj|ape\\s+(?:uzate|murdare)"
+        }
+       }
+      ]
+     },
+     "slot": "suction",
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie înălțimea de aspirație a pompei; o pompă de suprafață ia apa doar de la câțiva metri. Verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.head_m",
+        "empty": true
+       },
+       {
+        "not": {
+         "p": "h.lift_m",
+         "empty": true
+        }
+       }
+      ]
+     },
+     "slot": "head",
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie înălțimea maximă de refulare a pompei; verifică pe pagina produsului."
+    }
+   ],
+   "note": "new in round 2: a missing suction height (surface pumps; a pump named submersible, well, drainage has no suction limit) or a missing head is unknown in a MAIN part, never lifted by the other value or the thread",
+   "evidence_id": "kaercher_suction",
+   "evidence_ids": [
+    "kaercher_suction",
+    "metabo_suction",
+    "kaercher_head",
+    "metabo_head"
+   ],
+   "evidence_url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
+   "evidence_quote": "draws water from a depth of 8 metres"
   }
  ]
 }

@@ -38,5 +38,20 @@
   "kind": "missing_rule",
   "intent": "irrigation.automatic",
   "detail": "a valve or controller page with «24V» and no AC / DC: unknown against a 24 V system (lead decision N2); no per-maker table sets the current from the product line"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.drip_line",
+  "detail": "a 17 mm drip line or fitting («D17», «17 mm»): no maker source says 17 mm is its own class or the same as 16 mm; unknown against every pipe size (round 2)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.drip_line",
+  "detail": "a dripper has no key port (barb, microtube 4/6 mm): its pressure range alone can say «fits» for the pressure; no maker source read on dripper barbs"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "irrigation.hose_fittings",
+  "detail": "«rezistent până la X bar» and «suportă o presiune de până la X bari» are not read as max_bar: they may be the burst pressure (round 2)"
  }
 ]

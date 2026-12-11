@@ -313,12 +313,51 @@ ROWS = [
     R(33, 'Conector furtun 5/8"', [], {}),                            # N1: a bare 5/8" (15 or 16 mm)
     R(34, 'Electrovana 3/4" 24V DC', [], {}),                         # N2: an explicit DC coil
     R(35, 'Electrovana 3/4" 24 V AC', [], {}),                        # N2: an explicit AC coil
+    # round 2 (2026-12-11): the wordings of 11 real shops (AI answers), invented rows
+    R(36, 'Niplu alama ½" FE', [], {}),
+    R(37, 'Mufa alama ¾ FI', [], {}),
+    R(38, 'Racord 1,5″ FE', [], {}),
+    R(39, 'Racord alama 1½ inch filet interior', [], {}),
+    R(40, 'Racord olandez 3/4" (F)', [], {}),
+    R(41, 'Racord olandez 1’’ (M)', [], {}),
+    R(42, 'Adaptor robinet 3/4" femelă', [], {}),
+    R(43, 'Adaptor robinet 3/4" filet extern', [], {}),
+    R(44, 'Electrovana 1" solenoid 9VDC', [], {}),
+    R(45, 'Aspersor rotativ 1/2" FE', [], {'Presiune de lucru': '1–4 bari'}),
+    R(46, 'Aspersor sector 3/4" FI', [], {'Presiune lucru': '3-5 bari'}),
+    R(47, 'Aspersor pop-up 1/2" FI', [], {'Presiune': 'intre 2 si 4 bar'}),
+    R(48, 'Aspersor impact 3/4" FE', [], {'Presiune de lucru': '0.7 bar la 10.3 bar'}),
+    R(49, 'Picurator autocompensant 2 l/h', [], {}, 'Picuratorul are presiunea optima de lucru 1-3 bari.'),
+    R(50, 'Picurator reglabil 0-70 l/h', [], {'Presiune recomandată': '2,5\u20115 bar'}),
+    R(51, 'Picurator fix 4 l/h', [], {'Presiune de lucru': '2 bar'}),          # one working pressure: no range (ai_single none)
+    R(52, 'Tub picurare 16 mm, 33 cm', [], {'Presiune maximă de lucru': '8 bari'}),
+    R(53, 'Tub picurare 20 mm, 30 cm', [], {}, 'Rezistent la UV. Presiunea maxima de lucru:2.5 bari.'),
+    R(54, 'Furtun gradina 1/2" 25 m', [], {}, 'Furtunul este rezistent până la 5,5 bar.'),   # burst or working? not read
+    R(55, 'Pompa de suprafata 1000W', [], {'Inaltime descarcare': '40 m', 'Inaltime absorbtie': '8 m'}),
+    R(56, 'Pompa de suprafata 1100W', [], {'Cap de evacuare max.': '42 m', 'Cap de absorbție max.': '7 m'}),
+    R(57, 'Pompa de suprafata 1200W', [], {'Înălțime maximă refulare (H-max)': '3,5 m', 'Adâncime aspirație': 'până la 9 m'}),
+    R(58, 'Pompa submersibila 400W', [], {'Adancime maxima de imersie': '7 m', 'Inaltime refulare': '8 m'}),   # immersion is never suction
+    R(59, 'Teu tub picurare 16x16x16mm', [], {}),
+    R(60, 'Teu picurare', [], {'Diametru (0 mm)': '16'}),
+    R(61, 'Teu tub picurare D17', [], {}),                              # 17 mm: no maker source for a 17 mm class, unknown
+    R(62, 'Teu reductie tub picurare 16x20x16 mm', [], {}),             # two sizes: unknown
+    R(63, 'Cot compresiune 32 mm FE', [], {}),                          # a thread (FE) with no size read
+    R(64, 'Aspersor rotativ FE', [], {'Presiune de lucru': '2-4 bar'}),
+    R(65, 'Programator robinet', [], {'Presiune de lucru': '1-8 bar'}),
+    R(66, 'Pompa de suprafata 800W', [], {'Inaltime de refulare': '40 m'}),
+    R(67, 'Pompa de suprafata 600W', [], {'Inaltime maxima de aspiratie': '8 m'}),
+    R(68, "Adaptor cupla rapida 1/2'' FE", [], {}),                     # a thread, not a hose size
+    R(69, 'Pompa centrifugala 1,5 kW', [], {}, 'Pompa are rotor dublu. | Debit maxim, m3/h | 46 m | Presiunea maxima de lucru | 4,6 bar'),   # a lone «46 m» is neither suction nor head
 ]
 WANT_ROLES = ['drip_line', 'drip_fitting', 'drip_fitting', 'pe_pipe', 'pe_fitting', 'pe_fitting', 'threaded_fitting', 'threaded_fitting', 'garden_hose',
               'hose_connector', 'hose_connector', 'tap_connector', 'irrigation_valve', 'irrigation_valve', 'irrigation_controller', 'irrigation_controller',
               'garden_pump', 'garden_pump', 'dripper', 'sprinkler', 'irrigation_filter', 'pressure_reducer', 'spray_gun', 'hose_reel', 'irrigation_kit',
               'threaded_fitting', 'drip_line', 'drip_fitting', 'garden_hose', 'threaded_fitting', 'drip_fitting', 'hose_connector', 'hose_connector',
-              'irrigation_valve', 'irrigation_valve']
+              'irrigation_valve', 'irrigation_valve',
+              'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'threaded_fitting', 'tap_connector',
+              'tap_connector', 'irrigation_valve', 'sprinkler', 'sprinkler', 'sprinkler', 'sprinkler', 'dripper', 'dripper', 'dripper', 'drip_line',
+              'drip_line', 'garden_hose', 'garden_pump', 'garden_pump', 'garden_pump', 'garden_pump', 'drip_fitting', 'drip_fitting', 'drip_fitting',
+              'drip_fitting', 'pe_fitting', 'sprinkler', 'irrigation_controller', 'garden_pump', 'garden_pump', 'hose_connector', 'garden_pump']
 
 
 def _val(v):
@@ -358,6 +397,66 @@ def test_shop_rows_values(built):
     assert sp['22'] == {'thread_in': '3/4', 'thread_std': 'bsp'} and sp['26'] == {'thread_in': '1/2', 'thread_std': 'npt'}
     assert sp['30'] == {'thread_in': '1 1/4', 'thread_gender': 'female'}   # «1 1/4"» is never read as 1/4 or 1
     assert sp['23'] == {} and sp['24'] == {} and sp['31'] == {}   # 17 mm is outside the enum
+
+
+
+def test_round2_values(built):
+    """round 2: «½», «¾», ’’ and ″, «1,5″», «1½ inch», «(F)» / «(M)», «femelă», «filet extern», «9VDC», ranges with «bari», «la», «intre ... si»,
+    U+2011, the max pressure «de lucru», «descarcare», «evacuare», «absorbție», «(H-max)», «până la 9 m», a 16x16x16 tee, «Diametru (0 mm)»"""
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    rng = lambda i: (sp[i]['work_bar']['lo'], sp[i]['work_bar']['hi'])
+    assert sp['36'] == {'thread_in': '1/2', 'thread_gender': 'male'} and sp['37'] == {'thread_in': '3/4', 'thread_gender': 'female'}
+    assert sp['38'] == {'thread_in': '1 1/2', 'thread_gender': 'male'} and sp['39'] == {'thread_in': '1 1/2', 'thread_gender': 'female'}
+    assert sp['40'] == {'thread_in': '3/4', 'thread_gender': 'female'} and sp['41'] == {'thread_in': '1', 'thread_gender': 'male'}
+    assert sp['42'] == {'thread_in': '3/4', 'thread_gender': 'female'} and sp['43'] == {'thread_in': '3/4', 'thread_gender': 'male'}
+    assert sp['44'] == {'thread_in': '1', 'valve_v': '9vdc'}
+    assert rng('45') == (1, 4) and rng('46') == (3, 5) and rng('47') == (2, 4) and rng('48') == (0.7, 10.3)
+    assert rng('49') == (1, 3) and 'work_bar' not in sp['51']
+    assert rng('50') == (2.5, 5)   # U+2011 between the bounds
+    assert sp['52'] == {'pipe_od_mm': '16', 'max_bar': 8} and sp['53'] == {'pipe_od_mm': '20', 'max_bar': 2.5}
+    assert sp['54'] == {'hose_in': ['1/2']}   # «rezistent până la 5,5 bar» may be the burst pressure: not read
+    assert sp['55'] == {'head_m': 40, 'suction_m': 8} and sp['56'] == {'head_m': 42, 'suction_m': 7} and sp['57'] == {'head_m': 3.5, 'suction_m': 9}
+    assert sp['58'] == {'head_m': 8}
+    assert sp['59'] == {'pipe_od_mm': '16'} and sp['60'] == {'pipe_od_mm': '16'} and sp['61'] == {} and sp['62'] == {}
+    assert sp['63'] == {'pipe_od_mm': '32', 'thread_gender': 'male'}
+    assert sp['68'] == {} and 'suction_m' not in sp['69'] and 'head_m' not in sp['69']
+
+
+AI_QUOTES = [   # (attr, quote of a real AI answer, reworded where it named a shop; the value the pack patterns must read, None = nothing)
+    ('work_bar', 'Presiune de lucru | 0,5 – 4 bar', [0.5, 4]), ('work_bar', 'Presiune recomandată: | ~1.0–5 bar', [1, 5]),
+    ('work_bar', 'Presiune de lucru: | aprox. 1 – 12 bar', [1, 12]), ('work_bar', 'Interval de operare 1,5–4,8 bar', [1.5, 4.8]),
+    ('work_bar', 'Presiune optimă: 0,8–1,2 bar', [0.8, 1.2]), ('work_bar', 'presiune de lucru cuprinsa intre 2 si 4 bar', [2, 4]),
+    ('work_bar', 'Presiune de operare: | ~2.0\u201110.0 bar', [2, 10]), ('work_bar', 'Presiune lucru = 3-5 bari', [3, 5]),
+    ('work_bar', 'Presiune de lucru (bar): 0,7', None), ('work_bar', 'Presiune maximă de lucru: 8 bari', None),
+    ('max_bar', 'Presiune maximă de lucru: 8 bari', [8]), ('max_bar', 'presiunea maxima de lucru:2.5 bari', [2.5]),
+    ('max_bar', 'Max. presiune de lucru | 0,4 bar', [0.4]), ('max_bar', 'Presiune maximă (Bar) | 2 Bar (35 PSI)', [2]),
+    ('max_bar', 'Presiune maxima de lucru: 5.5bar', [5.5]), ('max_bar', 'Presiune maximă: 6 bari', [6]),
+    ('max_bar', 'rezistent până la 5,5 bar', None),
+    ('head_m', 'Înălțime maximă refulare (H-max) | 3,5 m', [3.5]), ('head_m', 'Înălțimea de descărcare max: 7 m', [7]),
+    ('head_m', 'Cap de evacuare max.: 10 m', [10]), ('head_m', 'Inaltimea max de descarcare 62 M', [62]),
+    ('head_m', 'Înălțime maximă de refulare | ~1,8 m', [1.8]), ('head_m', 'Diametru evacuare: 32 mm', None),
+    ('suction_m', 'Adâncime aspirație: | până la 9 m', [9]), ('suction_m', 'Cap de absorbție max.: 2 m', [2]),
+    ('suction_m', 'Adancime de max de absorbtie 8.5 M', [8.5]), ('suction_m', 'Adâncime maximă de imersie: 7 m', None),
+    ('suction_m', 'Aspirație: da | Adâncime de imersie: 7 m', None),
+]
+AI_ENUM = [('thread_in', '½″ filet interior', '1/2'), ('thread_in', 'filet interior de ½’’', '1/2'), ('thread_in', '¾” filetat interior', '3/4'),
+           ('thread_in', 'Dimensiune filet (toli) – 1,5″ (FI)', '1 1/2'), ('thread_in', 'racorduri de 1½ inch filet interior', '1 1/2'),
+           ('thread_gender', 'Filet intrare: 1” (26/34) femelă', 'female'), ('thread_gender', 'G1/2(F) x G1/2(F)', 'female'),
+           ('thread_gender', 'Conexiune cu filet extern', 'male'), ('valve_v', 'solenoid 9VDC', '9vdc'),
+           ('pipe_od_mm', 'Diametru (0 mm): 16', '16'), ('pipe_od_mm', 'Teu conector stut egal tub picurare 16x16x16mm', '16')]
+
+
+def test_ai_quotes_are_checked_by_the_pack(pack):
+    """the AI reader's quotes are «checked» (not only «quoted») when the pack patterns read the same value"""
+    syn = pack['attr_synonyms']
+    for a, q, want in AI_QUOTES:
+        got = [vals for vals, _ in map_attrs.find_numbers(syn[a], q)]
+        if want is None:
+            assert got == [], (a, q, got)
+        else:
+            assert got and [round(x, 3) for x in got[0]] == want, (a, q, got)
+    for a, q, want in AI_ENUM:
+        assert set(map_attrs.enum_hits(syn[a], q)) == {want}, (a, q)
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -429,6 +528,35 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('22', DRIP, {}, 'fits', None),
     ('26', {}, {'thread_std': 'bsp', 'thread_in': '1/2'}, 'block', 'thread_std'),
     ('26', NPT, {}, 'block', 'thread'),
+    # round 2: a fit never rests on a side check alone while the key value is unread (review of the other markets, 2026-12-11)
+    ('63', {}, {'pipe_od_mm': '32', 'thread_in': '1', 'thread_gender': 'female'}, 'unknown', 'thread'),   # FE read, the size not: unknown
+    ('5', {}, {'pipe_od_mm': '32', 'thread_gender': 'female'}, 'unknown', 'thread'),   # the buyer gave no size: the gender alone never fits
+    ('7', {}, {'thread_gender': 'female'}, 'unknown', 'thread'),
+    ('22', {}, {'thread_std': 'bsp'}, 'unknown', 'thread'),     # BSP alone never fits
+    ('22', {}, {'thread_std': 'npt'}, 'block', 'thread_std'),   # another standard blocks whatever the size
+    ('7', {}, {'thread_gender': 'male'}, 'block', 'gender'),    # two male ends block whatever the size
+    ('64', {}, {'thread_in': '1/2', 'supply_bar': 3}, 'unknown', 'thread'),   # a sprinkler with no thread size read
+    ('65', {}, {'valve_v': '9vdc', 'supply_bar': 3}, 'unknown', 'coil'),      # a controller with no voltage read
+    ('66', WELL, {}, 'unknown', 'suction'),          # a surface pump with no suction height read: never a fit on the head alone
+    ('67', {}, {'water_depth_m': 6, 'lift_m': 30}, 'unknown', 'head'),
+    ('58', {}, {'water_depth_m': 10, 'lift_m': 6}, 'fits', None),   # a submersible pump has no suction limit
+    ('58', WELL, {}, 'block', 'head'),
+    ('55', {}, {'water_depth_m': 6, 'lift_m': 30}, 'fits', None),
+    ('55', WELL, {}, 'block', 'suction'),
+    ('57', WELL, {}, 'block', 'suction'),            # 9 m suction, water at 10 m
+    ('45', {}, {'thread_in': '1/2', 'thread_gender': 'female', 'supply_bar': 5}, 'warn', 'pressure'),
+    ('59', DRIP, {}, 'fits', None),
+    ('62', DRIP, {}, 'unknown', 'pipe'),
+    ('40', {}, {'thread_in': '3/4', 'thread_gender': 'male'}, 'fits', None),
+    ('41', {}, {'thread_in': '1', 'thread_gender': 'male'}, 'block', 'gender'),
+    ('44', BAT, {}, 'fits', None),
+    # round 2, after the rebuild of 11 shops: a key the buyer left empty while the product has it is unknown, never a fit on the pressure or the thread alone
+    ('4', HOSE12, {}, 'unknown', 'pipe'),            # a PE pipe for a hose buyer: the pressure alone never fits
+    ('9', DRIP, {}, 'unknown', 'hose'),              # a garden hose for a drip buyer
+    ('14', PE25, {}, 'unknown', 'coil'),             # a 9 V valve, the buyer gave no voltage: the thread alone never fits
+    ('12', NPT, {}, 'unknown', 'thread'),            # a 3/4" page with no BSP / NPT for an NPT buyer
+    ('12', {}, {'thread_in': '3/4', 'thread_gender': 'male', 'thread_std': 'bsp'}, 'unknown', 'thread'),
+    ('22', {}, {'thread_in': '3/4', 'thread_std': 'bsp'}, 'fits', None),
 ]
 
 

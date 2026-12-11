@@ -102,7 +102,8 @@
    "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
    "quote": "draws water from a depth of 8 metres",
    "rules": [
-    "pump_suction"
+    "pump_suction",
+    "pump_unread"
    ],
    "read": "2026-12-11",
    "note": "Kärcher BP 6.000 Garden: «Suction height (m) 8». A surface pump lifts water only up to the suction height its maker states."
@@ -112,7 +113,8 @@
    "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
    "quote": "Delivery head (m) max. 45",
    "rules": [
-    "pump_head"
+    "pump_head",
+    "pump_unread"
    ],
    "read": "2026-12-11",
    "note": "Kärcher BP 6.000 Garden, technical data: the maximum delivery head (at zero flow). A higher lift is beyond the pump."
@@ -122,7 +124,8 @@
    "url": "https://www.metabo.com/com/en/tools/water-and-pump-technology/irrigation/garden-pumps/p-3300-g-garden-pump/600963000",
    "quote": "Maximum suction height 8 m / 26 ft",
    "rules": [
-    "pump_suction"
+    "pump_suction",
+    "pump_unread"
    ],
    "read": "2026-12-11",
    "note": "Metabo (maker) garden pump P 3300 G, technical data. Second, independent maker for the suction limit."
@@ -132,7 +135,8 @@
    "url": "https://www.metabo.com/com/en/tools/water-and-pump-technology/irrigation/garden-pumps/p-3300-g-garden-pump/600963000",
    "quote": "Maximum delivery height 45 m / 148 ft",
    "rules": [
-    "pump_head"
+    "pump_head",
+    "pump_unread"
    ],
    "read": "2026-12-11",
    "note": "Metabo P 3300 G, technical data: the maximum delivery height."
