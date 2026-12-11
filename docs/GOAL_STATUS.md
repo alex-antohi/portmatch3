@@ -9,7 +9,7 @@
 | 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
 | aquarium | 13 shops built (6,269 products), round 2 in, published: 5 ports, 76.6% of 3,311 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a filter or pump with no rated volume read fits any tank (page max 60 l fits 400 l); role errors (pet food, dishwasher, terrarium lamp); rated_volume_upto 1 domain; terms «seen in» unknown |
 | irrigation | 12 shops built (5,457 products), round 3 and review round 1 fixes in (31b9815), published: 7 ports, 76.3% of 4,052 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 186; doubtful: pop-up rotors and a pressure regulator fit the drip and hose buyers through the tap thread (host meaning still open); garden_pump: 300 of 328 from one shop, with about 67 drainage/sewage, 12 pond and 32 normalised process pumps (real scope about 1,020 of 1,130); no held-out set |
-| powertools | not started | | |
+| powertools | 15 shops built (6,949 products), round 2 in (5282ebb), published: 6 ports, 68.0% of 1,654 pairs missing | PASS with line 9 OPEN (review round 1, 2026-12-11) | 0 false fits in 148; 1 false block (a flap disc page gives an «ideal» speed range 6.000-7.000 rpm, read as the maximum speed); disc and blade with no speed give warn, not unknown (lead decision open); battery_platform and shank_mm rows count corded tools and SDS bits as missing; about 15 wrong roles in tool_battery, oscillating_blade, multitool; t14 has about 35 rows with another product's title (0 fits); stale open_questions and decisions «Left out» (XGT, Einhell); no held-out set |
 | coffee | not started | | |
 | bike | not started | | |
 
@@ -624,3 +624,53 @@ Review agent, measured at HEAD 756bdc2 (fixes in cb85838 and 31b9815) in a `git 
 3. Say in the funnel method text that most «no fit port» products are outside the market (cameras, alarms, access control, gate automation).
 4. Minor: keep furniture, hubcaps, smart-home items (n13, n07) out of rack_accessory and an alarm-panel cabinet out of rack; decide whether the PDU buyers should see non-PDU parts.
 - Alex (2026-12-11): the brand word removed from knowledge/network in cb85838 stays in the git history (no rewrite, no force push). Current files are clean.
+
+## Review powertools (2026-12-11, round 1)
+Review agent, measured at HEAD ee99b8a (round 2 fixes in 5282ebb) in a `git archive` copy of HEAD with its own store, cache, build and publish folders in scratch (other agents edit network, aquarium, 3dprint, coffee, craft, bike and roles.json). Data folder: shops/t*, public/powertools/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **PASS with line 9 OPEN** (0 false fits; fixes below).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 21 shop.json with pack `powertools`; 15 with raw rows and a build (t04-t06, t08-t15, t17, t19-t21). |
+| 2 | PASS | 6,949 built (raw 7,075); all 15 shops 200+ (lowest t06 287, t08 305). Top shop 7.2% of built, 14.4% of the products in scope (t09). |
+| 3 | PASS | Publishable; 6 ports, shops_counted 13-15, products_should_have 143-473 (all 6 have 5+ shops and 100+ products); 6 non-null medians. The published files equal a HEAD rebuild (content equal; only stamps differ). |
+| 4 | PASS | market_gap, fit_funnel, value_sources and index pass their schemas. feed_readiness not publishable (crawls under 100 product pages). Funnel: 148 fits, 180 warn, 496 block over 9 buyers. |
+| 5 | PASS | 18 rules: safety 8, physical 4, standard 3, practice 3. Practice rules only warn (disc_diameter_small, blade_diameter_small, lxt_star). osc_interface never blocks. No tolerance. |
+| 6 | PASS | 18/18 rules have an evidence_id; every id is in evidence/powertools.json (33 quotes, none unused). |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,352 passed, 2 skipped (232 s). test_powertools_pack.py has 22 tests (two-size disc, «8.500 rot/min», M18 model code, Bosch blue code not read). |
+| 8 | PASS | 15 built shops have category_map, key_map, ai_reads (1,149 reads, 128 with a value). Every store job folder has its answer; the HEAD build made no new job. |
+| 9 | OPEN | `measure.check t09 --no-save`: build hit, no held-out set, products 481, role known 41.2%, port fill 44.8%, «OPEN», exit 3. No powertools shop has a golden folder. |
+| 10 | PASS | Funnel scope 1,377 (270 no fit port + 1,107 checkable). I read all 1,377 titles. Outside the market: about 15 (a laser level, a tiller, a barrel pump, a sprayer, hedge shears, garden-tool batteries, a 3,7 V cell, a rangefinder battery, a trimmer attachment, a hand multitool, a manual earth auger, 2 drill pumps). Real scope about 1,360. Unknown-role share 80.2% (5,572 of 6,949). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 33 quotes with id, url, quote, rules, read; 4-14 words; every listed rule exists. |
+| block rule: 2 domains, 1 standard or maker | PASS (weak) | bit_shank 3, chuck_capacity 3, disc_diameter 2, disc_speed 3, grinder_mount 4, blade_diameter 2, blade_speed 2, blade_bore 2 domains, each with a maker sheet. Weak: blade_bore's second source (SafeWork NSW) is about grinding wheels on a spindle, not saw blades; the platform rules have one maker per platform, and no quote says that two platforms do not fit (identity of the battery rail). Warn and unknown twins have 1 domain (allowed). |
+| URLs live + quote on page | PASS | 21 quotes found today on 12 pages: Bosch IN manual (3), SafeWork NSW (2), Weiler (3), Bosch X-LOCK (2), Makita USA X-LOCK, Bosch SDS help (2), RUKO (3), Milwaukee M18, Makita NZ XGT, Makita NZ LXT, Einhell, Bosch USA Starlock. |
+| decisions.md | PASS | P1-P13 with standards and quote ids; a table of the 15 v1 rules (kept / changed / dropped / refuted, why); round 2 and the fit review. Stale: «Left out» still says Einhell and Makita XGT have no maker page (both are in P11 now). |
+| terms.md | PASS (weak) | 76 rows, 68 seen in 2+ shops. 8 rows under 2 shops (disc de polizare 0; inel de reducție, StarlockPlus, StarlockMax, SDS - MAX, Li-HD, pânză sabie, pânză bandă 1). «OIS 14 shops» counts the variant «universal»; OIS itself is in 1 shop. |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 9, known_gaps 7, open_questions 7; rounds 0, pair_slots 0 rows. One open question is stale (XGT and Einhell were added in round 2). |
+| tolerances | PASS | No tolerance field. |
+
+### Risks
+- **False fits: none.** Read all 148 fit verdicts: SDS-plus hammer 95 (90 bits and chisels with «SDS-plus» or «SDS+» in the title, spec or description; I read the page text of the 4 short titles «<maker> <code>» and the formwork bit (spec «Sistem de prindere: SDS-Plus»)), grinder 125 mm classic 4 (diameter, 22,23 mm and 12,200-12,250 rpm on each page), StarlockPlus 7 (all Starlock blades), Makita LXT 19, Milwaukee M18 23 (LXT or M18 in the title or spec; the 2 AI reads quote «Tip acumulator: LXT» and the model page). 0 fits for the drill, X-LOCK and saw buyers.
+- Doubtful fits (2): a DeWalt «set înșurubat și găurit ... SDS Plus» fits the SDS-plus buyer (the set may hold hex bits that need a holder); an SDS+ extension for core bits fits as a drill bit (the fit is right, the role is wrong).
+- **False block (1 product, 2 verdicts):** a 125 mm flap disc whose page says «Viteza ideală de lucru: 6.000 – 7.000 rpm» is read as maximum 7,000 rpm and blocks both grinder buyers. The page gives no maximum speed: this must be warn (as disc_speed_missing). The other 26 speed values read from pages are maximum speeds (checked in the row text).
+- «A check that can block is skipped when the value is missing»: disc_speed and blade_speed skip a missing speed and the twins give **warn**, not unknown (40 warns carry this part; in 21 of them it is the only reason, so the product would fit if the speed were known). decisions.md marks it as a lead decision; the hard rule says missing = unknown. All other block rules have an unknown twin or write no part (the product then gets «Nu știm: nimic ... nu se leagă»).
+- Values: spot check of 20 AI reads with a value (seed 20261211): 20 of 20 on the page. Sample of 20 checkable products: values right; 1 wrong role (the extension as drill_bit). Wrong roles found in the scope read: tool_battery 12 of 49 (laser level, tiller, pumps, sprayer, hedge-shear kit, heated-jacket pack, an impact wrench, a concrete vibrator, cells), oscillating_blade 3 of 11 (a StarlockMax tool, a dust-extraction part, a trimmer attachment), multitool 3 of 15. None gives a fit.
+- **t14 related-product titles:** 10 rows are category pages that carry the title of one listed product, and about 25 product pages carry another product's title (a title-to-URL compare). 11 of the 35 get a role, all wrong (a drill page as a Bosch battery, a hammer page as an SDS-max bit). Effect on verdicts: 0 fits, 2 blocks (the Bosch 18V battery against the LXT and M18 buyers; right by chance, the real product is a Bosch 18V drill), the rest unknown. They also add about 11 wrong rows to the port counts of t14.
+- Public numbers: battery_platform (82.3% missing) counts corded tools: at least 96 of the 362 tools in the row have a watt rating and no battery word. shank_mm (98.5% missing) counts 110 SDS and hex bits, which have no round shank diameter. Both rows overstate «missing».
+- Shop name or domain in git HEAD or public files: none (every domain and name stem of the shops/t* shop.json vs every HEAD file and public/powertools; only generic words match).
+- Port row under 3 shops / median under 5 / min or max: none. Pooled count over 85% from one shop: none (top shop at most 20% of a row's products; t09 54.5% of the 11 discs with no diameter). One shop over 50% of products: no.
+- Robots recorded in all 15 crawls; no POST in portmatch/; no paid API call.
+
+### Fixes needed (most important first)
+1. Do not read an «ideal» or working speed range («Viteza ideală de lucru: 6.000 – 7.000 rpm») as the maximum speed; test with this text (warn, not block).
+2. Lead decision: disc_speed_missing and blade_speed_missing give warn; make them unknown if a warn counts as an allow (the hard rule says missing = unknown).
+3. Add port_applies: battery_platform only for cordless tools (and batteries and chargers), shank_mm only for round shanks; republish (the two rows overstate «missing»).
+4. Fix the t14 parse: skip category pages (`-c<digits>`) and take the title of the page's own product, not of a related-product block; rebuild t14.
+5. Roles: keep garden tools, pumps, sprayers, measuring tools, heated-clothing packs and loose cells out of tool_battery; a tool or a dust part out of oscillating_blade; a hand multitool and sanding sheets out of multitool; an extension or adapter out of drill_bit.
+6. Make one powertools held-out set so line 9 can pass.
+7. Minor: update open_questions and decisions «Left out» (XGT and Einhell are in the enum); recount «OIS» without the variant «universal»; mark or drop the 8 terms seen in under 2 shops.
+- Lead decision (2026-12-11): a missing disc or blade maximum speed gives unknown, not warn (hard rule: missing = unknown; it is a safety value). To do in powertools round 3 with the review fixes 1, 3-5.
