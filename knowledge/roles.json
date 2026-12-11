@@ -471,6 +471,51 @@
    "family": "power"
   },
   {
+   "id": "build_plate",
+   "label_ro": "Plăci de printare 3D (pat, foaie PEI)",
+   "family": "print_3d"
+  },
+  {
+   "id": "filament",
+   "label_ro": "Filament pentru imprimante 3D",
+   "family": "print_3d"
+  },
+  {
+   "id": "filament_dryer",
+   "label_ro": "Uscătoare de filament",
+   "family": "print_3d"
+  },
+  {
+   "id": "hotend",
+   "label_ro": "Hotend și capete de printare 3D",
+   "family": "print_3d"
+  },
+  {
+   "id": "print_nozzle",
+   "label_ro": "Duze pentru imprimante 3D",
+   "family": "print_3d"
+  },
+  {
+   "id": "print_resin",
+   "label_ro": "Rășini pentru imprimante 3D",
+   "family": "print_3d"
+  },
+  {
+   "id": "printer_3d",
+   "label_ro": "Imprimante 3D",
+   "family": "print_3d"
+  },
+  {
+   "id": "printer_enclosure",
+   "label_ro": "Incinte pentru imprimante 3D",
+   "family": "print_3d"
+  },
+  {
+   "id": "printer_part",
+   "label_ro": "Piese de schimb pentru imprimante 3D",
+   "family": "print_3d"
+  },
+  {
    "id": "pdu",
    "label_ro": "Prelungitoare de rack (PDU)",
    "family": "rack"
