@@ -210,6 +210,36 @@ def test_network_error_not_retried():
     assert f.urls().count(ORIGIN + '/a') == 1
 
 
+def test_cut_chunked_body_is_a_fetch_error():
+    """Bug (real crawl, 2026-12-11): a chunked body cut short (http.client.IncompleteRead) crashed the whole crawl. It is a fetch error of that URL."""
+    import http.client
+    fx, f = make({ORIGIN + '/a': http.client.IncompleteRead(b'<html>part', 500)})
+    with pytest.raises(FetchError) as e:
+        fx.fetch('/a')
+    assert 'network error' in e.value.reason and f.urls().count(ORIGIN + '/a') == 1
+
+
+def test_default_opener_cut_body_is_a_fetch_error(monkeypatch):
+    """the real opener: urlopen answers, then read() of the body raises IncompleteRead"""
+    import http.client
+    import urllib.request
+    from portmatch.extract import fetch as FX
+
+    class Resp:
+        status = 200
+        headers = {'Content-Type': 'text/html'}
+        def geturl(self): return ORIGIN + '/a'
+        def read(self): raise http.client.IncompleteRead(b'<html>part', 500)
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(urllib.request, 'urlopen', lambda req, timeout=None: Resp())
+    fx = Fetcher(ORIGIN, opener=FX.default_opener, sleep=lambda s: None)
+    fx._rp, fx.robots_status = __import__('urllib.robotparser').robotparser.RobotFileParser(), 200
+    fx._rp.parse([]); fx._rp.modified()
+    with pytest.raises(FetchError):
+        fx.fetch('/a')
+
+
 def test_off_host_refused_without_request():
     fx, f = make({})
     for u in ('https://other.example/x', 'http://evil.example/'):

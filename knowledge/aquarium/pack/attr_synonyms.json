@@ -74,7 +74,8 @@
    "(?:acvari\\w*|aquarium\\w*|tanks?)[^|\\d]{0,30}?(\\d{1,4})\\s*(?:l|litri)?\\s*[-–]\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)",
    "(?:[iî]ntre|de\\s+la|from)\\s+(\\d{1,4})\\s*(?:l\\s*)?(?:[sș]i|la|to|-)\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)",
    "^\\s*(\\d{1,4})\\s*(?:l|litri)?\\s*[-–]\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\s*$"
-  ]
+  ],
+  "ai_single": "none"
  },
  "rated_tank_max_l": {
   "type": "number",
@@ -165,7 +166,8 @@
   "re": [
    "(?:acvari\\w*|tanks?|aquariums?)[^|\\d]{0,30}?(\\d{2,3})\\s*(?:cm)?\\s*[-–]\\s*(\\d{2,3})\\s*cm\\b",
    "(?<![\\d.,x×])(\\d{2,3})\\s*[-–]\\s*(\\d{2,3})\\s*cm\\b"
-  ]
+  ],
+  "ai_single": "none"
  },
  "hose_mm": {
   "type": "enum",

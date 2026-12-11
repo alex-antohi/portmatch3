@@ -229,7 +229,8 @@
    "lo": "$lo",
    "hi": "$hi",
    "q": "$q"
-  }
+  },
+  "ai_single": "none"
  },
  "bed_temp_c": {
   "type": "range",
@@ -253,7 +254,8 @@
    "lo": "$lo",
    "hi": "$hi",
    "q": "$q"
-  }
+  },
+  "ai_single": "none"
  },
  "min_nozzle_mm": {
   "type": "number",

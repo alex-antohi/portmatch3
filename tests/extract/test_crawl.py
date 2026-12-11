@@ -203,6 +203,15 @@ def test_errors_not_in_a_row_do_not_stop(env):
     assert s['exit'] == 0 and s['errors'] == 8 and s['products_saved'] == 3
 
 
+def test_cut_chunked_body_is_counted_and_the_crawl_goes_on(env):
+    """Bug (real crawl, 2026-12-11): http.client.IncompleteRead on one page crashed the whole crawl"""
+    import http.client
+    routes = {ORIGIN + '/sm.xml': sitemap(*[ORIGIN + '/p%d' % i for i in range(1, 4)]), **products(3)}
+    routes[ORIGIN + '/p2'] = http.client.IncompleteRead(b'<html>part', 500)
+    s, shop = run(env, cfg_regex(), routes)
+    assert s['exit'] == 0 and s['errors'] == 1 and s['products_saved'] == 2 and ORIGIN + '/p3' in shop.calls
+
+
 def many_other_routes(n_other, n_prod=3):
     urls = [ORIGIN + '/o%d' % i for i in range(n_other)] + [ORIGIN + '/p%d' % i for i in range(1, n_prod + 1)]
     return {ORIGIN + '/sm.xml': sitemap(*urls), **{u: PLAIN for u in urls if '/o' in u}, **products(n_prod)}

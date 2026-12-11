@@ -28,7 +28,7 @@ Optional in the same pass: facet filter group names on category pages; the 21m c
 ## B. v2 crawler design
 
 Modules under `portmatch/extract/`:
-- `fetch.py`: the one fetcher. GET only. `urllib.robotparser` per URL plus the v1 AI-agent / content-signal rules. Honours Crawl-delay when larger than the delay. One request at a time per host. Retry 2 times with backoff on 5xx or timeout only. **Hard STOP** on 403, 429, a bot-check or CAPTCHA page, a redirect to a login, an age gate. Never follows a search, cart, account or form URL.
+- `fetch.py`: the one fetcher. GET only. `urllib.robotparser` per URL plus the v1 AI-agent / content-signal rules. Honours Crawl-delay when larger than the delay. One request at a time per host. Retry 2 times with backoff on 5xx or timeout only. A network error (connection reset, a chunked body cut short: `http.client.IncompleteRead`) is a fetch error of that URL: counted in `errors`, the crawl goes on (5 in a row stop it). **Hard STOP** on 403, 429, a bot-check or CAPTCHA page, a redirect to a login, an age gate. Never follows a search, cart, account or form URL.
 - `snapshot.py`: writes gzip pages and an index line; resume = "URL already in the index".
 - `discover.py`: three strategies: `sitemap_all`, `sitemap_regex`, `menu_listing` (`cap`, `follow_pages`).
 - `page_facts.py`: offline. Snapshot -> JSON-LD blocks, microdata and OG flags, related links, facet group names.

@@ -41,6 +41,15 @@ def keymatch(speckey, keys):
     return False
 
 
+def spec_not_key(speckey, entry):
+    """a spec key that matches one of the entry's `not_keys` carries another value («Total load» is not «load»), unless it is exactly one of
+    the entry's keys (the pack names that key itself)"""
+    nk = entry.get('not_keys')
+    if not nk or not keymatch(speckey, nk): return False
+    k = fold(speckey).strip(' :')
+    return not any(k == fold(e) for e in entry.get('keys') or [])
+
+
 def quote_around(text, m, w=60):
     a, b = max(0, m.start() - w), min(len(text), m.end() + w)
     q = text[a:b].strip()
@@ -123,7 +132,7 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
     cands = []       # (source, value, quote)
     notes = []
     title, desc = row['title'], PC.own_text(row_desc(row), row['title'])   # v20 (L121): never the values of OTHER products the description lists (variant tables, «Vezi si alte ...»)
-    spec_items = [(k, v) for k, v in row['spec'].items() if keymatch(k, entry.get('keys') or [])]
+    spec_items = [(k, v) for k, v in row['spec'].items() if keymatch(k, entry.get('keys') or []) and not spec_not_key(k, entry)]
     for grp in entry.get('compose') or []:   # v20 (L121): one value written over several spec lines («Metric : 14mm» + «Pas filet : 1,5mm») is read as ONE spec text
         parts = [(k, v) for g in grp for k, v in row['spec'].items() if keymatch(k, [g])]
         if len(parts) == len(grp): spec_items = spec_items + [(' + '.join(grp), ' '.join('%s %s' % (k, v) for k, v in parts))]
@@ -302,7 +311,7 @@ def variant_options(row, syn, role):
     for k, val in (row.get('spec') or {}).items():
         items = [x.strip() for x in re.split(r'\s*,\s+', str(val)) if x.strip()]   # «, » joins variant terms; «57,1» stays one number
         if not 2 <= len(items) <= 12 or any(len(x) > 30 for x in items): continue
-        es = [e for e in syn.values() if keymatch(k, e.get('keys') or []) and (not e.get('roles') or role in e['roles'])]
+        es = [e for e in syn.values() if keymatch(k, e.get('keys') or []) and not spec_not_key(k, e) and (not e.get('roles') or role in e['roles'])]
         if es and not any(e.get('multi') for e in es): out[k] = items
     return out
 
@@ -396,7 +405,7 @@ def template_keys(rows, roles, syn, first, nouns=None):
     for r in rows:
         conf = first[r['id']][2]
         for a, e in syn.items():
-            ks = [k for k in r['spec'] if keymatch(k, e.get('keys') or [])]
+            ks = [k for k in r['spec'] if keymatch(k, e.get('keys') or []) and not spec_not_key(k, e)]
             if not ks: continue
             c = conf.get(a)
             has_title = bool(c and 'title' in (c.get('values') or {})) or first[r['id']][1].get(a) == 'title'

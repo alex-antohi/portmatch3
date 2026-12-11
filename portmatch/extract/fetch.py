@@ -10,7 +10,8 @@ Rules, all enforced here and nowhere else:
   These raise `UrlRefused` (a normal skip, not a stop). No request is sent.
 - Conditional GET (`fetch(url, etag, last_modified)`): a 304 is a normal result (unchanged). ETag and Last-Modified
   of every answer are kept in the FetchResult.
-- Retry 2 times (3 tries in all) with backoff on 5xx or timeout only. After that: `FetchError`.
+- Retry 2 times (3 tries in all) with backoff on 5xx or timeout only. After that: `FetchError`. A network error (connection reset, a
+  body cut short: `http.client.IncompleteRead` and the other `http.client.HTTPException`s) is a `FetchError` at once, never a crash.
 - Hard STOP (`CrawlStop`): 403, 429, any other 4xx except 404/410 on robots only, a bot-check or CAPTCHA page,
   a redirect to a login/account URL or to another host, an age-gate page. 404 is a normal result.
 - Every request sends `Accept-Encoding: gzip`; an answer with `Content-Encoding: gzip` is decoded here (a bad gzip body stays as it is).
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import http.client
 import re
 import socket
 import time
@@ -321,7 +323,7 @@ class Fetcher:
                 self._last = self.clock()
                 last_reason, last_status = 'timeout', None
                 continue
-            except OSError as e:  # URLError, connection reset: not retried, not a stop
+            except (OSError, http.client.HTTPException) as e:  # URLError, connection reset, a chunked body cut short (IncompleteRead): not retried, not a stop
                 self._last = self.clock()
                 raise FetchError('network error (%s)' % e, url) from e
             self._last = self.clock()

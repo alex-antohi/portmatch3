@@ -440,7 +440,8 @@
    "\\bawg\\s*(?=(?:2[3-6]\\s*(?:-|–|~|/)\\s*22|2[4-6]\\s*(?:-|–|~|/)\\s*23|2[56]\\s*(?:-|–|~|/)\\s*24|26\\s*(?:-|–|~|/)\\s*25)(?!\\d))(?=\\d{2}\\s*(?:-|–|~|/)\\s*(\\d{2}))(\\d{2})"
   ],
   "port": "awg",
-  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3."
+  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3.",
+  "ai_single": "none"
  },
  "conductor_mm": {
   "type": "number",

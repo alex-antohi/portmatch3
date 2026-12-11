@@ -80,7 +80,8 @@
    "(?:g[aă]ur\\w*|orifici\\w*|hole)\\s*(?:(?:mare|mic[aă]|larg[aă]|interioar[aă]|rotund[aă]|p[aă]trat[aă]|triunghiular[aă])\\s*)?(?:de\\s+la\\s*|de\\s*|:\\s*|=\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*(?:-|–|—|~|p[aâ]n[aă] la|la)\\s*(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
   ],
   "note": "principle M2 (Alex, 2026-11-29): a hole written as a range «gaură 0,8–1,1 mm», «orificiu 1 ~ 2,5 mm» is kept as a range (lo, hi), never as one value; class B22m (beads 22m): «gaură de la 0,5 la 0,8 mm» is the same range; class R17m (beads 17m, fresh crawl): the title and the text give two DIFFERENT holes («gaura 0.6 mm» / «gaura 0.4mm»): both figures are kept as bounds with conflict: true (portmatch.build.map_attrs.conflict_bounds); hole_mm stays unknown and goes to the admin",
-  "from_conflict": "hole_mm"
+  "from_conflict": "hole_mm",
+  "ai_single": "none"
  },
  "no_through_hole": {
   "type": "bool",
@@ -251,7 +252,8 @@
    "hi": "$hi",
    "q": "$q"
   },
-  "port": "rec_needle_mm_range"
+  "port": "rec_needle_mm_range",
+  "ai_single": "none"
  },
  "rec_needle1": {
   "type": "number",
@@ -283,7 +285,8 @@
    "hi": "$hi",
    "q": "$q"
   },
-  "port": "rec_hook_mm_range"
+  "port": "rec_hook_mm_range",
+  "ai_single": "none"
  },
  "rec_hook1": {
   "type": "number",

@@ -61,8 +61,13 @@ def port_values_one_port(pv, pack):
 
 def ai_value(entry, value, quote):
     """an ai_read value in the pack's value shape, as map_attrs gives a page value of the same port ({k, q} / {v, q} with the checked quote);
-    a list port (`multi`) holds a list of keys. A range is never made from the one number a reader returns: kept as read."""
-    if entry.get('type') == 'range': return value
+    a list port (`multi`) holds a list of keys. A range port holds [lo, hi], or [n] when the page states one number: [n] is the range n-n
+    (never wider than the quote says), or nothing when the pack sets `ai_single: "none"` on the entry. An old reading of a range port (one
+    bare number, asked as «a number» before 2026-12-11) gives nothing: the port stays missing and is asked again as a range. -> None = no value"""
+    if entry.get('type') == 'range':
+        if not isinstance(value, list) or not value or (len(value) == 1 and entry.get('ai_single') == 'none'): return None
+        lo, hi = value[0], value[-1]
+        return shape_apply(entry, [lo, hi], quote, {'$lo': lo, '$hi': hi})
     return shape_apply(entry, [value] if entry.get('multi') else value, quote)
 
 
@@ -119,7 +124,7 @@ def build(site_dir, write=True, ai_backends=('api', 'agent')):   # final tests: 
             elif any(known((x.get('sp') or {}).get(a)) for x in p.get('var') or []):   # v20.17 (L140): the value differs per variant: the list of offered values, a verdict per variant
                 vs = [x['sp'][a] for x in p['var'] if known((x.get('sp') or {}).get(a))]
                 pv[a] = {'value': [v for i_, v in enumerate(vs) if v not in vs[:i_]], 'source': 'page', 'where': 'variants: ' + ', '.join(x['l'] for x in p['var'])[:120], 'varies': True}
-            elif a in ai.get(k, {}): x = ai[k][a]; pv[a] = {'value': ai_value(syn.get(a) or {}, x['value'], x['quote'][:200]), 'source': 'ai_read', 'quote': x['quote'][:200], 'check': x['check'], 'model': x.get('model') or '', 'backend': x['backend']}
+            elif a in ai.get(k, {}) and (aiv := ai_value(syn.get(a) or {}, ai[k][a]['value'], ai[k][a]['quote'][:200])) is not None: x = ai[k][a]; pv[a] = {'value': aiv, 'source': 'ai_read', 'quote': x['quote'][:200], 'check': x['check'], 'model': x.get('model') or '', 'backend': x['backend']}
             elif a in filled.get(i, {}): f = filled[i][a]; pv[a] = {'value': f['value'], 'source': 'inferred', 'rule': f['rule'], 'agree': f['agree'], 'from': (f.get('from') or '')[:120]}
             else: pv[a] = {'value': None, 'source': 'missing'}
         pv = port_values_one_port(port_values_optional(pv, pack), pack)

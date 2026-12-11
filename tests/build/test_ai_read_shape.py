@@ -55,5 +55,25 @@ def test_shape_of_ai_value_multi_and_range():
     multi = {'type': 'enum', 'multi': True, 'shape': {'k': '$v', 'q': '$q'}}
     assert E.ai_value(multi, 'c13', 'C13') == {'k': ['c13'], 'q': 'C13'}                   # a list port: the page writes a list of keys
     rng = {'type': 'range', 'shape': {'lo': '$lo', 'hi': '$hi', 'q': '$q'}}
-    assert E.ai_value(rng, 23.0, '23AWG') == 23.0                                         # a range is never made from one number: kept as read
+    assert E.ai_value(rng, [22.0, 24.0], '22-24AWG') == {'lo': 22.0, 'hi': 24.0, 'q': '22-24AWG'}   # a range reading: lo/hi as a page range
+    assert E.ai_value(rng, [23.0], '23AWG') == {'lo': 23.0, 'hi': 23.0, 'q': '23AWG'}       # one number: never wider than the quote says
+    assert E.ai_value(dict(rng, ai_single='none'), [23.0], '23AWG') is None                # the pack does not use one number as a range
+    assert E.ai_value(rng, 23.0, '23AWG') is None                                          # an old reading (asked as «a number»): not used
+    assert E.ai_value({'type': 'range'}, [1.0, 2.0], 'q') == [1.0, 2.0]                     # no shape: the bare pair, as map_attrs gives it
     assert E.ai_value({'type': 'enum'}, '19', 'q') == '19'                                 # no shape in the pack: bare, as the page value
+
+
+def test_old_range_reading_is_missing_and_a_range_reading_reaches_lo_hi(build_root):
+    """Bug (3dprint round 2): an AI number on a range port counted as filled but had no lo/hi, so no rule read it"""
+    d = make_shop(build_root)
+    rng = 'awg_range'   # a range port of the patch panel
+    st = json.loads((d / 'data' / 'ai_reads.json').read_text(encoding='utf-8'))
+    st['reads']['k1']['by']['agent']['values'][rng] = {'value': 23.0, 'quote': '23AWG', 'check': 'quoted'}
+    _w(d / 'data' / 'ai_reads.json', st)
+    out = E.build(d, write=False)
+    b = next(p for p in out['products']['products'] if p['id'].endswith('b'))['ports']
+    assert b[rng]['source'] in ('missing', 'not_applicable') and b[rng]['value'] is None   # no value (one port read by two attrs: not_applicable)
+    st['reads']['k1']['by']['agent']['values'][rng] = {'value': [22.0, 24.0], 'quote': '22-24AWG', 'check': 'quoted'}
+    _w(d / 'data' / 'ai_reads.json', st)
+    b = next(p for p in E.build(d, write=False)['products']['products'] if p['id'].endswith('b'))['ports']
+    assert b[rng]['source'] == 'ai_read' and b[rng]['value']['lo'] == 22.0 and b[rng]['value']['hi'] == 24.0
