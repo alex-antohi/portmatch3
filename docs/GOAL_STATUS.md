@@ -2,8 +2,8 @@
 
 | market | step | review | open |
 |---|---|---|---|
-| craft | published (36 shops) | not reviewed | deep-research files to check |
-| network | published (9 shops) | not reviewed | deep-research files to check |
+| craft | 36 shops built (48,314 products), published: 6 ports, 55.2% of 30,572 pairs missing | FAIL (review round 1, 2026-12-11; line 9 PASS: 6 held-out shops, 0 false allows) | deep research never ported to the goal format: evidence is the v1 file (no id, no rules[], placeholder URLs, 11 of 18 quotes 15+ words), 0 of 36 rules have an evidence_id; terms.md 30 rows; no test_craft_pack.py; decisions.md has no v1 rule table and an M6 row that the pack no longer follows; 448 oval holes «AxB mm» read as the larger side |
+| network | 9 shops built (5,909 products), published: 14 ports, 47.3% of 5,207 pairs missing | FAIL (review round 1, 2026-12-11; line 9 PASS: 4 held-out shops, 0 false allows) | false fits: a rack device with an unread depth fits every rack depth (4 KVM consoles 585-689 mm deep, depth on the page, fit the 450 mm rack); 23 block rules rest on 1 source each (Wikipedia or a placeholder URL); 7 of 16 quotes 15+ words; terms.md 33 rows; no known_gaps.json |
 | wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
 | carbulbs | 12 shops built (6,288 products), round 2 and pre-review fixes in, published: 4 ports, 29.3% of 2,583 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: 10 LED bulbs with no CAN-bus word fit the CAN-bus buyer (the pack's own «nu știm» is dropped: canbus is not a main slot); about 330 of 516 car_part products are phone holders, USB/PC cables, engine mounts (real scope about 925, under 1,000); 3 of 12 shops sell no car bulb; «12V și 24V» read as 12 (false block) |
 | 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
@@ -368,3 +368,94 @@ Review agent, measured at HEAD 3604552 (includes 0fee087; a `git archive` copy o
 - aquarium: 0 open AI jobs (754 page reads answered); republished: 5 ports, 71.8% of 3,105 pairs missing; 5,008 products, 2,463 in scope. Gap: 17 «both» water-type answers dropped (orders like «apă dulce şi ... marine», «apa dulce | apa sarata»). Review round 2 after the engine «unknown never fits» change.
 - coffee: 13 shops built (c03, c04, c06-c12, c15-c17, c19); bike: 12 built. AI jobs agent running.
 - 3dprint: 0 open AI jobs (1,838 page reads answered); republished: 6 ports, 50.5% of 10,644 pairs missing; 6,623 products, 3,874 in scope. Pack bug for the next 3dprint fix: the abrasive yes pattern matches inside «non-abraziv» (a false yes); add «non-abraziv»/«neabraziv» to no. Review round 2 after the engine «unknown never fits» change (5,567 fits over 6 buyers looks high: check).
+
+## Review craft (2026-12-11, round 1)
+Review agent, measured at HEAD 0088405 (a `git archive` copy of HEAD with its own store, build cache and public folder in scratch; the HEAD build keys of all 36 craft shops equal the existing cache entries, so the builds were copied, not rebuilt). Data folder: shops/<craft ids>, public/craft/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (deep research not done; no false fit found; line 9 PASS).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 43 shop.json with pack `craft`; 36 with raw rows and a build (7 have no raw rows). |
+| 2 | PASS | 48,314 built (= raw rows); 33 shops with 200+ (3 under: 123, 157, 173). Top shop 26.2% of built; the same shop gives 50.7% of all fit verdicts. |
+| 3 | PASS | Publishable; 6 ports, shops_counted 10-35, products_should_have 395-26,642; 4 non-null medians (rec_hook, rec_needle null: 2 shops with 5+ products). A HEAD rebuild gives the same rows; the published file differs only in a method note (it was written at 13:15Z with the uncommitted market/gap.py, but stamped 0088405). |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index (public_index) schema-valid; the three data files publishable and equal to a HEAD rebuild. feed_readiness not publishable (crawls under 100 product pages). |
+| 5 | PASS | 36 rules: physical 17, practice 19. Every block comes from a physical rule (thing thicker than the hole; page says «no through hole»); the assumed 0,1-0,5 mm margins only make a warn band. Practice is capped to warn. |
+| 6 | FAIL | 0 of 36 rules have an `evidence_id`; evidence/craft.json is the v1 list (fields pack, rule number, from, to, url, quote: no id). 13 rules carry an evidence_url, all on placeholder hosts (`shop-k.example.test` ...). |
+| 7 | FAIL (file) | `pytest -q tests` at HEAD: 1,300 passed, 2 skipped (166 s); test_no_shop_data and the generic-engine tests pass. `tests/packs/test_craft_pack.py` does not exist (craft is tested through the craft1-3 fixtures and test_craft_reads_17m / roles_23m / roles_24m, which are tied to single shops). |
+| 8 | PASS | 36 built shops have category_map, key_map, ai_reads in shops/<id>/ai/; the 6 shops with ai_catmap / ai_keymap folders have an answer for each job; no other job folder. AI reads all `claude-desktop-agent`. |
+| 9 | PASS | `measure.check --no-save` on 17m, 19m, 21m, 22m, 23m, 24m: build hit, every held-out set 0 false allows (holdout 35-55 correct of 40-60; holdout_final 49-55 of 53-59), exit 0. Lost cases include 2 false blocks (23m f41, 24m h24). |
+| 10 | PASS | Scope 38,982 (8,805 no fit port + 30,177 checkable). Unknown-role share 19.3% (9,332 of 48,314). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | FAIL | 18 v1 entries; no `id`, `rules[]` or `read`; 16 of 18 URLs are placeholders (`shop-j/k/m/n/p.example.test`); 1 entry `not_found`. 11 of 18 quotes are 15+ words (up to 26). 5 entries are for sewing / knitting / embroidery rules the pack does not have. |
+| block rule: 2 domains, 1 standard or maker | FAIL | No rule is linked to a quote. The 17 physical rules rest on 3 placeholder retailer pages. No standard or maker sheet. |
+| URLs live + quote on page | FAIL (2 checkable) | Only 2 URLs are real (a sewing-machine maker manual, an embroidery-thread maker page): both 200, 5 quotes found, but they back no pack rule. One placeholder resolved by hand (a US bead retailer crimp chart): 200, quote found. The other placeholders cannot be checked. |
+| decisions.md | FAIL | M1-M5 with rule ids and basis, but no standard name or number and no v1 rule table (kept / changed / refuted / dropped), although the pack came from v1 (evidence rule numbers 1-529, converted_craft.engine.json). M6 (jump ring) is listed as open with «nu știm», but rule `jump_ring_wire` now gives fits by the ring wire alone (51 fit verdicts). |
+| terms.md | FAIL | 30 rows (3 port rows + 27 terms), no «seen in» column. Own count (title, categories, spec, facts; diacritics folded): 27 of 30 rows in 2+ shops. Under 40. |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | rounds 3, hosts 9 (4 profile hosts with invented sources), pair_slots 5 rows, known_gaps 23, open_questions 1. |
+| tolerances | PASS | 15 tolerances `assumed` (0,1-0,5 mm clearance, needle / hook 0,5 mm): each only widens a warn band; the block is the physical edge. |
+
+### Risks
+- False fits: none found. Read 40 random fit verdicts (seed 20261211) plus 4 per role for 16 roles: every hole, thickness, inner diameter and ring wire is on the page (spec «Orificii», title «gaură», description), and the cord or wire is thinner than the hole.
+- **Wrong values.** 448 products whose hole is written «AxB mm» (oval or slot hole, «Orificii: 6x3mm», «10.5x4mm») read the LARGER side as hole_mm (440 of 448). A cord between the two sides would get a false fit; today's reference buyers (cords up to 2 mm) do not hit it. Read the smaller side, or unknown as for a flat cord (M3).
+- Roles: sample of 20 checkable products: 18 right, 2 doubtful (flat-back half pearls «emisferă» as bead; they have no hole value, so no verdict). Also seen: «Fir transparent, gută, 0.2 mm» as elastic_cord (terms.md says gută is not elastic); no verdict changes.
+- Values: 16,350 port values; every page and ai_read quote found in the crawled row text except 76 (68 page quotes that join the title and a sibling title of the same page, giving a hole range: conservative; 3 ai_read; 5 inferred from a sibling page).
+- Shop name or domain in git or public files: none (219 domains of all shops/*/shop.json and their name stems vs every git ls-files file and public/craft; stem hits are common Romanian words).
+- Port row under 3 shops / median under 5 / min or max: none (min/max only as method thresholds). Pooled count over 85% from one shop: none (top shop 21-50% per port). One shop over 50% of products: no (26.2%); one shop gives 50.7% of fit verdicts.
+- Rules tuned to one shop: pack tests and roles named after single shops (17m, 23m, 24m); terms.md was «written from two shops».
+- Robots recorded for all 36 shops (crawl.json or crawl notes); no POST in portmatch/; no paid API call.
+
+### Fixes needed (most important first)
+1. Port the deep research to the goal format: evidence/craft.json with id, real URL, quote under 15 words, rules[], read; an `evidence_id` on all 36 rules; every rule that can block with 2 independent domains, one a maker sheet or standard (for example a bead maker hole table and a beading-wire maker sheet).
+2. Read an «AxB mm» hole as its smaller side (or unknown); test with «Orificii: 10.5x4mm» against a 5 mm cord (must not fit).
+3. terms.md: 40+ terms with port, unit, variants and «seen in» (2+ shops).
+4. decisions.md: standard names, a v1 rule table (kept / changed / refuted / dropped), and close M6 as the pack now works (`jump_ring_wire`).
+5. Add tests/packs/test_craft_pack.py (synthetic pages, not tied to one shop).
+
+## Review network (2026-12-11, round 1)
+Review agent, measured at HEAD 0088405 (same HEAD copy; the 9 network shops had no cache entry for the HEAD key, so they were rebuilt in scratch, 56 s). Data folder: shops/n*, public/network/. Verdict: **FAIL** (false fits found; line 9 PASS).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 15 shop.json with pack `network`; 9 with raw rows and a build (n02, n04-n07, n11, n13, n16, n17). |
+| 2 | PASS | 5,909 built (= raw rows); all 9 shops with 200+ (lowest 366). Top shop 18.3%. |
+| 3 | PASS | Publishable; 14 ports, shops_counted 5-9, products_should_have 178-837; 12 non-null medians. Equal to a HEAD rebuild except the method note (same as craft). |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index schema-valid; publishable. fit_funnel: HEAD gives 1,311 fits and 2,498 decided, the published file 1,310 and 2,497. feed_readiness.json in public/network is the old 2026-12-02 file on 4 shops (HEAD says not publishable); it was never removed. |
+| 5 | PASS | 33 rules: physical 14, standard 8, practice 4, safety 3, list 3, identity 1. Practice warns; list blocks need the page quote. |
+| 6 | PASS | 33/33 evidence_id in evidence/network.json (16 quotes); evidence_url and evidence_quote equal the file. |
+| 7 | PASS | Same run: 1,300 passed, 2 skipped. test_network_pack.py exists; generic-engine and no-shop-data tests pass. |
+| 8 | PASS | 9 built shops have the 3 AI files; n02, n04-n06 job folders (catmap, keymap, n04 valuemap) all answered. |
+| 9 | PASS | `measure.check --no-save` on n02, n04, n05, n06: 0 false allows in every held-out set (holdout 56-59 of 53-60; holdout_final 37-48 of 39-50), exit 0. Lost cases include 4 false blocks (n02 g007, n05 g028, n06 h037, g027). |
+| 10 | PASS (weak) | Scope 4,753 (3,596 no fit port + 1,157 checkable). But the «no fit port» part is mostly not this market: cameras 551, alarm 315, access points 200, access control 192, gate automation 167, fire alarm 112, solar 79 ... Rack, cabling and rack-power roles: about 1,160 checkable plus about 530 tools, fibre and connector parts: still over 1,000. Unknown-role share 19.6% (1,156 of 5,909). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | FAIL | 16 quotes with id, url, quote, rules, read. 7 quotes are 15+ words (15, 15, 16, 16, 18, 18, 18). 7 URLs are placeholders (`shop-a.example.test` x3, `shop-26/27/28.example.test`, `n04.example.test` x2), so 12 rules point to a URL nobody can open. |
+| block rule: 2 domains, 1 standard or maker | FAIL | Every rule cites ONE quote. 23 rules can block; their only sources are en.wikipedia.org (14 rules), a placeholder vendor blog (4: conductor, conductor_cable, od_plug, od_cable) or a shop page (rack_load, pdu_count, rack_floor_for_wall, dev_rack_depth_list). No IEC, EIA or TIA text and no maker sheet. |
+| URLs live + quote on page | PASS (live ones) | 6 GETs (all Wikipedia evidence URLs), all 200, 8 quotes found: 19-inch rack (3), Category 6 cable, American wire gauge, IEC 60320, Schuko, Low smoke zero halogen. The 7 placeholder URLs cannot be checked. |
+| decisions.md | PASS (weak) | P1-P13 with standard names (EIA-310, IEC 60297, TIA-568, IEC 60320, CEE 7), rule ids and basis; N1-N5 open. No v1 pack existed for network, so no v1 table is due. |
+| terms.md | FAIL | 33 rows (9 port rows + 24 terms), no «seen in» column. Own count (same method as craft, rough): 23 of 33 rows in 2+ shops. Under 40. |
+| rounds, hosts, pair_slots, known_gaps, open_questions | FAIL | hosts 15, pair_slots 7 rows, open_questions 2; rounds 0; `pack/known_gaps.json` does not exist. |
+| tolerances | PASS | dev_depth and rack_depth: a 100 mm margin `assumed`, warn only (block only when the device is as deep as the rack). Others `standard`, `physical`, `page`. |
+
+### Risks
+- **False fits (most important).** Read 40 random fit verdicts (seed 20261211): 1 false, 1 doubtful, 38 right (racks, shelves, patch cords, PDUs: values on the page match the buyer).
+  - A rack device with no depth read fits a buyer who gave his rack depth: `dev_depth` applies only when the product has a depth and there is no unknown twin (racks have `rack_depth_unknown`, units have `dev_u_unknown`). 143 fit verdicts for the 800 mm and 450 mm rack buyers have no depth part (rack_device 12, switch 10, shelf 19, PDU 28, patch panel 26, accessory 34, cable manager 14). Proven false: 4 KVM consoles (n04) whose page says «Dimensiuni: 640.2 x 483 x 44 mm (adâncime x lățime x înălțime)» (585-689 mm) fit the «Rack de perete 19″ 9U, adâncime 450 mm» buyer. The depth is on the page and not read.
+  - Same pattern on `cable_od` (a main slot): 82 cable and patch-cord fits for the «mufe ... cablu până la Ø 7 mm» buyer and 2 plug fits for the Ø 6 mm buyer have no diameter on the product. Doubtful: a Cat6A F/FTP 23 AWG LSZH bulk cable fits the Ø 7 mm plug buyer (such cables are often over 7 mm).
+- Roles: sample of 20 checkable products: 19 right, 1 wrong (a DIN-rail holder for keystones as keystone). Also seen: a 0,5 m Cat6A patch cable as network_cable.
+- Values: 3,015 port values; every page and ai_read quote is in the crawled row text or crawl page facts (15 page quotes differ only by diacritics); 3 values inferred from a sibling page (rack load 60 kg, rack depth).
+- Shop name or domain in git or public files: none (same check as craft). terms.md names the brand behind placeholder shop-a, which makes that placeholder easy to undo.
+- Port row under 3 shops / median under 5 / min or max: none. Pooled count over 85% from one shop: none (top shop 30-66% per port). One shop over 50% of products: no (18.3%).
+- Rules from one shop: rack_floor_for_wall and dev_rack_depth_list rest on one n04 page; rack_load and pdu_count on one shop-a page (page-quote rules, so acceptable as list or safety with the product's own quote, but not 2 domains).
+- Robots recorded for all 9 shops; no POST; no paid API call.
+
+### Fixes needed (most important first)
+1. Stop the false fits: a device role (at least rack_device, switch) with no depth for a buyer who gave a rack depth must give unknown (a `dev_depth_unknown` twin, as for racks); read «Dimensiuni: A x B x C mm (adâncime x lățime x înălțime)» as the device depth. Test: the KVM console page against the 450 mm rack must block. Same for `cable_od` (cable or plug with no diameter, buyer gave one: unknown).
+2. Give every rule that can block a second independent source, one a standard text or a maker sheet (IEC 60297 / EIA-310, TIA-568 / ISO 11801, IEC 60320, a plug maker sheet); replace the 7 placeholder URLs with real ones; cut the 7 long quotes under 15 words.
+3. terms.md: 40+ terms with «seen in» (2+ shops).
+4. Add pack/known_gaps.json (not empty).
+5. Remove or regenerate the stale public/network/feed_readiness.json; in the funnel or method text, say that most «no fit port» products are security and active-network gear outside the market.
