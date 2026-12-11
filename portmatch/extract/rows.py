@@ -348,8 +348,63 @@ def _md_offers(props):
     return out
 
 
-def _md_values(soup):
-    scope = _md_scope(soup, r'(^|\s)https?://(www\.)?schema\.org/Product(\s|$)')
+_MD_PRODUCT = r'(^|\s)https?://(www\.)?schema\.org/Product(\s|$)'
+# a block of other products: related / accessory / recommendation widgets (generic class or id words of shop themes)
+_RELATED_BOX = re.compile(r'related|accessor|similar|recommend|up-?sell|cross-?sell|also|recent|viewed|bought|together|bundle|'
+                          r'carousel|slider|swiper', re.I)
+MIN_LISTING_BLOCKS = 3      # this many product blocks of other pages, outside a related box, and none is this product: a listing
+
+
+def _url_keys(u):
+    k = product_key(str(u).split('#')[0])
+    return {k, k.split('?')[0]}
+
+
+def _in_related_box(el):
+    for a in el.parents:
+        if getattr(a, 'attrs', None) is None:
+            continue
+        cls = a.get('class') or []
+        words = ' '.join(cls if isinstance(cls, list) else [cls]) + ' ' + str(a.get('id') or '')
+        if _RELATED_BOX.search(words):
+            return True
+    return False
+
+
+def _md_product(soup, page_keys, h1):
+    """the microdata Product block of THIS page -> (scope or None, kind). kind: 'page' (the block is this product), 'foreign'
+    (only blocks of other products: accessory / related widgets), 'listing' (the page is a list of products), None (no block).
+    A block is this product when its url / itemid is the page (or canonical) url, or its name is the h1 (or inside it).
+    Else one block is read as before when it has no url of another page or the h1 is inside its name; anything else is not
+    this product (its title, price, brand and image stay unknown here)."""
+    tops = [el for el in soup.find_all(attrs={'itemscope': True}) if re.search(_MD_PRODUCT, el.get('itemtype') or '', re.I)
+            and not any(re.search(_MD_PRODUCT, a.get('itemtype') or '', re.I) for a in el.find_parents(attrs={'itemscope': True}))]
+    if not tops:
+        return None, None
+    keys = set()
+    for k in page_keys:
+        keys |= _url_keys(k)
+    info = []
+    for el in tops:
+        props = _scope_props(el)
+        urls = [u for u in [el.get('itemid')] + [v for v in props.get('url', []) if isinstance(v, str)] if u and _clean(u)]
+        if any(_url_keys(_clean(u)) & keys for u in urls):
+            return el, 'page'
+        info.append((el, bool(urls), _norm_name(_md_first(props, 'name'))))
+    h = _norm_name(h1)
+    if not h:          # nothing to compare with: the first block outside a related box (the old reading)
+        return next((el for el, _, _ in info if not _in_related_box(el)), tops[0]), 'page'
+    for el, _, name in info:
+        if name and (name == h or name in h):
+            return el, 'page'
+    if len(tops) == 1 and (not info[0][1] or (info[0][2] and h in info[0][2])):     # one block: no other url, or the h1 is inside its name
+        return tops[0], 'page'
+    main = [el for el, _, _ in info if not _in_related_box(el)]
+    return None, 'listing' if len(main) >= MIN_LISTING_BLOCKS else 'foreign'
+
+
+def _md_values(scope):
+    """values of one microdata Product block (None -> {})"""
     if scope is None:
         return {}
     props = _scope_props(scope)
@@ -574,7 +629,11 @@ def extract_row(body, url, cfg=None, final_url=None):
     base = final_url or url
     nodes, _ = ld_blocks(soup)
     srcs = {'config': {}, 'json_attr': _json_attr_values(soup, cfg), 'jsonld': _ld_values(nodes, {product_key(url), product_key(base)}),
-            'microdata': _md_values(soup), 'og': _og_values(soup), 'default': {}}
+            'microdata': {}, 'og': _og_values(soup), 'default': {}}
+    h1 = select_text(soup, 'h1')
+    canonical = _canonical(soup, base)
+    md_scope, md_kind = _md_product(soup, {url, base} | ({canonical} if canonical else set()), h1)
+    srcs['microdata'] = _md_values(md_scope)     # 'foreign' / 'listing': no microdata value of another product is taken
     c, d = srcs['config'], srcs['default']
     for k, sel in (('title', 'title'), ('sku', 'sku'), ('img', 'image'), ('brand', 'brand'), ('stock_text', 'stock'), ('id', 'id')):
         c[k] = select_text(soup, cfg.get(sel))
@@ -586,7 +645,7 @@ def extract_row(body, url, cfg=None, final_url=None):
         c.update({'price': cp, 'pmax': None, 'price_old': parse_number(select_text(soup, cfg.get('price_old')))})
     c['desc_lines'] = select_lines(soup, cfg.get('desc')) or select_lines_after(soup, cfg.get('desc_after'))
     c['spec'] = _spec_tables(soup, cfg.get('spec_table'), cfg)
-    d['title'] = select_text(soup, 'h1')
+    d['title'] = h1
     d['sku'] = select_text(soup, DEFAULT_SKU)
     dp = parse_number(select_text(soup, DEFAULT_PRICE))
     if dp is not None:
@@ -676,11 +735,13 @@ def extract_row(body, url, cfg=None, final_url=None):
     if cfg.get('spec_sku_key') and row['sku']:
         spec.setdefault(cfg['spec_sku_key'], row['sku'])
     row['spec'] = spec
-    # evidence: a title and a price or a sku
+    # evidence: a title and a price or a sku. A listing (product blocks of other pages, no product of this page) is not a row.
+    if md_kind == 'listing' and not any(srcs[s].get('title') for s in ('config', 'json_attr', 'jsonld')):
+        return None, {'sources': used, 'skip': 'no_product_data'}
     if not row['title'] or (row['price'] is None and not row['sku']):
         return None, {'sources': used, 'skip': 'no_product_data'}
     # url: canonical, else a same-host url of a source, else the page
-    url_val = _canonical(soup, base)
+    url_val = canonical
     for s in ORDER if not url_val else ():
         u = srcs[s].get('url')
         if u and _host(urljoin(base, u)) == _host(base):

@@ -107,6 +107,90 @@ def test_no_price_and_no_sku_is_not_a_product():
     assert r is None and info['skip'] == 'no_product_data'
 
 
+# ---------------------------------------------------------------- microdata of another product on the page (accessory / related widgets, listings)
+MU = 'https://shop.example.test/drills/drill-d1-p100'
+
+
+def _md_block(name, price, url=None, brand='Bw', img='/i/x.jpg', itemid=None):
+    u = '<link itemprop="url" href="%s">' % url if url else ''
+    i = ' itemid="%s"' % itemid if itemid else ''
+    return ('<div itemscope itemtype="https://schema.org/Product"%s>%s<span itemprop="name">%s</span><span itemprop="brand">%s</span>'
+            '<img itemprop="image" src="%s"><div itemprop="offers" itemscope itemtype="https://schema.org/Offer">'
+            '<meta itemprop="price" content="%s"><meta itemprop="priceCurrency" content="RON"></div></div>' % (i, u, name, brand, img, price))
+
+
+def _md_page(h1, *blocks, head='', extra=''):
+    return ('<html><head>%s</head><body><h1>%s</h1><span class="code">D-1</span>%s%s'
+            '<table class="spec"><tr><td>Power</td><td>701 W</td></tr></table></body></html>' % (head, h1, ''.join(blocks), extra)).encode('utf-8')
+
+
+def test_microdata_block_whose_url_matches_the_page_wins_over_an_earlier_accessory_block():
+    acc = _md_block('Drill bit HSS 4 mm', 1, url='/bits/bit-4-p200', brand='Bb', img='/i/bit.jpg')
+    main = _md_block('Drill D1 701 W', 450, url=MU, brand='Dk', img='/i/d1.jpg')
+    r, info = R.extract_row(_md_page('Drill D1 701 W', acc, main), MU, {})
+    assert (r['title'], r['price'], r['brand'], r['img']) == ('Drill D1 701 W', 450.0, 'Dk', 'https://shop.example.test/i/d1.jpg')
+    assert info['sources']['price'] == 'microdata'
+
+
+def test_microdata_itemid_and_canonical_url_match_the_page():
+    acc = _md_block('Drill bit HSS 4 mm', 1, url='/bits/bit-4-p200')
+    main = _md_block('Drill D1', 450, itemid='https://shop.example.test/d1')
+    head = '<link rel="canonical" href="https://shop.example.test/d1">'
+    r, _ = R.extract_row(_md_page('Drill D1', acc, main, head=head), MU + '?ref=x', {})
+    assert (r['title'], r['price']) == ('Drill D1', 450.0)
+
+
+def test_only_widget_blocks_give_the_h1_and_no_price_brand_or_image_of_another_product():
+    widget = '<div class="related-products">%s%s</div>' % (_md_block('Drill bit HSS 4 mm', 1, url='/bits/bit-4-p200'),
+                                                             _md_block('Drill bit HSS 5 mm', 2, url='/bits/bit-5-p201'))
+    r, info = R.extract_row(_md_page('Drill D1 701 W', widget), MU, {'sku': '.code'})
+    assert r['title'] == 'Drill D1 701 W' and info['sources']['title'] == 'default'
+    assert (r['price'], r['brand'], r['img'], r['currency']) == (None, None, None, None)
+    assert r['spec'] == {'Power': '701 W'}                  # the page's own values stay
+    # without a sku the page is not a row: the price stays unknown, it is never taken from the widget
+    assert R.extract_row(_md_page('Drill D1 701 W', widget), MU, {})[0] is None
+
+
+def test_one_block_of_another_url_whose_name_is_not_the_h1_is_not_this_product():
+    acc = _md_block('Drill bit HSS 4 mm', 1, url='/bits/bit-4-p200')
+    r, _ = R.extract_row(_md_page('Drill D1 701 W', acc), MU, {'sku': '.code'})
+    assert (r['title'], r['price'], r['brand']) == ('Drill D1 701 W', None, None)
+    # one block whose name holds the h1 is this product, even under a short id url
+    r, _ = R.extract_row(_md_page('Drill D1', _md_block('Dk Drill D1 701 W', 450, url='/p/100', brand='Dk')), MU, {})
+    assert (r['title'], r['price'], r['brand']) == ('Dk Drill D1 701 W', 450.0, 'Dk')
+
+
+def test_several_blocks_without_url_first_name_not_the_h1_gives_no_price():
+    r, _ = R.extract_row(_md_page('Drill D1', _md_block('Bit kit', 9), _md_block('Case', 5)), MU, {'sku': '.code'})
+    assert (r['title'], r['price'], r['brand']) == ('Drill D1', None, None)
+
+
+def test_a_block_named_as_the_h1_is_this_product_even_after_a_widget_block():
+    r, _ = R.extract_row(_md_page('Drill D1', _md_block('Bit kit', 9), _md_block('Drill D1', 450, brand='Dk')), MU, {})
+    assert (r['title'], r['price'], r['brand']) == ('Drill D1', 450.0, 'Dk')
+
+
+def test_one_block_without_url_is_still_read_as_before():
+    r, _ = R.extract_row(_md_page('Drill D1 - 701 W, in a case', _md_block('Drill D1', 450, brand='Dk')), MU, {})
+    assert (r['title'], r['price'], r['brand']) == ('Drill D1', 450.0, 'Dk')
+
+
+def test_a_listing_page_is_not_a_product_row():
+    items = ''.join(_md_block('Drill bit HSS %d mm' % n, n, url='/bits/bit-%d-p2%02d' % (n, n)) for n in range(3, 8))
+    page_ = _md_page('Metal drill bits', '<ul class="products">%s</ul>' % items)
+    r, info = R.extract_row(page_, 'https://shop.example.test/bits/metal-c900', {'sku': '.code'})
+    assert r is None and info['skip'] == 'no_product_data'
+
+
+def test_a_product_page_with_a_related_list_is_still_a_row():
+    items = ''.join(_md_block('Drill bit HSS %d mm' % n, n, url='/bits/bit-%d-p2%02d' % (n, n)) for n in range(3, 8))
+    main = _md_block('Drill D1', 450, url=MU, brand='Dk')
+    r, _ = R.extract_row(_md_page('Drill D1', main, '<div class="accessories">%s</div>' % items), MU, {})
+    assert (r['title'], r['price'], r['brand']) == ('Drill D1', 450.0, 'Dk')
+    r, _ = R.extract_row(_md_page('Drill D1', '<section id="similar-products">%s</section>' % items), MU, {'sku': '.code'})
+    assert (r['title'], r['price']) == ('Drill D1', None)
+
+
 # ---------------------------------------------------------------- generic page defaults
 def test_shop_platform_defaults():
     r, info = row_of('rows_woo.html')
