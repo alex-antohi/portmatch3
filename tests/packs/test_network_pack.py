@@ -494,3 +494,80 @@ def test_no_depth_or_diameter_on_the_page_is_unknown(pack):
         assert r['lvl'] == lvl, (rid, h, r)
         if slot:
             assert any(p['slot'] == slot and p['lvl'] == lvl for p in r['parts']), (rid, h, r)
+
+
+# ---------------------------------------------------------------- review network round 2 (2026-12-11): a missing category or AWG is «nu știm»
+TWIN_ROWS = [   # written from the review cases (invented ids, the page words of the review)
+    R(41, 'Patchcord S/FTP CAT 6A', ['Patchords Cabluri de Date'],
+      {'Tip cablare': 'CAT6A', 'Categorie': 'CAT 6', 'Tip invelis exterior': 'LSZH – Low Smoke Zero Halogen', 'Tip conector 1': '1 x RJ45'}),   # the page says 6A and 6: no category
+    R(42, 'Conector RJ45 Cat5e / Cat6 UTP pentru cablu de rețea – compatibil camere IP', ['Mufe RJ45'], {}, 'UTP / FTP (solid & stranded)'),   # no AWG on the page
+    R(43, 'Cablu UTP Cat6 pentru exterior, rola 305m', ['Cabluri'], {'Categorie': 'Cat6', 'Diametru exterior': '6,5 mm'}),   # no AWG, no conductor size
+    R(44, 'Cablu FTP CAT 5E + 2x0.75mm cu Sufa de Exterior', ['Cabluri'],
+      {'Categorie Cablu': 'Cat5e', 'Conductor': 'cupru masiv 0.52 mm', 'Cablul de alimentare': 'CUPRU MASIV LITAT 2 X 0.75', 'Diametru exterior': '6 mm'}),
+    R(45, 'Patch Panel 19″ cat6 UTP 24 porturi 1U', ['Patch panel'], {'Categorie': 'Cat6'}),   # no AWG range on the page
+]
+TWIN_EXPECT = [   # (row id, host name start, extra buyer values, level, slot that decides or None)
+    ('41', 'Instalare Cat6A ecranată', {}, 'unknown', 'cat_req'),     # the buyer demands Cat6A; the page is a conflict: never «se potrivește»
+    ('42', 'Patch cord făcut din cablu Cat5e UTP litat', {}, 'unknown', 'awg'),   # the buyer gave 26 AWG, the plug page no AWG
+    ('42', 'Instalare Cat6 UTP', {}, 'unknown', 'awg'),
+    ('43', 'Am mufe pentru fir 23-24 AWG', {}, 'unknown', 'awg'),     # the buyer's plugs take 23-24 AWG, the cable page gives no AWG
+    ('44', 'Am mufe pentru fir 23-24 AWG', {'plug_conductor': 'solid'}, 'unknown', 'awg'),   # 0,52 mm is no AWG table value: unknown, never «se potrivește»
+    ('45', 'Instalare Cat6 UTP', {}, 'unknown', 'awg'),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review2_missing_category_or_awg_is_unknown(pack):
+    from portmatch.engine import bundle, run
+    rows = TWIN_ROWS
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    assert [roles[r['id']] for r in rows] == ['patch_cord', 'rj45_plug', 'network_cable', 'network_cable', 'patch_panel']
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    assert 'category' not in mapped['41']['sp'] and 'category' in mapped['41']['conflicts']
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in rows}
+    cases = [(rid, dict(HOSTS[next(h for h in HOSTS if h.startswith(hs))], **extra), lvl, slot) for rid, hs, extra, lvl, slot in TWIN_EXPECT]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': h} for rid, h, _, _ in cases])
+    for (rid, h, lvl, slot), r in zip(cases, res):
+        assert r['lvl'] == lvl, (rid, h, r)
+        if slot:
+            assert any(p['slot'] == slot and p['lvl'] == lvl for p in r['parts']), (rid, h, r)
+
+
+def test_review2_conductor_not_from_the_power_pair(pack):
+    """«Cablul de alimentare: CUPRU MASIV LITAT 2 X 0.75» is the power pair of a combined cable: never the data conductor;
+    «Conductor: cupru masiv 0.52 mm» is solid"""
+    sp = map_attrs.map_all([TWIN_ROWS[3]], pack, {'44': 'network_cable'})[0]['44']['sp']
+    assert _val(sp['conductor']) == 'solid', sp
+    row = R(46, 'Cablu UTP Cat5e cu alimentare', ['Cabluri'], {'Categorie': 'Cat5e'}, 'Cablul de alimentare: CUPRU LITAT 2 X 0.75')
+    sp = map_attrs.map_all([row], pack, {'46': 'network_cable'})[0]['46']['sp']
+    assert 'conductor' not in sp, sp
+
+
+@pytest.mark.parametrize('title,cats,want', [
+    ('Dulap de baie îngust cu roți, gri beton, lemn prelucrat', ['Organizare si Arhivare'], 'uncertain'),
+    ('Picioare măsuță de cafea alb 2 buc 80x(72-73) cm Oțel', ['Accesorii Mobila'], 'uncertain'),
+    ('Set 2 picioare metalice pentru masă Mariager 42x40 cm negre', ['Accesorii Mobila'], 'uncertain'),
+    ('Fotoliu cu picioare balansoar din lemn de hevea negru textil', ['Fotolii'], 'uncertain'),
+    ('Distribuitor manual îngrășăminte Ai7700, 12 L, cu roți', [], 'uncertain'),
+    ('Set 4 capace roti Evo 15 inch negru antracit pentru jante otel, ABS', ['Capace Roti Auto'], 'wheel_cover'),
+    ('Termostat inteligent EZVIZ, pentru calorifer, afisaj LED, comunicare Wireless ZigBee', ['Termostate și electrovane'], 'smart_home_device'),
+    ('Kit incuietoare inteligenta cu hub pentru conexiune internet inclus si scenarii smart', ['Hub-uri și accesorii'], 'smart_home_device'),
+    ('Set suruburi si saibe pentru montaj cremaliera CRM5', ['Porți culisante'], 'gate_automation'),
+    ('Cabinet metalic 459 x 414 x 103 mm - DSC HSC3020C', ['Diverse accesorii efracție'], 'alarm_device'),
+    ('Cabinet plastic pentru centrale PowerSeries Pro, EN50131 Grad 3', ['Accesorii efractie'], 'alarm_device'),
+    # kept
+    ('Set 4 roti pentru cabinet rack', ['Accesorii rack'], 'rack_accessory'),
+    ('Raft mobil pentru rack 19” cu adâncime de gabarit de 1000 mm', ['Polite rack 19”'], 'rack_shelf'),   # «mobil» = sliding, no furniture
+    ('Set picioare reglabile pentru dulap rack', ['Accesorii rack'], 'rack_accessory'),
+    ('Termostat pentru ventilatoare rack', ['Accesorii rack'], 'rack_accessory'),
+    ('Cabinet metalic rack 19″ 12U 600x450, montare pe perete', ['Cabinete rack 19″'], 'rack'),
+])
+def test_review2_roles_outside_the_rack(pack, title, cats, want):
+    roles, _, _, _ = classify_role.classify_all([R(50, title, cats, {})], pack)
+    assert roles['50'] == want

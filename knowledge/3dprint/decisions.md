@@ -90,3 +90,10 @@ and series tables (no `model_list` kind: not ported). Nothing was refuted: `INFI
 | F4 | `min_nozzle_mm` read 1.75 from a bare filament-diameter line; `bed_temp_c` read print temperatures from a bare «230-250 °C» line | the bare patterns are `spec_re` (generic map_attrs field): read only in the value of a min-nozzle or bed key, never in the description or the title | the description and title patterns still need «minim» / «≥» or a bed word |
 | F5 | `bed_temperature` and `min_nozzle_diameter` cited one maker domain | basis `practice`: they warn. No second independent source was read (UltiMaker S5 and ABS pages give no bed temperature or nozzle minimum; Polymaker refused with HTTP 429) | a lower bed or a smaller nozzle may still print; the page quote stays in the warning |
 | F6 | the abrasive «yes» pattern matched «abraziv» after «non-» or «ne-» («non-abraziv», «ne-abrazivă»): a no page read as yes or as a conflict | the yes pattern skips «non», «non », «non-» and «ne-» before the word; the no patterns take «ne(-)abraziv…» and «non(-/ )abraziv…» with or without diacritics | `attr_synonyms.json`; test `test_fix3_negated_abrasive_is_no` |
+
+## Twins round (2026-12-11; a rule that can block stays silent when a value is missing = a false fit)
+| id | what | decision | where |
+|---|---|---|---|
+| T1 | `abrasive_nozzle` wrote nothing when the buyer gave no nozzle material, so a CF filament fitted every such buyer | `abrasive_nozzle` has `msgs.unknown`: an abrasive filament and no nozzle material = «nu știm» (slot `nozzle_wear`, main) | `engine.json` |
+| T2 | `nozzle_temperature` (list) applies only when the page gives a print temperature: a filament with none fitted a buyer who gave his nozzle maximum | `nozzle_temperature_missing` (companion): the buyer gave the nozzle maximum and the page gives no print temperature = «nu știm» | `engine.json` |
+| T3 | `hardened_required` is silent when the page does not demand a hardened nozzle | kept silent on purpose: it is the page's own demand; a page that says nothing demands nothing. Abrasive fibres are covered by `abrasive_nozzle` (T1). Exempt in `tests/packs/test_unknown_twins.py` | test |

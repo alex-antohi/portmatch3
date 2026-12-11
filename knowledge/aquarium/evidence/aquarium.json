@@ -151,7 +151,8 @@
    "quote": "Suitable for both fresh and marine water",
    "rules": [
     "water_type_gear",
-    "water_type"
+    "water_type",
+    "water_type_missing"
    ],
    "read": "2026-12-11",
    "note": "EHEIM «thermocontrol+ e 300»: makers state the water type («Freshwater: Yes», «Sea water: Yes»); a page that says both fits both."
@@ -161,7 +162,8 @@
    "url": "https://seachem.zendesk.com/hc/en-us/articles/360021951614-FAQ-Which-Seachem-products-can-I-use-with-my-plants",
    "quote": "None of the Seachem® saltwater supplements are suitable for planted aquariums",
    "rules": [
-    "water_type"
+    "water_type",
+    "water_type_missing"
    ],
    "read": "2026-12-11",
    "note": "Seachem (maker of water care products) FAQ: a water care product made for salt water is not for a freshwater planted tank. Second, independent maker domain for the water type of consumables; the rule blocks only with the page quote (basis list)."

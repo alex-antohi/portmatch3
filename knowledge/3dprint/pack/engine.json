@@ -274,6 +274,44 @@
    "evidence_quote": "Recommended nozzle temperature: 255 °C"
   },
   {
+   "id": "nozzle_temperature_missing",
+   "slot": "hotend_temp",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "filament"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "h.hotend_max_c",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.print_temp_c",
+      "empty": true
+     }
+    ]
+   },
+   "note": "companion of nozzle_temperature (twins round, 2026-12-11): the buyer gave the highest temperature of his nozzle and the page gives no print temperature: unknown, never «se potrivește»",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie temperatura de printare; duza ta ajunge la {h.hotend_max_c|fmt} °C, verifică pe pagina produsului."
+    }
+   ],
+   "evidence_id": "prusa_abs_nozzle",
+   "evidence_url": "https://help.prusa3d.com/article/abs_2058",
+   "evidence_quote": "Recommended nozzle temperature: 255 °C",
+   "evidence_ids": [
+    "prusa_abs_nozzle",
+    "ultimaker_nozzle_temp"
+   ]
+  },
+  {
    "id": "bed_temperature",
    "slot": "bed_temp",
    "kind": "range_fit",
@@ -402,10 +440,11 @@
     "p": "h.nozzle_material",
     "eq": "hardened"
    },
-   "note": "v1 rule nozmat, warn cases (practice): brass wears, the print still runs",
+   "note": "v1 rule nozmat, warn cases (practice): brass wears, the print still runs; twins round (2026-12-11): the buyer gave no nozzle material = an explicit «nu știm» (msgs.unknown), never «se potrivește» (a CF filament fitted every buyer with an unknown nozzle)",
    "msgs": {
     "met": "Se potrivește: filamentul este abraziv (fibre sau pigmenți), iar duza ta din oțel călit rezistă.",
-    "unmet": "Atenție: filamentul are fibre sau pigmenți abrazivi și uzează repede duza din alamă; alege o duză din oțel călit."
+    "unmet": "Atenție: filamentul are fibre sau pigmenți abrazivi și uzează repede duza din alamă; alege o duză din oțel călit.",
+    "unknown": "Nu știm: filamentul are fibre sau pigmenți abrazivi, care uzează repede duza din alamă; spune din ce e duza ta (alamă sau oțel călit)."
    },
    "evidence_id": "prusa_composite_hardened",
    "evidence_ids": [

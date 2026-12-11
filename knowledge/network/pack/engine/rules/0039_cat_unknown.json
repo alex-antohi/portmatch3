@@ -1,0 +1,52 @@
+{
+ "id": "cat_unknown",
+ "slot": "cat_req",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord",
+  "rj45_plug",
+  "keystone",
+  "coupler",
+  "patch_panel",
+  "faceplate"
+ ],
+ "basis": "standard",
+ "applies": {
+  "all": [
+   {
+    "p": "h.required_cat",
+    "truthy": true
+   },
+   {
+    "p": "sp.category.k",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of cat_required (review network round 2, 2026-12-11): the buyer DEMANDS a category and the page gives none, or two different ones (a conflict, «Tip cablare: CAT6A» and «Categorie: CAT 6»): unknown, never «se potrivește»",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie clar categoria (sau scrie două diferite); instalația ta cere {h.required_cat|lab:cat}, verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_6a",
+ "evidence_url": "https://leviton.com/products/network-solutions/copper-systems/cat-6a-systems",
+ "evidence_quote": "supports 10 Gigabit Ethernet (10GBASE-T) over a maximum channel length of 100 meters",
+ "evidence_ids": [
+  "leviton_6a",
+  "cat_channel",
+  "fluke_55"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/products/network-solutions/copper-systems/cat-6a-systems",
+  "quote": "supports 10 Gigabit Ethernet (10GBASE-T) over a maximum channel length of 100 meters",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

@@ -528,7 +528,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('1', UM, {}, 'block', 'filament'),                 # 1,75 mm filament on a 2,85 mm printer
     ('1', HOT, {}, 'fits', None),
     ('1', RESIN, {}, 'block', 'tech'),                  # filament on a resin printer
-    ('2', UM, {}, 'fits', None),
+    ('2', UM, {}, 'unknown', 'hotend_temp'),           # the buyer's nozzle reaches 280 °C, the page gives no print temperature: never «se potrivește» (twins round 2026-12-11)
     ('2', V6, {}, 'block', 'filament'),
     ('3', V6, {}, 'unknown', 'hotend_temp'),            # ABS without an enclosure: the warning stays in the notes; the nozzle maximum is not given (lead decision 2026-12-11)
     ('3', NX, {}, 'unknown', 'hotend_temp'),
@@ -548,6 +548,8 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('10', V6, {}, 'unknown', 'model'),
     ('13', V6, {}, 'warn', 'nozzle_wear'),              # abrasive filament on a brass nozzle: warning
     ('13', NX, {}, 'fits', None),
+    ('13', HOT, {}, 'unknown', 'nozzle_wear'),          # abrasive filament, the buyer gave no nozzle material: «nu știm», never «se potrivește» (twins round 2026-12-11)
+    ('22', HOT, {}, 'unknown', 'hotend_temp'),          # no print temperature on the page, the buyer gave his nozzle maximum (twins round)
     ('14', V6, {}, 'warn', 'nozzle_size'),              # the page asks a 0,6 mm nozzle at least: one maker source, a warning (review round 1)
     ('14', NX, {}, 'fits', None),
     ('16', V6, {}, 'unknown', 'filament'),              # no diameter on the page: never «nu se potrivește»

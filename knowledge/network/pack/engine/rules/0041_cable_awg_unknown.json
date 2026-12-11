@@ -1,0 +1,73 @@
+{
+ "id": "cable_awg_unknown",
+ "slot": "awg",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "any": [
+     {
+      "p": "h.plug_awg_min",
+      "truthy": true
+     },
+     {
+      "p": "h.plug_awg_max",
+      "truthy": true
+     }
+    ]
+   },
+   {
+    "p": "sp.awg",
+    "falsy": true
+   },
+   {
+    "not": {
+     "p": "sp.conductor_mm.v",
+     "in": [
+      "0.644",
+      "0.64",
+      "0.65",
+      "0.573",
+      "0.57",
+      "0.58",
+      "0.511",
+      "0.51",
+      "0.405",
+      "0.4",
+      "0.41"
+     ]
+    }
+   }
+  ]
+ },
+ "note": "companion of cable_awg_thick and cable_awg_mm_thick (review network round 2, 2026-12-11): the buyer gave the AWG range of his plugs and the cable page gives no AWG and no conductor diameter of the ASTM table: unknown, never «se potrivește»",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie grosimea firului (AWG) cablului; mufele tale acceptă fire de {h.plug_awg_min|fmt}-{h.plug_awg_max|fmt} AWG, verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "astm_awg",
+ "evidence_url": "https://www.astm.org/b0258-18.html",
+ "evidence_quote": "diameters and cross-sectional areas of American Wire Gage (AWG) sizes of solid round wires",
+ "evidence_ids": [
+  "astm_awg",
+  "awg_scale",
+  "leviton_insul"
+ ],
+ "src": {
+  "kind": "standard",
+  "verified": true,
+  "url": "https://www.astm.org/b0258-18.html",
+  "quote": "diameters and cross-sectional areas of American Wire Gage (AWG) sizes of solid round wires",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

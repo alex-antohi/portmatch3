@@ -220,7 +220,8 @@
    "url": "https://leviton.com/products/network-solutions/copper-systems/cat-6a-systems",
    "quote": "supports 10 Gigabit Ethernet (10GBASE-T) over a maximum channel length of 100 meters",
    "rules": [
-    "cat_required"
+    "cat_required",
+    "cat_unknown"
    ],
    "read": "2026-12-11",
    "note": "Leviton (cabling maker), Cat 6A systems (TIA-568 / ISO 11801; IEEE 802.3an 10GBASE-T). A case that DEMANDS Cat6A is not met by a lower part."
@@ -231,7 +232,8 @@
    "url": "https://en.wikipedia.org/wiki/Category_6_cable",
    "quote": "are not used with Cat 6 wiring, overall performance is degraded",
    "rules": [
-    "cat_required"
+    "cat_required",
+    "cat_unknown"
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «Category 6 cable»: «If Cat-6–rated patch cables, jacks and connectors ...»; Cat 6 runs 10GBASE-T only to 55 m, Cat 6A to 100 m."
@@ -242,7 +244,8 @@
    "url": "https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/10gbase-t-field-testing-requirements",
    "quote": "Channel lengths over 55 meters may require mitigation.",
    "rules": [
-    "cat_required"
+    "cat_required",
+    "cat_unknown"
    ],
    "read": "2026-12-11",
    "note": "Fluke Networks (tester maker) quotes TIA TSB-155: 10GBASE-T over Category 6 only to 37-55 m."
@@ -301,7 +304,9 @@
    "rules": [
     "awg_range",
     "cable_awg_mm_thick",
-    "cable_awg_thick"
+    "cable_awg_thick",
+    "awg_unknown",
+    "cable_awg_unknown"
    ],
    "read": "2026-12-11",
    "note": "Leviton plug sheet: the contacts take a range of conductor sizes; a thicker conductor does not enter (physical)."
@@ -317,7 +322,9 @@
     "cable_awg_mm_thick",
     "cable_awg_mm_thin",
     "cable_awg_thick",
-    "cable_awg_thin"
+    "cable_awg_thin",
+    "awg_unknown",
+    "cable_awg_unknown"
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «American wire gauge» (ASTM B258 table): 22 AWG 0,644 mm, 23 AWG 0,573 mm, 24 AWG 0,511 mm, 26 AWG 0,405 mm."
@@ -330,7 +337,9 @@
    "rules": [
     "awg_range",
     "cable_awg_mm_thick",
-    "cable_awg_thick"
+    "cable_awg_thick",
+    "awg_unknown",
+    "cable_awg_unknown"
    ],
    "read": "2026-12-11",
    "note": "ASTM B258-18 (standard body abstract): the nominal diameter of each AWG size."
@@ -427,7 +436,8 @@
    "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
    "quote": "features 10 C13 outlets",
    "rules": [
-    "pdu_count"
+    "pdu_count",
+    "pdu_count_unknown"
    ],
    "read": "2026-12-11",
    "note": "Tripp Lite PDUMH15HVAT: the maker gives the number of outlets; one plug per outlet (physical)."
@@ -440,7 +450,8 @@
    "rules": [
     "cord_supply_end",
     "pdu_count",
-    "pdu_outlet"
+    "pdu_outlet",
+    "pdu_count_unknown"
    ],
    "read": "2026-12-11",
    "note": "Rittal socket strip 7604000: the number and the type of the outlets are maker values."

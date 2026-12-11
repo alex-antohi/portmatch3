@@ -38,7 +38,8 @@
    "url": "https://ultimaker.com/3d-printers/s-series/ultimaker-s5/",
    "quote": "180 - 280 °C",
    "rules": [
-    "nozzle_temperature"
+    "nozzle_temperature",
+    "nozzle_temperature_missing"
    ],
    "read": "2026-12-11",
    "note": "UltiMaker S5 specifications, «Nozzle temperature»: a printer states the highest temperature its hotend reaches (here 280 °C)."
@@ -110,7 +111,8 @@
    "url": "https://help.prusa3d.com/article/abs_2058",
    "quote": "Recommended nozzle temperature: 255 °C",
    "rules": [
-    "nozzle_temperature"
+    "nozzle_temperature",
+    "nozzle_temperature_missing"
    ],
    "read": "2026-12-11",
    "note": "Prusa material guide «ABS»: a filament maker states the nozzle temperature of a material; a hotend that does not reach the lower bound the page states cannot print it as the maker says."

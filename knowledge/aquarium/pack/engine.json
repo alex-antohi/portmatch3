@@ -265,19 +265,15 @@
      {
       "p": "sp.rated_tank_max_l",
       "empty": true
-     },
-     {
-      "p": "sp.heater_w",
-      "empty": true
      }
     ]
    },
-   "note": "review round 1 (2026-12-11): a heater with no tank volume and no power on the page is «nu știm» (with a power, heater_power decides)",
+   "note": "twins round (2026-12-11): a heater with its power only and no rated volume is unknown: heater_power (practice, at least 0,3 W/l, no upper end from a maker) only warns below; it never makes an oversize heater fit",
    "cases": [
     {
      "when": true,
      "lvl": "unknown",
-     "msg": "Nu știm: pagina nu scrie nici volumul de acvariu, nici puterea încălzitorului; verifică pe pagina produsului."
+     "msg": "Nu știm: pagina nu scrie pentru ce volum de acvariu e încălzitorul; puterea singură nu spune dacă e potrivit (un încălzitor prea mare supraîncălzește apa). Verifică pe pagina produsului."
     }
    ],
    "evidence_id": "jbl_e902_range",
@@ -490,6 +486,49 @@
    ],
    "evidence_url": "https://seachem.zendesk.com/hc/en-us/articles/360021951614-FAQ-Which-Seachem-products-can-I-use-with-my-plants",
    "evidence_quote": "None of the Seachem® saltwater supplements are suitable for planted aquariums"
+  },
+  {
+   "id": "water_type_missing",
+   "slot": "water",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "marine_salt",
+    "water_conditioner",
+    "plant_fertilizer",
+    "water_test",
+    "aquarium_substrate",
+    "filter_media"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "h.water_type",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.water_type",
+      "empty": true
+     }
+    ]
+   },
+   "note": "companion of water_type (twins round, 2026-12-11): the buyer said fresh or marine water and the page does not say which water the product is for: unknown, never «se potrivește» (a freshwater fertilizer or conditioner can harm a reef)",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă produsul e pentru apă dulce sau apă sărată (marin); verifică pe pagina produsului."
+    }
+   ],
+   "evidence_id": "seachem_salt_plants",
+   "evidence_url": "https://seachem.zendesk.com/hc/en-us/articles/360021951614-FAQ-Which-Seachem-products-can-I-use-with-my-plants",
+   "evidence_quote": "None of the Seachem® saltwater supplements are suitable for planted aquariums",
+   "evidence_ids": [
+    "seachem_salt_plants",
+    "eheim_tc300_both"
+   ]
   },
   {
    "id": "water_type_gear",

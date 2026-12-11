@@ -38,5 +38,10 @@
   "kind": "out_of_market",
   "intent": "network.rack_setup",
   "detail": "most «no fit port» products of the n* shops are security and active-network gear (cameras, alarms, access control, gate automation, access points, solar): role other_device, outside this market"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "network.rack_setup",
+  "detail": "AWG range in a usage sentence («compatibil cu fire de 23 până la 26 AWG»): the description scope gives the clause to another product (portmatch/text/mention_scope.py, generic), and the page-read AI job asks the port awg as one number, not the range; such a plug or keystone gives «Nu știm» for a buyer who gave his AWG (awg_unknown). Needs a generic change (lead)"
  }
 ]

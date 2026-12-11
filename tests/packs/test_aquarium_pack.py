@@ -353,8 +353,8 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('7', FR60, {}, 'warn', 'volume_low'),              # below the lower bound: a warning only
     ('8', FR60, {}, 'fits', None),
     ('8', FR112, {}, 'block', 'volume'),                # «până la 100 l», the tank has 112 l
-    ('9', FR60, {}, 'fits', None),                      # 50 W on 60 l = 0,83 W/l
-    ('9', FR400, {}, 'warn', 'heat'),                   # 50 W on 400 l = 0,125 W/l, below the smallest maker ratio
+    ('9', FR60, {}, 'unknown', 'volume'),                # 50 W on 60 l = 0,83 W/l, but the page gives no rated volume: power alone never «se potrivește» (twins round 2026-12-11)
+    ('9', FR400, {}, 'unknown', 'volume'),              # 50 W on 400 l = 0,125 W/l: the heat warning stays a part; no rated volume = unknown (twins round)
     ('10', FR400, {}, 'warn', 'volume_low'),            # a 600-1000 l heater on 400 l
     ('11', FR112, {}, 'fits', None),
     ('11', FR240, {}, 'warn', 'light'),                 # a lamp for 60-80 cm on a 120 cm tank: a warning
@@ -581,7 +581,7 @@ def test_round2_engine_verdicts(pack):
     js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
     cases = [('800', HOSTS[FR60], 'unknown'),        # a 13/17 hose is read, never judged against a 12/16 filter
              ('801', {'tank_len_cm': 40}, 'fits'), ('801', {'tank_len_cm': 120}, 'warn'),
-             ('802', {'tank_l': 400}, 'fits'),        # 1000 W on 400 l
+             ('802', {'tank_l': 400}, 'unknown'),     # 1000 W on 400 l: no rated volume on the page, power alone never fits (twins round)
              ('803', HOSTS[MAR25], 'fits'), ('803', HOSTS[FR60], 'fits'),
              ('804', HOSTS[FR60], 'unknown')]         # a pond pump: outside the scope
     with tempfile.TemporaryDirectory() as tmp:
@@ -621,7 +621,7 @@ def test_review1_gear_without_a_rated_volume_is_unknown(pack):
              ('1002', MAR25, 'unknown', 'volume'), ('1003', MAR25, 'unknown', 'volume'),
              ('1004', FR60, 'unknown', 'volume'), ('1004', MAR25, 'unknown', 'volume'),
              ('1005', FR112, 'unknown', 'light'),
-             ('1006', FR60, 'fits', None),                # 50 W on 60 l: the power check decides
+             ('1006', FR60, 'unknown', 'volume'),         # 50 W on 60 l: power alone never fits (twins round 2026-12-11)
              ('1007', FR60, 'unknown', 'volume')]
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'engine.js'
@@ -680,3 +680,83 @@ def test_review1_upto_rule_cites_two_domains(pack):
     r = next(x for x in rules_of(pack) if x['id'] == 'rated_volume_upto')
     hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
     assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, hosts
+
+
+# ---------------------------------------------------------------- twins round (2026-12-11): pond and pet products out, pump flow is no volume, missing values are «nu știm»
+POND_ROWS = [   # (title, categories, role): written from the review cases (q shops); pond gear and pet items are no aquarium roles
+    ('Ham Julius-K9 IDC M: Verde Neon', [], 'uncertain'),
+    ('Copca anti inghet cu incalzitor-600w', ['Sisteme anti îngheț la iazuri'], 'uncertain'),
+    ('Senzor anti inghet pentru incalzitor titanium 600w', ['Sisteme anti îngheț la iazuri'], 'uncertain'),
+    ('Element de încălzire a iazului de acvariu HTR-2000', ['Incalzitoare profesionale iaz'], 'uncertain'),
+    ('Copca polistiren Heissner Ø 38cm', ['Incalzitoare iaz'], 'uncertain'),
+    ('Dispozitiv anti-inghet – pinguin decorativ cu covor de incalzire integrat si pompa de aerare', ['Incalzitoare iaz'], 'uncertain'),
+    ('Disc Anti ICE Velda', ['Incalzitoare iaz'], 'uncertain'),
+    ('Protecție Plastic Pentru Încălzitoare 200-300 W', ['Incalzitoare profesionale'], 'uncertain'),
+    ('Protectie Creveti Filtru Extern Neo Inlet M 12/16 mm', ['Accesorii și piese filtre externe'], 'filter_media'),
+    ('Filtru bio sub presiune-CPF-250 UVC 11W până la 10000l', ['Filtre sub presiune'], 'pond_filter'),
+    ('Filtru sub presiune Osaga OPF 8000', ['Filtre sub presiune'], 'pond_filter'),
+    ('Pompa Pontec PondoCompact 3000', ['Power Head/Pompe apa'], 'pond_pump'),
+    ('Pompa arteziana Pondovario 1500', ['Arteziene iaz'], 'pond_pump'),
+    ('Arteziana iaz Pontec PondoAir Set 1200 LED', [], 'pond_pump'),
+    ('Proiector iaz Pontec PondoStar LED Set 1', [], 'uncertain'),
+    ('Set 3 spoturi LED iluminare iazuri gradina cu senzor de lumina', [], 'uncertain'),
+    ('Iluminare iaz Osaga LED', [], 'uncertain'),
+    ('Bazin de carantina complect sistem de filtrare si pompa', ['Bazine carantina koi'], 'uncertain'),
+    ('Set aerare iaz Hailea ACO-388D cu furtun și difuzor', ['Seturi aerare complete'], 'air_pump'),
+    # kept: aquarium gear, also when it names a pond
+    ('Încălzitor acvariu 50 W', [], 'aquarium_heater'),
+    ('Incalzitor cu protectie pentru acvariu cu termostat 25W', ['Incalzitoare'], 'aquarium_heater'),
+    ('Incalzitor Schego 100W', ['Incalzitoare iaz'], 'aquarium_heater'),
+    ('Pompa apa pentru acvariu, iaz sau fantana arteziana KM 7000', ['Pompe submersibile si Pompe fantani arteziene'], 'circulation_pump'),
+    ('Lampa submersibila LED 30 cm alba iluminare acvariu / iaz', [], 'aquarium_light'),
+    ('Lampă LED Neon pentru acvariu 60 cm', [], 'aquarium_light'),
+]
+
+
+def test_twins_pond_and_pet_roles(pack):
+    rows = [R(1200 + i, t, c, {}) for i, (t, c, _) in enumerate(POND_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, POND_ROWS)] == [(t, w) for t, _, w in POND_ROWS]
+
+
+def test_twins_pump_flow_is_no_tank_volume(pack):
+    rows = [R(1300, 'Pompa apa submersibila 3000', [], {}, 'Debit maxim: 3000 litri debit la 0.5 metri: 2200 litri'),
+            R(1301, 'Pompa apa submersibila 8500', [], {}, 'Debit maxim: 138 litri pe minut'),
+            R(1302, 'Filtru intern pentru acvarii', [], {}, 'Capacitate maxima iaz: 8000L.'),
+            R(1303, 'Filtru intern pentru acvarii de până la 100 l', [], {})]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    for k in ('1300', '1301', '1302'):
+        assert 'rated_tank_max_l' not in mapped[k]['sp'] and 'rated_tank_l' not in mapped[k]['sp'], (k, mapped[k]['sp'])
+    assert _val(mapped['1303']['sp']['rated_tank_max_l']) == 100
+
+
+TWIN_ROWS = [
+    R(1400, 'Încălzitor acvariu 2000 W titan', [], {}),                 # power only: an oversize heater never «se potrivește»
+    R(1401, 'Încălzitor acvariu 100 W pentru acvarii de până la 100 l', [], {}),
+    R(1402, 'Test pH pentru acvariu', [], {}),                          # the page does not say fresh or marine water
+    R(1403, 'Îngrășământ lichid pentru plante, apă dulce', [], {}),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_twins_missing_values_are_unknown(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(TWIN_ROWS, pack)
+    assert [roles[r['id']] for r in TWIN_ROWS] == ['aquarium_heater', 'aquarium_heater', 'water_test', 'plant_fertilizer']
+    mapped, _ = map_attrs.map_all(TWIN_ROWS, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(TWIN_ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    cases = [('1400', FR60, 'unknown', 'volume'), ('1400', MAR25, 'unknown', 'volume'),
+             ('1401', FR60, 'fits', None), ('1401', FR112, 'block', 'volume'),
+             ('1402', FR60, 'unknown', 'water'), ('1402', MAR25, 'unknown', 'water'),
+             ('1403', FR60, 'fits', None), ('1403', MAR25, 'block', 'water')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': HOSTS[h]} for rid, h, _, _ in cases])
+    for (rid, h, lvl, slot), r in zip(cases, res):
+        assert r['lvl'] == lvl, (rid, h, r)
+        if slot:
+            assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)

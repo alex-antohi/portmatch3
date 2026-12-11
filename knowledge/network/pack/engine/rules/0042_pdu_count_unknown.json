@@ -1,0 +1,45 @@
+{
+ "id": "pdu_count_unknown",
+ "slot": "outlet_count",
+ "kind": "table",
+ "roles": [
+  "pdu"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.devices_count",
+    "truthy": true
+   },
+   {
+    "p": "sp.outlets_count",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of pdu_count (review network round 2, 2026-12-11): the buyer gave how many devices he plugs in and the page gives no outlet count: unknown, never «se potrivește»",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie câte prize are PDU-ul; tu ai {h.devices_count|fmt} aparate, verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "tl_pdu_outlets",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+ "evidence_quote": "features 10 C13 outlets",
+ "evidence_ids": [
+  "tl_pdu_outlets",
+  "rittal_strip"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+  "quote": "features 10 C13 outlets",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

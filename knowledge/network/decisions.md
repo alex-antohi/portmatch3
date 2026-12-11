@@ -91,3 +91,14 @@ N1-N5 above.
 - mount_width_in reads the description after a rack or mounting word (`list_cue`), without the usage-sentence scope.
 - awg_range reads «AWG 26 - 22», where the unit comes first and the thin end comes first.
 - Still open for Alex: an IDC keystone that does not name the conductor. It stays unknown.
+
+## Review round 2 fixes (twins round, 2026-12-11)
+A rule that can block and acts only when the product has the value gives «Se potrivește» to a product with the value missing. Every such rule now has a companion that writes «Nu știm» when the buyer gave his value and the page gives none (checked for every pack by `tests/packs/test_unknown_twins.py`).
+- `cat_unknown` (companion of `cat_required`): the buyer demands a category, the page gives none or two different ones («Tip cablare: CAT6A» and «Categorie: CAT 6»).
+- `awg_unknown` (companion of `awg_range` and `awg_one`): the buyer gave the AWG of his cable, the plug, keystone or panel page gives no AWG.
+- `cable_awg_unknown` (companion of `cable_awg_thick` and `cable_awg_mm_thick`): the buyer gave the AWG range of his plugs, the cable page gives no AWG and no conductor diameter of the ASTM table.
+- `pdu_count_unknown` (companion of `pdu_count`): no outlet count on the page.
+- `rack_load_unknown` now covers `rack_shelf` too (`rack_load` judges shelves).
+- conductor: «cupru masiv» is solid; a conductor word followed by a pair count («LITAT 2 X 0.75», the power pair of a combined cable) is never the data conductor.
+- roles: furniture, garden and pet items (feet, wheels, chairs, tables) are no rack accessories (uncertain); hubcaps go to `wheel_cover`, smart thermostats and locks to `smart_home_device`, gate rack-and-pinion parts to `gate_automation`; an alarm-panel cabinet (DSC, PowerSeries, EN 50131) goes to `alarm_device`; a bathroom, kitchen or wooden cabinet is no rack.
+- Open (generic code, not a pack change): «compatibil cu fire de 23 până la 26 AWG» in a description is not read, because the usage-sentence scope (`portmatch/text/mention_scope.py`, «compatibil cu») gives the clause to another product. For an accepted-range port the clause is the product's own value. The page-read AI job asks only the port `awg` (a number), never the range entry. Such a keystone now gives «Nu știm» (`awg_unknown`).

@@ -118,7 +118,11 @@
       "0035_rack_floor_for_wall.json",
       "0036_dev_depth_unknown.json",
       "0037_od_plug_unknown.json",
-      "0038_od_cable_unknown.json"
+      "0038_od_cable_unknown.json",
+      "0039_cat_unknown.json",
+      "0040_awg_unknown.json",
+      "0041_cable_awg_unknown.json",
+      "0042_pdu_count_unknown.json"
      ]
     }
    }

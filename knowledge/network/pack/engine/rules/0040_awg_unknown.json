@@ -1,0 +1,52 @@
+{
+ "id": "awg_unknown",
+ "slot": "awg",
+ "kind": "table",
+ "roles": [
+  "rj45_plug",
+  "keystone",
+  "patch_panel"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.cable_awg",
+    "truthy": true
+   },
+   {
+    "p": "sp.awg_range",
+    "falsy": true
+   },
+   {
+    "p": "sp.awg",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of awg_range (review network round 2, 2026-12-11): the buyer gave the AWG of his cable and the plug, keystone or panel page gives no AWG: unknown, never «se potrivește» (Cat6 plugs are often made for 23-24 AWG only)",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie ce grosime de fir (AWG) acceptă contactele; cablul tău are fire de {h.cable_awg|fmt} AWG, verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "leviton_insul",
+ "evidence_url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+ "evidence_quote": "For insulated conductors with OD range of 0.037\" to 0.042\"",
+ "evidence_ids": [
+  "leviton_insul",
+  "awg_scale",
+  "astm_awg"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton_EZ-RJ45_CAT_6_Plug_and_Crimp_Tool.pdf",
+  "quote": "For insulated conductors with OD range of 0.037\" to 0.042\"",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

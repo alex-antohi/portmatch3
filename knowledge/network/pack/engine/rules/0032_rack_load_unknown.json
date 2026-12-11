@@ -3,7 +3,8 @@
  "slot": "rack_load",
  "kind": "table",
  "roles": [
-  "rack"
+  "rack",
+  "rack_shelf"
  ],
  "basis": "safety",
  "applies": {
@@ -18,12 +19,12 @@
    }
   ]
  },
- "note": "companion: the buyer gave this value and the page does not state the product's: unknown, never «se potrivește» and never «nu se potrivește» (a main slot, so a fitting optional slot does not lift it)",
+ "note": "companion: the buyer gave this value and the page does not state the product's: unknown, never «se potrivește» and never «nu se potrivește» (a main slot, so a fitting optional slot does not lift it) Review network round 2 (2026-12-11): rack_shelf added (rack_load covers shelves too).",
  "cases": [
   {
    "when": true,
    "lvl": "unknown",
-   "msg": "Nu știm: pagina nu scrie sarcina admisă a rackului; verifică pe pagina produsului."
+   "msg": "Nu știm: pagina nu scrie sarcina admisă; verifică pe pagina produsului dacă ține echipamentul tău de {h.equipment_kg|fmt} kg."
   }
  ],
  "verified": true,

@@ -225,6 +225,48 @@
  ],
  "veto": [
   {
+   "role": "uncertain",
+   "re": "\\bdsc\\b|\\bhsc\\d|powerseries|\\ben\\s?50131\\b|\\bcentral\\w*\\s+(?:de\\s+)?(?:alarm\\w*|efractie)|\\bpentru\\s+central\\w*\\b|\\balarm\\w*|\\befractie\\b|\\bparadox\\b",
+   "to": "alarm_device",
+   "note": "review network round 2 (2026-12-11): an alarm-panel cabinet is no 19″ rack"
+  },
+  {
+   "role": "rack",
+   "re": "\\bdsc\\b|\\bhsc\\d|powerseries|\\ben\\s?50131\\b|\\bcentral\\w*\\s+(?:de\\s+)?(?:alarm\\w*|efractie)|\\bpentru\\s+central\\w*\\b|\\balarm\\w*|\\befractie\\b|\\bparadox\\b",
+   "to": "alarm_device",
+   "note": "review network round 2 (2026-12-11): an alarm-panel cabinet is no 19″ rack"
+  },
+  {
+   "role": "rack",
+   "re": "\\b(?:baie|bucatari\\w*|dormitor\\w*|hol|living|pantofar\\w*|lemn\\w*|pal|mdf)\\b",
+   "to": "uncertain",
+   "note": "review network round 2 (2026-12-11): a bathroom, kitchen or wooden cabinet is no rack"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\b(?:inteligent\\w*|smart|zigbee|gateway)\\b",
+   "to": "smart_home_device",
+   "note": "review network round 2 (2026-12-11): smart-home thermostats and locks are no rack accessories"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\bcapace?\\s+(?:de\\s+)?roti\\b|\\bjant\\w*\\b",
+   "to": "wheel_cover",
+   "note": "review network round 2 (2026-12-11): hubcaps are no rack accessories"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\bcremalier\\w*|\\bport(?:i|ii|ilor)\\s+(?:culisant\\w*|batant\\w*)|\\bautomatizar\\w*",
+   "to": "gate_automation",
+   "note": "review network round 2 (2026-12-11): gate parts are no rack accessories"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\b(?:fotoli\\w*|canapea\\w*|scaun\\w*|mas[aă]|masut\\w*|mese|mobila|mobilier\\w*|baie|bucatari\\w*|ingrasamint\\w*|ingrasamant\\w*|semanat\\w*|lopat\\w*|scaf[aă]|hran[aă]|animale)\\b",
+   "to": "uncertain",
+   "note": "review network round 2 (2026-12-11): furniture, garden and pet items (feet, wheels, screws of furniture) are no rack accessories"
+  },
+  {
    "role": "rack",
    "re": "^(?:raft|polit[ae]|tava)\\b",
    "to": "rack_shelf",

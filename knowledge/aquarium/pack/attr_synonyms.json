@@ -101,8 +101,9 @@
    "q": "$q"
   },
   "re": [
-   "(?:p[aâ]n[aă]\\s+la(?:\\s+(?:maxim(?:um)?|max\\.?))?|max(?:im(?:um)?)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)"
-  ]
+   "(?<!debit )(?<!debitul )(?<!debit  )(?<!flow )(?:p[aâ]n[aă]\\s+la(?:\\s+(?:maxim(?:um)?|max\\.?))?|max(?:im(?:um)?)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*(?:/|pe\\s+(?:minut|or)))"
+  ],
+  "note": "Twins round (2026-12-11): «Debit maxim: 3000 litri» is the pump flow, never a tank volume (q09 pond pump read as a 3000 l tank); «litri pe minut / pe oră» is a flow."
  },
  "flow_lph": {
   "type": "number",

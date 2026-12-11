@@ -212,6 +212,60 @@
  ],
  "veto": [
   {
+   "role": "aquarium_heater",
+   "re": "\\banti[\\s-]*(?:inghet\\w*|ice)\\b|\\binghet\\w*|\\bcopc[aăi]\\w*|\\biaz\\w*|\\bpond\\w*|\\bhtr-?\\d{3,4}\\b|^protecti\\w*|\\bpentru\\s+incalzitoa\\w*",
+   "to": "uncertain",
+   "note": "twins round (2026-12-11): pond de-icers, pond heaters and heater guards are no aquarium heaters (a 600-2000 W pond heater got «se potrivește» from its power alone)"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "\\bham\\b|\\bhamuri\\b|julius|\\blesa\\b|\\bzgard\\w*|\\bcaini\\b|\\bcatel\\w*",
+   "to": "uncertain",
+   "note": "twins round (2026-12-11): a dog harness («Ham Julius-K9 ... Neon») is no aquarium light"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "^(?!.*\\bacvari).*\\b(?:arteziene?|fantan\\w*|cascad\\w*|deversor\\w*|pondoair|pondojet)\\b",
+   "to": "pond_pump",
+   "note": "twins round (2026-12-11): a pond fountain or waterfall with LEDs is pond gear"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond\\w*|helesteu\\w*|gradin\\w*|curte|arteziene?|fantan\\w*|cascad\\w*|deversor\\w*|koi)\\b",
+   "to": "uncertain",
+   "note": "twins round (2026-12-11): pond and garden lights are no aquarium lights"
+  },
+  {
+   "role": "canister_filter",
+   "re": "\\bprotecti\\w*",
+   "to": "filter_media",
+   "note": "twins round (2026-12-11): a shrimp guard for the filter inlet is a filter part"
+  },
+  {
+   "role": "internal_filter",
+   "re": "\\bsub\\s+presiune\\b|\\bpresurizat\\w*|\\bpressure\\s+filter",
+   "to": "pond_filter",
+   "note": "twins round (2026-12-11): pressurised filters (up to 8000-10000 l) are pond filters"
+  },
+  {
+   "role": "circulation_pump",
+   "re": "^(?!.*\\bacvari).*(?:\\bpondo\\w*|\\barteziene?\\b|\\bfantan\\w*)",
+   "to": "pond_pump",
+   "note": "twins round (2026-12-11): Pontec Pondo..., fountain pumps: pond pumps"
+  },
+  {
+   "role": "circulation_pump",
+   "re": "^(?!.*\\bacvari).*\\bbazin\\w*",
+   "to": "uncertain",
+   "note": "twins round (2026-12-11): a koi quarantine basin set is no aquarium pump"
+  },
+  {
+   "role": "co2_diffuser",
+   "re": "\\baerare\\b|\\baer\\b",
+   "to": "air_pump",
+   "note": "twins round (2026-12-11): an aeration set with a diffuser is air gear, no CO2 diffuser"
+  },
+  {
    "role": "aquarium_light",
    "re": "\\btermometr\\w*\\b",
    "to": "aquarium_thermometer"

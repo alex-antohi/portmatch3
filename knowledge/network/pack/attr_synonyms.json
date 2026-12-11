@@ -380,16 +380,16 @@
     "solid\\s*(?:and|or|&)\\s*stranded"
    ],
    "solid": [
-    "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru(?:\\s+100\\s*%)?)\\s*(?:de\\s+cupru\\s*)?\\(?\\s*solid\\w*\\b(?!\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?(?:litat|multifilar|torsadat|stranded))",
-    "^\\s*solid\\w*\\s*$"
+    "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru(?:\\s+100\\s*%)?)\\s*(?:de\\s+cupru\\s*)?\\(?\\s*(?:solid|masiv)\\w*\\b(?!\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?(?:litat|multifilar|torsadat|stranded))(?!\\s+(?:litat|multifilar))(?!\\s*\\d+\\s*x\\s*\\d)",
+    "^\\s*(?:solid|masiv)\\w*\\s*$"
    ],
    "litat": [
-    "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru(?:\\s+100\\s*%)?)\\s*(?:de\\s+cupru\\s*)?\\(?\\s*(?:litat\\w*|multifilar\\w*)\\b(?!\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?solid)",
+    "(?:\\bfir\\w*|\\bconductor\\w*|\\bcupru(?:\\s+100\\s*%)?)\\s*(?:de\\s+cupru\\s*)?\\(?\\s*(?:litat\\w*|multifilar\\w*)\\b(?!\\s*(?:,|/|sau|ori|si)\\s*(?:fir\\w*\\s*)?solid)(?!\\s*\\d+\\s*x\\s*\\d)",
     "^\\s*(?:litat|multifilar)\\w*\\s*$"
    ]
   },
   "port": "conductor",
-  "note": "solid or stranded («litat», «multifilar») conductor; for a plug or keystone the conductor it takes («Fire de 23AWG sau 24AWG, solide ori litate» = both). «solid» alone is never read (Romanian «solid» = sturdy): it needs «fir / conductor / cupru» before it"
+  "note": "solid or stranded («litat», «multifilar») conductor; for a plug or keystone the conductor it takes («Fire de 23AWG sau 24AWG, solide ori litate» = both). «solid» alone is never read (Romanian «solid» = sturdy): it needs «fir / conductor / cupru» before it Review network round 2 (2026-12-11): «cupru masiv» is solid; a conductor word followed by a pair count («LITAT 2 X 0.75», the power pair of a combined cable) is never the data conductor."
  },
  "awg": {
   "type": "number",
