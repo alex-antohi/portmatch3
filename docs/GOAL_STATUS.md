@@ -6,8 +6,8 @@
 | network | published (9 shops) | not reviewed | deep-research files to check |
 | wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
 | carbulbs | pack + research done; 12 of 29 shops passed dry run; crawl running | not reviewed | ECE R37 text not reachable (maker sheets cite it); hid_kit_legal 1 source |
-| 3dprint | pack + research done (9 ports, 11 rules); shop scan running | not reviewed | nozzle_family 1 maker source (warn) |
-| aquarium | not started | | |
+| 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
+| aquarium | 13 shops built (6,269 products), round 2 in, published: 5 ports, 76.6% of 3,311 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a filter or pump with no rated volume read fits any tank (page max 60 l fits 400 l); role errors (pet food, dishwasher, terrarium lamp); rated_volume_upto 1 domain; terms «seen in» unknown |
 | irrigation | not started | | |
 | powertools | not started | | |
 | coffee | not started | | |
@@ -149,3 +149,101 @@ Review agent, measured on the working tree at faa04ff (fixes in 460d70b; data fo
 - power_w: `(?!\s?/)` blocks «55W/bec» and «10W / 24V».
 - canbus: «fara eroare de bec ars», «fără erori», «fara eroare in bord».
 - light_source carried by shop keys «Sursa lumina», «Tehnologie»: not a port (decide: value only or nothing).
+
+## Review aquarium (2026-12-11, round 1)
+Review agent, measured at HEAD 0075485 (a `git archive` copy of HEAD with its own build cache, because other agents had uncommitted engine edits). Data folder: shops/q*, public/aquarium/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (false fits found; line 9 OPEN).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 20 shop.json with pack `aquarium`; 13 with raw rows and a build (q01-q05, q07, q09, q12, q14, q15, q17, q19, q20). |
+| 2 | PASS | 6,269 built (6,270 raw rows); 11 shops with 200+. Top shop 16.5% of built. |
+| 3 | PASS | Publishable; 5 ports, shops_counted 10-13, products_should_have 158-1,552, 5 non-null medians. A HEAD rebuild gives the same file. rated_tank_l and rated_tank_max_l count the same 680 products twice in the headline. |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index (public_index) schema-valid; all three data files publishable and equal to a HEAD rebuild. |
+| 5 | PASS | 10 rules: standard 1, physical 1, list 4, practice 4. Practice is capped to warn (engine.js `capBasis`); a list block needs the page quote. |
+| 6 | PASS | 10/10 evidence_id and every evidence_ids entry in evidence/aquarium.json (16 quotes); evidence_url and evidence_quote equal the file. |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,149 passed, 2 skipped (187 s). test_aquarium_pack.py exists; test_no_shop_data and test_engine_is_generic pass. |
+| 8 | PASS | 13 built shops have category_map, key_map, ai_reads in shops/<id>/ai/; every store ai_* folder has as many answers as jobs. |
+| 9 | OPEN | `measure.check q01 --no-save`: no held-out set, products 1,033, role known 61.4%, port fill 38.7%, «OPEN», exit 3. No aquarium shop has a golden folder. |
+| 10 | PASS | Scope 2,607 (699 no fit port + 1,908 checkable). Unknown-role share 58.4% (3,662 of 6,269). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 16 quotes, all fields; max 14 words; every listed rule exists; no unused quote. |
+| block rule: 2 domains, 1 standard or maker | FAIL | co2_thread (maker + de.wikipedia), hose_size (2 makers), rated_volume_max (2 makers), water_type (2) pass. `rated_volume_upto` (list, blocks with the page quote) has 2 quotes from ONE maker domain. filter_part_model gives only unknown. |
+| URLs live + quote on page | PASS | 5 GETs, quote found on all 5: EHEIM classic 250, EHEIM thermocontrol e 300, JBL e902, de.wikipedia Gasflasche (W 21,80 x 1/14, connection 6, CO2), Seachem FAQ. |
+| decisions.md | PASS | 9 principles with source, rule ids, basis; 14 v1 rules kept / changed / refuted / dropped with reasons; round 2 table. |
+| terms.md | FAIL | 70 rows; 56 rows still have «seen in» = unknown. Own count (title, categories, spec, description lines of the raw rows of the 13 built shops, diacritics folded): 66 of 70 rows in 2+ shops. Not in 2+: «mânere extensibile», «M10x1,25», «adaptor CO2», «valvă antiretur». |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 5, known_gaps 11, open_questions 7; rounds 0, pair_slots 0 rows (as in wheels). |
+| tolerances | PASS | 1 tolerance (heater_power, source eheim_tc300_upto, a quote id; practice, warn only). None assumed. |
+
+### Risks
+- **False fits (most important).** A gear product (filter, pump, heater) with no rated volume read gets no `volume` part (the rules have `applies: not empty`), so the practice rule `water_type_gear` alone makes the verdict «Se potrivește». 149 fit verdicts on 33 products. Proven false: q02 «Boyu EF-05» (page: «până la 40 L» and «până la 60 L», a conflict, no value) fits the 112, 240 and 400 l buyers; q07 «Oase BioMaster2 250 Thermo» (page: «până la maximum 250 L» not read) fits the 400 l buyer; q02 a 10,000 l/h pond pump (role circulation_pump) fits the 25 l marine buyer. A missing main-slot value must give unknown, not a skip.
+- Role errors in the 20-product sample: 2 of 20 wrong (terrarium UVB lamp = aquarium_light; professional dishwasher = circulation_pump). In the whole set: cat food = uv_sterilizer, cat pheromone diffuser = co2_diffuser, cat litter = aquarium_substrate, pet bowl = aquarium_cooler, washing-machine hose = aquarium_hose, a pump for an air cooler = circulation_pump (gets fits), a dosing pump = circulation_pump. 56 terrarium products have aquarium roles.
+- Values: every page and ai_read quote (742) is in the crawled row text; no invented value in the sample. 101 page values carry no quote field (value in the shape only).
+- Shop name or domain in git or public files: none (162 domains of all shops/*/shop.json vs every git ls-files file and public/aquarium; stem hit «acvarist» is a common word in a JS test).
+- Port row under 3 shops / median under 5 / min or max: none. Pooled count over 85% from one shop: none (top shop 24-32% of should-have, 39-55% of present values per port). One shop over 50% of products: no (16.5%).
+- Thin data: co2_thread has 5 values in 3 shops; hose_mm 36 values.
+- Robots: all 34 q/p crawl.json files record robots. No POST, no paid API call (AI reads are `claude-desktop-agent`).
+- Note: other agents' uncommitted claude_read/map_attrs edits change the numbers (a rebuild with them: light_tank_cm missing 86.6% -> 91.1% median). The published files equal HEAD. This review built 23 cache entries for that tree in store/cache (key of the dirty tree).
+
+### Fixes needed (most important first)
+1. Stop the false fits: for gear roles, an empty rated_tank_l and rated_tank_max_l must give unknown in the main `volume` slot (or a practice-only fit must not make the verdict «fits»). Add a test with a page that writes two different maxima. Read «până la maximum 250 L».
+2. Role rules: keep pet food, pet accessories, terrarium items, pond pumps, household machines and their hoses out of aquarium roles (q04 and q02 kinds). Recheck the 20-product sample after.
+3. Fill «seen in» in terms.md from the builds (66 of 70 rows are in 2+ shops by this count; drop or mark the 4 others).
+4. Give `rated_volume_upto` a second independent domain (for example a JBL or AQUAEL «up to» page), or make it warn.
+5. Make one aquarium held-out set so line 9 can pass.
+
+## Review 3dprint (2026-12-11, round 1)
+Review agent, measured at HEAD 0075485 (same HEAD copy and cache as the aquarium review). Data folder: shops/p*, public/3dprint/. Verdict: **FAIL** (false fits and wrong values found; line 9 OPEN).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 14 shop.json with pack `3dprint`; 10 with raw rows and a build (p01-p03, p07-p12, p14). |
+| 2 | PASS | 6,130 built (6,186 raw rows); all 10 shops with 200+ (lowest 401). Top shop 20.3%. |
+| 3 | PASS | Publishable; 6 ports, shops_counted 6-7, products_should_have 146-2,199, 5 non-null medians (resin_nm null). Equal to a HEAD rebuild. |
+| 4 | PASS | All four files schema-valid; three data files publishable; equal to a HEAD rebuild. |
+| 5 | PASS | 11 rules: standard 1, physical 1, list 5, practice 4. |
+| 6 | PASS | 11/11 evidence_id and every evidence_ids entry in evidence/3dprint.json (19 quotes); url and quote equal the file. |
+| 7 | PASS | Same run: 1,149 passed, 2 skipped. test_3dprint_pack.py exists; generic-engine and no-shop-data tests pass. |
+| 8 | PASS | 10 built shops have the 3 AI files; no open ai_* job. |
+| 9 | OPEN | `measure.check p08 --no-save`: no held-out set, products 1,244, role known 86.4%, port fill 48.3%, «OPEN», exit 3. |
+| 10 | PASS | Scope 3,775 (1,336 no fit port + 2,439 checkable). Unknown-role share 38.4% (2,355 of 6,130). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 19 quotes, all fields; max 14 words; no unused quote. |
+| block rule: 2 domains, 1 standard or maker | FAIL | filament_diameter (Prusa + UltiMaker), print_technology (Wikipedia + Prusa), nozzle_temperature (Prusa + UltiMaker), hardened_required (Prusa + Wikipedia) pass. `bed_temperature` and `min_nozzle_diameter` (list, block with the page quote) have 1 quote each, both from one maker domain. |
+| URLs live + quote on page | PASS | 5 GETs, quote found on all 5: Prusa ABS, Prusa composites, UltiMaker S5, Wikipedia stereolithography, Creality K2 Plus nozzle kit. |
+| decisions.md | PASS | 11 principles; 17 v1 rules kept / changed / dropped with reasons; round 2 table. |
+| terms.md | FAIL | 62 rows, all «seen in» = unknown. Own count (same method): 61 of 62 in 2+ shops (only «MK10, MK7» in 1). «nu este abraziv» is 238 products in 1 shop and 2 in another: in effect a one-shop term. |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 6, known_gaps 13, open_questions 9; rounds 0, pair_slots 0 rows. |
+| tolerances | PASS | No tolerance field; the v1 assumed tolerances are dropped (decisions.md). |
+
+### Risks
+- **False fits (most important).**
+  - A nozzle with a family fits every FDM buyer who gave no nozzle family: `nozzle_family` is skipped when the host value is empty, and `print_technology` alone says «Se potrivește». 192 fit verdicts on 64 nozzles. Worst case: «Duza ... Volcano 0.8mm – 1.75mm» and «Duza ... MK8, 0.5mm, filament 1.75mm» fit the 2,85 mm printer buyer: `filament_diameter` does not cover the print_nozzle role, and the nozzle's filament size is not read.
+  - Wrong role print_resin, then «rășina este pentru imprimante cu rășină» fits the resin-printer buyer: solder rosin flux (p11), a two-part silicone resin for electronics (p14), a resin cleaner (p03), a resin filter (p01), two non-product pages «Marime Rasina», «Tipuri Rasina» (p10).
+- **Wrong values (false blocks).** `min_nozzle_mm` = 1.75 on 343 filaments and 2.85 on 5 (p08 321, p09 19, p03 2, 1 inferred): the third pattern `^\s*(?:minim...)?(\d[.,]\d{1,2})\s*mm\s*$` has the «minim» word optional, so a bare «1.75 mm» line (the filament diameter) becomes the smallest nozzle. 5 of the 20 sampled products carry it. It gives about 690 blocks «duza ta are doar 0,4 mm». `bed_temp_c` holds print temperatures on 52 filaments (230-250, 215-230, 350-450 °C; the bare-range pattern has no bed word): false blocks for a 110 °C bed.
+- Inferred values (rule `family`, 51 values): the quote is from a sibling product page, not this page (27 not found on the own page), but list blocks show it as «pagina scrie ...».
+- «210 ± 10 °C» gives a single 210 (lower bound read as 210, the maker says 200): small, block side.
+- Sample of 20: roles 19 of 20 right (1 wrong: the silicone resin above). Every page and ai_read quote (2,012) is in the crawled row text.
+- Shop name or domain in git or public files: none (same check as aquarium). Port row under 3 / median under 5 / min or max: none. Pooled over 85% from one shop: none (top shop 32-44% of should-have; min_nozzle_mm 80% of present values from one shop, and those are the wrong 1.75 values). One shop over 50%: no (20.3%).
+- One shop with 387 filaments has filament_dia_mm on none of them (all unknown).
+- Robots recorded; no POST; no paid API call.
+- Note: other agents' uncommitted edits change the numbers (print_temp_c median 62.3% -> 71.4%, headline 47.5% -> 50.6%). The published files equal HEAD.
+
+### Fixes needed (most important first)
+1. Stop the false fits: a rule in a main slot (`nozzle`) with an empty host value must give unknown, not a skip, when the product has the value; add print_nozzle (and its filament size) to `filament_diameter`, or give a nozzle unknown for the diameter. Test: a «1.75mm» nozzle and a 2,85 mm printer must not fit.
+2. Role rules: print_resin only with a printing word (UV, 405 nm, LCD, MSLA, 3D, imprimantă); keep rosin, flux, silicone, epoxy, cleaners, filters and category pages out.
+3. Fix the `min_nozzle_mm` bare pattern (the «minim» word or a min-nozzle key must be required) and the `bed_temp_c` bare range (only under a bed key); a test with a page that writes «Diametru 1.75 mm» and «230-250°C» alone. Rebuild and republish.
+4. Give `bed_temperature` and `min_nozzle_diameter` a second independent domain, or make them warn.
+5. Fill «seen in» in terms.md (61 of 62 rows are in 2+ shops by this count).
+6. Show an inferred value's quote as from a sibling product, not as «pagina scrie»; make one 3dprint held-out set so line 9 can pass.
+
+## Lead queue after review round 1 of aquarium and 3dprint (2026-12-11)
+- Top priority, next free slot: one fix agent for the false fits in both markets (a fit verdict while a role's key check had no value; nozzle family skipped when the buyer gave none; filament_diameter not on print_nozzle; non-resin products as print_resin), the 3dprint false blocks (min_nozzle_mm read from a filament-diameter line; bed_temp_c holding print temperatures), wrong aquarium roles, single-domain block rules (second domain or warn), fill «seen in» in both terms.md.
+- Then republish both and run review round 2.
