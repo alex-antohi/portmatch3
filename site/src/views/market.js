@@ -294,7 +294,8 @@ function portRow(market, p) {
       "p",
       { class: "port__count" },
       `${int(p.products_missing)} din ${count(p.products_should_have, "produse", "produs")}, în ${count(p.shops_counted, "magazine", "magazin")}.`,
-      spread ? ` Pe magazine: de la ${pct(p.missing_pct_min)} la ${pct(p.missing_pct_max)}, mediana ${pct(p.missing_pct_median)}.` : "",
+      spread ? ` Pe magazine: de la ${pct(p.missing_pct_min)} la ${pct(p.missing_pct_max)}, mediana ${pct(p.missing_pct_median)}.`
+        : p.missing_pct_median != null ? ` Mediana pe magazine: ${pct(p.missing_pct_median)}.` : "",
       labels.length ? ` Produse: ${labels.join(", ")}.` : "",
     ),
   );

@@ -54,7 +54,7 @@ Update cadence: run it after each build of any shop of the market. The site read
 | `products_should_have` | integer | Products of the counted shops whose role carries the port. |
 | `products_missing` | integer | Of those, the products with no value for the port. |
 | `missing_pct_pooled` | number | `products_missing / products_should_have`, in percent. |
-| `missing_pct_min`, `missing_pct_median`, `missing_pct_max` | number or null | The same share per shop (each shop counts once), then min, median, max. **Null when fewer than `method.min_shops_for_spread` (5) shops are counted**: with fewer, these would be the exact values of single shops. |
+| `missing_pct_median` | number or null | The same share per shop (each shop counts once), then the median. **Null when fewer than `method.min_shops_for_spread` (5) shops are counted.** Min and max are not published (schema version 2): they would be the values of single shops. |
 
 ### `method`
 
@@ -87,7 +87,7 @@ Update cadence: run it after each build of any shop of the market. The site read
   {"id": "hole_mm", "label_ro": "gaura mărgelelor tale", "label_product_ro": "diametrul găurii",
    "roles": [{"id": "bead", "label_ro": "Mărgele"}, {"id": "seed_bead", "label_ro": "Mărgele de nisip (rocaille, Miyuki, Toho)"}],
    "shops_counted": 3, "products_should_have": 4176, "products_missing": 2423,
-   "missing_pct_pooled": 58.0, "missing_pct_min": null, "missing_pct_median": null, "missing_pct_max": null}
+   "missing_pct_pooled": 58.0, "missing_pct_median": null}
  ],
  "method": {"shop_count": 3, "crawl_date_first": "2026-11-29", "crawl_date_last": "2026-11-30",
   "others_write_threshold_pct": 20, "min_shops_per_port": 2, "build_commit": "b10a3a4", "generated_at": "2026-12-02T15:45:39Z", "...": "..."}

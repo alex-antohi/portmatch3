@@ -1,109 +1,101 @@
 {
-  "schema_version": 2,
-  "market": "craft",
-  "market_name_ro": "Mărgele, fire și materiale handmade",
-  "publishable": true,
-  "reason": null,
-  "headline": {
-    "pairs_total": 4900,
-    "pairs_missing": 2687,
-    "missing_pct": 54.8,
-    "ports_listed": 4
-  },
-  "ports": [
+ "schema_version": 2,
+ "market": "craft",
+ "market_name_ro": "Mărgele, fire și materiale handmade",
+ "publishable": true,
+ "reason": null,
+ "headline": {
+  "pairs_total": 4900,
+  "pairs_missing": 2687,
+  "missing_pct": 54.8,
+  "ports_listed": 4
+ },
+ "ports": [
+  {
+   "id": "hole_mm",
+   "label_ro": "gaura mărgelelor tale",
+   "roles": [
     {
-      "id": "hole_mm",
-      "label_ro": "gaura mărgelelor tale",
-      "roles": [
-        {
-          "id": "bead",
-          "label_ro": "Mărgele"
-        },
-        {
-          "id": "seed_bead",
-          "label_ro": "Mărgele de nisip (rocaille, Miyuki, Toho)"
-        }
-      ],
-      "shops_counted": 3,
-      "products_should_have": 4176,
-      "products_missing": 2423,
-      "missing_pct_pooled": 58,
-      "missing_pct_min": null,
-      "missing_pct_median": null,
-      "missing_pct_max": null,
-      "label_product_ro": null
+     "id": "bead",
+     "label_ro": "Mărgele"
     },
     {
-      "id": "needle_size",
-      "label_ro": "grosime ac",
-      "roles": [
-        {
-          "id": "needle",
-          "label_ro": "Ace"
-        }
-      ],
-      "shops_counted": 2,
-      "products_should_have": 186,
-      "products_missing": 71,
-      "missing_pct_pooled": 38.2,
-      "missing_pct_min": null,
-      "missing_pct_median": null,
-      "missing_pct_max": null,
-      "label_product_ro": null
-    },
-    {
-      "id": "thickness_mm",
-      "label_ro": "grosimea firului",
-      "roles": [
-        {
-          "id": "cord",
-          "label_ro": "Fire și șnururi"
-        }
-      ],
-      "shops_counted": 3,
-      "products_should_have": 412,
-      "products_missing": 151,
-      "missing_pct_pooled": 36.7,
-      "missing_pct_min": null,
-      "missing_pct_median": null,
-      "missing_pct_max": null,
-      "label_product_ro": null
-    },
-    {
-      "id": "inner_diameter_mm",
-      "label_ro": "diametru interior / orificiu",
-      "roles": [
-        {
-          "id": "finding",
-          "label_ro": "Accesorii (inele, zale, capete)"
-        }
-      ],
-      "shops_counted": 2,
-      "products_should_have": 126,
-      "products_missing": 42,
-      "missing_pct_pooled": 33.3,
-      "missing_pct_min": null,
-      "missing_pct_median": null,
-      "missing_pct_max": null,
-      "label_product_ro": null
+     "id": "seed_bead",
+     "label_ro": "Mărgele de nisip (rocaille, Miyuki, Toho)"
     }
-  ],
-  "method": {
-    "shop_count": 3,
-    "crawl_date_first": "2026-11-29",
-    "crawl_date_last": "2026-11-30",
-    "missing_definition": "SAMPLE DATA. A value is missing when the product page does not state it. We never guess it.",
-    "fit_definition": "SAMPLE DATA. A port matters for fit when the pack uses it to decide if two products work together. A product should have the port when its role carries it.",
-    "missing_definition_ro": "DATE DE PROBĂ. Unui produs îi lipsește o valoare când nu o găsim pe pagina lui. Nu ghicim nimic.",
-    "fit_definition_ro": "DATE DE PROBĂ. O valoare contează pentru potrivire când o regulă a pieței o folosește.",
-    "others_write_threshold_pct": 20,
-    "min_shops_for_spread": 5,
-    "min_shops_per_port": 2,
-    "data_source": "sample file for site development, not a real run",
-    "build_commit": "sample",
-    "generated_at": "2026-12-02T00:00:00Z",
-    "notes": [
-      "Sample values for layout only. Only the hole_mm row and the headline match the example in docs/DATA_API.md."
-    ]
+   ],
+   "shops_counted": 3,
+   "products_should_have": 4176,
+   "products_missing": 2423,
+   "missing_pct_pooled": 58,
+   "missing_pct_median": null,
+   "label_product_ro": null
+  },
+  {
+   "id": "needle_size",
+   "label_ro": "grosime ac",
+   "roles": [
+    {
+     "id": "needle",
+     "label_ro": "Ace"
+    }
+   ],
+   "shops_counted": 3,
+   "products_should_have": 186,
+   "products_missing": 71,
+   "missing_pct_pooled": 38.2,
+   "missing_pct_median": null,
+   "label_product_ro": null
+  },
+  {
+   "id": "thickness_mm",
+   "label_ro": "grosimea firului",
+   "roles": [
+    {
+     "id": "cord",
+     "label_ro": "Fire și șnururi"
+    }
+   ],
+   "shops_counted": 3,
+   "products_should_have": 412,
+   "products_missing": 151,
+   "missing_pct_pooled": 36.7,
+   "missing_pct_median": null,
+   "label_product_ro": null
+  },
+  {
+   "id": "inner_diameter_mm",
+   "label_ro": "diametru interior / orificiu",
+   "roles": [
+    {
+     "id": "finding",
+     "label_ro": "Accesorii (inele, zale, capete)"
+    }
+   ],
+   "shops_counted": 3,
+   "products_should_have": 126,
+   "products_missing": 42,
+   "missing_pct_pooled": 33.3,
+   "missing_pct_median": null,
+   "label_product_ro": null
   }
+ ],
+ "method": {
+  "shop_count": 3,
+  "crawl_date_first": "2026-11-29",
+  "crawl_date_last": "2026-11-30",
+  "missing_definition": "SAMPLE DATA. A value is missing when the product page does not state it. We never guess it.",
+  "fit_definition": "SAMPLE DATA. A port matters for fit when the pack uses it to decide if two products work together. A product should have the port when its role carries it.",
+  "missing_definition_ro": "DATE DE PROBĂ. Unui produs îi lipsește o valoare când nu o găsim pe pagina lui. Nu ghicim nimic.",
+  "fit_definition_ro": "DATE DE PROBĂ. O valoare contează pentru potrivire când o regulă a pieței o folosește.",
+  "others_write_threshold_pct": 20,
+  "min_shops_for_spread": 5,
+  "min_shops_per_port": 2,
+  "data_source": "sample file for site development, not a real run",
+  "build_commit": "sample",
+  "generated_at": "2026-12-02T00:00:00Z",
+  "notes": [
+   "Sample values for layout only. Only the hole_mm row and the headline match the example in docs/DATA_API.md."
+  ]
+ }
 }

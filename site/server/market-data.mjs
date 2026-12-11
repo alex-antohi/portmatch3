@@ -1,7 +1,7 @@
 // Node-side data access for the site. Used by the Vite plugin (dev server + build) and by `npm run check`.
 //
 // Source today: JSON files, read on every request, so the dev site shows new data at once.
-//   real:   <PORTMATCH_PUBLIC_DIR or ../store/public>/<market>/<name>.json
+//   real:   <PORTMATCH_PUBLIC_DIR, else the data folder public/>/<market>/<name>.json
 //   sample: site/data/<market>/<name>.sample.json (used only when no real market_gap file exists,
 //           or when PORTMATCH_SITE_SAMPLES=1)
 // Later a database can replace these readers behind the same HTTP routes.
@@ -18,7 +18,9 @@ import Ajv2020 from "ajv/dist/2020.js";
 export const SITE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_DIR = resolve(SITE_DIR, "..");
 export const SAMPLE_DIR = join(SITE_DIR, "data");
-export const PUBLIC_DIR = resolve(process.env.PORTMATCH_PUBLIC_DIR || join(REPO_DIR, "store", "public"));
+// same place as portmatch/paths.py: PORTMATCH2_PUBLIC, else <PORTMATCH2_DATA or ../portmatch3-data>/public
+export const PUBLIC_DIR = resolve(process.env.PORTMATCH_PUBLIC_DIR || process.env.PORTMATCH2_PUBLIC
+  || join(process.env.PORTMATCH2_DATA || join(REPO_DIR, "..", "portmatch3-data"), "public"));
 export const SCHEMA_DIR = resolve(process.env.PORTMATCH_SCHEMA_DIR || join(REPO_DIR, "schema"));
 
 export const MARKET_ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -111,7 +113,9 @@ export function checkDoc(doc) {
     if (!near(p.missing_pct_pooled, (100 * p.products_missing) / p.products_should_have))
       problems.push(`port ${p.id}: missing_pct_pooled does not match its counts`);
     const spread = [p.missing_pct_min, p.missing_pct_median, p.missing_pct_max];
-    if (spread.some((v) => !nn(v)) && !spread.every((v) => !nn(v))) problems.push(`port ${p.id}: min/median/max partly null`);
+    // schema v2 gives the median only (min and max would show single shops); an older file has all three or none
+    const old = p.missing_pct_min !== undefined || p.missing_pct_max !== undefined;
+    if (old && spread.some((v) => !nn(v)) && !spread.every((v) => !nn(v))) problems.push(`port ${p.id}: min/median/max partly null`);
     else if (nn(spread[0]) && !(spread[0] <= spread[1] && spread[1] <= spread[2])) problems.push(`port ${p.id}: min/median/max out of order`);
   }
   return problems;
