@@ -8,5 +8,10 @@
   "coffee_paper_filter": {
    "paper_filter_for": "aeropress"
   }
+ },
+ "water_filter": {
+  "espresso_machine": {
+   "machine_kind": "bean_to_cup"
+  }
  }
 }

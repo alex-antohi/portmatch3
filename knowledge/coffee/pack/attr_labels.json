@@ -11,5 +11,6 @@
  "induction": "merge pe inducție",
  "hob": "tipul plitei",
  "milk_ml": "capacitatea canei (ml)",
- "paper_filter_for": "aparatul pentru care e filtrul"
+ "paper_filter_for": "aparatul pentru care e filtrul",
+ "machine_kind": "felul espressorului"
 }

@@ -64,7 +64,8 @@
   "side": "product",
   "fit_mode": "eq",
   "types": {
-   "coffee.coffee_water_filter": "offer"
+   "coffee.coffee_water_filter": "offer",
+   "coffee.espresso_machine": "offer"
   }
  },
  {
@@ -156,6 +157,18 @@
   "fit_mode": null,
   "types": {
    "coffee.coffee_paper_filter": "offer"
+  }
+ },
+ {
+  "key": "machine_kind",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "felul espressorului (automat, cu portafiltru, cu capsule)",
+  "label_product_ro": "felul espressorului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "coffee.espresso_machine": "offer"
   }
  }
 ]

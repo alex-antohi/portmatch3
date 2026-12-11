@@ -123,10 +123,13 @@
    "cod filtru",
    "tip filtru",
    "compatibil",
-   "model filtru"
+   "model filtru",
+   "compatibilitate cu filtre",
+   "filtru de apa"
   ],
   "roles": [
-   "coffee_water_filter"
+   "coffee_water_filter",
+   "espresso_machine"
   ],
   "enum": {
    "philips_aquaclean": [
@@ -149,7 +152,10 @@
     "\\bser\\s?3017\\b"
    ],
    "jura_claris": [
-    "\\bclaris\\s+(?:smart|blue|white|pro)\\w*"
+    "\\bclaris\\s+(?:smart|blue|white)\\w*"
+   ],
+   "jura_claris_pro": [
+    "\\bclaris\\s+pro\\b"
    ],
    "krups_claris": [
     "\\bf\\s?088\\b"
@@ -166,7 +172,10 @@
    "freze",
    "diametru rasnita",
    "marime freze",
-   "burr"
+   "burr",
+   "diametru cutite",
+   "diametru cutit",
+   "diametru discuri"
   ],
   "roles": [
    "grinder_burr",
@@ -176,7 +185,12 @@
   "no_bare_number": true,
   "re": [
    "(?:\\bfrez\\w*|\\bburrs?\\b|\\bcutit\\w*\\s+(?:de\\s+)?macinare|\\bpietre\\s+de\\s+macinare|\\bmecanism\\w*\\s+de\\s+macinare)\\D{0,30}?(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\b",
-   "(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\s+(?:\\w+\\s+){0,2}?(?:burrs?|frez\\w*)\\b"
+   "(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\s+(?:\\w+\\s+){0,2}?(?:burrs?|frez\\w*)\\b",
+   "\\b(?:cu[tțţ]it\\w*|m[aăâ]cini[sșş]\\w*|discuri\\w*)\\s*(?:(?:plate|plane|late|conice|ceramice|profesionale|de\\s+m[aăâ]cinare|din\\s+o[tțţ]el(?:\\s+inoxidabil|\\s+special|\\s+c[aăâ]lit)?|din\\s+titan\\w*|pure\\s+diamond|diamond\\s+inside)\\s+){0,3}(?:\\(?\\s*(?:de|cu\\s+diametru(?:l)?\\s+de|ø)\\s+|:\\s*(?:ø\\s*)?)?(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\b",
+   "^(?:set\\s+)?cu[tțţ]it\\w*\\s+(?:conice|plate)\\b[^\\d\\n]{0,40}(?<![\\d.,])(3[3-9]|[4-9]\\d)\\s?mm\\b"
+  ],
+  "spec_re": [
+   "^\\s*(?:ø\\s*)?(3[3-9]|[4-9]\\d)(?:[.,]0)?\\s?mm\\s*$"
   ]
  },
  "v60_size": {
@@ -303,5 +317,54 @@
    ]
   },
   "note": "written 2026-12-11 (coffee round 2): the brewer a paper filter is for, from the title or a spec line only; it says which size port applies (port_applies), never a fit by itself"
+ },
+ "machine_kind": {
+  "type": "enum",
+  "keys": [
+   "tip espressor",
+   "tip aparat"
+  ],
+  "roles": [
+   "espresso_machine"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "bean_to_cup": [
+    "(?<!semi-)(?<!semi )(?<!semi)\\b(?:super\\W?|complet\\s+)?automat\\w*\\b(?!.*\\b(?:\\d\\s?gr(?:up\\w*)?|grup\\w*|portafiltru)\\b)",
+    "\\bcafea\\s+boabe\\b",
+    "\\bbean\\W?to\\W?cup\\b",
+    "\\blattego\\b"
+   ],
+   "portafilter": [
+    "\\bsemi\\W?automat\\w*",
+    "\\bmanual\\w*",
+    "\\bportafiltru\\b",
+    "\\bcu\\s+parghie\\b",
+    "\\b\\d\\s?gr(?:up\\w*)?\\b",
+    "\\bgrup\\w*\\b",
+    "\\be\\s?61\\b",
+    "\\bdual\\s+boiler\\b"
+   ],
+   "capsule": [
+    "\\bcapsul\\w*",
+    "\\bmonodoz\\w*",
+    "\\bcialde\\b",
+    "\\biperespresso\\b",
+    "\\bespresso\\s+point\\b",
+    "\\bcafissimo\\b",
+    "\\blavazza\\s+blue\\b",
+    "\\bnespresso\\b",
+    "\\bdolce\\s?gusto\\b",
+    "\\btassimo\\b"
+   ],
+   "other": [
+    "\\bmoka\\b",
+    "\\bportabil\\w*",
+    "\\bnanopresso\\b"
+   ]
+  }
  }
 }

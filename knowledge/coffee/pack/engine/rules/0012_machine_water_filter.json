@@ -1,0 +1,208 @@
+{
+ "id": "machine_water_filter",
+ "slot": "water_filter",
+ "kind": "table",
+ "basis": "identity",
+ "roles": [
+  "espresso_machine"
+ ],
+ "applies": {
+  "all": [
+   {
+    "not": {
+     "p": "sp.water_filter",
+     "empty": true
+    }
+   },
+   {
+    "not": {
+     "p": "sp.machine_kind",
+     "in": [
+      "portafilter",
+      "capsule",
+      "other"
+     ]
+    }
+   }
+  ]
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://us.jura.com/en/homeproducts/clearyl-filter-system-n",
+  "quote": "CLEARYL Smart+ was designed for the following machines with the intelligent water system",
+  "text": "new (round 3, host port): a bean-to-cup machine takes the water filter cartridge of its maker system (the page names it: AquaClean, CLARIS, DLSC002, ...); a cartridge of another system does not fit; two types of one maker are unknown"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.water_filter",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: espressorul folosește filtrul {sp.water_filter|lab:water_filter}; spune ce filtre de apă ai."
+  },
+  {
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "philips_aquaclean"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "philips_aquaclean"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "philips_intenza"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "philips_intenza"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "bsh_intenza"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "bsh_intenza"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "delonghi"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "delonghi"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "jura_claris"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "jura_claris"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "krups_claris"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "krups_claris"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "melitta_pro_aqua"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "melitta_pro_aqua"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "jura_claris_pro"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "jura_claris_pro"
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: espressorul folosește filtrul {sp.water_filter|lab:water_filter}, ca filtrele tale."
+  },
+  {
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "in": [
+         "philips_aquaclean",
+         "philips_intenza"
+        ]
+       },
+       {
+        "p": "h.water_filter",
+        "in": [
+         "philips_aquaclean",
+         "philips_intenza"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "in": [
+         "jura_claris",
+         "jura_claris_pro"
+        ]
+       },
+       {
+        "p": "h.water_filter",
+        "in": [
+         "jura_claris",
+         "jura_claris_pro"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: espressorul folosește {sp.water_filter|lab:water_filter}, iar filtrele tale sunt {h.water_filter|lab:water_filter}; același producător, alt tip; verifică lista de modele."
+  },
+  {
+   "when": true,
+   "lvl": "block",
+   "msg": "Nu se potrivește: espressorul folosește {sp.water_filter|lab:water_filter}, iar filtrele tale sunt {h.water_filter|lab:water_filter}; cartușul e făcut pentru aparatele producătorului lui."
+  }
+ ],
+ "note": "the host side of water_filter_system: only part codes and system names the machine page writes are read; a portafilter, capsule or other machine is not judged",
+ "evidence_id": "jura_cartridge_machines",
+ "evidence_ids": [
+  "jura_cartridge_machines",
+  "philips_aquaclean_only",
+  "bosch_filter_bosch"
+ ],
+ "evidence_url": "https://us.jura.com/en/homeproducts/clearyl-filter-system-n",
+ "evidence_quote": "CLEARYL Smart+ was designed for the following machines with the intelligent water system"
+}

@@ -190,7 +190,8 @@
    "url": "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
    "quote": "Please use only Philips AquaClean water filter",
    "rules": [
-    "water_filter_system"
+    "water_filter_system",
+    "machine_water_filter"
    ],
    "read": "2026-12-11",
    "note": "Philips (maker), CA6903/22 AquaClean filter: «... to ensure the maximum lifetime and the safety of your Philips and Saeco appliances.» The page lists the compatible machine series."
@@ -200,7 +201,8 @@
    "url": "https://www.bosch-home.com/us/en/product/countertop-fully-automatic-espresso-machines/accessories/TCZ7003US",
    "quote": "Compatible with Bosch countertop fully automatic espresso machines",
    "rules": [
-    "water_filter_system"
+    "water_filter_system",
+    "machine_water_filter"
    ],
    "read": "2026-12-11",
    "note": "Bosch (maker), TCZ7003 water filter (BRITA Intenza for BSH machines): second, independent maker domain. A filter cartridge is made for the machines of its maker."
@@ -210,7 +212,8 @@
    "url": "https://www.baratza.com/en-fi/product/ring-burr-and-holder-for-conical-burr-grinders-sp0100801",
    "quote": "This Ring Burr and Holder is only compatible with the following models",
    "rules": [
-    "burr_size"
+    "burr_size",
+    "grinder_burr_size"
    ],
    "read": "2026-12-11",
    "note": "Baratza (grinder maker), ring burr and holder SP0100801: «Encore - ZCG485/ZCG484, Virtuoso+ - ZCG587». Burrs are model-specific: the same diameter is not proof of a fit."
@@ -220,7 +223,8 @@
    "url": "https://mahlkoenig.com/products/x54-home-special-steel-burrs-54-mm",
    "quote": "Only parts that comply with the original appliance specification may be used",
    "rules": [
-    "burr_size"
+    "burr_size",
+    "grinder_burr_size"
    ],
    "read": "2026-12-11",
    "note": "Mahlkönig (grinder maker), X54 54 mm burrs («Diameter: 54mm»): second, independent maker domain. A burr set of another diameter is not the original specification."
@@ -284,6 +288,26 @@
    ],
    "read": "2026-12-11",
    "note": "Bialetti New Zealand (moka maker), induction plate: an aluminium moka pot needs the adapter plate on an induction hob. Second, independent maker domain."
+  },
+  {
+   "id": "eureka_burr_diameter",
+   "url": "https://www.eureka.co.it/en/products/eureka+1920/prosumer+grinders/silent+range/20/",
+   "quote": "Diameter 55 mm",
+   "rules": [
+    "grinder_burr_size"
+   ],
+   "read": "2026-12-11",
+   "note": "Eureka (grinder maker), Mignon Specialità sheet, burrs: «Type flat», «Diameter 55 mm». A grinder states its burr diameter on its own sheet: the grinder carries the burr port."
+  },
+  {
+   "id": "jura_cartridge_machines",
+   "url": "https://us.jura.com/en/homeproducts/clearyl-filter-system-n",
+   "quote": "CLEARYL Smart+ was designed for the following machines with the intelligent water system",
+   "rules": [
+    "machine_water_filter"
+   ],
+   "read": "2026-12-11",
+   "note": "JURA (maker), «Which filter cartridge works with my JURA automatic speciality coffee machine?»: each cartridge (Smart+, Blue+, White) lists its machines. CLEARYL is the US name of the cartridge sold in Europe as CLARIS. A bean-to-cup machine takes the cartridge of its maker system."
   }
  ]
 }

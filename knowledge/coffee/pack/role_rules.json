@@ -138,6 +138,21 @@
    "role": "tamper",
    "re": "^(?:espressor|aparat|rasnit)\\w*",
    "to": "espresso_machine"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "^(?:espressor|expresor)\\w*\\b|\\bespressor\\w*\\s+manual\\w*\\s+cu\\s+rasnit|\\bespressor\\w*\\s+cu\\s+rasnit",
+   "to": "espresso_machine"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "^(?:furc\\w*|cantar\\w*|roata|husa|geanta|puly|cristale|perie|periu\\w*|suport|capac|recipient|buton|cupa|pahar|dozator|inel|motor|lama)\\b|\\bcristale\\s+curatare\\b|\\bscale\\b|\\b(?:scortisoara|caramel|cacao|piper|condiment\\w*)\\b|\\b(?:suport|motor|roata|capac|buton|ax|melc|placa|perie|garnitur\\w*|manset\\w*|suflant\\w*)\\s+(?:\\w+\\s+){0,3}?rasnit|^(?:pinion|rulment\\w*|greutate|arc|surub\\w*|kit|port|tija|clem\\w*|angrenaj\\w*|limitator\\w*|ansamblu|senzor\\w*|cablaj\\w*|cafetto)\\b|\\b\\d{8,}\\b|\\bas\\d{6,}\\b|\\bespressor(?:ului)?\\s+incorporat|\\bpentru\\s+aparat\\w*\\b|\\b(?:granule|tablete|cristale)\\s+(?:de\\s+)?curatare\\b|\\bcuratare\\s+rasnit",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "^(?:set\\s+)?cutit\\w*\\b|\\bset\\s+(?:de\\s+)?discuri\\s+de\\s+macinare\\b|\\bcutit\\w*\\s+rasnit",
+   "to": "grinder_burr"
   }
  ],
  "suspect": [

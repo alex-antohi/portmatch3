@@ -1,0 +1,681 @@
+{
+ "id": "grinder_burr_size",
+ "slot": "burr",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "coffee_grinder"
+ ],
+ "applies": {
+  "not": {
+   "p": "sp.burr_mm",
+   "empty": true
+  }
+ },
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.eureka.co.it/en/products/eureka+1920/prosumer+grinders/silent+range/20/",
+  "quote": "Diameter 55 mm",
+  "text": "new (round 3, host port): the grinder carries its burr diameter (the maker sheet states it); a burr set of another diameter does not fit that grinder; the same diameter is not proof (burrs are model-specific)"
+ },
+ "cases": [
+  {
+   "when": {
+    "p": "h.grinder_burr",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm; spune ce diametru de freze cauți (scris în fișa frezelor tale)."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "38"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 38
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "38"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 38
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "40"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 40
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "40"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 40
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "47"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 47
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "47"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 47
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "48"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 48
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "48"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 48
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "50"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 50
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "50"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 50
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "54"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 54
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "54"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 54
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "55"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 55
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "55"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 55
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "58"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 58
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "58"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 58
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "60"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 60
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "60"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 60
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "63"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 63
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "63"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 63
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "64"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 64
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "64"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 64
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "65"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 65
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "65"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 65
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "68"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 68
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "68"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 68
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "71"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 71
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "71"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 71
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "74"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 74
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "74"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 74
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "75"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 75
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "75"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 75
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "78"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 78
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "78"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 78
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "80"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 80
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "80"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 80
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "83"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 83
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "83"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 83
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "98"
+     },
+     {
+      "p": "sp.burr_mm",
+      "eq": 98
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: râșnița are freze de {sp.burr_mm|fmt} mm, cât ai scris, dar frezele de schimb se prind doar pe modelele scrise de producător; verifică modelul."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.grinder_burr",
+      "eq": "98"
+     },
+     {
+      "p": "sp.burr_mm",
+      "ne": 98
+     }
+    ]
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: râșnița are freze de {sp.burr_mm|fmt} mm, iar frezele tale au {h.grinder_burr} mm; freze de alt diametru nu intră în ea."
+  }
+ ],
+ "note": "the host side of burr_size: never fits; the same diameter stays unknown; a model number («ATOM 65») without «mm» is not read",
+ "evidence_id": "eureka_burr_diameter",
+ "evidence_ids": [
+  "eureka_burr_diameter",
+  "baratza_only_models",
+  "mahlkoenig_original_spec"
+ ],
+ "evidence_url": "https://www.eureka.co.it/en/products/eureka+1920/prosumer+grinders/silent+range/20/",
+ "evidence_quote": "Diameter 55 mm"
+}

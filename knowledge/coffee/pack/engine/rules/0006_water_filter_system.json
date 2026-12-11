@@ -17,7 +17,7 @@
   "verified": true,
   "url": "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
   "quote": "Please use only Philips AquaClean water filter",
-  "text": "v1 rule 410 (water filter cartridge, practice suggestion, unverified) changed: a cartridge fits the machines of its maker system (Philips AquaClean, Bosch / Siemens BRITA Intenza, De'Longhi DLSC002, JURA CLARIS, Krups F088, Melitta Pro Aqua); two types of one maker are unknown"
+  "text": "v1 rule 410 (water filter cartridge, practice suggestion, unverified) changed: a cartridge fits the machines of its maker system (Philips AquaClean, Bosch / Siemens BRITA Intenza, De'Longhi DLSC002, JURA CLARIS (home) and CLARIS Pro (professional, round 3), Krups F088, Melitta Pro Aqua); two types of one maker are unknown"
  },
  "cases": [
   {
@@ -114,6 +114,18 @@
         "eq": "melitta_pro_aqua"
        }
       ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "eq": "jura_claris_pro"
+       },
+       {
+        "p": "h.water_filter",
+        "eq": "jura_claris_pro"
+       }
+      ]
      }
     ]
    },
@@ -137,6 +149,24 @@
         "in": [
          "philips_aquaclean",
          "philips_intenza"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.water_filter",
+        "in": [
+         "jura_claris",
+         "jura_claris_pro"
+        ]
+       },
+       {
+        "p": "h.water_filter",
+        "in": [
+         "jura_claris",
+         "jura_claris_pro"
         ]
        }
       ]

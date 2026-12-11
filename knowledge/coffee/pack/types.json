@@ -9,7 +9,10 @@
    "espressor automat",
    "aparat de cafea"
   ],
-  "ports": [],
+  "ports": [
+   "water_filter",
+   "machine_kind"
+  ],
   "pack_size": null,
   "seen_on": []
  },

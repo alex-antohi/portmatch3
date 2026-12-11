@@ -40,7 +40,7 @@ one of its long variants in a product title (diacritics and case ignored). 0 or 
 | backflush | role blind_basket | - | curățare grup, contraspălare | 2 of 23 shops |
 | garnitură grup | role group_gasket | mm | garnitură portafiltru, garnitură cap grup, 73x57x8,5 | 4 of 23 shops |
 | sită duș | role shower_screen | mm | duș grup, sită grup | 2 of 23 shops |
-| E61 | not read (group head) | - | grup E61 | 3 of 23 shops |
+| E61 | machine_kind = portafilter (round 3); never a pf_mm | - | grup E61 | 3 of 23 shops |
 | capsule | role coffee_capsule / capsule_system | - | capsulă, capsule cafea | 17 of 23 shops |
 | Nespresso Original | capsule_system = nespresso_original | - | OriginalLine, Nespresso* Original | 0 of 23 shops |
 | Vertuo | capsule_system = nespresso_vertuo | - | Nespresso Vertuo, VertuoLine | 2 of 23 shops |
@@ -57,11 +57,11 @@ one of its long variants in a product title (diacritics and case ignored). 0 or 
 | capsule reutilizabile | role reusable_capsule | - | reîncărcabile, refolosibile | 0 of 23 shops |
 | aparat cu capsule | role capsule_machine | - | espressor cu capsule | 1 of 23 shops |
 | filtru de apă | role coffee_water_filter / water_filter | - | cartuș filtrant, filtru anticalcar | 9 of 23 shops |
-| AquaClean | water_filter = philips_aquaclean | - | CA6903/10, CA6903/22 | 4 of 23 shops |
+| AquaClean | water_filter = philips_aquaclean (cartridge and, round 3, machine) | - | CA6903/10, CA6903/22, «compatibil cu filtrul AquaClean», «AquaClean: Da» | 5 of 23 shops |
 | BRITA Intenza (Bosch, Siemens) | water_filter = bsh_intenza | - | TCZ7003, TZ70003 | 3 of 23 shops |
 | BRITA Intenza+ (Philips, Saeco) | water_filter = philips_intenza | - | CA6702 | 0 of 23 shops |
 | DLSC002 | water_filter = delonghi | - | SER3017 | 3 of 23 shops |
-| CLARIS | water_filter = jura_claris | - | CLARIS Smart, Smart+, Blue, White, Pro | 5 of 23 shops |
+| CLARIS | water_filter = jura_claris (Smart, Blue, White); «CLARIS Pro» = jura_claris_pro (round 3); a bare «CLARIS» is not read | - | CLARIS Smart, Smart+, Blue, White, Pro Smart | 5 of 23 shops |
 | Krups Claris | water_filter = krups_claris | - | F088 | 0 of 23 shops |
 | Pro Aqua | water_filter = melitta_pro_aqua | - | Melitta Pro Aqua | 1 of 23 shops |
 | decalcifiant | role coffee_descaler | ml | soluție de decalcifiere, detartrant, anticalcar | 14 of 23 shops |
@@ -78,3 +78,14 @@ one of its long variants in a product title (diacritics and case ignored). 0 or 
 | aluminiu | not read (material, not induction) | - | ibric din aluminiu | 10 of 23 shops |
 | cană de spumare | role milk_jug / milk_ml | ml | cană lapte, pitcher, cană latte art | 3 of 23 shops |
 | espressor | role espresso_machine | - | espressor cu portafiltru, espressor automat, expresor | 17 of 23 shops |
+| cuțite plate | burr_mm on a grinder or a burr set (round 3) | mm | «cuțite plate de 65 mm», «cuțite plate 55 mm», freze plate | 3 of 23 shops |
+| cuțite conice | burr_mm on a grinder or a burr set (round 3) | mm | «cuțite conice ø 38 mm», mori conice, freze conice | 1 of 23 shops |
+| diametru cuțite | burr_mm (spec key, round 3) | mm | «Diametru cuțite: 58 mm», diametru freze | 1 of 23 shops |
+| râșniță | role coffee_grinder (round 3: carries burr_mm) | - | rasnita, râșniță electrică, râșniță manuală, grinder | 15 of 23 shops |
+| espressor automat | machine_kind = bean_to_cup (round 3) | - | espressor super-automat, expresor automat, complet automat | 11 of 23 shops |
+| cafea boabe | machine_kind = bean_to_cup (round 3) | - | «aparat cafea boabe», «espressor automat cafea boabe» | 14 of 23 shops |
+| LatteGo | machine_kind = bean_to_cup (round 3) | - | Philips LatteGo seria 2200, 3200, 5400 | 5 of 23 shops |
+| espressor manual | machine_kind = portafilter (round 3) | - | espressor manual compact, «Espressor Manual cu Râșniță Încorporată» | 10 of 23 shops |
+| semi-automat | machine_kind = portafilter (round 3); never bean_to_cup | - | semiautomat, semi-automatic | 2 of 23 shops |
+| grupuri (2GR) | machine_kind = portafilter (round 3) | - | 1 grup, 2 grupuri, 2GR, «Automat ... 2GR» (automatic dosing, still a portafilter machine) | 10 of 23 shops |
+| monodoze | machine_kind = capsule (round 3); pods and capsules have no cartridge question | - | espressor monodoze, cialde, ESE | 10 of 23 shops |

@@ -23,10 +23,13 @@ the moka pot rule, and adds what an espresso and capsule shop sells: capsules pe
 | P8 | V60 paper is sold per dripper size (01, 02, 03); another size is a warning | Hario UK (one domain) | `v60_filter_size` | practice (warn) | hario_v60_sizes |
 | P9 | Standard AeroPress filters fit Original, Clear, Premium, Go and Go Plus; the XL takes XL filters; a mismatch is a warning | AeroPress filter guide (one domain) | `aeropress_filter_size` | practice (warn) | aeropress_standard, aeropress_xl |
 | P10 | A moka pot that the page says does not work on induction does not work on an induction hob (it needs an adapter plate) | Bosch induction pages (hob maker), Bialetti induction plate | `moka_induction` | physical (block) | bosch_ferromagnetic, bosch_aluminium, bialetti_plate |
+| P11 | (round 3, host port) A grinder carries its burr diameter (the maker sheet states it). A buyer who names a burr size gets a block from a grinder of another diameter; the same diameter is NOT proof (burrs are model-specific): unknown, never fits | Eureka grinder sheet, Baratza ring burr page, Mahlkönig X54 burr page | `grinder_burr_size` | physical (block) | eureka_burr_diameter, baratza_only_models, mahlkoenig_original_spec |
+| P12 | (round 3, host port) A bean-to-cup machine takes the water filter cartridge of its maker system, as its page names it (AquaClean, CLARIS, DLSC002, ...). Another system does not fit (block); two types of one maker are unknown. A portafilter, capsule or other machine is not judged | JURA cartridge page, Philips AquaClean page, Bosch TCZ7003 page | `machine_water_filter` | identity (block) | jura_cartridge_machines, philips_aquaclean_only, bosch_filter_bosch |
 
 Block rules and their two independent domains: `pf_tool_size` (breville.com, delonghi.com, decentespresso.com), `pf_class` (breville.com,
 delonghi.com, decentespresso.com), `capsule_system` (contact.nespresso.com, nespresso.com, which.co.uk, tassimo.com, nescafe.com, lavazza.com),
-`water_filter_system` (usa.philips.com, bosch-home.com), `burr_size` (baratza.com, mahlkoenig.com), `moka_induction` (bosch-home.co.uk,
+`water_filter_system` (usa.philips.com, bosch-home.com), `burr_size` (baratza.com, mahlkoenig.com), `grinder_burr_size` (eureka.co.it,
+baratza.com, mahlkoenig.com), `machine_water_filter` (us.jura.com, usa.philips.com, bosch-home.com), `moka_induction` (bosch-home.co.uk,
 bosch-home.com, bialetti.co.nz). `pf_range` has basis list: it blocks only with the page quote. No block rule rests on practice, premise or an
 assumed tolerance: there is no tolerance in this pack (the class steps 49, 51, 53, 54, 57, 58 mm are the maker sizes; the 58,35 mm band is the
 Decent quote).
@@ -76,7 +79,8 @@ are NOT read: they stay unknown. A page that names two capsule systems or two fi
 | `r9302` V60 paper family | family | **dropped** | see `filter_family` |
 | `r9303` tamper vs portafilter (shop quote) | size | **changed** into `pf_tool_size` | maker sources replace the shop quote |
 
-New in v3 (no v1 rule): `capsule_system`, `capsule_line_note`, `water_filter_system`, `burr_size`.
+New in v3 (no v1 rule): `capsule_system`, `capsule_line_note`, `water_filter_system`, `burr_size`, and in round 3 the host rules
+`grinder_burr_size` and `machine_water_filter`.
 
 ## Left out (no v3 kind or no source)
 - Group gaskets and shower screens per group head (E61 and others): the size triple is not a buyer value; roles without a rule (known gap).
@@ -94,6 +98,8 @@ New in v3 (no v1 rule): `capsule_system`, `capsule_line_note`, `water_filter_sys
 | N4 | a portafilter of the same diameter | unknown (the lugs differ) | (a) keep, (b) a list rule on the machine models the page names |
 | N5 | V60 and AeroPress size mismatch | warn (one domain each) | (a) keep, (b) block with a second source |
 | N6 | a tool smaller than the portafilter | warn | (a) keep, (b) block when 1 mm or more smaller |
+| N7 | (round 3) a bean-to-cup machine whose page names the buyer's filter system | fits | (a) keep, (b) warn (older machines of one maker take another cartridge) |
+| N8 | (round 3) a grinder with the burr diameter the buyer names | unknown (burrs are model-specific) | (a) keep, (b) a list rule on the burr models the page names |
 
 ## Round 2 (2026-12-11): roles and values from the built shops
 Measured on the 13 first builds: the pack missed many real titles, and some roles were wrong. Changed (each with a test in
@@ -126,3 +132,28 @@ Measured on the 13 first builds: the pack missed many real titles, and some role
   still lists only 2 ports (pf_mm, capsule_system). Water filters (31 products in 11 shops), moka on induction (48 in 4 shops) and the
   paper sizes (under 10) are too rare in Romanian shop catalogues to reach 100 products. `burr_mm` is read on burr sets only; grinders
   carry their burr size but no rule asks for it (an open design question for the lead, not changed here).
+
+## Round 3 (2026-12-11): host ports (the machine or grinder carries the value)
+The market listed 2 ports with 5+ shops and 100+ products (pf_mm 178, capsule_system 1,326); the accessory ports were too thin
+(water_filter 31 cartridges, burr_mm 2 burr sets, induction 48 moka pots). Measured on the newest builds of the 23 shops: grinders 276
+products in 14 shops (about 111 write the burr diameter with «mm»), espresso machines 213 in 11 shops (about 30 name the filter
+system, about 11 the portafilter size), moka pots 48 in 4 shops, no kettle role. Chosen (each with a test):
+- `grinder_burr_size` (P11): `burr_mm` on `coffee_grinder`. Read: «cuțite plate de 65 mm», «cuțite conice ø 38 mm», «Diametru cutite: 58 mm»,
+  «discuri de măcinare ... 83 mm», «burr-uri ... 64 mm». Not read: a model number without «mm» («ATOM 65»), a blade grinder, two sizes on
+  one page (64 and 84 mm: a conflict). The same diameter never fits (N8). Grinder roles cleaned: a title that starts with «Espressor» or
+  says «Espressor ... cu râșniță» is an espresso machine; «Cuțite ...», «Set discuri de măcinare» and «Cuțite râșniță» are burr sets;
+  grinder parts and accessories (support, motor, gear, bearing, screw, scale, case, cleaner, spice jars «cu râșniță», part codes of 8+
+  digits) have no role.
+- `machine_water_filter` (P12): `water_filter` on `espresso_machine`, only where the machine kind is bean-to-cup or not known. New
+  information attr `machine_kind` (title and spec only, optional, never counted): bean_to_cup («automat», «super-automat», «cafea boabe»,
+  «LatteGo»), portafilter («manual», «semi-automat», «portafiltru», «grup», «2GR», «E61», «dual boiler»; a group beats «automat»),
+  capsule («capsule», «monodoze», «cialde», «Iperespresso», «Espresso Point», «Cafissimo», «Lavazza Blue», ...), other (electric moka,
+  portable). `port_applies`: a machine of a known other kind has no water_filter port. Read: «Compatibil cu filtrul AquaClean»,
+  «AquaClean: Da», «filtru de apă CLARIS Smart». A bare «Intenza+» or «CLARIS sistem de filtrare» is not read.
+- CLARIS Pro (professional JURA machines) is its own value `jura_claris_pro` (a JURA page names CLARIS Pro Smart for professional machines
+  only, WE8); CLARIS Pro vs home CLARIS is unknown, never a fit, in both water filter rules. A page that names both is a conflict.
+- Not chosen: the portafilter size on the machine (about 11 of 213 pages; it would only add to the existing pf_mm row; open in
+  known_gaps), induction on kettles (no kettle role; 48 moka pots stay under the 100-product floor).
+- AI page reads (session mode): 38 values given on 8 shops (burr sizes, AquaClean), 0 dropped by the code; model numbers in titles were
+  read only with «mm» («Dalla Corte DC TWO 65mm»).
+

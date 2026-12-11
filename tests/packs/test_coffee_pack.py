@@ -28,7 +28,7 @@ V1_RULES = ['pf_dia', 'pf_range', 'handle_thread', 'filter_size', 'filter_family
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 MAKERS_OR_STANDARDS = {'www.contact.nespresso.com', 'www.nespresso.com', 'www.tassimo.com', 'nescafe.com', 'lavazza.co.uk', 'lavazza.com',
                        'www.breville.com', 'www.delonghi.com', 'decentespresso.com', 'www.usa.philips.com', 'www.bosch-home.com', 'www.bosch-home.co.uk',
-                       'www.baratza.com', 'mahlkoenig.com', 'www.hario.co.uk', 'aeropress.com', 'www.bialetti.co.nz', 'www.iso.org', 'www.cen.eu'}
+                       'www.baratza.com', 'mahlkoenig.com', 'www.eureka.co.it', 'us.jura.com', 'www.hario.co.uk', 'aeropress.com', 'www.bialetti.co.nz', 'www.iso.org', 'www.cen.eu'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'www.which.co.uk'}   # Which? is a consumer association, never a block source alone
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
@@ -179,6 +179,7 @@ def test_same_burr_or_portafilter_diameter_never_fits(pack):
     """burrs and portafilters are model-specific: the same diameter is unknown, never a fit"""
     rs = {r['id']: r for r in rules_of(pack)}
     assert not [c for c in rs['burr_size']['cases'] if c['lvl'] == 'fits']
+    assert not [c for c in rs['grinder_burr_size']['cases'] if c['lvl'] == 'fits']
     pf = [c for c in rs['pf_class']['cases'] if 'espresso_portafilter' in json.dumps(c['when'])]
     assert pf and all(c['lvl'] == 'unknown' for c in pf)
 
@@ -233,6 +234,8 @@ def test_fit_ports(pack):
     assert 'paper_filter_for' not in fp                               # it only says which size port applies
     assert all(p['label_ro'] and p['label_product_ro'] for p in fp.values())
     assert not set(fp) & set(pack['port_optional'])
+    assert 'coffee_grinder' in fp['burr_mm']['roles'] and 'espresso_machine' in fp['water_filter']['roles']   # round 3: host ports
+    assert 'machine_kind' not in fp and pack['port_applies']['water_filter'] == {'espresso_machine': {'machine_kind': 'bean_to_cup'}}
 
 
 # ---------------------------------------------------------------- roles: catalogue, scope, groups
@@ -243,6 +246,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     rr = pack['role_rules']
     used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
+    used -= {'uncertain'}   # a veto may send a title back to «uncertain» (no role), as in the other packs
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
     for r in rules_of(pack):
@@ -384,6 +388,43 @@ ROWS = [
     R(85, 'Moka Irish Cream cappuccino instant 1kg', [], {}),                       # a vending drink powder
     R(86, 'Palnie grup cafea Wittenborg 7100', [], {}),                             # a vending machine funnel
     R(87, 'Motoreductor distribuitor palete Opera 255314', [], {}),                 # a vending machine motor
+    # round 3 (2026-12-11): the host carries the port (grinder burr size, machine water filter)
+    R(88, 'Râșniță Eureka Mignon Specialità', [], {'Diametru cutite': '55 mm'}),
+    R(89, 'Râșniță Eureka Atom W 65', [], {}, 'Cuțite plate de 65 mm, design espresso.'),
+    R(90, 'Râșniță Eureka ATOM 65', [], {}),                                       # a model number, not a burr size
+    R(91, 'Râșniță manuală Exagrind', [], {}, 'Cuțite din oțel inoxidabil de 38 mm.'),
+    R(92, 'Râșniță electrică de cafea cu cuțite din inox, 150 W', [], {}),         # a blade grinder: no burr size
+    R(93, 'Cutite Conice – Supernova SS 63 mm – Varia VS6', ['Rasnite'], {}),        # a burr set in the grinder category
+    R(94, 'Rasnita profesionala Elektra KGD', [], {'Diametru cutite': '58 mm'}),
+    R(95, 'Espressor automat Philips seria 2200 LatteGo EP2230/10', [], {'Compatibilitate cu filtre': 'AquaClean'}),
+    R(96, 'Espressor automat Jura E8 Piano White', [], {}, 'Filtru de apă CLARIS Smart.'),
+    R(97, 'Espressor manual Lelit Mara PL62X, grup E61', [], {}),
+    R(98, 'Espressor semi-automat cu portafiltru 58 mm', [], {}),
+    R(99, 'Espressor automat cafea boabe DeLonghi Magnifica S', [], {}),
+    R(100, 'Espressor Lavazza Blue LB 2000', [], {}),
+    R(101, 'Espressor Profesional Automat Brasilia Gala 2GR', [], {}),             # automatic dosing on a group machine: a portafilter machine
+    R(102, 'Râșniță Fiorenzato F64 EVO', [], {}, 'Cuțite plate de 64 mm. Discuri de măcinare de 84 mm disponibile separat.'),
+    R(103, 'Furca suport pentru cupa de dozare cu sistem de schimbare rapidă', ['Rasnite'], {}),   # a grinder accessory, not a grinder
+    R(104, 'Scortisoara pentru cafea cu rasnita, 52G', [], {}),                    # a spice jar with a mill
+    R(105, 'Espressor automat Gaggia Anima Prestige, carafa pentru lapte integrata rasnita ceramica', ['Rasnite'], {}),
+    R(106, 'LELIT KATE – PL 82 T – Espressor manual cu rasnita incorporata, PID', [], {}),
+    R(107, 'Eureka Set discuri de macinare plate din TITAN 65mm pentru rasnitele', [], {}),
+    R(108, 'Varia AKU mini Scale – Negru', ['Rasnite'], {}),
+    R(109, 'Geanta calatorie pentru rasnitele KINU', [], {}),
+    R(110, 'Necta Suport cutite rasnita 099473', [], {}),                          # a vending grinder part
+    R(111, 'Necta Motor rasnita 099732', [], {}),
+    R(112, 'Necta Cutite rasnita set 2 buc 095840', [], {}),                        # the burrs of a vending grinder
+    R(113, 'WPM Manseta silicon pentru rasnita ZP-1 - Negru', [], {}),
+    R(114, 'Pinion rasnita Wittenborg 7100', [], {}),                              # vending and bean-to-cup grinder parts
+    R(115, 'Râșniță V2 OMN 230 V Philips 421945052601', [], {}),
+    R(116, 'Rasnita Cafea Espressor Incorporat Bosch/Siemens – 12008548', [], {}),
+    R(117, 'Meraki Gen2 Espressor cu Rasnita Incorporata + Kit Barista Cadou', [], {}),
+    R(118, 'Cafetto Grinder Clean 450g Granule curatare rasnita', [], {}),
+    R(119, 'Rasnita manuala Timemore C2', [], {}, 'Tip Cuțite: Conice | Diametru Cuțite: 38 mm'),
+    R(120, 'Rasnita electrica Fiorenzato AllGround', [], {}, 'Tip cutite: Plate | Diametru cutite: Ø 64 mm | Turatie cutite: 1600 rot/min'),
+    R(121, 'Expresor automat profesional Jura X8, Platin', [], {}, 'CLARIS sistem de filtrare. CLARIS Pro Smart & CLARIS Pro Smart maxi.'),
+    R(122, 'Filtru de apa Claris Pro Smart+ Jura', [], {}),                         # the professional cartridge is another type
+    R(123, 'Expresor automat profesional Jura WE8', [], {}, 'CLARIS sistem de filtrare. CLARIS Pro Smart+ & CLARIS Smart+.'),   # two types: unknown
 ]
 WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
               'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
@@ -396,7 +437,13 @@ WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puc
               'grinder_burr', 'uncertain', 'uncertain', 'uncertain', 'group_gasket', 'filter_basket', 'coffee_water_filter', 'uncertain', 'uncertain',
               'uncertain', 'uncertain', 'uncertain', 'uncertain', 'grinder_burr', 'blind_basket', 'espresso_portafilter', 'coffee_paper_filter',
               'uncertain', 'uncertain', 'grinder_burr', 'tamper', 'coffee_capsule', 'coffee_capsule',
-              'uncertain', 'uncertain', 'uncertain']
+              'uncertain', 'uncertain', 'uncertain',
+              'coffee_grinder', 'coffee_grinder', 'coffee_grinder', 'coffee_grinder', 'coffee_grinder', 'grinder_burr', 'coffee_grinder',
+              'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
+              'espresso_machine', 'coffee_grinder', 'uncertain', 'uncertain', 'espresso_machine', 'espresso_machine', 'grinder_burr',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'grinder_burr', 'uncertain',
+              'uncertain', 'uncertain', 'uncertain', 'espresso_machine', 'uncertain', 'coffee_grinder', 'coffee_grinder',
+              'espresso_machine', 'coffee_water_filter', 'espresso_machine']
 
 
 def _val(v):
@@ -443,6 +490,20 @@ def test_shop_rows_values(built):
     assert sp['83'] == {'capsule_system': 'lavazza_ep'} and sp['84'] == {}
     assert sp['76'] == {'pf_mm': 58} and sp['77'] == {'pf_mm': 58} and sp['78'] == {'paper_filter_for': 'espresso'} and sp['82'] == {}
     assert sp['59'] == {'aeropress_size': 'standard', 'paper_filter_for': 'aeropress'}
+    # round 3: the grinder's burr size and the machine's water filter and kind
+    assert sp['88'] == {'burr_mm': 55} and sp['89'] == {'burr_mm': 65} and sp['91'] == {'burr_mm': 38} and sp['94'] == {'burr_mm': 58}
+    assert sp['90'] == {} and sp['92'] == {}           # «ATOM 65» is a model name; a blade grinder has no burr size
+    assert sp['93'] == {'burr_mm': 63}
+    assert sp['95'] == {'water_filter': 'philips_aquaclean', 'machine_kind': 'bean_to_cup'}
+    assert sp['96'] == {'water_filter': 'jura_claris', 'machine_kind': 'bean_to_cup'}
+    assert sp['97'] == {'machine_kind': 'portafilter'} and sp['98'] == {'machine_kind': 'portafilter'} and sp['32'] == {'machine_kind': 'portafilter'}
+    assert sp['99'] == {'machine_kind': 'bean_to_cup'} and sp['100'] == {'machine_kind': 'capsule'} and sp['47'] == {'machine_kind': 'other'}
+    assert sp['101'] == {'machine_kind': 'portafilter'}   # «Automat» with «2GR»: the groups decide
+    assert sp['102'] == {}                             # 64 and 84 mm on one page: a conflict, never a size
+    assert sp['119'] == {'burr_mm': 38} and sp['120'] == {'burr_mm': 64}
+    assert sp['121'] == {'water_filter': 'jura_claris_pro', 'machine_kind': 'bean_to_cup'} and sp['122'] == {'water_filter': 'jura_claris_pro'}
+    assert sp['123'] == {'machine_kind': 'bean_to_cup'}   # CLARIS Pro and CLARIS Smart on one page: never one type
+    assert sp['105'] == {'machine_kind': 'bean_to_cup'} and sp['106'] == {'machine_kind': 'portafilter'} and sp['107'] == {'burr_mm': 65}
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -507,6 +568,21 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('59', AXL, {}, 'warn', 'paper_filter'),
     ('56', V02, {}, 'unknown', None),                                # a Kalita filter: no V60 size, never fits a V60
     ('59', V02, {}, 'unknown', None),                                # an AeroPress filter on a V60 host: never fits
+    # round 3: the host product carries the port
+    ('89', G54, {}, 'block', 'burr'),                                # a 65 mm grinder is not the 54 mm burr size the buyer asks
+    ('89', {}, {'grinder_burr': '65'}, 'unknown', 'burr'),           # same diameter: burrs are model-specific, never fits
+    ('88', {}, {'grinder_burr': '55'}, 'unknown', 'burr'),
+    ('90', G54, {}, 'unknown', None),                                # no burr size on the page
+    ('95', AQC, {}, 'fits', None),                                   # the machine takes AquaClean
+    ('95', BSH, {}, 'block', 'water_filter'),
+    ('95', {}, {'water_filter': 'philips_intenza'}, 'unknown', 'water_filter'),   # same maker, another type
+    ('96', AQC, {}, 'block', 'water_filter'),
+    ('99', AQC, {}, 'unknown', None),                                # the page names no filter
+    ('97', AQC, {}, 'unknown', None),                                # a portafilter machine: no cartridge rule
+    ('121', {}, {'water_filter': 'jura_claris'}, 'unknown', 'water_filter'),   # a professional JURA takes CLARIS Pro, not the home CLARIS
+    ('121', {}, {'water_filter': 'jura_claris_pro'}, 'fits', None),
+    ('122', {}, {'water_filter': 'jura_claris'}, 'unknown', 'water_filter'),
+    ('96', {}, {'water_filter': 'jura_claris_pro'}, 'unknown', 'water_filter'),
 ]
 
 

@@ -27,7 +27,8 @@
   "philips_intenza": "Philips / Saeco BRITA Intenza+ (CA6702)",
   "bsh_intenza": "Bosch / Siemens BRITA Intenza (TCZ7003, TZ70003)",
   "delonghi": "De'Longhi (DLSC002)",
-  "jura_claris": "JURA CLARIS (Smart, Blue, White, Pro)",
+  "jura_claris": "JURA CLARIS (Smart, Blue, White)",
+  "jura_claris_pro": "JURA CLARIS Pro (aparate profesionale)",
   "krups_claris": "Krups Claris (F088)",
   "melitta_pro_aqua": "Melitta Pro Aqua"
  },

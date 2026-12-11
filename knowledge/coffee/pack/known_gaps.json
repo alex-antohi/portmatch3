@@ -41,7 +41,22 @@
  },
  {
   "kind": "missing_rule",
-  "intent": "coffee.grinder_parts",
-  "detail": "grinder burr size on the grinder itself (round 2, 2026-12-11): shops write the burr diameter of a grinder («Eureka ATOM 65»), but no rule reads burr_mm on coffee_grinder, so the market gap counts burr_mm on burr sets only (2 products); a rule needs a basis (the grinder's burr size decides the spare burr set)"
+  "intent": "coffee.espresso_puck_prep",
+  "detail": "portafilter size on the espresso machine itself (round 3, 2026-12-11): not a host port yet; about 11 of 213 machine pages write it, it would only add to the pf_mm row, and the pack other_nouns read «grup de 58 mm» as another product; a rule needs the machine kind (portafilter only)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "coffee.filter_brew",
+  "detail": "induction on kettles and milk pans (round 3, 2026-12-11): no kettle role in the pack; induction is read on moka pots only (48 products in 4 shops), under the 100-product row floor"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "coffee.machine_care",
+  "detail": "the water filter of a bean-to-cup machine whose page writes only «Filtru de apă: Da» or a bare «BRITA Intenza» / «Claris» (round 3): the system is not named, the value stays missing; machine_kind is read from the title and spec only («automat», «cafea boabe», «LatteGo» = bean-to-cup; «manual», «semi-automat», «grup», «E61» = portafilter), a title with neither stays unknown and counts as should-have"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "coffee.machine_care",
+  "detail": "machine_kind from the title only (round 3): a capsule machine whose title names no system word (illy X7.1, Lavazza «Ep Mini», Bialetti CF80) or a pump espresso without «manual» (Heinner HEM) stays unknown and counts as a machine that should state its water filter; a spare grinder unit titled «Rasnita Cafea Espressor Siemens EQ9» still has the grinder role"
  }
 ]
