@@ -76,3 +76,6 @@ Review agent, measured on the working tree at 6343970 (data folder: shops/w*, pu
 - 3dprint: 10 shops built (p01-p03, p07-p12, p14; 6,186 rows), about 2,800 AI questions open: start an AI-jobs agent when a slot frees.
 - Crawler bug: p13 crashed with http.client.IncompleteRead (chunked body cut): must be a fetch error, not a crash. Test first, then fix in portmatch/extract.
 - p06 out: the crawl stopped on a redirect to a login URL (rule: no logins).
+- carbulbs: 11 shops built (l01-l04, l07, l09, l12, l13, l16-l18; 6,077 rows), about 1,500 AI questions open; l14 still crawling. Start an AI-jobs agent when a slot frees.
+- aquarium: 13 shops built (6,770 rows), AI agent running; q16 out (HTTP 403 mid-crawl), q18 0 rows.
+- irrigation: 12 of 28 candidates passed the dry run; crawl running.
