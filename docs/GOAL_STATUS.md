@@ -247,3 +247,5 @@ Review agent, measured at HEAD 0075485 (same HEAD copy and cache as the aquarium
 ## Lead queue after review round 1 of aquarium and 3dprint (2026-12-11)
 - Top priority, next free slot: one fix agent for the false fits in both markets (a fit verdict while a role's key check had no value; nozzle family skipped when the buyer gave none; filament_diameter not on print_nozzle; non-resin products as print_resin), the 3dprint false blocks (min_nozzle_mm read from a filament-diameter line; bed_temp_c holding print temperatures), wrong aquarium roles, single-domain block rules (second domain or warn), fill «seen in» in both terms.md.
 - Then republish both and run review round 2.
+- carbulbs published on the round-2 pack (12 shops): 4 ports, 36.0% of 3,167 pairs missing; 6,288 products, 1,415 in scope. Before its review: answer the l14 AI jobs (99) and recheck the false-fit pattern (a fit while a key check had no value).
+- Open AI jobs after recrawl: l14 (99), i10 (145), p13 (61).
