@@ -34,7 +34,7 @@
  "tolerance": {
   "minus": 0,
   "plus": 0,
-  "source": "standard"
+  "source": "fmg_crimp_min"
  },
  "note": "inside diameter of a crimp tube >= 2x / 4x / 6x the wire for 1 / 2 / 3 strands (host slot strand_mult = 2 / 4 / 6)",
  "msgs": {
@@ -42,9 +42,13 @@
   "below": "Atenție: tubul are diametrul interior de {v.i|fmt} mm, de {x} ori grosimea sârmei ({v.d|fmt} mm); pentru numărul de fire ales tabelul cere cel puțin {min} ori.",
   "missing_host": "Nu știm: spune grosimea sârmei tale (în mm)."
  },
- "verified": true,
- "evidence": "shop_quote",
- "evidence_url": "https://shop-j.example.test/learn/categories/essential-resources/charts/E94N-charts.html",
- "evidence_quote": "0.015''/0.38mm 0.03\"/0.76mm 0.06\"/1.52mm 0.09\"/2.29mm",
- "evidence_note": "chart «minimum inside diameter of crimp»: 1 strand = 2x the wire diameter (0.38 -> 0.76 mm), 2 strands = 4x (1.52 mm), 3 strands = 6x (2.29 mm); no +0.5 mm. Replaces craft #8 and #523 (INFIRMATE)."
+ "evidence": "quote",
+ "evidence_id": "fmg_crimp_min",
+ "evidence_ids": [
+  "fmg_crimp_min",
+  "softflex_crimp_strands"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/E94N-charts.html",
+ "evidence_quote": "minimum inside diameter required in a crimp tube",
+ "verified": true
 }

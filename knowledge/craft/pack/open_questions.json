@@ -3,5 +3,20 @@
   "rule": "craft #8 / #523 (corrected)",
   "text": "crimp tube inside diameter = 2x / 4x / 6x the wire for 1 / 2 / 3 strands",
   "why": "REFUTED as written (+0.5 mm; ID >= wire) by Fire Mountain Gems chart «0.015''/0.38mm 0.03\"/0.76mm 0.06\"/1.52mm 0.09\"/2.29mm»; replaced by crimp_floor (physical) and crimp_strands (practice, warn). The 0.1-0.5 mm clearances of the other rules stay assumed."
+ },
+ {
+  "rule": "cord_clasp, clasp_cord, wire_clasp, elastic_clasp, jump_ring_wire, cord_end_cord",
+  "text": "a cord or wire thicker than the eye of a clasp or the inside of a cord end blocks on the bead-hole maker quotes (MIYUKI, Soft Flex) plus a retailer guide: is that enough, or must it warn until a findings maker sheet is found?",
+  "why": "no findings maker sheet was found. Tried as warn on 2026-12-11: 268 block verdicts became warn in 19 shops and 3 held-out cases became false allows (22m h37, g013; 23m f01: 5 mm, 10 mm and 3 mm cords through a 2 mm clasp ring). Kept as block (0 false allows is a hard rule)"
+ },
+ {
+  "rule": "bead_cord_slot, bead_wire_slot (principle S1)",
+  "text": "an oval hole «AxB mm»: the smaller side is the hole for a round cord (block above it). Is a slot of a pendant bail the same as a bead hole?",
+  "why": "geometry: a round section passes a slot only when not wider than the narrow side; the relation sources are the bead hole sources (MIYUKI, Soft Flex, Fire Mountain Gems). Seen in 1 shop (457 products)"
+ },
+ {
+  "rule": "not_strung",
+  "text": "a page that says «nu are gaură» / «semigăurite»: basis list (the page quote) instead of physical",
+  "why": "no maker sheet could be read; the block rests on the page own words, as for a list"
  }
 ]

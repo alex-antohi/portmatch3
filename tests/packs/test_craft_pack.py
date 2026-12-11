@@ -1,0 +1,375 @@
+"""The craft market pack (knowledge/craft: beads and jewelry findings, knitting yarn): it loads, every rule has a v3 kind, a basis and an
+evidence id; a rule that can block cites two independent domains (one a maker or a standard body); the research files are in the goal
+format; the «AxB mm» hole (an oval or slot hole) is read by its smaller side; and the engine gives the expected verdicts on invented rows
+(shop.example.test) for every rule."""
+import json
+import re
+import shutil
+import tempfile
+from pathlib import Path
+from urllib.parse import urlparse
+
+import jsonschema
+import pytest
+
+from portmatch import paths
+from portmatch.build import classify_role, make_config, make_data, map_attrs
+from portmatch.packs import load_pack
+
+MARKET = 'craft'
+KDIR = paths.KNOWLEDGE / MARKET
+KINDS = {'table', 'range_fit', 'requires', 'enum_fit'}
+BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
+CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
+MAKERS_OR_STANDARDS = {'www.miyuki-beads.co.jp', 'softflexcompany.com', 'craftyarncouncil.com'}   # bead maker, beading wire maker, yarn standards body
+RETAILER_GUIDES = {'www.firemountaingems.com', 'www.gr8beads.com', 'artbeads.com'}
+V1_RULES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 364, 365, 366, 367, 368, 369, 392, 395, 401, 429, 436, 507, 508, 522, 523, 524,
+            525, 526, 527]   # the 34 graph rules of the v1 pack (pack/rules.json)
+EYE_RULES = {'cord_clasp', 'clasp_cord', 'wire_clasp', 'elastic_clasp', 'jump_ring_wire', 'cord_end_cord'}   # kept physical: as warn they gave false allows
+SYN = load_pack(MARKET)['attr_synonyms']
+
+
+@pytest.fixture(scope='module')
+def pack():
+    return load_pack(MARKET)
+
+
+def jl(p):
+    return json.loads(Path(p).read_text(encoding='utf-8'))
+
+
+def rules_of(pack):
+    return pack['engine']['rules']
+
+
+def evidence():
+    return {q['id']: q for q in jl(KDIR / 'evidence' / (MARKET + '.json'))['quotes']}
+
+
+def _can_block(r):
+    if r['basis'] not in CAN_BLOCK:
+        return False
+    if r['kind'] == 'table':
+        return any(c['lvl'] == 'block' for c in r['cases'])
+    return r.get('out_lvl') in (None, 'block')
+
+
+# ---------------------------------------------------------------- loads, files
+def test_loads_and_index_schema(pack):
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / '_index.json'), jl(paths.SCHEMA / 'pack_index.schema.json'))
+    files = jl(paths.pack_dir(MARKET) / '_index.json')['entries']['engine']['entries']['rules']['files']
+    assert sorted(files) == sorted(f.name for f in (paths.pack_dir(MARKET) / 'engine' / 'rules').glob('*.json'))   # every rule file is loaded
+    assert len(rules_of(pack)) == len(files) >= 8
+
+
+def test_files_are_json_and_lf():
+    files = [f for f in KDIR.rglob('*') if f.is_file()] + [Path(__file__)]
+    for f in files:
+        b = f.read_bytes()
+        assert b'\r\n' not in b, f
+        if f.suffix == '.json':
+            json.loads(b.decode('utf-8'))
+
+
+def test_only_reference_sources_or_test_domains():
+    """a link is a maker, a standard body or a retailer guide; a shop page would be an invented *.example.test host"""
+    for f in KDIR.rglob('*'):
+        if f.is_file():
+            for host in re.findall(r'https?://([^/"\s)]+)', f.read_text(encoding='utf-8')):
+                assert host.endswith('.example.test') or host in MAKERS_OR_STANDARDS | RETAILER_GUIDES, (f.name, host)
+
+
+# ---------------------------------------------------------------- rules: kind, basis, evidence
+def test_rules_kind_basis_unique(pack):
+    ids = [r['id'] for r in rules_of(pack)]
+    assert len(ids) == len(set(ids))
+    for r in rules_of(pack):
+        assert r['kind'] in KINDS, r['id']
+        assert r.get('basis') in BASES, r['id']
+        assert r.get('slot'), r['id']
+
+
+def test_no_block_on_practice_or_premise(pack):
+    for r in rules_of(pack):
+        if r['basis'] in ('practice', 'premise'):
+            assert r.get('out_lvl') in (None, 'warn') and all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
+    assert {r['id'] for r in rules_of(pack) if r['basis'] == 'physical'} >= EYE_RULES
+
+
+def test_every_rule_has_evidence(pack):
+    ev = evidence()
+    ids = {r['id'] for r in rules_of(pack)}
+    for r in rules_of(pack):
+        assert r.get('evidence_id') in ev, r['id']
+        assert r['evidence_id'] == r['evidence_ids'][0] and set(r['evidence_ids']) <= set(ev), r['id']
+        e = ev[r['evidence_id']]
+        assert e['url'] == r['evidence_url'] and e['quote'] == r['evidence_quote'], r['id']
+        for i in r['evidence_ids']:
+            assert r['id'] in ev[i]['rules'], (r['id'], i)
+    for e in ev.values():
+        assert e['rules'] and set(e['rules']) <= ids, e['id']
+        assert len(e['quote'].split()) < 15, e['id']
+        assert e['url'].startswith('https://') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', e['read']), e['id']
+        assert 'example.test' not in e['url'], e['id']
+
+
+def test_block_rules_cite_two_independent_domains(pack):
+    ev = evidence()
+    for r in rules_of(pack):
+        if _can_block(r) and r['basis'] != 'list':
+            hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
+            assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, (r['id'], hosts)
+            assert (r.get('src') or {}).get('text'), r['id']
+
+
+def test_list_basis_never_blocks_without_the_page(pack):
+    for r in rules_of(pack):
+        if r['basis'] == 'list':
+            assert all(c['lvl'] != 'block' or c.get('quote') for c in r.get('cases') or []), r['id']
+
+
+def test_tolerances_are_assumed_or_quoted(pack):
+    ev = evidence()
+    for r in rules_of(pack):
+        t = r.get('tolerance')
+        if t:
+            assert t['source'] == 'assumed' or t['source'] in ev, r['id']
+
+
+def test_messages_follow_the_label_words(pack):
+    for r in rules_of(pack):
+        m = r.get('msgs') or {}
+        for k in ('below', 'above'):
+            if k in m:
+                start = 'Atenție:' if r['basis'] in ('practice', 'premise') or r.get('out_lvl') == 'warn' else 'Nu se potrivește:'
+                assert m[k].startswith(start), (r['id'], k)
+        for k in ('tol_lo', 'tol_hi'):
+            if k in m:
+                assert m[k].startswith('Atenție:'), (r['id'], k)
+        if 'ok' in m:
+            assert m['ok'].startswith('Se potrivește:'), r['id']
+        for k in ('missing_prod', 'missing_host', 'unknown'):
+            if k in m:
+                assert m[k].startswith('Nu știm:'), (r['id'], k)
+        for c in r.get('cases') or []:
+            want = {'block': 'Nu se potrivește', 'warn': 'Atenție:', 'unknown': 'Nu știm:', 'fits': 'Se potrivește:'}[c['lvl']]
+            assert c['msg'].startswith(want), r['id']
+
+
+# ---------------------------------------------------------------- research files
+def test_research_files():
+    r = jl(KDIR / 'rounds.json')
+    assert r['thresholds']['max_false_allows'] == 0
+    jsonschema.validate(jl(KDIR / 'pair_slots.json'), jl(paths.SCHEMA / 'pair_slots.schema.json'))
+    gaps, qs = jl(paths.pack_dir(MARKET) / 'known_gaps.json'), jl(paths.pack_dir(MARKET) / 'open_questions.json')
+    assert gaps and qs
+    terms = (KDIR / 'terms.md').read_text(encoding='utf-8')
+    rows = [ln for ln in terms.splitlines() if ln.startswith('| ') and not ln.startswith('| term') and not ln.startswith('|---')]
+    assert len(rows) >= 40
+    seen = [int(m.group(1)) for ln in rows for m in [re.search(r'\|\s*(\d+)\s*\|\s*$', ln)] if m]
+    assert len(seen) == len(rows) and sum(1 for n in seen if n >= 2) >= 40   # the «seen in» column: shops whose build shows the term
+    dec = (KDIR / 'decisions.md').read_text(encoding='utf-8')
+    for rid in [r['id'] for r in rules_of(load_pack(MARKET))]:
+        assert '`%s`' % rid in dec, rid
+    for n in V1_RULES:
+        assert re.search(r'\| %d \|' % n, dec), n
+    assert 'closed 2026-12-11' in dec and 'nu știm' not in dec.split('## Open principles')[-1].lower()   # M6 is closed (jump_ring_wire gives fits)
+
+
+# ---------------------------------------------------------------- the «AxB mm» hole (review craft round 1)
+def sp(title, role, spec=None, desc=''):
+    return map_attrs.map_row({'id': '1', 'title': title, 'desc': desc, 'spec': spec or {}}, role, SYN)[0]
+
+
+def test_an_oval_hole_is_never_read_as_its_larger_side():
+    s = sp('Margele sticla ovale 12 mm', 'bead', {'Orificii': '10.5x4mm'})
+    assert 'hole_mm' not in s
+    assert (s['hole_slot']['lo'], s['hole_slot']['hi']) == (4.0, 10.5)
+    s = sp('Margele sticla ovale 12 mm', 'bead', {'Orificii': '3.5x6 mm'})
+    assert 'hole_mm' not in s and (s['hole_slot']['lo'], s['hole_slot']['hi']) == (3.5, 6.0)
+    s = sp('Pandantiv otel', 'pendant', {'Orificii': '7x7mm'})
+    assert (s['hole_slot']['lo'], s['hole_slot']['hi']) == (7.0, 7.0)
+
+
+def test_hole_key_values_that_are_not_one_hole():
+    assert sp('Cristale patrate 8 mm', 'bead', {'Orificii': '1.2~1.5mm'})['hole_range'] == {'lo': 1.2, 'hi': 1.5, 'q': '1.2~1.5mm'}
+    for v in ('0.8mm 1', '3 cm', '1.6mm si 2.5mm', '8x5mm si 3x2mm', 'fara orificiu'):
+        s = sp('Margele sticla', 'bead', {'Orificii': v})
+        assert not ({'hole_mm', 'hole_slot'} & set(s)), v
+    assert sp('Margele sticla', 'bead', {'Orificii': '1'})['hole_mm']['mm'] == 1.0
+    assert sp('Margele sticla', 'bead', {'Orificii': '0.8 mm'})['hole_mm']['mm'] == 0.8
+    assert sp('Margele sticla', 'bead', {'Orificii': 'cca. 1,5 mm'})['hole_mm']['mm'] == 1.5
+
+
+def test_a_slot_is_read_only_under_a_hole_key():
+    assert 'hole_slot' not in sp('Sirag hematit dreptunghi cu doua orificii 6x2mm', 'bead')   # the bead size, not the hole
+    assert 'hole_slot' not in sp('Link oval argint cu 2 gauri 7.5x15mm', 'connector')
+    assert 'hole_slot' not in sp('Pandantiv sidef, semigaurit', 'pendant', {'Orificii': '5x1 mm'})   # half-drilled: no through hole
+
+
+# ---------------------------------------------------------------- shop rows (invented) and engine verdicts
+def R(i, t, spec=None, desc=''):
+    return {'id': str(i), 'title': t, 'categories': [], 'spec': spec or {}, 'desc': desc, 'url': 'https://shop.example.test/produs/p%d/' % i}
+
+
+ROWS = [
+    R(1, 'Margele sticla rotunde 8 mm, gaura 1 mm, 50 buc'),
+    R(2, 'Margele sticla cehe 6 mm, 30 buc'),
+    R(3, 'Margele piatra semipretioasa ametist 6 mm, sir', desc='Pietre naturale, gaura 0,8 - 1 mm.'),
+    R(4, 'Margele sticla ovale 12 mm', {'Orificii': '10.5x4mm'}),
+    R(5, 'Perle semigaurite 8 mm, 10 buc'),
+    R(6, 'Snur cerat 1 mm, 10 m'),
+    R(7, 'Snur bumbac cerat, 10 m'),
+    R(8, 'Snur piele plat 4x1 mm, 1 m'),
+    R(9, 'Sarma siliconata 0,38 mm, 10 m'),
+    R(10, 'Sarma siliconata aurie, 10 m'),
+    R(11, 'Elastic transparent 0,8 mm, 10 m'),
+    R(12, 'Elastic transparent, 10 m'),
+    R(13, 'Ace cu cap plat 0,7 x 50 mm, 50 buc'),
+    R(14, 'Ace cu cap rotund, 50 buc'),
+    R(15, 'Inchizatoare tip lobster 12 mm, dimensiune ochi 2 mm'),
+    R(16, 'Inchizatoare toggle argintie'),
+    R(17, 'Zale argintii 6 mm, grosime 0,8 mm, 100 buc'),
+    R(18, 'Zale aurii 6 mm, diametru interior 4 mm, 100 buc'),
+    R(19, 'Crimp tub argintiu 2 mm, diametru interior 1,3 mm, 100 buc'),
+    R(20, 'Crimp tub auriu, 100 buc'),
+    R(21, 'Capete snur pentru snur de 2 mm, 10 buc'),
+    R(22, 'Capete de snur argintii, 10 buc'),
+    R(23, 'Fir tricotat lana merinos 100 g, andrele 4-5 mm, croseta 4-5 mm'),
+    R(24, 'Fir de tricotat 100% lana, 100 g, 200 m, andrele 3,5 mm'),
+    R(25, 'Fir 100% bumbac, 50 g, 125 m, croseta 3 mm'),
+    R(26, 'Fir 50% acril 50% lana 100 g 250 m'),
+    R(27, 'Margele lemn 10 mm, nu au gaura, 20 buc'),
+    R(28, 'Margele Toho 8/0, gaura 1 mm'),
+    R(29, 'Pandantiv inima argintiu, gaura 2,5 mm'),
+    R(30, 'Zale argintii 6 mm, grosime 0,8 mm, diametru interior 4 mm, 100 buc'),
+]
+WANT_ROLES = ['bead', 'bead', 'bead', 'bead', 'bead', 'cord', 'cord', 'flat_cord', 'beading_wire', 'beading_wire', 'elastic_cord',
+              'elastic_cord', 'headpin', 'headpin', 'jewelry_clasp', 'jewelry_clasp', 'jump_ring', 'jump_ring', 'crimp_end', 'crimp_end',
+              'cord_end', 'cord_end', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'bead', 'seed_bead', 'pendant', 'jump_ring']
+
+EXPECT = [   # (row id, buyer, level, rule that decides or None)
+    ('5', {'cord_mm': 1.0}, 'block', 'not_strung'),
+    ('27', {'wire_mm': 0.5}, 'block', 'not_strung'),
+    ('1', {'cord_mm': 0.6}, 'fits', None),
+    ('1', {'cord_mm': 0.9}, 'warn', 'bead_cord'),
+    ('1', {'cord_mm': 1.2}, 'block', 'bead_cord'),
+    ('28', {'cord_mm': 1.2}, 'block', 'bead_cord'),
+    ('29', {'cord_mm': 2.0}, 'fits', None),
+    ('1', {'wire_mm': 0.38}, 'fits', None),
+    ('1', {'wire_mm': 1.2}, 'block', 'bead_wire'),
+    ('2', {'cord_mm': 1.0}, 'unknown', 'bead_gap'),
+    ('2', {'wire_mm': 0.5}, 'unknown', 'bead_gap_wire'),
+    ('3', {'cord_mm': 0.6}, 'fits', None),
+    ('3', {'cord_mm': 0.9}, 'warn', 'bead_cord_range'),
+    ('3', {'cord_mm': 1.2}, 'block', 'bead_cord_range'),
+    ('3', {'wire_mm': 0.5}, 'fits', None),
+    ('3', {'wire_mm': 1.2}, 'block', 'bead_wire_range'),
+    ('4', {'cord_mm': 3.0}, 'fits', None),
+    ('4', {'cord_mm': 5.0}, 'block', 'bead_cord_slot'),                     # thinner than the long side, thicker than the short side
+    ('4', {'wire_mm': 0.5}, 'fits', None),
+    ('4', {'wire_mm': 5.0}, 'block', 'bead_wire_slot'),
+    ('6', {'hole_mm': 2.0}, 'fits', None),
+    ('6', {'hole_mm': 0.8}, 'block', 'cord_hole'),
+    ('7', {'hole_mm': 2.0}, 'unknown', 'hole_gap_cord'),
+    ('8', {'hole_mm': 2.0}, 'unknown', 'flat_cord_hole'),
+    ('9', {'hole_mm': 0.8}, 'fits', None),
+    ('9', {'hole_mm': 0.3}, 'block', 'wire_hole'),
+    ('10', {'hole_mm': 0.8}, 'unknown', 'hole_gap_wire'),
+    ('11', {'hole_mm': 2.0}, 'fits', None),
+    ('11', {'hole_mm': 0.6}, 'block', 'elastic_hole'),
+    ('12', {'hole_mm': 2.0}, 'unknown', 'hole_gap_elastic'),
+    ('13', {'hole_mm': 0.8}, 'fits', None),
+    ('13', {'hole_mm': 0.5}, 'block', 'headpin_hole'),
+    ('14', {'hole_mm': 1.0}, 'unknown', 'hole_gap_headpin'),
+    ('6', {'attach_id_mm': 2.0}, 'fits', None),
+    ('6', {'attach_id_mm': 1.2}, 'warn', 'cord_clasp'),                     # inside the assumed 0,5 mm margin
+    ('6', {'attach_id_mm': 0.8}, 'block', 'cord_clasp'),                    # a 1 mm cord through a 0,8 mm clasp eye
+    ('15', {'cord_mm': 1.0}, 'fits', None),
+    ('15', {'cord_mm': 1.8}, 'warn', 'clasp_cord'),
+    ('15', {'cord_mm': 2.5}, 'block', 'clasp_cord'),
+    ('16', {'cord_mm': 1.0}, 'unknown', 'clasp_gap'),
+    ('18', {'attach_id_mm': 2.0}, 'unknown', 'attach_gap_ring'),           # no ring wire on the page: it may not pass the eye
+    ('30', {'attach_id_mm': 2.0}, 'fits', None),
+    ('30', {'attach_id_mm': 3.5}, 'warn', 'jump_ring'),
+    ('30', {'attach_id_mm': 0.6}, 'block', 'jump_ring_wire'),
+    ('7', {'attach_id_mm': 2.0}, 'unknown', 'attach_gap_cord'),
+    ('10', {'attach_id_mm': 2.0}, 'unknown', 'attach_gap_wire'),
+    ('12', {'attach_id_mm': 2.0}, 'unknown', 'attach_gap_wire'),
+    ('17', {'attach_id_mm': 2.0}, 'fits', None),
+    ('17', {'attach_id_mm': 0.6}, 'block', 'jump_ring_wire'),
+    ('9', {'attach_id_mm': 2.0}, 'fits', None),
+    ('9', {'attach_id_mm': 0.3}, 'block', 'wire_clasp'),
+    ('11', {'attach_id_mm': 2.0}, 'fits', None),
+    ('11', {'attach_id_mm': 0.5}, 'block', 'elastic_clasp'),
+    ('19', {'wire_mm': 0.38, 'strand_mult': 2}, 'fits', None),
+    ('19', {'wire_mm': 1.5, 'strand_mult': 2}, 'block', 'crimp_floor'),
+    ('19', {'wire_mm': 0.7, 'strand_mult': 4}, 'block', 'crimp_passes'),
+    ('19', {'wire_mm': 0.5, 'strand_mult': 6}, 'warn', 'crimp_strands'),
+    ('19', {'wire_mm': 0.5}, 'unknown', 'crimp_gap'),                       # how many strands go through: asked, not guessed
+    ('20', {'wire_mm': 0.5, 'strand_mult': 2}, 'unknown', 'crimp_gap_prod'),
+    ('21', {'cord_mm': 1.0}, 'fits', None),
+    ('21', {'cord_mm': 2.5}, 'block', 'cord_end_cord'),
+    ('22', {'cord_mm': 1.0}, 'unknown', 'cord_end_gap'),
+    ('23', {'needle_mm': 4.5}, 'fits', None),
+    ('23', {'needle_mm': 7.0}, 'warn', 'needle_range'),
+    ('24', {'needle_mm': 3.5}, 'fits', None),
+    ('24', {'needle_mm': 6.0}, 'warn', 'needle_one'),
+    ('26', {'needle_mm': 4.0}, 'unknown', 'needle_gap'),
+    ('23', {'hook_mm': 4.5}, 'fits', None),
+    ('23', {'hook_mm': 7.0}, 'warn', 'hook_range'),
+    ('25', {'hook_mm': 3.0}, 'fits', None),
+    ('25', {'hook_mm': 6.0}, 'warn', 'hook_one'),
+    ('26', {'hook_mm': 4.0}, 'unknown', 'hook_gap'),
+    ('1', {}, 'unknown', None),                                             # empty buyer: never a fit
+]
+
+
+def _val(v):
+    return v['v'] if isinstance(v, dict) and 'v' in v else v
+
+
+@pytest.fixture(scope='module')
+def built(pack):
+    roles, why, _, _ = classify_role.classify_all(ROWS, pack)
+    mapped, _ = map_attrs.map_all(ROWS, pack, roles)
+    return roles, why, mapped
+
+
+def test_shop_rows_roles(built):
+    assert [built[0][r['id']] for r in ROWS] == WANT_ROLES
+
+
+def test_shop_rows_values(built):
+    sp_ = {k: {a: (v.get('mm', v) if isinstance(v, dict) else v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    assert sp_['1'] == {'hole_mm': 1.0} and sp_['2'] == {} and sp_['28'] == {'hole_mm': 1.0}
+    assert {k: v for k, v in sp_['3']['hole_range'].items() if k != 'q'} == {'lo': 0.8, 'hi': 1.0}
+    assert {k: v for k, v in sp_['4']['hole_slot'].items() if k != 'q'} == {'lo': 4.0, 'hi': 10.5} and 'hole_mm' not in sp_['4']
+    assert sp_['6'] == {'thickness_mm': 1.0} and sp_['7'] == {} and sp_['8'] == {}   # a flat cord has no diameter
+    assert sp_['9'] == {'diameter_mm': 0.38} and sp_['11'] == {'diameter_mm': 0.8} and sp_['13'] == {'headpin_d': 0.7}
+    assert sp_['15'] == {'attach_id_mm': 2.0} and sp_['17'] == {'ring_wire_mm': 0.8} and sp_['18'] == {'inner_diameter_mm': 4.0}
+    assert sp_['19'] == {'inner_diameter_mm': 1.3} and sp_['21'] == {'inner_diameter_mm': 2.0} and sp_['20'] == {} and sp_['22'] == {}
+    assert sp_['24'] == {'rec_needle1': 3.5} and sp_['25'] == {'rec_hook1': 3.0} and sp_['26'] == {}
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts_on_shop_rows(pack, built):
+    from portmatch.engine import bundle, run
+    roles, why, mapped = built
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS}
+    slot = {r['id']: r['slot'] for r in rules_of(pack)}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': h} for rid, h, _, _ in EXPECT])
+        for (rid, h, lvl, rule), r in zip(EXPECT, res):
+            assert r['lvl'] == lvl, (rid, h, r)
+            if rule:
+                assert any(x['slot'] == slot[rule] and x['lvl'] == lvl for x in r['parts']), (rid, h, rule, r['parts'])
+        empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
+        assert not [x for x in empty if x['lvl'] == 'block']   # an empty buyer never blocks
+    assert {r['id'] for r in rules_of(pack)} == {e[3] for e in EXPECT if e[3]}   # every rule has a case on these rows

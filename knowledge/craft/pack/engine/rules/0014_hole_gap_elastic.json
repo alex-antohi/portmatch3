@@ -6,8 +6,7 @@
   "elastic_cord"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -27,5 +26,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină grosimea elasticului; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "fmg_stretch_hole",
+ "evidence_ids": [
+  "fmg_stretch_hole"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/ask-the-experts/9625-ask-the-experts.html",
+ "evidence_quote": "a 1mm hole that easily accommodates the 0.8mm or 1mm stretch cords",
+ "verified": true
 }

@@ -1,0 +1,39 @@
+{
+ "id": "attach_gap_wire",
+ "slot": "attach",
+ "kind": "table",
+ "roles": [
+  "beading_wire",
+  "elastic_cord"
+ ],
+ "basis": "practice",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.diameter_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "h.attach_id_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: nu am găsit pe pagină diametrul firului; verifică pe pagina produsului."
+  }
+ ],
+ "evidence": "quote",
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest",
+  "ret_clasp_loop"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "verified": true,
+ "note": "companion of the clasp-eye block rule: the page does not state the value, the buyer gave the eye: unknown (never \"nu se potrivește\")"
+}

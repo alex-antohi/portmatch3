@@ -11,8 +11,7 @@
   "bead_cap"
  ],
  "basis": "physical",
- "evidence": "decision",
- "verified": false,
+ "evidence": "quote",
  "principle": "M2",
  "applies": {
   "all": [
@@ -79,5 +78,21 @@
    "quote": "sp.hole_range.q",
    "msg": "Se potrivește: șnurul tău de {h.cord_mm|fmt} mm este sub cea mai mică gaură scrisă pe pagină ({sp.hole_range.lo|fmt} mm)."
   }
- ]
+ ],
+ "evidence_id": "miyuki_hole_varies",
+ "evidence_ids": [
+  "miyuki_hole_varies",
+  "miyuki_macrame_cords",
+  "fmg_cord_through"
+ ],
+ "evidence_url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/round.html",
+ "evidence_quote": "Outer diameter and hole diameter may vary slightly depending on the production lot",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/round.html",
+  "quote": "Outer diameter and hole diameter may vary slightly depending on the production lot",
+  "text": "a written hole range (M2): thicker than the largest hole cannot pass any piece (block); MIYUKI gives holes as approximate maker values that vary by lot"
+ },
+ "verified": true
 }

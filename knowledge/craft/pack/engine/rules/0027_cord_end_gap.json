@@ -6,8 +6,7 @@
   "cord_end"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -27,5 +26,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină diametrul interior al capătului de șnur; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "fmg_cordcap",
+ "evidence_ids": [
+  "fmg_cordcap"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/CORDCAPHOLES-charts.html",
+ "evidence_quote": "Hole diameters and cord size recommendations",
+ "verified": true
 }

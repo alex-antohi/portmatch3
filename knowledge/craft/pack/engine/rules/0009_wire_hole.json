@@ -34,9 +34,21 @@
   "tol_lo": "Atenție: sârma de {min} mm trece prin gaura ta de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
   "below": "Nu se potrivește: sârma de {min} mm este mai groasă decât gaura ta de {v.v|fmt} mm."
  },
- "verified": true,
- "evidence": "unverified",
- "evidence_url": "https://shop-m.example.test/pages/jewelry-making-sizing-guide-beading-wire-chain-jump-rings-head-pins-eye-pins-too-cute-beads",
- "evidence_quote": "Small holes (0.5–0.8mm): Common in freshwater pearls, fine gemstones, or 4mm stone beads; use 0.010–0.012 inches wire.",
- "evidence_note": "Generic bead hole -> wire table (0.5-0.8 mm hole -> 0.25-0.30 mm wire; 0.8-1.2 -> 0.36-0.46; 1.2+ -> 0.51-0.61), clearance >=0.2 mm. Same page says 0.010 in wire is 'ideal for seed beads'. Not specific to seed beads' hole."
+ "evidence": "quote",
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest",
+  "softflex_fit_once",
+  "fmg_headpin_gauge"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://softflexcompany.com/which-diameter-should-i-use/",
+  "quote": "use the thickest wire that will fit under your beads",
+  "text": "the wire side of bead_wire: the buyer types the hole of his beads"
+ },
+ "verified": true
 }

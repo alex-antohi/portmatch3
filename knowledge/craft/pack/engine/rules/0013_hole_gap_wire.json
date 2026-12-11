@@ -6,8 +6,7 @@
   "beading_wire"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -27,5 +26,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină grosimea sârmei; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "verified": true
 }

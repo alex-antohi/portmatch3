@@ -31,9 +31,13 @@
   "below": "Atenție: mărimea croșetei ta de {x} mm este sub intervalul {range} de pe pagină: «{q}».",
   "above": "Atenție: mărimea croșetei ta de {x} mm este peste intervalul {range} de pe pagină: «{q}»."
  },
- "verified": true,
- "evidence": "page_rule",
- "evidence_url": "https://shop-p.example.test/standards/yarn-weight-system",
- "evidence_quote": "Recommended Hook in Metric Size Range ... 3.5— 4.5 mm ... 4.5— 5.5 mm ... 5.5— 6.5 mm ... 6.5— 9 mm",
- "evidence_note": "Hook ranges differ from needle ranges for the same yarn category (e.g. Worsted needle 5.5-8, hook 5.5-6.5), confirming they must be kept separate. +-0.5 not on page."
+ "evidence": "quote",
+ "evidence_id": "cyc_hook",
+ "evidence_ids": [
+  "cyc_hook",
+  "cyc_guidelines"
+ ],
+ "evidence_url": "https://craftyarncouncil.com/standards/yarn-weight-system",
+ "evidence_quote": "Recommended Hook in Metric Size Range",
+ "verified": true
 }

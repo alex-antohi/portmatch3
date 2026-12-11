@@ -6,8 +6,7 @@
   "cord"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -27,5 +26,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină grosimea șnurului (sau titlul spune mai multe valori); verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "fmg_cord_through",
+ "evidence_ids": [
+  "fmg_cord_through"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/ask-the-experts/746Y-ask-the-experts.html",
+ "evidence_quote": "the bead hole has to be large enough to fit the cord through",
+ "verified": true
 }

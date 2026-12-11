@@ -34,9 +34,20 @@
   "tol_lo": "Atenție: acul de {min} mm trece prin gaura ta de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
   "below": "Nu se potrivește: acul de {min} mm este mai gros decât gaura ta de {v.v|fmt} mm."
  },
- "verified": true,
- "evidence": "unverified",
- "evidence_url": "https://shop-j.example.test/learn/categories/ask-the-experts/B679-ask-the-experts.html",
- "evidence_quote": "Choose the gauge that will go through the bead hole.",
- "evidence_note": "Relation stated generically for head pin vs bead hole; no numeric clearance on page. Seed bead holes typically too small for head pins (not stated)."
+ "evidence": "quote",
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest",
+  "fmg_headpin_gauge"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://softflexcompany.com/which-diameter-should-i-use/",
+  "quote": "use the thickest wire that will fit under your beads",
+  "text": "a head pin is a wire through the bead hole: block when the pin is thicker than the hole (Fire Mountain Gems, Soft Flex)"
+ },
+ "verified": true
 }

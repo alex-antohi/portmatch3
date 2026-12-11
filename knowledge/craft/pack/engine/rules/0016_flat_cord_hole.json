@@ -6,8 +6,7 @@
   "flat_cord"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "p": "h.hole_mm",
   "truthy": true
@@ -19,5 +18,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: șnurul plat are lățime și grosime; nu putem spune dacă trece printr-o gaură rotundă. Verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "fmg_cord_through",
+ "evidence_ids": [
+  "fmg_cord_through"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/ask-the-experts/746Y-ask-the-experts.html",
+ "evidence_quote": "the bead hole has to be large enough to fit the cord through",
+ "verified": true
 }

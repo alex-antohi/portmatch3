@@ -142,7 +142,12 @@
       "0033_hook_gap.json",
       "0034_wire_clasp.json",
       "0035_elastic_clasp.json",
-      "0036_jump_ring_wire.json"
+      "0036_jump_ring_wire.json",
+      "0037_bead_cord_slot.json",
+      "0038_bead_wire_slot.json",
+      "0039_attach_gap_cord.json",
+      "0040_attach_gap_wire.json",
+      "0041_attach_gap_ring.json"
      ]
     }
    }

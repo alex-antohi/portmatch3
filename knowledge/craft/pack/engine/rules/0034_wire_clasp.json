@@ -33,6 +33,20 @@
   "tol_lo": "Atenție: sârma de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
   "below": "Nu se potrivește: sârma de {min} mm este mai groasă decât ochiul închizătorii tale de {v.v|fmt} mm."
  },
- "verified": false,
- "evidence": "unverified"
+ "evidence": "quote",
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest",
+  "ret_clasp_loop"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://softflexcompany.com/which-diameter-should-i-use/",
+  "quote": "use the thickest wire that will fit under your beads",
+  "text": "the wire twin of cord_clasp (Soft Flex: the wire must fit; retailer guide: through the clasp loop)"
+ },
+ "verified": true
 }

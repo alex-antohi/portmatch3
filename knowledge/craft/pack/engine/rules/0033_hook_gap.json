@@ -6,8 +6,7 @@
   "knitting_yarn"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -35,5 +34,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: pagina nu scrie mărimea croșetei recomandată pentru acest fir; valorile de pe etichetă sunt doar orientative."
   }
- ]
+ ],
+ "evidence_id": "cyc_hook",
+ "evidence_ids": [
+  "cyc_hook"
+ ],
+ "evidence_url": "https://craftyarncouncil.com/standards/yarn-weight-system",
+ "evidence_quote": "Recommended Hook in Metric Size Range",
+ "verified": true
 }

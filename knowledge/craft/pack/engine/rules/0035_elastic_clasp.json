@@ -33,6 +33,21 @@
   "tol_lo": "Atenție: elasticul de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
   "below": "Nu se potrivește: elasticul de {min} mm este mai gros decât ochiul închizătorii tale de {v.v|fmt} mm."
  },
- "verified": false,
- "evidence": "unverified"
+ "evidence": "quote",
+ "evidence_id": "miyuki_macrame_cords",
+ "evidence_ids": [
+  "miyuki_macrame_cords",
+  "ret_clasp_loop",
+  "fmg_stretch_hole"
+ ],
+ "evidence_url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
+ "evidence_quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
+  "quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
+  "text": "the elastic twin of cord_clasp (M4: no stretch allowance)"
+ },
+ "verified": true
 }

@@ -6,8 +6,7 @@
   "knitting_yarn"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -35,5 +34,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: pagina nu scrie mărimea andrelelor recomandată pentru acest fir; valorile de pe etichetă sunt doar orientative."
   }
- ]
+ ],
+ "evidence_id": "cyc_needle",
+ "evidence_ids": [
+  "cyc_needle"
+ ],
+ "evidence_url": "https://craftyarncouncil.com/standards/yarn-weight-system",
+ "evidence_quote": "Recommended Needle in Metric Size Range",
+ "verified": true
 }

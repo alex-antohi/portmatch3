@@ -11,14 +11,13 @@
   "bead_cap",
   "jewelry_blank"
  ],
- "basis": "physical",
- "evidence": "page_quote",
- "verified": true,
+ "basis": "list",
+ "evidence": "quote",
  "applies": {
   "p": "sp.no_through_hole.k",
   "eq": "da"
  },
- "note": "class N10m (beads 19m): the page itself says the product cannot be strung; a cord or a wire does not pass through (physical, the page quote is the basis)",
+ "note": "class N10m (beads 19m): the page itself says the product cannot be strung; a cord or a wire does not pass through (basis list: it blocks only with the page quote; without it, unknown)",
  "cases": [
   {
    "when": {
@@ -38,5 +37,12 @@
    "quote": "sp.no_through_hole.q",
    "msg": "Nu se potrivește: pagina scrie «{sp.no_through_hole.q|cut:70}»: produsul nu are o gaură care trece prin el, deci sârma ta nu se poate înșira."
   }
- ]
+ ],
+ "evidence_id": "ret_half_drilled",
+ "evidence_ids": [
+  "ret_half_drilled"
+ ],
+ "evidence_url": "https://artbeads.com/half-drilled/",
+ "evidence_quote": "drilled just enough or part of the way through",
+ "verified": true
 }

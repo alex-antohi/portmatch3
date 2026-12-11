@@ -159,5 +159,35 @@
  {
   "type": "open",
   "detail": "sewing: the 140 g/m2 fabric cut-off and the thread weight (wt treated as Nm) are assumed; interfacing, embroidery count and pattern notions rules are unverified premises (warn only)."
+ },
+ {
+  "kind": "no_maker_source",
+  "intent": "craft.beads",
+  "detail": "the eye of a clasp and the inside of a cord end (rules cord_clasp, clasp_cord, wire_clasp, elastic_clasp, jump_ring_wire, cord_end_cord): no findings maker sheet or standard was found (Beadalon: bot check; Beadsmith: JavaScript wall); the maker side is the bead-hole relation of MIYUKI and Soft Flex (same geometry). As warn they gave 3 false allows on held-out sets, so they stay blocks"
+ },
+ {
+  "kind": "no_maker_source",
+  "intent": "craft.beads",
+  "detail": "half-drilled pearls (not_strung): the pearl maker catalogue (a PDF) could not be read as text; the rule blocks on the page own words only (basis list)"
+ },
+ {
+  "kind": "unread_value",
+  "intent": "craft.beads",
+  "detail": "an oval hole «AxB mm» in a title or a description («gaură 6x3 mm») is not read: in titles «cu două orificii 6x2mm» is the size of a two-hole bead. Only the value of a hole key («Orificii: 10.5x4mm») is read (hole_slot); in the built data only 1 shop writes it there (457 products)"
+ },
+ {
+  "kind": "unread_value",
+  "intent": "craft.beads",
+  "detail": "a hole key with two holes («Orificii: 1.6mm si 2.5mm», «0.8mm 1», «8x5mm si 3x2mm») or another unit («3 cm») stays unknown (about 20 products, 1 shop)"
+ },
+ {
+  "kind": "unread_value",
+  "intent": "craft.beads",
+  "detail": "wire gauge («20 gauge», «0,8 mm / 20 ga»): not converted; the AWG and SWG tables differ, so a gauge alone stays unknown (ring_wire_mm, headpin_d read only mm)"
+ },
+ {
+  "kind": "unread_value",
+  "intent": "craft.beads",
+  "detail": "a hole range under a hole key of a finding (brooch stopper «Orificii: 0.5~0.8mm»): hole_range covers beads, pendants, connectors and bead caps only"
  }
 ]

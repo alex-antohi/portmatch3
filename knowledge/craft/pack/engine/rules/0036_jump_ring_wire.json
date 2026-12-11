@@ -33,6 +33,21 @@
   "tol_lo": "Atenție: sârma inelului, de {min} mm, trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm).",
   "below": "Nu se potrivește: sârma inelului, de {min} mm, este mai groasă decât ochiul închizătorii tale de {v.v|fmt} mm."
  },
- "verified": false,
- "evidence": "unverified"
+ "evidence": "quote",
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest",
+  "ret_clasp_loop",
+  "fmg_jump_od"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://softflexcompany.com/which-diameter-should-i-use/",
+  "quote": "use the thickest wire that will fit under your beads",
+  "text": "the wire of a jump ring through the eye of the clasp: thicker than the eye cannot pass (Soft Flex: a wire must fit; Fire Mountain Gems: the gauge is the ring thickness; retailer guide: slide the ring through the clasp loop)"
+ },
+ "verified": true
 }

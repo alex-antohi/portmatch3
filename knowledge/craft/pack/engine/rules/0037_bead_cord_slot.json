@@ -1,0 +1,72 @@
+{
+ "id": "bead_cord_slot",
+ "slot": "cord",
+ "kind": "range_fit",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap",
+  "jewelry_blank",
+  "finding",
+  "earring_hook"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.hole_slot",
+    "truthy": true
+   },
+   {
+    "p": "sp.hole_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "sp.hole_range",
+    "falsy": true
+   }
+  ]
+ },
+ "basis": "physical",
+ "tol": 0.2,
+ "unit": "mm",
+ "quote": "sp.hole_slot.q",
+ "tolerance": {
+  "minus": 0.2,
+  "plus": 0.2,
+  "source": "assumed"
+ },
+ "note": "class S1 (review craft round 1, 2026-12-11): an oval or slot hole «AxB mm»: a round cord passes only when it is not thicker than the smaller side (lo); block above it (physical), warn inside the assumed margin of M5",
+ "x": {
+  "expr": "v + 0.2",
+  "vars": {
+   "v": "h.cord_mm"
+  }
+ },
+ "range": {
+  "max": "sp.hole_slot.lo"
+ },
+ "msgs": {
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm trece prin gaura ovală ({sp.hole_slot.lo|fmt} x {sp.hole_slot.hi|fmt} mm), mai îngustă pe latura de {max} mm.",
+  "tol_hi": "Atenție: șnurul tău de {v.v|fmt} mm trece prin gaura ovală, dar aproape fără joc pe latura îngustă de {max} mm; se poate bloca.",
+  "above": "Nu se potrivește: șnurul tău de {v.v|fmt} mm este mai gros decât latura îngustă a găurii ovale ({sp.hole_slot.lo|fmt} x {sp.hole_slot.hi|fmt} mm)."
+ },
+ "evidence": "quote",
+ "evidence_id": "miyuki_macrame_cords",
+ "evidence_ids": [
+  "miyuki_macrame_cords",
+  "fmg_cord_through"
+ ],
+ "evidence_url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
+ "evidence_quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
+  "quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
+  "text": "an oval or slot hole «AxB mm»: a round cord passes only when it is not thicker than the SMALLER side (geometry; the hole relation of bead_cord, MIYUKI and Fire Mountain Gems)"
+ },
+ "verified": true
+}

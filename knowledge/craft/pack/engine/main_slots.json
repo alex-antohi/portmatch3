@@ -3,5 +3,6 @@
  "wire",
  "hole",
  "attach",
- "crimp"
+ "crimp",
+ "crimp_min"
 ]

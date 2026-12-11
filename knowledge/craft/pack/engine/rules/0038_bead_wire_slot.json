@@ -1,0 +1,72 @@
+{
+ "id": "bead_wire_slot",
+ "slot": "wire",
+ "kind": "range_fit",
+ "roles": [
+  "bead",
+  "seed_bead",
+  "gemstone_bead",
+  "pendant",
+  "connector",
+  "bead_cap",
+  "jewelry_blank",
+  "finding",
+  "earring_hook"
+ ],
+ "applies": {
+  "all": [
+   {
+    "p": "sp.hole_slot",
+    "truthy": true
+   },
+   {
+    "p": "sp.hole_mm.mm",
+    "falsy": true
+   },
+   {
+    "p": "sp.hole_range",
+    "falsy": true
+   }
+  ]
+ },
+ "basis": "physical",
+ "tol": 0.1,
+ "unit": "mm",
+ "quote": "sp.hole_slot.q",
+ "tolerance": {
+  "minus": 0.1,
+  "plus": 0.1,
+  "source": "assumed"
+ },
+ "note": "class S1 (review craft round 1, 2026-12-11): an oval or slot hole «AxB mm»: a round wire passes only when it is not thicker than the smaller side (lo); block above it (physical), warn inside the assumed margin of M5",
+ "x": {
+  "expr": "v + 0.1",
+  "vars": {
+   "v": "h.wire_mm"
+  }
+ },
+ "range": {
+  "max": "sp.hole_slot.lo"
+ },
+ "msgs": {
+  "ok": "Se potrivește: sârma ta de {v.v|fmt} mm trece prin gaura ovală ({sp.hole_slot.lo|fmt} x {sp.hole_slot.hi|fmt} mm), mai îngustă pe latura de {max} mm.",
+  "tol_hi": "Atenție: sârma ta de {v.v|fmt} mm trece prin gaura ovală, dar aproape fără joc pe latura îngustă de {max} mm; se poate bloca.",
+  "above": "Nu se potrivește: sârma ta de {v.v|fmt} mm este mai groasă decât latura îngustă a găurii ovale ({sp.hole_slot.lo|fmt} x {sp.hole_slot.hi|fmt} mm)."
+ },
+ "evidence": "quote",
+ "evidence_id": "softflex_thickest",
+ "evidence_ids": [
+  "softflex_thickest",
+  "fmg_headpin_gauge"
+ ],
+ "evidence_url": "https://softflexcompany.com/which-diameter-should-i-use/",
+ "evidence_quote": "use the thickest wire that will fit under your beads",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://softflexcompany.com/which-diameter-should-i-use/",
+  "quote": "use the thickest wire that will fit under your beads",
+  "text": "the wire twin of bead_cord_slot"
+ },
+ "verified": true
+}

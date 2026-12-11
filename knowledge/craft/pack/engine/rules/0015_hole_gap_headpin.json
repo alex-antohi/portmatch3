@@ -6,8 +6,7 @@
   "headpin"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -27,5 +26,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină grosimea acului; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "fmg_headpin_gauge",
+ "evidence_ids": [
+  "fmg_headpin_gauge"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/ask-the-experts/B679-ask-the-experts.html",
+ "evidence_quote": "Choose the gauge that will go through the bead hole.",
+ "verified": true
 }

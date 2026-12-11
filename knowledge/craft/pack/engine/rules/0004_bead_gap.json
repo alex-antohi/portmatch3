@@ -8,11 +8,13 @@
   "gemstone_bead",
   "pendant",
   "connector",
-  "bead_cap"
+  "bead_cap",
+  "jewelry_blank",
+  "finding",
+  "earring_hook"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -23,6 +25,10 @@
      },
      {
       "p": "sp.hole_range",
+      "falsy": true
+     },
+     {
+      "p": "sp.hole_slot",
       "falsy": true
      }
     ]
@@ -40,5 +46,13 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină diametrul găurii; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "miyuki_hole_varies",
+ "evidence_ids": [
+  "miyuki_hole_varies",
+  "fmg_cord_through"
+ ],
+ "evidence_url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/round.html",
+ "evidence_quote": "Outer diameter and hole diameter may vary slightly depending on the production lot",
+ "verified": true
 }

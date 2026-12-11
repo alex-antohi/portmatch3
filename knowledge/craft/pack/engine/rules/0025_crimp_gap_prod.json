@@ -1,13 +1,12 @@
 {
  "id": "crimp_gap_prod",
- "slot": "crimp",
+ "slot": "crimp_min",
  "kind": "table",
  "roles": [
   "crimp_end"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -27,5 +26,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină diametrul interior al tubului; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence_id": "fmg_crimp_min",
+ "evidence_ids": [
+  "fmg_crimp_min"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/E94N-charts.html",
+ "evidence_quote": "minimum inside diameter required in a crimp tube",
+ "verified": true
 }

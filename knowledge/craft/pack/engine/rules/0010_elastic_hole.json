@@ -34,6 +34,20 @@
   "tol_lo": "Atenție: elasticul de {min} mm trece prin gaura ta de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
   "below": "Nu se potrivește: elasticul de {min} mm este mai gros decât gaura ta de {v.v|fmt} mm."
  },
- "verified": false,
- "evidence": "unverified"
+ "evidence": "quote",
+ "evidence_id": "miyuki_macrame_cords",
+ "evidence_ids": [
+  "miyuki_macrame_cords",
+  "fmg_stretch_hole"
+ ],
+ "evidence_url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
+ "evidence_quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
+  "quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
+  "text": "an elastic is a cord (M4: no stretch allowance): it passes only a hole at least as wide (Fire Mountain Gems: a 1 mm hole takes a 0,8 or 1 mm stretch cord)"
+ },
+ "verified": true
 }

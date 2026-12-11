@@ -34,7 +34,7 @@
   ],
   "to": "mm",
   "port": "hole_mm",
-  "note": "only a single hole figure next to the word gaură / orificiu; \"orificiu 10 x 3 mm\" (a slot) and \"gaură 4–5 mm\" (a range) are not read; class N15m (beads 19m): «orificii», «orificiul masoara», «orificiu cristal», «diametrul interior» (beads only), «cca.»; class N11m: «semigaurite» is not «gaurite» and vetoes the hole; class B22m (beads 22m): a pendant / brooch blank's «gaură 2.5 mm» is the hole a cord goes through (only «gaură», never «interior»: a ring blank's interior is a finger size); a finding only with «gaură pentru fir» (the hole made for the thread, e.g. a wire guardian); «gaură de prindere 2,5 mm» (the hanging hole) on a blank; class B22m set 2: «gaura zale 2.5 mm» (the link loops); a finding's «gaură de prindere» (a bail); an earring hook's «gaură 1 mm» (its loop): each is the hole a cord or jump ring goes through; class R17m (beads 17m, fresh crawl): «g:0.8», «g: 1 mm» (g: = gaură, the shop's short form) is the hole; without «mm» only a decimal figure is read («g:0.» is not); class R17m-4 (beads 17m, fresh crawl): «interior X mm» is read as the hole only when the text names no «gaură» («Margele metal, interior 6 mm, gaura 1 mm»: the hole is 1 mm, not a conflict); class R17m-4 (beads 17m, fresh crawl): a title cut by the shop at «gaura 0.6 m» / «g: 1m» (the end of the text) is mm: the first letter of «mm» (a hole of metres is impossible); a cut figure with no letter («gaura 1», «g:0.») is not read",
+  "note": "only a single hole figure next to the word gaură / orificiu; \"orificiu 10 x 3 mm\" (a slot) and \"gaură 4–5 mm\" (a range) are not read; class N15m (beads 19m): «orificii», «orificiul masoara», «orificiu cristal», «diametrul interior» (beads only), «cca.»; class N11m: «semigaurite» is not «gaurite» and vetoes the hole; class B22m (beads 22m): a pendant / brooch blank's «gaură 2.5 mm» is the hole a cord goes through (only «gaură», never «interior»: a ring blank's interior is a finger size); a finding only with «gaură pentru fir» (the hole made for the thread, e.g. a wire guardian); «gaură de prindere 2,5 mm» (the hanging hole) on a blank; class B22m set 2: «gaura zale 2.5 mm» (the link loops); a finding's «gaură de prindere» (a bail); an earring hook's «gaură 1 mm» (its loop): each is the hole a cord or jump ring goes through; class R17m (beads 17m, fresh crawl): «g:0.8», «g: 1 mm» (g: = gaură, the shop's short form) is the hole; without «mm» only a decimal figure is read («g:0.» is not); class R17m-4 (beads 17m, fresh crawl): «interior X mm» is read as the hole only when the text names no «gaură» («Margele metal, interior 6 mm, gaura 1 mm»: the hole is 1 mm, not a conflict); class R17m-4 (beads 17m, fresh crawl): a title cut by the shop at «gaura 0.6 m» / «g: 1m» (the end of the text) is mm: the first letter of «mm» (a hole of metres is impossible); a cut figure with no letter («gaura 1», «g:0.») is not read; class S1 (review craft round 1, 2026-12-11): under a hole key (spec «Orificii») only ONE figure is the hole («0.8 mm», «1»); «10.5x4mm» (an oval or slot hole) is read by hole_slot, «1.2~1.5mm» by hole_range, «3 cm», «0.8mm 1», «1.6mm si 2.5mm» are not read (no bare-number fallback: the first figure of «10.5x4mm» was read as a 10,5 mm hole); class S1 (review craft round 1, 2026-12-11): under a hole key (spec «Orificii») only ONE figure is the hole («0.8 mm», «1»); «10.5x4mm» (an oval or slot hole) is read by hole_slot, «1.2~1.5mm» by hole_range, «3 cm», «0.8mm 1», «1.6mm si 2.5mm» are not read (no bare-number fallback: the first figure of «10.5x4mm» was read as a 10,5 mm hole); class S1 (review craft round 1, 2026-12-11): under a hole key (spec «Orificii») only ONE figure is the hole («0.8 mm», «1»); «10.5x4mm» (an oval or slot hole) is read by hole_slot, «1.2~1.5mm» by hole_range, «3 cm», «0.8mm 1», «1.6mm si 2.5mm» are not read (no bare-number fallback: the first figure of «10.5x4mm» was read as a 10,5 mm hole); class S1 (review craft round 1, 2026-12-11): under a hole key (spec «Orificii») only ONE figure is the hole («0.8 mm», «1»); «10.5x4mm» (an oval or slot hole) is read by hole_slot, «1.2~1.5mm» by hole_range, «3 cm», «0.8mm 1», «1.6mm si 2.5mm» are not read (no bare-number fallback: the first figure of «10.5x4mm» was read as a 10,5 mm hole); class S1 (review craft round 1, 2026-12-11): under a hole key (spec «Orificii») only ONE figure is the hole («0.8 mm», «1»); «10.5x4mm» (an oval or slot hole) is read by hole_slot, «1.2~1.5mm» by hole_range, «3 cm», «0.8mm 1», «1.6mm si 2.5mm» are not read (no bare-number fallback: the first figure of «10.5x4mm» was read as a 10,5 mm hole); class S1 (review craft round 1, 2026-12-11): under a hole key (spec «Orificii») only ONE figure is the hole («0.8 mm», «1»); «10.5x4mm» (an oval or slot hole) is read by hole_slot, «1.2~1.5mm» by hole_range, «3 cm», «0.8mm 1», «1.6mm si 2.5mm» are not read (no bare-number fallback: the first figure of «10.5x4mm» was read as a 10,5 mm hole)",
   "veto": [
    {
     "name": "half_drilled",
@@ -57,11 +57,23 @@
    "earring_hook": [
     "(?<![a-zăâîșț])g[aă]ur[aăi]?\\s*(?:(?:de\\s+)?prindere\\s*)?(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
    ]
-  }
+  },
+  "no_bare_number": true,
+  "spec_re": [
+   "^\\s*(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*$"
+  ]
  },
  "hole_range": {
   "type": "range",
-  "keys": [],
+  "keys": [
+   "gaura",
+   "orificiu",
+   "diametru gaura",
+   "diametru orificiu",
+   "orificii",
+   "dimensiune orificiu",
+   "dimensiune orificii"
+  ],
   "roles": [
    "bead",
    "seed_bead",
@@ -79,9 +91,59 @@
   "re": [
    "(?:g[aă]ur\\w*|orifici\\w*|hole)\\s*(?:(?:mare|mic[aă]|larg[aă]|interioar[aă]|rotund[aă]|p[aă]trat[aă]|triunghiular[aă])\\s*)?(?:de\\s+la\\s*|de\\s*|:\\s*|=\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*(?:-|–|—|~|p[aâ]n[aă] la|la)\\s*(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])"
   ],
-  "note": "principle M2 (Alex, 2026-11-29): a hole written as a range «gaură 0,8–1,1 mm», «orificiu 1 ~ 2,5 mm» is kept as a range (lo, hi), never as one value; class B22m (beads 22m): «gaură de la 0,5 la 0,8 mm» is the same range; class R17m (beads 17m, fresh crawl): the title and the text give two DIFFERENT holes («gaura 0.6 mm» / «gaura 0.4mm»): both figures are kept as bounds with conflict: true (portmatch.build.map_attrs.conflict_bounds); hole_mm stays unknown and goes to the admin",
+  "note": "principle M2 (Alex, 2026-11-29): a hole written as a range «gaură 0,8–1,1 mm», «orificiu 1 ~ 2,5 mm» is kept as a range (lo, hi), never as one value; class B22m (beads 22m): «gaură de la 0,5 la 0,8 mm» is the same range; class R17m (beads 17m, fresh crawl): the title and the text give two DIFFERENT holes («gaura 0.6 mm» / «gaura 0.4mm»): both figures are kept as bounds with conflict: true (portmatch.build.map_attrs.conflict_bounds); hole_mm stays unknown and goes to the admin; class S1 (review craft round 1): a range under a hole key («Orificii: 1.2~1.5mm») is the same range",
   "from_conflict": "hole_mm",
-  "ai_single": "none"
+  "ai_single": "none",
+  "spec_re": [
+   "^\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*(?:-|–|~)\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*$"
+  ]
+ },
+ "hole_slot": {
+  "type": "range",
+  "keys": [
+   "gaura",
+   "orificiu",
+   "diametru gaura",
+   "diametru orificiu",
+   "orificii",
+   "dimensiune orificiu",
+   "dimensiune orificii"
+  ],
+  "roles": [
+   "bead",
+   "seed_bead",
+   "gemstone_bead",
+   "pendant",
+   "connector",
+   "bead_cap",
+   "jewelry_blank",
+   "finding",
+   "earring_hook"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "port": "hole_mm",
+  "re": [],
+  "veto": [
+   {
+    "name": "half_drilled",
+    "re": "\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bg[aă]urit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jum[aă]tate\\b|\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)",
+    "basis": "physical: a half-drilled bead (for glue-on pins) has no through hole; no cord or wire passes; «perle cu un orificiu» = the maker type 5816 / 5818 (half-drilled, class N23m)"
+   },
+   {
+    "name": "no_hole",
+    "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
+    "basis": "physical: the page says there is no hole"
+   }
+  ],
+  "spec_re": [
+   "^\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*[x×*]\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*$",
+   "^\\s*(?=\\d+(?:[.,]\\d+)?\\s*(?:mm)?\\s*[x×*]\\s*(\\d+(?:[.,]\\d+)?))(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*[x×*]\\s*\\d+(?:[.,]\\d+)?\\s*(?:mm)?\\s*$"
+  ],
+  "note": "class S1 (review craft round 1, 2026-12-11): an oval or slot hole written «AxB mm» under a hole key («Orificii: 10.5x4mm»; only the spec value: in a title «cu două orificii 6x2mm» is the bead size, not the hole); kept as lo = the SMALLER side, hi = the larger side (each regex has a twin with the two figures swapped by a lookahead; the range type keeps only lo <= hi). A round cord or wire passes such a hole only when it is not thicker than the smaller side (rules bead_cord_slot, bead_wire_slot); two different slots on one page = conflict = unknown"
  },
  "no_through_hole": {
   "type": "bool",

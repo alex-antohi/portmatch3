@@ -31,6 +31,13 @@
   "ok": "Se potrivește: inelul are diametrul interior de {max} mm, peste orificiul de {v.v|fmt} mm al închizătorii.",
   "above": "Atenție: inelul are diametrul interior de {max} mm, prea strâmt pentru orificiul de {v.v|fmt} mm al închizătorii."
  },
- "verified": false,
- "evidence": "unverified"
+ "evidence": "quote",
+ "evidence_id": "ret_barely_fits",
+ "evidence_ids": [
+  "ret_barely_fits",
+  "fmg_jump_od"
+ ],
+ "evidence_url": "https://www.gr8beads.com/blogs/news/what-size-jump-rings",
+ "evidence_quote": "If it barely fits, go up a size.",
+ "verified": true
 }

@@ -24,5 +24,13 @@
    "lvl": "unknown",
    "msg": "Nu știm: nu am găsit pe pagină mărimea ochiului închizătorii; verifică pe pagina produsului."
   }
- ]
+ ],
+ "evidence": "quote",
+ "evidence_id": "ret_clasp_loop",
+ "evidence_ids": [
+  "ret_clasp_loop"
+ ],
+ "evidence_url": "https://www.gr8beads.com/blogs/news/what-size-jump-rings",
+ "evidence_quote": "Slide the unopened ring through the charm loop, chain link, clasp loop",
+ "verified": true
 }

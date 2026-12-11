@@ -6,8 +6,7 @@
   "crimp_end"
  ],
  "basis": "practice",
- "evidence": "pack_note",
- "verified": false,
+ "evidence": "quote",
  "applies": {
   "all": [
    {
@@ -30,5 +29,12 @@
    "lvl": "unknown",
    "msg": "Nu știm: spune câte fire de sârmă intră în tub (1, 2 sau 3); diametrul interior minim depinde de asta."
   }
- ]
+ ],
+ "evidence_id": "fmg_crimp_min",
+ "evidence_ids": [
+  "fmg_crimp_min"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/E94N-charts.html",
+ "evidence_quote": "minimum inside diameter required in a crimp tube",
+ "verified": true
 }
