@@ -8,7 +8,7 @@
 | carbulbs | pack + research done; 12 of 29 shops passed dry run; crawl running | not reviewed | ECE R37 text not reachable (maker sheets cite it); hid_kit_legal 1 source |
 | 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
 | aquarium | 13 shops built (6,269 products), round 2 in, published: 5 ports, 76.6% of 3,311 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a filter or pump with no rated volume read fits any tank (page max 60 l fits 400 l); role errors (pet food, dishwasher, terrarium lamp); rated_volume_upto 1 domain; terms «seen in» unknown |
-| irrigation | not started | | |
+| irrigation | 12 shops built (5,457 products), round 2 in, published: 9 ports, 80.3% of 5,472 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits from role errors: threaded drip connectors as drip_line (thread not checked), D32-D50 compression adaptors as threaded_fitting (pipe not checked), a 1/2" hose set fits the 3/4" hose buyer; «Wi-Fi» read as FI on 34 controllers (59 false blocks); pump rows 88.6% from one shop; fits on thread size with the product gender unread |
 | powertools | not started | | |
 | coffee | not started | | |
 | bike | not started | | |
@@ -251,3 +251,60 @@ Review agent, measured at HEAD 0075485 (same HEAD copy and cache as the aquarium
 - Open AI jobs after recrawl: l14 (99), i10 (145), p13 (61).
 - coffee: 15 of 26 candidates passed the dry run (c02-c04, c06-c13, c15-c17, c19); bike: 12 of 24 (b01-b03, b05, b06, b08, b09, b12-b16). Full crawls running.
 - Bug: feed_scan crashed with UnicodeEncodeError on a zero-width space (U+200B), probably in a header value: test first, then fix.
+
+## Review irrigation (2026-12-11, round 1)
+Review agent, measured at HEAD e8448ad (a `git archive` copy of HEAD with its own build cache, because other agents had uncommitted engine and pack edits). Data folder: shops/i*, public/irrigation/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (false fits found; line 9 OPEN).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 23 shop.json with pack `irrigation`; 12 with raw rows and a build (i06, i08, i10-i12, i14, i16-i19, i22, i23). |
+| 2 | PASS | 5,457 built (5,662 raw rows); 10 shops with 200+ (i14 132, i23 74 under). Top shop 16.9% of built. |
+| 3 | PASS | Publishable; 9 ports, shops_counted 7-12, products_should_have 221-1,000; 7 non-null medians (suction_m, head_m null). A HEAD rebuild gives the same file (only the stamps differ). |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index (public_index) schema-valid; the three data files publishable and equal to a HEAD rebuild. feed_readiness not publishable (crawls under 100 product pages). The published stamp says build_commit b8dfe83, but the content is round 2 (equal to e8448ad). |
+| 5 | PASS | 12 rules: standard 4, physical 2, list 5, practice 1. pump_suction and pump_head block only with the page quote; pressure_max and pressure_range are capped at warn; pump_unread gives only unknown; emitter_flow (practice) warns. |
+| 6 | PASS | 12/12 evidence_id and every evidence_ids entry in evidence/irrigation.json (27 quotes, none unused); evidence_url and evidence_quote equal the file. |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,220 passed, 2 skipped (173 s). test_irrigation_pack.py exists (23 tests); test_no_shop_data, test_engine_is_generic and the no-domain-words tests pass. |
+| 8 | PASS | 12 built shops have category_map, key_map, ai_reads in shops/<id>/ai/. Every store job file has an answer for each key (i08 5 and i10 3 jobs: all answered); catmap, keymap and valuemap answered. |
+| 9 | OPEN | `measure.check i06 --no-save`: build hit, no held-out set, products 521, role known 52.0%, port fill 30.8%, «OPEN», exit 3. No irrigation shop has a golden folder. |
+| 10 | PASS | Scope 1,302 (47 no fit port + 1,255 checkable). Unknown-role share 76.1% (4,155 of 5,457). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 27 quotes, all fields; 3-13 words; every listed rule exists. |
+| block rule: 2 domains, 1 standard or maker | PASS | pipe_diameter (ISO, Rain Bird, Gardena), thread_size (ISO, Gardena, Kärcher), thread_gender (ISO, Wikipedia, Gardena), thread_standard (ISO, Wikipedia), hose_size (Gardena, Kärcher), coil_voltage (Rain Bird, Gardena), pump_suction and pump_head (Kärcher, Metabo). The warn rules have 1 domain (Rain Bird). Weak: the ISO 4427 quote only says the standard covers PE pipes. |
+| URLs live + quote on page | PASS | 6 GETs, all 200, 11 quotes found: ISO 7-1 committee page, Wikipedia BSP (3), Gardena 19 mm connector, Metabo P 3300 G (2), Rain Bird XFD sheet (2, PDF text in columns), Kärcher BP 6000 (3). |
+| decisions.md | PASS | 12 principles with standard, rule ids, basis; 21 v1 rules kept / changed / dropped with reasons; N1-N4; round 2 table. |
+| terms.md | PASS | 64 rows, 58 in 2+ shops (6 marked †). Own count of 14 rows (title, categories, spec, description of the raw rows, diacritics folded): 13 equal; «femelă / mascul» 5 shops (file 3). Shops write «colier de branșare», not «branșament» (not in the variants). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 8 (8 host_sources), known_gaps 11, open_questions 6; rounds 0, pair_slots 0 rows. |
+| tolerances | PASS (minor) | No tolerance field. The 80% edge of emitter_flow (practice, warn only) has no source and no `assumed` mark. |
+
+### Risks
+- **False fits (most important).** 248 fit verdicts on 224 products, all read. Proven false (9 verdicts, 7 products, all from a wrong role that skips a key check):
+  - i06 «Racord tub picurare16x1/2 fe» and «Racord tub picurare Ø16×3/4″ FE» have role drip_line (category «picurare»; the drip_line veto has no «racord»), so no thread rule runs: both fit the drip buyer whose tap is 3/4" FE (1/2" vs 3/4"; male on male). As drip_fitting they block.
+  - i14 «Racord FE D32x1″», «D40x1″», «D50x1″» (PE compression adaptors) have role threaded_fitting (pe_fitting needs «compresiune» or «NN mm»; «D50x1» is not read as a pipe size): they fit the 25 mm PE pipe buyer. «Racord FI D32x3/4″» fits the 16 mm drip buyer and the hose buyer. As pe_fitting the pipe rule blocks.
+  - i22 «Set rola 15m furtun ... 1/2 inch ... adaptor robinet 3/4-1/2 inch» fits the 3/4" hose buyer: hose_in reads the tap adaptor's 3/4 from the title.
+  - Doubtful: i22 «Filtru plastic cot cu sita 32mmx1 tol» (filter role has no pipe rule) fits the 25 mm pipe buyer.
+- **Fits on thread size with the product gender unread.** 25 thread fits for a buyer who gave a gender have no gender part; about 19 of them have no gender on the page (pumps, tap timers, sprinklers, filters). The gender is an optional slot by design, so the size alone says «Se potrivește». A female 1" pump port on the buyer's female 1" end would not join. Decide: main for these roles, or say it in the message.
+- **Drippers.** 18 drippers; 2 fit verdicts, both for the 16 mm drip buyer (a 2 l/h PC dripper on pressure and flow; a 4 l/h dripper on flow alone, a practice rule). Neither is false. The hose buyer gets unknown (flow needs the emitter count), so pressure alone never made a dripper fit here.
+- **Wrong value (false blocks).** The female pattern `(?:^|[\s\-/(])fi(?=...)` matches «Wi-Fi»: 34 controllers in 4 shops carry thread_gender female from the title. 59 blocks «două filete interioare» for the 25 mm PE buyer, and the thread rule now applies to them. Also: i16 sprinkler stand thread_in 2 from variants «2 1/2" X 2"»; i16 lay-flat hose hose_in 1/2 from «cu adaptor 1/2"».
+- **Role errors.** Sample of 20 checkable products: 2 wrong (sprinkler stand = sprinkler; «Racord 32 x 1″ FI ... electrovalve» = irrigation_valve). In the whole set: 34 non-line products as drip_line (punch drill, stakes, gaskets, a pressure reducer, drippers, micro-tube); a 9 V battery = controller (fits the 9 V buyer); an AC condensate pump = garden_pump; a condensate drain hose = garden_hose; a ball valve = sprinkler; a disc filter = garden_pump. i16 gives 328 of 370 garden_pump products, mostly industrial pumps (centrifugal, in-line circulation, drainage).
+- **Pooled count over 85% from one shop:** suction_m and head_m: 328 of 370 should-have products (88.6%) from i16. market_gap has no 85% share check (only fit_funnel and value_sources have one).
+- Values: every value quote (480) is in the crawled row text (10 join two adjacent cells with « | »); 673 title or shape values have no quote field. The random sample of 30 products (240 verdicts) has no false fit; its blocks are right except the Wi-Fi ones.
+- Hose buyer semantics: a sprinkler with a 1/2" thread is blocked against the tap's 3/4" FE, but a hose buyer joins a sprinkler to the hose, not to the tap. Check the host meaning.
+- Shop name or domain in git or public files: none (219 domains of all shops/*/shop.json and 22 irrigation stems vs every git ls-files file and public/irrigation).
+- Port row under 3 shops / median under 5 / min or max: none (suction_m, head_m: 4 shops with 5+ products, median null). One shop over 50% of products: no (16.9% built; i16 31.0% of role-known).
+- Robots recorded in all 12 crawl.json; no POST in portmatch/; AI reads all `claude-desktop-agent` (1,264); no paid API call.
+
+### Fixes needed (most important first)
+1. Stop the false fits from role errors: add «racord», «inel», «garnitură», «valvă», «conexiune», «prelungitor», «duză», «reductor» (and the drill and stake items: «burghiu», «freză», «perforator», «tijă», «cârlig») to the drip_line veto; give «Racord FE/FI D32x1″» the pe_fitting role and read «D32x» as the pipe size. Tests: «Racord tub picurare16x1/2 fe» against the 3/4" FE tap must block; «Racord FE D50x1″» against a 25 mm pipe must block.
+2. Fix the gender pattern so «Wi-Fi» is not FI (test with a controller title «Wi-Fi ready»).
+3. hose_in: do not read a size that follows «adaptor robinet» (the tap thread) or «cu adaptor»; test with the hose set title.
+4. Decide the gender-unread case for pumps, filters, tap timers and sprinklers (unknown in the thread slot, or state it in the fit message).
+5. Keep industrial pumps (in-line circulation, centrifugal process pumps, AC condensate) and 9 V batteries out of irrigation roles, or state in the method text that the pump rows rest on one shop (88.6%).
+6. Rebuild and republish; then make one irrigation held-out set so line 9 can pass. Minor: mark the emitter_flow 80% edge `assumed`; add «branșare» to the terms variants.
+
+### Lead decisions on the irrigation review (2026-12-11)
+- Fix 4: a thread check where the buyer gave a gender and the page names none gives unknown, never fit (0 false allows).
+- The 85% risk is generic: market_gap must apply the same «no shop over 85% of a count» rule per port row as the pooled counts (drop the row or the shop's share), with a test.
