@@ -3,7 +3,7 @@
  "thread_in": "mărimea filetului de care legi (1/2\", 3/4\", 1\" ...)",
  "thread_gender": "capătul tău are filet exterior (FE) sau interior (FI)",
  "thread_std": "tipul filetului tău (BSP / G european sau NPT american)",
- "hose_in": "mărimea furtunului tău (1/2\", 5/8\", 3/4\", 1\")",
+ "hose_in": "mărimea furtunului tău (1/2\", 15 mm, 16 mm, 3/4\", 1\")",
  "valve_v": "tensiunea electrovalvelor sau a programatorului tău",
  "supply_bar": "presiunea apei tale",
  "source_lph": "debitul sursei tale de apă",

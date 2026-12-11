@@ -3,7 +3,7 @@
 These are rules for the WHOLE market (every shop of `irrigation`). A shop admin does not decide them; an admin who disagrees for one
 product gives an owner answer (an exception, stored with its source), and we review the rule only if several admins contest it.
 Market created on 2026-12-11 by a task agent from the v1 packs `irigatii` and `gardening` (levers/pachete/irigatii.json, gardening.json)
-and new research. Nothing below is decided by Alex yet: the prudent verdict is used until he decides. Sources are in
+and new research. Nothing below is decided by the lead session (Alex delegated, 2026-12-11) yet: the prudent verdict is used until he decides. Sources are in
 `evidence/irrigation.json` (quote ids in the last column).
 
 ## Principles
@@ -13,8 +13,8 @@ and new research. Nothing below is decided by Alex yet: the prudent verdict is u
 | P2 | A pipe thread is designated by its size (1/2", 3/4", 1" ...); two sizes do not screw together. A page with two sizes («3/4 x 1/2») is a conflict = unknown | ISO 228-1, ISO 7-1, Gardena, Kärcher (G1) | `thread_size` | standard (block) | iso228_scope, iso7_designation, gardena_pipe25, kaercher_g1 |
 | P3 | A joint is a male (FE) thread in a female (FI) one: two male or two female ends do not join | ISO 228-1, Wikipedia «British Standard Pipe», Gardena | `thread_gender` | physical (block) | iso228_parallel, wiki_bsp_mating, gardena_pipe25 |
 | P4 | BSP (G / R, 55°, ISO 228 / ISO 7) and NPT (60°, North America) do not seal together; the rule writes a part only when the page names BSP / G or NPT | ISO 228-1, ISO 7-1, Wikipedia «British Standard Pipe» | `thread_standard` | standard (block) | wiki_bsp_55, wiki_bsp_npt, iso228_scope, iso7_designation |
-| P5 | A hose connector names the hose classes it takes (inner diameter: 1/2" = 12,5-13 mm, 5/8" = 15-16 mm, 3/4" = 19 mm, 1" = 25 mm); a hose of another class does not hold | Gardena connector sheets, Kärcher universal connector | `hose_size` | standard (block) | gardena_hose13, gardena_hose19, kaercher_hose3 |
-| P6 | A mains controller drives 24 V AC solenoids; a battery controller drives 9 V DC latching solenoids; one does not drive the other | Rain Bird solenoid sheet, Gardena 24 V valve and 9 V control unit | `coil_voltage` | physical (block) | rainbird_dc_latching, rainbird_24vac, gardena_valve24, gardena_control9 |
+| P5 | A hose connector names the hose classes it takes (inner diameter: 1/2" = 12,5-13 mm, 5/8" = 15 or 16 mm, 3/4" = 19 mm, 1" = 25 mm); a hose of another class does not hold. Inside 5/8" only a pair the page proves fits (15 with 15, 16 with 16, a bare 5/8" hose only on a page that names both); any other 5/8" pair is unknown (N1) | Gardena connector sheets, Kärcher universal connector | `hose_size` | standard (block) | gardena_hose13, gardena_hose19, kaercher_hose3 |
+| P6 | A mains controller drives 24 V AC solenoids; a battery controller drives 9 V DC latching solenoids; one does not drive the other. A «24 V» with no AC / DC written names no current: unknown against 24 V AC or DC, a block only against 9 V / 12 V (N2) | Rain Bird solenoid sheet, Gardena 24 V valve and 9 V control unit | `coil_voltage` | physical (block) | rainbird_dc_latching, rainbird_24vac, gardena_valve24, gardena_control9 |
 | P7 | A page that states a maximum pressure: water above it needs a pressure reducer (warning) | the page value; Rain Bird XFDe sheet and design guide | `pressure_max` | list, out_lvl warn (warn) | rainbird_xfde_max, rainbird_zone_kit |
 | P8 | A page that states a working pressure range: outside it the emitter or sprinkler works badly (warning) | the page value; Rain Bird XFD sheet | `pressure_range` | list, out_lvl warn (warn) | rainbird_xfd_range, rainbird_zone_kit |
 | P9 | n emitters × the flow of one against the flow of the source; over 80 % of it is a warning | Rain Bird XF design guide | `emitter_flow` | practice (warn) | rainbird_total_flow, rainbird_xfd_flow |
@@ -35,7 +35,7 @@ flow and the pump slots are optional: a buyer who did not type them still sees t
 |---|---|---|---|
 | `thread` (irigatii, thread_pair, standard) | thread size, gender and BSP / NPT of a fitting against the buyer's end | **changed**: split into `thread_size` (enum_fit), `thread_gender` (table), `thread_standard` (enum_fit) | no `thread_pair` kind in v3; the three parts are separate rules with the same verdicts. The v1 NPT / BSP source was a shop page (not usable); now ISO + Wikipedia |
 | `bridge` (irigatii, adapter_bridge, standard) | a reducer «3/4 x 1/2» joins two sizes | **dropped** | no `adapter_bridge` kind in v3; a reducer reads as a conflict = unknown; known gap |
-| `hose` (irigatii, enum_fit, physical) | the hose class of a connector | **kept** as `hose_size` (enum_fit, a list of classes) | the v1 source was a shop page (only a premise); now two maker domains (Gardena, Kärcher) |
+| `hose` (irigatii, enum_fit, physical) | the hose class of a connector | **kept** as `hose_size` (table on a list of classes, 5/8" split into 15 / 16 mm) | the v1 source was a shop page (only a premise); now two maker domains (Gardena, Kärcher) |
 | `tube` (irigatii, contain, physical, play 0,6 mm) | a fitting's tube size against the buyer's tube | **changed** to `pipe_diameter` (enum_fit) | no `contain` kind in v3 and the play was assumed; the size class is an enum now (16 ≠ 20), 17 mm unknown |
 | `tubek` (irigatii, table, practice) | drip tape vs drip tube fittings | **dropped** | practice only and no maker source read; known gap |
 | `sys` (irigatii, table, identity / list) | Gardena click system vs other click systems | **dropped** | no maker page says which click systems join; open question |
@@ -65,10 +65,10 @@ files cited shop pages; none is cited here (no shop name or domain in git).
 - Adapter bridge (two thread sizes), roll calculator, click systems, drip tape vs tube walls: no v3 kind or no maker source. Do not change the engine for them without Alex.
 - Hunter Industries pages (solenoids, battery controllers) refused automated reading (HTTP 403); www.iso.org too (HTTP 403): ISO abstracts were read on committee.iso.org.
 
-## Decided by the task agent, waiting for Alex (prudent; change only with his yes)
-| id | question | prudent verdict now | choices |
+## Decided by Alex (lead decisions, 2026-12-11; docs/GOAL_STATUS.md «Irrigation pack: lead decisions»)
+| id | question | decision | in the pack (round 2) |
 |---|---|---|---|
-| N1 | «5/8"» hose: one class or 15 mm and 16 mm | one class (see open_questions) | (a) keep, (b) split into 15 and 16 mm |
-| N2 | «24 V» with no AC / DC | read as 24 V AC | (a) keep, (b) unknown unless AC / DC is written |
-| N3 | pressure above the page maximum | warn (a reducer solves it) | (a) keep, (b) block |
-| N4 | a fitting for PE pipe or drip line with no thread on its page | no thread part (only the pipe part) | (a) keep, (b) unknown |
+| N1 | «5/8"» hose: one class or 15 mm and 16 mm | (b) a pair the sources do not prove is unknown, never a fit | `hose_in` reads 15 mm, 16 mm and a bare 5/8" apart; `hose_size` is a table: same class (1/2", 3/4", 1", 15, 16) named on the page = fits; a bare 5/8" hose fits only a page that names 15 and 16 mm; any other 5/8" pair (15 vs 16, a bare 5/8" on either side) = unknown; another class = block |
+| N2 | «24 V» with no AC / DC | (b) unknown current, no AC assumed | `valve_v` reads a bare «24V» as `24v`; `coil_voltage` is a table: `24v` against 24 V AC / DC = unknown, against 9 V / 12 V = block; only an explicit AC / DC on the page (or a maker sheet quote for that product line, not read yet) sets the current |
+| N3 | pressure above the page maximum | (a) keep: warn (a reducer solves it) | unchanged |
+| N4 | a fitting for PE pipe or drip line with no thread on its page | (a) keep: no thread part (unknown) | unchanged |

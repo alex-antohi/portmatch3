@@ -28,5 +28,15 @@
   "kind": "unfillable_port",
   "intent": "irrigation.drip_line",
   "detail": "the buyer has one pipe slot; a system with a 32 mm main pipe and 16 mm drip lines checks one size at a time"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.hose_fittings",
+  "detail": "a bare 5/8\" hose or connector (no mm): unknown against every 5/8\" page except one that names 15 and 16 mm (lead decision N1); a buyer who measures his hose (15 or 16 mm) gets a verdict"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.automatic",
+  "detail": "a valve or controller page with «24V» and no AC / DC: unknown against a 24 V system (lead decision N2); no per-maker table sets the current from the product line"
  }
 ]

@@ -34,13 +34,16 @@
   },
   "hose_in": {
    "1/2": "1/2\" (12,5-13 mm)",
-   "5/8": "5/8\" (15-16 mm)",
+   "15": "15 mm (5/8\")",
+   "16": "16 mm (5/8\")",
+   "5/8": "5/8\" (15 sau 16 mm, nu se știe care)",
    "3/4": "3/4\" (19 mm)",
    "1": "1\" (25 mm)"
   },
   "valve_v": {
    "24vac": "24 V AC (programator la priză)",
    "24vdc": "24 V DC",
+   "24v": "24 V, fără AC sau DC scris",
    "9vdc": "9 V DC latching (programator cu baterie)",
    "12vdc": "12 V DC"
   }
@@ -315,21 +318,18 @@
   {
    "id": "hose_size",
    "slot": "hose",
-   "kind": "enum_fit",
+   "kind": "table",
    "basis": "standard",
    "roles": [
     "garden_hose",
     "hose_connector"
    ],
-   "host": "h.hose_in",
-   "prod": "sp.hose_in",
-   "enum": [
-    "1/2",
-    "5/8",
-    "3/4",
-    "1"
-   ],
-   "labels": "hose_in",
+   "applies": {
+    "not": {
+     "p": "h.hose_in",
+     "empty": true
+    }
+   },
    "src": {
     "kind": "maker_sheet",
     "verified": true,
@@ -337,13 +337,113 @@
     "quote": "Hose Connector 13 mm (1/2\") – 15 mm (5/8\")",
     "text": "v1 rules hose (enum_fit, physical) and hose_connector (gardening 238 / 239, standard): a hose connector names the hose classes it takes (Gardena 13 mm (1/2\") – 15 mm (5/8\"); 19 mm (3/4\") / 16 mm (5/8\"); Kärcher 1/2\", 5/8\", 3/4\")"
    },
-   "msgs": {
-    "fits": "Se potrivește: pagina numește furtunul de {host_lab} printre mărimile ei ({prod_lab}).",
-    "block": "Nu se potrivește: piesa este pentru furtun de {prod_lab}, iar furtunul tău este de {host_lab}; nu strânge sau nu intră.",
-    "missing_prod": "Nu știm: pagina nu scrie pentru ce furtun este (1/2\", 5/8\", 3/4\"); verifică pe pagina produsului.",
-    "out_of_enum": "Nu știm: pagina scrie o mărime de furtun pe care nu o știm compara."
-   },
-   "note": "a list (multi): a connector for 13-15 mm is [\"1/2\", \"5/8\"]; 12,5 / 13 mm = 1/2\", 15 / 16 mm = 5/8\", 19 mm = 3/4\", 25 mm = 1\" (inner diameter); the outer diameter is never read",
+   "cases": [
+    {
+     "when": {
+      "p": "sp.hose_in",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie pentru ce furtun este (1/2\", 5/8\", 3/4\"); verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "p": "h.hose_in",
+      "nin": [
+       "1/2",
+       "15",
+       "16",
+       "5/8",
+       "3/4",
+       "1"
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: mărimea furtunului tău nu este una pe care o știm compara."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.hose_in",
+          "in": [
+           "1/2",
+           "3/4",
+           "1",
+           "15",
+           "16"
+          ]
+         },
+         {
+          "p": "sp.hose_in",
+          "includes": {
+           "path": "h.hose_in"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.hose_in",
+          "eq": "5/8"
+         },
+         {
+          "p": "sp.hose_in",
+          "includes": "15"
+         },
+         {
+          "p": "sp.hose_in",
+          "includes": "16"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pagina numește furtunul de {h.hose_in|lab:hose_in} printre mărimile ei."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.hose_in",
+        "in": [
+         "15",
+         "16",
+         "5/8"
+        ]
+       },
+       {
+        "any": [
+         {
+          "p": "sp.hose_in",
+          "includes": "15"
+         },
+         {
+          "p": "sp.hose_in",
+          "includes": "16"
+         },
+         {
+          "p": "sp.hose_in",
+          "includes": "5/8"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: 5/8\" înseamnă 15 mm la unele racorduri și 16 mm la altele, iar pagina nu arată că piesa ia furtunul tău de {h.hose_in|lab:hose_in}. Măsoară diametrul interior al furtunului și verifică pe pagina produsului."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: pagina numește alte mărimi de furtun decât {h.hose_in|lab:hose_in}; racordul nu strânge sau nu intră."
+    }
+   ],
+   "note": "a list (multi) of the classes the page names: 12,5 / 13 mm = 1/2\", 15 mm, 16 mm, a bare 5/8\" (15 or 16 mm), 19 mm = 3/4\", 25 mm = 1\" (inner diameter; the outer diameter is never read). Lead decision N1 (2026-12-11): a 5/8\" pair the page does not prove (15 vs 16 mm, a bare 5/8\" on either side) is unknown, never a fit; a different class (1/2\", 3/4\", 1\") is a block",
    "evidence_id": "gardena_hose13",
    "evidence_ids": [
     "gardena_hose13",
@@ -356,35 +456,36 @@
   {
    "id": "coil_voltage",
    "slot": "coil",
-   "kind": "enum_fit",
+   "kind": "table",
    "basis": "physical",
    "roles": [
     "irrigation_valve",
     "irrigation_controller"
    ],
    "applies": {
-    "any": [
+    "all": [
      {
-      "p": "p.r",
-      "eq": "irrigation_valve"
+      "any": [
+       {
+        "p": "p.r",
+        "eq": "irrigation_valve"
+       },
+       {
+        "not": {
+         "p": "sp.valve_v",
+         "empty": true
+        }
+       }
+      ]
      },
      {
       "not": {
-       "p": "sp.valve_v",
+       "p": "h.valve_v",
        "empty": true
       }
      }
     ]
    },
-   "host": "h.valve_v",
-   "prod": "sp.valve_v",
-   "enum": [
-    "24vac",
-    "24vdc",
-    "9vdc",
-    "12vdc"
-   ],
-   "labels": "valve_v",
    "src": {
     "kind": "maker_sheet",
     "verified": true,
@@ -392,13 +493,99 @@
     "quote": "A DC latching solenoid used in conjunction with battery operated controllers.",
     "text": "new (not in v1): a mains controller drives 24 V AC solenoids, a battery controller drives 9 V DC latching solenoids (Rain Bird, Gardena); a controller does not drive the other solenoid"
    },
-   "msgs": {
-    "fits": "Se potrivește: electrovalva / programatorul lucrează la {prod_lab}, ca sistemul tău.",
-    "block": "Nu se potrivește: produsul lucrează la {prod_lab}, iar sistemul tău la {host_lab}; programatorul nu poate comanda bobina.",
-    "missing_prod": "Nu știm: pagina nu scrie tensiunea bobinei (24 V AC sau 9 V latching); verifică pe pagina produsului.",
-    "out_of_enum": "Nu știm: pagina scrie o tensiune pe care nu o știm compara."
-   },
-   "note": "«24 V» with no AC / DC is read as 24 V AC (the standard irrigation solenoid, Rain Bird); see open_questions. A controller gets the part only when its page names a voltage",
+   "cases": [
+    {
+     "when": {
+      "p": "sp.valve_v",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie tensiunea bobinei (24 V AC sau 9 V latching); verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "h.valve_v",
+        "nin": [
+         "24vac",
+         "24vdc",
+         "24v",
+         "9vdc",
+         "12vdc"
+        ]
+       },
+       {
+        "p": "sp.valve_v",
+        "nin": [
+         "24vac",
+         "24vdc",
+         "24v",
+         "9vdc",
+         "12vdc"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie o tensiune pe care nu o știm compara."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.valve_v",
+          "eq": "24v"
+         },
+         {
+          "p": "h.valve_v",
+          "in": [
+           "24vac",
+           "24vdc",
+           "24v"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.valve_v",
+          "eq": "24v"
+         },
+         {
+          "p": "sp.valve_v",
+          "in": [
+           "24vac",
+           "24vdc"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: o bobină de 24 V poate fi de curent alternativ (AC) sau continuu (DC), iar aici nu scrie care; un programator AC nu comandă o bobină DC. Verifică pe pagina produsului sau pe eticheta bobinei."
+    },
+    {
+     "when": {
+      "p": "sp.valve_v",
+      "eq": {
+       "path": "h.valve_v"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: electrovalva / programatorul lucrează la {sp.valve_v|lab:valve_v}, ca sistemul tău."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: produsul lucrează la {sp.valve_v|lab:valve_v}, iar sistemul tău la {h.valve_v|lab:valve_v}; programatorul nu poate comanda bobina."
+    }
+   ],
+   "note": "Lead decision N2 (2026-12-11): «24 V» with no AC / DC is read as 24 V with no current (24v); it fits no one and blocks only a 9 V or 12 V system (a 24 V coil of either current). Only an explicit AC / DC on the page sets the current. A controller gets the part only when its page names a voltage",
    "evidence_id": "rainbird_dc_latching",
    "evidence_ids": [
     "rainbird_dc_latching",

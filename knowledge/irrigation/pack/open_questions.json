@@ -1,13 +1,13 @@
 [
  {
   "rule": "hose_size",
-  "text": "«5/8\"» is 15 mm with one connector (Gardena 13-15 mm) and 16 mm with another (Gardena 19 mm / 16 mm)",
-  "why": "the rule treats 5/8\" as one class: a 16 mm hose on a connector for 13-15 mm would fit. Split 5/8\" into 15 and 16 mm when shops write the mm; decide with Alex"
+  "text": "a bare «5/8\"» hose or connector (no mm written) is unknown against the 5/8\" class (N1, decided)",
+  "why": "Gardena names 5/8\" = 15 mm on one connector and 16 mm on another; only the mm on the page proves a pair. Open: does a 15 mm hose hold on a 16 mm connector (or the reverse)? No maker source read; unknown until one is"
  },
  {
   "rule": "coil_voltage",
-  "text": "«24 V» with no AC or DC read as 24 V AC",
-  "why": "the standard irrigation solenoid is 24 VAC (Rain Bird); some cheap valves are 24 V DC. A false fit is possible only for a 24 V DC valve written as «24V»"
+  "text": "a bare «24 V» valve or controller is unknown against 24 V AC and 24 V DC (N2, decided)",
+  "why": "most irrigation solenoids are 24 VAC (Rain Bird), but cheap valves can be 24 V DC. Open: a maker sheet quote per product line (e.g. a Gardena 24 V valve is AC) could set the current; no such table in the pack yet"
  },
  {
   "rule": "pipe_diameter",

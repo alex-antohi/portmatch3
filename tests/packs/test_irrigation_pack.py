@@ -309,11 +309,16 @@ ROWS = [
     R(29, 'Furtun gradina 3/4" 25 m', [], {}),
     R(30, 'Racord 1 1/4" FI', [], {}),
     R(31, 'Teu tub picurare 17 mm', [], {}),
+    R(32, 'Conector furtun 19 mm (3/4") - 16 mm (5/8")', [], {}),   # N1: the second Gardena connector class (5/8" = 16 mm here)
+    R(33, 'Conector furtun 5/8"', [], {}),                            # N1: a bare 5/8" (15 or 16 mm)
+    R(34, 'Electrovana 3/4" 24V DC', [], {}),                         # N2: an explicit DC coil
+    R(35, 'Electrovana 3/4" 24 V AC', [], {}),                        # N2: an explicit AC coil
 ]
 WANT_ROLES = ['drip_line', 'drip_fitting', 'drip_fitting', 'pe_pipe', 'pe_fitting', 'pe_fitting', 'threaded_fitting', 'threaded_fitting', 'garden_hose',
               'hose_connector', 'hose_connector', 'tap_connector', 'irrigation_valve', 'irrigation_valve', 'irrigation_controller', 'irrigation_controller',
               'garden_pump', 'garden_pump', 'dripper', 'sprinkler', 'irrigation_filter', 'pressure_reducer', 'spray_gun', 'hose_reel', 'irrigation_kit',
-              'threaded_fitting', 'drip_line', 'drip_fitting', 'garden_hose', 'threaded_fitting', 'drip_fitting']
+              'threaded_fitting', 'drip_line', 'drip_fitting', 'garden_hose', 'threaded_fitting', 'drip_fitting', 'hose_connector', 'hose_connector',
+              'irrigation_valve', 'irrigation_valve']
 
 
 def _val(v):
@@ -341,9 +346,11 @@ def test_shop_rows_values(built):
     assert sp['7'] == {'thread_in': '3/4', 'thread_gender': 'male'}
     assert sp['8'] == {}   # a reducer «1" x 3/4" FE-FI» names two sizes and two genders: conflict = unknown, never a guess
     assert sp['9'] == {'hose_in': ['1/2'], 'max_bar': 9}   # the outer diameter 16,9 mm is never read as a 5/8" hose
-    assert sp['10'] == {'hose_in': ['1/2', '5/8']} and sp['11'] == {'hose_in': ['3/4']}
+    assert set(sp['10']['hose_in']) == {'1/2', '15', '5/8'} and sp['11'] == {'hose_in': ['3/4']}   # N1: 15 mm and 16 mm are read apart
+    assert set(sp['32']['hose_in']) == {'3/4', '16', '5/8'} and sp['33'] == {'hose_in': ['5/8']}
     assert sp['12'] == {'thread_in': '3/4', 'thread_gender': 'female'}
-    assert sp['13'] == {'thread_in': '1', 'valve_v': '24vac'} and sp['14']['valve_v'] == '9vdc' and sp['15'] == {'valve_v': '24vac'}
+    assert sp['13'] == {'thread_in': '1', 'valve_v': '24v'} and sp['14']['valve_v'] == '9vdc' and sp['15'] == {'valve_v': '24vac'}   # N2: a bare «24V» names no current
+    assert sp['34']['valve_v'] == '24vdc' and sp['35']['valve_v'] == '24vac'
     assert sp['16'] == {}
     assert sp['17'] == {'thread_in': '1', 'suction_m': 8, 'head_m': 45}   # the suction line is never read as the head
     assert sp['18'] == {'head_m': 35}
@@ -381,12 +388,29 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('9', HOSE34, {}, 'block', 'hose'),
     ('10', HOSE12, {}, 'fits', None),
     ('10', HOSE34, {}, 'block', 'hose'),
-    ('10', {}, {'hose_in': '5/8'}, 'fits', None),
+    ('10', {}, {'hose_in': '5/8'}, 'unknown', 'hose'),   # N1: a 5/8" hose may be 16 mm, the connector names 13-15 mm: never a fit
+    ('10', {}, {'hose_in': '15'}, 'fits', None),
+    ('10', {}, {'hose_in': '16'}, 'unknown', 'hose'),    # N1: the false fit of a 16 mm hose on a 13-15 mm connector
+    ('32', {}, {'hose_in': '16'}, 'fits', None),
+    ('32', {}, {'hose_in': '15'}, 'unknown', 'hose'),
+    ('32', {}, {'hose_in': '5/8'}, 'unknown', 'hose'),
+    ('32', HOSE34, {}, 'fits', None),
+    ('32', HOSE12, {}, 'block', 'hose'),
+    ('33', {}, {'hose_in': '5/8'}, 'unknown', 'hose'),   # N1: bare 5/8" on both sides is not proven
+    ('33', {}, {'hose_in': '16'}, 'unknown', 'hose'),
+    ('33', HOSE34, {}, 'block', 'hose'),
     ('11', HOSE12, {}, 'block', 'hose'),
     ('11', HOSE34, {}, 'fits', None),
     ('12', HOSE12, {}, 'fits', None),                # a 3/4" female tap connector on a 3/4" male tap
     ('12', {}, {'thread_in': '1', 'thread_gender': 'male'}, 'block', 'thread'),
-    ('13', AC, {}, 'fits', None),
+    ('13', AC, {}, 'unknown', 'coil'),               # N2: «24V» may be a DC coil: never a fit on a 24 V AC controller
+    ('13', {}, {'valve_v': '24vdc'}, 'unknown', 'coil'),
+    ('34', AC, {}, 'block', 'coil'),                 # N2: an explicit 24 V DC valve on a 24 V AC controller
+    ('34', {}, {'valve_v': '24vdc'}, 'fits', None),
+    ('34', BAT, {}, 'block', 'coil'),
+    ('35', AC, {}, 'fits', None),
+    ('35', {}, {'valve_v': '24vdc'}, 'block', 'coil'),
+    ('35', {}, {'valve_v': '24v'}, 'unknown', 'coil'),   # the buyer does not know his current
     ('13', BAT, {}, 'block', 'coil'),                # a 24 V valve with a 9 V battery controller
     ('14', BAT, {}, 'fits', None),
     ('14', AC, {}, 'block', 'coil'),

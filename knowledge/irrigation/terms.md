@@ -12,8 +12,8 @@ was crawled yet: the column «seen in» stays `unknown` until the first build co
 | thread_in | the pipe thread size (G / BSP): 1/2", 3/4", 1", 1 1/4" (5/4"), 1 1/2" (6/4"), 2" | title «Niplu 3/4"», spec «Racord: 1"» |
 | thread_gender | male (FE, filet exterior) or female (FI, filet interior) | title «FE», «FI», «filet interior» |
 | thread_std | BSP / G (European, ISO 228 / ISO 7) or NPT (American) | «BSP», «G 3/4», «NPT» |
-| hose_in | the garden hose class by its INNER diameter: 1/2" (12,5-13 mm), 5/8" (15-16 mm), 3/4" (19 mm), 1" (25 mm) | «Furtun 1/2"», «Conector 13-15 mm» |
-| valve_v | the solenoid voltage: 24 V AC (mains controller) or 9 V DC latching (battery controller) | «Electrovană 24V», «9V latching» |
+| hose_in | the garden hose class by its INNER diameter: 1/2" (12,5-13 mm), 15 mm, 16 mm, a bare 5/8" (15 or 16 mm), 3/4" (19 mm), 1" (25 mm) | «Furtun 1/2"», «Conector 13-15 mm» |
+| valve_v | the solenoid voltage: 24 V AC (mains controller), 24 V DC, 24 V with no current written, or 9 V DC latching (battery controller) | «Electrovană 24V», «9V latching» |
 | max_bar | the maximum pressure the page states | «Presiune maximă: 4 bar», «PN6» |
 | work_bar | the working pressure range | «Presiune de lucru: 1-4 bar» |
 | flow_lph | the flow of one dripper or sprinkler | «2 l/h», «600 l/h» |
@@ -24,7 +24,7 @@ was crawled yet: the column «seen in» stays `unknown` until the first build co
 |---|---|---|---|---|
 | furtun de grădină | role garden_hose | - | furtun, furtun grădină, furtun flexibil | unknown |
 | 1/2" (furtun) | hose_in | inch | 1/2 inch, 1/2 țol, 12,5 mm, 13 mm | unknown |
-| 5/8" (furtun) | hose_in | inch | 5/8 inch, 15 mm, 16 mm | unknown |
+| 5/8" (furtun) | hose_in | inch | 5/8 inch (15 or 16 mm: read as a bare 5/8"); 15 mm and 16 mm are read apart | unknown |
 | 3/4" (furtun) | hose_in | inch | 3/4 inch, 3/4 țol, 19 mm | unknown |
 | diametru interior | hose_in | mm | diametru furtun, dimensiune furtun | unknown |
 | diametru exterior | pipe_od_mm (pipe) / never a hose class | mm | Ø, D, OD | unknown |
@@ -67,7 +67,8 @@ was crawled yet: the column «seen in» stays `unknown` until the first build co
 | presiune de lucru | work_bar | bar | presiune funcționare, presiune recomandată | unknown |
 | presiune maximă | max_bar | bar | presiune max, Pmax | unknown |
 | electrovană | role irrigation_valve | - | electrovalvă, valvă solenoid, solenoid | unknown |
-| 24 V AC | valve_v | V | 24V, 24 VAC, 24 V c.a. | unknown |
+| 24 V AC | valve_v | V | 24 VAC, 24 V AC, 24 V c.a., 24 V~ (a bare «24V» names no current: `24v`) | unknown |
+| 24 V DC | valve_v | V | 24 VDC, 24 V DC, 24 V c.c. | unknown |
 | 9 V latching | valve_v | V | 9V, bistabil, latching | unknown |
 | programator irigații | role irrigation_controller | - | controler, controller, timer, temporizator | unknown |
 | programator robinet | role irrigation_controller | - | timer robinet, programator cu baterii | unknown |
