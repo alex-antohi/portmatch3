@@ -7,11 +7,6 @@
  {
   "kind": "missing_rule",
   "intent": "bike.drivetrain",
-  "detail": "cassette speeds vs the shifter and derailleur (indexing): no maker quote read; no rule (only the chain rule reads h.speeds)"
- },
- {
-  "kind": "missing_rule",
-  "intent": "bike.drivetrain",
   "detail": "threaded freewheels (v1 other_part, list without a model list): role kept, no rule"
  },
  {
@@ -38,5 +33,45 @@
   "kind": "unfillable_port",
   "intent": "bike.tube_tyre",
   "detail": "an inch size alone (26\", 28\", 29\", 27,5\") gives no BSD: such pages stay unknown"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "bike.tube_tyre",
+  "detail": "round 2: BSDs 501, 541, 609, 642, 152, 456, 585 (rare, old or child wheels) are not in the bsd enum: no maker or standard list was read; they stay unknown"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "bike.cockpit",
+  "detail": "round 2: a 1\" (25.4 mm) threadless steerer and 22.2 mm quill stems: quill stems go to the review queue; 1\" is not in the steerer enum"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "bike.drivetrain",
+  "detail": "round 2: BMX Mid press fit bottom brackets (Park Tool names it) are not in the bb_shell enum; unknown"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "bike.drivetrain",
+  "detail": "round 2: 5-speed chains and freewheels: Park Tool gives no width for 5 cogs; not in the speeds enum"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "bike.drivetrain",
+  "detail": "round 2: single-speed chains (1/2 x 1/8 vs 3/32): the chain width is not a port; single-speed chains have no speeds value and stay unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.tube_tyre",
+  "detail": "round 2: tubular tyres (role bike_tubular) need a tubular rim; no rim-type port; always unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "bike.drivetrain",
+  "detail": "round 2: chainrings and crank arms are out of scope: the BCD, ring tooth count and arm spindle interface are not ports"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "bike.drivetrain",
+  "detail": "round 2: «MegaExo 24» (FSA) and a bare «Hollowtech» are not read as a 24 mm spindle: no maker page was read"
  }
 ]

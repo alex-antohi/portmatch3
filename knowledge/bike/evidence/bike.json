@@ -1,7 +1,7 @@
 {
  "format": 1,
  "market": "bike",
- "note": "One quote with its source URL for the basis of every engine rule of knowledge/bike/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page text. Quotes are short and verbatim; the note gives context. A block rule on a physical or standard basis cites two independent domains, one of them a maker (Park Tool, Schwalbe, SRAM, ENVE, White Industries). ISO 5775 and the ETRTO standards manual are not open texts; the maker pages give their notation. Shimano and SRAM support pages refused automated reading (HTTP 403) and are not cited; the v1 source was a shop blog and is not carried over.",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/bike/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page text. Quotes are short and verbatim; the note gives context. A block rule on a physical or standard basis cites two independent domains, one of them a maker (Park Tool, Schwalbe, SRAM, ENVE, White Industries). ISO 5775 and the ETRTO standards manual are not open texts; the maker pages give their notation. Shimano and SRAM support pages refused automated reading (HTTP 403) and are not cited; the v1 source was a shop blog and is not carried over. Round 2 (2026-12-11): every quote was checked again on the live page (two Sheldon Brown table quotes shortened to one cell); 13 new quotes (Continental and Schwalbe valve codes, 650C, PF41 names, PF46 widths, BMX Mid, quill stems, cassette speeds).",
  "quotes": [
   {
    "id": "park_bsd_mix",
@@ -400,12 +400,12 @@
   {
    "id": "sheldon_bb_width",
    "url": "https://www.sheldonbrown.com/cribsheet-bottombrackets.html",
-   "quote": "Standard 68 mm O.S. 73 mm",
+   "quote": "O.S. 73 mm",
    "rules": [
     "bb_width"
    ],
    "read": "2026-12-11",
-   "note": "Sheldon Brown, same page, the British / ISO row: shell widths 68 mm (standard) and 73 mm (oversize). Second domain for the width block."
+   "note": "Sheldon Brown, same page, the British / ISO row: shell widths 68 mm (standard) and 73 mm (oversize). Second domain for the width block. (round 2: the cell holds «Standard 68 mm» and «O.S. 73 mm» on two lines; the quote is one line)"
   },
   {
    "id": "sheldon_bb_spindle",
@@ -506,12 +506,143 @@
   {
    "id": "sheldon_stem_id",
    "url": "https://www.sheldonbrown.com/cribsheet-headsets.html",
-   "quote": "Threadless Headsets/Steerers Stem I.D., Steerer O.D.",
+   "quote": "Threadless Headsets/Steerers",
    "rules": [
     "stem_steerer"
    ],
    "read": "2026-12-11",
-   "note": "Sheldon Brown «Headset dimension crib sheet»: the threadless table has one column for the stem inside diameter and the steerer outside diameter (1 1/8\" = 28.6 mm). Second domain for the steerer block."
+   "note": "Sheldon Brown «Headset dimension crib sheet»: the threadless table has one column for the stem inside diameter and the steerer outside diameter (1 1/8\" = 28.6 mm). Second domain for the steerer block. (round 2: the table header; the size cells read «1 1/8\" (28.6 mm)»)"
+  },
+  {
+   "id": "park_650c",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "the 650b tires and wheels will not interchange with the 650c tires.",
+   "rules": [
+    "tyre_bsd",
+    "tube_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool table: «26″ x 1 1/2″. Also called 650C» = ISO 571; «650 x NN C» and «650C» are read as 571 (round 2)"
+  },
+  {
+   "id": "sheldon_650c",
+   "url": "https://www.sheldonbrown.com/tire-sizing.html",
+   "quote": "26 x 1, 26 x 1 3/4, 650 C",
+   "rules": [
+    "tyre_bsd"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown ISO cross reference: the row of bead seat diameter 571 mm. The same table lists 501, 541, 609 and 642; no maker or standard page read lists them, so they stay unknown"
+  },
+  {
+   "id": "conti_valve_header",
+   "url": "https://www.continental-tires.com/content/dam/conti-tires-cms/continental/b2c/downloads/bicycle/CON_Tubes_EN_LowRes.pdf.coredownload.pdf",
+   "quote": "A34 A34 45˚ A40 D26 D40 S42 S60 S80",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Continental tube catalogue (maker): the valve code columns of the tube table"
+  },
+  {
+   "id": "conti_valve_codes",
+   "url": "https://www.continental-tires.com/content/dam/conti-tires-cms/continental/b2c/downloads/bicycle/CON_Tubes_EN_LowRes.pdf.coredownload.pdf",
+   "quote": "Auto Schrader Blitz Dunlop Sclaverand Presta",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Continental tube catalogue: the valve type under the code columns: A34/A40 = Auto (Schrader), D26/D40 = Blitz Dunlop, S42/S60/S80 = Sclaverand (Presta)"
+  },
+  {
+   "id": "schwalbe_av_code",
+   "url": "https://www.schwalbetires.com/SCHWALBE-TUBE-ITEM-13-26-10425340",
+   "quote": "Valve: AV - Schrader",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe tube item 13: AV = Schrader. Schwalbe tube names join the valve and the item number (AV13, AV13F)"
+  },
+  {
+   "id": "schwalbe_sv_code",
+   "url": "https://www.schwalbetires.com/SCHWALBE-TUBE-ITEM-15-28-700C-10427343",
+   "quote": "Valve: SV - Presta",
+   "rules": [
+    "tube_valve"
+   ],
+   "read": "2026-12-11",
+   "note": "Schwalbe tube item 15: SV = Presta. A bare «SV» is not read: a tube in the built data writes «SV48 ... Valva Auto» (another maker uses SV for Schrader valve)"
+  },
+  {
+   "id": "park_chain_678",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "quote": "Rear cog sets exist with anywhere between 5 and 13 sprockets.",
+   "rules": [
+    "chain_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "the width table gives «6, 7, and 8 rear cogs — 7 mm» (one class c678); 5 speeds has no row: not a class of its own"
+  },
+  {
+   "id": "park_pf41_names",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "Other terms for this press fit standard include BB86, BB89.5, BB92",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool on PF41; the same list ends with «Shimano® Press-Fit»: «Shimano Press-Fit» and «Press Fit 89,5 / 92» are read as PF41"
+  },
+  {
+   "id": "park_pf46_widths",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "The shell widths range in width from 68mm to 86mm.",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool on PF46 (BB386EVO is 86,5 mm wide): «Press Fit 86,5» alone can be PF41 or PF46, so it is not read"
+  },
+  {
+   "id": "park_bmx_mid",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+   "quote": "Mid Press Fit is another BMX standard.",
+   "rules": [
+    "bb_shell"
+   ],
+   "read": "2026-12-11",
+   "note": "BMX Mid is not in the bb_shell enum: a Mid bottom bracket stays unknown (known gap)"
+  },
+  {
+   "id": "sheldon_quill_222",
+   "url": "https://www.sheldonbrown.com/cribsheet-headsets.html",
+   "quote": "This is the standard 1\" size.",
+   "rules": [
+    "stem_steerer"
+   ],
+   "read": "2026-12-11",
+   "note": "Sheldon Brown threaded headsets: the 1\" ISO row gives a 22,2 mm (7/8\") quill. A quill stem (threaded fork, wedge «pană») is not a threadless stem: round 2 sends quill stems to the review queue; a 1\" steerer stays unknown"
+  },
+  {
+   "id": "park_index_shifter",
+   "url": "https://www.parktool.com/en-int/blog/repair-help/how-a-rear-derailleur-works",
+   "quote": "an index shifter that moves the cable a small predetermined amount with each click",
+   "rules": [
+    "cassette_speeds"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool: the shifter moves a fixed cable step per click, made for one cog spacing; a cassette of another speed count is «nu știm»"
+  },
+  {
+   "id": "park_cog_sets",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
+   "quote": "Rear cog sets exist with anywhere between 5 and 13 sprockets.",
+   "rules": [
+    "cassette_speeds"
+   ],
+   "read": "2026-12-11",
+   "note": "Park Tool: cassettes differ by the number of cogs"
   }
  ]
 }

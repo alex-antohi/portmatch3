@@ -33,6 +33,19 @@
   "seen_on": []
  },
  {
+  "id": "bike.bike_tubular",
+  "name_ro": "Baieuri (anvelope tubulare)",
+  "role": "component",
+  "aliases_ro": [
+   "baieu",
+   "anvelopa tubulara",
+   "tubular"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
   "id": "bike.bike_chain",
   "name_ro": "Lanțuri de bicicletă",
   "role": "consumable",

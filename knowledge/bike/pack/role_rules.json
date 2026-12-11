@@ -16,53 +16,73 @@
  ],
  "title": [
   {
+   "re": "^(?:anvelop\\w*\\s+)?(?:tubular\\w*|baieu\\w*)\\b|\\banvelop\\w*\\s+tubular\\w*|\\bbaieu\\b",
+   "role": "bike_tubular"
+  },
+  {
    "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?camer\\w*\\b",
    "role": "bike_tube",
-   "unless": "\\b(?:video|foto|web|supraveghere|actiune|frigorific\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+   "unless": "\\b(?:video|foto|web|supraveghere|actiune|frigorific\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b"
   },
   {
    "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?(?:anvelop\\w*|cauciuc\\w*)\\b",
    "role": "bike_tyre",
-   "unless": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+   "unless": "\\btubular\\w*|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b"
   },
   {
    "re": "^(?:placut\\w*|saboti?)\\b|\\bplacut\\w*\\s+(?:de\\s+)?fran\\w*",
    "role": "bike_brake_pad",
-   "unless": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+   "unless": "\\b(?:pedal\\w*|spd|cleat\\w*|keo|distantier\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
   },
   {
    "re": "^(?:disc\\w*|rotor\\w*)\\s+(?:de\\s+)?fran\\w*|\\brotor\\w*\\b.*\\b(?:center\\s?lock|centerlock|6\\s?-?\\s?bolt|6\\s+surub\\w*)\\b",
    "role": "bike_brake_rotor",
-   "unless": "\\b(?:adaptor\\w*|etrier\\w*|placut\\w*|set\\s+fran\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+   "unless": "\\b(?:adaptor\\w*|etrier\\w*|placut\\w*|set\\s+fran\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
   },
   {
-   "re": "\\bpinion\\w*\\s+filetat\\w*|\\bfreewheel\\b|^libera\\b",
-   "role": "bike_freewheel"
+   "re": "\\bpinion\\w*\\s+(?:filetat\\w*|(?:pe|cu)\\s+filet)|\\bfree\\s?whe+l\\b|^libera\\b",
+   "role": "bike_freewheel",
+   "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
   },
   {
    "re": "^(?:caset\\w*|pinioane)\\b",
    "role": "bike_cassette",
-   "unless": "\\b(?:scul\\w*|extractor\\w*|cheie|bici|lant\\w*\\s+de\\s+tinere|organizator)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+   "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:bici|lant\\w*\\s+de\\s+tinere|organizator|ratchet|butuc)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
   },
   {
-   "re": "^lant\\w*\\b",
+   "re": "^(?:bloc\\s+(?:de\\s+)?)?pinio\\w*\\s+(?:de\\s+\\d{1,2}\\s?v\\w*\\s+)?(?:pe\\s+)?caset\\w*",
+   "role": "bike_cassette",
+   "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:bici|lant\\w*\\s+de\\s+tinere|organizator|ratchet|butuc)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
+  },
+  {
+   "re": "^pinion\\w*\\b(?=.*\\b(?:[6-9]|1[0-2])\\s?(?:v|vit\\w*|spd|speed|s)\\b)(?=.*\\b1\\d\\s?-\\s?[1-5]\\d\\s?t?\\b)",
+   "role": "bike_cassette",
+   "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:bici|lant\\w*\\s+de\\s+tinere|organizator|ratchet|butuc)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
+  },
+  {
+   "re": "^lant(?:ul|uri)?\\b",
    "role": "bike_chain",
-   "unless": "\\b(?:antifurt|lacat\\w*|ulei|lubrifiant\\w*|ceara|curat\\w*|cleste|scul\\w*|verificator\\w*|dispozitiv\\w*|missing\\s+link|quick\\s?link|drujb\\w*|fierastra\\w*|zapada|anti\\s?derapant\\w*|bijuteri\\w*|colier\\w*|chei\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|auto\\b|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*)"
+   "unless": "\\b(?:antifurt|lacat\\w*|ulei|lubrifiant\\w*|ceara|curat\\w*|cleste|scul\\w*|verificator\\w*|dispozitiv\\w*|missing\\s+link|quick\\s?link|drujb\\w*|fierastra\\w*|zapada|anti\\s?derapant\\w*|bijuteri\\w*|colier\\w*|chei\\w*|razor|cart)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
   },
   {
    "re": "\\bmonobloc\\w*|\\bbottom\\s?bracket\\b|\\bbb[\\s-]?(?:mt|un|r|rs|es|ms)\\d{2,3}\\b|^butuc\\s+pedalier\\b",
    "role": "bike_bottom_bracket",
-   "unless": "\\b(?:scul\\w*|cheie|extractor\\w*|presa|adaptor\\w*)\\b"
+   "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:adaptor\\w*|contrapiulit\\w*|coronit\\w*|cric)\\b|^(?:surub|rulment)\\w*"
   },
   {
    "re": "^(?:angrenaj\\w*|pedalier\\w*)\\b|\\bfc[\\s-]?(?:m|r|mt|rs|a|t|u)\\d{3,4}\\b",
    "role": "bike_crankset",
-   "unless": "\\b(?:scul\\w*|cheie|extractor\\w*|capac\\w*|surub\\w*|foaie|foi)\\b"
+   "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:capac\\w*|surub\\w*|foaie|foi|placa|coroan\\w*|chainring)\\b|^brat\\w*\\b"
   },
   {
    "re": "^tij\\w*\\s+(?:de\\s+)?s(?:a|ei)\\b|^tij\\w*\\s+telescopic\\w*|\\bseat\\s?post\\b",
    "role": "bike_seatpost",
-   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|surub\\w*|capac\\w*)\\b"
+   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|surub\\w*|capac\\w*|cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|suport\\w*|geant\\w*)\\b"
+  },
+  {
+   "re": "^(?:bbb|zoom|force|m-wave|sxt|xlc|promax|kalin|ritchey|truvativ|fsa|pro|deda|thomson|rockshox|bontrager|syncros|ergon|contec|rfr|acid|race\\s?face|nukeproof|deity|spank|renthal|easton)\\s+tij\\w*\\s+(?:de\\s+)?s(?:a|ei)\\b",
+   "role": "bike_seatpost",
+   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|surub\\w*|capac\\w*|cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|suport\\w*|geant\\w*)\\b"
   },
   {
    "re": "^ghidon\\w*\\b",
@@ -70,9 +90,19 @@
    "unless": "\\b(?:mansoan\\w*|banda|ghidolin\\w*|suport\\w*|geant\\w*|cos\\b|oglind\\w*|sonerie|claxon|pipa|prelungitor\\w*|coarne|manet\\w*|capac\\w*|dopuri|husa|telefon)\\b"
   },
   {
-   "re": "^pip\\w*\\s+(?:de\\s+)?(?:ghidon|bicicl\\w*|mtb|sosea)\\b|^pipa\\b(?=.*\\b(?:ghidon|31[.,]8|25[.,]4|1\\s?1\\s?/\\s?8)\\b)",
+   "re": "^(?:bbb|zoom|force|m-wave|sxt|xlc|promax|kalin|ritchey|truvativ|fsa|pro|deda|thomson|rockshox|bontrager|syncros|ergon|contec|rfr|acid|race\\s?face|nukeproof|deity|spank|renthal|easton)\\s+ghidon\\w*\\b",
+   "role": "bike_handlebar",
+   "unless": "\\b(?:mansoan\\w*|banda|ghidolin\\w*|suport\\w*|geant\\w*|cos\\b|oglind\\w*|sonerie|claxon|pipa|prelungitor\\w*|coarne|manet\\w*|capac\\w*|dopuri|husa|telefon)\\b"
+  },
+  {
+   "re": "^pip\\w*\\s+(?:de\\s+)?(?:ghidon|bicicl\\w*|mtb|sosea)\\b|^pipa\\b(?=.*(?:ghidon|(?<!\\d)31[.,]8|(?<!\\d)25[.,]4|(?<!\\d)35[.,]0|1\\s?[-.,]?\\s?1\\s?/\\s?8|a-?head|\\b\\d{2,3}\\s?mm\\b|\\d\\s?(?:grade|°)))",
    "role": "bike_stem",
-   "unless": "\\b(?:fum\\w*|tutun|shim|distantier\\w*|capac\\w*)\\b"
+   "unless": "\\b(?:fum\\w*|tutun|shim|distantier\\w*|capac\\w*|ghidaj\\w*|cablu\\w*|surub\\w*|narghilea)\\b"
+  },
+  {
+   "re": "^(?:bbb|zoom|force|m-wave|sxt|xlc|promax|kalin|ritchey|truvativ|fsa|pro|deda|thomson|rockshox|bontrager|syncros|ergon|contec|rfr|acid|race\\s?face|nukeproof|deity|spank|renthal|easton)\\s+pip\\w*\\b",
+   "role": "bike_stem",
+   "unless": "\\b(?:fum\\w*|tutun|shim|distantier\\w*|capac\\w*|ghidaj\\w*|cablu\\w*|surub\\w*|narghilea)\\b"
   }
  ],
  "veto": [
@@ -82,14 +112,69 @@
    "to": "bike_tyre"
   },
   {
+   "role": "bike_tube",
+   "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b|^(?:banda|kit|valv\\w*|levier\\w*|adaptor\\w*|cap|capac\\w*|capace|dop\\w*|petic\\w*|solutie|lichid\\w*|distantier\\w*|pompa)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_tyre",
+   "re": "^(?:anvelop\\w*\\s+)?(?:tubular\\w*|baieu\\w*)\\b|\\banvelop\\w*\\s+tubular\\w*|\\bbaieu\\b|\\btubular\\w*",
+   "to": "bike_tubular"
+  },
+  {
    "role": "bike_tyre",
    "re": "^camer\\w*",
    "to": "bike_tube"
   },
   {
+   "role": "bike_tyre",
+   "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b|^(?:banda|kit|valv\\w*|levier\\w*|adaptor\\w*|cap|capac\\w*|capace|dop\\w*|petic\\w*|solutie|lichid\\w*|distantier\\w*|pompa)\\b",
+   "to": "uncertain"
+  },
+  {
    "role": "bike_cassette",
-   "re": "\\bpinion\\w*\\s+filetat\\w*|\\bfreewheel\\b",
+   "re": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:ratchet|butuc)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_cassette",
+   "re": "\\bpinion\\w*\\s+filetat\\w*|\\b(?:pe|cu)\\s+filet\\b|\\bfree\\s?whe+l\\b|\\b(?:mf|sf)-?[a-z]{0,2}\\d|\\bmfm\\d",
    "to": "bike_freewheel"
+  },
+  {
+   "role": "bike_freewheel",
+   "re": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_chain",
+   "re": "^lant(?:isor|erna)\\w*|\\b(?:razor|cart|kart\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_brake_pad",
+   "re": "\\b(?:pedal\\w*|spd|cleat\\w*|keo|distantier\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_bottom_bracket",
+   "re": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:contrapiulit\\w*|coronit\\w*|cric)\\b|^(?:surub|rulment)\\w*",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_crankset",
+   "re": "^(?:foaie|foi|placa|plac\\w*|brat\\w*|brate|coroan\\w*|protecti\\w*)\\b|\\b(?:chainring|sprocket)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_seatpost",
+   "re": "\\b(?:cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|colier\\w*|adaptor\\w*)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_stem",
+   "re": "\\b(?:filet\\w*|pan[aă]|quill|threaded|inaltime)\\b|\\bcu\\s+tij\\w*",
+   "to": "uncertain"
   }
  ],
  "suspect": [
@@ -102,6 +187,11 @@
    "role": "bike_bottom_bracket",
    "re": "\\b(?:bsa|ita|t47)\\b.*\\b(?:pf\\s?30|bb\\s?30|bb\\s?9[02]|bb\\s?86)\\b",
    "what": "a page with a thread and a press-fit name: an adapter? the shell stays unknown"
+  },
+  {
+   "role": "bike_crankset",
+   "re": "^angrenaj\\w*\\s+(?:\\w+\\s+){0,3}\\d{2}\\s?t\\b(?!.*\\b1[5-8]\\d(?:[.,]5)?\\s?mm)",
+   "what": "one tooth count and no arm length: a chainring sold as «angrenaj»? the spindle of a ring is not the crank axle"
   }
  ]
 }

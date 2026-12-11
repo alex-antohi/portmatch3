@@ -33,5 +33,30 @@
   "rule": "tube_bsd",
   "text": "a tube for another BSD: warn (now) or block beyond some distance?",
   "why": "Park Tool says a 630 tube fits a 622 tyre; no source gives the largest difference: no tolerance, a warning only"
+ },
+ {
+  "rule": "cassette_speeds",
+  "text": "a cassette with one cog fewer or more than the drivetrain (10 on 11, 8 on 9): block or keep «nu știm»?",
+  "why": "unknown now: Park Tool says the shifter moves a fixed cable step per click; no page read says the pairs never work"
+ },
+ {
+  "rule": "tube_valve (attr)",
+  "text": "read a bare «SV» as Presta?",
+  "why": "not read now: Schwalbe uses SV = Sclaverand (Presta), but a built shop titles a tube «SV48 ... Valva Auto»; SV is read only next to «Schwalbe»"
+ },
+ {
+  "rule": "tyre_bsd (attr)",
+  "text": "add BSDs 501, 541, 609, 642 (Sheldon Brown table) to the enum?",
+  "why": "not read now: one reference site only; no maker or standard list read"
+ },
+ {
+  "rule": "stem_steerer",
+  "text": "add 1\" (25.4 mm) threadless stems and a quill-stem role (22.2 mm)?",
+  "why": "out of scope now: Park Tool lists 1\" steerers and Sheldon Brown gives the 22.2 mm quill; no buyer profile asks for them yet"
+ },
+ {
+  "rule": "bb_shell",
+  "text": "is «Press Fit 86,5» on a Shimano bottom bracket always BB86 (PF41)?",
+  "why": "not read now: BB386EVO is also 86,5 mm wide (PF46)"
  }
 ]

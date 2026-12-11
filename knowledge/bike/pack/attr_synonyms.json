@@ -55,7 +55,9 @@
    ],
    "571": [
     "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?571(?![\\d.,])",
-    "^\\s*571\\s*(?:mm)?\\s*$"
+    "^\\s*571\\s*(?:mm)?\\s*$",
+    "\\b650\\s?[x×]\\s?\\d{2}(?:[.,]\\d+)?(?:\\s?[/-]\\s?\\d{2}(?:[.,]\\d+)?)?\\s?c\\b",
+    "\\b650\\s?c\\b"
    ],
    "584": [
     "(?<![\\d.,/])\\d{2,3}(?:\\s?/\\s?\\d{2,3})?\\s?-\\s?584(?![\\d.,])",
@@ -84,12 +86,15 @@
     "^\\s*635\\s*(?:mm)?\\s*$"
    ]
   },
-  "note": "only the ISO/ETRTO notation (47-622, 28/47-622), a bare BSD in the ETRTO field, or a French size «700 x NN C» (= 622). An inch size (26\", 28\", 29\", 27,5\") is never read (several BSDs)"
+  "note": "only the ISO/ETRTO notation (47-622, 28/47-622), a bare BSD in the ETRTO field, or a French size «700 x NN C» (= 622). An inch size (26\", 28\", 29\", 27,5\") is never read (several BSDs); «650 x NN C» / «650C» = 571 (round 2: Park Tool and Sheldon Brown tables)"
  },
  "tyre_width_mm": {
   "type": "number",
   "keys": [
+   "balon [mm]",
+   "balon mm",
    "latime anvelopa",
+   "latime anvelopa [mm]",
    "latime etrto"
   ],
   "roles": [
@@ -99,8 +104,13 @@
   "no_bare_number": true,
   "re": [
    "(?<![\\d.,/])(\\d{2,3})\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?![\\d.,])",
-   "\\b700\\s?[x×]\\s?(\\d{2})\\s?c\\b"
-  ]
+   "\\b700\\s?[x×]\\s?(\\d{2})\\s?c\\b",
+   "\\b650\\s?[x×]\\s?(\\d{2})\\s?c\\b"
+  ],
+  "spec_re": [
+   "^\\s*(\\d{2,3})\\s*(?:mm)?\\s*$"
+  ],
+  "note": "a bare number only under its own mm key («Balon [mm]: 28»); «Balon: 1.75» is inches and is not read"
  },
  "tube_width_mm": {
   "type": "range",
@@ -118,7 +128,8 @@
    "q": "$q"
   },
   "re": [
-   "(?<![\\d.,/])(\\d{2})\\s?/\\s?(\\d{2,3})\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?![\\d.,])"
+   "(?<![\\d.,/])(\\d{2})\\s?/\\s?(\\d{2,3})\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?![\\d.,])",
+   "\\b(?:700|650)\\s?[x×]\\s?(\\d{2})\\s?[/-]\\s?(\\d{2})\\s?c\\b"
   ]
  },
  "valve": {
@@ -134,24 +145,30 @@
   "enum": {
    "presta": [
     "\\bpresta\\b",
-    "\\b(?:fv|sv)(?:\\s?\\d{2})?\\b",
+    "\\bl?fv(?:sep)?\\s?\\d{0,2}\\b",
     "\\bvalv\\w*\\s+(?:franceza|sclaverand)\\b",
     "\\bsclaverand\\b",
-    "\\bf\\s?/\\s?v\\b"
+    "\\bf\\s?/\\s?v\\b",
+    "\\bs(?:42|60|80)\\b",
+    "\\bschwalbe\\b.{0,60}\\bsv\\s?\\d{1,2}[a-z]{0,3}\\b|\\bsv\\s?\\d{1,2}[a-z]{0,3}\\b.{0,60}\\bschwalbe\\b"
    ],
    "schrader": [
     "\\bschrader\\b",
-    "\\bav(?:\\s?\\d{2})?\\b",
+    "\\bav(?:\\s?\\d{1,2}[a-z]{0,3})?\\b",
     "\\bvalv\\w*\\s+(?:auto|de\\s+masina|americana)\\b",
-    "\\ba\\s?/\\s?v\\b"
+    "\\bventil\\w*\\s+auto\\b",
+    "\\ba\\s?/\\s?v\\b",
+    "\\ba(?:34|40)\\b"
    ],
    "dunlop": [
     "\\bdunlop\\b",
     "\\bdv(?:\\s?\\d{2})?\\b",
     "\\bwoods\\b",
-    "\\bd\\s?/\\s?v\\b"
+    "\\bd\\s?/\\s?v\\b",
+    "\\bd(?:26|40)\\b"
    ]
-  }
+  },
+  "note": "Continental codes from the maker's tube catalogue: A34/A40 = Auto (Schrader), D26/D40 = Dunlop, S42/S60/S80 = Sclaverand (Presta); Schwalbe: AV = Schrader, SV = Presta (tube item numbers AV13F, SV16); a bare «SV» is NOT read: another maker writes SV for a Schrader valve"
  },
  "speeds": {
   "type": "enum",
@@ -168,23 +185,23 @@
   ],
   "enum": {
    "c678": [
-    "(?<![\\d.,/])(?:6\\s?[/-]\\s?7\\s?[/-]\\s?8|7\\s?[/-]\\s?8|[678])\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "(?<![\\d.,/])(?:6\\s?[/-]\\s?7\\s?[/-]\\s?8|7\\s?[/-]\\s?8|[678])\\s?(?:v\\b|vit\\w*|speed\\w*|spd\\b|s\\b|-speed\\w*)",
     "^\\s*[678]\\s*$"
    ],
    "9": [
-    "(?<![\\d.,/])9\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "(?<![\\d.,/])9\\s?(?:v\\b|vit\\w*|speed\\w*|spd\\b|s\\b|-speed\\w*)",
     "^\\s*9\\s*$"
    ],
    "10": [
-    "(?<![\\d.,/])10\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "(?<![\\d.,/])10\\s?(?:v\\b|vit\\w*|speed\\w*|spd\\b|s\\b|-speed\\w*)",
     "^\\s*10\\s*$"
    ],
    "11": [
-    "(?<![\\d.,/])11\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "(?<![\\d.,/])11\\s?(?:v\\b|vit\\w*|speed\\w*|spd\\b|s\\b|-speed\\w*)",
     "^\\s*11\\s*$"
    ],
    "12": [
-    "(?<![\\d.,/])12\\s?(?:v\\b|vit\\w*|speed\\w*|s\\b|-speed\\w*)",
+    "(?<![\\d.,/])12\\s?(?:v\\b|vit\\w*|speed\\w*|spd\\b|s\\b|-speed\\w*)",
     "^\\s*12\\s*$"
    ],
    "flattop": [
@@ -238,7 +255,7 @@
   ],
   "enum": {
    "centerlock": [
-    "\\bcent(?:er|re)\\s?-?\\s?lock\\b"
+    "\\bcent(?:er|re)\\s?-?\\s?lo(?:c|o)k\\b"
    ],
    "six_bolt": [
     "\\b6\\s?-?\\s?(?:bolt\\w*|surub\\w*|gauri|holes?)\\b",
@@ -296,7 +313,8 @@
    "pf41": [
     "\\bbb\\s?(?:86|89[.,]5|92)\\b",
     "\\bpf\\s?(?:41|86|89[.,]5|92)\\b",
-    "\\bpress\\s?-?\\s?fit\\s?(?:86|89[.,]5|92)\\b"
+    "\\bpress\\s?-?\\s?fit\\s?(?:89[.,]5|92)\\b",
+    "\\bshimano\\s+press\\s?-?\\s?fit\\b"
    ],
    "pf46": [
     "\\bpf\\s?(?:30|46)\\b",
@@ -308,15 +326,16 @@
     "\\bbb\\s?30a?\\b"
    ]
   },
-  "note": "two shell standards on one page (an adapter PF30 to BSA) = conflict = unknown"
+  "note": "two shell standards on one page (an adapter PF30 to BSA) = conflict = unknown; «Press Fit 86,5» alone is not read (BB86 is PF41, BB386EVO is PF46 at the same width)"
  },
  "bb_width": {
   "type": "enum",
   "multi": true,
   "keys": [
-   "latime carcasa",
    "latime",
-   "latime butuc pedalier"
+   "latime butuc pedalier",
+   "latime cadru",
+   "latime carcasa"
   ],
   "roles": [
    "bike_bottom_bracket"
@@ -324,11 +343,13 @@
   "enum": {
    "68": [
     "(?<![\\d.,x×])68(?![\\d.,])\\s?(?:mm\\b|/)",
-    "/\\s?68(?![\\d.,])"
+    "/\\s?68(?![\\d.,])",
+    "(?<![\\d.,x×])68\\s?(?:mm)?\\s?[x×-]\\s?1[0-4]\\d(?:[.,]5)?(?![\\d])"
    ],
    "73": [
     "(?<![\\d.,x×])73(?![\\d.,])\\s?(?:mm\\b|/)",
-    "/\\s?73(?![\\d.,])"
+    "/\\s?73(?![\\d.,])",
+    "(?<![\\d.,x×])73\\s?(?:mm)?\\s?[x×-]\\s?1[0-4]\\d(?:[.,]5)?(?![\\d])"
    ],
    "83": [
     "(?<![\\d.,x×])83(?![\\d.,])\\s?(?:mm\\b|/)",
@@ -348,15 +369,17 @@
     "\\b(?:bb|pf)\\s?92\\b"
    ]
   },
-  "note": "«68/73» is a list (both shell widths); 100 mm and up are not read (spindle lengths like 107 or 113 mm look the same)"
+  "note": "«68/73» is a list (both shell widths); «68x113», «68-113», «68/113» = shell 68, axle 113; 100 mm and up are not read alone (spindle lengths)"
  },
  "spindle": {
   "type": "enum",
   "keys": [
-   "diametru ax",
    "ax",
+   "diametru ax",
+   "prindere",
+   "standard ax",
    "tip ax",
-   "standard ax"
+   "tip ax pedalier"
   ],
   "roles": [
    "bike_bottom_bracket",
@@ -371,7 +394,8 @@
     "\\bgxp\\b"
    ],
    "24": [
-    "\\bhollow\\s?tech\\s?(?:ii|2)\\b",
+    "\\bhol+ow\\s?tech\\s?(?:ii|2)\\b",
+    "\\bhol+ow\\s?tech\\b\\W{0,3}24\\s?mm\\b",
     "\\b(?:ax|axul|spindle)\\w*\\s+(?:de\\s+)?24\\s?mm\\b",
     "(?<![\\d.,])24\\s?mm\\s+(?:ax|spindle)\\b"
    ],
@@ -382,7 +406,8 @@
    "square": [
     "\\bpatrat\\b",
     "\\bsquare\\s?taper\\b",
-    "\\bjis\\b"
+    "\\bjis\\b",
+    "\\bsq\\s+\\d{3}\\b"
    ],
    "octalink": [
     "\\boctalink\\b"
@@ -390,7 +415,8 @@
    "isis": [
     "\\bisis\\b"
    ]
-  }
+  },
+  "note": "«Hollowtech» without «II» is not 24 mm (the first Hollowtech cranks used other axles); «SQ 110,5» = a square taper axle and its length"
  },
  "seatpost_mm": {
   "type": "number",
@@ -427,9 +453,11 @@
   "no_bare_number": true,
   "re": [
    "(?<![\\d.,x×])(22[.,]2|25[.,]4|26[.,]0|31[.,]8|35[.,]0)(?![\\d.,])",
-   "^\\s*(22[.,]2|25[.,]4|26|31[.,]8|35)\\s*(?:mm)?\\s*$"
+   "^\\s*(22[.,]2|25[.,]4|26|31[.,]8|35)\\s*(?:mm)?\\s*$",
+   "(?<![\\d.,x×])(35)\\s?(?:mm)?\\s?[x×]\\s?[5-8]\\d{2}\\b",
+   "\\b(?:clamp|prindere)\\w*\\s*:?\\s*(35)\\s?(?:mm)?\\b"
   ],
-  "note": "26 and 35 are read only as 26.0 and 35.0 or in a clamp field (35 mm is also a stem length)"
+  "note": "26 and 35 are read only as 26.0 and 35.0, in a clamp field, or as «35x800» (clamp x width); 35 mm alone is also a stem length or a rise"
  },
  "steerer_mm": {
   "type": "enum",
@@ -445,7 +473,8 @@
   "enum": {
    "28.6": [
     "\\b1\\s?1\\s?/\\s?8\\s?(?:\"|”|\\'\\'|inch|inci|toli)?",
-    "(?<![\\d.,])28[.,]6\\s?mm\\b"
+    "(?<![\\d.,])28[.,]6\\s?mm\\b",
+    "\\b1\\s?[-.,]\\s?1\\s?/\\s?8\\b"
    ],
    "31.8": [
     "\\b1\\s?1\\s?/\\s?4\\s?(?:\"|”|\\'\\'|inch|inci|toli)"

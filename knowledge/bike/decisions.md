@@ -25,6 +25,7 @@ The v1 pack named a shop in its `built_from`, `seen_on`, `readable_sites` and ru
 | P12 | A seatpost larger than the seat tube does not go in (block); a smaller one only with a shim (warning) | Park Tool, Sheldon Brown | `seatpost_diameter`, `seatpost_small` | physical (block), practice (warn) | park_post_large, sheldon_post_ream, park_post_small, park_post_shim |
 | P13 | The bar diameter at the clamp and the stem clamp are the same: a thicker bar does not enter the stem (block); a thinner bar only with a shim (warning). The same for a stem bought for the bar the buyer has | Park Tool flat bars, Sheldon Brown handlebar crib sheet | `handlebar_clamp`, `handlebar_small`, `stem_bar_clamp`, `stem_bar_small` | physical (block), practice (warn) | park_bar_same, sheldon_bar_ita, park_bar_shim |
 | P14 | The stem inside diameter is the fork steerer diameter (1 1/8" = 28,6 mm, 1 1/4", 1,5"): a thicker steerer does not enter (block); a thinner one only with a shim (warning) | Park Tool threadless stem, Sheldon Brown headset crib sheet | `stem_steerer`, `stem_steerer_big` | physical (block), practice (warn) | park_steerer, sheldon_stem_id |
+| P16 | A cassette goes with a shifter and rear derailleur made for its number of cogs: another speed count (the same freehub body or not) is «nu știm», never a fit. The rule never blocks (no source read says which counts work together) | Park Tool «How a rear derailleur works», «Chain Compatibility» | `cassette_speeds` | practice (unknown only) | park_index_shifter, park_cog_sets |
 | P15 | A stem has two fits: a missing bar clamp or steerer on the page is unknown on its own main slot, so the other value never makes the stem fit | 0 false allows | `stem_values` | physical (never blocks: unknown only) | park_bar_same, park_steerer |
 
 Block rules and their two independent domains: `tyre_bsd` (schwalbe.com, parktool.com, sheldonbrown.com), `tube_valve` (parktool.com,
@@ -63,7 +64,7 @@ New in v3 (no v1 rule): `tube_width`, `rotor_size`, `bb_shell`, `bb_width`, `bb_
 `handlebar_clamp`, `handlebar_small`, `stem_values`, `stem_bar_clamp`, `stem_bar_small`, `stem_steerer`, `stem_steerer_big`.
 
 ## Left out (no v3 kind or no source)
-- Tyre width vs rim inner width (ETRTO table), cassette speeds vs the shifter, headset standards (SHIS), pad and caliper model lists,
+- Tyre width vs rim inner width (ETRTO table), headset standards (SHIS), pad and caliper model lists,
   helmet size, kit suggestions: see known_gaps.json. Do not change the engine for them without Alex.
 - The v1 tolerance 0 on ETRTO and speeds was `assumed`: not kept (the BSD equality is the standard; speeds are classes).
 
@@ -76,3 +77,27 @@ New in v3 (no v1 rule): `tube_width`, `rotor_size`, `bb_shell`, `bb_width`, `bb_
 | N4 | a Dunlop tube in a car-valve hole | unknown | (a) keep, (b) fits with a maker quote |
 | N5 | HG 11-speed cassette on an HG body | unknown | (a) keep, (b) fits for MTB 11-speed with a maker quote |
 | N6 | a 6-bolt rotor on a Center Lock hub, a smaller post, bar or steerer with a shim | warn | (a) keep, (b) unknown |
+
+## Round 2 (2026-12-11, 12 built shops, task agent; waiting for Alex)
+Found by reading the roles and every fit verdict of the 12 built shops over the reference buyers (`hosts.json`).
+
+| id | finding | change | rule / file | source |
+|---|---|---|---|---|
+| R2-1 | a 10-speed (or 8-speed) HG cassette **fit** an 11-speed (or 9-speed) HG buyer: only the freehub was checked (false fit, 8 verdicts) | new rule `cassette_speeds`: another speed count = «nu știm» | engine/rules.json | park_index_shifter, park_cog_sets |
+| R2-2 | quill (threaded, wedge «pană») stems were stems with a 1 1/8" steerer: a false fit for a threadless buyer was possible | a quill word sends the stem to the review queue | role_rules.json (stem veto) | sheldon_quill_222 |
+| R2-3 | tubulars («baieu», «anvelopă tubulară») were clincher tyres | new role `bike_tubular` with no rule: always unknown | roles, types, scope, role_rules | - |
+| R2-4 | moto, scooter, ATV, wheelchair, pram and solid tyres and tubes («120/90-17», «3.00-10», TR4) were bicycle tyres / tubes | out of scope (review queue) | role_rules.json | - |
+| R2-5 | tools (cheie monobloc, extractor), pedals and cleats, dropper cartridges, «Seatpost Carrier» racks, chainrings and crank arms, rim tape, valve caps, «lanternă», «lănțișor» had part roles | out of scope (review queue); chainrings and arms have no port to read | role_rules.json | - |
+| R2-6 | missed titles: «Pinion casetat», «Pinion de 9V pe casetă», «Bloc de pinioane pe casetă», «Pinion ... 10spd 12-28», «Pinion pe filet 7V», brand-first «BBB Tija sa», «Zoom Ghidon» | read | role_rules.json | - |
+| R2-7 | Continental valve codes S42/S60/S80 = Presta, A34/A40 = Schrader, D26/D40 = Dunlop; Schwalbe AV/SV item codes | read (Schwalbe SV only next to «Schwalbe»: another maker writes «SV48 ... Valva Auto») | attr_synonyms valve | conti_valve_header, conti_valve_codes, schwalbe_av_code, schwalbe_sv_code |
+| R2-8 | «650x18/25C», «650x23C», «650C» | read as BSD 571 | attr_synonyms bsd | park_650c, sheldon_650c |
+| R2-9 | «SQ 110,5», «Hollowtech» without «II», «Octalink», «68x113», «Shimano Press-Fit», «Press Fit 92», bar «35x800» | SQ = square; Hollowtech alone not read; Octalink read; 68x113 = width 68; PF41 names read; 35 mm bar read | attr_synonyms | park_pf41_names, park_pf46_widths |
+| R2-10 | «Press Fit 86,5» alone | not read (BB86 is PF41, BB386EVO is PF46) | attr_synonyms bb_shell | park_pf46_widths |
+| R2-11 | a clean «Balon [mm]» spec value | read as tyre width | attr_synonyms tyre_width_mm | - |
+| R2-12 | AI judgment calls: centerlook, holowtech II, 1.1/8, AV13F | now read by patterns | attr_synonyms | as R2-7, R2-9 |
+| R2-13 | AI judgment calls: «MegaExo 24» = spindle 24, «203 x47 mm» = BSD 203 | dropped from the shop AI reads (no maker page read; 203 is not an ETRTO size of that tyre) | data only | - |
+| R2-14 | BSDs 501, 541, 609, 642, 152, 456, 585 in titles | not read: unknown (Sheldon Brown lists some, no maker or standard list read) | known_gaps.json | sheldon_650c |
+| R2-15 | 1" steerer, BMX Mid bottom bracket, 5-speed chains | not read (Park Tool lists them, but no width or enum value is sourced) | known_gaps.json | park_steerer, park_bmx_mid, park_chain_678 |
+
+Funnel after round 2 (12 shops, 5 590 products): products in scope 1 024 (was 1 083, the wrong roles left), checkable 875, no value
+16,2 % (was 21,3 %). Market gap: 25,6 % of 993 pairs missing (was 32,3 % of 1 096).

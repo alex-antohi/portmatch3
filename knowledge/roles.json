@@ -1314,6 +1314,11 @@
    "id": "bike_stem",
    "label_ro": "Pipe de ghidon",
    "family": "bike"
+  },
+  {
+   "id": "bike_tubular",
+   "label_ro": "Baieuri (anvelope tubulare) de bicicletă",
+   "family": "bike"
   }
  ]
 }

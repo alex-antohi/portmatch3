@@ -52,7 +52,9 @@
    "schwalbe_700c",
    "park_700c",
    "schwalbe_28",
-   "park_26_several"
+   "park_26_several",
+   "park_650c",
+   "sheldon_650c"
   ],
   "evidence_url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
   "evidence_quote": "the inner diameter of the tire must match the diameter of the rim shoulder."
@@ -101,7 +103,8 @@
    "park_700c",
    "schwalbe_28",
    "park_26_several",
-   "schwalbe_tube_range"
+   "schwalbe_tube_range",
+   "park_650c"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
   "evidence_quote": "The tube should match the tire size diameter closely."
@@ -250,7 +253,11 @@
    "park_valve_hole",
    "park_presta_6",
    "schwalbe_sv_narrow",
-   "schwalbe_sv_tear"
+   "schwalbe_sv_tear",
+   "conti_valve_codes",
+   "conti_valve_header",
+   "schwalbe_av_code",
+   "schwalbe_sv_code"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
   "evidence_quote": "The wheel rim valve hole should match the valve of the tube."
@@ -664,7 +671,8 @@
    "park_chain_cogs",
    "sheldon_k10_thin",
    "park_chain_narrower",
-   "park_flattop"
+   "park_flattop",
+   "park_chain_678"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
   "evidence_quote": "When selecting a chain, the first consideration is the number of rear sprockets."
@@ -921,6 +929,537 @@
   "evidence_quote": "only compatible with Shimano produced SLX, XT, and XTR/Micro Spline specific cassettes"
  },
  {
+  "id": "cassette_speeds",
+  "slot": "cassette_speeds",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_cassette"
+  ],
+  "cases": [
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "c678"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "9"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "10"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "11"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "12"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "flattop"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "t_type"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "c678"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "9"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "10"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "11"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "12"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.speeds",
+         "eq": "t_type"
+        },
+        {
+         "p": "h.speeds",
+         "eq": "flattop"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: caseta este de {sp.speeds|lab:speeds}, iar transmisia ta de {h.speeds|lab:speeds}; manetele și schimbătorul spate sunt făcute pentru un anumit număr de pinioane; verifică."
+   }
+  ],
+  "note": "round 2 (2026-12-11): a cassette of another speed count than the buyer drivetrain never fits through the freehub rule alone; no source read says which counts work together, so this rule only writes «nu știm» (it never blocks, it never makes a fit); the same count or a missing count writes no part",
+  "evidence_id": "park_index_shifter",
+  "evidence_ids": [
+   "park_index_shifter",
+   "park_cog_sets"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/how-a-rear-derailleur-works",
+  "evidence_quote": "an index shifter that moves the cable a small predetermined amount with each click"
+ },
+ {
   "id": "rotor_mount",
   "slot": "rotor_mount",
   "kind": "table",
@@ -1095,7 +1634,10 @@
    "park_bb_threads",
    "sheldon_bb_ita",
    "park_bb_pf41",
-   "park_bb_pf46"
+   "park_bb_pf46",
+   "park_pf41_names",
+   "park_pf46_widths",
+   "park_bmx_mid"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
   "evidence_quote": "various thread standards that are not interchangeable"
@@ -1552,7 +2094,8 @@
   "evidence_id": "park_steerer",
   "evidence_ids": [
    "park_steerer",
-   "sheldon_stem_id"
+   "sheldon_stem_id",
+   "sheldon_quill_222"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
   "evidence_quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”."
