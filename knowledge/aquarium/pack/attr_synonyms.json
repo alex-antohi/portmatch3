@@ -138,8 +138,12 @@
   "to": "W",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,])(\\d{1,4})\\s?(?:w|wati|watt)\\b"
-  ]
+   "(?<![\\d.,])(\\d{1,4})\\s?(?:w|wati|watt)\\b",
+   "(?<![\\d.,])(\\d{1,2}(?:[.,]\\d{1,3})?)\\s?(?=kw\\b)"
+  ],
+  "unit_in": {
+   "kw": 1000.0
+  }
  },
  "light_tank_cm": {
   "type": "range",
@@ -195,8 +199,57 @@
    ],
    "25/34": [
     "(?<![\\d.,/])25(?:[.,]0)?\\s?/\\s?34(?:[.,]0)?(?![\\d.,/])"
+   ],
+   "2/4": [
+    "(?<![\\d.,/])2(?:[.,]0)?\\s?/\\s?4(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*2(?:[.,]0)?\\s?/\\s?4(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "4/5.6": [
+    "(?<![\\d.,/])4(?:[.,]0)?\\s?/\\s?5[.,]6(?![\\d.,/])\\s?mm\\b",
+    "^\\s*4(?:[.,]0)?\\s?/\\s?5[.,]6\\s*(?:mm)?\\s*$"
+   ],
+   "6/9": [
+    "(?<![\\d.,/])6(?:[.,]0)?\\s?/\\s?9(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*6(?:[.,]0)?\\s?/\\s?9(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "8/11": [
+    "(?<![\\d.,/])8(?:[.,]0)?\\s?/\\s?11(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*8(?:[.,]0)?\\s?/\\s?11(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "8/12": [
+    "(?<![\\d.,/])8(?:[.,]0)?\\s?/\\s?12(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*8(?:[.,]0)?\\s?/\\s?12(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "11/13": [
+    "(?<![\\d.,/])11(?:[.,]0)?\\s?/\\s?13(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*11(?:[.,]0)?\\s?/\\s?13(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "13/17": [
+    "(?<![\\d.,/])13(?:[.,]0)?\\s?/\\s?17(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*13(?:[.,]0)?\\s?/\\s?17(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "15/20": [
+    "(?<![\\d.,/])15(?:[.,]0)?\\s?/\\s?20(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*15(?:[.,]0)?\\s?/\\s?20(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "16/20": [
+    "(?<![\\d.,/])16(?:[.,]0)?\\s?/\\s?20(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*16(?:[.,]0)?\\s?/\\s?20(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "16/25": [
+    "(?<![\\d.,/])16(?:[.,]0)?\\s?/\\s?25(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*16(?:[.,]0)?\\s?/\\s?25(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "18/26": [
+    "(?<![\\d.,/])18(?:[.,]0)?\\s?/\\s?26(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*18(?:[.,]0)?\\s?/\\s?26(?:[.,]0)?\\s*(?:mm)?\\s*$"
+   ],
+   "20/26": [
+    "(?<![\\d.,/])20(?:[.,]0)?\\s?/\\s?26(?:[.,]0)?(?![\\d.,/])\\s?mm\\b",
+    "^\\s*20(?:[.,]0)?\\s?/\\s?26(?:[.,]0)?\\s*(?:mm)?\\s*$"
    ]
-  }
+  },
+  "note": "round 2: the pairs 2/4 ... 20/26 seen in shops are read only with «mm» or as a whole spec value; they are outside the hose_size rule enum (unknown, never judged); a single diameter («12 mm») and the pond pairs 25/32, 32/40, 40/47.6, 50/63 are not read (known_gaps)"
  },
  "co2_thread": {
   "type": "enum",
@@ -258,18 +311,20 @@
   },
   "enum": {
    "both": [
-    "\\b(?:apa\\s+)?dulce\\s*(?:si|/|,|sau|&)\\s*(?:apa\\s+)?(?:sarata|marina)\\b",
-    "\\b(?:apa\\s+)?(?:sarata|marina)\\s*(?:si|/|,|sau|&)\\s*(?:apa\\s+)?dulce\\b",
-    "\\bfresh\\s*(?:water)?\\s*(?:and|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b"
+    "\\bdulc[ei](?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}(?:(?:s[aă]rat[aăe]|marin[aăe]?)|de\\s+mare)\\b",
+    "\\b(?:s[aă]rat[aăe]|marin[aăe]?)(?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}dulc[ei]\\b",
+    "\\bfresh\\s*(?:water)?\\s*(?:and|or|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b",
+    "\\b(?:salt|sea|marine)\\s*(?:water)?\\s*(?:and|or|&|/)\\s*fresh\\s*(?:water)?\\b"
    ],
    "marine": [
-    "(?<!dulce si )(?<!dulce/)(?<!dulce sau )(?<!dulce, )(?<!dulce si apa )\\b(?:marin[ae]?|apa\\s+sarata|reef|recif\\w*)\\b(?!\\s*(?:si|/|,|sau)\\s*(?:apa\\s+)?dulce)",
-    "\\b(?:saltwater|sea\\s?water|marine)\\b(?!\\s*(?:and|&|/)\\s*fresh)"
+    "^(?!.*(?:\\bdulc[ei](?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}(?:(?:s[aă]rat[aăe]|marin[aăe]?)|de\\s+mare)\\b|\\b(?:s[aă]rat[aăe]|marin[aăe]?)(?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}dulc[ei]\\b|\\bfresh\\s*(?:water)?\\s*(?:and|or|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b|\\b(?:salt|sea|marine)\\s*(?:water)?\\s*(?:and|or|&|/)\\s*fresh\\s*(?:water)?\\b)).*?\\b(?:marin[aăe]?|ap[aă]\\s+s[aă]rat[aăe]|reef|recif\\w*)\\b",
+    "^(?!.*(?:\\bdulc[ei](?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}(?:(?:s[aă]rat[aăe]|marin[aăe]?)|de\\s+mare)\\b|\\b(?:s[aă]rat[aăe]|marin[aăe]?)(?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}dulc[ei]\\b|\\bfresh\\s*(?:water)?\\s*(?:and|or|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b|\\b(?:salt|sea|marine)\\s*(?:water)?\\s*(?:and|or|&|/)\\s*fresh\\s*(?:water)?\\b)).*?\\b(?:saltwater|sea\\s?water|marine)\\b"
    ],
    "fresh": [
-    "(?<!sarata si )(?<!marina si )(?<!sarata/)(?<!marina/)(?<!sarata sau )(?<!marina sau )\\bapa\\s+dulce\\b(?!\\s*(?:si|/|,|sau|&)\\s*(?:apa\\s+)?(?:sarata|marina))",
-    "(?<!salt and )(?<!marine and )(?<!sea and )\\bfreshwater\\b(?!\\s*(?:and|&|/)\\s*(?:salt|sea|marine))"
+    "^(?!.*(?:\\bdulc[ei](?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}(?:(?:s[aă]rat[aăe]|marin[aăe]?)|de\\s+mare)\\b|\\b(?:s[aă]rat[aăe]|marin[aăe]?)(?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}dulc[ei]\\b|\\bfresh\\s*(?:water)?\\s*(?:and|or|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b|\\b(?:salt|sea|marine)\\s*(?:water)?\\s*(?:and|or|&|/)\\s*fresh\\s*(?:water)?\\b)).*?\\bap[aă]\\s+dulc[ei]\\b",
+    "^(?!.*(?:\\bdulc[ei](?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}(?:(?:s[aă]rat[aăe]|marin[aăe]?)|de\\s+mare)\\b|\\b(?:s[aă]rat[aăe]|marin[aăe]?)(?:\\s*[,/&+]\\s*(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i\\s+|sau\\s+|ori\\s+)?|\\s+(?:(?:dar|c[aâ]t|precum)\\s+)?(?:(?:s|ș|ş)i|sau|ori)\\s+)(?:(?:pentru|[iî]n|cele|acvari\\w*|de|cu|ap[aă]|uz|utilizare)\\s+){0,4}dulc[ei]\\b|\\bfresh\\s*(?:water)?\\s*(?:and|or|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b|\\b(?:salt|sea|marine)\\s*(?:water)?\\s*(?:and|or|&|/)\\s*fresh\\s*(?:water)?\\b)).*?\\bfresh\\s?water\\b"
    ]
-  }
+  },
+  "note": "round 2: «both» = a fresh word and a sea word joined by a connector («și», «sau», «,», «/», «cât și», «dar și», «atât ... cât și»), in either order, with or without diacritics; «marine» and «fresh» never fire on a text that says both"
  }
 }

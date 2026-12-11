@@ -626,6 +626,16 @@
    "family": "print_3d"
   },
   {
+   "id": "pen_3d",
+   "label_ro": "Stilouri 3D (pixuri 3D)",
+   "family": "print_3d"
+  },
+  {
+   "id": "scanner_3d",
+   "label_ro": "Scanere 3D",
+   "family": "print_3d"
+  },
+  {
    "id": "pdu",
    "label_ro": "Prelungitoare de rack (PDU)",
    "family": "rack"
@@ -1039,6 +1049,56 @@
    "id": "tool_charger",
    "label_ro": "Încărcătoare pentru acumulatori de scule",
    "family": "powertools"
+  },
+  {
+   "id": "protein_skimmer",
+   "label_ro": "Skimmere de proteine pentru acvarii marine",
+   "family": "aquarium"
+  },
+  {
+   "id": "uv_sterilizer",
+   "label_ro": "Sterilizatoare UV pentru acvariu și iaz",
+   "family": "aquarium"
+  },
+  {
+   "id": "dosing_pump",
+   "label_ro": "Pompe de dozare pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "auto_top_off",
+   "label_ro": "Completare automată a apei în acvariu (ATO)",
+   "family": "aquarium"
+  },
+  {
+   "id": "auto_feeder",
+   "label_ro": "Hrănitoare automate pentru pești",
+   "family": "aquarium"
+  },
+  {
+   "id": "air_stone",
+   "label_ro": "Pietre și perdele de aer pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "pond_pump",
+   "label_ro": "Pompe pentru iaz și fântâni arteziene",
+   "family": "aquarium"
+  },
+  {
+   "id": "pond_filter",
+   "label_ro": "Filtre pentru iaz",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_stand",
+   "label_ro": "Mobilier și suporturi pentru acvariu",
+   "family": "aquarium"
+  },
+  {
+   "id": "aquarium_decor",
+   "label_ro": "Decorațiuni pentru acvariu",
+   "family": "aquarium"
   }
  ]
 }

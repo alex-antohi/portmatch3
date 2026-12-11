@@ -20,5 +20,15 @@
  "water_test": "Teste de apă pentru acvariu",
  "marine_salt": "Sare marină pentru acvariu",
  "aquarium_cleaning": "Curățarea acvariului (sifon, magnet, raclete)",
- "ro_unit": "Osmoză inversă pentru acvariu"
+ "ro_unit": "Osmoză inversă pentru acvariu",
+ "protein_skimmer": "Skimmere de proteine pentru acvarii marine",
+ "uv_sterilizer": "Sterilizatoare UV pentru acvariu și iaz",
+ "dosing_pump": "Pompe de dozare pentru acvariu",
+ "auto_top_off": "Completare automată a apei în acvariu (ATO)",
+ "auto_feeder": "Hrănitoare automate pentru pești",
+ "air_stone": "Pietre și perdele de aer pentru acvariu",
+ "pond_pump": "Pompe pentru iaz și fântâni arteziene",
+ "pond_filter": "Filtre pentru iaz",
+ "aquarium_stand": "Mobilier și suporturi pentru acvariu",
+ "aquarium_decor": "Decorațiuni pentru acvariu"
 }

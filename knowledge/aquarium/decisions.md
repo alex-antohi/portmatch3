@@ -62,3 +62,15 @@ Graph rules of v1 (outside the engine): 1 filter_ext flow (refuted, as `flow`), 
 | N2 | «unică folosință» without a thread | not read (Dennerle uses M10x1,25) | (a) keep, (b) read as M10x1 |
 | N3 | heater under 0,3 W/l | warn | (a) keep, (b) another bound with a maker source |
 | N4 | a bare «60-80 cm» in a lamp title | read as the tank length range (warn only) | (a) keep, (b) read only with «acvarii» before it |
+
+## Round 2 (2026-12-11, from the AI answers of 13 shops; 0 false allows stays the hard rule)
+| id | what | decision | where |
+|---|---|---|---|
+| R2-1 | `water_type` «both» lost in about 118 answers | the «both» patterns take a fresh word and a sea word joined by «și», «sau», «,», «/», «cât și», «dar și», «atât ... cât și», in either order, plural «marine»/«marin», «de mare», with or without diacritics; «marine» and «fresh» never fire on a text that says both (a guard on the whole text), so a reader's «marine» on «dulce și marin...» is dropped | `attr_synonyms.json` |
+| R2-2 | the page reader's quote check missed diacritics | `verify()` folds diacritics (ș/ş, ț/ţ, ă, â, î) on both sides before the quote match and the enum patterns; a number the pack's own pattern reads from the quote (with its unit) must be the reader's number (generic code, no market words) | `portmatch/ai/claude_read.py` |
+| R2-3 | hose pairs seen in shops (2/4 ... 20/26) | read only with «mm» or as a whole spec value, shown on the product; outside the `hose_size` rule enum and the buyer's list (unknown, never judged); single diameter and pond pairs not read | `attr_synonyms.json`, `known_gaps.json` |
+| R2-4 | «1 kW» heaters | read as 1000 W (`unit_in` kw = 1000, the same unit system as the other packs) | `attr_synonyms.json` |
+| R2-5 | lamp for a tank range «30-45 cm» | the page patterns already read it as a range; `light_tank_length` (practice) fits inside and warns outside. A reader's single number gets no part (unknown): gap | tests, `known_gaps.json` |
+| R2-6 | products that fell into wrong roles | new catalogue roles outside the scope (no fit rule, no ports, «nu știm»): `protein_skimmer`, `uv_sterilizer`, `dosing_pump`, `auto_top_off`, `auto_feeder`, `air_stone`, `pond_pump`, `pond_filter`, `aquarium_stand`, `aquarium_decor` (id with the market prefix: «decor» alone is a craft word). Title cues placed before the rules they used to fall into; vetoes move a filter, pump, light or fertilizer category role when the title says UV lamp, pond, or dosing | `roles.json`, `role_rules.json`, `role_labels.json` |
+| R2-7 | a wave pump kit («WAV Starter Kit») became water care | «starter» needs a water word (acvariu, apă, filtru, iaz); `unless` keeps pet food and «starter kit» out; «wave pump» / «wave maker» are circulation pumps | `role_rules.json` |
+| R2-8 | «până la X l» vs `rated_tank_l` | not changed; recorded for Alex | `open_questions.json` |

@@ -16,8 +16,9 @@ Only for ports that are still MISSING after page reading, learned keys and valid
 (<build dir>/data/products.json).
 Claude never decides a fit and never guesses: it returns, per port, a value AND the exact quote from the page that says it, or nothing.
 Then plain code checks every answer before it counts:
-  1 the quote is in the page text (whitespace and case aside);   2 the value is one of the port's allowed values / a number;
-  3 a number appears in the quote; an enum value is what the pack's own patterns read from the quote, when they read anything;
+  1 the quote is in the page text (whitespace, case and diacritics aside);   2 the value is one of the port's allowed values / a number;
+  3 a number is what the pack's own number patterns read from the quote (with their units), or, when they read nothing, a number written
+    in the quote; an enum value is what the pack's own patterns read from the folded quote, when they read anything;
   4 the answer is for a port that was asked.
 An answer that fails a check is dropped (logged with the reason). One that passes is stored with source «ai_read», the quote, the model and
 its check level: `checked` (the pack's patterns read the same value from the quote) or `quoted` (the quote is real, the patterns are silent)
@@ -30,6 +31,8 @@ from pathlib import Path
 from portmatch.packs import load_pack
 from portmatch.ids import key
 from portmatch.extract.facts import row_desc
+from portmatch.build.common import fold
+from portmatch.build.map_attrs import find_numbers
 from portmatch.ai import backend as AI
 MODEL = AI.model(); PROMPT_VERSION = 1   # the cache key (below) holds ONLY this number: the wording change to market-neutral prompts did not bump it, so stored reads stay valid
 PRICE_IN, PRICE_OUT = AI.price()[0] / 1e6, AI.price()[1] / 1e6   # USD per token (backend.PRICES)
@@ -47,7 +50,8 @@ def jl(p, d=None):
 
 
 def norm(s):
-    return re.sub(r'\s+', ' ', str(s or '')).strip().lower()
+    """lower case, no diacritics (ș/ş, ț/ţ, ă, â, î fold to s, t, a, a, i), one space: a quote typed with or without diacritics is the same quote"""
+    return re.sub(r'\s+', ' ', fold(s)).strip()
 
 
 def page_text(row):
@@ -83,11 +87,14 @@ def verify(answer, fields, text, pack):
         if f['kind'] == 'number':
             try: n = float(str(v).replace(',', '.'))
             except ValueError: drop.append((a, 'not a number: %s' % v)); continue
-            if not any(abs(float(m.replace(',', '.')) - n) < 1e-9 for m in re.findall(r'\d+(?:[.,]\d+)?', q)): drop.append((a, 'the number is not in the quote')); continue
-            ok[a] = {'value': n, 'quote': q, 'check': 'quoted'}
+            e = syn.get(a) or {}
+            reads = {v for vals, _ in find_numbers(e, q) for v in vals} if e.get('type') == 'number' and not e.get('re_by_role') else set()   # the pack's own pattern, with its units («1 kW» = 1000 W)
+            if reads and not any(abs(r - n) < 1e-9 for r in reads): drop.append((a, 'the pack reads %s from the quote, not %s' % (sorted(reads), n))); continue
+            if not reads and not any(abs(float(m.replace(',', '.')) - n) < 1e-9 for m in re.findall(r'\d+(?:[.,]\d+)?', q)): drop.append((a, 'the number is not in the quote')); continue
+            ok[a] = {'value': n, 'quote': q, 'check': 'checked' if reads else 'quoted'}
         else:
             if v not in f.get('allowed', []): drop.append((a, 'not an allowed value: %s' % v)); continue
-            reads = {k for k, rxs in ((syn.get(a) or {}).get('enum') or {}).items() if any(re.search(r, q.lower(), re.I) for r in rxs)}
+            reads = {k for k, rxs in ((syn.get(a) or {}).get('enum') or {}).items() if any(re.search(r, fold(q), re.I) for r in rxs)}
             if reads and v not in reads: drop.append((a, 'the pack reads %s from the quote, not %s' % (sorted(reads), v))); continue
             ok[a] = {'value': v, 'quote': q, 'check': 'checked' if reads else 'quoted'}
     return ok, drop

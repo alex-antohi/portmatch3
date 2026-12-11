@@ -77,3 +77,21 @@ build counts each term in 2 or more shops.
 | sifon | role aquarium_cleaning | - | aspirator, curățător de pietriș | unknown |
 | magnet de curățat | role aquarium_cleaning | - | racletă, perie | unknown |
 | osmoză inversă | role ro_unit | - | membrană RO, osmoză | unknown |
+
+## Round 2 terms (2026-12-11; «seen in» = shops of the 13 read whose titles or specs the round-2 patterns match)
+| term | port | unit | variants | seen in |
+|---|---|---|---|---|
+| apă dulce și marină | water_type both | - | dulce sau sărată, dulce și de mare, atât ... cât și, dar și, marine sau de apă dulce | 13 (AI answers, about 118 lost before) |
+| kW | heater_w | W | 1 kW = 1000 W, 1,5 kW | 2 |
+| furtun 16/20, 8/12, 20/26 ... | hose_mm (read, not judged) | mm | 4/5,6, 6/9, 8/11, 15/20, 18/26 | 1 each |
+| skimmer de proteine | role protein_skimmer (outside the scope) | - | protein skimmer, spumator | 2 |
+| sterilizator UV | role uv_sterilizer (outside the scope) | - | lampă UV-C, tub lampă UV, clarificator UV | 10 |
+| pompă de dozare | role dosing_pump (outside the scope) | - | dozator lichide, dozator automat fertilizant, dosing pump | 5 |
+| ATO | role auto_top_off (outside the scope) | - | reumplere automată, top off, osmolator | 2 |
+| hrănitor automat | role auto_feeder (outside the scope) | - | autofeeder, dozator mâncare pești, food timer | 8 |
+| piatră de aer | role air_stone (outside the scope) | - | perdea de aer, difuzor aer, air stone | 5 |
+| pompă iaz | role pond_pump (outside the scope) | - | pompă fântână arteziană, pompă cascadă | 5 |
+| filtru iaz | role pond_filter (outside the scope) | - | set filtrare iaz, PondClear, filtru sub presiune iaz | 4 |
+| stand acvariu | role aquarium_stand (outside the scope) | - | dulap acvariu, mobilier acvariu | 2 |
+| decor acvariu | role aquarium_decor (outside the scope) | - | ornament acvariu, fundal acvariu | 9 |
+| pompă de valuri | role circulation_pump | - | wave pump, wave maker (never water care) | 6 |

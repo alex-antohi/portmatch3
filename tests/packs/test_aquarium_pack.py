@@ -393,3 +393,163 @@ def test_engine_verdicts_on_shop_rows(pack, built):
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
         assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks
+
+
+# ---------------------------------------------------------------- round 2 (AI answers of 13 shops): invented rows
+def _sp(rows, role):
+    mapped, _ = map_attrs.map_all(rows, load_pack(MARKET), {r['id']: role for r in rows})
+    return {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in mapped.items()}
+
+
+WATER_ROWS = [   # (title, spec, the water type the page says)
+    ('Condiționer pentru apă dulce și apă sărată', {}, 'both'),
+    ('Bacterii pentru acvarii de apă dulce și marine', {}, 'both'),
+    ('Test NO2 pentru apa dulce si marin', {}, 'both'),
+    ('Bacterii nitrificatoare', {'Utilizare': 'atât pentru apă dulce, cât și pentru apă sărată'}, 'both'),
+    ('Bacterii nitrificatoare', {'Utilizare': 'apa dulce cat si sarata'}, 'both'),
+    ('Bacterii nitrificatoare', {'Tip apa': 'pentru apa dulce dar si marina'}, 'both'),
+    ('Anticlor pentru apă dulce sau marină', {}, 'both'),
+    ('Anticlor pentru acvarii marine sau de apă dulce', {}, 'both'),
+    ('Anticlor pentru acvariu cu apă dulce și de mare', {}, 'both'),
+    ('Anticlor pentru apă sărată și dulce', {}, 'both'),
+    ('Anticlor', {'Utilizare': 'apă dulce, apă sărată'}, 'both'),
+    ('Anticlor pentru apă dulce', {}, 'fresh'),
+    ('Anticlor pentru acvarii marine', {}, 'marine'),
+    ('Sare marină pentru recif 4 kg', {}, 'marine'),
+    ('Anticlor pentru apă sărată', {}, 'marine'),
+]
+
+
+def test_round2_water_type_both(pack):
+    rows = [R(300 + i, t, [], s) for i, (t, s, _) in enumerate(WATER_ROWS)]
+    sp = _sp(rows, 'water_conditioner')
+    got = [(r['title'], (sp[r['id']].get('water_type') or {}).get('k')) for r in rows]
+    assert got == [(t, k) for t, _, k in WATER_ROWS]
+
+
+def test_round2_water_patterns_with_and_without_diacritics(pack):
+    """the patterns read the page text folded (map_attrs) and as written (a reader's quote): «dulce și marin...» is never marine or fresh"""
+    enum = pack['attr_synonyms']['water_type']['enum']
+    for t, s, k in WATER_ROWS:
+        text = (' '.join(s.values()) or t)
+        for x in (text.lower(), map_attrs.fold(text)):
+            hits = {v for v, rxs in enum.items() if any(re.search(rx, x, re.I) for rx in rxs)}
+            assert hits == {k}, (x, hits)
+
+
+def test_round2_hose_pairs(pack):
+    pairs = ['2/4', '4/5.6', '6/9', '8/11', '8/12', '11/13', '13/17', '15/20', '16/20', '16/25', '18/26', '20/26']
+    rows = [R(400 + i, 'Furtun %s mm pentru acvariu' % p.replace('.', ','), [], {}) for i, p in enumerate(pairs)]
+    rows += [R(450, 'Furtun pentru filtru', [], {'Diametru': '16/20'}), R(451, 'Furtun 12 mm', [], {}), R(452, 'Furtun iaz 32/40 mm', [], {}),
+             R(453, 'Furtun 16/22 mm', [], {}), R(454, 'Furtun aer 4/6 mm', [], {})]
+    sp = _sp(rows, 'aquarium_hose')
+    assert [sp[r['id']].get('hose_mm') for r in rows] == pairs + ['16/20', None, None, '16/22', '4/6']
+    assert set(pairs) <= set(pack['attr_synonyms']['hose_mm']['enum'])
+    rule = next(r for r in rules_of(pack) if r['id'] == 'hose_size')
+    assert not set(pairs) & set(rule['enum']) and set(rule['enum']) == set(pack['engine']['labels']['hose_mm'])   # read and shown, never judged
+
+
+def test_round2_heater_kw(pack):
+    rows = [R(500, 'Încălzitor acvariu 1 kW', [], {}), R(501, 'Încălzitor titan 1,5 kW', [], {}), R(502, 'Încălzitor', [], {'Putere': '1 kW'}),
+            R(503, 'Încălzitor acvariu 300 W', [], {})]
+    sp = _sp(rows, 'aquarium_heater')
+    assert [sp[r['id']].get('heater_w') for r in rows] == [1000, 1500, 1000, 300]
+
+
+def test_round2_light_range(pack):
+    rows = [R(600, 'Lampă LED pentru acvarii 30-45 cm', [], {}), R(601, 'Lampă LED', [], {'Lungime acvariu': '30 - 45 cm'})]
+    sp = _sp(rows, 'aquarium_light')
+    for r in rows:
+        assert (sp[r['id']]['light_tank_cm']['lo'], sp[r['id']]['light_tank_cm']['hi']) == (30, 45), r
+
+
+ROLE_ROWS = [   # (title, categories, role); the new roles are outside the scope (no fit rule): no ports, «nu știm»
+    ('Deltec 600i Protein Skimmer', [], 'protein_skimmer'),
+    ('Skimmer de proteine pentru acvarii marine 300 l', [], 'protein_skimmer'),
+    ('Sterilizator UV-C pentru acvariu 3W', [], 'uv_sterilizer'),
+    ('Lampa UVC 11W pentru acvariu sau iaz', ['Filtre externe'], 'uv_sterilizer'),
+    ('Tub sticla lampa UV HW-402B', [], 'uv_sterilizer'),
+    ('Filtru extern cu UV 9W', [], 'canister_filter'),
+    ('Pompa de dozare 4 canale pentru acvariu', [], 'dosing_pump'),
+    ('Dozator lichide 2 capete', [], 'dosing_pump'),
+    ('Dozator automat fertilizant DP-4', ['Ingrasaminte'], 'dosing_pump'),
+    ('Set dozare CO2 cu electrovalva', [], 'co2_accessory'),
+    ('Smart ATO Duo - sistem de reumplere automată', [], 'auto_top_off'),
+    ('Nano ATO', [], 'auto_top_off'),
+    ('Hrănitor automat pentru pești de acvariu', [], 'auto_feeder'),
+    ('Dozator mancare pesti 380 ml', [], 'auto_feeder'),
+    ('Hrănitor automat câini și pisici', [], 'uncertain'),
+    ('Piatră de aer cilindrică 5 cm', [], 'air_stone'),
+    ('Perdea de aer acvariu 60 cm', [], 'air_stone'),
+    ('Difuzor aer acvariu cu bule fine', [], 'air_stone'),
+    ('Difuzor CO2 din sticlă', [], 'co2_diffuser'),
+    ('Pompă de aer pentru acvariu cu piatră de aer', [], 'air_pump'),
+    ('Pompă aer iaz 60 l/min', [], 'air_pump'),
+    ('Pompă iaz 5000 l/h', [], 'pond_pump'),
+    ('Pompa pentru fantani arteziene 1000 l/h', [], 'pond_pump'),
+    ('Pompa iaz PF3000', ['Pompe de apa'], 'pond_pump'),
+    ('Pompa apa pentru acvariu, iaz sau fantana arteziana', [], 'circulation_pump'),
+    ('Filtru iaz sub presiune 4000 UV', [], 'pond_filter'),
+    ('Filtru iaz sub presiune 6000', ['Filtre externe'], 'pond_filter'),
+    ('Set filtrare PondClear 6000', [], 'pond_filter'),
+    ('Burete filtru iaz 50x50 cm', [], 'filter_media'),
+    ('Stand pentru acvariu 85 alb', [], 'aquarium_stand'),
+    ('Dulap acvariu 100x40 cm', [], 'aquarium_stand'),
+    ('Stand pentru lampa acvariu', [], 'aquarium_light'),
+    ('Castel decor acvariu', [], 'aquarium_decor'),
+    ('Decor Volcano cu lumină roșie', [], 'aquarium_decor'),
+    ('Pietriș decorativ acvariu 2 kg', [], 'aquarium_substrate'),
+    # a wave pump is a circulation pump, never water care («Starter Kit» of a wave pump)
+    ('Pompă de valuri 6000 l/h cu magnet', [], 'circulation_pump'),
+    ('Wave Pump OP-2', [], 'circulation_pump'),
+    ('WAV Starter Kit', [], 'uncertain'),
+    ('Bacterii starter pentru acvariu', [], 'water_conditioner'),
+    ('Hrană Starter pentru câini 2 kg', [], 'uncertain'),
+]
+NEW_ROLES = ['protein_skimmer', 'uv_sterilizer', 'dosing_pump', 'auto_top_off', 'auto_feeder', 'air_stone', 'pond_pump', 'pond_filter',
+             'aquarium_stand', 'aquarium_decor']
+
+
+def test_round2_roles(pack):
+    rows = [R(700 + i, t, c, {}) for i, (t, c, _) in enumerate(ROLE_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    got = [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, ROLE_ROWS)]
+    assert got == [(t, want) for t, _, want in ROLE_ROWS]
+
+
+def test_round2_new_roles_are_outside_the_scope(pack):
+    from portmatch.packs import judged
+    cat = load_roles()
+    for r in NEW_ROLES:
+        assert r in cat and cat[r]['family'] == MARKET and not judged(pack, r), r
+        assert pack['role_labels'][r] == cat[r]['label_ro'] and re.search(r'[ăâîșț]|acvari|iaz', cat[r]['label_ro']), r
+    syn = pack['attr_synonyms']
+    assert not [a for a, e in syn.items() if set(e.get('roles') or []) & set(NEW_ROLES)]
+
+
+def test_round2_open_question_upto_vs_range(pack):
+    assert [q for q in pack['open_questions'] if 'rated_tank_l' in q['rule'] and 'până la' in q['text']]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_round2_engine_verdicts(pack):
+    from portmatch.engine import bundle, run
+    rows = [R(800, 'Furtun 13/17 mm pentru acvariu', [], {}), R(801, 'Lampă LED pentru acvarii 30-45 cm', [], {}),
+            R(802, 'Încălzitor acvariu 1 kW', [], {}), R(803, 'Condiționer pentru apă dulce și marine', [], {}),
+            R(804, 'Pompă iaz 5000 l/h', [], {})]
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    cases = [('800', HOSTS[FR60], 'unknown'),        # a 13/17 hose is read, never judged against a 12/16 filter
+             ('801', {'tank_len_cm': 40}, 'fits'), ('801', {'tank_len_cm': 120}, 'warn'),
+             ('802', {'tank_l': 400}, 'fits'),        # 1000 W on 400 l
+             ('803', HOSTS[MAR25], 'fits'), ('803', HOSTS[FR60], 'fits'),
+             ('804', HOSTS[FR60], 'unknown')]         # a pond pump: outside the scope
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': h} for rid, h, _ in cases])
+        for (rid, h, lvl), r in zip(cases, res):
+            assert r['lvl'] == lvl, (rid, h, r)

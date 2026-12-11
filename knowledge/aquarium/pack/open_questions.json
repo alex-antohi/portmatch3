@@ -28,5 +28,10 @@
   "rule": "light_tank_length",
   "text": "a bare «60-80 cm» in a lamp title read as the tank length range",
   "why": "v1 read it so («interval în titlu = lungimea acvariului»); some pages give the lamp length instead; the rule only warns"
+ },
+ {
+  "rule": "rated_volume_upto, rated_tank_l (attr)",
+  "text": "«până la X l» on a page that also gives a range «Y-X l»: one maker limit or two values? Read «până la X l» as rated_tank_max_l (block above X with the quote) or fold it into rated_tank_l {lo, hi}?",
+  "why": "round 2 (AI answers of 13 shops): readers put «până la 100 l» into rated_tank_l, which is a range; the pack keeps two ports (rated_tank_l = page range, rated_tank_max_l = «până la» limit). Not changed: Alex decides"
  }
 ]

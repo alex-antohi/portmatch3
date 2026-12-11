@@ -28,5 +28,30 @@
   "kind": "unfillable_port",
   "intent": "aquarium.filter_and_hose",
   "detail": "the buyer's filter model: no host table in v3; the buyer types the hose pair of his filter"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "round 2: hose pairs 2/4, 4/5.6, 6/9, 8/11, 8/12, 11/13, 13/17, 15/20, 16/20, 16/25, 18/26, 20/26 are read and shown, but the hose_size rule judges only the maker pairs (an equal pair or nothing): a 16/20 hose on a 16/22 nozzle fits (the same inside), a 13/17 on 12/16 is not sure. Judging them needs an inside-diameter compare (enum_fit has eq / num / pair with a tolerance, no inside-only mode): unknown now"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "round 2: a single hose diameter («furtun 12 mm») is not read: inside or outside is not said, and 12 mm inside can be 12/16 or 12/17; unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "round 2: pond hose pairs 25/32, 32/40, 40/47.6, 50/63 are not read: no pond role is in the scope (pond_pump and pond_filter are outside it)"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "aquarium.heat_and_light",
+  "detail": "round 2: the AI page reader returns ONE number for a range port (light_tank_cm, rated_tank_l): «pentru acvarii de 40 cm» or the range «30-45 cm» from a reader is kept as read and the engine gets no lo/hi (unknown, no part). The page patterns read «30-45 cm» as a range (warn outside it). A range answer kind for the reader needs export_data (not this pack)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "round 2: new roles outside the scope, no fit rule: protein_skimmer, uv_sterilizer, dosing_pump, auto_top_off, auto_feeder, air_stone, pond_pump, pond_filter, aquarium_stand, aquarium_decor (only a role, so they stop falling into filter, pump, light or water care roles)"
  }
 ]

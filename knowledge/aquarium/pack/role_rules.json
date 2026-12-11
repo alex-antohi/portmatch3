@@ -60,6 +60,40 @@
  ],
  "title": [
   {
+   "re": "\\b(?:stand\\w*|dulap\\w*|mobilier\\w*|cabinet\\w*)\\b(?:\\s+\\w+){0,2}?\\s+(?:pentru\\s+)?acvari\\w*|\\bsuport\\w*\\s+(?:pentru\\s+)?acvari\\w*\\s*$|\\bsuport\\w*\\s+(?:pentru\\s+)?acvari\\w*\\s+\\d",
+   "role": "aquarium_stand",
+   "unless": "\\b(?:lamp\\w*|led\\w*|lumin\\w*|iluminat\\w*|co2|furtun\\w*|termometr\\w*)\\b",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "^decor\\w*\\b|\\b(?:decor\\w*|ornament\\w*|fundal\\w*)\\s+(?:pentru\\s+)?acvari\\w*",
+   "role": "aquarium_decor",
+   "unless": "\\b(?:pietr\\w*|piatr\\w*|nisip\\w*|substrat\\w*|gravel|sand|roca|lamp\\w*|led|pomp\\w*|filtr\\w*|incalz\\w*|hran\\w*|plant\\w*)\\b",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "\\bhranitor\\w*|\\bauto\\s?feeder\\b|\\bfeeder\\b(?!\\s+food)|\\bdozator\\w*\\s+(?:de\\s+)?(?:hrana|mancare)\\b|\\bfood\\s+timer\\b",
+   "role": "auto_feeder",
+   "unless": "\\b(?:caini|catei|pisici|pasari|rozatoare|gaini|porumbei)\\b",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "\\bato\\b|\\btop[\\s-]?off\\b|\\b(?:reumplere|completare)\\s+automat\\w*|\\bosmolator\\w*",
+   "role": "auto_top_off",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "\\b(?:pomp\\w*|pump)\\s+(?:de\\s+)?(?:dozare|dozaj|dosing)\\b|\\bdosing\\s+pump\\b|\\bdozator\\w*\\s+(?:automat\\w*\\s+)?(?:de\\s+)?(?:lichid\\w*|fertilizant\\w*)\\b",
+   "role": "dosing_pump",
+   "unless": "\\bco2\\b",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "\\bprotein\\w*\\s+skimmer\\w*|\\bskimmer\\w*\\s+(?:de\\s+)?protein\\w*|\\bspumator\\w*|\\bfractionator\\w*",
+   "role": "protein_skimmer",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
    "re": "^(?:acvari[ui]\\w*|aquarium|nano\\s+cub\\w*)\\b",
    "role": "aquarium_tank",
    "unless": "\\b(?:capac\\w*|suport\\w*|dulap\\w*|mobilier|fundal\\w*|decor\\w*|plas\\w*|sticker)\\b"
@@ -81,6 +115,12 @@
    "role": "co2_cylinder"
   },
   {
+   "re": "\\bpiatr\\w*\\s+(?:de\\s+)?(?:aer|aerare)\\b|\\bperde\\w*\\s+(?:\\w+\\s+)?(?:de\\s+)?(?:aer|aerare)\\b|\\bair\\s?(?:stone|curtain)\\b|\\bdifuzor\\w*\\s+(?:de\\s+)?aer\\b|\\bbaghet\\w*\\s+(?:\\w+\\s+)?(?:de\\s+)?aer\\b",
+   "role": "air_stone",
+   "unless": "\\b(?:pomp\\w*|aerator\\w*|compresor\\w*)\\b",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
    "re": "\\b(?:difuzor\\w*|diffuser|reactor\\w*|atomizor\\w*)\\b",
    "role": "co2_diffuser"
   },
@@ -91,6 +131,17 @@
   {
    "re": "\\b(?:burete\\w*|cartus\\w*|vata\\s+filtrant\\w*|materiale?\\s+filtrant\\w*|media\\s+filtrant\\w*|rotor\\w*|inele\\s+ceramice|carbune\\s+activ\\w*|zeolit\\w*|bio\\s?bile|bioballs?)\\b",
    "role": "filter_media"
+  },
+  {
+   "re": "^(?!.*\\bacvari).*(?:\\b(?:filtr\\w*|filter)\\b.*\\b(?:iaz\\w*|pond\\w*)\\b|\\b(?:iaz\\w*|pond\\w*)\\b.*\\b(?:filtr\\w*|filter)\\b|\\bpond\\w*clear\\b)",
+   "role": "pond_filter",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "\\bsterilizat\\w*|\\bclarificat\\w*\\s+uv|\\b(?:lamp\\w*|bec\\w*|tub\\w*)\\b.*\\buv-?c?\\b|\\buv-?c?\\s+(?:sterili\\w*|clarifier|lamp\\w*)",
+   "role": "uv_sterilizer",
+   "unless": "\\b(?:filtr\\w*|filter)\\b",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
   },
   {
    "re": "^filtr\\w*\\b|\\bfiltr\\w*\\s+(?:intern\\w*|cu\\s+burete|cascad\\w*|de\\s+colt|submersibil\\w*)|\\binternal\\s+filter\\b",
@@ -113,7 +164,13 @@
    "role": "air_pump"
   },
   {
-   "re": "\\b(?:pomp\\w*|wavemaker|powerhead)\\b",
+   "re": "\\b(?:pomp\\w*|pump)\\b.*\\b(?:iaz\\w*|pond|fantan\\w*|arteziene?|cascad\\w*)\\b|\\b(?:iaz\\w*|pond)\\b.*\\b(?:pomp\\w*|pump)\\b|^fantan\\w*\\s+arteziana\\b",
+   "role": "pond_pump",
+   "unless": "\\bacvari\\w*",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "re": "\\b(?:pomp\\w*|wavemaker|powerhead)\\b|\\bwave\\s?(?:pump|maker)\\b",
    "role": "circulation_pump"
   },
   {
@@ -133,8 +190,10 @@
    "role": "water_test"
   },
   {
-   "re": "\\b(?:conditioner|declorinat\\w*|anticlor|bacteri\\w*|starter|aquasafe|anti[\\s-]?alge|remineraliz\\w*)\\b|\\bconditionat\\w*\\s+(?:de\\s+)?apa\\b|\\bph\\s?(?:plus|minus)\\b|\\b(?:kh|gh)\\s?plus\\b",
-   "role": "water_conditioner"
+   "re": "\\b(?:conditioner|declorinat\\w*|anticlor|bacteri\\w*|aquasafe|anti[\\s-]?alge|remineraliz\\w*)\\b|\\bstarter\\b(?=.*\\b(?:acvari\\w*|apa|filtr\\w*|iaz)\\b)|\\bconditionat\\w*\\s+(?:de\\s+)?apa\\b|\\bph\\s?(?:plus|minus)\\b|\\b(?:kh|gh)\\s?plus\\b",
+   "role": "water_conditioner",
+   "unless": "\\b(?:caini|catei|pisici|balsam|sampon)\\b|\\bstarter\\s+kit\\b|\\bwav\\b",
+   "note": "round 2: «starter» only with a water word; a wave pump «WAV Starter Kit» and pet food are never water care"
   },
   {
    "re": "\\b(?:nisip\\w*|pietris\\w*|substrat\\w*|aquasoil|gravel|sand)\\b|\\bsol\\s+(?:fertil|nutritiv)\\w*",
@@ -169,6 +228,54 @@
    "role": "canister_filter",
    "re": "\\b(?:burete\\w*|cartus\\w*|rotor\\w*|garnitur\\w*|piesa|piese)\\b",
    "to": "filter_media"
+  },
+  {
+   "role": "canister_filter",
+   "re": "^(?:lamp\\w*|bec\\w*|sterilizat\\w*|tub\\w*)\\b.*\\buv-?c?\\b|^sterilizat\\w*",
+   "to": "uv_sterilizer",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "internal_filter",
+   "re": "^(?:lamp\\w*|bec\\w*|sterilizat\\w*|tub\\w*)\\b.*\\buv-?c?\\b|^sterilizat\\w*",
+   "to": "uv_sterilizer",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "\\b(?:uv-?c|sterilizat\\w*)\\b",
+   "to": "uv_sterilizer",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "canister_filter",
+   "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b",
+   "to": "pond_filter",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "internal_filter",
+   "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b.*\\b(?:filtr\\w*|filter)\\b",
+   "to": "pond_filter",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "circulation_pump",
+   "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b",
+   "to": "pond_pump",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "plant_fertilizer",
+   "re": "\\bdozator\\w*\\s+automat\\w*|\\b(?:pomp\\w*|pump)\\s+(?:de\\s+)?(?:dozare|dozaj|dosing)\\b",
+   "to": "dosing_pump",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
+  },
+  {
+   "role": "circulation_pump",
+   "re": "\\b(?:pomp\\w*|pump)\\s+(?:de\\s+)?(?:dozare|dozaj|dosing)\\b|\\bdosing\\s+pump\\b",
+   "to": "dosing_pump",
+   "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
   }
  ],
  "suspect": [
