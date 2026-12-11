@@ -18,5 +18,25 @@
   "kind": "v1_gap",
   "intent": "auto.wipers_and_bulbs",
   "detail": "v1 known gap «bulb.socket_base == car.bulb_base -> [car.bulb_base]»: the buyer slot is now h.bulb_category, typed by the buyer (no car table)"
+ },
+ {
+  "kind": "engine_gap",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "power_w: a spec line «Putere totala: 50W» (a set total) is read as the power per bulb: not_keys work only on «K: V» lines of the description, and the spec key matches «putere». Needs a generic «spec not_keys» in map_attrs (engine code, not this pack). In a title or a description «putere totala 90W», «100W/set», «80W / pereche», «72W total» are not read."
+ },
+ {
+  "kind": "missing_source",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "bulb_category H10W: ECE R37 has H10W/1 (cap BAU9s, Wikipedia; the UNECE and EUR-Lex texts refuse an automated GET), while the HELLA bulb catalogue 2026 lists «H10W» as 12 V 10 W with cap BA9s. A bare «H10W» names two caps: not read (unknown). Add H10W/1 after a live ECE or maker page with «H10W/1» (decisions N5)."
+ },
+ {
+  "kind": "note",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "voltage_v: one page with two variants («12V 3W / 24V 2W») is read as 12 (the «24V» after a slash is not read, to keep «12V / 24V» apart). A 24 V buyer can get a block on such a page; the variant table (spec options) is the fix when a shop has one."
+ },
+ {
+  "kind": "note",
+  "intent": "carbulbs.replace_bulb",
+  "detail": "voltage_v: a range that covers 24 V but not 12 V («18-32V») or one past 60 V («9-80V») is not read (unknown); a range up to 23 V gives 12, from 24 to 60 V gives both."
  }
 ]

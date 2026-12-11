@@ -51,19 +51,28 @@ title car bulbs. No shop was crawled yet: the column «seen in» stays `unknown`
 | WY5W | bulb_category | - | WY5W portocaliu | unknown |
 | P21W | bulb_category | - | P21W, 1156, BA15s | unknown |
 | PY21W | bulb_category | - | PY21W, BAU15s, portocaliu | unknown |
-| P21/5W | bulb_category | - | P21/5W, 1157, BAY15d | unknown |
+| P21/5W | bulb_category | - | P21/5W, P21W/5W (round 2), 1157, BAY15d | unknown |
 | W21W | bulb_category | - | W21W, 7440 | unknown |
-| W21/5W | bulb_category | - | W21/5W, 7443 | unknown |
+| W21/5W | bulb_category | - | W21/5W, W21W/5W (round 2), 7443 | unknown |
 | W16W | bulb_category | - | W16W, T15 | unknown |
+| WY16W | bulb_category | - | WY16W portocaliu, W2.1x9.5d (round 2) | unknown |
+| PW24W | bulb_category | - | PW24W, WP3.3x14.5-3 (round 2) | unknown |
+| PWY24W | bulb_category | - | PWY24W portocaliu, WP3.3x14.5-4 (round 2) | unknown |
+| H10W | none (two caps: ECE H10W/1 BAU9s, maker H10W BA9s; decisions N5) | - | H10W, BA9s, BAU9s | unknown |
 | R5W | bulb_category | - | R5W, BA15s 5W | unknown |
 | C5W | bulb_category | - | C5W, sofit 36 mm | unknown |
 | T4W | bulb_category | - | T4W, BA9s | unknown |
 | 12V | voltage_v | V | 12 V, 12 volți | unknown |
 | 24V | voltage_v | V | 24 V, camion | unknown |
 | 12/24V | voltage_v (both) | V | 12-24V, 9-32V, 10-30V, 12V și 24V | unknown |
+| 12V - 32V | voltage_v (both) | V | 8-48V, 9-36V, 9-60V, 12-28V, 12-38 V, DC 9-36V (a range that holds 12 and 24; round 2) | unknown |
+| 9-16V | voltage_v (12) | V | 9-18V, 9-22 V, 12-18V (a range below 24 V; round 2) | unknown |
+| 12V DC | voltage_v (12) | V | DC 12V, 12VDC, 12 Vdc (round 2) | unknown |
 | 55W | power_w | W | 55 W, putere 55W | unknown |
-| 60/55W | power_w | W | 60/55 W (first figure read) | unknown |
-| CANBUS | canbus | - | CAN-BUS, can bus, fără erori, error free | unknown |
+| 60/55W | power_w | W | 60/55 W, 60W/55W (first figure read) | unknown |
+| 55W/bec | power_w | W | 55W/bec, 10W / 24V (watts, then the voltage; round 2) | unknown |
+| 100W/set | none (a set total, not read) | W | 80W / pereche, 72W total, putere totală 90W (round 2) | unknown |
+| CANBUS | canbus | - | CAN-BUS, can bus, fără erori, error free, fără eroare de bec ars, fără eroare în bord, «fare eroare» (round 2) | unknown |
 | fără CAN-bus | canbus (no) | - | non canbus, non-canbus | unknown |
 | off-road | road_use | - | neomologat, nu este omologat, doar pentru competiții | unknown |
 | soclu | bulb_category (spec key) | - | tip soclu, tip bec, categorie bec | unknown |
@@ -72,6 +81,9 @@ title car bulbs. No shop was crawled yet: the column «seen in» stays `unknown`
 
 ## Traps
 - «xenon» in the title of a halogen bulb («efect xenon», «Xenon Vision», «xenon look») is a tint, not a gas discharge bulb: only a D code makes a xenon bulb.
-- «T10» and «sofit 36 mm» are shapes: they are never read as a category.
+- «T10» and «sofit 36 mm» are shapes: they are never read as a category. Next to a code they do not hide it: «W5W/T10/501» and «C5W/Sofit» read W5W and C5W (round 2).
+- «P21W/5W» and «W21W/5W» are the two-filament P21/5W and W21/5W: a slash followed by «5W» never leaves P21W or W21W.
+- «12V - 32V» is a range (both), not «12V»: a 24 V truck must not get a block.
+- «Sursa lumina» / «Tehnologie: Halogen» on an LED page names the headlamp it replaces: not read (decisions R2-6).
 - «LED» in a title of a halogen bulb page («lumină albă ca LED») is rare; a title veto still moves it to `led_car_bulb`: check it at the first build.
 - «P21W» contains «21W» and «W5W» contains «5W»: the power reader never reads a number glued to a letter.

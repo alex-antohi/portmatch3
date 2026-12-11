@@ -376,3 +376,152 @@ def test_engine_verdicts_on_shop_rows(pack, built):
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
         assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks a bulb
+
+
+# ---------------------------------------------------------------- round 2 (the AI answers of 11 real shops, 2026-12-11): invented rows
+def _read(title, spec=None, desc='', role='led_car_bulb', pack=None):
+    pack = pack or load_pack(MARKET)
+    row = R(900, title, [], spec or {}, desc)
+    sp, _, _, _ = map_attrs.map_row(row, role, pack['attr_synonyms'], pack.get('other_nouns'))
+    return {a: _val(v) for a, v in sp.items() if not a.endswith('_q')}
+
+
+@pytest.mark.parametrize('title,want', [
+    ('Bec LED W5W/T10/501 alb', 'W5W'),           # the code next to a slash; T10 and 501 are no ECE category
+    ('Bec LED T10/W5W alb', 'W5W'),
+    ('Bec PY21W/BAU15S portocaliu', 'PY21W'),
+    ('Bec LED C5W/Sofit 36mm', 'C5W'),
+    ('Bec W21W/5W alb', 'W21/5W'),                # «W21W/5W» is the two-filament W21/5W, never W21W
+    ('Bec P21W/5W stop', 'P21/5W'),               # «P21W/5W» is P21/5W, never P21W
+    ('Bec P21/5W BAY15d', 'P21/5W'),
+    ('Bec WY16W portocaliu', 'WY16W'),
+    ('Bec W16W marsarier', 'W16W'),
+    ('Bec PW24W semnalizare', 'PW24W'),
+    ('Bec PWY24W semnalizare', 'PWY24W'),
+    ('Bec PY24W semnalizare', 'PY24W'),
+])
+def test_round2_category_codes(pack, title, want):
+    assert _read(title, role='car_bulb', pack=pack).get('bulb_category') == want
+
+
+@pytest.mark.parametrize('title', [
+    'Kit LED H4/H7 universal',      # two categories = unknown (N4), never the first one
+    'Bec LED T10 alb',              # a shape (N2)
+    'Bec H10W 10W BA9s',            # H10W: a maker writes BA9s, ECE H10W/1 is BAU9s (decisions N5): unknown
+    'Bec P21W/4W',                  # P21/4W is not in the enum: unknown, never P21W
+])
+def test_round2_category_stays_unknown(pack, title):
+    assert 'bulb_category' not in _read(title, role='car_bulb', pack=pack)
+
+
+@pytest.mark.parametrize('text,want', [
+    ('12V - 32V', 'both'), ('8-48V', 'both'), ('9-36V', 'both'), ('9-60V', 'both'), ('12-28V', 'both'), ('12-38 V', 'both'),
+    ('DC 9-36V', 'both'), ('9V-32V', 'both'), ('12V/24V', 'both'), ('10-30V', 'both'),
+    ('9-16V', '12'), ('9-18V', '12'), ('9-22 V', '12'), ('12-18V', '12'), ('DC 12V', '12'), ('12V DC', '12'), ('12VDC', '12'),
+    ('12 V', '12'), ('24V', '24'), ('24V DC', '24'),
+])
+def test_round2_voltage_forms(pack, text, want):
+    assert _read('Bec LED H7', {'Tensiune': text}, pack=pack).get('voltage_v') == want
+    assert _read('Bec LED H7 %s' % text, pack=pack).get('voltage_v') == want
+
+
+@pytest.mark.parametrize('text', ['9-16', '12-28', '8-48'])
+def test_round2_voltage_bare_spec_range(pack, text):
+    want = '12' if text == '9-16' else 'both'
+    assert _read('Bec LED H7', {'Tensiune': text}, pack=pack).get('voltage_v') == want
+
+
+@pytest.mark.parametrize('title', [
+    'Bec H7 12V/55W',               # «/55W» is the power: still 12 V
+    'Bec H7 12V 55W',
+])
+def test_round2_voltage_not_lost(pack, title):
+    assert _read(title, role='car_bulb', pack=pack).get('voltage_v') == '12'
+
+
+@pytest.mark.parametrize('title', [
+    'Bec LED H7 18-32V',            # covers 24, not 12: not read (unknown), never «24» alone and never «both»
+    'Bec LED H7 9-80V',             # an upper bound past 60 V: not read
+])
+def test_round2_voltage_odd_ranges_unknown(pack, title):
+    assert 'voltage_v' not in _read(title, pack=pack)
+
+
+@pytest.mark.parametrize('title,spec,want', [
+    ('Bec LED H7 55W/bec', {}, 55),
+    ('Bec P21W 10W / 24V', {}, 10),                 # watts, then the voltage: not a ratio
+    ('Bec H4 60/55W', {}, 60),
+    ('Bec H4 60W/55W', {}, 60),
+    ('Bec LED H7', {'Putere': '25W/bec'}, 25),
+])
+def test_round2_power_forms(pack, title, spec, want):
+    assert _read(title, spec, role='car_bulb', pack=pack).get('power_w') == want
+
+
+@pytest.mark.parametrize('title', [
+    'Set becuri LED H7 100W/set',      # a set total is never a power per bulb
+    'Kit LED H7 80W / pereche',
+    'Kit LED H4 72W total',
+    'Kit LED H7 putere totala 90W',
+])
+def test_round2_power_set_total_not_read(pack, title):
+    assert 'power_w' not in _read(title, role='led_car_bulb', pack=pack)
+
+
+@pytest.mark.parametrize('text', [
+    'Bec LED W5W fara eroare de bec ars', 'Bec LED W5W fără erori', 'Bec LED W5W fara eroare in bord', 'Bec LED W5W fare eroare',
+])
+def test_round2_canbus_words(pack, text):
+    assert _read(text, pack=pack).get('canbus') == 'yes'
+
+
+def test_round2_light_source_not_read(pack):
+    """decisions.md R2-5: the shop keys «Sursa lumina» / «Tehnologie» are not read (the role carries it; light_source is the headlamp)"""
+    assert 'light_source' not in pack['attr_synonyms'] and 'light_source' not in pack['port_optional']
+    assert 'light_source' not in _read('Bec LED H7', {'Sursa lumina': 'Halogen', 'Tehnologie': 'LED'}, pack=pack)
+
+
+ROWS2 = [
+    R(201, 'Bec LED H7 CANBUS', ['Becuri LED'], {'Tensiune': '12V - 32V'}),
+    R(202, 'Bec LED H7 CANBUS 9-16V', ['Becuri LED'], {}),
+    R(203, 'Bec LED H7 CANBUS DC 12V', ['Becuri LED'], {}),
+    R(204, 'Bec LED H7 CANBUS 8-48V', ['Becuri LED'], {}),
+    R(205, 'Bec LED H7 CANBUS 18-32V', ['Becuri LED'], {}),
+    R(206, 'Bec P21W/5W 12V', ['Becuri auto'], {}),
+    R(207, 'Bec LED W5W fara eroare de bec ars 12V', ['Becuri LED'], {}),
+]
+EXPECT2 = [
+    ('201', TRUCK, {}, 'warn', 'approval'),           # «12V - 32V» covers 24 V: no voltage block in a truck (only the LED approval warning)
+    ('201', H7, {'canbus': 'yes'}, 'warn', 'approval'),
+    ('202', H7, {'canbus': 'yes'}, 'warn', 'approval'),
+    ('202', TRUCK, {}, 'block', 'voltage'),           # 9-16 V is a 12 V bulb
+    ('203', TRUCK, {}, 'block', 'voltage'),
+    ('204', TRUCK, {}, 'warn', 'approval'),
+    ('205', H7, {'canbus': 'yes'}, 'unknown', 'voltage'),   # 18-32 V not read: unknown voltage, never a block
+    ('205', TRUCK, {}, 'unknown', 'voltage'),
+    ('206', STOP, {}, 'fits', None),
+    ('206', {}, {'bulb_category': 'P21W', 'voltage_v': '12'}, 'block', 'category'),
+    ('207', W5, {}, 'fits', None),                    # CAN-bus words + W5W + 12 V
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_round2_engine_verdicts(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(ROWS2, pack)
+    mapped, _ = map_attrs.map_all(ROWS2, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS2, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS2}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra)} for rid, h, extra, _, _ in EXPECT2])
+        for (rid, h, extra, lvl, slot), r in zip(EXPECT2, res):
+            assert r['lvl'] == lvl, (rid, h, extra, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+            if rid in ('201', '204', '205'):
+                assert not any(x['slot'] == 'voltage' and x['lvl'] == 'block' for x in r['parts']), (rid, h, r)

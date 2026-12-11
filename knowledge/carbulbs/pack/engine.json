@@ -28,6 +28,8 @@
    "PSX24W": "PSX24W",
    "PSX26W": "PSX26W",
    "PY24W": "PY24W",
+   "PW24W": "PW24W",
+   "PWY24W": "PWY24W",
    "P21W": "P21W",
    "PY21W": "PY21W",
    "P21/5W": "P21/5W",
@@ -35,6 +37,7 @@
    "WY21W": "WY21W",
    "W21/5W": "W21/5W",
    "W16W": "W16W",
+   "WY16W": "WY16W",
    "W5W": "W5W",
    "WY5W": "WY5W",
    "W3W": "W3W",
@@ -108,6 +111,8 @@
     "PSX24W",
     "PSX26W",
     "PY24W",
+    "PW24W",
+    "PWY24W",
     "P21W",
     "PY21W",
     "P21/5W",
@@ -115,6 +120,7 @@
     "WY21W",
     "W21/5W",
     "W16W",
+    "WY16W",
     "W5W",
     "WY5W",
     "W3W",
@@ -156,7 +162,9 @@
    "evidence_ids": [
     "hella_category",
     "wiki_cap",
-    "hella_xenon_gen"
+    "hella_xenon_gen",
+    "osram_pw24w",
+    "osram_wy16w"
    ],
    "evidence_url": "https://www.hella.com/techworld/sg/technical/automotive-lighting/basic-principles-of-car-lighting-technology/",
    "evidence_quote": "stands for the international category description of ECE-standardised bulbs"

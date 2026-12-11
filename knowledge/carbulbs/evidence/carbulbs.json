@@ -143,6 +143,26 @@
    ],
    "read": "2026-12-11",
    "note": "osram.co.uk Night Breaker LED page: adapters and holders are made per vehicle model (list of the maker); «Only genuine OSRAM accessories in connection with the NIGHT BREAKER LED lamps are approved for street-legal use.»"
+  },
+  {
+   "id": "osram_pw24w",
+   "url": "https://osram.com/ecat/ORIGINAL%20-%20PSX-Signal%20lamps-Car%20lighting-Automotive/com/en/GPS01_3452406/",
+   "quote": "PWY24W",
+   "rules": [
+    "bulb_category"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM (lamp maker) product table «ORIGINAL - PSX», column «ECE category»: 7447 = PW24W (lamp base WP3.3x14.5-3) and 7450A = PWY24W (lamp base WP3.3x14.5-4), 12 V 24 W. Two categories with two caps: PW24W and PWY24W are different values (round 2). Wikipedia «List of automotive light bulb types» gives the same caps."
+  },
+  {
+   "id": "osram_wy16w",
+   "url": "https://osram.com/ecat/ORIGINAL%20-%20GLASS%20WEDGE%20BASE-Signal%20lamps-Car%20lighting-Automotive/com/en/GPS01_1057061/ZMP_1066657",
+   "quote": "ORIGINAL - GLASS WEDGE BASE WY16W",
+   "rules": [
+    "bulb_category"
+   ],
+   "read": "2026-12-11",
+   "note": "OSRAM product page: «ECE category» WY16W, lamp base W2.1x9.5d, 16 W. Same cap as W16W but amber light: its own ECE category (ECE R37 sheet «CATEGORIES W16W AND WY16W»), so a separate value (round 2)."
   }
  ]
 }

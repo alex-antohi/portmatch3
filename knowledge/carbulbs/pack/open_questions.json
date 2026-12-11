@@ -23,5 +23,15 @@
   "rule": "bulb_category (attr)",
   "text": "«T10» and «sofit 36 mm» on LED pages are shapes, not ECE categories (T10 is W5W or W3W)",
   "why": "not read (unknown); decide with Alex whether «T10» alone may be read as W5W"
+ },
+ {
+  "rule": "bulb_category (attr)",
+  "text": "«H10W» on a page: ECE H10W/1 (BAU9s) or the maker bulb H10W (BA9s)?",
+  "why": "two caps under one name (Wikipedia: H10W/1 BAU9s; HELLA catalogue: H10W BA9s); not read until a page states the cap or a live ECE text is read (decisions N5)"
+ },
+ {
+  "rule": "canbus (attr)",
+  "text": "«fără erori» / «fără eroare» read as CAN-bus yes: a page that writes «nu garantăm funcționarea fără erori» would read yes too",
+  "why": "the words come from the AI answers of 11 shops, where they always meant «no bulb-out warning»; a negated sentence is rare and the CAN-bus rule only warns (practice)"
  }
 ]
