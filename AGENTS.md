@@ -2,6 +2,9 @@
 
 Read `README.md` (layout), `docs/HANDOFF.md` (state, how the lead and the agents work) and `docs/GAMEPLAN_2026-12-03.md` (current wave). Keep this file short.
 
+## Working as the lead session (Alex, 2026-12-11)
+- Commit and push each finished, tested step yourself. Do not ask first.
+
 ## Working as a task agent
 - Touch only the files your brief says you own. Do not commit. Use LF line endings.
 - Run tests with `PORTMATCH2_BUILD` set to a temp folder.
