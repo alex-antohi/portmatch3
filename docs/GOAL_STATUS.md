@@ -11,7 +11,7 @@
 | irrigation | 12 shops built (5,457 products), round 3 and review round 1 fixes in (31b9815), published: 7 ports, 76.3% of 4,052 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 186; doubtful: pop-up rotors and a pressure regulator fit the drip and hose buyers through the tap thread (host meaning still open); garden_pump: 300 of 328 from one shop, with about 67 drainage/sewage, 12 pond and 32 normalised process pumps (real scope about 1,020 of 1,130); no held-out set |
 | powertools | 15 shops built (6,949 products), round 2 in (5282ebb), published: 6 ports, 68.0% of 1,654 pairs missing | PASS with line 9 OPEN (review round 1, 2026-12-11) | 0 false fits in 148; 1 false block (a flap disc page gives an «ideal» speed range 6.000-7.000 rpm, read as the maximum speed); disc and blade with no speed give warn, not unknown (lead decision open); battery_platform and shank_mm rows count corded tools and SDS bits as missing; about 15 wrong roles in tool_battery, oscillating_blade, multitool; t14 has about 35 rows with another product's title (0 fits); stale open_questions and decisions «Left out» (XGT, Einhell); no held-out set |
 | coffee | not started | | |
-| bike | not started | | |
+| bike | 12 shops built (5,590 products), round 2 in (e891b20), published: 5 ports, 25.6% of 993 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: the buyer's tyre width is never checked (138 tyre fits 16+ mm off: 45-65 mm MTB tyres fit the 28 mm road buyer, 23-35 mm road tyres fit the 57 mm MTB buyers); a tyre + tube set with an AV tube fits the Presta buyer; a Micro Spline freehub body titled «Caseta» fits the cassette buyer; a 25/35-622 tube fits the 57 mm buyer (width on the page not read); a 16" tube on a 29" rim is only a warning; no held-out set |
 
 ## Wheels pack round 2 (from the AI answers of w01-w11, 2026-12-11)
 - Role false positives: exhaust/turbo flanges, cylinder-head studs, steering-wheel spacers, balancing-machine nuts and flanges get wheel roles; valves get wrench_size questions.
@@ -674,3 +674,58 @@ Review agent, measured at HEAD ee99b8a (round 2 fixes in 5282ebb) in a `git arch
 6. Make one powertools held-out set so line 9 can pass.
 7. Minor: update open_questions and decisions «Left out» (XGT and Einhell are in the enum); recount «OIS» without the variant «universal»; mark or drop the 8 terms seen in under 2 shops.
 - Lead decision (2026-12-11): a missing disc or blade maximum speed gives unknown, not warn (hard rule: missing = unknown; it is a safety value). To do in powertools round 3 with the review fixes 1, 3-5.
+
+## Review bike (2026-12-11, round 1)
+Review agent, measured at HEAD e4997f0 (round 2 fixes in e891b20) in a `git archive` copy of HEAD with its own store, cache, build and publish folders in scratch (other agents edit network, aquarium, 3dprint, coffee, portmatch/ai, portmatch/extract). Data folder: shops/b*, public/bike/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (line 9 OPEN; 141 false fit verdicts, fixes below).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 17 shop.json with pack `bike`; 12 with raw rows and a build (b01-b03, b05, b06, b08, b09, b12-b16). b04, b07, b10, b11, b17 have no raw rows. |
+| 2 | PASS | 5,590 built; all 12 shops 200+ (lowest b13 260, b03 323). Top shop b09: 12.0% of built, 20.9% of the products in scope. |
+| 3 | PASS | Publishable; 5 ports (spindle, tube_width_mm, bsd, speeds, valve), shops_counted 12 each, products_should_have 109-478; 5 non-null medians. The published files equal a HEAD rebuild (content equal; only stamps differ). |
+| 4 | PASS | market_gap, fit_funnel, value_sources and index pass their schemas (written by `write_public`). feed_readiness not publishable (crawls under 100 product pages). Funnel: 431 fits, 288 warn, 819 block over 13 buyers. |
+| 5 | PASS | 21 rules: physical 8, standard 5, practice 8. Practice rules only warn or give unknown (engine cap; no basis_policy override in the pack). stem_values and cassette_speeds give unknown only. No tolerance. |
+| 6 | PASS | 21/21 rules have an evidence_id; every id in evidence_id and evidence_ids is in evidence/bike.json (63 quotes). |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,372 passed, 2 skipped (181 s). test_bike_pack.py has 24 tests. |
+| 8 | PASS | 12 built shops have category_map, key_map, ai_reads (445 reads, 112 with a value). Every store job folder (ai_catmap, ai_keymap, ai_jobs, 2 ai_valuemap) has its answer; the HEAD build made no new job. |
+| 9 | OPEN | `measure.check b09 --no-save`: build hit, no held-out set, products 672, role known 31.8%, port fill 89.7%, «OPEN», exit 3. No bike shop has a golden folder. |
+| 10 | PASS | Funnel scope 1,024 (149 no fit port + 875 checkable). I read all 1,024 titles. Outside the market: about 5 (a motorcycle tube, a tube from a wheelchair category, scooter disc pads, an 8" and an 8 1/2" scooter or pram tube). Real scope about 1,019. Unknown-role share 81.7% (4,566 of 5,590). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 63 quotes with id, url, quote, rules, read; 2-14 words. |
+| block rule: 2 domains, 1 standard or maker | PASS (weak) | tyre_bsd 3 (Schwalbe, Park Tool, Sheldon Brown), tube_valve 4 (+ Continental), chain_speed 2, freehub 3 (SRAM, ENVE, White Industries), rotor_mount 2 (Park Tool, SRAM), bb_shell, bb_width, bb_spindle, seatpost_diameter, handlebar_clamp, stem_bar_clamp, stem_steerer 2 each (Park Tool + Sheldon Brown). Weak: stem_steerer's second domain is a table heading («Threadless Headsets/Steerers») and a quote from the THREADED headset table; bb_width's second quote is one table cell («O.S. 73 mm»). No Shimano, KMC or ISO text (Shimano pages refused automated reading). |
+| URLs live + quote on page | PASS | 27 quotes found today on 16 pages (all HTTP 200): Park Tool tyre, chain, rotor, BB, threadless stem, dropper pages; Schwalbe tyre sizes and valve; SRAM XD/XDR; ENVE; White Industries; Sheldon Brown k10, headsets, BB, seatpost; Schwalbe tube item page. Two quotes stop before a condition: sram_xd_spacer before «with a 1.85mm spacer behind it» (the rule does warn about the spacer), park_flattop before «with other 12-speed components». |
+| decisions.md | PASS | P1-P16 with standards, rule ids and quote ids; a table of the 7 v1 rules and the v1 make_engine rules (kept / changed / dropped, why); open lead questions N1-N6; round 2 table R2-1 to R2-15. |
+| terms.md | PASS (weak) | 86 term rows, about 80 seen in 2+ shops. Rare rows: Flattop, T47, 650C, «centerlook» 1 shop; Hyperglide+ 0. My recount over title, spec and description: «pipă cu pană (quill)» is in 1 shop, not 12 (the variant «22,2» matches every 22,2 mm part); «dropper» 5, not 12. |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 13 buyers with 2 sources each, known_gaps 15, open_questions 12; rounds 0, pair_slots 0 rows. |
+| tolerances | PASS | No tolerance field. |
+
+### Risks
+- **False fits (141 verdicts).** I read all 431 fit verdicts: tyres 329 (622 road 145, 622 MTB 145, 584 MTB 39), tubes 10, rotors 11, chains 22, cassettes 2, cranksets 4, handlebars 18, stems 18, seatposts 17.
+  1. **Tyre width is never checked (138 verdicts).** The buyers give `tyre_width_mm` (road 28 mm, MTB 57 mm), but the tyres carry no width port and no rule reads it: only the BSD decides. The 28 mm road buyer gets «Se potrivește» for 50 tyres of 45-65 mm (29x2.4 enduro tyres); the 29" MTB buyer (57 mm) gets it for 84 tyres of 23-35 mm (700x23C road tyres); the 27.5" buyer for 4. Another 74 fits are 6-15 mm off (doubtful). known_gaps lists «tyre width vs rim inner width», but a known gap must give «nu știm», not a fit.
+  2. **A tyre + tube set is checked as a tyre only (1 false fit, 1 doubtful).** «Set Anvelopa + Camera SXT 29 x 2.10 (54-622) AV 33 mm» fits the Presta road buyer: the AV tube in the set does not pass a Presta hole (tube_valve would block). A Schwalbe set with a Presta tube fits the Schrader MTB buyer (tube_valve would warn).
+  3. **Wrong role (1).** «Caseta Mavic Instant Drive 360 Shimano Micro Spline 12S» is a freehub body (shop category «Butuci > Componente și accesorii butuci», maker SKU of a body); it fits the Micro Spline cassette buyer.
+  4. **Tube width on the page not read (1).** «25/35-622 AV» (description «25/35-622/630 / (700x25/38 C)») fits the 57 mm MTB buyer. tube_width is optional, so a missing range lets the tube fit; with the range read it warns.
+- Doubtful fits (6 verdicts): 2 Hometrainer tyres (trainer-only tyres) fit 3 buyers; a Tannus airless solid tyre fits 2 buyers (R2-4 sends solid tyres out of scope; «Airless ... Solid rubber» is not caught); a 29x3.0 Plus tube (page: for 2.80-3.00" tyres) fits the 57 mm buyer (width in inches not read, optional rule).
+- **tube_bsd warns on any BSD difference.** A 16" tube (305) on the 29" rim (622) gets «Atenție» (3 warns), a 622 tube on the 584 rim too (6 warns). The source (Park Tool) only says a 630 tube fits a 622 tyre. A large difference must block or give unknown, not a warning.
+- «A check that can block is skipped when the value is missing»: the block rules are safe (tyre_bsd, tube_valve, chain_speed, freehub, rotor_mount, bb_shell, bb_width, bb_spindle have a missing case = unknown; seatpost and handlebar with no diameter get «Nu știm: nimic ... nu se leagă»; stem_values gives unknown). Skipped checks that let a product FIT: the tyre width (no rule, item 1), the set's tube valve (item 2), tube_width when the range is missing (item 4). Latent (0 cases today): cassette_speeds writes no part when the cassette has no speed count, and freehub fits Micro Spline, XD and XDR with no speed check, so a Micro Spline cassette with no speed count fits the 12-speed buyer; rotor_size writes no part when the rotor has no diameter.
+- Values: spot check of 20 AI reads with a value (seed 20261211): 20 of 20 on the page; a code check finds all 123 AI quotes in the asked text. Two reads give a tube one width from an ETRTO size («(32-630)» → 32, «54-152» → 54): right but narrow. Sample of 20 checkable products (seed 1211): values right, roles right.
+- Text: when the buyer and the page both lack the spindle, the message reads «Nu știm: piesa este pentru axul ; spune ...» (empty value in the first case of bb_spindle).
+- Shop name or domain in git HEAD or public files: none (every domain, name and name stem of the shops/b* shop.json vs every HEAD file and public/bike). Note: some raw titles end in a shop domain; they are not in git or public files.
+- Port row under 3 shops / median under 5 / min or max: none (all rows 12 shops). Pooled count over 85% from one shop: none (top shop at most 35.5% of a row's products; valve missing: 8 of 12 from b09, 66.7%). One shop over 50% of products: no.
+- Robots: every crawl takes its sitemap from robots.txt; no POST in portmatch/; no paid API call.
+
+### Fixes needed (most important first)
+1. Check the tyre width: give tyres a `tyre_width_mm` port (first ETRTO number, «700x25C», the clean «Balon [mm]» key) and a rule against the buyer's `tyre_width_mm`: another width or a missing width = «nu știm» (rim inner width and frame clearance not known); a block or warn only with a source (ETRTO rim-width table, Schwalbe). Test: a 60-622 tyre and the 28 mm road buyer must not fit; a 25-622 tyre and the 57 mm MTB buyer must not fit.
+2. Tyre + tube sets: give them their own role (or check the tube valve of the set); test: the SXT set with AV against the Presta buyer must not fit.
+3. A freehub body titled «Caseta» (Instant Drive / corp / freehub body, hub-part category) is not a cassette; test with this title.
+4. Read the tube range from «25/35-622» at the title start and from «700x25/38 C»; make a missing tube range unknown, or say why the optional rule may stay silent.
+5. tube_bsd: block (or unknown) for a BSD far from the tyre's (for example 305 vs 622); warn only for the sourced near sizes (630 / 622).
+6. cassette_speeds: a cassette with no speed count against a buyer with speeds = unknown (Micro Spline, XD, XDR); rotor_size: a rotor with no diameter = unknown for a buyer who gave one.
+7. Roles: Hometrainer tyres and airless or solid tyres out of the tyre role (R2-4 misses «Airless», «Solid rubber»); scooter, wheelchair and motorcycle tubes and scooter pads out of scope.
+8. Second sources: replace the heading and the threaded-table quote under stem_steerer with a threadless steerer quote (a second maker or standard); a sentence, not a cell, for bb_width.
+9. terms.md: recount «pipă cu pană (quill)» and «dropper» without the broad variants; mark the 1-shop rows.
+10. Minor: fill the bb_spindle message when both values are missing; make one bike held-out set so line 9 can pass.
