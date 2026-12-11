@@ -459,3 +459,5 @@ Review agent, measured at HEAD 0088405 (same HEAD copy; the 9 network shops had 
 3. terms.md: 40+ terms with «seen in» (2+ shops).
 4. Add pack/known_gaps.json (not empty).
 5. Remove or regenerate the stale public/network/feed_readiness.json; in the funnel or method text, say that most «no fit port» products are security and active-network gear outside the market.
+- bike: 0 open AI jobs; published: 5 ports (shops 12, should-have 114-533, 5 medians), 32.3% of 1,096 pairs missing; 5,590 products, 1,083 in scope. Round 2 list: see the AI agent's pack gaps (wrong roles for tools, pedals, moto/scooter/pram tyres; missed cassette/freewheel/chain/brand-first titles; valve codes S42/S60/A34/AV13F; 650x18/25C; SQ; 35 mm clamp; 1" steerer; BSD 501/609/456/585; tyre_width key).
+- coffee: 0 open AI jobs; published but line 3 FAILS: only 2 port rows (pf_mm 129 products, no median; capsule_system 1,107). Round 2: roles and ports that reach water_filter, burr_mm, v60/aeropress, induction; tamper size from the URL slug is not allowed (not page text) unless the title says it; moka coffee is not a moka pot; maybe more niche shops (espresso parts, filters).
