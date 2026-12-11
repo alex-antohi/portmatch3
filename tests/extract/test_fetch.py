@@ -397,3 +397,82 @@ def test_broken_gzip_body_is_kept_as_it_is():
             return 404, url, {}, b''
         return 200, url, {'content-encoding': 'gzip'}, b'\x1f\x8bnot gzip'
     assert Fetcher('https://shop.example.test', opener=opener, sleep=lambda s: None).fetch('/p1').body == b'\x1f\x8bnot gzip'
+
+
+# ---- zero-width and non-ASCII characters in URLs (bug: feed_scan died with UnicodeEncodeError '​') ----
+ZW = '​'
+
+
+def test_clean_url_strips_zero_width_in_every_form():
+    from portmatch.extract.fetch import clean_url
+    assert clean_url(ZW + 'https://shop.example.test/p‌/1﻿ ') == 'https://shop.example.test/p/1'
+    # the same character as UTF-8 bytes read as latin-1 (how http.client decodes a Location header) and percent-encoded
+    assert clean_url('http://\xe2\x80\x8bwww.shop.example.test/robots.txt') == 'http://www.shop.example.test/robots.txt'
+    assert clean_url('https://shop.example.test/%E2%80%8Bp/%e2%80%8b1') == 'https://shop.example.test/p/1'
+    assert clean_url('https://shop.example.test/cafea-%C3%AEn') == 'https://shop.example.test/cafea-%C3%AEn'   # real %XX stays
+
+
+def test_safe_url_percent_encodes_non_ascii_path_and_query_and_drops_zero_width():
+    u = safe_url('https://shop.example.test/cafea-boabe/' + ZW + 'espresso-ăîș?culoare=roșu' + ZW)
+    assert u.isascii() and '%E2%80%8B' not in u.upper()
+    assert u == 'https://shop.example.test/cafea-boabe/espresso-%C4%83%C3%AE%C8%99?culoare=ro%C8%99u'
+    assert safe_url('https://xn--caf-dma.example.test/a') == 'https://xn--caf-dma.example.test/a'
+    assert safe_url('https://café.example.test/a') == 'https://xn--caf-dma.example.test/a'   # an IDN host -> punycode, not %XX
+
+
+def test_fetch_sends_only_ascii_urls_without_zero_width():
+    fx, f = make({ORIGIN + '/p/espresso-%C4%83': page()})
+    assert fx.fetch('/p/' + ZW + 'espresso-ă' + ZW).status == 200
+    assert all(c[0].isascii() for c in f.calls)
+
+
+def test_an_encode_error_in_the_opener_is_a_fetch_error_not_a_crash():
+    fx, f = make({ORIGIN + '/p/1': UnicodeEncodeError('latin-1', ZW, 0, 1, 'ordinal not in range(256)')})
+    with pytest.raises(FetchError) as e:
+        fx.fetch('/p/1')
+    assert 'latin-1' in e.value.reason
+    fx2, _ = make({ORIGIN + '/p/2': ValueError('bad header')})
+    with pytest.raises(FetchError):
+        fx2.fetch('/p/2')
+
+
+def test_robots_encode_error_is_a_stop_not_a_crash():
+    fx, _ = make({ORIGIN + '/robots.txt': UnicodeEncodeError('latin-1', ZW, 0, 1, 'x')}, robots=None)
+    with pytest.raises(CrawlStop) as e:
+        fx.load_robots()
+    assert 'robots.txt unreadable' in e.value.reason
+
+
+def test_default_opener_follows_a_redirect_whose_location_has_a_zero_width_space():
+    # a local server (127.0.0.1, no shop) answers 301 with Location: http://<U+200B in UTF-8>127.0.0.1:<port>/ok, as one real shop did
+    import http.server
+    import threading
+    from portmatch.extract.fetch import default_opener
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == '/start':
+                self.send_response(301)
+                self.send_header('Location', 'http://\xe2\x80\x8b127.0.0.1:%d/ok' % self.server.server_port)   # latin-1 str = raw UTF-8 bytes
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+            else:
+                body = b'User-agent: *\n'
+                self.send_response(200)
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(('127.0.0.1', 0), H)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        status, final, _, body = default_opener('http://127.0.0.1:%d/start' % srv.server_port, {'User-Agent': 'x'}, 10)
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    assert (status, body) == (200, b'User-agent: *\n')
+    assert final == 'http://127.0.0.1:%d/ok' % srv.server_port

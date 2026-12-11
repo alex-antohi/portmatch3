@@ -30,6 +30,7 @@ import jsonschema
 
 from portmatch import paths
 from portmatch.extract import crawl as _crawl
+from portmatch.extract.fetch import clean_url
 from portmatch.extract.page_facts import _type_names, ld_blocks, page_facts as _page_facts, parse_html, select, select_one, iselect
 from portmatch.ids import key as product_key
 
@@ -561,7 +562,7 @@ def _categories(crumbs, title, skip_first):
 # ---------------------------------------------------------------- one page
 def _canonical(soup, base):
     link = soup.find('link', rel=lambda v: v and 'canonical' in (v if isinstance(v, list) else [v]))
-    href = (link.get('href') or '').strip() if link else ''
+    href = clean_url(link.get('href') or '') if link else ''
     full = urljoin(base, href) if href else None
     return full if full and _host(full) == _host(base) else None
 
@@ -685,7 +686,7 @@ def extract_row(body, url, cfg=None, final_url=None):
         if u and _host(urljoin(base, u)) == _host(base):
             url_val = u
             break
-    row['url'] = urljoin(base, url_val or base)
+    row['url'] = urljoin(base, clean_url(url_val) or base)
     # id: shop selector / embedded JSON / sources, then the id_from_url regex, then sku, then the url
     pid = pick('id')
     if not pid and cfg.get('id_from_url'):

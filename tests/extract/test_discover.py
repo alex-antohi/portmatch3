@@ -200,3 +200,10 @@ def test_sitemap_lastmod_goes_to_stats():
     stats = {}
     out = list(discover(Fake({O + '/sm.xml': xml}), {'strategy': 'sitemap_all', 'sitemap': '/sm.xml'}, O, None, stats))
     assert [u for u, _ in out] == [O + '/a', O + '/b'] and stats == {'lastmod': {O + '/a': '2026-11-20'}}
+
+
+def test_parse_sitemap_drops_zero_width_characters():
+    from portmatch.extract.discover import parse_entries
+    xml = '<urlset><url><loc>https://a.example.test/​p/1</loc></url><url><loc>﻿https://a.example.test/p/2&#8203;</loc></url></urlset>'
+    assert parse_sitemap(xml)[1] == ['https://a.example.test/p/1', 'https://a.example.test/p/2']
+    assert [u for u, _ in parse_entries(xml)[1]] == ['https://a.example.test/p/1', 'https://a.example.test/p/2']

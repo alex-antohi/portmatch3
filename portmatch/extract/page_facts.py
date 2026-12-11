@@ -13,6 +13,7 @@ import jsonschema
 from bs4 import BeautifulSoup
 
 from portmatch import paths
+from portmatch.extract.fetch import clean_url
 from portmatch.ids import key as product_key
 
 KINDS = ('product', 'listing', 'other')
@@ -146,7 +147,7 @@ def _block_elements(soup, block):
 
 
 def _clean_url(href):
-    return urldefrag(href)[0].split('?', 1)[0]
+    return urldefrag(clean_url(href))[0].split('?', 1)[0]
 
 
 def _related(soup, url, selectors):

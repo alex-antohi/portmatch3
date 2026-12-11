@@ -34,7 +34,7 @@ import html
 import re
 import urllib.parse
 
-from portmatch.extract.fetch import FetchError, UrlRefused
+from portmatch.extract.fetch import FetchError, UrlRefused, clean_url
 
 MAX_SITEMAP_DEPTH = 3
 _LOC = re.compile(r'<loc>\s*(?:<!\[CDATA\[)?\s*(.*?)\s*(?:\]\]>)?\s*</loc>', re.S | re.I)
@@ -54,7 +54,7 @@ def body_text(body):
 def parse_sitemap(xml):
     """-> (is a sitemap index, locs in order, unescaped)"""
     is_index = bool(re.search(r'<sitemapindex\b', xml, re.I))
-    return is_index, [html.unescape(m.group(1)).strip() for m in _LOC.finditer(xml) if m.group(1).strip()]
+    return is_index, [u for u in (clean_url(html.unescape(m.group(1))) for m in _LOC.finditer(xml)) if u]
 
 
 _ENTRY = re.compile(r'<(?:url|sitemap)(?=[\s>])[^>]*>(.*?)</(?:url|sitemap)>', re.S | re.I)
@@ -68,7 +68,7 @@ def parse_lastmods(xml):
     for m in _ENTRY.finditer(xml):
         loc, lm = _LOC.search(m.group(1)), _LASTMOD.search(m.group(1))
         if loc and lm and loc.group(1).strip():
-            out[html.unescape(loc.group(1)).strip()] = lm.group(1)
+            out[clean_url(html.unescape(loc.group(1)))] = lm.group(1)
     return out
 
 
@@ -78,9 +78,10 @@ def parse_entries(xml):
     out = []
     for m in _ENTRY.finditer(xml):
         loc = _LOC.search(m.group(1))
-        if loc and loc.group(1).strip():
+        u = clean_url(html.unescape(loc.group(1))) if loc else ''
+        if u:
             pr = _PRIO.search(m.group(1))
-            out.append((html.unescape(loc.group(1)).strip(), pr.group(1) if pr else None))
+            out.append((u, pr.group(1) if pr else None))
     return is_index, out
 
 
@@ -195,8 +196,8 @@ def sitemap_regex(fetcher, cfg, origin, on_page=None, stats=None):
 def _link(groups, origin):
     """absolute same-host URL from a regex match (group `path` or `url`), or None"""
     if groups.get('path'):
-        return urllib.parse.urljoin(origin + '/', html.unescape(groups['path']).strip())
-    v = html.unescape(groups.get('url') or '').strip()
+        return urllib.parse.urljoin(origin + '/', clean_url(html.unescape(groups['path'])))
+    v = clean_url(html.unescape(groups.get('url') or ''))
     return v if v and same_host(v, origin) else None
 
 

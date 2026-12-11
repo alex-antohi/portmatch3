@@ -23,7 +23,7 @@ import jsonschema
 
 from portmatch import paths
 from portmatch.extract import feed as FEED
-from portmatch.extract.fetch import DEFAULT_USER_AGENT, CrawlStop, Fetcher
+from portmatch.extract.fetch import DEFAULT_USER_AGENT, CrawlStop, Fetcher, clean_url
 
 MAX_PRODUCTS = 500
 MAX_PAGES = 5                 # Shopify 250 / Woo 100 per page: enough pages for MAX_PRODUCTS
@@ -87,7 +87,7 @@ def _twin(a, b):
 
 def open_shop(domain, opener=None, delay=1.0, sleep=time.sleep):
     """a Fetcher whose robots.txt is read; follows only a domain <-> www.domain redirect of robots.txt. CrawlStop otherwise."""
-    host = domain.lower().strip().strip('/')
+    host = clean_url(domain).lower().strip().strip('/')
     for _ in range(2):
         f = Fetcher('https://' + host, user_agent=DEFAULT_USER_AGENT, delay=delay, opener=opener, sleep=sleep)
         try:
@@ -145,7 +145,7 @@ def summarize(rows, list_name, now=None):
 
 def read_list(path):
     with open(path, encoding='utf-8', newline='') as fh:
-        rows = [(r['domain'].strip().lower(), (r.get('niche') or '').strip() or None) for r in csv.DictReader(fh) if (r.get('domain') or '').strip()]
+        rows = [(clean_url(r['domain']).lower(), (r.get('niche') or '').strip() or None) for r in csv.DictReader(fh) if clean_url(r.get('domain') or '')]
     seen = set()
     return [(d, n) for d, n in rows if not (d in seen or seen.add(d))]
 

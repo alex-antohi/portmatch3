@@ -15,6 +15,9 @@ Rules, all enforced here and nowhere else:
 - Hard STOP (`CrawlStop`): 403, 429, any other 4xx except 404/410 on robots only, a bot-check or CAPTCHA page,
   a redirect to a login/account URL or to another host, an age-gate page. 404 is a normal result.
 - Every request sends `Accept-Encoding: gzip`; an answer with `Content-Encoding: gzip` is decoded here (a bad gzip body stays as it is).
+- URLs are cleaned before every request (`safe_url`): zero-width characters (also as latin-1 mojibake or %XX) are dropped,
+  non-ASCII in path and query is percent-encoded, an IDN host becomes punycode. The default opener cleans a redirect
+  Location the same way. Any encode error (a header or URL http.client cannot send) is a `FetchError` for that URL, never a crash.
 - The default opener uses `urllib.request` only. Tests inject a fake opener, `sleep`, `clock` and `now`.
 """
 from __future__ import annotations
@@ -114,8 +117,40 @@ class FetchResult:
     last_modified: str = ''
 
 
+# Zero-width characters and the BOM: invisible, never part of a real URL, but shops paste them into links and redirects.
+# Matched raw, as their UTF-8 bytes read as latin-1 (http.client decodes headers as ISO-8859-1) and percent-encoded.
+_ZW_CHARS = '\u200b\u200c\u200d\u2060\ufeff'
+_ZW = re.compile('|'.join([re.escape(c) for c in _ZW_CHARS] + [re.escape(c.encode('utf-8').decode('latin-1')) for c in _ZW_CHARS]))
+_ZW_PCT = re.compile('|'.join(''.join('%%%02X' % b for b in c.encode('utf-8')) for c in _ZW_CHARS), re.I)
+
+
+def clean_url(url):
+    """a URL taken from a page, sitemap, feed, list or redirect without zero-width characters and outer whitespace"""
+    if not isinstance(url, str):
+        return url
+    return _ZW_PCT.sub('', _ZW.sub('', url)).strip()
+
+
+def _ascii_host(netloc: str) -> str:
+    """an IDN host -> punycode (user info and port kept); left as it is when IDNA refuses it"""
+    if netloc.isascii():
+        return netloc
+    user, at, hostport = netloc.rpartition('@')
+    host, colon, port = hostport.partition(':') if not hostport.startswith('[') else (hostport, '', '')
+    try:
+        host = host.encode('idna').decode('ascii')
+    except UnicodeError:
+        return netloc
+    return user + at + host + colon + port
+
+
 def safe_url(url: str) -> str:
-    """Percent-encode only what is not ASCII-safe (spaces, non-ASCII). An existing %XX stays (port of v1 safe_url)."""
+    """Clean (`clean_url`), then percent-encode only what is not ASCII-safe (spaces, non-ASCII). An existing %XX stays
+    (port of v1 safe_url). An IDN host becomes punycode."""
+    url = clean_url(url)
+    p = urllib.parse.urlsplit(url)
+    if p.netloc and not p.netloc.isascii():
+        url = urllib.parse.urlunsplit(p._replace(netloc=_ascii_host(p.netloc)))
     return urllib.parse.quote(url, safe=":/?&=%#+,;@!$'()*[]~-._")
 
 
@@ -152,11 +187,28 @@ def robots_stop(robots: str) -> str | None:
     return None
 
 
+class _CleanRedirect(urllib.request.HTTPRedirectHandler):
+    """urllib's redirect handler, but the Location is cleaned first (`clean_url`): a zero-width space in a redirect host
+    once made http.client fail to encode the Host header (latin-1)."""
+
+    def http_error_302(self, req, fp, code, msg, headers):
+        for name in ('location', 'uri'):
+            v = headers.get(name)
+            if v is not None and clean_url(v) != v:
+                headers.replace_header(name, clean_url(v))
+        return super().http_error_302(req, fp, code, msg, headers)
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+
+_URLLIB = urllib.request.build_opener(_CleanRedirect)
+
+
 def default_opener(url: str, headers: dict, timeout: float):
     """GET with urllib. Returns (status, final_url, headers, body). HTTP errors return their status; a timeout raises TimeoutError."""
     req = urllib.request.Request(url, headers=headers, method='GET')
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with _URLLIB.open(req, timeout=timeout) as r:
             return r.status, r.geturl(), dict(r.headers.items()), r.read()
     except urllib.error.HTTPError as e:
         try:
@@ -323,6 +375,9 @@ class Fetcher:
                 self._last = self.clock()
                 last_reason, last_status = 'timeout', None
                 continue
+            except ValueError as e:     # UnicodeEncodeError and the like: a URL or header http.client cannot send. This URL fails, the crawl goes on
+                self._last = self.clock()
+                raise FetchError('bad URL or header (%s)' % e, url) from e
             except (OSError, http.client.HTTPException) as e:  # URLError, connection reset, a chunked body cut short (IncompleteRead): not retried, not a stop
                 self._last = self.clock()
                 raise FetchError('network error (%s)' % e, url) from e

@@ -124,3 +124,27 @@ def test_a_parser_crash_is_an_error_row_not_a_failed_scan(tmp_path, monkeypatch)
     monkeypatch.setattr(S.FEED, 'feed_attempts', boom)
     r = S.scan_shop('d.example.test', 'yarn', opener=Opener(), delay=0, sleep=lambda x: None)
     assert r['status'] == 'error' and 'AttributeError' in r['reason']
+
+
+def test_an_encode_error_on_one_shop_never_kills_the_scan(tmp_path):
+    # one shop's opener raises the error seen in the field; the shop is a stop/error row, the next shop is still scanned
+    routes = dict(ROUTES)
+
+    class Bad(Opener):
+        def __call__(self, url, headers, timeout):
+            if url.startswith('https://z.example.test/'):
+                raise UnicodeEncodeError('latin-1', '​', 0, 1, 'ordinal not in range(256)')
+            return super().__call__(url, headers, timeout)
+    lst = tmp_path / 'list.csv'
+    lst.write_text('domain,niche\nz.example.test,coffee\na.example.test,beads\n', encoding='utf-8')
+    out = tmp_path / 'out'
+    S.scan(lst, out, opener=Bad(routes), delay=0, sleep=lambda x: None, workers=1)
+    rows = [json.loads(x) for x in (out / 'results.jsonl').read_text(encoding='utf-8').splitlines()]
+    by = {r['domain']: r for r in rows}
+    assert by['z.example.test']['status'] in ('stop', 'error') and 'UnicodeEncodeError' not in (by['z.example.test']['reason'] or '')
+    assert by['a.example.test']['status'] == 'feed'
+
+
+def test_a_zero_width_space_in_the_domain_list_is_dropped():
+    r = S.scan_shop('​a.example.test​', 'beads', opener=Opener(), delay=0, sleep=lambda x: None)
+    assert r['status'] == 'feed' and r['origin'] == 'https://a.example.test'

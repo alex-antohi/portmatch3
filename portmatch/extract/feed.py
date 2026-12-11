@@ -34,7 +34,7 @@ import jsonschema
 from portmatch import paths
 from portmatch.extract import facts as F
 from portmatch.extract.discover import body_text
-from portmatch.extract.fetch import CrawlStop, FetchError, UrlRefused
+from portmatch.extract.fetch import CrawlStop, FetchError, UrlRefused, clean_url
 
 GNS = 'http://base.google.com/ns/1.0'
 MAX_PAGES = 100
@@ -109,7 +109,7 @@ def _stock(text):
 
 
 def _absurl(url, origin):
-    u = _s(url)
+    u = clean_url(_s(url))
     if not u:
         return None
     return urllib.parse.urljoin(origin + '/', u) if origin else u
@@ -440,7 +440,7 @@ def _listed_feeds(fetcher, origin):
             reads += 1
             body = _get(fetcher, sm)
             if body:
-                urls += [u for u in (htmllib.unescape(m).strip() for m in _LOC.findall(body_text(body)))
+                urls += [u for u in (clean_url(htmllib.unescape(m)) for m in _LOC.findall(body_text(body)))
                          if _FEED_NAME.search(u) and 'sitemap' not in u.lower().rsplit('/', 1)[-1]]
     seen = set()
     return [u for u in urls if not (u in seen or seen.add(u)) and urllib.parse.urlsplit(u).netloc.lower() == urllib.parse.urlsplit(origin).netloc.lower()]
