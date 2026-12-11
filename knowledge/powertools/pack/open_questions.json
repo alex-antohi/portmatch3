@@ -1,0 +1,37 @@
+[
+ {
+  "rule": "bit_shank (attr)",
+  "text": "a bare «SDS» on a bit page: read as SDS-plus?",
+  "why": "not read now. A tool maker blog (BAER) says a bare «SDS» usually means SDS-plus; «usually» is not a proof, and SDS-quick (6,8 mm) and old SDS exist"
+ },
+ {
+  "rule": "bit_shank",
+  "text": "an SDS-plus bit in a three-jaw chuck: warn or block?",
+  "why": "warn now (RUKO: shanks are not universal); the 10 mm shank fits in a 13 mm chuck, but the hammer action does not work as designed"
+ },
+ {
+  "rule": "battery_platform (attr)",
+  "text": "Bosch «Power for ALL» (green, DIY) 18V and Bosch Professional 18V (blue): one platform or two?",
+  "why": "not read: no maker quote read on 2026-12-11 says the green and the blue 18V batteries are the same system; a «Bosch 18V» page without the line stays unknown"
+ },
+ {
+  "rule": "battery_platform (attr)",
+  "text": "DeWalt XR 18V / 20V MAX, Einhell Power X-Change, Ryobi ONE+, Parkside X20V, Makita XGT and CXT: add them to the enum?",
+  "why": "no maker page of these platforms was read; they are out of the enum (unknown). Add each with its own maker quote"
+ },
+ {
+  "rule": "osc_interface",
+  "text": "a StarlockPlus accessory on a Starlock tool, a StarlockMax accessory on a StarlockPlus tool, an OIS accessory on a Starlock tool",
+  "why": "unknown now: Bosch and FEIN pages read do not state it clearly; FEIN says «every Starlock accessory fits all multi tools», retailers say otherwise"
+ },
+ {
+  "rule": "grinder_mount",
+  "text": "an X-LOCK disc bigger than 125 mm on a conventional grinder",
+  "why": "unknown now: Makita states the backward fit for 115 and 125 mm only; Bosch says «almost all» (threaded accessories excepted)"
+ },
+ {
+  "rule": "disc_speed, blade_speed (attr)",
+  "text": "a speed written with a thousands separator («12.250 rot/min») or as peripheral speed («80 m/s»)",
+  "why": "not read now (12.250 could be read as 12,25): only 4-5 digits written together are read. 80 m/s needs the diameter to give rot/min; not computed"
+ }
+]

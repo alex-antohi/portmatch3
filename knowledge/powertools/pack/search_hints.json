@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:bosch|makita|dewalt|milwaukee|metabo|fein|hikoki|einhell|ryobi)\\b",
+  "msg": "Aici alegi după scula ta, nu după marcă: completează în stânga prinderea (SDS-plus, mandrină), discul și turația polizorului, pânza fierăstrăului sau sistemul de acumulatori."
+ }
+]

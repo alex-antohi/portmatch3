@@ -1,0 +1,31 @@
+{
+ "host": [
+  "powertools.rotary_hammer",
+  "powertools.drill_driver",
+  "powertools.impact_driver",
+  "powertools.angle_grinder",
+  "powertools.circular_saw",
+  "powertools.jigsaw",
+  "powertools.multitool"
+ ],
+ "tool": [
+  "powertools.drill_bit",
+  "powertools.sds_chisel",
+  "powertools.screwdriver_bit"
+ ],
+ "adapter": [
+  "powertools.drill_chuck"
+ ],
+ "consumable": [
+  "powertools.abrasive_disc",
+  "powertools.diamond_disc",
+  "powertools.sanding_disc",
+  "powertools.circular_saw_blade",
+  "powertools.jigsaw_blade",
+  "powertools.oscillating_blade"
+ ],
+ "component": [
+  "powertools.tool_battery",
+  "powertools.tool_charger"
+ ]
+}

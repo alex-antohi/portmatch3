@@ -1,0 +1,181 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "^ciocan\\w*\\s+rotopercut\\w*|^rotopercutoar\\w*",
+   "role": "rotary_hammer"
+  },
+  {
+   "re": "^polizoar\\w*\\s+unghiular\\w*|^polizor\\w*\\s+unghiular\\w*",
+   "role": "angle_grinder"
+  },
+  {
+   "re": "^fierastra\\w*\\s+circular\\w*$",
+   "role": "circular_saw"
+  },
+  {
+   "re": "^fierastra\\w*\\s+pendular\\w*$",
+   "role": "jigsaw"
+  },
+  {
+   "re": "^burghi\\w*",
+   "role": "drill_bit"
+  },
+  {
+   "re": "^(?:biti|bit)\\b",
+   "role": "screwdriver_bit"
+  },
+  {
+   "re": "^discuri\\s+diamantat\\w*",
+   "role": "diamond_disc"
+  },
+  {
+   "re": "^discuri\\s+(?:de\\s+)?(?:debitare|polizare|taiere)\\b",
+   "role": "abrasive_disc"
+  },
+  {
+   "re": "^panz\\w*\\s+(?:pentru\\s+)?fierastra\\w*\\s+circular\\w*|^panz\\w*\\s+circular\\w*",
+   "role": "circular_saw_blade"
+  },
+  {
+   "re": "^panz\\w*\\s+(?:pentru\\s+)?fierastra\\w*\\s+pendular\\w*|^panz\\w*\\s+pendular\\w*",
+   "role": "jigsaw_blade"
+  },
+  {
+   "re": "^incarcatoar\\w*",
+   "role": "tool_charger"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?acumulator\\w*\\b",
+   "role": "tool_battery",
+   "unless": "\\b(?:masin\\w*|bormasin\\w*|polizor\\w*|fierastra\\w*|ciocan\\w*)\\b"
+  },
+  {
+   "re": "\\b(?:incarcator\\w*|charger)\\b|\\bdc18(?:rc|rd|sd|sf)\\b|\\bgal\\s?\\d{2}",
+   "role": "tool_charger",
+   "unless": "\\b(?:masin\\w*|bormasin\\w*|polizor\\w*|fierastra\\w*|ciocan\\w*)\\b"
+  },
+  {
+   "re": "\\b(?:disc\\w*|foi|foaie|hartie)\\b.*\\b(?:velcro|arici|scai|excentric\\w*|orbital\\w*|autoadeziv\\w*)\\b",
+   "role": "sanding_disc"
+  },
+  {
+   "re": "\\bdisc\\w*\\b.*\\bdiamantat\\w*|\\bdiamond\\s+(?:blade|disc|wheel)\\b",
+   "role": "diamond_disc"
+  },
+  {
+   "re": "\\b(?:panz\\w*|disc\\w*|lama|lame)\\b.*\\bfierastra\\w*\\s+circular\\w*|\\bpanz\\w*\\s+(?:pentru\\s+)?circular\\w*|\\bpanz\\w*\\b.*\\b(?:\\d{2,3}\\s?dinti|z\\s?\\d{2})\\b",
+   "role": "circular_saw_blade"
+  },
+  {
+   "re": "\\b(?:panz\\w*|lama|lame)\\b.*\\b(?:pendular\\w*|traforaj|jigsaw)\\b",
+   "role": "jigsaw_blade"
+  },
+  {
+   "re": "\\bstarlock\\w*\\b|\\b(?:lama|lame|panz\\w*|accesori\\w*|raclet\\w*)\\b.*\\b(?:multitool|multifunctional\\w*|oscilant\\w*|multi[\\s-]?cutter)\\b",
+   "role": "oscillating_blade",
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+  },
+  {
+   "re": "\\bdisc\\w*\\s+(?:de\\s+)?(?:debitare|taiere|polizare|slefuire|abraziv\\w*|lamelar\\w*|flap)\\b|\\bdisc\\w*\\s+(?:pentru\\s+)?(?:metal|inox|otel)\\b|\\bdisc\\w*\\s+x[\\s-]?lock\\b",
+   "role": "abrasive_disc"
+  },
+  {
+   "re": "^mandrin\\w*|^adaptor\\w*\\b.*\\b(?:sds|mandrin\\w*)\\b",
+   "role": "drill_chuck"
+  },
+  {
+   "re": "\\b(?:dalt\\w*|chisel)\\b|\\bspit\\w*\\b.*\\bsds\\b",
+   "role": "sds_chisel",
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+  },
+  {
+   "re": "\\bburghi\\w*\\b|\\bdrill\\s+bit\\w*\\b",
+   "role": "drill_bit",
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+  },
+  {
+   "re": "\\b(?:biti|bit)\\b|\\bvarf\\w*\\s+(?:de\\s+)?insurubare\\b",
+   "role": "screwdriver_bit",
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+  },
+  {
+   "re": "\\bciocan\\w*\\s+(?:rotopercut\\w*|demolator\\w*|percutor\\w*)|\\brotopercutor\\w*\\b",
+   "role": "rotary_hammer"
+  },
+  {
+   "re": "\\bmasin\\w*\\s+de\\s+insurubat\\s+cu\\s+impact\\b|\\bsurubelni\\w*\\s+cu\\s+impact\\b|\\bimpact\\s+driver\\b",
+   "role": "impact_driver"
+  },
+  {
+   "re": "\\bpolizor\\w*\\s+unghiular\\w*|^flex\\b|\\bangle\\s+grinder\\b",
+   "role": "angle_grinder"
+  },
+  {
+   "re": "\\bfierastra\\w*\\s+circular\\w*",
+   "role": "circular_saw"
+  },
+  {
+   "re": "\\bfierastra\\w*\\s+pendular\\w*",
+   "role": "jigsaw"
+  },
+  {
+   "re": "\\bmultitool\\b|\\bunealt\\w*\\s+(?:multifunctional\\w*|oscilant\\w*)|\\bmulti[\\s-]?cutter\\b|\\bmasin\\w*\\s+(?:multifunctional\\w*|oscilant\\w*)",
+   "role": "multitool"
+  },
+  {
+   "re": "\\bmasin\\w*\\s+de\\s+(?:gaurit|insurubat)\\b|\\bbormasin\\w*|\\bautofiletant\\w*",
+   "role": "drill_driver"
+  },
+  {
+   "re": "\\bacumulator\\w*\\b.*\\b\\d{1,2}(?:[.,]\\d)?\\s?ah\\b|\\bbattery\\s+pack\\b",
+   "role": "tool_battery"
+  }
+ ],
+ "veto": [
+  {
+   "role": "abrasive_disc",
+   "re": "^polizor\\w*",
+   "to": "angle_grinder"
+  },
+  {
+   "role": "diamond_disc",
+   "re": "^polizor\\w*",
+   "to": "angle_grinder"
+  },
+  {
+   "role": "diamond_disc",
+   "re": "^fierastra\\w*",
+   "to": "circular_saw"
+  },
+  {
+   "role": "circular_saw_blade",
+   "re": "^fierastra\\w*\\s+circular\\w*",
+   "to": "circular_saw"
+  },
+  {
+   "role": "jigsaw_blade",
+   "re": "^fierastra\\w*\\s+pendular\\w*",
+   "to": "jigsaw"
+  },
+  {
+   "role": "drill_chuck",
+   "re": "\\bburghi\\w*\\b",
+   "to": "drill_bit"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "drill_bit",
+   "re": "\\bset\\b.*\\b(?:biti|bit)\\b",
+   "what": "a set of drill bits and screwdriver bits: the shank of the set decides; look at the page"
+  },
+  {
+   "role": "tool_battery",
+   "re": "\\b(?:kit|set)\\b.*\\bincarcator\\w*\\b",
+   "what": "a starter kit (batteries and a charger): the platform decides both"
+  }
+ ]
+}

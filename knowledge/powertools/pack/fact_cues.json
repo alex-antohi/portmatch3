@@ -1,0 +1,34 @@
+{
+ "units": [
+  "mm",
+  "rpm",
+  "v",
+  "ah",
+  "m/s"
+ ],
+ "cues": [
+  "\\bsds[\\s-]?(?:plus|max)\\b",
+  "\\bx[\\s-]?lock\\b",
+  "\\bstarlock\\w*\\b",
+  "\\b(?:lxt|m18|m12|ampshare|cas)\\b",
+  "\\b\\d{4,5}\\s?(?:rpm|rot\\s?/\\s?min)\\b",
+  "\\b22[.,]23\\b",
+  "\\balezaj\\w*\\b",
+  "\\bcoad[aă]\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-11 with the powertools pack: shank, mount, platform, interface and speed words the build reads in a description"
+}

@@ -1,0 +1,6 @@
+{
+ "format": 1,
+ "market": "powertools",
+ "note": "Market knowledge for pair judging (docs/CRAWL_PLAN.md section C). No row yet: a future row could let a tool B give its holder, disc size or platform to an accessory A, with its basis.",
+ "rows": []
+}

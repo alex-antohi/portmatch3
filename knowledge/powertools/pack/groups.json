@@ -1,0 +1,46 @@
+[
+ [
+  "Scule",
+  [
+   "rotary_hammer",
+   "drill_driver",
+   "impact_driver",
+   "angle_grinder",
+   "circular_saw",
+   "jigsaw",
+   "multitool"
+  ]
+ ],
+ [
+  "Găurire și înșurubare",
+  [
+   "drill_bit",
+   "sds_chisel",
+   "screwdriver_bit",
+   "drill_chuck"
+  ]
+ ],
+ [
+  "Discuri pentru polizor",
+  [
+   "abrasive_disc",
+   "diamond_disc",
+   "sanding_disc"
+  ]
+ ],
+ [
+  "Pânze și lame",
+  [
+   "circular_saw_blade",
+   "jigsaw_blade",
+   "oscillating_blade"
+  ]
+ ],
+ [
+  "Acumulatori și încărcătoare",
+  [
+   "tool_battery",
+   "tool_charger"
+  ]
+ ]
+]

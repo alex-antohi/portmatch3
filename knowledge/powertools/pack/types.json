@@ -1,0 +1,285 @@
+[
+ {
+  "id": "powertools.rotary_hammer",
+  "name_ro": "Ciocane rotopercutoare (SDS-plus, SDS-max)",
+  "role": "host",
+  "aliases_ro": [
+   "ciocan rotopercutor",
+   "rotopercutor",
+   "ciocan demolator"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.drill_driver",
+  "name_ro": "Mașini de găurit și înșurubat",
+  "role": "host",
+  "aliases_ro": [
+   "masina de gaurit",
+   "bormasina",
+   "autofiletanta",
+   "masina de insurubat"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.impact_driver",
+  "name_ro": "Mașini de înșurubat cu impact",
+  "role": "host",
+  "aliases_ro": [
+   "masina de insurubat cu impact",
+   "impact driver"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.angle_grinder",
+  "name_ro": "Polizoare unghiulare",
+  "role": "host",
+  "aliases_ro": [
+   "polizor unghiular",
+   "flex"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.circular_saw",
+  "name_ro": "Fierăstraie circulare",
+  "role": "host",
+  "aliases_ro": [
+   "fierastrau circular"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.jigsaw",
+  "name_ro": "Fierăstraie pendulare",
+  "role": "host",
+  "aliases_ro": [
+   "fierastrau pendular"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.multitool",
+  "name_ro": "Unelte oscilante multifuncționale (multitool)",
+  "role": "host",
+  "aliases_ro": [
+   "multitool",
+   "unealta multifunctionala",
+   "unealta oscilanta"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v",
+   "osc_interface"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.drill_bit",
+  "name_ro": "Burghie",
+  "role": "tool",
+  "aliases_ro": [
+   "burghiu",
+   "burghie",
+   "burghiu sds"
+  ],
+  "ports": [
+   "shank",
+   "shank_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.sds_chisel",
+  "name_ro": "Dălți și spițuri SDS",
+  "role": "tool",
+  "aliases_ro": [
+   "dalta sds",
+   "spit sds",
+   "dalta"
+  ],
+  "ports": [
+   "shank"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.screwdriver_bit",
+  "name_ro": "Biți de înșurubare",
+  "role": "tool",
+  "aliases_ro": [
+   "bit",
+   "biti",
+   "set biti"
+  ],
+  "ports": [
+   "shank"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.drill_chuck",
+  "name_ro": "Mandrine și adaptoare de prindere",
+  "role": "adapter",
+  "aliases_ro": [
+   "mandrina",
+   "adaptor sds"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.abrasive_disc",
+  "name_ro": "Discuri de debitare și polizare pentru polizor",
+  "role": "consumable",
+  "aliases_ro": [
+   "disc debitare",
+   "disc polizare",
+   "disc lamelar",
+   "disc flex"
+  ],
+  "ports": [
+   "disc_mm",
+   "disc_max_rpm",
+   "grinder_mount"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.diamond_disc",
+  "name_ro": "Discuri diamantate",
+  "role": "consumable",
+  "aliases_ro": [
+   "disc diamantat"
+  ],
+  "ports": [
+   "disc_mm",
+   "disc_max_rpm",
+   "grinder_mount"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.sanding_disc",
+  "name_ro": "Discuri și foi de șlefuire (cu arici)",
+  "role": "consumable",
+  "aliases_ro": [
+   "disc slefuire",
+   "foaie abraziva"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.circular_saw_blade",
+  "name_ro": "Pânze pentru fierăstrău circular",
+  "role": "consumable",
+  "aliases_ro": [
+   "panza circular",
+   "disc fierastrau circular"
+  ],
+  "ports": [
+   "blade_mm",
+   "blade_bore",
+   "blade_max_rpm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.jigsaw_blade",
+  "name_ro": "Pânze pentru fierăstrău pendular",
+  "role": "consumable",
+  "aliases_ro": [
+   "panza pendular",
+   "lama traforaj"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.oscillating_blade",
+  "name_ro": "Lame și accesorii pentru multitool",
+  "role": "consumable",
+  "aliases_ro": [
+   "lama multitool",
+   "accesoriu starlock"
+  ],
+  "ports": [
+   "osc_interface"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.tool_battery",
+  "name_ro": "Acumulatori pentru scule electrice",
+  "role": "component",
+  "aliases_ro": [
+   "acumulator",
+   "baterie scule"
+  ],
+  "ports": [
+   "battery_platform",
+   "battery_ah",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "powertools.tool_charger",
+  "name_ro": "Încărcătoare pentru acumulatori de scule",
+  "role": "component",
+  "aliases_ro": [
+   "incarcator"
+  ],
+  "ports": [
+   "battery_platform",
+   "voltage_v"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

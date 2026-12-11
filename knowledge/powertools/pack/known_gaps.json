@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "powertools.drilling",
+  "detail": "screw drive profile (v1 bit_drive: PH2, PZ2, T25 bit vs screw, standard ISO 8764 / ISO 10664, not verified): screws are not in this market; no source read; dropped"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "powertools.drilling",
+  "detail": "drill bit diameter vs wall plug (v1 bit_diameter) and anchor loads (v1 anchor_metal_load, anchor_plastic_load, hammer_mode): fixings are another market; dropped"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "powertools.battery_platform",
+  "detail": "battery adapters between platforms (v1 adapter_from, adapter_to; adapter_bridge kind removed in v3): an adapter page names two platforms = conflict = unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "powertools.sawing",
+  "detail": "jigsaw blade T-shank vs U-shank (v1 pendulum_shank, standard, not verified): no maker quote says a T blade does not fit a U holder (dual-shank blades exist); jigsaw_blade has no rule"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "powertools.grinding",
+  "detail": "sanding discs vs the sander pad (v1 sander_attach, hook-and-loop, pad side not seen) and rotary tool collets (v1 cutoff_collet 2,35 / 3,2 mm): roles out of the engine; no source read"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "powertools.grinding",
+  "detail": "disc material (metal, inox, stone) vs the work: practice, no fit rule; a value only in the title"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "powertools.drilling",
+  "detail": "the buyer's tool model: no host table in v3; the buyer picks the holder, the chuck size, the disc size, the rpm and the platform himself"
+ }
+]

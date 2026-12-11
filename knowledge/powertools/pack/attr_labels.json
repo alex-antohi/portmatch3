@@ -1,0 +1,18 @@
+{
+ "shank": "tipul cozii",
+ "tool_holder": "prinderea sculei",
+ "shank_mm": "diametrul cozii (mm)",
+ "chuck_max_mm": "capacitatea mandrinei (mm)",
+ "disc_mm": "diametrul discului (mm)",
+ "disc_max_rpm": "turația maximă a discului (rot/min)",
+ "grinder_rpm": "turația polizorului (rot/min)",
+ "grinder_mount": "prinderea discului (22,23 mm, X-LOCK)",
+ "blade_mm": "diametrul pânzei (mm)",
+ "blade_bore": "alezajul pânzei (mm)",
+ "blade_max_rpm": "turația maximă a pânzei (rot/min)",
+ "saw_rpm": "turația fierăstrăului (rot/min)",
+ "battery_platform": "sistemul de acumulatori",
+ "battery_ah": "capacitatea acumulatorului (Ah)",
+ "voltage_v": "tensiunea (V)",
+ "osc_interface": "prinderea accesoriului multitool"
+}

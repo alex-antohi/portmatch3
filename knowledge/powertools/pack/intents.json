@@ -1,0 +1,165 @@
+[
+ {
+  "id": "powertools.drilling",
+  "goal_ro": "Burghie, dălți și biți potriviți prinderii sculei tale (SDS-plus, SDS-max, mandrină, 1/4\")",
+  "phrases_ro": [
+   "burghiu sds plus",
+   "burghiu beton",
+   "dalta sds max",
+   "set biti",
+   "burghie metal"
+  ],
+  "slots": [
+   {
+    "role": "bit",
+    "node_ids": [
+     "powertools.drill_bit",
+     "powertools.sds_chisel",
+     "powertools.screwdriver_bit"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "tool",
+    "node_ids": [
+     "powertools.rotary_hammer",
+     "powertools.drill_driver",
+     "powertools.impact_driver"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "powertools.grinding",
+  "goal_ro": "Discuri pentru polizorul tău (diametru, turație, X-LOCK)",
+  "phrases_ro": [
+   "disc debitare 125",
+   "disc flex 230",
+   "disc diamantat",
+   "disc x-lock",
+   "disc lamelar"
+  ],
+  "slots": [
+   {
+    "role": "disc",
+    "node_ids": [
+     "powertools.abrasive_disc",
+     "powertools.diamond_disc"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "grinder",
+    "node_ids": [
+     "powertools.angle_grinder"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "powertools.sawing",
+  "goal_ro": "Pânză pentru fierăstrăul tău circular (diametru, alezaj, turație)",
+  "phrases_ro": [
+   "panza circular 190x30",
+   "disc fierastrau circular",
+   "panza lemn 48 dinti"
+  ],
+  "slots": [
+   {
+    "role": "blade",
+    "node_ids": [
+     "powertools.circular_saw_blade"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "saw",
+    "node_ids": [
+     "powertools.circular_saw"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "powertools.battery_platform",
+  "goal_ro": "Acumulator, încărcător sau sculă fără acumulator pentru sistemul pe care îl ai",
+  "phrases_ro": [
+   "acumulator 18v",
+   "acumulator makita lxt",
+   "acumulator milwaukee m18",
+   "incarcator acumulator",
+   "ampshare"
+  ],
+  "slots": [
+   {
+    "role": "battery",
+    "node_ids": [
+     "powertools.tool_battery"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "charger",
+    "node_ids": [
+     "powertools.tool_charger"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "tool",
+    "node_ids": [
+     "powertools.rotary_hammer",
+     "powertools.drill_driver",
+     "powertools.impact_driver",
+     "powertools.angle_grinder",
+     "powertools.circular_saw",
+     "powertools.jigsaw",
+     "powertools.multitool"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "powertools.multitool",
+  "goal_ro": "Lame pentru unealta ta oscilantă (Starlock, StarlockPlus, StarlockMax, OIS)",
+  "phrases_ro": [
+   "lama multitool",
+   "starlock",
+   "starlock plus",
+   "lama oscilanta"
+  ],
+  "slots": [
+   {
+    "role": "blade",
+    "node_ids": [
+     "powertools.oscillating_blade"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

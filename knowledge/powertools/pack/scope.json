@@ -1,0 +1,23 @@
+{
+ "in_scope": [
+  "abrasive_disc",
+  "angle_grinder",
+  "circular_saw",
+  "circular_saw_blade",
+  "diamond_disc",
+  "drill_bit",
+  "drill_chuck",
+  "drill_driver",
+  "impact_driver",
+  "jigsaw",
+  "jigsaw_blade",
+  "multitool",
+  "oscillating_blade",
+  "rotary_hammer",
+  "sanding_disc",
+  "screwdriver_bit",
+  "sds_chisel",
+  "tool_battery",
+  "tool_charger"
+ ]
+}

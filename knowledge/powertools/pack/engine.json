@@ -1,0 +1,980 @@
+{
+ "version": 2,
+ "main_slots": [
+  "shank",
+  "disc",
+  "mount",
+  "bore",
+  "blade",
+  "platform",
+  "osc"
+ ],
+ "labels": {
+  "shank": {
+   "sds_plus": "SDS-plus",
+   "sds_max": "SDS-max",
+   "hex_1_4": "hexagonală 1/4\"",
+   "round": "rotundă (cilindrică)"
+  },
+  "tool_holder": {
+   "sds_plus": "SDS-plus",
+   "sds_max": "SDS-max",
+   "jaw_chuck": "mandrină cu bacuri (cu cheie sau rapidă)",
+   "hex_1_4": "hexagonală 1/4\""
+  },
+  "grinder_mount": {
+   "b22": "clasică (gaură 22,23 mm, flanșă și piuliță M14)",
+   "x_lock": "X-LOCK"
+  },
+  "blade_bore": {
+   "10": "10 mm",
+   "16": "16 mm",
+   "20": "20 mm",
+   "22.23": "22,23 mm",
+   "25.4": "25,4 mm",
+   "30": "30 mm"
+  },
+  "battery_platform": {
+   "bosch_pro_18v": "Bosch Professional 18V (AMPShare)",
+   "bosch_pro_12v": "Bosch Professional 12V",
+   "makita_lxt": "Makita LXT 18V",
+   "milwaukee_m18": "Milwaukee M18",
+   "milwaukee_m12": "Milwaukee M12",
+   "metabo_cas_18v": "CAS 18V (Metabo și partenerii)"
+  },
+  "osc_interface": {
+   "starlock": "Starlock",
+   "starlock_plus": "StarlockPlus",
+   "starlock_max": "StarlockMax",
+   "ois": "OIS"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga scula ta: prinderea (SDS-plus, mandrină), discul și turația polizorului, pânza fierăstrăului sau sistemul de acumulatori; fiecare produs primește un verdict.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se leagă de acest produs; deschide pagina produsului."
+ },
+ "rules": [
+  {
+   "id": "bit_shank",
+   "slot": "shank",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "drill_bit",
+    "sds_chisel",
+    "screwdriver_bit"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.shank",
+     "empty": true
+    }
+   },
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+    "quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks.",
+    "text": "v1 rules bit_shank (practice, warn) and graph rules 208/510: the tool holder decides the shank. SDS-plus (10 mm) and SDS-max (18 mm) do not fit each other; a round or hex shank needs a chuck; a hex 1/4\" holder takes only hex"
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.tool_holder",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: produsul are coada {sp.shank|lab:shank}; spune ce prindere are scula ta (SDS-plus, SDS-max, mandrină cu bacuri sau 1/4\")."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.shank",
+          "eq": "sds_plus"
+         },
+         {
+          "p": "h.tool_holder",
+          "eq": "sds_plus"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.shank",
+          "eq": "sds_max"
+         },
+         {
+          "p": "h.tool_holder",
+          "eq": "sds_max"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.shank",
+          "eq": "hex_1_4"
+         },
+         {
+          "p": "h.tool_holder",
+          "eq": "hex_1_4"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: coada {sp.shank|lab:shank} intră în prinderea {h.tool_holder|lab:tool_holder} a sculei tale."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.shank",
+          "eq": "sds_plus"
+         },
+         {
+          "p": "h.tool_holder",
+          "eq": "sds_max"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.shank",
+          "eq": "sds_max"
+         },
+         {
+          "p": "h.tool_holder",
+          "eq": "sds_plus"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: coada {sp.shank|lab:shank} nu intră în prinderea {h.tool_holder|lab:tool_holder} (SDS-plus are 10 mm, SDS-max 18 mm)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "in": [
+         "sds_plus",
+         "sds_max"
+        ]
+       },
+       {
+        "p": "h.tool_holder",
+        "eq": "hex_1_4"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: coada {sp.shank|lab:shank} nu intră în prinderea hexagonală 1/4\" a sculei tale."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "in": [
+         "round",
+         "hex_1_4"
+        ]
+       },
+       {
+        "p": "h.tool_holder",
+        "in": [
+         "sds_plus",
+         "sds_max"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: prinderea {h.tool_holder|lab:tool_holder} ține doar cozi {h.tool_holder|lab:tool_holder}; coada {sp.shank|lab:shank} cere o mandrină de schimb sau un adaptor."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "eq": "round"
+       },
+       {
+        "p": "h.tool_holder",
+        "eq": "hex_1_4"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: prinderea hexagonală 1/4\" nu ține o coadă rotundă; trebuie o mașină cu mandrină."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "in": [
+         "sds_plus",
+         "sds_max"
+        ]
+       },
+       {
+        "p": "h.tool_holder",
+        "eq": "jaw_chuck"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "basis": "practice",
+     "msg": "Atenție: coada {sp.shank|lab:shank} e făcută pentru ciocane rotopercutoare {sp.shank|lab:shank}; într-o mandrină cu bacuri nu e prinsă cum trebuie."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "eq": "hex_1_4"
+       },
+       {
+        "p": "h.tool_holder",
+        "eq": "jaw_chuck"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: o coadă hexagonală 1/4\" nu se prinde sigur în orice mandrină cu bacuri; verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "eq": "round"
+       },
+       {
+        "p": "h.tool_holder",
+        "eq": "jaw_chuck"
+       },
+       {
+        "p": "sp.shank_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: coada e rotundă, dar pagina nu scrie diametrul ei; verifică dacă intră în mandrina ta."
+    }
+   ],
+   "note": "a page with two shanks (an adapter) is a conflict = unknown; a bare «SDS» is not read as SDS-plus (open question)",
+   "evidence_id": "bosch_sds_plus",
+   "evidence_ids": [
+    "bosch_sds_plus",
+    "bosch_sds_chuck",
+    "baer_sds_max",
+    "baer_sds_plus",
+    "ruko_round",
+    "ruko_hex",
+    "ruko_not_universal"
+   ],
+   "evidence_url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+   "evidence_quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks."
+  },
+  {
+   "id": "chuck_capacity",
+   "slot": "chuck",
+   "kind": "range_fit",
+   "basis": "physical",
+   "roles": [
+    "drill_bit"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.shank",
+      "eq": "round"
+     },
+     {
+      "not": {
+       "p": "sp.shank_mm",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "x": "h.chuck_max_mm",
+   "range": {
+    "min": "sp.shank_mm"
+   },
+   "unit": "mm",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.bosch-professional.com/gb/en/products/gsb-18v-55-06019H5372",
+    "quote": "Chuck capacity, min./max. 1.5 / 13 mm",
+    "text": "a drill states the largest shank its chuck clamps (Bosch «1.5 / 13 mm», Makita «1/2\"»); a thicker round shank does not enter"
+   },
+   "msgs": {
+    "ok": "Se potrivește: coada de {sp.shank_mm|fmt} mm intră în mandrina ta (până la {x} mm).",
+    "below": "Nu se potrivește: coada are {sp.shank_mm|fmt} mm, iar mandrina ta strânge cel mult {x} mm.",
+    "missing_host": "Nu știm: coada are {sp.shank_mm|fmt} mm; spune cât strânge mandrina ta (ex. 10 sau 13 mm)."
+   },
+   "note": "only a round shank with its diameter on the page; the lower limit of a chuck (1,5 mm) is not checked",
+   "evidence_id": "bosch_gsb_chuck",
+   "evidence_ids": [
+    "bosch_gsb_chuck",
+    "makita_chuck",
+    "ruko_round"
+   ],
+   "evidence_url": "https://www.bosch-professional.com/gb/en/products/gsb-18v-55-06019H5372",
+   "evidence_quote": "Chuck capacity, min./max. 1.5 / 13 mm"
+  },
+  {
+   "id": "disc_diameter",
+   "slot": "disc",
+   "kind": "range_fit",
+   "basis": "safety",
+   "roles": [
+    "abrasive_disc",
+    "diamond_disc"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.disc_mm",
+     "empty": true
+    }
+   },
+   "x": "h.disc_mm",
+   "range": {
+    "min": "sp.disc_mm"
+   },
+   "unit": "mm",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The outside diameter and the thickness of your accessory must be within",
+    "text": "v1 rule saw_outer (enum, tolerance 0 assumed) for discs: a disc larger than the tool size cannot be guarded (EN 62841-2-3 warning text)"
+   },
+   "msgs": {
+    "ok": "Se potrivește: discul de {sp.disc_mm|fmt} mm nu e mai mare decât discul polizorului tău ({x} mm).",
+    "below": "Nu se potrivește: discul are {sp.disc_mm|fmt} mm, iar polizorul tău ia discuri de {x} mm; un disc mai mare nu intră sub apărătoare.",
+    "missing_host": "Nu știm: discul are {sp.disc_mm|fmt} mm; spune ce diametru de disc ia polizorul tău (ex. 125 mm)."
+   },
+   "evidence_id": "bosch_outside_diameter",
+   "evidence_ids": [
+    "bosch_outside_diameter",
+    "weiler_guard"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The outside diameter and the thickness of your accessory must be within"
+  },
+  {
+   "id": "disc_diameter_small",
+   "slot": "disc_small",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "abrasive_disc",
+    "diamond_disc"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.disc_mm",
+     "empty": true
+    }
+   },
+   "x": "h.disc_mm",
+   "range": {
+    "max": "sp.disc_mm"
+   },
+   "unit": "mm",
+   "msgs": {
+    "ok": "Se potrivește: discul are diametrul polizorului tău.",
+    "above": "Atenție: discul are doar {sp.disc_mm|fmt} mm, iar polizorul tău e pentru discuri de {x} mm; apărătoarea și flanșele sunt pentru alt diametru."
+   },
+   "note": "a smaller disc: a warning (no source says it cannot be used); the speed rule blocks a disc rated below the tool speed",
+   "evidence_id": "bosch_worn_wheels",
+   "evidence_ids": [
+    "bosch_worn_wheels",
+    "weiler_match"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "Do not use worn down wheels from larger power tools."
+  },
+  {
+   "id": "disc_speed",
+   "slot": "disc_rpm",
+   "kind": "range_fit",
+   "basis": "safety",
+   "roles": [
+    "abrasive_disc",
+    "diamond_disc"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.disc_max_rpm",
+     "empty": true
+    }
+   },
+   "x": "h.grinder_rpm",
+   "range": {
+    "max": "sp.disc_max_rpm"
+   },
+   "unit": "rot/min",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The rated speed of the accessory must be at least equal to",
+    "text": "new: the maximum speed marked on the disc (EN 12413 bonded abrasives, EN 13236 diamond) is at least the tool no-load speed"
+   },
+   "msgs": {
+    "ok": "Se potrivește: discul suportă {sp.disc_max_rpm|fmt} rot/min, cel puțin turația polizorului tău ({x} rot/min).",
+    "above": "Nu se potrivește: discul suportă cel mult {sp.disc_max_rpm|fmt} rot/min, iar polizorul tău merge la {x} rot/min; discul se poate sparge.",
+    "missing_host": "Nu știm: discul suportă cel mult {sp.disc_max_rpm|fmt} rot/min; spune turația maximă a polizorului tău (scrisă pe sculă)."
+   },
+   "evidence_id": "bosch_rated_speed",
+   "evidence_ids": [
+    "bosch_rated_speed",
+    "nsw_speed",
+    "weiler_rpm"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The rated speed of the accessory must be at least equal to"
+  },
+  {
+   "id": "grinder_mount",
+   "slot": "mount",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "abrasive_disc",
+    "diamond_disc"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.grinder_mount",
+     "empty": true
+    }
+   },
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.bosch-professional.com/gb/en/x-lock/",
+    "quote": "This is not possible because the accessories require a corresponding X-LOCK interface.",
+    "text": "new: an X-LOCK grinder takes only X-LOCK accessories (Bosch, Makita); an X-LOCK disc of 115/125 mm also fits a conventional M14 grinder with 22,23 mm flanges"
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.grinder_mount",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: discul are prinderea {sp.grinder_mount|lab:grinder_mount}; spune dacă polizorul tău are X-LOCK sau prindere clasică (piuliță, 22,23 mm)."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.grinder_mount",
+          "eq": "b22"
+         },
+         {
+          "p": "h.grinder_mount",
+          "eq": "b22"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.grinder_mount",
+          "eq": "x_lock"
+         },
+         {
+          "p": "h.grinder_mount",
+          "eq": "x_lock"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: discul are prinderea {sp.grinder_mount|lab:grinder_mount}, ca polizorul tău."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "b22"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "x_lock"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: polizorul tău are X-LOCK și ia doar discuri X-LOCK; discul acesta are gaură de 22,23 mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "x_lock"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "b22"
+       },
+       {
+        "p": "sp.disc_mm",
+        "lte": 125
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: un disc X-LOCK de {sp.disc_mm|fmt} mm se prinde și pe un polizor clasic (cu flanșă și piuliță)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "x_lock"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "b22"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: producătorii spun că discurile X-LOCK de 115 și 125 mm merg pe polizoare clasice; pentru acest disc pagina nu spune; verifică."
+    }
+   ],
+   "note": "a disc page that names X-LOCK and 22,23 mm is X-LOCK (refine); 10 mm mini discs are not read",
+   "evidence_id": "bosch_xlock_no_conv",
+   "evidence_ids": [
+    "bosch_xlock_no_conv",
+    "bosch_xlock_back",
+    "makita_xlock_only",
+    "makita_nz_xlock",
+    "nsw_fit"
+   ],
+   "evidence_url": "https://www.bosch-professional.com/gb/en/x-lock/",
+   "evidence_quote": "This is not possible because the accessories require a corresponding X-LOCK interface."
+  },
+  {
+   "id": "blade_bore",
+   "slot": "bore",
+   "kind": "enum_fit",
+   "basis": "physical",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "host": "h.blade_bore",
+   "prod": "sp.blade_bore",
+   "enum": [
+    "10",
+    "16",
+    "20",
+    "22.23",
+    "25.4",
+    "30"
+   ],
+   "labels": "blade_bore",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+    "quote": "Always use blades with correct size and shape (diamond versus round) of arbour holes.",
+    "text": "v1 rule saw_arbor (enum num, tolerance 0 assumed): a blade whose bore does not match the arbor runs off-centre; a reducing ring the page lists is one more accepted bore"
+   },
+   "msgs": {
+    "fits": "Se potrivește: pânza are alezajul {prod_lab}, iar axul fierăstrăului tău are {host_lab}.",
+    "block": "Nu se potrivește: pânza are alezajul {prod_lab}, iar axul fierăstrăului tău are {host_lab}; fără inelul potrivit pânza merge excentric.",
+    "missing_prod": "Nu știm: pagina nu scrie alezajul pânzei (ex. 190x30 mm); verifică pe pagina produsului.",
+    "missing_host": "Nu știm: spune alezajul (diametrul axului) fierăstrăului tău (ex. 20 sau 30 mm).",
+    "out_of_enum": "Nu știm: pagina scrie un alezaj pe care nu îl știm compara."
+   },
+   "note": "blade_bore is a list: «30 mm cu inel de 20 mm» gives [20, 30]",
+   "evidence_id": "bosch_saw_arbour",
+   "evidence_ids": [
+    "bosch_saw_arbour",
+    "nsw_fit"
+   ],
+   "evidence_url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+   "evidence_quote": "Always use blades with correct size and shape (diamond versus round) of arbour holes."
+  },
+  {
+   "id": "blade_diameter",
+   "slot": "blade",
+   "kind": "range_fit",
+   "basis": "safety",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.blade_mm",
+     "empty": true
+    }
+   },
+   "x": "h.blade_mm",
+   "range": {
+    "min": "sp.blade_mm"
+   },
+   "unit": "mm",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The outside diameter and the thickness of your accessory must be within",
+    "text": "v1 rule saw_outer: a blade larger than the saw takes does not fit under the guard"
+   },
+   "msgs": {
+    "ok": "Se potrivește: pânza de {sp.blade_mm|fmt} mm nu e mai mare decât pânza fierăstrăului tău ({x} mm).",
+    "below": "Nu se potrivește: pânza are {sp.blade_mm|fmt} mm, iar fierăstrăul tău ia pânze de {x} mm; nu intră sub apărătoare.",
+    "missing_host": "Nu știm: pânza are {sp.blade_mm|fmt} mm; spune ce diametru de pânză ia fierăstrăul tău (ex. 190 mm)."
+   },
+   "evidence_id": "bosch_outside_diameter",
+   "evidence_ids": [
+    "bosch_outside_diameter",
+    "weiler_guard"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The outside diameter and the thickness of your accessory must be within"
+  },
+  {
+   "id": "blade_diameter_small",
+   "slot": "blade_small",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.blade_mm",
+     "empty": true
+    }
+   },
+   "x": "h.blade_mm",
+   "range": {
+    "max": "sp.blade_mm"
+   },
+   "unit": "mm",
+   "msgs": {
+    "ok": "Se potrivește: pânza are diametrul fierăstrăului tău.",
+    "above": "Atenție: pânza are doar {sp.blade_mm|fmt} mm, iar fierăstrăul tău e pentru {x} mm; adâncimea de tăiere scade."
+   },
+   "note": "v1 saw_outer was an equality; a smaller blade still mounts: a warning",
+   "evidence_id": "weiler_match",
+   "evidence_ids": [
+    "weiler_match"
+   ],
+   "evidence_url": "https://www.weilerabrasives.com/en/na-articles/improve_safety_when_using_power_tools_and_accessories",
+   "evidence_quote": "Matching the speed and size of the accessory to the speed and size"
+  },
+  {
+   "id": "blade_speed",
+   "slot": "blade_rpm",
+   "kind": "range_fit",
+   "basis": "safety",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.blade_max_rpm",
+     "empty": true
+    }
+   },
+   "x": "h.saw_rpm",
+   "range": {
+    "max": "sp.blade_max_rpm"
+   },
+   "unit": "rot/min",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
+    "quote": "Only use saw blades the maximum permitted speed of which is higher than",
+    "text": "new: the maximum speed of the blade (EN 847-1 marking) is higher than the saw no-load speed"
+   },
+   "msgs": {
+    "ok": "Se potrivește: pânza suportă {sp.blade_max_rpm|fmt} rot/min, cel puțin turația fierăstrăului tău ({x} rot/min).",
+    "above": "Nu se potrivește: pânza suportă cel mult {sp.blade_max_rpm|fmt} rot/min, iar fierăstrăul tău merge la {x} rot/min.",
+    "missing_host": "Nu știm: pânza suportă cel mult {sp.blade_max_rpm|fmt} rot/min; spune turația în gol a fierăstrăului tău."
+   },
+   "evidence_id": "bosch_saw_speed",
+   "evidence_ids": [
+    "bosch_saw_speed",
+    "weiler_rpm"
+   ],
+   "evidence_url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
+   "evidence_quote": "Only use saw blades the maximum permitted speed of which is higher than"
+  },
+  {
+   "id": "battery_platform",
+   "slot": "platform",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "tool_battery",
+    "tool_charger"
+   ],
+   "host": "h.battery_platform",
+   "prod": "sp.battery_platform",
+   "enum": [
+    "bosch_pro_18v",
+    "bosch_pro_12v",
+    "makita_lxt",
+    "milwaukee_m18",
+    "milwaukee_m12",
+    "metabo_cas_18v"
+   ],
+   "labels": "battery_platform",
+   "msgs": {
+    "fits": "Se potrivește: produsul e din sistemul {prod_lab}, ca acumulatorii tăi.",
+    "block": "Nu se potrivește: produsul e din sistemul {prod_lab}, iar acumulatorii tăi sunt {host_lab}; sistemele nu se îmbină (nici la aceeași tensiune).",
+    "missing_prod": "Nu știm: pagina nu scrie sistemul de acumulatori (ex. LXT, M18, AMPShare, CAS); 18 V singur nu ajunge.",
+    "missing_host": "Nu știm: spune ce sistem de acumulatori ai (ex. Makita LXT, Milwaukee M18, Bosch AMPShare, CAS).",
+    "out_of_enum": "Nu știm: pagina scrie un sistem de acumulatori pe care nu îl știm compara."
+   },
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.milwaukeetool.com/products/batteries-and-chargers/m18-batteries-and-chargers",
+    "quote": "All M18™ Batteries are compatible with M18™ tools & chargers.",
+    "text": "v1 rules battery_sys, charger_sys (enum_fit, standard): a battery or a charger fits the tools of its own platform (maker system or alliance), never by the voltage alone"
+   },
+   "note": "an adapter between two platforms names two values: conflict = unknown. Bosch «Power for ALL» (green) is not read (open question)",
+   "evidence_id": "milwaukee_m18",
+   "evidence_ids": [
+    "milwaukee_m18",
+    "ampshare_bosch",
+    "metabo_cas",
+    "makita_lxt"
+   ],
+   "evidence_url": "https://www.milwaukeetool.com/products/batteries-and-chargers/m18-batteries-and-chargers",
+   "evidence_quote": "All M18™ Batteries are compatible with M18™ tools & chargers."
+  },
+  {
+   "id": "tool_platform",
+   "slot": "platform",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "rotary_hammer",
+    "drill_driver",
+    "impact_driver",
+    "angle_grinder",
+    "circular_saw",
+    "jigsaw",
+    "multitool"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.battery_platform",
+     "empty": true
+    }
+   },
+   "host": "h.battery_platform",
+   "prod": "sp.battery_platform",
+   "enum": [
+    "bosch_pro_18v",
+    "bosch_pro_12v",
+    "makita_lxt",
+    "milwaukee_m18",
+    "milwaukee_m12",
+    "metabo_cas_18v"
+   ],
+   "labels": "battery_platform",
+   "msgs": {
+    "fits": "Se potrivește: produsul e din sistemul {prod_lab}, ca acumulatorii tăi.",
+    "block": "Nu se potrivește: produsul e din sistemul {prod_lab}, iar acumulatorii tăi sunt {host_lab}; sistemele nu se îmbină (nici la aceeași tensiune).",
+    "missing_prod": "Nu știm: pagina nu scrie sistemul de acumulatori (ex. LXT, M18, AMPShare, CAS); 18 V singur nu ajunge.",
+    "missing_host": "Nu știm: spune ce sistem de acumulatori ai (ex. Makita LXT, Milwaukee M18, Bosch AMPShare, CAS).",
+    "out_of_enum": "Nu știm: pagina scrie un sistem de acumulatori pe care nu îl știm compara."
+   },
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.ampshare.com/us/en/",
+    "quote": "AMPShare™ batteries are compatible with Bosch 18V tools and chargers",
+    "text": "v1 rule battery_sys: a cordless tool sold «fără acumulator» takes the batteries of its platform only"
+   },
+   "note": "a corded tool or a page without a platform: the rule does not apply",
+   "evidence_id": "ampshare_bosch",
+   "evidence_ids": [
+    "ampshare_bosch",
+    "milwaukee_m18",
+    "metabo_cas",
+    "makita_lxt"
+   ],
+   "evidence_url": "https://www.ampshare.com/us/en/",
+   "evidence_quote": "AMPShare™ batteries are compatible with Bosch 18V tools and chargers"
+  },
+  {
+   "id": "lxt_star",
+   "slot": "platform_note",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "tool_battery"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.battery_platform",
+      "eq": "makita_lxt"
+     },
+     {
+      "p": "h.battery_platform",
+      "eq": "makita_lxt"
+     },
+     {
+      "p": "sp.battery_ah",
+      "gte": 4
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: un acumulator LXT de {sp.battery_ah|fmt} Ah merge doar pe sculele LXT cu stea pe placa de contact; pe sculele vechi Makita cere 1,5 sau 3,0 Ah."
+    }
+   ],
+   "note": "Makita: the 4.0, 5.0 and 6.0 Ah LXT batteries work only on tools with the star (Star Protection)",
+   "evidence_id": "makita_lxt_star",
+   "evidence_ids": [
+    "makita_lxt_star"
+   ],
+   "evidence_url": "https://www.makita.co.nz/technology/LXT.lsd",
+   "evidence_quote": "For other 18V LXT tools please use 3.0Ah (BL1830) or 1.5Ah (BL1815N) batteries."
+  },
+  {
+   "id": "osc_interface",
+   "slot": "osc",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "oscillating_blade"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.osc_interface",
+     "empty": true
+    }
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.osc_interface",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: accesoriul are prinderea {sp.osc_interface|lab:osc_interface}; spune ce prindere are unealta ta oscilantă (Starlock, StarlockPlus, StarlockMax, OIS)."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.osc_interface",
+          "eq": "starlock"
+         },
+         {
+          "p": "h.osc_interface",
+          "in": [
+           "starlock",
+           "starlock_plus",
+           "starlock_max",
+           "ois"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.osc_interface",
+          "eq": "starlock_plus"
+         },
+         {
+          "p": "h.osc_interface",
+          "in": [
+           "starlock_plus",
+           "starlock_max"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.osc_interface",
+          "eq": "starlock_max"
+         },
+         {
+          "p": "h.osc_interface",
+          "eq": "starlock_max"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.osc_interface",
+          "eq": "ois"
+         },
+         {
+          "p": "h.osc_interface",
+          "eq": "ois"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: accesoriul {sp.osc_interface|lab:osc_interface} intră în prinderea {h.osc_interface|lab:osc_interface} a uneltei tale."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: accesoriul are prinderea {sp.osc_interface|lab:osc_interface}, iar unealta ta {h.osc_interface|lab:osc_interface}; sursele nu spun clar că se potrivesc; verifică lista producătorului."
+    }
+   ],
+   "note": "no block: whether a StarlockPlus or StarlockMax accessory fits a weaker tool, or an OIS accessory a Starlock tool, is not clear in the maker sources",
+   "evidence_id": "bosch_starlock_any",
+   "evidence_ids": [
+    "bosch_starlock_any",
+    "fein_three_fittings",
+    "fein_fits_all"
+   ],
+   "evidence_url": "https://www.boschtools.com/us/en/starlock/",
+   "evidence_quote": "STARLOCK® ACCESSORIES FIT ANY STARLOCK® OR OIS COMPATIBLE TOOL"
+  }
+ ]
+}

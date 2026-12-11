@@ -1,0 +1,93 @@
+{
+ "market": "powertools",
+ "note": "Reference buyers of the powertools market: the tool a buyer owns, as the values he types (holder, chuck size, disc size and speed, grinder mount, saw blade size, arbor and speed, battery platform, multitool interface). Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts (no single tool model): values inside the ranges the maker pages give (Bosch GSB 18V-55 chuck 1.5 / 13 mm, Makita 1/2\"; 125 mm grinders; X-LOCK; Bosch and Makita LXT, Milwaukee M18 platforms; Starlock classes).",
+ "slots_of_the_market": [
+  "battery_platform",
+  "blade_bore",
+  "blade_mm",
+  "chuck_max_mm",
+  "disc_mm",
+  "grinder_mount",
+  "grinder_rpm",
+  "osc_interface",
+  "saw_rpm",
+  "tool_holder"
+ ],
+ "hosts": {
+  "Mașină de găurit cu mandrină de 13 mm": {
+   "tool_holder": "jaw_chuck",
+   "chuck_max_mm": 13
+  },
+  "Ciocan rotopercutor SDS-plus": {
+   "tool_holder": "sds_plus"
+  },
+  "Polizor unghiular 125 mm, 11000 rot/min, prindere clasică": {
+   "disc_mm": 125,
+   "grinder_rpm": 11000,
+   "grinder_mount": "b22"
+  },
+  "Polizor unghiular X-LOCK 125 mm, 11500 rot/min": {
+   "disc_mm": 125,
+   "grinder_rpm": 11500,
+   "grinder_mount": "x_lock"
+  },
+  "Fierăstrău circular 190 mm, ax 30 mm, 5000 rot/min": {
+   "blade_mm": 190,
+   "blade_bore": "30",
+   "saw_rpm": 5000
+  },
+  "Fierăstrău circular 165 mm, ax 20 mm, 5000 rot/min": {
+   "blade_mm": 165,
+   "blade_bore": "20",
+   "saw_rpm": 5000
+  },
+  "Acumulatori Makita LXT 18V": {
+   "battery_platform": "makita_lxt"
+  },
+  "Acumulatori Milwaukee M18": {
+   "battery_platform": "milwaukee_m18"
+  },
+  "Unealtă oscilantă StarlockPlus": {
+   "osc_interface": "starlock_plus"
+  }
+ },
+ "host_sources": {
+  "Mașină de găurit cu mandrină de 13 mm": [
+   "https://www.bosch-professional.com/gb/en/products/gsb-18v-55-06019H5372",
+   "https://makitatools.com/products/details/XFD131"
+  ],
+  "Ciocan rotopercutor SDS-plus": [
+   "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+   "https://baer.tools/en/blog/what-makes-an-sds-drill-bit-special"
+  ],
+  "Polizor unghiular 125 mm, 11000 rot/min, prindere clasică": [
+   "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "https://www.safework.nsw.gov.au/resource-library/manufacturing/abrasive-wheels-fact-sheet"
+  ],
+  "Polizor unghiular X-LOCK 125 mm, 11500 rot/min": [
+   "https://www.bosch-professional.com/gb/en/x-lock/",
+   "https://makitatools.com/products/xlock"
+  ],
+  "Fierăstrău circular 190 mm, ax 30 mm, 5000 rot/min": [
+   "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+   "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
+   "https://www.weilerabrasives.com/en/na-articles/improve_safety_when_using_power_tools_and_accessories"
+  ],
+  "Fierăstrău circular 165 mm, ax 20 mm, 5000 rot/min": [
+   "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+   "https://www.safework.nsw.gov.au/resource-library/manufacturing/abrasive-wheels-fact-sheet"
+  ],
+  "Acumulatori Makita LXT 18V": [
+   "https://makitatools.com/lxt",
+   "https://www.makita.co.nz/technology/LXT.lsd"
+  ],
+  "Acumulatori Milwaukee M18": [
+   "https://www.milwaukeetool.com/products/batteries-and-chargers/m18-batteries-and-chargers",
+   "https://www.ampshare.com/us/en/"
+  ],
+  "Unealtă oscilantă StarlockPlus": [
+   "https://www.boschtools.com/us/en/starlock/",
+   "https://fein.com/en_uk/application-tips/starlock-faqs-everything-you-need-to-know/"
+  ]
+ }
+}

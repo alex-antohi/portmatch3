@@ -1,0 +1,29 @@
+{
+ "note": "a bit, disc, blade or battery depends on the tool of the person who gets it; no safe gift",
+ "host_roles": [
+  "rotary_hammer",
+  "drill_driver",
+  "impact_driver",
+  "angle_grinder",
+  "circular_saw",
+  "jigsaw",
+  "multitool"
+ ],
+ "host_brands": [
+  "bosch",
+  "makita",
+  "dewalt",
+  "milwaukee",
+  "metabo",
+  "fein",
+  "hikoki",
+  "einhell",
+  "ryobi",
+  "stanley",
+  "black+decker",
+  "worx"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Un burghiu, un disc, o pânză sau un acumulator depinde de scula celui care îl primește: prinderea, diametrul, turația, sistemul de acumulatori. Află-le întâi; fără ele nu există un cadou sigur aici."
+}

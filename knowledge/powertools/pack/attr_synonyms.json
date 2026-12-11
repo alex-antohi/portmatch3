@@ -1,0 +1,339 @@
+{
+ "shank": {
+  "type": "enum",
+  "keys": [
+   "tip coada",
+   "coada",
+   "tip prindere",
+   "prindere",
+   "sistem prindere",
+   "tija",
+   "shank"
+  ],
+  "roles": [
+   "drill_bit",
+   "sds_chisel",
+   "screwdriver_bit"
+  ],
+  "enum": {
+   "sds_max": [
+    "\\bsds[\\s-]?max\\b"
+   ],
+   "sds_plus": [
+    "\\bsds[\\s-]?(?:plus\\b|\\+)"
+   ],
+   "hex_1_4": [
+    "(?:hex\\w*|hexagonal\\w*)\\s*(?:de\\s*)?1\\s?/\\s?4",
+    "1\\s?/\\s?4\\s?(?:\"|”|\\'\\'|inch|inci|toli)?\\s*(?:hex\\b|hexagonal\\w*)",
+    "\\b(?:prindere|coada|tija)\\s+(?:hexagonala\\s+)?(?:de\\s+)?1\\s?/\\s?4"
+   ],
+   "round": [
+    "\\bcoada\\s+(?:rotunda|cilindrica)\\b",
+    "\\btija\\s+(?:rotunda|cilindrica)\\b",
+    "\\bround\\s+shank\\b"
+   ]
+  }
+ },
+ "shank_mm": {
+  "type": "number",
+  "keys": [
+   "diametru coada",
+   "diametru tija",
+   "diametru prindere"
+  ],
+  "roles": [
+   "drill_bit"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?:coad[aă]|tij[aă]|shank)\\s*(?:de\\s*)?(?:ø\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?)\\s?mm",
+   "^\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*mm\\s*$"
+  ]
+ },
+ "disc_mm": {
+  "type": "number",
+  "keys": [
+   "diametru disc",
+   "diametru exterior",
+   "diametrul discului",
+   "diametru exterior disc"
+  ],
+  "roles": [
+   "abrasive_disc",
+   "diamond_disc"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(76|100|105|115|125|150|180|230|300|350)\\s?(?:mm\\s?)?[x×]\\s?\\d",
+   "(?:disc\\w*|ø|diametru\\w*)\\D{0,25}?(?<![\\d.,])(76|100|105|115|125|150|180|230|300|350)\\s?mm\\b",
+   "^\\s*(76|100|105|115|125|150|180|230|300|350)\\s*mm\\s*$"
+  ]
+ },
+ "disc_max_rpm": {
+  "type": "number",
+  "keys": [
+   "turatie maxima",
+   "turatie max",
+   "viteza maxima",
+   "viteza maxima de rotatie",
+   "rpm max",
+   "turatie maxima admisa"
+  ],
+  "roles": [
+   "abrasive_disc",
+   "diamond_disc"
+  ],
+  "to": "rpm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)"
+  ]
+ },
+ "grinder_mount": {
+  "type": "enum",
+  "keys": [
+   "alezaj",
+   "diametru interior",
+   "orificiu",
+   "prindere",
+   "sistem prindere"
+  ],
+  "roles": [
+   "abrasive_disc",
+   "diamond_disc"
+  ],
+  "refine": {
+   "x_lock": "b22"
+  },
+  "enum": {
+   "x_lock": [
+    "\\bx[\\s-]?lock\\b"
+   ],
+   "b22": [
+    "(?<![\\d.,])22[.,]2(?:3)?(?![\\d.,])",
+    "(?<![\\d/])7\\s?/\\s?8\\s?(?:\"|”|\\'\\'|inch|inci|toli)"
+   ]
+  }
+ },
+ "blade_mm": {
+  "type": "number",
+  "keys": [
+   "diametru panza",
+   "diametru exterior",
+   "diametru disc",
+   "diametru lama"
+  ],
+  "roles": [
+   "circular_saw_blade"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(1[2-9]\\d|2\\d\\d|3[0-5]\\d)\\s?(?:mm\\s?)?[x×]\\s?\\d",
+   "(?:ø|diametru\\w*)\\s*:?\\s*(1[2-9]\\d|2\\d\\d|3[0-5]\\d)\\s?mm",
+   "^\\s*(1[2-9]\\d|2\\d\\d|3[0-5]\\d)\\s*mm\\s*$"
+  ]
+ },
+ "blade_bore": {
+  "type": "enum",
+  "multi": true,
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "keys": [
+   "alezaj",
+   "diametru interior",
+   "orificiu",
+   "diametru alezaj",
+   "gaura centrala"
+  ],
+  "roles": [
+   "circular_saw_blade"
+  ],
+  "enum": {
+   "10": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm\\s?)?[x×]\\s?)?10(?:[.,]0+)?(?![\\d.,])(?!\\s?(?:dinti|z\\b))",
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?10(?:[.,]0+)?(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura\\s+central\\w*|bore|arbore\\w*)\\s*:?\\s*(?:de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?10(?:[.,]0+)?(?![\\d.,])",
+    "\\binel\\w*\\s+(?:de\\s+)?reduc\\w*\\s*(?:la\\s*|de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?(?:/|la|-)\\s?)?10(?:[.,]0+)?(?![\\d.,])",
+    "^\\s*(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?10(?:[.,]0+)?\\s*(?:mm)?(?:\\s?/\\s?\\d{2}(?:[.,]\\d+)?\\s*(?:mm)?)?\\s*$"
+   ],
+   "16": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm\\s?)?[x×]\\s?)?16(?:[.,]0+)?(?![\\d.,])(?!\\s?(?:dinti|z\\b))",
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?16(?:[.,]0+)?(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura\\s+central\\w*|bore|arbore\\w*)\\s*:?\\s*(?:de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?16(?:[.,]0+)?(?![\\d.,])",
+    "\\binel\\w*\\s+(?:de\\s+)?reduc\\w*\\s*(?:la\\s*|de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?(?:/|la|-)\\s?)?16(?:[.,]0+)?(?![\\d.,])",
+    "^\\s*(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?16(?:[.,]0+)?\\s*(?:mm)?(?:\\s?/\\s?\\d{2}(?:[.,]\\d+)?\\s*(?:mm)?)?\\s*$"
+   ],
+   "20": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm\\s?)?[x×]\\s?)?20(?:[.,]0+)?(?![\\d.,])(?!\\s?(?:dinti|z\\b))",
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?20(?:[.,]0+)?(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura\\s+central\\w*|bore|arbore\\w*)\\s*:?\\s*(?:de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?20(?:[.,]0+)?(?![\\d.,])",
+    "\\binel\\w*\\s+(?:de\\s+)?reduc\\w*\\s*(?:la\\s*|de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?(?:/|la|-)\\s?)?20(?:[.,]0+)?(?![\\d.,])",
+    "^\\s*(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?20(?:[.,]0+)?\\s*(?:mm)?(?:\\s?/\\s?\\d{2}(?:[.,]\\d+)?\\s*(?:mm)?)?\\s*$"
+   ],
+   "22.23": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm\\s?)?[x×]\\s?)?22[.,]2(?:3)?(?![\\d.,])(?!\\s?(?:dinti|z\\b))",
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?22[.,]2(?:3)?(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura\\s+central\\w*|bore|arbore\\w*)\\s*:?\\s*(?:de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?22[.,]2(?:3)?(?![\\d.,])",
+    "\\binel\\w*\\s+(?:de\\s+)?reduc\\w*\\s*(?:la\\s*|de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?(?:/|la|-)\\s?)?22[.,]2(?:3)?(?![\\d.,])",
+    "^\\s*(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?22[.,]2(?:3)?\\s*(?:mm)?(?:\\s?/\\s?\\d{2}(?:[.,]\\d+)?\\s*(?:mm)?)?\\s*$"
+   ],
+   "25.4": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm\\s?)?[x×]\\s?)?25[.,]4(?![\\d.,])(?!\\s?(?:dinti|z\\b))",
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?25[.,]4(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura\\s+central\\w*|bore|arbore\\w*)\\s*:?\\s*(?:de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?25[.,]4(?![\\d.,])",
+    "\\binel\\w*\\s+(?:de\\s+)?reduc\\w*\\s*(?:la\\s*|de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?(?:/|la|-)\\s?)?25[.,]4(?![\\d.,])",
+    "^\\s*(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?25[.,]4\\s*(?:mm)?(?:\\s?/\\s?\\d{2}(?:[.,]\\d+)?\\s*(?:mm)?)?\\s*$"
+   ],
+   "30": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm\\s?)?[x×]\\s?)?30(?:[.,]0+)?(?![\\d.,])(?!\\s?(?:dinti|z\\b))",
+    "(?<![\\d.,])\\d{3}\\s?(?:mm\\s?)?[x×]\\s?\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?30(?:[.,]0+)?(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura\\s+central\\w*|bore|arbore\\w*)\\s*:?\\s*(?:de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?30(?:[.,]0+)?(?![\\d.,])",
+    "\\binel\\w*\\s+(?:de\\s+)?reduc\\w*\\s*(?:la\\s*|de\\s*)?(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?(?:/|la|-)\\s?)?30(?:[.,]0+)?(?![\\d.,])",
+    "^\\s*(?:\\d{2}(?:[.,]\\d+)?\\s?(?:mm\\s?)?/\\s?)?30(?:[.,]0+)?\\s*(?:mm)?(?:\\s?/\\s?\\d{2}(?:[.,]\\d+)?\\s*(?:mm)?)?\\s*$"
+   ]
+  }
+ },
+ "blade_max_rpm": {
+  "type": "number",
+  "keys": [
+   "turatie maxima",
+   "turatie max",
+   "viteza maxima",
+   "rpm max"
+  ],
+  "roles": [
+   "circular_saw_blade"
+  ],
+  "to": "rpm",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)"
+  ]
+ },
+ "battery_platform": {
+  "type": "enum",
+  "keys": [
+   "platforma",
+   "sistem acumulator",
+   "sistem baterie",
+   "platforma acumulator",
+   "sistem"
+  ],
+  "roles": [
+   "tool_battery",
+   "tool_charger",
+   "rotary_hammer",
+   "drill_driver",
+   "impact_driver",
+   "angle_grinder",
+   "circular_saw",
+   "jigsaw",
+   "multitool"
+  ],
+  "enum": {
+   "bosch_pro_18v": [
+    "\\bampshare\\b",
+    "\\bprofessional\\s+18\\s?v\\b",
+    "\\bgba\\s?18\\s?v",
+    "\\bprocore\\s?18\\s?v"
+   ],
+   "bosch_pro_12v": [
+    "\\bprofessional\\s+12\\s?v\\b",
+    "\\bgba\\s?12\\s?v"
+   ],
+   "makita_lxt": [
+    "\\blxt\\b",
+    "\\bbl18\\d{2}b?\\b",
+    "\\bdc18(?:rc|rd|sd|sf)\\b"
+   ],
+   "milwaukee_m18": [
+    "\\bm18\\b(?=.{0,60}\\b(?:milwaukee|redlithium|fuel)\\b)",
+    "\\b(?:milwaukee|redlithium|fuel)\\b.{0,60}\\bm18\\b",
+    "\\bm18\\s?b\\d"
+   ],
+   "milwaukee_m12": [
+    "\\bm12\\b(?=.{0,60}\\b(?:milwaukee|redlithium|fuel)\\b)",
+    "\\b(?:milwaukee|redlithium|fuel)\\b.{0,60}\\bm12\\b",
+    "\\bm12\\s?b\\d"
+   ],
+   "metabo_cas_18v": [
+    "\\bcas\\b.{0,25}\\b18\\s?v\\b",
+    "\\b18\\s?v\\b.{0,25}\\bcas\\b",
+    "\\bcordless\\s+alliance\\b"
+   ]
+  }
+ },
+ "battery_ah": {
+  "type": "number",
+  "keys": [
+   "capacitate",
+   "capacitate acumulator",
+   "capacitate baterie"
+  ],
+  "roles": [
+   "tool_battery"
+  ],
+  "to": "Ah",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(\\d{1,2}(?:[.,]\\d)?)\\s?ah\\b"
+  ]
+ },
+ "voltage_v": {
+  "type": "number",
+  "keys": [
+   "tensiune",
+   "tensiune acumulator",
+   "voltaj",
+   "tensiune nominala"
+  ],
+  "roles": [
+   "tool_battery",
+   "tool_charger",
+   "rotary_hammer",
+   "drill_driver",
+   "impact_driver",
+   "angle_grinder",
+   "circular_saw",
+   "jigsaw",
+   "multitool"
+  ],
+  "to": "V",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(10[.,]8|12|14[.,]4|18|20|36|40|54)\\s?v\\b"
+  ]
+ },
+ "osc_interface": {
+  "type": "enum",
+  "keys": [
+   "prindere",
+   "sistem prindere",
+   "interfata",
+   "tip prindere"
+  ],
+  "roles": [
+   "oscillating_blade",
+   "multitool"
+  ],
+  "enum": {
+   "starlock_max": [
+    "\\bstarlock\\s?max\\b"
+   ],
+   "starlock_plus": [
+    "\\bstarlock\\s?plus\\b"
+   ],
+   "starlock": [
+    "\\bstarlock\\b(?!\\s?(?:plus|max))"
+   ],
+   "ois": [
+    "\\bois\\b"
+   ]
+  }
+ }
+}

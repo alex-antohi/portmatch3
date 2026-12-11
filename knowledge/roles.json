@@ -944,6 +944,101 @@
    "id": "irrigation_kit",
    "label_ro": "Kituri de irigare",
    "family": "irrigation"
+  },
+  {
+   "id": "rotary_hammer",
+   "label_ro": "Ciocane rotopercutoare (SDS-plus, SDS-max)",
+   "family": "powertools"
+  },
+  {
+   "id": "drill_driver",
+   "label_ro": "Mașini de găurit și înșurubat",
+   "family": "powertools"
+  },
+  {
+   "id": "impact_driver",
+   "label_ro": "Mașini de înșurubat cu impact",
+   "family": "powertools"
+  },
+  {
+   "id": "angle_grinder",
+   "label_ro": "Polizoare unghiulare",
+   "family": "powertools"
+  },
+  {
+   "id": "circular_saw",
+   "label_ro": "Fierăstraie circulare",
+   "family": "powertools"
+  },
+  {
+   "id": "jigsaw",
+   "label_ro": "Fierăstraie pendulare",
+   "family": "powertools"
+  },
+  {
+   "id": "multitool",
+   "label_ro": "Unelte oscilante multifuncționale (multitool)",
+   "family": "powertools"
+  },
+  {
+   "id": "drill_bit",
+   "label_ro": "Burghie",
+   "family": "powertools"
+  },
+  {
+   "id": "sds_chisel",
+   "label_ro": "Dălți și spițuri SDS",
+   "family": "powertools"
+  },
+  {
+   "id": "screwdriver_bit",
+   "label_ro": "Biți de înșurubare",
+   "family": "powertools"
+  },
+  {
+   "id": "drill_chuck",
+   "label_ro": "Mandrine și adaptoare de prindere",
+   "family": "powertools"
+  },
+  {
+   "id": "abrasive_disc",
+   "label_ro": "Discuri de debitare și polizare pentru polizor",
+   "family": "powertools"
+  },
+  {
+   "id": "diamond_disc",
+   "label_ro": "Discuri diamantate",
+   "family": "powertools"
+  },
+  {
+   "id": "sanding_disc",
+   "label_ro": "Discuri și foi de șlefuire (cu arici)",
+   "family": "powertools"
+  },
+  {
+   "id": "circular_saw_blade",
+   "label_ro": "Pânze pentru fierăstrău circular",
+   "family": "powertools"
+  },
+  {
+   "id": "jigsaw_blade",
+   "label_ro": "Pânze pentru fierăstrău pendular",
+   "family": "powertools"
+  },
+  {
+   "id": "oscillating_blade",
+   "label_ro": "Lame și accesorii pentru multitool",
+   "family": "powertools"
+  },
+  {
+   "id": "tool_battery",
+   "label_ro": "Acumulatori pentru scule electrice",
+   "family": "powertools"
+  },
+  {
+   "id": "tool_charger",
+   "label_ro": "Încărcătoare pentru acumulatori de scule",
+   "family": "powertools"
   }
  ]
 }

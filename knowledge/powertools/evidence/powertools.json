@@ -1,0 +1,327 @@
+{
+ "format": 1,
+ "market": "powertools",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/powertools/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page text. Quotes are short and verbatim; the note gives context. A block rule on a physical, standard or safety basis cites two independent domains, one of them a tool maker (Bosch, Makita, Milwaukee, Metabo, FEIN) or an abrasives maker. The EN 12413, EN 13236, EN 847-1 and EN 62841 texts are not open: the maker manuals quote the EN 62841 warning texts. Wikipedia refused automated reading (HTTP 429) and is not cited.",
+ "quotes": [
+  {
+   "id": "bosch_rated_speed",
+   "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "quote": "The rated speed of the accessory must be at least equal to",
+   "rules": [
+    "disc_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch (tool maker), online manual «Safety warnings for angle grinder» (the EN 62841-2-3 warning text): «... to the maximum speed marked on the power tool. Accessories running faster than their rated speed can break and fly apart.»"
+  },
+  {
+   "id": "bosch_outside_diameter",
+   "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "quote": "The outside diameter and the thickness of your accessory must be within",
+   "rules": [
+    "disc_diameter",
+    "blade_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch, same page: «... the capacity rating of your power tool. Incorrectly sized accessories cannot be adequately guarded or controlled.» An accessory larger than the tool takes is a safety block."
+  },
+  {
+   "id": "bosch_worn_wheels",
+   "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "quote": "Do not use worn down wheels from larger power tools.",
+   "rules": [
+    "disc_diameter_small"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch, same page: «A wheel intended for larger power tool is not suitable for the higher speed of a smaller tool and may burst.» A smaller disc than the tool size is a warning (the speed rule decides the block)."
+  },
+  {
+   "id": "nsw_speed",
+   "url": "https://www.safework.nsw.gov.au/resource-library/manufacturing/abrasive-wheels-fact-sheet",
+   "quote": "maximum operating speed marked on the wheel must be greater than the spindle speed",
+   "rules": [
+    "disc_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "SafeWork NSW (Australian work safety regulator), «Abrasive wheels» fact sheet: second, independent domain for the speed rule of abrasive and diamond wheels (the marking EN 12413 / EN 13236 ask for)."
+  },
+  {
+   "id": "nsw_fit",
+   "url": "https://www.safework.nsw.gov.au/resource-library/manufacturing/abrasive-wheels-fact-sheet",
+   "quote": "The wheel should fit freely but not loosely on the spindle",
+   "rules": [
+    "blade_bore",
+    "grinder_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "SafeWork NSW, same fact sheet, installation: a rotating disc must sit on its spindle without play. Second, independent domain for the bore rules (a bore that does not match the spindle runs off-centre)."
+  },
+  {
+   "id": "weiler_rpm",
+   "url": "https://www.weilerabrasives.com/en/na-articles/improve_safety_when_using_power_tools_and_accessories",
+   "quote": "Make sure the accessory’s rpm rating meets or exceeds the recommended rpm rating",
+   "rules": [
+    "disc_speed",
+    "blade_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Weiler Abrasives (maker of wheels and brushes), «Improve safety when using power tools and accessories»: «... of the tool. A tool turning at a higher rpm than the accessory rating can result in accessory failure»."
+  },
+  {
+   "id": "weiler_guard",
+   "url": "https://www.weilerabrasives.com/en/na-articles/improve_safety_when_using_power_tools_and_accessories",
+   "quote": "is not larger than any of the guards placed on the tool",
+   "rules": [
+    "disc_diameter",
+    "blade_diameter"
+   ],
+   "read": "2026-12-11",
+   "note": "Weiler Abrasives, same page: matching the size of the accessory to the tool «ensures that the accessory, such as a brush or wheel, is not larger than any of the guards placed on the tool»."
+  },
+  {
+   "id": "weiler_match",
+   "url": "https://www.weilerabrasives.com/en/na-articles/improve_safety_when_using_power_tools_and_accessories",
+   "quote": "Matching the speed and size of the accessory to the speed and size",
+   "rules": [
+    "disc_diameter_small",
+    "blade_diameter_small"
+   ],
+   "read": "2026-12-11",
+   "note": "Weiler Abrasives, same page: «... of the tool is critical.» A smaller accessory than the tool size is a warning, not a block (no source says it cannot be used)."
+  },
+  {
+   "id": "bosch_xlock_no_conv",
+   "url": "https://www.bosch-professional.com/gb/en/x-lock/",
+   "quote": "This is not possible because the accessories require a corresponding X-LOCK interface.",
+   "rules": [
+    "grinder_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch Professional X-LOCK FAQ, answer to «Can I use my conventional accessories for my X-LOCK angle grinder?». A 22,23 mm disc does not fit an X-LOCK grinder."
+  },
+  {
+   "id": "bosch_xlock_back",
+   "url": "https://www.bosch-professional.com/gb/en/x-lock/",
+   "quote": "Almost all X-LOCK accessories are compatible with conventional angle grinders.",
+   "rules": [
+    "grinder_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch X-LOCK FAQ: «Exceptions to this today are accessories that have a threaded mount, e.g.: diamond core cutters and wire cup brushes.» Discs are not threaded: an X-LOCK disc of 115/125 mm fits a conventional grinder."
+  },
+  {
+   "id": "makita_xlock_only",
+   "url": "https://makitatools.com/products/xlock",
+   "quote": "X-LOCK grinders are only compatible with X-LOCK accessories.",
+   "rules": [
+    "grinder_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Makita USA X-LOCK page: second, independent maker domain. The same page: «Most X-LOCK accessories also work with standard angle grinders with 7/8\" arbor.»"
+  },
+  {
+   "id": "makita_nz_xlock",
+   "url": "https://www.makita.co.nz/technology/Xlock.lsd",
+   "quote": "115mm / 125mm X-Lock accessories are compatible with conventional angle grinders.",
+   "rules": [
+    "grinder_mount"
+   ],
+   "read": "2026-12-11",
+   "note": "Makita New Zealand X-Lock page: the backward fit is stated for 115 and 125 mm accessories only; a bigger X-LOCK disc on a conventional grinder stays unknown."
+  },
+  {
+   "id": "bosch_saw_arbour",
+   "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+   "quote": "Always use blades with correct size and shape (diamond versus round) of arbour holes.",
+   "rules": [
+    "blade_bore"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch online manual «Safety instructions for circular saws» (EN 62841-2-5 text): «Blades that do not match the mounting hardware of the saw will run off-centre, causing loss of control.»"
+  },
+  {
+   "id": "bosch_saw_speed",
+   "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
+   "quote": "Only use saw blades the maximum permitted speed of which is higher than",
+   "rules": [
+    "blade_speed"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch online manual (GKT 18V-52 GC), «Fitting»: «... the no-load speed of the power tool.» The same sentence is in the manuals of the other Bosch circular saws."
+  },
+  {
+   "id": "bosch_sds_plus",
+   "url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+   "quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks.",
+   "rules": [
+    "bit_shank"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch help pages, rotary hammer «Tools and bit changes» (Bosch created the SDS system). The SDS-plus holder takes SDS-plus shanks."
+  },
+  {
+   "id": "bosch_sds_chuck",
+   "url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+   "quote": "These can replace the SDS-plus tool holder and hold conventional drill bits",
+   "rules": [
+    "bit_shank"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch, same page: «Some hammers are supplied with an additional quick-change chuck or keyed chuck.» A round shank needs that chuck; the SDS-plus holder itself does not hold it. Screwdriver bits need «a universal holder with SDS-plus shank»."
+  },
+  {
+   "id": "baer_sds_max",
+   "url": "https://baer.tools/en/blog/what-makes-an-sds-drill-bit-special",
+   "quote": "SDS-max is designed for heavy demolition hammers with an 18 mm shank.",
+   "rules": [
+    "bit_shank"
+   ],
+   "read": "2026-12-11",
+   "note": "BAER (tool maker), «What makes an SDS drill bit special»: SDS-max has an 18 mm shank. Second, independent domain: SDS-plus and SDS-max differ in size and do not fit each other."
+  },
+  {
+   "id": "baer_sds_plus",
+   "url": "https://baer.tools/en/blog/what-makes-an-sds-drill-bit-special",
+   "quote": "The shank diameter is 10 mm.",
+   "rules": [
+    "bit_shank"
+   ],
+   "read": "2026-12-11",
+   "note": "BAER, same page, section SDS-plus: the SDS-plus shank is 10 mm (SDS-max 18 mm, a 1/4\" hex 6,35 mm across flats)."
+  },
+  {
+   "id": "ruko_round",
+   "url": "https://ruko.de/en/knowledge/know-how/what-types-of-shanks-are-available-for-drills/",
+   "quote": "Fits all standard drill chucks (three-jaw chucks)",
+   "rules": [
+    "bit_shank",
+    "chuck_capacity"
+   ],
+   "read": "2026-12-11",
+   "note": "RUKO (drill bit maker), «What types of shanks are available for drills?», round shank: fits a three-jaw chuck (within its clamping range)."
+  },
+  {
+   "id": "ruko_hex",
+   "url": "https://ruko.de/en/knowledge/know-how/what-types-of-shanks-are-available-for-drills/",
+   "quote": "Not suitable for all chuck types (especially not for conventional three-jaw chucks",
+   "rules": [
+    "bit_shank"
+   ],
+   "read": "2026-12-11",
+   "note": "RUKO, same page, hexagonal 1/4\" shank: «... unless the drill bit is short enough)». A hex bit in a three-jaw chuck is unknown, never fits."
+  },
+  {
+   "id": "ruko_not_universal",
+   "url": "https://ruko.de/en/knowledge/know-how/what-types-of-shanks-are-available-for-drills/",
+   "quote": "Shanks are not universally compatible with every drill or chuck.",
+   "rules": [
+    "bit_shank"
+   ],
+   "read": "2026-12-11",
+   "note": "RUKO, same page: the shank decides the tool. Used for the warning case: an SDS bit in a three-jaw chuck."
+  },
+  {
+   "id": "bosch_gsb_chuck",
+   "url": "https://www.bosch-professional.com/gb/en/products/gsb-18v-55-06019H5372",
+   "quote": "Chuck capacity, min./max. 1.5 / 13 mm",
+   "rules": [
+    "chuck_capacity"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch Professional GSB 18V-55, technical data: a drill states the largest shank its chuck clamps."
+  },
+  {
+   "id": "makita_chuck",
+   "url": "https://makitatools.com/products/details/XFD131",
+   "quote": "Chuck Size : 1/2\"",
+   "rules": [
+    "chuck_capacity"
+   ],
+   "read": "2026-12-11",
+   "note": "Makita USA XFD131 drill, specs: second, independent maker domain; the chuck size (1/2\" = 13 mm) is the largest shank."
+  },
+  {
+   "id": "ampshare_bosch",
+   "url": "https://www.ampshare.com/us/en/",
+   "quote": "AMPShare™ batteries are compatible with Bosch 18V tools and chargers",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "AMPShare (Bosch battery alliance): «AMPShare™ batteries and chargers are compatible with Bosch 18V power tools and with 18V cordless products that are part of the multi-brand AMPShare™ Alliance.» The platform, not the voltage, decides."
+  },
+  {
+   "id": "milwaukee_m18",
+   "url": "https://www.milwaukeetool.com/products/batteries-and-chargers/m18-batteries-and-chargers",
+   "quote": "All M18™ Batteries are compatible with M18™ tools & chargers.",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "Milwaukee FAQ, M18 batteries and chargers. The same FAQ: «All M12™ batteries are compatible with M12™ tools & chargers.» M12 and M18 are two platforms."
+  },
+  {
+   "id": "metabo_cas",
+   "url": "https://www.metabo.com/com/en/solutions/cas-cordless-alliance-system",
+   "quote": "machines, battery packs, and chargers are 100% compatible with each other",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "Metabo CAS (Cordless Alliance System): «More than 40 leading manufacturers have joined forces to ensure that ...». A CAS battery fits the CAS tools of every partner brand."
+  },
+  {
+   "id": "makita_lxt",
+   "url": "https://makitatools.com/lxt",
+   "quote": "the LXT System is the world’s largest compatible 18V slide-style battery system",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "Makita USA LXT page; the same page: «USE THE SAME BATTERIES & CHARGERS FOR ALL LXT® PRODUCTS»."
+  },
+  {
+   "id": "makita_lxt_star",
+   "url": "https://www.makita.co.nz/technology/LXT.lsd",
+   "quote": "For other 18V LXT tools please use 3.0Ah (BL1830) or 1.5Ah (BL1815N) batteries.",
+   "rules": [
+    "lxt_star"
+   ],
+   "read": "2026-12-11",
+   "note": "Makita New Zealand LXT page: «The 6.0Ah (BL1860B), 5.0Ah (BL1850 & BL1850B) & 4.0Ah (BL1840 & BL1840B) 18v Li-ion batteries will work with your 18V machine if it has a star on the connector plate». A big LXT battery on an old tool is a warning."
+  },
+  {
+   "id": "bosch_starlock_any",
+   "url": "https://www.boschtools.com/us/en/starlock/",
+   "quote": "STARLOCK® ACCESSORIES FIT ANY STARLOCK® OR OIS COMPATIBLE TOOL",
+   "rules": [
+    "osc_interface"
+   ],
+   "read": "2026-12-11",
+   "note": "Bosch USA Starlock page: a Starlock (base class) accessory fits Starlock, StarlockPlus, StarlockMax and OIS tools."
+  },
+  {
+   "id": "fein_three_fittings",
+   "url": "https://fein.com/en_uk/application-tips/starlock-faqs-everything-you-need-to-know/",
+   "quote": "Starlock offers three distinct fittings, each directly corresponding to the power output",
+   "rules": [
+    "osc_interface"
+   ],
+   "read": "2026-12-11",
+   "note": "FEIN (co-developer of Starlock) FAQ: Starlock, StarlockPlus and StarlockMax are three fittings by power class. Whether a higher-class accessory fits a lower-class tool is not stated clearly (sources disagree): unknown."
+  },
+  {
+   "id": "fein_fits_all",
+   "url": "https://fein.com/en_uk/application-tips/what-are-starlock-multi-tool-accessories-why-theyre-a-must-have/",
+   "quote": "every Starlock accessory fits all multi tools",
+   "rules": [
+    "osc_interface"
+   ],
+   "read": "2026-12-11",
+   "note": "FEIN, «What are Starlock multi tool accessories»: read together with the Bosch page for the fits of a Starlock accessory; not used to say a StarlockPlus or StarlockMax accessory fits a weaker tool."
+  }
+ ]
+}

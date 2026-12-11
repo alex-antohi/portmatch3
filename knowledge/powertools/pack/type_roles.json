@@ -1,0 +1,21 @@
+{
+ "rotary_hammer": "rotary_hammer",
+ "drill_driver": "drill_driver",
+ "impact_driver": "impact_driver",
+ "angle_grinder": "angle_grinder",
+ "circular_saw": "circular_saw",
+ "jigsaw": "jigsaw",
+ "multitool": "multitool",
+ "drill_bit": "drill_bit",
+ "sds_chisel": "sds_chisel",
+ "screwdriver_bit": "screwdriver_bit",
+ "drill_chuck": "drill_chuck",
+ "abrasive_disc": "abrasive_disc",
+ "diamond_disc": "diamond_disc",
+ "sanding_disc": "sanding_disc",
+ "circular_saw_blade": "circular_saw_blade",
+ "jigsaw_blade": "jigsaw_blade",
+ "oscillating_blade": "oscillating_blade",
+ "tool_battery": "tool_battery",
+ "tool_charger": "tool_charger"
+}

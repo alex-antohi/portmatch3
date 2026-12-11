@@ -1,0 +1,21 @@
+{
+ "rotary_hammer": "Ciocane rotopercutoare (SDS-plus, SDS-max)",
+ "drill_driver": "Mașini de găurit și înșurubat",
+ "impact_driver": "Mașini de înșurubat cu impact",
+ "angle_grinder": "Polizoare unghiulare",
+ "circular_saw": "Fierăstraie circulare",
+ "jigsaw": "Fierăstraie pendulare",
+ "multitool": "Unelte oscilante multifuncționale (multitool)",
+ "drill_bit": "Burghie",
+ "sds_chisel": "Dălți și spițuri SDS",
+ "screwdriver_bit": "Biți de înșurubare",
+ "drill_chuck": "Mandrine și adaptoare de prindere",
+ "abrasive_disc": "Discuri de debitare și polizare pentru polizor",
+ "diamond_disc": "Discuri diamantate",
+ "sanding_disc": "Discuri și foi de șlefuire (cu arici)",
+ "circular_saw_blade": "Pânze pentru fierăstrău circular",
+ "jigsaw_blade": "Pânze pentru fierăstrău pendular",
+ "oscillating_blade": "Lame și accesorii pentru multitool",
+ "tool_battery": "Acumulatori pentru scule electrice",
+ "tool_charger": "Încărcătoare pentru acumulatori de scule"
+}

@@ -1,0 +1,12 @@
+{
+ "tool_holder": "prinderea sculei tale (SDS-plus, SDS-max, mandrină, 1/4\")",
+ "chuck_max_mm": "cât strânge mandrina ta (mm)",
+ "disc_mm": "diametrul discului polizorului tău (mm)",
+ "grinder_rpm": "turația maximă a polizorului tău (rot/min)",
+ "grinder_mount": "prinderea discului la polizorul tău (clasică sau X-LOCK)",
+ "blade_mm": "diametrul pânzei fierăstrăului tău (mm)",
+ "blade_bore": "alezajul fierăstrăului tău circular (mm)",
+ "saw_rpm": "turația în gol a fierăstrăului tău (rot/min)",
+ "battery_platform": "sistemul tău de acumulatori",
+ "osc_interface": "prinderea uneltei tale oscilante"
+}

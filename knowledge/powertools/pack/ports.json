@@ -1,0 +1,204 @@
+[
+ {
+  "key": "shank",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "coada accesoriului (SDS-plus, SDS-max, 1/4\", rotundă)",
+  "label_product_ro": "tipul cozii (SDS-plus, SDS-max, 1/4\", rotundă)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.drill_bit": "offer",
+   "powertools.sds_chisel": "offer",
+   "powertools.screwdriver_bit": "offer"
+  }
+ },
+ {
+  "key": "tool_holder",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prinderea sculei tale (SDS-plus, SDS-max, mandrină, 1/4\")",
+  "label_product_ro": "prinderea sculei",
+  "side": "buyer",
+  "fit_mode": "eq"
+ },
+ {
+  "key": "shank_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul cozii (mm)",
+  "label_product_ro": "diametrul cozii (mm)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "powertools.drill_bit": "offer"
+  }
+ },
+ {
+  "key": "chuck_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "cât strânge mandrina ta, maxim (mm)",
+  "label_product_ro": "capacitatea mandrinei (mm)",
+  "side": "buyer",
+  "fit_mode": "ge"
+ },
+ {
+  "key": "disc_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul discului pe care îl ia polizorul tău (mm)",
+  "label_product_ro": "diametrul discului (mm)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "powertools.abrasive_disc": "offer",
+   "powertools.diamond_disc": "offer"
+  }
+ },
+ {
+  "key": "disc_max_rpm",
+  "kind": "numeric",
+  "unit": "rot/min",
+  "label_ro": "turația maximă a discului (rot/min)",
+  "label_product_ro": "turația maximă a discului (rot/min)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "powertools.abrasive_disc": "offer",
+   "powertools.diamond_disc": "offer"
+  }
+ },
+ {
+  "key": "grinder_rpm",
+  "kind": "numeric",
+  "unit": "rot/min",
+  "label_ro": "turația maximă a polizorului tău (rot/min)",
+  "label_product_ro": "turația polizorului (rot/min)",
+  "side": "buyer",
+  "fit_mode": "le"
+ },
+ {
+  "key": "grinder_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prinderea discului la polizorul tău (clasică 22,23 mm sau X-LOCK)",
+  "label_product_ro": "prinderea discului (22,23 mm, X-LOCK)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.abrasive_disc": "offer",
+   "powertools.diamond_disc": "offer"
+  }
+ },
+ {
+  "key": "blade_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul pânzei pe care o ia fierăstrăul tău (mm)",
+  "label_product_ro": "diametrul pânzei (mm)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "powertools.circular_saw_blade": "offer"
+  }
+ },
+ {
+  "key": "blade_bore",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "alezajul (axul) fierăstrăului tău circular (mm)",
+  "label_product_ro": "alezajul pânzei (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.circular_saw_blade": "offer"
+  }
+ },
+ {
+  "key": "blade_max_rpm",
+  "kind": "numeric",
+  "unit": "rot/min",
+  "label_ro": "turația maximă a pânzei (rot/min)",
+  "label_product_ro": "turația maximă a pânzei (rot/min)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "powertools.circular_saw_blade": "offer"
+  }
+ },
+ {
+  "key": "saw_rpm",
+  "kind": "numeric",
+  "unit": "rot/min",
+  "label_ro": "turația în gol a fierăstrăului tău (rot/min)",
+  "label_product_ro": "turația fierăstrăului (rot/min)",
+  "side": "buyer",
+  "fit_mode": "le"
+ },
+ {
+  "key": "battery_platform",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "sistemul tău de acumulatori (ex. Makita LXT, Milwaukee M18, AMPShare, CAS)",
+  "label_product_ro": "sistemul de acumulatori",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.tool_battery": "offer",
+   "powertools.tool_charger": "offer",
+   "powertools.rotary_hammer": "offer",
+   "powertools.drill_driver": "offer",
+   "powertools.impact_driver": "offer",
+   "powertools.angle_grinder": "offer",
+   "powertools.circular_saw": "offer",
+   "powertools.jigsaw": "offer",
+   "powertools.multitool": "offer"
+  }
+ },
+ {
+  "key": "battery_ah",
+  "kind": "numeric",
+  "unit": "Ah",
+  "label_ro": "capacitatea acumulatorului (Ah)",
+  "label_product_ro": "capacitatea acumulatorului (Ah)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "powertools.tool_battery": "offer"
+  }
+ },
+ {
+  "key": "voltage_v",
+  "kind": "numeric",
+  "unit": "V",
+  "label_ro": "tensiunea (V)",
+  "label_product_ro": "tensiunea (V)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "powertools.tool_battery": "offer",
+   "powertools.tool_charger": "offer",
+   "powertools.rotary_hammer": "offer",
+   "powertools.drill_driver": "offer",
+   "powertools.impact_driver": "offer",
+   "powertools.angle_grinder": "offer",
+   "powertools.circular_saw": "offer",
+   "powertools.jigsaw": "offer",
+   "powertools.multitool": "offer"
+  }
+ },
+ {
+  "key": "osc_interface",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "prinderea uneltei tale oscilante (Starlock, StarlockPlus, StarlockMax, OIS)",
+  "label_product_ro": "prinderea accesoriului multitool",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.oscillating_blade": "offer",
+   "powertools.multitool": "offer"
+  }
+ }
+]
