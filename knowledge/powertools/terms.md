@@ -2,8 +2,9 @@
 
 A term that means something else in this market makes the checker judge the wrong object. Read these before writing any case.
 Written on 2026-12-11 from the maker pages (Bosch, Makita, Milwaukee, Metabo, FEIN, RUKO, BAER, Weiler, SafeWork NSW: see
-`evidence/powertools.json`), the v1 pack `diy` and the way Romanian shops title power tool products. No v3 shop was crawled yet: the
-column «seen in» stays `unknown` until the first build counts each term in 2 or more shops.
+`evidence/powertools.json`), the v1 pack `diy` and the way Romanian shops title power tool products. The column «seen in» counts the shops
+(of the 15 built t* shops, newest build of each) whose titles, categories, spec lines or descriptions name the term or one of its variants
+(diacritics folded, whole words); counted 2026-12-11 after round 2. A term seen in fewer than 2 shops is still a guess from the maker pages.
 
 ## What the buyer fits together (the ports)
 | port | what it is | where shops write it |
@@ -24,55 +25,83 @@ column «seen in» stays `unknown` until the first build counts each term in 2 o
 ## Terms
 | term | port | unit | variants | seen in |
 |---|---|---|---|---|
-| burghiu | role drill_bit | - | burghie, burghiu beton, burghiu metal, burghiu lemn | unknown |
-| SDS-plus | shank / tool_holder | - | SDS plus, SDS+, sds-plus | unknown |
-| SDS-max | shank / tool_holder | - | SDS max, sds-max | unknown |
-| SDS (simplu) | not read | - | burghiu SDS 8x160 | unknown |
-| coadă | shank | - | tijă, prindere, tip coadă | unknown |
-| coadă cilindrică | shank = round | - | coadă rotundă, tijă cilindrică | unknown |
-| coadă hexagonală 1/4" | shank = hex_1_4 | - | hex 1/4", prindere 1/4", 6,35 mm | unknown |
-| mandrină | role drill_chuck / chuck_max_mm | mm | mandrină rapidă, mandrină cu cheie, autoblocantă | unknown |
-| capacitate mandrină | chuck_max_mm | mm | prindere 1,5-13 mm, 1/2" | unknown |
-| daltă | role sds_chisel | - | daltă plată, daltă lată, spiț | unknown |
-| spiț | role sds_chisel | - | spiț SDS-max, daltă ascuțită | unknown |
-| bit | role screwdriver_bit | - | biți, set biți, vârf de înșurubare | unknown |
-| PH2 / PZ2 / T25 | not read (screw drive) | - | Phillips, Pozidriv, Torx | unknown |
-| ciocan rotopercutor | role rotary_hammer | - | rotopercutor, ciocan demolator | unknown |
-| mașină de găurit | role drill_driver | - | bormașină, autofiletantă, mașină de înșurubat | unknown |
-| mașină de înșurubat cu impact | role impact_driver | - | șurubelniță cu impact, impact driver | unknown |
-| polizor unghiular | role angle_grinder | - | flex, polizor | unknown |
-| disc de debitare | role abrasive_disc | - | disc tăiere, disc metal, disc inox | unknown |
-| disc de polizare | role abrasive_disc | - | disc șlefuire metal, disc degroșare | unknown |
-| disc lamelar | role abrasive_disc | - | disc flap, disc evantai | unknown |
-| disc diamantat | role diamond_disc | - | disc diamant, disc gresie, disc beton | unknown |
-| disc cu arici | role sanding_disc | - | disc velcro, disc scai, foaie abrazivă | unknown |
-| granulație | not read | - | P40, P80, P120 | unknown |
-| diametru disc | disc_mm | mm | Ø125, 125 mm, 125x1 | unknown |
-| alezaj | grinder_mount / blade_bore | mm | orificiu, gaură centrală, diametru interior | unknown |
-| 22,23 mm | grinder_mount = b22 | mm | 22,2, 22.23, 7/8" | unknown |
-| X-LOCK | grinder_mount = x_lock | - | X-Lock, xlock | unknown |
-| turație maximă | disc_max_rpm / blade_max_rpm | rot/min | rpm, rot/min, min-1, viteză maximă | unknown |
-| m/s | not read | m/s | 80 m/s, viteză periferică | unknown |
-| fierăstrău circular | role circular_saw | - | circular de mână, fierăstrău circular cu acumulator | unknown |
-| pânză circular | role circular_saw_blade | - | disc fierăstrău circular, pânză lemn | unknown |
-| diametru pânză | blade_mm | mm | 190x30, Ø190 | unknown |
-| inel de reducție | blade_bore | mm | inel 30/20, bucșă de reducție | unknown |
-| dinți | not read | - | Z48, 48 dinți, număr dinți | unknown |
-| fierăstrău pendular | role jigsaw | - | pendular, traforaj electric | unknown |
-| pânză pendular | role jigsaw_blade | - | lamă pendular, T101B, coadă T, coadă U | unknown |
-| multitool | role multitool | - | unealtă multifuncțională, unealtă oscilantă, multi-cutter | unknown |
-| Starlock | osc_interface = starlock | - | StarLock | unknown |
-| StarlockPlus | osc_interface = starlock_plus | - | Starlock Plus | unknown |
-| StarlockMax | osc_interface = starlock_max | - | Starlock Max | unknown |
-| OIS | osc_interface = ois | - | prindere OIS, universal | unknown |
-| acumulator | role tool_battery | - | baterie, acumulator Li-Ion | unknown |
-| încărcător | role tool_charger | - | încărcător rapid, stație de încărcare | unknown |
-| fără acumulator | tool sold bare (no value) | - | solo, body only, fără baterie și încărcător | unknown |
-| LXT | battery_platform = makita_lxt | - | 18V LXT, BL1850B, DC18RC | unknown |
-| M18 / M12 | battery_platform = milwaukee_m18 / milwaukee_m12 | - | M18 B5, REDLITHIUM, FUEL | unknown |
-| AMPShare | battery_platform = bosch_pro_18v | - | Professional 18V, GBA 18V, ProCORE18V | unknown |
-| CAS | battery_platform = metabo_cas_18v | - | Cordless Alliance System, LiHD 18V | unknown |
-| Power for ALL | not read (Bosch green) | - | PBA 18V | unknown |
-| tensiune | voltage_v (value only) | V | 18 V, 12 V, 20V MAX | unknown |
-| capacitate acumulator | battery_ah | Ah | 2.0Ah, 5,0 Ah | unknown |
-| stea (Star Protection) | lxt_star | - | conector cu stea | unknown |
+| burghiu | role drill_bit | - | burghie, burghiu beton, burghiu metal, burghiu lemn | 15 shops |
+| SDS-plus | shank / tool_holder | - | SDS plus, SDS+, sds-plus | 15 shops |
+| SDS-max | shank / tool_holder | - | SDS max, sds-max | 11 shops |
+| SDS (simplu) | not read | - | burghiu SDS 8x160 | 15 shops |
+| coadă | shank | - | tijă, prindere, tip coadă | 15 shops |
+| coadă cilindrică | shank = round | - | coadă rotundă, tijă cilindrică | 7 shops |
+| coadă hexagonală 1/4" | shank = hex_1_4 | - | hex 1/4", prindere 1/4", 6,35 mm | 13 shops |
+| mandrină | role drill_chuck / chuck_max_mm | mm | mandrină rapidă, mandrină cu cheie, autoblocantă | 14 shops |
+| capacitate mandrină | chuck_max_mm | mm | prindere 1,5-13 mm, 1/2" | 14 shops |
+| daltă | role sds_chisel | - | daltă plată, daltă lată, spiț | 14 shops |
+| spiț | role sds_chisel | - | spiț SDS-max, daltă ascuțită | 5 shops |
+| bit | role screwdriver_bit | - | biți, set biți, vârf de înșurubare | 14 shops |
+| PH2 / PZ2 / T25 | not read (screw drive) | - | Phillips, Pozidriv, Torx | 13 shops |
+| ciocan rotopercutor | role rotary_hammer | - | rotopercutor, ciocan demolator | 12 shops |
+| mașină de găurit | role drill_driver | - | bormașină, autofiletantă, mașină de înșurubat | 14 shops |
+| mașină de înșurubat cu impact | role impact_driver | - | șurubelniță cu impact, impact driver | 9 shops |
+| polizor unghiular | role angle_grinder | - | flex, polizor | 14 shops |
+| disc de debitare | role abrasive_disc | - | disc tăiere, disc metal, disc inox | 6 shops |
+| disc de polizare | role abrasive_disc | - | disc șlefuire metal, disc degroșare | 0 shops |
+| disc lamelar | role abrasive_disc | - | disc flap, disc evantai | 7 shops |
+| disc diamantat | role diamond_disc | - | disc diamant, disc gresie, disc beton | 13 shops |
+| disc cu arici | role sanding_disc | - | disc velcro, disc scai, foaie abrazivă | 5 shops |
+| granulație | not read | - | P40, P80, P120 | 14 shops |
+| diametru disc | disc_mm | mm | Ø125, 125 mm, 125x1 | 14 shops |
+| alezaj | grinder_mount / blade_bore | mm | orificiu, gaură centrală, diametru interior | 11 shops |
+| 22,23 mm | grinder_mount = b22 | mm | 22,2, 22.23, 7/8" | 15 shops |
+| X-LOCK | grinder_mount = x_lock | - | X-Lock, xlock | 5 shops |
+| turație maximă | disc_max_rpm / blade_max_rpm | rot/min | rpm, rot/min, min-1, viteză maximă | 13 shops |
+| m/s | not read | m/s | 80 m/s, viteză periferică | 4 shops |
+| fierăstrău circular | role circular_saw | - | circular de mână, fierăstrău circular cu acumulator | 13 shops |
+| pânză circular | role circular_saw_blade | - | disc fierăstrău circular, pânză lemn | 6 shops |
+| diametru pânză | blade_mm | mm | 190x30, Ø190 | 2 shops |
+| inel de reducție | blade_bore | mm | inel 30/20, bucșă de reducție | 1 shop |
+| dinți | not read | - | Z48, 48 dinți, număr dinți | 14 shops |
+| fierăstrău pendular | role jigsaw | - | pendular, traforaj electric | 10 shops |
+| pânză pendular | role jigsaw_blade | - | lamă pendular, T101B, coadă T, coadă U | 4 shops |
+| multitool | role multitool | - | unealtă multifuncțională, unealtă oscilantă, multi-cutter | 8 shops |
+| Starlock | osc_interface = starlock | - | StarLock | 6 shops |
+| StarlockPlus | osc_interface = starlock_plus | - | Starlock Plus | 1 shop |
+| StarlockMax | osc_interface = starlock_max | - | Starlock Max | 1 shop |
+| OIS | osc_interface = ois | - | prindere OIS, universal | 14 shops |
+| acumulator | role tool_battery | - | baterie, acumulator Li-Ion | 15 shops |
+| încărcător | role tool_charger | - | încărcător rapid, stație de încărcare | 13 shops |
+| fără acumulator | tool sold bare (no value) | - | solo, body only, fără baterie și încărcător | 12 shops |
+| LXT | battery_platform = makita_lxt | - | 18V LXT, BL1850B, DC18RC | 5 shops |
+| M18 / M12 | battery_platform = milwaukee_m18 / milwaukee_m12 | - | M18 B5, REDLITHIUM, FUEL | 10 shops |
+| AMPShare | battery_platform = bosch_pro_18v | - | Professional 18V, GBA 18V, ProCORE18V | 4 shops |
+| CAS | battery_platform = metabo_cas_18v | - | Cordless Alliance System, LiHD 18V | 2 shops |
+| Power for ALL | not read (Bosch green) | - | PBA 18V | 2 shops |
+| tensiune | voltage_v (value only) | V | 18 V, 12 V, 20V MAX | 14 shops |
+| capacitate acumulator | battery_ah | Ah | 2.0Ah, 5,0 Ah | 11 shops |
+| stea (Star Protection) | lxt_star | - | conector cu stea | 4 shops |
+
+## Round 2 terms (2026-12-11, from the AI answers of the 15 t* shops)
+| term | port | unit | variants | seen in |
+|---|---|---|---|---|
+| ferăstrău vertical | role jigsaw | - | fierăstrău vertical, fierestrău vertical | 6 shops |
+| pânză ferăstrău vertical | role jigsaw_blade | - | pânză pentru ferăstrău vertical, pânză fierăstrău vertical, lamă pentru fierăstrău vertical | 2 shops |
+| foi abrazive | role sanding_disc | - | foaie abrazivă, hârtie abrazivă, foi de șlefuit | 10 shops |
+| CYL | shank = round | - | CYL-3, CYL-9, cilindric | 10 shops |
+| SDS - MAX | shank = sds_max | - | SDS - PLUS | 1 shop |
+| disc fibră vulcanică | role abrasive_disc | - | disc abraziv din fibră | 2 shops |
+| disc cu diamant | role diamond_disc | - | disc diamant | 2 shops |
+| rp/min | disc_max_rpm / blade_max_rpm | rot/min | nr max de rotații, viteză maximă de rotație | 13 shops |
+| platformă acumulator | battery_platform key (value read only if in the enum) | - | Ingco P20S | 2 shops |
+| XGT | battery_platform = makita_xgt | - | 40V max, BL4040, DC40RA | 5 shops |
+| Power X-Change | battery_platform = einhell_pxc | - | PXC | 2 shops |
+| M18™ | battery_platform = milwaukee_m18 | - | M18BLH, M18 FUEL | 3 shops |
+| Li-HD | battery_platform = metabo_cas_18v only with CAS | - | LiHD, Li-HDX | 1 shop |
+| fierăstrău sabie | role reciprocating_saw (out of scope) | - | fierăstrău alternativ, Sawzall, Hackzall | 10 shops |
+| pânză sabie | role reciprocating_saw_blade (out of scope) | - | lamă fierăstrău sabie | 1 shop |
+| pânză fierăstrău cu bandă | role band_saw_blade (out of scope) | - | pânză bandă | 1 shop |
+| carotă diamantată | role core_bit (out of scope) | - | coroană diamantată, coroană carotă | 10 shops |
+| carotă bimetal | role hole_saw (out of scope) | - | carotă TCT, carotă HSS, carotă bimetalică | 6 shops |
+| polizor drept | role straight_grinder (out of scope) | - | polizor axial | 6 shops |
+| perie de sârmă | role wire_brush (out of scope) | - | perie cupă, perie oală, perie circulară, toroane | 10 shops |
+| ciocan demolator | role demolition_hammer (out of scope) | - | picamer, demolator | 11 shops |
+| cheie de impact | role impact_wrench (out of scope) | - | pistol de impact, pătrat 1/2" | 8 shops |
+| preducea | dropped (a hand punch, not this market) | - | preducele | 3 shops |
+| Flex | a brand, not a grinder (only «flex unghiular» is) | - | Flex 255.171 | 9 shops |

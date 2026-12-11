@@ -20,7 +20,7 @@ The v1 pack covered wall plugs, anchors and TV mounts too; those are another mar
 | P8 | A blade larger than the saw takes does not fit under the guard | Bosch manual (accessory within the tool capacity), Weiler | `blade_diameter` | safety (block) | bosch_outside_diameter, weiler_guard |
 | P9 | A blade smaller than the saw size: a warning (less cutting depth) | Weiler | `blade_diameter_small` | practice (warn) | weiler_match |
 | P10 | The maximum speed of a saw blade (EN 847-1 marking) is higher than the saw no-load speed | Bosch manual «Fitting», Weiler | `blade_speed` | safety (block) | bosch_saw_speed, weiler_rpm |
-| P11 | A battery, a charger or a bare cordless tool fits only its own platform (maker system or alliance: Makita LXT, Milwaukee M18 / M12, Bosch Professional 18V = AMPShare, CAS 18V). The voltage alone never proves a fit | Milwaukee FAQ, AMPShare, Metabo CAS, Makita LXT pages | `battery_platform`, `tool_platform` | standard (block) | milwaukee_m18, ampshare_bosch, metabo_cas, makita_lxt |
+| P11 | A battery, a charger or a bare cordless tool fits only its own platform (maker system or alliance: Makita LXT, Makita XGT 40V, Milwaukee M18 / M12, Bosch Professional 18V = AMPShare, CAS 18V, Einhell Power X-Change). The voltage alone never proves a fit | Milwaukee FAQ and M18 system page, AMPShare, Metabo CAS, Makita LXT and XGT pages, Einhell battery page | `battery_platform`, `tool_platform` | standard (block) | milwaukee_m18, milwaukee_m18_mark, ampshare_bosch, metabo_cas, makita_lxt, makita_xgt, einhell_pxc |
 | P12 | A Makita LXT battery of 4 Ah or more works only on LXT tools with the star: a warning | Makita NZ LXT page | `lxt_star` | practice (warn) | makita_lxt_star |
 | P13 | A Starlock accessory fits Starlock, StarlockPlus, StarlockMax and OIS tools; an accessory fits a tool of its own class; StarlockPlus fits StarlockMax. Every other pair is unknown (sources disagree) | Bosch USA Starlock page, FEIN FAQ | `osc_interface` | standard (never blocks) | bosch_starlock_any, fein_three_fittings, fein_fits_all |
 
@@ -79,3 +79,40 @@ Graph rules of v1 (outside the engine): 207 and 535 (bit vs plug or anchor, fixi
 | N3 | a StarlockPlus / StarlockMax accessory on a weaker tool | unknown | (a) keep, (b) block with a maker quote, (c) fits with a maker quote |
 | N4 | a disc or blade smaller than the tool size | warn | (a) keep, (b) unknown |
 | N5 | Bosch green 18V (Power for ALL) | not read | (a) keep, (b) same platform as Bosch Professional 18V with a maker quote |
+
+## Round 2 (2026-12-11, from the AI answers of 15 real shops; task agent, prudent)
+- Roles. Out-of-scope roles with no rule (the engine answers «nu știm»), so these products stop falling into a judged role: `reciprocating_saw`,
+  `reciprocating_saw_blade`, `band_saw_blade`, `core_bit`, `hole_saw`, `straight_grinder`, `wire_brush`, `demolition_hammer`, `impact_wrench`.
+  A «ciocan demolator» / «picamer» is no longer a rotary hammer. A hollow punch («preducea») is dropped (not a power tool product).
+- Vetoes: a charger is a title that STARTS with «încărcător» (or a charger code); a tool, lamp, vacuum, jacket or kit «fără acumulator și
+  încărcător» is never a charger; a car or phone charger is not a tool charger. «Flex» is a brand: only «flex unghiular» is a grinder. A hand chisel
+  (wood, metal) is not an SDS chisel: the chisel role needs SDS, hex, a hammer or a demolition word. A diamond disc in a saw-blade category is a
+  diamond disc; a «...×22,2» disc, a reducing ring, an HSS / DIN 1837-1838 slitting saw and a «dinți/tol» band blade are not circular-saw blades
+  (uncertain). A wall-sander disc (225 mm, holes, velcro, «pereți») is a sanding disc, not a grinder disc.
+- Titles: «ferăstrău / fierestrău vertical» is the jigsaw (Bosch writes «Ferăstrău vertical GST»); «foi abrazive» / «hârtie abrazivă» are
+  sanding sheets; «Disc fibră vulcanică», «Disc cu diamant», «SDS - MAX» are read.
+- Values. Shank `round` also from «CYL» (the Bosch CYL-3 / CYL-9 bits are named by their cylindrical shank) and «prindere cilindrică».
+  Disc and blade speed with a dot thousands separator («8.500 rot/min», «13.300 rpm») ONLY when a speed unit follows; «rp/min»; a bare
+  4-5 digit value only under its own key («Nr max de rotații: 5400»). blade_bore 32/40/50 and a grinder_mount «M14» thread: no value (no maker
+  source read; they stay unknown). SDS-Quick, a hex 17 / 28 mm or a Morse taper shank: no value (the shank rule has no case for them).
+- Platforms. Milwaukee: «if it's M18™ it fits» (Milwaukee M18 system page) - the M18™ mark or an M18 model code («M18BLH-502X») is
+  `milwaukee_m18`. Makita XGT (40V, «its own tools, batteries and chargers») and Einhell Power X-Change («any Power X-Change device») added with a
+  maker page each. A title that says «40V LXT» contradicts itself: LXT is not read when 40V / XGT is in the same text. Metabo CAS also from
+  «LiHD ... CAS». Bosch blue model codes («GSR 18V-55», «GWS 18V-10») are NOT read: the Bosch pages read say only that the number in the
+  name is the voltage (bosch-professional.com, 10.8V to 12V page) and no Bosch page states that a G... 18V code is the Professional 18V
+  system (a product page that writes «Professional 18V» is still read). DeWalt XR / FlexVolt, HiKOKI MultiVolt and Bosch green
+  Power for ALL stay unknown: their batteries cross platforms (FlexVolt in XR tools, MultiVolt in 18V tools), and a pair is a block or a fit
+  only with a maker statement for that pair.
+
+
+### Fit review after the round-2 rebuild (2026-12-11)
+All 208 `fits` verdicts of the 15 t* shops were read. One was a false fit: a cutting disc page that names two sizes
+(125 and 230 mm) got «Se potrivește» on a 125 mm grinder from the bore alone, because a range rule writes no part
+when the product value is missing. Several more fits stood on one part only (a disc with no bore, a blade with no speed).
+Fixes (0 false allows):
+- `disc_size_unknown`: an abrasive or diamond disc with no single diameter on the page gives an explicit `unknown` part.
+- `grinder_mount`: now also runs when the disc mount is missing, and then gives `unknown` (it held no `applies` gate after this change).
+- `blade_size_unknown`: a circular saw blade with no diameter gives an explicit `unknown` part.
+- `disc_speed_missing`, `blade_speed_missing`: no maximum speed on the page gives a `warn` part («check the speed printed on the disc»),
+  not `unknown`: most discs and blades print the speed on the product, and a warning keeps the answer honest without hiding it.
+  This is a lead decision point: make it `unknown` if a fit with a warning still counts as an allow.

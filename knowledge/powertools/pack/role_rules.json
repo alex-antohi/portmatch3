@@ -1,5 +1,5 @@
 {
- "drop": "^$",
+ "drop": "^(?:set\\s+)?preduce\\w*\\b",
  "categories": [
   {
    "re": "^ciocan\\w*\\s+rotopercut\\w*|^rotopercutoar\\w*",
@@ -10,11 +10,11 @@
    "role": "angle_grinder"
   },
   {
-   "re": "^fierastra\\w*\\s+circular\\w*$",
+   "re": "^fi?er[ae]stra\\w*\\s+circular\\w*$",
    "role": "circular_saw"
   },
   {
-   "re": "^fierastra\\w*\\s+pendular\\w*$",
+   "re": "^fi?er[ae]stra\\w*\\s+(?:pendular\\w*|vertical\\w*)$",
    "role": "jigsaw"
   },
   {
@@ -34,15 +34,15 @@
    "role": "abrasive_disc"
   },
   {
-   "re": "^panz\\w*\\s+(?:pentru\\s+)?fierastra\\w*\\s+circular\\w*|^panz\\w*\\s+circular\\w*",
+   "re": "^panz\\w*\\s+(?:pentru\\s+)?fi?er[ae]stra\\w*\\s+circular\\w*|^panz\\w*\\s+circular\\w*",
    "role": "circular_saw_blade"
   },
   {
-   "re": "^panz\\w*\\s+(?:pentru\\s+)?fierastra\\w*\\s+pendular\\w*|^panz\\w*\\s+pendular\\w*",
+   "re": "^panz\\w*\\s+(?:pentru\\s+)?fi?er[ae]stra\\w*\\s+(?:pendular\\w*|vertical\\w*)|^panz\\w*\\s+pendular\\w*",
    "role": "jigsaw_blade"
   },
   {
-   "re": "^incarcatoar\\w*",
+   "re": "^incarcatoar\\w*(?!.*\\b(?:auto|telefon\\w*|redresoar\\w*)\\b)",
    "role": "tool_charger"
   }
  ],
@@ -50,36 +50,83 @@
   {
    "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?acumulator\\w*\\b",
    "role": "tool_battery",
-   "unless": "\\b(?:masin\\w*|bormasin\\w*|polizor\\w*|fierastra\\w*|ciocan\\w*)\\b"
+   "unless": "\\b(?:masin\\w*|bormasin\\w*|polizor\\w*|fi?er[ae]stra\\w*|ciocan\\w*|aspirator\\w*|lamp\\w*|lanterna\\w*|proiector\\w*|suflant\\w*|radio)\\b"
   },
   {
-   "re": "\\b(?:incarcator\\w*|charger)\\b|\\bdc18(?:rc|rd|sd|sf)\\b|\\bgal\\s?\\d{2}",
+   "re": "^(?:[\\w.-]+\\s+){0,2}(?:incarcator\\w*|charger|statie\\s+de\\s+incarcare)\\b|^(?:[\\w.-]+\\s+){0,2}(?:dc18(?:rc|rd|sd|sf)|dc40r[ab]|gal\\s?\\d{2})\\b",
    "role": "tool_charger",
-   "unless": "\\b(?:masin\\w*|bormasin\\w*|polizor\\w*|fierastra\\w*|ciocan\\w*)\\b"
+   "unless": "\\b(?:auto|automat|telefon\\w*|wireless|redresor\\w*|curatitoar\\w*|vehicul\\w*|wallbox|masin\\w*|bormasin\\w*|polizor\\w*|fi?er[ae]stra\\w*|ciocan\\w*|aspirator\\w*|lamp\\w*|suflant\\w*)\\b|(?<!v)\\+|\\b(?:set|kit|pachet|starter)\\b"
+  },
+  {
+   "re": "\\b(?:panz\\w*|lama|lame)\\b.*\\b(?:sabie|alternativ\\w*|sawzall|hackzall|reciproc\\w*)\\b",
+   "role": "reciprocating_saw_blade"
+  },
+  {
+   "re": "\\bfi?er[ae]stra\\w*\\s+(?:tip\\s+)?(?:sabie|alternativ\\w*)\\b|\\b(?:sawzall|hackzall)\\b|\\breciprocating\\s+saw\\b",
+   "role": "reciprocating_saw"
+  },
+  {
+   "re": "\\b(?:panz\\w*|lama|lame)\\b.*\\bfi?er[ae]stra\\w*\\s+(?:cu\\s+)?banda\\b|\\bpanz\\w*\\s+(?:de\\s+)?banda\\b|\\bband\\s?saw\\s+blade\\b",
+   "role": "band_saw_blade"
+  },
+  {
+   "re": "\\b(?:carot\\w*|coroan\\w*)\\b.*\\b(?:diamant\\w*|beton\\w*)\\b",
+   "role": "core_bit",
+   "unless": "^(?:\\S+\\s+){0,1}(?:masin\\w*|ghidaj\\w*|tij\\w*|ax\\b|adaptor\\w*|prelungitor\\w*|cheie|mandrin\\w*)|\\bprelungitor\\w*\\b|\\bmasin\\w*\\s+de\\s+(?:gaurit|carotat)\\b|\\bpilot\\b.*\\bhss\\b"
+  },
+  {
+   "re": "\\bcarot\\w*\\b.*\\b(?:bimetal\\w*|tct|hss|metal|lemn)\\b|\\bhole\\s+saw\\b",
+   "role": "hole_saw",
+   "unless": "^(?:\\S+\\s+){0,1}(?:masin\\w*|ghidaj\\w*|tij\\w*|ax\\b|adaptor\\w*|prelungitor\\w*|cheie|mandrin\\w*|burghi\\w*\\s+pilot)|\\bprelungitor\\w*\\b"
+  },
+  {
+   "re": "\\bpolizor\\w*\\s+(?:drept\\w*|axial\\w*)\\b|\\bstraight\\s+grinder\\b",
+   "role": "straight_grinder"
+  },
+  {
+   "re": "\\bperi[ei]?\\w*\\b.*\\b(?:sarma|sirma|toroane|alama)\\b|\\bperi[ea]\\s+(?:cupa|circular\\w*|cilindric\\w*|oala|conic\\w*|evantai)\\b",
+   "role": "wire_brush",
+   "unless": "\\b(?:maner\\w*|aspirator\\w*|abraziv\\w*|lamelar\\w*|cos\\s+fum|cosuri|duze|masin\\w*\\s+de\\s+satinat)\\b"
+  },
+  {
+   "re": "^(?:\\S+\\s+){0,3}(?:ciocan\\w*\\s+demolator\\w*|demolator\\b|picamer\\w*)",
+   "role": "demolition_hammer",
+   "unless": "\\brotopercutor\\w*|\\bdalt[aei]\\w*|\\bspit\\w*|\\bburghi\\w*"
+  },
+  {
+   "re": "\\b(?:pistol\\w*|cheie)\\s+(?:de\\s+|cu\\s+)?impact\\b|\\bmasin\\w*\\s+(?:de\\s+)?insurubat\\s+(?:cheie\\s+)?cu\\s+impact\\b.*(?:\\bpatrat\\b|(?<![\\d/])(?:1\\s?/\\s?2|3\\s?/\\s?4)\\s?(?:\\\"|″|”|inch|toli|col))|\\bimpact\\s+wrench\\b",
+   "role": "impact_wrench",
+   "unless": "\\btubular\\w*|\\badaptor\\w*|\\bbiti\\b|\\bhex\\w*|^set\\s+(?:\\d\\s+)?(?:scule|masin\\w*)|\\+"
   },
   {
    "re": "\\b(?:disc\\w*|foi|foaie|hartie)\\b.*\\b(?:velcro|arici|scai|excentric\\w*|orbital\\w*|autoadeziv\\w*)\\b",
    "role": "sanding_disc"
   },
   {
-   "re": "\\bdisc\\w*\\b.*\\bdiamantat\\w*|\\bdiamond\\s+(?:blade|disc|wheel)\\b",
-   "role": "diamond_disc"
+   "re": "\\bfo(?:i|aie)\\s+(?:abraziv\\w*|de\\s+slefui\\w*|slefuire)\\b|\\bhartie\\s+abraziv\\w*",
+   "role": "sanding_disc",
+   "unless": "^(?:\\S+\\s+){0,1}(?:slefuitor\\w*|masin\\w*)\\b"
   },
   {
-   "re": "\\b(?:panz\\w*|disc\\w*|lama|lame)\\b.*\\bfierastra\\w*\\s+circular\\w*|\\bpanz\\w*\\s+(?:pentru\\s+)?circular\\w*|\\bpanz\\w*\\b.*\\b(?:\\d{2,3}\\s?dinti|z\\s?\\d{2})\\b",
+   "re": "\\bdisc\\w*\\b.*\\bdiamant(?:at\\w*)?\\b|\\bdiamond\\s+(?:blade|disc|wheel)\\b",
+   "role": "diamond_disc",
+   "unless": "^(?:\\S+\\s+){0,1}masin\\w*|\\bascutit\\b|\\bburghi\\w*"
+  },
+  {
+   "re": "\\b(?:panz\\w*|disc\\w*|lama|lame)\\b.*\\bfi?er[ae]stra\\w*\\s+circular\\w*|\\bpanz\\w*\\s+(?:pentru\\s+)?circular\\w*|\\bpanz\\w*\\b.*\\b(?:\\d{2,3}\\s?dinti|z\\s?\\d{2})\\b",
    "role": "circular_saw_blade"
   },
   {
-   "re": "\\b(?:panz\\w*|lama|lame)\\b.*\\b(?:pendular\\w*|traforaj|jigsaw)\\b",
+   "re": "\\b(?:panz\\w*|lama|lame)\\b.*\\b(?:pendular\\w*|traforaj|jigsaw|fi?er[ae]stra\\w*\\s+vertical\\w*)\\b",
    "role": "jigsaw_blade"
   },
   {
    "re": "\\bstarlock\\w*\\b|\\b(?:lama|lame|panz\\w*|accesori\\w*|raclet\\w*)\\b.*\\b(?:multitool|multifunctional\\w*|oscilant\\w*|multi[\\s-]?cutter)\\b",
    "role": "oscillating_blade",
-   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|picamer\\w*|polizor\\w*|flex\\b|fi?er[ae]stra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)|\\bdremel\\b|\\bgravat\\b"
   },
   {
-   "re": "\\bdisc\\w*\\s+(?:de\\s+)?(?:debitare|taiere|polizare|slefuire|abraziv\\w*|lamelar\\w*|flap)\\b|\\bdisc\\w*\\s+(?:pentru\\s+)?(?:metal|inox|otel)\\b|\\bdisc\\w*\\s+x[\\s-]?lock\\b",
+   "re": "\\bdisc\\w*\\s+(?:de\\s+)?(?:debitare|taiere|polizare|slefuire|abraziv\\w*|lamelar\\w*|flap)\\b|\\bdisc\\w*\\s+(?:pentru\\s+)?(?:metal|inox|otel)\\b|\\bdisc\\w*\\s+x[\\s-]?lock\\b|\\bdisc\\w*\\s+(?:abraziv\\w*\\s+)?(?:din\\s+)?fibr\\w*\\b",
    "role": "abrasive_disc"
   },
   {
@@ -87,38 +134,38 @@
    "role": "drill_chuck"
   },
   {
-   "re": "\\b(?:dalt\\w*|chisel)\\b|\\bspit\\w*\\b.*\\bsds\\b",
+   "re": "(?=.*\\b(?:sds|hex\\w*|ciocan\\w*|demolat\\w*)\\b).*\\b(?:dalt(?:a|e|i|ile|ii)|chisel|spit[z]?\\w*)\\b",
    "role": "sds_chisel",
-   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|picamer\\w*|polizor\\w*|flex\\b|fi?er[ae]stra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)|\\b(?:lemn|tamplar\\w*)\\b"
   },
   {
    "re": "\\bburghi\\w*\\b|\\bdrill\\s+bit\\w*\\b",
    "role": "drill_bit",
-   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|picamer\\w*|polizor\\w*|flex\\b|fi?er[ae]stra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
   },
   {
    "re": "\\b(?:biti|bit)\\b|\\bvarf\\w*\\s+(?:de\\s+)?insurubare\\b",
    "role": "screwdriver_bit",
-   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|polizor\\w*|flex\\b|fierastra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
+   "unless": "^(?:set\\s+|kit\\s+)?(?:masin\\w*|bormasin\\w*|autofiletant\\w*|ciocan\\w*|rotopercutor\\w*|picamer\\w*|polizor\\w*|flex\\b|fi?er[ae]stra\\w*|multitool\\b|unealt\\w*|surubelni\\w*)"
   },
   {
-   "re": "\\bciocan\\w*\\s+(?:rotopercut\\w*|demolator\\w*|percutor\\w*)|\\brotopercutor\\w*\\b",
+   "re": "\\bciocan\\w*\\s+(?:rotopercut\\w*|percutor\\w*)|\\brotopercutor\\w*\\b",
    "role": "rotary_hammer"
   },
   {
-   "re": "\\bmasin\\w*\\s+de\\s+insurubat\\s+cu\\s+impact\\b|\\bsurubelni\\w*\\s+cu\\s+impact\\b|\\bimpact\\s+driver\\b",
+   "re": "\\bmasin\\w*\\s+(?:de\\s+)?insurubat\\s+cu\\s+impact\\b|\\bsurubelni\\w*\\s+cu\\s+impact\\b|\\bimpact\\s+driver\\b",
    "role": "impact_driver"
   },
   {
-   "re": "\\bpolizor\\w*\\s+unghiular\\w*|^flex\\b|\\bangle\\s+grinder\\b",
+   "re": "\\bpolizor\\w*\\s+unghiular\\w*|\\bflex\\s+unghiular\\w*|\\bangle\\s+grinder\\b",
    "role": "angle_grinder"
   },
   {
-   "re": "\\bfierastra\\w*\\s+circular\\w*",
+   "re": "\\bfi?er[ae]stra\\w*\\s+circular\\w*",
    "role": "circular_saw"
   },
   {
-   "re": "\\bfierastra\\w*\\s+pendular\\w*",
+   "re": "\\bfi?er[ae]stra\\w*\\s+(?:pendular\\w*|vertical\\w*)",
    "role": "jigsaw"
   },
   {
@@ -126,12 +173,14 @@
    "role": "multitool"
   },
   {
-   "re": "\\bmasin\\w*\\s+de\\s+(?:gaurit|insurubat)\\b|\\bbormasin\\w*|\\bautofiletant\\w*",
-   "role": "drill_driver"
+   "re": "\\bmasin\\w*\\s+(?:de\\s+)?(?:gaurit|insurubat)\\b|\\bbormasin\\w*|\\bautofiletant\\w*",
+   "role": "drill_driver",
+   "unless": "\\bcarot\\w*|\\bcoroan\\w*\\s+diamant\\w*|\\bmagazi\\w*"
   },
   {
    "re": "\\bacumulator\\w*\\b.*\\b\\d{1,2}(?:[.,]\\d)?\\s?ah\\b|\\bbattery\\s+pack\\b",
-   "role": "tool_battery"
+   "role": "tool_battery",
+   "unless": "\\b(?:masin\\w*|bormasin\\w*|polizor\\w*|fi?er[ae]stra\\w*|ciocan\\w*|aspirator\\w*|lamp\\w*|lanterna\\w*|proiector\\w*|suflant\\w*|trimmer\\w*|foarfec\\w*|pistol\\w*|drujb\\w*|radio|jachet\\w*|capsator\\w*|incarcator\\w*)\\b"
   }
  ],
  "veto": [
@@ -141,29 +190,117 @@
    "to": "angle_grinder"
   },
   {
+   "role": "abrasive_disc",
+   "re": "\\bdiamant\\w*",
+   "to": "diamond_disc"
+  },
+  {
+   "role": "abrasive_disc",
+   "re": "^(?!.*\\b(?:lamelar\\w*|evantai|flap)\\b).*(?:\\b(?:orifici\\w*|pereti|girafa|velcro|arici|scai)\\b|(?<![\\d.,])225\\s?mm\\b|\\bdsl\\s?\\d)",
+   "to": "sanding_disc"
+  },
+  {
+   "role": "abrasive_disc",
+   "re": "\\b(?:rems|motocoas\\w*|widia|dremel|gravat|hss|tct)\\b|\\bdin\\s?183[78]\\w*|\\b\\d+\\s?(?:dinti|t)\\b|\\bmasin\\w*\\s+multifunctional\\w*|^(?:suport\\w*|set\\s+trusa|masin\\w*)",
+   "to": "uncertain"
+  },
+  {
    "role": "diamond_disc",
    "re": "^polizor\\w*",
    "to": "angle_grinder"
   },
   {
    "role": "diamond_disc",
-   "re": "^fierastra\\w*",
+   "re": "^fi?er[ae]stra\\w*",
+   "to": "circular_saw"
+  },
+  {
+   "role": "diamond_disc",
+   "re": "\\bburghi\\w*",
+   "to": "drill_bit"
+  },
+  {
+   "role": "diamond_disc",
+   "re": "^(?:\\S+\\s+){0,1}masin\\w*|\\bascutit\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "circular_saw_blade",
+   "re": "^fi?er[ae]stra\\w*\\s+circular\\w*",
    "to": "circular_saw"
   },
   {
    "role": "circular_saw_blade",
-   "re": "^fierastra\\w*\\s+circular\\w*",
-   "to": "circular_saw"
+   "re": "\\bdiamant\\w*",
+   "to": "diamond_disc"
+  },
+  {
+   "role": "circular_saw_blade",
+   "re": "(?<![\\d.,])22[.,]2|^inel\\w*|\\bhss\\b|\\bdin\\s?183[78]\\w*|\\bdinti\\s?/\\s?(?:tol|inch)\\b|\\btpi\\b|\\bmotocoas\\w*",
+   "to": "uncertain"
   },
   {
    "role": "jigsaw_blade",
-   "re": "^fierastra\\w*\\s+pendular\\w*",
+   "re": "^fi?er[ae]stra\\w*\\s+(?:pendular\\w*|vertical\\w*)",
    "to": "jigsaw"
+  },
+  {
+   "role": "jigsaw_blade",
+   "re": "\\b(?:sabie|alternativ\\w*|sawzall|reciproc\\w*)\\b",
+   "to": "reciprocating_saw_blade"
   },
   {
    "role": "drill_chuck",
    "re": "\\bburghi\\w*\\b",
    "to": "drill_bit"
+  },
+  {
+   "role": "drill_chuck",
+   "re": "\\bbucs\\w*\\s+elastic\\w*|\\ber\\s?\\d{2}\\b|\\bweldon\\b|\\bhsk\\b|\\bsk\\s?\\d{2}\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "drill_bit",
+   "re": "\\b(?:carot\\w*|coroan\\w*)\\b.*\\b(?:diamant\\w*|beton\\w*)\\b",
+   "to": "core_bit",
+   "unless": "\\bprelungitor\\w*|\\bpilot\\b|\\bmandrin\\w*"
+  },
+  {
+   "role": "drill_bit",
+   "re": "\\bcarot\\w*\\b.*\\b(?:bimetal\\w*|tct|hss|metal|lemn)\\b",
+   "to": "hole_saw",
+   "unless": "\\bprelungitor\\w*|\\bpilot\\b|\\bmandrin\\w*"
+  },
+  {
+   "role": "drill_bit",
+   "re": "^mandrin\\w*",
+   "to": "drill_chuck"
+  },
+  {
+   "role": "angle_grinder",
+   "re": "^(?:\\S+\\s+){0,1}incarcator\\w*",
+   "to": "tool_charger"
+  },
+  {
+   "role": "angle_grinder",
+   "re": "^(?:disc\\w*|piatr\\w*|peri[ei]?\\w*|acumulator\\w*|foarfec\\w*|surubelni\\w*|flex\\s+\\d|flex\\s+prefiltru)|\\bfi?er[ae]stra\\w*|\\bpolizor\\w*\\s+(?:drept\\w*|de\\s+banc)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "rotary_hammer",
+   "re": "^(?:\\S+\\s+){0,3}(?:ciocan\\w*\\s+demolator\\w*|demolator\\b|picamer\\w*)",
+   "to": "demolition_hammer",
+   "unless": "\\brotopercutor\\w*"
+  },
+  {
+   "role": "rotary_hammer",
+   "re": "\\baccesoriu\\b|\\bcuplare\\b|\\bgde\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "tool_charger",
+   "re": "\\b(?:redresor\\w*|auto|telefon\\w*|wireless)\\b|(?<!v)\\+|\\b(?:set|kit|pachet|starter)\\b",
+   "to": "uncertain"
   }
  ],
  "suspect": [

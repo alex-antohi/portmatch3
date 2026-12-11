@@ -40,7 +40,9 @@
    "makita_lxt": "Makita LXT 18V",
    "milwaukee_m18": "Milwaukee M18",
    "milwaukee_m12": "Milwaukee M12",
-   "metabo_cas_18v": "CAS 18V (Metabo și partenerii)"
+   "metabo_cas_18v": "CAS 18V (Metabo și partenerii)",
+   "makita_xgt": "Makita XGT 40V",
+   "einhell_pxc": "Einhell Power X-Change"
   },
   "osc_interface": {
    "starlock": "Starlock",
@@ -381,6 +383,41 @@
    "evidence_quote": "The outside diameter and the thickness of your accessory must be within"
   },
   {
+   "id": "disc_size_unknown",
+   "slot": "disc",
+   "kind": "table",
+   "basis": "safety",
+   "roles": [
+    "abrasive_disc",
+    "diamond_disc"
+   ],
+   "applies": {
+    "p": "sp.disc_mm",
+    "empty": true
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie diametrul discului (sau scrie mai multe)."
+    }
+   ],
+   "note": "a disc whose page gives no single diameter: an explicit unknown part, so the mount or the speed alone never makes it fit (round 2, 2026-12-11: 0 false allows; a range rule writes no part when the product value is missing)",
+   "evidence_id": "bosch_outside_diameter",
+   "evidence_ids": [
+    "bosch_outside_diameter"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The outside diameter and the thickness of your accessory must be within",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The outside diameter and the thickness of your accessory must be within",
+    "text": "v1 rule saw_outer (enum, tolerance 0 assumed) for discs: a disc larger than the tool size cannot be guarded (EN 62841-2-3 warning text)"
+   }
+  },
+  {
    "id": "disc_diameter_small",
    "slot": "disc_small",
    "kind": "range_fit",
@@ -455,6 +492,41 @@
    "evidence_quote": "The rated speed of the accessory must be at least equal to"
   },
   {
+   "id": "disc_speed_missing",
+   "slot": "disc_rpm",
+   "kind": "table",
+   "basis": "safety",
+   "roles": [
+    "abrasive_disc",
+    "diamond_disc"
+   ],
+   "applies": {
+    "p": "sp.disc_max_rpm",
+    "empty": true
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: pagina nu scrie turația maximă a discului; verifică pe disc că este cel puțin turația polizorului tău."
+    }
+   ],
+   "note": "a disc whose page gives no maximum speed: a warning part: the buyer checks the speed printed on the disc (round 2, 2026-12-11: 0 false allows; a range rule writes no part when the product value is missing)",
+   "evidence_id": "bosch_rated_speed",
+   "evidence_ids": [
+    "bosch_rated_speed"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The rated speed of the accessory must be at least equal to",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The rated speed of the accessory must be at least equal to",
+    "text": "new: the maximum speed marked on the disc (EN 12413 bonded abrasives, EN 13236 diamond) is at least the tool no-load speed"
+   }
+  },
+  {
    "id": "grinder_mount",
    "slot": "mount",
    "kind": "table",
@@ -463,12 +535,6 @@
     "abrasive_disc",
     "diamond_disc"
    ],
-   "applies": {
-    "not": {
-     "p": "sp.grinder_mount",
-     "empty": true
-    }
-   },
    "src": {
     "kind": "maker_sheet",
     "verified": true,
@@ -477,6 +543,14 @@
     "text": "new: an X-LOCK grinder takes only X-LOCK accessories (Bosch, Makita); an X-LOCK disc of 115/125 mm also fits a conventional M14 grinder with 22,23 mm flanges"
    },
    "cases": [
+    {
+     "when": {
+      "p": "sp.grinder_mount",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie prinderea discului (gaură de 22,23 mm sau X-LOCK)."
+    },
     {
      "when": {
       "p": "h.grinder_mount",
@@ -664,6 +738,40 @@
    "evidence_quote": "The outside diameter and the thickness of your accessory must be within"
   },
   {
+   "id": "blade_size_unknown",
+   "slot": "blade",
+   "kind": "table",
+   "basis": "safety",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "applies": {
+    "p": "sp.blade_mm",
+    "empty": true
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie diametrul pânzei."
+    }
+   ],
+   "note": "a circular saw blade whose page gives no diameter: an explicit unknown part (round 2, 2026-12-11: 0 false allows; a range rule writes no part when the product value is missing)",
+   "evidence_id": "bosch_outside_diameter",
+   "evidence_ids": [
+    "bosch_outside_diameter"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The outside diameter and the thickness of your accessory must be within",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The outside diameter and the thickness of your accessory must be within",
+    "text": "v1 rule saw_outer: a blade larger than the saw takes does not fit under the guard"
+   }
+  },
+  {
    "id": "blade_diameter_small",
    "slot": "blade_small",
    "kind": "range_fit",
@@ -734,6 +842,40 @@
    "evidence_quote": "Only use saw blades the maximum permitted speed of which is higher than"
   },
   {
+   "id": "blade_speed_missing",
+   "slot": "blade_rpm",
+   "kind": "table",
+   "basis": "safety",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "applies": {
+    "p": "sp.blade_max_rpm",
+    "empty": true
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: pagina nu scrie turația maximă a pânzei; verifică pe pânză că este peste turația fierăstrăului tău."
+    }
+   ],
+   "note": "a circular saw blade whose page gives no maximum speed: a warning part: the buyer checks the speed printed on the blade (round 2, 2026-12-11: 0 false allows; a range rule writes no part when the product value is missing)",
+   "evidence_id": "bosch_saw_speed",
+   "evidence_ids": [
+    "bosch_saw_speed"
+   ],
+   "evidence_url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
+   "evidence_quote": "Only use saw blades the maximum permitted speed of which is higher than",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
+    "quote": "Only use saw blades the maximum permitted speed of which is higher than",
+    "text": "new: the maximum speed of the blade (EN 847-1 marking) is higher than the saw no-load speed"
+   }
+  },
+  {
    "id": "battery_platform",
    "slot": "platform",
    "kind": "enum_fit",
@@ -750,7 +892,9 @@
     "makita_lxt",
     "milwaukee_m18",
     "milwaukee_m12",
-    "metabo_cas_18v"
+    "metabo_cas_18v",
+    "makita_xgt",
+    "einhell_pxc"
    ],
    "labels": "battery_platform",
    "msgs": {
@@ -767,13 +911,16 @@
     "quote": "All M18™ Batteries are compatible with M18™ tools & chargers.",
     "text": "v1 rules battery_sys, charger_sys (enum_fit, standard): a battery or a charger fits the tools of its own platform (maker system or alliance), never by the voltage alone"
    },
-   "note": "an adapter between two platforms names two values: conflict = unknown. Bosch «Power for ALL» (green) is not read (open question)",
+   "note": "an adapter between two platforms names two values: conflict = unknown. Bosch «Power for ALL» (green) is not read (open question). Makita XGT (40V) and Einhell Power X-Change added 2026-12-11 with a maker page each; DeWalt XR/FlexVolt, HiKOKI MultiVolt and Bosch green Power for ALL stay unknown (cross-platform batteries, no maker page read for the pairs)",
    "evidence_id": "milwaukee_m18",
    "evidence_ids": [
     "milwaukee_m18",
     "ampshare_bosch",
     "metabo_cas",
-    "makita_lxt"
+    "makita_lxt",
+    "milwaukee_m18_mark",
+    "makita_xgt",
+    "einhell_pxc"
    ],
    "evidence_url": "https://www.milwaukeetool.com/products/batteries-and-chargers/m18-batteries-and-chargers",
    "evidence_quote": "All M18™ Batteries are compatible with M18™ tools & chargers."
@@ -806,7 +953,9 @@
     "makita_lxt",
     "milwaukee_m18",
     "milwaukee_m12",
-    "metabo_cas_18v"
+    "metabo_cas_18v",
+    "makita_xgt",
+    "einhell_pxc"
    ],
    "labels": "battery_platform",
    "msgs": {
@@ -823,13 +972,16 @@
     "quote": "AMPShare™ batteries are compatible with Bosch 18V tools and chargers",
     "text": "v1 rule battery_sys: a cordless tool sold «fără acumulator» takes the batteries of its platform only"
    },
-   "note": "a corded tool or a page without a platform: the rule does not apply",
+   "note": "a corded tool or a page without a platform: the rule does not apply. Makita XGT (40V) and Einhell Power X-Change added 2026-12-11 with a maker page each; DeWalt XR/FlexVolt, HiKOKI MultiVolt and Bosch green Power for ALL stay unknown (cross-platform batteries, no maker page read for the pairs)",
    "evidence_id": "ampshare_bosch",
    "evidence_ids": [
     "ampshare_bosch",
     "milwaukee_m18",
     "metabo_cas",
-    "makita_lxt"
+    "makita_lxt",
+    "milwaukee_m18_mark",
+    "makita_xgt",
+    "einhell_pxc"
    ],
    "evidence_url": "https://www.ampshare.com/us/en/",
    "evidence_quote": "AMPShare™ batteries are compatible with Bosch 18V tools and chargers"

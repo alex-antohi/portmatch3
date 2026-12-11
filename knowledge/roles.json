@@ -1051,6 +1051,51 @@
    "family": "powertools"
   },
   {
+   "id": "reciprocating_saw",
+   "label_ro": "Fierăstraie sabie (alternative)",
+   "family": "powertools"
+  },
+  {
+   "id": "reciprocating_saw_blade",
+   "label_ro": "Pânze pentru fierăstrău sabie",
+   "family": "powertools"
+  },
+  {
+   "id": "band_saw_blade",
+   "label_ro": "Pânze pentru fierăstrău cu bandă",
+   "family": "powertools"
+  },
+  {
+   "id": "core_bit",
+   "label_ro": "Carote diamantate pentru carotare",
+   "family": "powertools"
+  },
+  {
+   "id": "hole_saw",
+   "label_ro": "Carote (freze) pentru găuri",
+   "family": "powertools"
+  },
+  {
+   "id": "straight_grinder",
+   "label_ro": "Polizoare drepte",
+   "family": "powertools"
+  },
+  {
+   "id": "wire_brush",
+   "label_ro": "Perii de sârmă pentru scule electrice",
+   "family": "powertools"
+  },
+  {
+   "id": "demolition_hammer",
+   "label_ro": "Ciocane demolatoare",
+   "family": "powertools"
+  },
+  {
+   "id": "impact_wrench",
+   "label_ro": "Pistoale (mașini) de strâns cu impact",
+   "family": "powertools"
+  },
+  {
    "id": "protein_skimmer",
    "label_ro": "Skimmere de proteine pentru acvarii marine",
    "family": "aquarium"

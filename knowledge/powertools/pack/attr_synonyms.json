@@ -17,10 +17,10 @@
   ],
   "enum": {
    "sds_max": [
-    "\\bsds[\\s-]?max\\b"
+    "\\bsds\\s*-?\\s*max\\b"
    ],
    "sds_plus": [
-    "\\bsds[\\s-]?(?:plus\\b|\\+)"
+    "\\bsds\\s*-?\\s*(?:plus\\b|\\+)"
    ],
    "hex_1_4": [
     "(?:hex\\w*|hexagonal\\w*)\\s*(?:de\\s*)?1\\s?/\\s?4",
@@ -28,9 +28,10 @@
     "\\b(?:prindere|coada|tija)\\s+(?:hexagonala\\s+)?(?:de\\s+)?1\\s?/\\s?4"
    ],
    "round": [
-    "\\bcoada\\s+(?:rotunda|cilindrica)\\b",
-    "\\btija\\s+(?:rotunda|cilindrica)\\b",
-    "\\bround\\s+shank\\b"
+    "\\b(?:coada|tija|prindere)\\s+(?:rotunda|cilindric\\w*)\\b",
+    "\\bround\\s+shank\\b",
+    "\\bcyl\\b",
+    "^(?:set\\s+(?:\\d+\\s+)?)?burghi\\w*\\b[^|]*\\bcilindric\\b"
    ]
   }
  },
@@ -79,7 +80,10 @@
    "viteza maxima",
    "viteza maxima de rotatie",
    "rpm max",
-   "turatie maxima admisa"
+   "turatie maxima admisa",
+   "nr max de rotatii",
+   "nr. max. de rotatii",
+   "numar maxim de rotatii"
   ],
   "roles": [
    "abrasive_disc",
@@ -88,8 +92,25 @@
   "to": "rpm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)"
-  ]
+   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rp\\s?/\\s?min|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)",
+   "(?<![\\d.,])(\\d{1,2}\\.\\d{3})(?=\\s?(?:rpm|rp\\s?/|rot\\s?/|rotatii\\s?/|min-1|1\\s?/\\s?min))"
+  ],
+  "unit_in": {
+   " rp": 1000,
+   "rpm": 1000,
+   "rp/": 1000,
+   " ro": 1000,
+   "rot": 1000,
+   " mi": 1000,
+   "min": 1000,
+   " 1/": 1000,
+   "1/m": 1000,
+   "1 /": 1000
+  },
+  "spec_re": [
+   "^\\s*(\\d{4,5})\\s*$"
+  ],
+  "note": "the maximum speed marked on the accessory. Plain digits with a speed unit («13300 rpm», «12230 rp/min»); a dot thousands separator («8.500 rot/min», «13.300 rpm») is read ONLY when a speed unit follows it (the second regex stops before the unit; unit_in turns the 8.5 into 8500: unit_in applies only to that form, because the first regex consumes its unit). A space or comma separator («12 250», «12,250») and m/s are not read. A bare 4-5 digit value is read only under its own spec key («Nr max de rotatii: 5400»)."
  },
  "grinder_mount": {
   "type": "enum",
@@ -204,7 +225,12 @@
    "turatie maxima",
    "turatie max",
    "viteza maxima",
-   "rpm max"
+   "rpm max",
+   "viteza maxima de rotatie",
+   "nr max de rotatii",
+   "nr. max. de rotatii",
+   "numar maxim de rotatii",
+   "turatie maxima admisa"
   ],
   "roles": [
    "circular_saw_blade"
@@ -212,8 +238,25 @@
   "to": "rpm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)"
-  ]
+   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rp\\s?/\\s?min|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)",
+   "(?<![\\d.,])(\\d{1,2}\\.\\d{3})(?=\\s?(?:rpm|rp\\s?/|rot\\s?/|rotatii\\s?/|min-1|1\\s?/\\s?min))"
+  ],
+  "unit_in": {
+   " rp": 1000,
+   "rpm": 1000,
+   "rp/": 1000,
+   " ro": 1000,
+   "rot": 1000,
+   " mi": 1000,
+   "min": 1000,
+   " 1/": 1000,
+   "1/m": 1000,
+   "1 /": 1000
+  },
+  "spec_re": [
+   "^\\s*(\\d{4,5})\\s*$"
+  ],
+  "note": "the maximum speed marked on the accessory. Plain digits with a speed unit («13300 rpm», «12230 rp/min»); a dot thousands separator («8.500 rot/min», «13.300 rpm») is read ONLY when a speed unit follows it (the second regex stops before the unit; unit_in turns the 8.5 into 8500: unit_in applies only to that form, because the first regex consumes its unit). A space or comma separator («12 250», «12,250») and m/s are not read. A bare 4-5 digit value is read only under its own spec key («Nr max de rotatii: 5400»)."
  },
  "battery_platform": {
   "type": "enum",
@@ -247,14 +290,16 @@
     "\\bgba\\s?12\\s?v"
    ],
    "makita_lxt": [
-    "\\blxt\\b",
+    "^(?!.*\\b(?:40\\s?v\\w*|xgt|80\\s?v\\w*)\\b).*\\blxt\\b",
     "\\bbl18\\d{2}b?\\b",
     "\\bdc18(?:rc|rd|sd|sf)\\b"
    ],
    "milwaukee_m18": [
     "\\bm18\\b(?=.{0,60}\\b(?:milwaukee|redlithium|fuel)\\b)",
     "\\b(?:milwaukee|redlithium|fuel)\\b.{0,60}\\bm18\\b",
-    "\\bm18\\s?b\\d"
+    "\\bm18\\s?b\\d",
+    "\\bm18™",
+    "\\bm18\\s?[a-z]{2,8}\\d{0,3}[a-z]{0,4}-\\w+"
    ],
    "milwaukee_m12": [
     "\\bm12\\b(?=.{0,60}\\b(?:milwaukee|redlithium|fuel)\\b)",
@@ -264,7 +309,18 @@
    "metabo_cas_18v": [
     "\\bcas\\b.{0,25}\\b18\\s?v\\b",
     "\\b18\\s?v\\b.{0,25}\\bcas\\b",
-    "\\bcordless\\s+alliance\\b"
+    "\\bcordless\\s+alliance\\b",
+    "\\bli-?hd\\b.{0,40}\\bcas\\b",
+    "\\bcas\\b.{0,40}\\bli-?hd\\b"
+   ],
+   "makita_xgt": [
+    "\\bxgt\\b",
+    "\\bbl40\\d{2}\\b",
+    "\\bdc40r[ab]\\b"
+   ],
+   "einhell_pxc": [
+    "\\bpower\\s?x[\\s-]?change\\b",
+    "\\bpxc\\b"
    ]
   }
  },

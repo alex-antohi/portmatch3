@@ -8,7 +8,8 @@
    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
    "quote": "The rated speed of the accessory must be at least equal to",
    "rules": [
-    "disc_speed"
+    "disc_speed",
+    "disc_speed_missing"
    ],
    "read": "2026-12-11",
    "note": "Bosch (tool maker), online manual «Safety warnings for angle grinder» (the EN 62841-2-3 warning text): «... to the maximum speed marked on the power tool. Accessories running faster than their rated speed can break and fly apart.»"
@@ -19,7 +20,9 @@
    "quote": "The outside diameter and the thickness of your accessory must be within",
    "rules": [
     "disc_diameter",
-    "blade_diameter"
+    "blade_diameter",
+    "disc_size_unknown",
+    "blade_size_unknown"
    ],
    "read": "2026-12-11",
    "note": "Bosch, same page: «... the capacity rating of your power tool. Incorrectly sized accessories cannot be adequately guarded or controlled.» An accessory larger than the tool takes is a safety block."
@@ -143,7 +146,8 @@
    "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/5271214193894266507.html",
    "quote": "Only use saw blades the maximum permitted speed of which is higher than",
    "rules": [
-    "blade_speed"
+    "blade_speed",
+    "blade_speed_missing"
    ],
    "read": "2026-12-11",
    "note": "Bosch online manual (GKT 18V-52 GC), «Fitting»: «... the no-load speed of the power tool.» The same sentence is in the manuals of the other Bosch circular saws."
@@ -322,6 +326,39 @@
    ],
    "read": "2026-12-11",
    "note": "FEIN, «What are Starlock multi tool accessories»: read together with the Bosch page for the fits of a Starlock accessory; not used to say a StarlockPlus or StarlockMax accessory fits a weaker tool."
+  },
+  {
+   "id": "makita_xgt",
+   "url": "https://www.makita.co.nz/technology/XGT.lsd",
+   "quote": "XGT® is a new 40V system with its own tools, batteries and chargers.",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "Makita NZ (tool maker), XGT page: XGT is its own 40V system next to LXT («XGT and LXT will co-exist»). An XGT battery, charger or tool is platform makita_xgt; it fits only XGT. A charging adaptor (LXT batteries on an XGT charger) is a separate product and names two systems (conflict = unknown)."
+  },
+  {
+   "id": "einhell_pxc",
+   "url": "https://www.einhell.co.uk/c/batteries/",
+   "quote": "compatible with all chargers and any Power X-Change device.",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "Einhell (tool maker), battery page: «The high-quality lithium-ion batteries are compatible with all chargers and any Power X-Change device.» 36 V tools take two 18 V packs («any two 18 V batteries can be combined»): still the same platform einhell_pxc."
+  },
+  {
+   "id": "milwaukee_m18_mark",
+   "url": "https://uk.milwaukeetool.eu/systems/m18/",
+   "quote": "if it's M18™ it fits",
+   "rules": [
+    "battery_platform",
+    "tool_platform"
+   ],
+   "read": "2026-12-11",
+   "note": "Milwaukee (tool maker), M18 system page: «fully compatible with the M18™ family - if it's M18™ it fits». A product named with the M18™ mark or an M18 model code (M18BLH-502X, M18 FPD2-0X, M18NRG-503) is platform milwaukee_m18. Read only on battery, charger and cordless tool roles; «M18 x 1,5» (a thread) is not a model code."
   }
  ]
 }
