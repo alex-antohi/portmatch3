@@ -103,6 +103,95 @@ def job_key(pid, text, fields):
     return hashlib.sha1(('%s|%s|%d' % (pid, text, ver)).encode('utf-8')).hexdigest()[:16]
 
 
+CARRY_NOTE = 'carried from an earlier text'
+
+
+def words(text):
+    """the folded words of a text (the same folding as the quote check)"""
+    return set(re.findall(r'\w+', norm(text)))
+
+
+def _as_answer(v):
+    """a stored value back in the answer shape verify reads: 12.0 -> «12», [190.0, 215.0] -> «190-215», an enum value as it is"""
+    n = lambda x: ('%d' % x) if float(x).is_integer() else repr(float(x))
+    if isinstance(v, list): return '-'.join(n(x) for x in v)
+    return n(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
+
+
+def carry(store, job, pack, backend, by_id=None):
+    """the answers of `backend` for the SAME product on an EARLIER page text (another job key) that still hold on this text
+    -> ({attr: checked value}, [attrs not stated], {attr: old key}). AI only proposed them; code checks them again here:
+      a value: verify() on the NEW text accepts it (its quote is still in the text, the pack still reads the same value);
+      a null: the new text adds no folded word the old text did not have (it only shrank or stayed);
+    the newest earlier reading that answered the port decides; a dropped answer, an error or another port kind (a range asked
+    before as a number) is asked again."""
+    F = {f['attr']: f for f in job['fields']}; vals, nulls, src = {}, [], {}
+    cand = by_id.get(job['id'], []) if by_id is not None else (store.get('reads') or {}).items()   # by_id: {product id: [(key, reading)]}
+    old = sorted(((k, s) for k, s in cand
+                  if k != job['key'] and s.get('id') == job['id']
+                  and backend in (s.get('by') or {}) and not s['by'][backend].get('error')),
+                 key=lambda ks: ks[1]['by'][backend].get('at') or '', reverse=True)
+    new_words = None
+    for a, f in F.items():
+        for k, s in old:
+            b = s['by'][backend]
+            if a in (b.get('open') or []): continue   # asked there, no answer yet
+            asked = s.get('asked')   # None: a reading from before 2026-11-30, the question was not stored
+            if asked is not None:
+                was = next((x for x in asked.get('fields') or [] if x.get('attr') == a), None)
+                if not was: continue
+                if was.get('kind') != f['kind']: break   # the question changed meaning: ask again
+            elif a in (b.get('values') or {}) and (f['kind'] == 'range' or isinstance(b['values'][a].get('value'), str) != (f['kind'] == 'enum')): break   # an old one-number reading of a range port is never used
+            if a in (b.get('values') or {}):
+                v = b['values'][a]
+                ok, _ = verify({'ports': [{'attr': a, 'value': _as_answer(v.get('value')), 'quote': v.get('quote')}]}, [f], job['text'], pack)
+                if a in ok:
+                    vals[a] = dict(ok[a], note=CARRY_NOTE, reader=v.get('reader') or b.get('model'), read_at=v.get('read_at') or b.get('at')); src[a] = k
+            elif a in (b.get('not_stated') or []) and asked is not None:
+                if new_words is None: new_words = words(job['text'])
+                if new_words <= words(s['asked']['text']): nulls.append(a); src[a] = k
+            elif asked is None and a not in {x[0] for x in b.get('dropped') or []}: continue   # no question stored: this reading says nothing about the port
+            break   # this reading answered the port (or dropped it): it decides
+    return vals, nulls, src
+
+
+def answered(slot, backend):
+    """a job is answered for a backend when it has a reading and no port of it waits for an answer"""
+    b = ((slot or {}).get('by') or {}).get(backend)
+    return b is not None and not b.get('open')
+
+
+def carry_all(store, jobs, pack, backend, now):
+    """carry the earlier answers into every job of `backend` with no reading yet; a job keeps only the ports still to ask
+    (reading['open']). -> number of ports carried"""
+    n = 0; by_id = {}
+    for k, s in list(store['reads'].items()): by_id.setdefault(s.get('id'), []).append((k, s))
+    for j in jobs:
+        if backend in ((store['reads'].get(j['key']) or {}).get('by') or {}): continue
+        vals, nulls, src = carry(store, j, pack, backend, by_id)
+        if not src: continue
+        slot = store['reads'].setdefault(j['key'], {'id': j['id'], 'by': {}})
+        slot['asked'] = {'fields': j['fields'], 'text': j['text']}
+        first = store['reads'][src[next(iter(src))]]['by'][backend]
+        slot['by'][backend] = {'at': first.get('at'), 'model': first.get('model'), 'values': vals, 'dropped': [], 'not_stated': nulls,
+                               'carried': src, 'note': CARRY_NOTE}
+        rest = [f['attr'] for f in j['fields'] if f['attr'] not in src]
+        if rest: slot['by'][backend]['open'] = rest
+        n += len(src)
+    return n
+
+
+def to_ask(store, jobs, backend):
+    """the jobs that wait for `backend`, each with only the ports no carried answer covers"""
+    out = []
+    for j in jobs:
+        slot = store['reads'].get(j['key'])
+        if answered(slot, backend): continue
+        c = ((slot or {}).get('by') or {}).get(backend, {}).get('carried') or {}
+        out.append(dict(j, fields=[f for f in j['fields'] if f['attr'] not in c]) if c else j)
+    return out
+
+
 def verify(answer, fields, text, pack):
     """-> (clean dict {attr: {value, quote, check}}, dropped [(attr, reason)])"""
     F = {f['attr']: f for f in fields}; syn = pack.get('attr_synonyms') or {}; ok, drop = {}, []
@@ -192,11 +281,18 @@ def _record(store, job, ans, err, pack, backend, model, now):
     """the SAME code checks for every backend; a reading is stored per backend (reads[key]['by'][backend])"""
     slot = store['reads'].setdefault(job['key'], {'id': job['id'], 'by': {}})
     slot['asked'] = {'fields': job['fields'], 'text': job['text']}   # the question: the ports asked and the page text they were asked on
-    if err: slot['by'][backend] = {'at': now, 'model': model, 'error': err, 'values': {}, 'dropped': [], 'not_stated': []}; return 0, 0
-    ok, drop = verify(ans, job['fields'], job['text'], pack)
+    prev = slot['by'].get(backend) or {}; carried = prev.get('carried') or {}   # ports carried from an earlier text (carry_all): kept, not asked
+    fields = [f for f in job['fields'] if f['attr'] not in carried]
+    keep = {'values': {a: v for a, v in (prev.get('values') or {}).items() if a in carried}, 'not_stated': [a for a in prev.get('not_stated') or [] if a in carried]}
+    extra = {'carried': carried} if carried else {}
+    if err:
+        slot['by'][backend] = dict({'at': now, 'model': model, 'error': err, 'values': keep['values'], 'dropped': [], 'not_stated': keep['not_stated']}, **extra)
+        if carried: slot['by'][backend]['open'] = [f['attr'] for f in fields]
+        return 0, 0
+    ok, drop = verify(ans, fields, job['text'], pack)
     gone = {a for a, _ in drop}
-    slot['by'][backend] = {'at': now, 'model': model, 'values': ok, 'dropped': drop,
-                           'not_stated': [f['attr'] for f in job['fields'] if f['attr'] not in ok and f['attr'] not in gone]}   # AI: the page does not say it
+    slot['by'][backend] = dict({'at': now, 'model': model, 'values': dict(keep['values'], **ok), 'dropped': drop,
+                                'not_stated': keep['not_stated'] + [f['attr'] for f in fields if f['attr'] not in ok and f['attr'] not in gone]}, **extra)   # AI: the page does not say it
     return len(ok), len(drop)
 
 
@@ -204,16 +300,15 @@ def run(site_dir, client=None, limit=None, now=None):
     """backend «api» (production and FINAL tests): the Anthropic API, PAID"""
     d = Path(site_dir); store = _store(d); jobs, pack = plan(d); now = now or datetime.datetime.now().isoformat(timespec='seconds'); done = kept = dropped = 0
     if client is None: client = AI.client()
-    e = estimate(jobs if limit is None else [j for j in jobs if 'api' not in (store['reads'].get(j['key']) or {}).get('by', {})][:limit],
-                 {k for k, v in store['reads'].items() if 'api' in v.get('by', {})})
+    carried = carry_all(store, jobs, pack, 'api', now); todo = to_ask(store, jobs, 'api')
+    e = estimate(todo if limit is None else todo[:limit], set())
     if e['cost_usd'] > AI.max_usd(): return {'backend': 'api', 'error': 'estimate $%.2f is over PORTMATCH_AI_MAX_USD $%.2f' % (e['cost_usd'], AI.max_usd())}
-    for j in jobs:
-        if 'api' in (store['reads'].get(j['key']) or {}).get('by', {}): continue
+    for j in todo:
         if limit is not None and done >= limit: break
         ans, err = ask(client, j, d); done += 1
         k, x = _record(store, j, ans, err, pack, 'api', MODEL, now); kept += k; dropped += x
     _save(d, store)
-    return {'backend': 'api', 'called': done, 'values': kept, 'dropped': dropped}
+    return {'backend': 'api', 'called': done, 'values': kept, 'dropped': dropped, 'carried_ports': carried}
 
 
 AGENT_RULES = """# Page reader jobs (portmatch back end, TEST mode)
@@ -237,7 +332,9 @@ Code checks every answer and drops what the quote does not prove (portmatch/ai/c
 def export_jobs(site_dir, out_dir=None, chunk=200):
     """backend «agent» step 1: write the jobs for an agent (no API call). -> list of job files"""
     d = Path(site_dir); out = Path(out_dir) if out_dir else d / 'data' / 'ai_jobs'; out.mkdir(parents=True, exist_ok=True)
-    jobs, _ = plan(d); store = _store(d); todo = [j for j in jobs if 'agent' not in (store['reads'].get(j['key']) or {}).get('by', {})]
+    jobs, pack = plan(d); store = _store(d)
+    if carry_all(store, jobs, pack, 'agent', datetime.datetime.now().isoformat(timespec='seconds')): _save(d, store)
+    todo = to_ask(store, jobs, 'agent')
     (out / 'README.md').write_text(AGENT_RULES, encoding='utf-8', newline='\n'); files = []
     for old in out.glob('jobs_*.jsonl'): old.unlink()
     for n in range(0, len(todo), chunk):
@@ -258,7 +355,7 @@ def import_answers(site_dir, answers_path, model='claude-desktop-agent', now=Non
         if not j: unknown += 1; continue
         got += 1; k, x = _record(store, j, a, None, pack, 'agent', model, now); kept += k; dropped += x
     _save(d, store)
-    left = len([j for j in jobs if 'agent' not in (store['reads'].get(j['key']) or {}).get('by', {})])
+    left = len(to_ask(store, jobs, 'agent'))
     return {'backend': 'agent', 'answers': got, 'values': kept, 'dropped': dropped, 'unknown_lines': unknown, 'jobs_without_answer': left}
 
 
