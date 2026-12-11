@@ -1,0 +1,67 @@
+{
+ "market": "aquarium",
+ "note": "Reference buyers of the aquarium market: the tank a buyer owns, as the values he types (volume, length, water type, the hose pair of his filter, the thread of his CO2 cylinder). Slot names are the buyer slots of the pack (h.<slot>). A value is added or changed only with two sources in host_sources. These are profile hosts (no single tank model): volumes and lengths inside the ranges the maker pages give (JBL e902 90 to 300 l, 80 to 120 cm; JBL ProTemp S 51 30 - 80 l, 40 - 80 cm; AQUAEL sea tanks 20 to 30 cm), the hose pair and the threads from the maker pages.",
+ "slots_of_the_market": [
+  "co2_thread",
+  "hose_mm",
+  "tank_l",
+  "tank_len_cm",
+  "water_type"
+ ],
+ "hosts": {
+  "Acvariu de 60 l, apă dulce, 60 cm, filtru cu furtun 12/16 mm": {
+   "tank_l": 60,
+   "tank_len_cm": 60,
+   "water_type": "fresh",
+   "hose_mm": "12/16"
+  },
+  "Acvariu de 240 l, apă dulce, 120 cm, CO2 reîncărcabil W21,8": {
+   "tank_l": 240,
+   "tank_len_cm": 120,
+   "water_type": "fresh",
+   "co2_thread": "w21_8"
+  },
+  "Acvariu de 112 l, apă dulce, 80 cm, CO2 de unică folosință M10x1": {
+   "tank_l": 112,
+   "tank_len_cm": 80,
+   "water_type": "fresh",
+   "co2_thread": "m10x1"
+  },
+  "Acvariu marin de 25 l, 30 cm": {
+   "tank_l": 25,
+   "tank_len_cm": 30,
+   "water_type": "marine"
+  },
+  "Acvariu de 400 l, apă dulce, 150 cm, filtru cu furtun 12/16 mm": {
+   "tank_l": 400,
+   "tank_len_cm": 150,
+   "water_type": "fresh",
+   "hose_mm": "12/16"
+  }
+ },
+ "host_sources": {
+  "Acvariu de 60 l, apă dulce, 60 cm, filtru cu furtun 12/16 mm": [
+   "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "https://www.jbl.de/en-us/productsv2/detail/25152780"
+  ],
+  "Acvariu de 240 l, apă dulce, 120 cm, CO2 reîncărcabil W21,8": [
+   "https://www.jbl.de/en-us/productsv2/detail/25211541",
+   "https://de.wikipedia.org/wiki/Gasflasche",
+   "https://www.jbl.de/en-au/productsv2/detail/25193574"
+  ],
+  "Acvariu de 112 l, apă dulce, 80 cm, CO2 de unică folosință M10x1": [
+   "https://www.jbl.de/en-us/productsv2/detail/25211541",
+   "https://www.jbl.de/en-us/productsv2/detail/25210807",
+   "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-plant/"
+  ],
+  "Acvariu marin de 25 l, 30 cm": [
+   "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-duo-marineactinic-en/",
+   "https://eheim.com/en_GB/aquatics/technology/aquarium-heaters/thermocontrol-e/thermocontrol-e-300"
+  ],
+  "Acvariu de 400 l, apă dulce, 150 cm, filtru cu furtun 12/16 mm": [
+   "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "https://eheim.com/en_GB/aquatics/technology/aquarium-heaters/thermocontrol-e/thermocontrol-e-300"
+  ]
+ }
+}

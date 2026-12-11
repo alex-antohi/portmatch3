@@ -1,0 +1,12 @@
+{
+ "tank_l": "volumul acvariului (l)",
+ "tank_len_cm": "lungimea acvariului (cm)",
+ "rated_tank_l": "volumul de acvariu recomandat (l)",
+ "rated_tank_max_l": "volumul maxim de acvariu (l)",
+ "flow_lph": "debitul (l/h)",
+ "heater_w": "puterea încălzitorului (W)",
+ "light_tank_cm": "lungimea de acvariu a lămpii (cm)",
+ "hose_mm": "diametrul furtunului (interior / exterior)",
+ "co2_thread": "filetul CO2",
+ "water_type": "tipul de apă (dulce, sărată)"
+}

@@ -1,0 +1,43 @@
+{
+ "filtru": [
+  "filtru extern",
+  "filtru intern",
+  "canister",
+  "cascada"
+ ],
+ "furtun": [
+  "furtune",
+  "teava",
+  "racord",
+  "12/16",
+  "16/22"
+ ],
+ "lumina": [
+  "lampa",
+  "led",
+  "neon",
+  "iluminat"
+ ],
+ "co2": [
+  "reductor",
+  "butelie",
+  "difuzor",
+  "m10x1",
+  "w21.8"
+ ],
+ "marin": [
+  "apa sarata",
+  "reef",
+  "recif",
+  "marina"
+ ],
+ "incalzitor": [
+  "termostat",
+  "heater"
+ ],
+ "pietris": [
+  "nisip",
+  "substrat",
+  "sol fertil"
+ ]
+}

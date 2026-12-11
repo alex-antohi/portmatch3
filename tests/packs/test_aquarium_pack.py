@@ -1,0 +1,395 @@
+"""The aquarium market pack (knowledge/aquarium: filters, hoses, heaters, lights, CO2, water care; ported from the v1 pack `aquarium`
+plus new research): it loads, it validates, every rule has a v3 kind, a basis and an evidence id; a rule that can block cites two
+independent domains (one a maker or a standard); every port has a unit or an enum and a Romanian label; every role is in the catalogue
+and in the scope; the shop words map to ports; and the engine gives the expected verdicts on invented rows."""
+import json
+import re
+import shutil
+import tempfile
+from pathlib import Path
+from urllib.parse import urlparse
+
+import jsonschema
+import pytest
+
+from portmatch import paths
+from portmatch.build import classify_role, make_config, make_data, map_attrs
+from portmatch.market.gap import fit_ports
+from portmatch.packs import attr_labels, in_scope, load_pack, load_roles
+
+MARKET = 'aquarium'
+KDIR = paths.KNOWLEDGE / MARKET
+KINDS = {'table', 'range_fit', 'requires', 'enum_fit'}   # the kinds engine.js interprets (RULE_KINDS.md)
+BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
+V1_RULES = ['water', 'water_cat', 'vol', 'flow', 'heat', 'len_range', 'len_one', 'hose', 'cyl', 'cyl_both', 'spare', 'spare_family',
+            'filter_model', 'hose_len']   # the 14 engine rules of the v1 pack
+CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
+MAKERS_OR_STANDARDS = {'www.jbl.de', 'eheim.com', 'www.aquael.com', 'seachem.zendesk.com', 'www.din.de', 'www.iso.org'}
+REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'en.wikipedia.org', 'de.wikipedia.org'}
+HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
+SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
+
+
+@pytest.fixture(scope='module')
+def pack():
+    return load_pack(MARKET)
+
+
+def jl(p):
+    return json.loads(Path(p).read_text(encoding='utf-8'))
+
+
+def rules_of(pack):
+    return pack['engine']['rules']
+
+
+def type_roles(pack):
+    return {t['id'].split('.', 1)[1] for t in pack['types']}
+
+
+def host_slots(pack):
+    return set(HOST_RE.findall(json.dumps(rules_of(pack), ensure_ascii=False)))
+
+
+def evidence():
+    return {q['id']: q for q in jl(KDIR / 'evidence' / (MARKET + '.json'))['quotes']}
+
+
+# ---------------------------------------------------------------- loads and validates
+def test_loads_and_index_schema(pack):
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / '_index.json'), jl(paths.SCHEMA / 'pack_index.schema.json'))
+    assert pack['domain'] == MARKET
+    for k in ('attr_synonyms', 'role_rules', 'types', 'roles', 'ports', 'groups', 'name_ro', 'scope', 'open_questions', 'known_gaps'):
+        assert pack.get(k), k
+    assert rules_of(pack) and set(pack['engine']['msgs']) >= {'empty_host', 'nothing_related'}
+    assert pack['blocked_sites'] == [] and pack['readable_sites'] == []   # no shop named in git
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / 'fact_cues.json'), jl(paths.SCHEMA / 'pack_fact_cues.schema.json'))
+    jsonschema.validate(pack['other_nouns'], jl(paths.SCHEMA / 'pack_other_nouns.schema.json'))
+
+
+def test_files_are_json_and_lf():
+    files = [f for f in KDIR.rglob('*') if f.is_file()] + [Path(__file__)]
+    assert len(files) > 30
+    for f in files:
+        b = f.read_bytes()
+        assert b'\r\n' not in b, f
+        if f.suffix == '.json':
+            json.loads(b.decode('utf-8'))
+
+
+def test_only_reference_sources_or_test_domains():
+    """a link is an aquarium equipment maker, a standard body or Wikipedia; a shop page would be an invented *.example.test host"""
+    for f in KDIR.rglob('*'):
+        if f.is_file():
+            for host in re.findall(r'https?://([^/"\s)]+)', f.read_text(encoding='utf-8')):
+                assert host.endswith('.example.test') or host in REFERENCE_HOSTS, (f.name, host)
+
+
+# ---------------------------------------------------------------- rules: kind, basis, evidence
+def test_enough_rules_and_ports(pack):
+    assert len(rules_of(pack)) >= 8
+    assert len(fit_ports(pack)) >= 4
+
+
+def test_rules_kind_basis_unique(pack):
+    ids = [r['id'] for r in rules_of(pack)]
+    assert len(ids) == len(set(ids))
+    for r in rules_of(pack):
+        assert r['kind'] in KINDS, r['id']
+        assert r.get('basis') in BASES, r['id']
+        assert r.get('slot'), r['id']
+        assert set(r.get('roles') or []) <= type_roles(pack), r['id']
+    assert set(pack['engine']['main_slots']) <= {r['slot'] for r in rules_of(pack)}
+
+
+def _can_block(r):
+    if r['basis'] not in CAN_BLOCK:
+        return False
+    if r['kind'] == 'table':
+        return any(c['lvl'] == 'block' for c in r['cases'])
+    return True
+
+
+def test_no_block_on_practice_or_premise(pack):
+    for r in rules_of(pack):
+        if r['basis'] in ('practice', 'premise'):
+            assert r.get('out_lvl') in (None, 'warn') and all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
+
+
+def test_every_rule_has_evidence(pack):
+    ev = evidence()
+    ids = {r['id'] for r in rules_of(pack)}
+    for r in rules_of(pack):
+        assert r.get('evidence_id') in ev, r['id']
+        assert r['evidence_id'] == r['evidence_ids'][0] and set(r['evidence_ids']) <= set(ev), r['id']
+        e = ev[r['evidence_id']]
+        assert e['url'] == r['evidence_url'] and e['quote'] == r['evidence_quote'], r['id']
+        for i in r['evidence_ids']:
+            assert r['id'] in ev[i]['rules'], (r['id'], i)
+    for e in ev.values():
+        assert e['rules'] and set(e['rules']) <= ids, e['id']
+        assert len(e['quote'].split()) < 15, e['id']
+        assert e['url'].startswith('https://') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', e['read']), e['id']
+
+
+def test_block_rules_cite_two_independent_domains(pack):
+    ev = evidence()
+    for r in rules_of(pack):
+        if _can_block(r) and r['basis'] != 'list':
+            hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
+            assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, (r['id'], hosts)
+            assert (r.get('src') or {}).get('text'), r['id']
+
+
+def test_list_basis_never_blocks_without_the_page(pack):
+    for r in rules_of(pack):
+        if r['basis'] == 'list':
+            assert all(c['lvl'] != 'block' or c.get('quote') for c in r.get('cases') or []), r['id']
+
+
+def test_messages_follow_the_label_words(pack):
+    for r in rules_of(pack):
+        m = r.get('msgs') or {}
+        for k in ('below', 'above', 'block', 'unmet'):
+            if k in m:
+                start = 'Atenție:' if r['basis'] in ('practice', 'premise') or r.get('out_lvl') == 'warn' else 'Nu se potrivește:'
+                assert m[k].startswith(start), (r['id'], k)
+        for k in ('ok', 'fits', 'fits_wild', 'met'):
+            if k in m:
+                assert m[k].startswith('Se potrivește:') and 'nu știm' not in m[k].lower(), (r['id'], k)
+        for k in ('missing_prod', 'missing_host', 'unknown', 'out_of_enum'):
+            if k in m:
+                assert m[k].startswith('Nu știm:'), (r['id'], k)
+        for c in r.get('cases') or []:
+            want = {'block': ('Nu se potrivește',), 'warn': ('Atenție:',), 'unknown': ('Nu știm:',), 'fits': ('Se potrivește:',)}[c['lvl']]
+            assert c['msg'].startswith(want), r['id']
+
+
+# ---------------------------------------------------------------- ports: unit or enum, labels
+def test_no_port_without_a_unit_or_an_enum(pack):
+    syn = pack['attr_synonyms']
+    for a, e in syn.items():
+        assert e['type'] in ('number', 'range', 'enum', 'bool'), a
+        assert set(e.get('roles') or []) <= type_roles(pack), a
+        if e['type'] == 'number':
+            assert e.get('to') is not None, a
+            for rx in e['re']:
+                re.compile(rx)
+        for rxs in (e.get('enum') or {}).values():
+            for rx in rxs:
+                re.compile(rx)
+    ports = {p['key']: p for p in pack['ports']}
+    for p in ports.values():
+        assert p['kind'] in ('numeric', 'enum', 'range', 'bool'), p['key']
+        assert p['kind'] != 'numeric' or p.get('unit'), p['key']
+        assert p.get('label_ro'), p['key']
+        assert p['side'] == 'buyer' or p.get('label_product_ro'), p['key']
+    labels = pack['engine']['labels']
+    for a in set(SP_RE.findall(json.dumps(rules_of(pack)))):
+        assert a in syn and a in ports, a
+    for s in host_slots(pack):
+        assert s in ports, 'buyer slot %s has no port (label, unit)' % s
+        assert ports[s]['kind'] != 'enum' or s in labels, 'enum buyer slot %s has no engine.labels (select options)' % s
+
+
+def test_every_attr_has_a_romanian_label(pack):
+    keys = {p['key'] for p in pack['ports']} | set(pack['attr_synonyms'])
+    for product in (False, True):
+        lab = attr_labels(pack, product=product)
+        assert sorted(k for k in keys if not lab.get(k)) == []
+    jsonschema.validate(jl(paths.pack_dir(MARKET) / 'attr_labels.json'), jl(paths.SCHEMA / 'pack_attr_labels.schema.json'))
+
+
+def test_buyer_slots_get_romanian_labels(pack):
+    slots = make_config.infer_slots(pack)
+    assert set(slots) == host_slots(pack)
+    for n, s in slots.items():
+        assert not s['label'].lower().startswith(n.replace('_', ' ')), n
+    assert slots['tank_l']['type'] == 'number' and slots['tank_len_cm']['type'] == 'number'
+    assert all(slots[s]['type'] == 'select' for s in ('water_type', 'hose_mm', 'co2_thread'))
+
+
+def test_fit_ports(pack):
+    fp = {p['id']: p for p in fit_ports(pack)}
+    assert {'co2_thread', 'hose_mm', 'rated_tank_l', 'rated_tank_max_l', 'heater_w', 'light_tank_cm', 'water_type'} <= set(fp)
+    assert all(p['label_ro'] and p['label_product_ro'] for p in fp.values())
+    assert not set(fp) & set(pack['port_optional'])
+
+
+# ---------------------------------------------------------------- roles: catalogue, scope, groups
+def test_roles_are_in_the_catalogue_and_the_scope(pack):
+    cat = set(load_roles())
+    sc = in_scope(pack)
+    jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
+    rr = pack['role_rules']
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto']} | {x['role'] for x in rr['veto']}
+    used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
+    assert used <= cat, sorted(used - cat)
+    assert sc == type_roles(pack) and sc <= cat
+    for r in rules_of(pack):
+        assert set(r.get('roles') or []) <= sc, r['id']
+    assert {r for _, rs in pack['groups'] for r in rs} == sc
+    assert 'other' not in used and not [r for r in used if r.startswith('other')]
+
+
+def test_role_rules_compile(pack):
+    rr = pack['role_rules']
+    for part in ('categories', 'title', 'veto', 'suspect'):
+        for x in rr[part]:
+            re.compile(x['re'])
+            for k in ('page_re', 'unless'):
+                if x.get(k):
+                    re.compile(x[k])
+
+
+def test_hosts_use_rule_slots(pack):
+    h = jl(KDIR / 'hosts.json')
+    slots = host_slots(pack)
+    labels = pack['engine']['labels']
+    assert set(h['slots_of_the_market']) == slots
+    for name, host in h['hosts'].items():
+        assert host and set(host) <= slots, name
+        assert len(h['host_sources'].get(name) or []) >= 2, name
+        for s, v in host.items():
+            if s in labels:
+                assert str(v) in labels[s], (name, s, v)
+            else:
+                assert isinstance(v, (int, float)) and v > 0, (name, s)
+
+
+def test_rounds_pair_slots_and_research_files():
+    r = jl(KDIR / 'rounds.json')
+    assert r['market'] == MARKET and r['thresholds']['max_false_allows'] == 0 and r['rounds'] == []
+    doc = jl(KDIR / 'pair_slots.json')
+    jsonschema.validate(doc, jl(paths.SCHEMA / 'pair_slots.schema.json'))
+    assert doc['market'] == MARKET
+    assert jl(paths.pack_dir(MARKET) / 'known_gaps.json') and jl(paths.pack_dir(MARKET) / 'open_questions.json')
+    terms = (KDIR / 'terms.md').read_text(encoding='utf-8')
+    assert len([ln for ln in terms.splitlines() if ln.startswith('| ') and not ln.startswith('| term')]) >= 40
+    dec = (KDIR / 'decisions.md').read_text(encoding='utf-8')
+    for rid in [r['id'] for r in rules_of(load_pack(MARKET))] + V1_RULES:
+        assert '`%s`' % rid in dec, rid
+
+
+# ---------------------------------------------------------------- shop rows (invented)
+def R(i, t, cats, spec, desc=''):
+    return {'id': str(i), 'title': t, 'categories': cats, 'spec': spec, 'desc': desc, 'url': 'https://shop.example.test/produs/p%d/' % i}
+
+
+ROWS = [
+    R(1, 'Reductor CO2 pentru butelii reîncărcabile W21.8', [], {}),
+    R(2, 'Reductor de presiune CO2 M10x1 pentru butelii de unică folosință', [], {}),
+    R(3, 'Butelie CO2 reîncărcabilă 500 g', [], {'Filet': 'W 21,8 x 1/14'}),
+    R(4, 'Adaptor CO2 M10x1 la W21.8', [], {}),
+    R(5, 'Furtun transparent 12/16 mm 3 m', [], {}),
+    R(6, 'Furtun 16/22 mm pentru filtre externe', ['Furtunuri'], {}),
+    R(7, 'Filtru extern pentru acvarii 90-300 l', [], {'Debit': '900 l/h'}),
+    R(8, 'Filtru intern pentru acvarii de până la 100 l', [], {}),
+    R(9, 'Încălzitor acvariu 50 W', [], {}),
+    R(10, 'Încălzitor 300 W pentru acvarii 600-1000 l', [], {}),
+    R(11, 'Lampă LED pentru acvarii 60-80 cm', [], {}),
+    R(12, 'Sare marină pentru recif 4 kg', [], {}),
+    R(13, 'Îngrășământ lichid pentru plante, apă dulce', [], {}),
+    R(14, 'Condiționer de apă pentru apă dulce și sărată', [], {}),
+    R(15, 'Burete de schimb pentru filtru intern', [], {}),
+    R(16, 'Acvariu 60x30x35 cm 63 l', [], {}),
+    R(17, 'Pompă de aer pentru acvariu', [], {}),
+    R(18, 'Lampă LED marin pentru acvarii 20-30 cm', [], {}),
+    R(19, 'Furtun pentru filtru', [], {}),
+    R(20, 'Test pH pentru acvariu', [], {}),
+]
+WANT_ROLES = ['co2_regulator', 'co2_regulator', 'co2_cylinder', 'co2_accessory', 'aquarium_hose', 'aquarium_hose', 'canister_filter',
+              'internal_filter', 'aquarium_heater', 'aquarium_heater', 'aquarium_light', 'marine_salt', 'plant_fertilizer', 'water_conditioner',
+              'filter_media', 'aquarium_tank', 'air_pump', 'aquarium_light', 'aquarium_hose', 'water_test']
+
+
+def _val(v):
+    return v['v'] if isinstance(v, dict) and 'v' in v else v
+
+
+@pytest.fixture(scope='module')
+def built(pack):
+    roles, why, _, _ = classify_role.classify_all(ROWS, pack)
+    mapped, _ = map_attrs.map_all(ROWS, pack, roles)
+    return roles, why, mapped
+
+
+def test_shop_rows_roles(built):
+    assert [built[0][r['id']] for r in ROWS] == WANT_ROLES
+
+
+def test_shop_rows_values(built):
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    assert sp['1'] == {'co2_thread': 'w21_8'} and sp['2'] == {'co2_thread': 'm10x1'} and sp['3'] == {'co2_thread': 'w21_8'}
+    assert sp['4'] == {} and 'co2_thread' in built[2]['4']['conflicts']   # an adapter names two threads: unknown, never one end only
+    assert sp['5'] == {'hose_mm': '12/16'} and sp['6'] == {'hose_mm': '16/22'} and sp['19'] == {}
+    assert sp['7']['rated_tank_l']['lo'] == 90 and sp['7']['rated_tank_l']['hi'] == 300 and sp['7']['flow_lph'] == 900
+    assert sp['8'] == {'rated_tank_max_l': 100}
+    assert sp['9'] == {'heater_w': 50} and sp['10']['heater_w'] == 300 and sp['10']['rated_tank_l']['hi'] == 1000
+    assert sp['11']['light_tank_cm']['lo'] == 60 and sp['11']['light_tank_cm']['hi'] == 80 and 'water_type' not in sp['11']
+    assert sp['12']['water_type']['k'] == 'marine' and sp['13']['water_type']['k'] == 'fresh' and sp['14']['water_type']['k'] == 'both'
+    assert sp['16'] == {'tank_l': 63, 'tank_len_cm': 60}
+    assert sp['18']['water_type']['k'] == 'marine'
+    assert sp['15'] == {} and sp['17'] == {} and sp['20'] == {}   # never a value the page does not give
+
+
+HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
+FR60, FR240, FR112 = ('Acvariu de 60 l, apă dulce, 60 cm, filtru cu furtun 12/16 mm', 'Acvariu de 240 l, apă dulce, 120 cm, CO2 reîncărcabil W21,8',
+                      'Acvariu de 112 l, apă dulce, 80 cm, CO2 de unică folosință M10x1')
+MAR25, FR400 = 'Acvariu marin de 25 l, 30 cm', 'Acvariu de 400 l, apă dulce, 150 cm, filtru cu furtun 12/16 mm'
+EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or None)
+    ('1', FR240, {}, 'fits', None),
+    ('1', FR112, {}, 'block', 'co2'),                   # a W21,8 reducer on an M10x1 disposable cylinder
+    ('2', FR112, {}, 'fits', None),
+    ('2', FR240, {}, 'block', 'co2'),
+    ('2', {}, {'co2_thread': 'm10x1_25'}, 'block', 'co2'),   # M10x1 reducer on a Dennerle M10x1,25 cylinder
+    ('3', FR240, {}, 'fits', None),
+    ('4', FR240, {}, 'unknown', 'co2'),                 # an adapter: two threads on the page, never fits on one end only
+    ('5', FR60, {}, 'fits', None),
+    ('6', FR60, {}, 'block', 'hose'),                   # 16/22 hose on a 12/16 filter
+    ('19', FR60, {}, 'unknown', 'hose'),                # no pair on the page: never «nu se potrivește»
+    ('7', FR240, {}, 'fits', None),
+    ('7', FR400, {}, 'block', 'volume'),                # the page says 90-300 l, the tank has 400 l
+    ('7', FR60, {}, 'warn', 'volume_low'),              # below the lower bound: a warning only
+    ('8', FR60, {}, 'fits', None),
+    ('8', FR112, {}, 'block', 'volume'),                # «până la 100 l», the tank has 112 l
+    ('9', FR60, {}, 'fits', None),                      # 50 W on 60 l = 0,83 W/l
+    ('9', FR400, {}, 'warn', 'heat'),                   # 50 W on 400 l = 0,125 W/l, below the smallest maker ratio
+    ('10', FR400, {}, 'warn', 'volume_low'),            # a 600-1000 l heater on 400 l
+    ('11', FR112, {}, 'fits', None),
+    ('11', FR240, {}, 'warn', 'light'),                 # a lamp for 60-80 cm on a 120 cm tank: a warning
+    ('12', MAR25, {}, 'fits', None),
+    ('12', FR60, {}, 'block', 'water'),                 # marine salt in a freshwater tank, the page quote decides
+    ('13', MAR25, {}, 'block', 'water'),
+    ('14', MAR25, {}, 'fits', None),
+    ('14', FR60, {}, 'fits', None),
+    ('18', MAR25, {}, 'fits', None),
+    ('18', FR112, {}, 'warn', 'light'),                 # a sea lamp for 20-30 cm on an 80 cm freshwater tank: warnings, never a block
+    ('15', FR60, {}, 'unknown', 'model'),               # a filter medium is made for some filter models
+    ('13', {}, {}, 'unknown', None),                    # empty host
+]
+
+
+def _host(h, extra):
+    return dict(HOSTS[h] if isinstance(h, str) else h, **extra)
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts_on_shop_rows(pack, built):
+    from portmatch.engine import bundle, run
+    roles, why, mapped = built
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra)} for rid, h, extra, _, _ in EXPECT])
+        for (rid, h, extra, lvl, slot), r in zip(EXPECT, res):
+            assert r['lvl'] == lvl, (rid, h, extra, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+        empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
+        assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks

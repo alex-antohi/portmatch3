@@ -1,0 +1,186 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "^filtr\\w*\\s+extern\\w*",
+   "role": "canister_filter"
+  },
+  {
+   "re": "^filtr\\w*\\s+(?:intern\\w*|cu\\s+burete|cascad\\w*)",
+   "role": "internal_filter"
+  },
+  {
+   "re": "^(?:materiale?|media)\\s+filtrant\\w*|^piese\\b.*\\bfiltr\\w*",
+   "role": "filter_media"
+  },
+  {
+   "re": "^furtun\\w*|^racord\\w*",
+   "role": "aquarium_hose"
+  },
+  {
+   "re": "^incalzitoar\\w*|^incalzitor\\w*",
+   "role": "aquarium_heater"
+  },
+  {
+   "re": "^(?:iluminat|lampi|lampa|led)\\w*\\b.*\\bacvari\\w*",
+   "role": "aquarium_light"
+  },
+  {
+   "re": "^reductoar\\w*\\b.*\\bco2|^reductor\\w*\\s+co2",
+   "role": "co2_regulator"
+  },
+  {
+   "re": "^buteli\\w*\\b.*\\bco2",
+   "role": "co2_cylinder"
+  },
+  {
+   "re": "^pomp\\w*\\s+(?:de\\s+)?aer",
+   "role": "air_pump"
+  },
+  {
+   "re": "^pomp\\w*\\s+(?:de\\s+)?(?:apa|curent|circulatie)",
+   "role": "circulation_pump"
+  },
+  {
+   "re": "^(?:ingrasamant|fertilizant)\\w*",
+   "role": "plant_fertilizer"
+  },
+  {
+   "re": "^teste?\\b",
+   "role": "water_test"
+  },
+  {
+   "re": "^substrat\\w*|^nisip\\w*|^pietris\\w*",
+   "role": "aquarium_substrate"
+  },
+  {
+   "re": "^acvari(?:i|u)(?:\\s+(?:complete|seturi|nano|set))?$",
+   "role": "aquarium_tank"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:acvari[ui]\\w*|aquarium|nano\\s+cub\\w*)\\b",
+   "role": "aquarium_tank",
+   "unless": "\\b(?:capac\\w*|suport\\w*|dulap\\w*|mobilier|fundal\\w*|decor\\w*|plas\\w*|sticker)\\b"
+  },
+  {
+   "re": "\\b(?:ingrasamant\\w*|fertilizant\\w*|fertilizator\\w*|fertili[sz]er\\w*|carbo\\w*\\s+lichid|co2\\s+lichid|liquid\\s+carbon|npk|microelement\\w*|macroelement\\w*)\\b|\\btablete?\\s+(?:pentru\\s+)?(?:plante|radacin\\w*)",
+   "role": "plant_fertilizer"
+  },
+  {
+   "re": "\\b(?:adaptor\\w*|adapter)\\b.*\\bco2\\b|\\bco2\\b.*\\b(?:adaptor\\w*|adapter|numarator\\w*|electrovalv\\w*|solenoid|valv\\w*|garnitur\\w*)\\b|\\b(?:numarator\\w*\\s+(?:de\\s+)?bule|bubble\\s+counter|electrovalv\\w*)\\b",
+   "role": "co2_accessory"
+  },
+  {
+   "re": "\\breductor\\w*\\b.*\\bco2\\b|\\bco2\\b.*\\breductor\\w*|\\bregulator\\w*\\s+(?:de\\s+presiune\\s+)?co2\\b|\\bpressure\\s+(?:reducer|regulator)\\b",
+   "role": "co2_regulator"
+  },
+  {
+   "re": "\\b(?:buteli\\w*|cilindr\\w*|cylinder)\\b.*\\bco2\\b|\\bco2\\b.*\\b(?:buteli\\w*|cilindr\\w*|cylinder)\\b",
+   "role": "co2_cylinder"
+  },
+  {
+   "re": "\\b(?:difuzor\\w*|diffuser|reactor\\w*|atomizor\\w*)\\b",
+   "role": "co2_diffuser"
+  },
+  {
+   "re": "\\bfiltr\\w*\\s+extern\\w*|\\bcanister\\b|\\bexternal\\s+filter\\b",
+   "role": "canister_filter"
+  },
+  {
+   "re": "\\b(?:burete\\w*|cartus\\w*|vata\\s+filtrant\\w*|materiale?\\s+filtrant\\w*|media\\s+filtrant\\w*|rotor\\w*|inele\\s+ceramice|carbune\\s+activ\\w*|zeolit\\w*|bio\\s?bile|bioballs?)\\b",
+   "role": "filter_media"
+  },
+  {
+   "re": "^filtr\\w*\\b|\\bfiltr\\w*\\s+(?:intern\\w*|cu\\s+burete|cascad\\w*|de\\s+colt|submersibil\\w*)|\\binternal\\s+filter\\b",
+   "role": "internal_filter"
+  },
+  {
+   "re": "\\b(?:furtun\\w*|teav\\w*|tevi|racord\\w*|robinet\\w*|hose|airline|lily\\s+pipe)\\b|\\btub\\s+(?:de\\s+)?aer\\b",
+   "role": "aquarium_hose"
+  },
+  {
+   "re": "\\btermometr\\w*\\b|\\bthermometer\\b",
+   "role": "aquarium_thermometer"
+  },
+  {
+   "re": "\\b(?:incalzitor\\w*|heater|termostat\\w*)\\b|\\bcablu\\s+(?:de\\s+)?incalzire\\b",
+   "role": "aquarium_heater"
+  },
+  {
+   "re": "\\bpomp\\w*\\s+(?:de\\s+)?aer\\b|\\b(?:aerator\\w*|air\\s+pump|compresor\\w*)\\b",
+   "role": "air_pump"
+  },
+  {
+   "re": "\\b(?:pomp\\w*|wavemaker|powerhead)\\b",
+   "role": "circulation_pump"
+  },
+  {
+   "re": "\\b(?:ventilator\\w*|racitor\\w*|chiller|cooler|racire)\\b",
+   "role": "aquarium_cooler"
+  },
+  {
+   "re": "\\b(?:lamp\\w*|led\\w*|neon\\w*|iluminat\\w*|light)\\b|\\btub\\w*\\s+t[58]\\b",
+   "role": "aquarium_light"
+  },
+  {
+   "re": "\\bsare\\b.*\\b(?:marin\\w*|reef|recif\\w*)\\b|\\b(?:sea|reef|marine)\\s+salt\\b",
+   "role": "marine_salt"
+  },
+  {
+   "re": "\\b(?:test\\w*|tester|reagent\\w*|refractometr\\w*)\\b",
+   "role": "water_test"
+  },
+  {
+   "re": "\\b(?:conditioner|declorinat\\w*|anticlor|bacteri\\w*|starter|aquasafe|anti[\\s-]?alge|remineraliz\\w*)\\b|\\bconditionat\\w*\\s+(?:de\\s+)?apa\\b|\\bph\\s?(?:plus|minus)\\b|\\b(?:kh|gh)\\s?plus\\b",
+   "role": "water_conditioner"
+  },
+  {
+   "re": "\\b(?:nisip\\w*|pietris\\w*|substrat\\w*|aquasoil|gravel|sand)\\b|\\bsol\\s+(?:fertil|nutritiv)\\w*",
+   "role": "aquarium_substrate"
+  },
+  {
+   "re": "\\b(?:sifon\\w*|aspirator\\w*|racleta|raclete|perie|perii|minciog\\w*|gravel\\s+cleaner)\\b|\\bmagnet\\w*\\s+(?:de\\s+)?curat\\w*|\\bplasa\\s+(?:de\\s+)?pesti\\b",
+   "role": "aquarium_cleaning"
+  },
+  {
+   "re": "\\bosmoz\\w*\\b|\\breverse\\s+osmosis\\b|\\bmembran\\w*\\s+ro\\b",
+   "role": "ro_unit"
+  }
+ ],
+ "veto": [
+  {
+   "role": "aquarium_light",
+   "re": "\\btermometr\\w*\\b",
+   "to": "aquarium_thermometer"
+  },
+  {
+   "role": "aquarium_hose",
+   "re": "\\bco2\\b.*\\b(?:numarator\\w*|valv\\w*)\\b",
+   "to": "co2_accessory"
+  },
+  {
+   "role": "internal_filter",
+   "re": "\\b(?:burete\\w*|cartus\\w*|rotor\\w*)\\s+(?:de\\s+)?(?:schimb|rezerva)\\b",
+   "to": "filter_media"
+  },
+  {
+   "role": "canister_filter",
+   "re": "\\b(?:burete\\w*|cartus\\w*|rotor\\w*|garnitur\\w*|piesa|piese)\\b",
+   "to": "filter_media"
+  }
+ ],
+ "suspect": [
+  {
+   "role": "aquarium_tank",
+   "re": "\\b(?:set|kit)\\b.*\\b(?:filtru|incalzitor|lampa|led)\\b",
+   "what": "a tank set with a filter, heater or lamp: the set is a tank; its parts have no own page values"
+  },
+  {
+   "role": "co2_accessory",
+   "re": "\\b(?:set|kit)\\b",
+   "what": "a full CO2 set (reducer, cylinder, diffuser)? the thread of the set decides; look at the page"
+  }
+ ]
+}

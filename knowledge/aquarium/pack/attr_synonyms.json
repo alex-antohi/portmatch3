@@ -1,0 +1,275 @@
+{
+ "tank_l": {
+  "type": "number",
+  "keys": [
+   "volum",
+   "volum acvariu",
+   "capacitate",
+   "capacitate acvariu",
+   "litri",
+   "volume"
+  ],
+  "roles": [
+   "aquarium_tank"
+  ],
+  "to": "l",
+  "no_bare_number": true,
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "(?<![\\d.,x×])(\\d{1,4}(?:[.,]\\d)?)\\s?(?:l|litri|litre|liters?)\\b(?!\\s*/)"
+  ]
+ },
+ "tank_len_cm": {
+  "type": "number",
+  "keys": [
+   "lungime",
+   "lungime acvariu",
+   "dimensiuni",
+   "dimensiuni acvariu",
+   "length"
+  ],
+  "roles": [
+   "aquarium_tank"
+  ],
+  "to": "cm",
+  "no_bare_number": true,
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "(?<![\\d.,])(\\d{2,3})\\s?[x×]\\s?\\d{2,3}\\s?[x×]\\s?\\d{2,3}\\s?cm\\b",
+   "^\\s*(\\d{2,3}(?:[.,]\\d)?)\\s*cm\\s*$"
+  ]
+ },
+ "rated_tank_l": {
+  "type": "range",
+  "keys": [
+   "volum acvariu",
+   "pentru acvarii",
+   "recomandat pentru",
+   "capacitate acvariu",
+   "volum recomandat",
+   "acvarii de"
+  ],
+  "roles": [
+   "canister_filter",
+   "internal_filter",
+   "aquarium_heater",
+   "co2_diffuser",
+   "air_pump",
+   "circulation_pump",
+   "aquarium_cooler"
+  ],
+  "to": "l",
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "re": [
+   "(?:acvari\\w*|aquarium\\w*|tanks?)[^|\\d]{0,30}?(\\d{1,4})\\s*(?:l|litri)?\\s*[-–]\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)",
+   "(?:[iî]ntre|de\\s+la|from)\\s+(\\d{1,4})\\s*(?:l\\s*)?(?:[sș]i|la|to|-)\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)",
+   "^\\s*(\\d{1,4})\\s*(?:l|litri)?\\s*[-–]\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\s*$"
+  ]
+ },
+ "rated_tank_max_l": {
+  "type": "number",
+  "keys": [
+   "volum maxim",
+   "volum maxim acvariu",
+   "acvarii pana la",
+   "max. acvariu"
+  ],
+  "roles": [
+   "canister_filter",
+   "internal_filter",
+   "aquarium_heater",
+   "co2_diffuser",
+   "air_pump",
+   "circulation_pump",
+   "aquarium_cooler"
+  ],
+  "to": "l",
+  "no_bare_number": true,
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [
+   "(?:p[aâ]n[aă]\\s+la|max(?:im)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*/)"
+  ]
+ },
+ "flow_lph": {
+  "type": "number",
+  "keys": [
+   "debit",
+   "debit maxim",
+   "debit pompa",
+   "flow",
+   "putere pompa"
+  ],
+  "roles": [
+   "canister_filter",
+   "internal_filter",
+   "circulation_pump",
+   "air_pump"
+  ],
+  "to": "l/h",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(\\d{2,5})\\s?(?:l|litri)\\s?/\\s?(?:h|ora)\\b",
+   "(?<![\\d.,])(\\d{2,5})\\s?lph\\b"
+  ]
+ },
+ "heater_w": {
+  "type": "number",
+  "keys": [
+   "putere",
+   "putere incalzitor",
+   "power"
+  ],
+  "roles": [
+   "aquarium_heater"
+  ],
+  "to": "W",
+  "no_bare_number": true,
+  "re": [
+   "(?<![\\d.,])(\\d{1,4})\\s?(?:w|wati|watt)\\b"
+  ]
+ },
+ "light_tank_cm": {
+  "type": "range",
+  "keys": [
+   "lungime acvariu",
+   "pentru acvarii",
+   "potrivit pentru acvarii",
+   "lungime acvariu potrivita"
+  ],
+  "roles": [
+   "aquarium_light"
+  ],
+  "to": "cm",
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "re": [
+   "(?:acvari\\w*|tanks?|aquariums?)[^|\\d]{0,30}?(\\d{2,3})\\s*(?:cm)?\\s*[-–]\\s*(\\d{2,3})\\s*cm\\b",
+   "(?<![\\d.,x×])(\\d{2,3})\\s*[-–]\\s*(\\d{2,3})\\s*cm\\b"
+  ]
+ },
+ "hose_mm": {
+  "type": "enum",
+  "keys": [
+   "diametru furtun",
+   "furtun",
+   "diametru",
+   "racord",
+   "racord furtun",
+   "hose"
+  ],
+  "roles": [
+   "aquarium_hose",
+   "canister_filter"
+  ],
+  "enum": {
+   "4/6": [
+    "(?<![\\d.,/])4(?:[.,]0)?\\s?/\\s?6(?:[.,]0)?(?![\\d.,/])\\s?mm\\b"
+   ],
+   "9/12": [
+    "(?<![\\d.,/])9(?:[.,]0)?\\s?/\\s?12(?:[.,]0)?(?![\\d.,/])\\s?mm\\b"
+   ],
+   "12/16": [
+    "(?<![\\d.,/])12(?:[.,]0)?\\s?/\\s?16(?:[.,]0)?(?![\\d.,/])"
+   ],
+   "16/22": [
+    "(?<![\\d.,/])16(?:[.,]0)?\\s?/\\s?22(?:[.,]0)?(?![\\d.,/])"
+   ],
+   "19/27": [
+    "(?<![\\d.,/])19(?:[.,]0)?\\s?/\\s?27(?:[.,]0)?(?![\\d.,/])"
+   ],
+   "25/34": [
+    "(?<![\\d.,/])25(?:[.,]0)?\\s?/\\s?34(?:[.,]0)?(?![\\d.,/])"
+   ]
+  }
+ },
+ "co2_thread": {
+  "type": "enum",
+  "keys": [
+   "filet",
+   "filet butelie",
+   "filet racord",
+   "thread",
+   "conexiune"
+  ],
+  "roles": [
+   "co2_regulator",
+   "co2_cylinder",
+   "co2_accessory"
+  ],
+  "enum": {
+   "m10x1": [
+    "\\bm\\s?10\\s?[x×]\\s?1\\b(?![.,]\\d)"
+   ],
+   "m10x1_25": [
+    "\\bm\\s?10\\s?[x×]\\s?1[.,]25\\b"
+   ],
+   "w21_8": [
+    "\\bw\\s?21[.,]8\\d?\\b",
+    "(?<![\\d.,])21[.,]8\\s?[x×]\\s?1\\s?/\\s?14\\b"
+   ]
+  }
+ },
+ "water_type": {
+  "type": "enum",
+  "keys": [
+   "tip apa",
+   "tipul apei",
+   "apa",
+   "utilizare",
+   "water type"
+  ],
+  "roles": [
+   "canister_filter",
+   "internal_filter",
+   "aquarium_heater",
+   "aquarium_light",
+   "circulation_pump",
+   "aquarium_cooler",
+   "marine_salt",
+   "water_conditioner",
+   "plant_fertilizer",
+   "water_test",
+   "aquarium_substrate",
+   "filter_media"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "enum": {
+   "both": [
+    "\\b(?:apa\\s+)?dulce\\s*(?:si|/|,|sau|&)\\s*(?:apa\\s+)?(?:sarata|marina)\\b",
+    "\\b(?:apa\\s+)?(?:sarata|marina)\\s*(?:si|/|,|sau|&)\\s*(?:apa\\s+)?dulce\\b",
+    "\\bfresh\\s*(?:water)?\\s*(?:and|&|/)\\s*(?:salt|sea|marine)\\s*(?:water)?\\b"
+   ],
+   "marine": [
+    "(?<!dulce si )(?<!dulce/)(?<!dulce sau )(?<!dulce, )(?<!dulce si apa )\\b(?:marin[ae]?|apa\\s+sarata|reef|recif\\w*)\\b(?!\\s*(?:si|/|,|sau)\\s*(?:apa\\s+)?dulce)",
+    "\\b(?:saltwater|sea\\s?water|marine)\\b(?!\\s*(?:and|&|/)\\s*fresh)"
+   ],
+   "fresh": [
+    "(?<!sarata si )(?<!marina si )(?<!sarata/)(?<!marina/)(?<!sarata sau )(?<!marina sau )\\bapa\\s+dulce\\b(?!\\s*(?:si|/|,|sau|&)\\s*(?:apa\\s+)?(?:sarata|marina))",
+    "(?<!salt and )(?<!marine and )(?<!sea and )\\bfreshwater\\b(?!\\s*(?:and|&|/)\\s*(?:salt|sea|marine))"
+   ]
+  }
+ }
+}

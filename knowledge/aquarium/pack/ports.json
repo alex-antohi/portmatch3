@@ -1,0 +1,151 @@
+[
+ {
+  "key": "tank_l",
+  "kind": "numeric",
+  "unit": "l",
+  "label_ro": "volumul acvariului tău (litri)",
+  "label_product_ro": "volumul acvariului (l)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "aquarium.aquarium_tank": "offer"
+  }
+ },
+ {
+  "key": "tank_len_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "lungimea acvariului tău (cm)",
+  "label_product_ro": "lungimea acvariului (cm)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "aquarium.aquarium_tank": "offer"
+  }
+ },
+ {
+  "key": "rated_tank_l",
+  "kind": "range",
+  "unit": "l",
+  "label_ro": "pentru ce acvarii e produsul (litri)",
+  "label_product_ro": "volumul de acvariu recomandat (l)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "aquarium.canister_filter": "offer",
+   "aquarium.internal_filter": "offer",
+   "aquarium.aquarium_heater": "offer",
+   "aquarium.co2_diffuser": "offer",
+   "aquarium.air_pump": "offer",
+   "aquarium.circulation_pump": "offer",
+   "aquarium.aquarium_cooler": "offer"
+  }
+ },
+ {
+  "key": "rated_tank_max_l",
+  "kind": "numeric",
+  "unit": "l",
+  "label_ro": "volumul maxim de acvariu scris pe pagină",
+  "label_product_ro": "volumul maxim de acvariu (l)",
+  "side": "product",
+  "fit_mode": "le",
+  "types": {
+   "aquarium.canister_filter": "offer",
+   "aquarium.internal_filter": "offer",
+   "aquarium.aquarium_heater": "offer",
+   "aquarium.co2_diffuser": "offer",
+   "aquarium.air_pump": "offer",
+   "aquarium.circulation_pump": "offer",
+   "aquarium.aquarium_cooler": "offer"
+  }
+ },
+ {
+  "key": "flow_lph",
+  "kind": "numeric",
+  "unit": "l/h",
+  "label_ro": "debitul (litri pe oră)",
+  "label_product_ro": "debitul (l/h)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "aquarium.canister_filter": "offer",
+   "aquarium.internal_filter": "offer",
+   "aquarium.circulation_pump": "offer",
+   "aquarium.air_pump": "offer"
+  }
+ },
+ {
+  "key": "heater_w",
+  "kind": "numeric",
+  "unit": "W",
+  "label_ro": "puterea încălzitorului (W)",
+  "label_product_ro": "puterea încălzitorului (W)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "aquarium.aquarium_heater": "offer"
+  }
+ },
+ {
+  "key": "light_tank_cm",
+  "kind": "range",
+  "unit": "cm",
+  "label_ro": "pentru ce lungime de acvariu e lampa (cm)",
+  "label_product_ro": "lungimea de acvariu a lămpii (cm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "aquarium.aquarium_light": "offer"
+  }
+ },
+ {
+  "key": "hose_mm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "furtunul filtrului tău (interior / exterior, mm)",
+  "label_product_ro": "diametrul furtunului (interior / exterior)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "aquarium.aquarium_hose": "offer",
+   "aquarium.canister_filter": "offer"
+  }
+ },
+ {
+  "key": "co2_thread",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filetul buteliei tale CO2 (M10x1 sau W21,8)",
+  "label_product_ro": "filetul CO2 (M10x1, W21,8)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "aquarium.co2_regulator": "offer",
+   "aquarium.co2_cylinder": "offer",
+   "aquarium.co2_accessory": "offer"
+  }
+ },
+ {
+  "key": "water_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "apa acvariului tău (dulce sau sărată)",
+  "label_product_ro": "tipul de apă (dulce, sărată)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "aquarium.canister_filter": "offer",
+   "aquarium.internal_filter": "offer",
+   "aquarium.aquarium_heater": "offer",
+   "aquarium.aquarium_light": "offer",
+   "aquarium.circulation_pump": "offer",
+   "aquarium.aquarium_cooler": "offer",
+   "aquarium.marine_salt": "offer",
+   "aquarium.water_conditioner": "offer",
+   "aquarium.plant_fertilizer": "offer",
+   "aquarium.water_test": "offer",
+   "aquarium.aquarium_substrate": "offer",
+   "aquarium.filter_media": "offer"
+  }
+ }
+]

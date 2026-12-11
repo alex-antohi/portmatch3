@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:eheim|jbl|tetra|fluval|aquael|dennerle|juwel|sera|oase)\\b",
+  "msg": "Aici alegi după acvariul tău, nu după marcă: completează în stânga litrii, lungimea, apa (dulce sau sărată), furtunul filtrului sau filetul buteliei CO2."
+ }
+]

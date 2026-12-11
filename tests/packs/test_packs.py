@@ -65,7 +65,7 @@ def test_pack_files_valid():
         json.loads(f.read_text(encoding='utf-8'))
 
 
-@pytest.mark.parametrize('market', ['craft', 'network', 'wheels', 'carbulbs', '3dprint'])
+@pytest.mark.parametrize('market', ['craft', 'network', 'wheels', 'carbulbs', '3dprint', 'aquarium'])
 def test_every_attr_has_a_romanian_label(market):
     """every port and every attr_synonyms key has a label, so no page shows a raw key («diameter mm»)"""
     pack = load_pack(market)
@@ -84,7 +84,7 @@ def test_attr_label_rules():
     assert attr_labels({}) == {}
 
 
-@pytest.mark.parametrize('market', ['craft', 'network', 'wheels', 'carbulbs', '3dprint'])
+@pytest.mark.parametrize('market', ['craft', 'network', 'wheels', 'carbulbs', '3dprint', 'aquarium'])
 def test_attr_labels_file_valid(market):
     f = paths.pack_dir(market) / 'attr_labels.json'
     if f.is_file():

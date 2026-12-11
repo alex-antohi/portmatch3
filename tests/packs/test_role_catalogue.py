@@ -9,7 +9,7 @@ from portmatch import paths
 from portmatch.build import classify_role as CR
 from portmatch.packs import NOT_ROLES, in_scope, judged, load_pack, load_roles
 
-MARKETS = ['craft', 'network', 'wheels', 'carbulbs', '3dprint']
+MARKETS = ['craft', 'network', 'wheels', 'carbulbs', '3dprint', 'aquarium']
 
 
 def _schema(name):

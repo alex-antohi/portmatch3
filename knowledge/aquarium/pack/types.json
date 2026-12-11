@@ -1,0 +1,342 @@
+[
+ {
+  "id": "aquarium.aquarium_tank",
+  "name_ro": "Acvarii",
+  "role": "host",
+  "aliases_ro": [
+   "acvariu",
+   "acvarii",
+   "nano cub"
+  ],
+  "ports": [
+   "tank_l",
+   "tank_len_cm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.canister_filter",
+  "name_ro": "Filtre externe pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "filtru extern",
+   "canister"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "flow_lph",
+   "hose_mm",
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.internal_filter",
+  "name_ro": "Filtre interne pentru acvariu (cu burete, cascadă)",
+  "role": "component",
+  "aliases_ro": [
+   "filtru intern",
+   "filtru burete",
+   "filtru cascada"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "flow_lph",
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.filter_media",
+  "name_ro": "Materiale filtrante și piese pentru filtre de acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "burete",
+   "cartus",
+   "material filtrant",
+   "rotor"
+  ],
+  "ports": [
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_hose",
+  "name_ro": "Furtunuri, țevi și racorduri pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "furtun",
+   "teava",
+   "racord",
+   "robinet"
+  ],
+  "ports": [
+   "hose_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_heater",
+  "name_ro": "Încălzitoare pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "incalzitor",
+   "termostat",
+   "heater"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "heater_w",
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_light",
+  "name_ro": "Iluminat pentru acvariu (lămpi LED, tuburi)",
+  "role": "component",
+  "aliases_ro": [
+   "lampa",
+   "led",
+   "neon",
+   "tub t5",
+   "tub t8"
+  ],
+  "ports": [
+   "light_tank_cm",
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.co2_regulator",
+  "name_ro": "Reductoare de presiune CO2 pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "reductor co2",
+   "regulator co2"
+  ],
+  "ports": [
+   "co2_thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.co2_cylinder",
+  "name_ro": "Butelii CO2 pentru acvariu",
+  "role": "consumable",
+  "aliases_ro": [
+   "butelie co2",
+   "cilindru co2"
+  ],
+  "ports": [
+   "co2_thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.co2_accessory",
+  "name_ro": "Accesorii CO2 (numărătoare de bule, valve, electrovalve, adaptoare)",
+  "role": "component",
+  "aliases_ro": [
+   "numarator bule",
+   "electrovalva",
+   "valva antiretur",
+   "adaptor co2"
+  ],
+  "ports": [
+   "co2_thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.co2_diffuser",
+  "name_ro": "Difuzoare și reactoare CO2",
+  "role": "component",
+  "aliases_ro": [
+   "difuzor co2",
+   "reactor co2"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.air_pump",
+  "name_ro": "Pompe de aer pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "pompa aer",
+   "aerator"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "flow_lph"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.circulation_pump",
+  "name_ro": "Pompe de apă și de curent pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "pompa apa",
+   "pompa curent",
+   "wavemaker"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "flow_lph",
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_cooler",
+  "name_ro": "Răcire pentru acvariu (ventilatoare, chillere)",
+  "role": "component",
+  "aliases_ro": [
+   "ventilator",
+   "chiller",
+   "racire"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_thermometer",
+  "name_ro": "Termometre pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "termometru"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_substrate",
+  "name_ro": "Substrat pentru acvariu (nisip, pietriș, sol)",
+  "role": "consumable",
+  "aliases_ro": [
+   "nisip",
+   "pietris",
+   "substrat",
+   "sol fertil"
+  ],
+  "ports": [
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.water_conditioner",
+  "name_ro": "Tratarea apei de acvariu (condiționer, bacterii)",
+  "role": "consumable",
+  "aliases_ro": [
+   "conditioner",
+   "declorinator",
+   "bacterii"
+  ],
+  "ports": [
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.plant_fertilizer",
+  "name_ro": "Îngrășăminte pentru plante de acvariu",
+  "role": "consumable",
+  "aliases_ro": [
+   "fertilizant",
+   "ingrasamant"
+  ],
+  "ports": [
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.water_test",
+  "name_ro": "Teste de apă pentru acvariu",
+  "role": "consumable",
+  "aliases_ro": [
+   "test apa",
+   "test no2",
+   "test ph"
+  ],
+  "ports": [
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.marine_salt",
+  "name_ro": "Sare marină pentru acvariu",
+  "role": "consumable",
+  "aliases_ro": [
+   "sare marina"
+  ],
+  "ports": [
+   "water_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.aquarium_cleaning",
+  "name_ro": "Curățarea acvariului (sifon, magnet, raclete)",
+  "role": "tool",
+  "aliases_ro": [
+   "sifon",
+   "aspirator",
+   "magnet curatare",
+   "racleta"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.ro_unit",
+  "name_ro": "Osmoză inversă pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "osmoza",
+   "membrana ro"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

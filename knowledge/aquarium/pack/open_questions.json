@@ -1,0 +1,32 @@
+[
+ {
+  "rule": "rated_volume_max, rated_volume_upto",
+  "text": "a tank above the maker maximum on the page: block (list, with the quote) or warn?",
+  "why": "the maker states the largest tank (EHEIM «up to approx.: 250l»); a filter or heater past it works, but not as the maker says. Block with the page quote now (basis list); Alex may prefer a warning"
+ },
+ {
+  "rule": "co2_thread (attr)",
+  "text": "«unică folosință» / «reîncărcabilă» without a thread on the page: read as M10x1 / W21,8?",
+  "why": "not read: Dennerle disposable cylinders use M 10x1.25 (JBL adapter page), so «unică folosință» alone does not say the thread; v1 read the class from the words"
+ },
+ {
+  "rule": "hose_size",
+  "text": "hose pairs other than 4/6, 9/12, 12/16, 16/22, 19/27, 25/34 (13 mm JBL, 17/22, 20/26 ...)",
+  "why": "only the pairs read on maker pages are in the enum; another pair is not read (unknown). JBL lists a 13 mm option for some filters"
+ },
+ {
+  "rule": "heater_power",
+  "text": "an upper W/l bound (an oversized heater)?",
+  "why": "no maker source read for an upper bound; v1 had 2 W/l (assumed). JBL rates 25 W from 10 l (2,5 W/l), so 2 W/l would be wrong"
+ },
+ {
+  "rule": "water_type (attr)",
+  "text": "a page that says «marin» only in a brand or series name (Biotop Marin) or in the category only",
+  "why": "the title and the spec are read, the description and the category are not (negations like «nu pentru apă sărată»); v1 warned on the category «apă sărată»"
+ },
+ {
+  "rule": "light_tank_length",
+  "text": "a bare «60-80 cm» in a lamp title read as the tank length range",
+  "why": "v1 read it so («interval în titlu = lungimea acvariului»); some pages give the lamp length instead; the rule only warns"
+ }
+]

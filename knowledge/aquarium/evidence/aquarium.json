@@ -1,0 +1,174 @@
+{
+ "format": 1,
+ "market": "aquarium",
+ "note": "One quote with its source URL for the basis of every engine rule of knowledge/aquarium/pack (rule fields evidence_id, evidence_ids). Read with GET only on 2026-12-11; every quote was checked on the live page. Quotes are short and verbatim; the note gives context. A block rule on a standard or physical basis cites two independent domains, one of them a maker (JBL, EHEIM). The Dennerle and OASE sites (HTTP 429) refused automated reading and are not cited.",
+ "quotes": [
+  {
+   "id": "jbl_adapt_w218",
+   "url": "https://www.jbl.de/en-us/productsv2/detail/25211541",
+   "quote": "The pressure reducer then fits on refillable CO2 cylinders (thread W 21.8 x 1/14)",
+   "rules": [
+    "co2_thread"
+   ],
+   "read": "2026-12-11",
+   "note": "JBL (maker of aquarium CO2 systems), «JBL PROFLORA CO2 ADAPT U - M»: a reducer for disposable cylinders (M10x1) needs this adapter to fit a refillable cylinder (W 21.8 x 1/14). The two threads are different."
+  },
+  {
+   "id": "jbl_adapt_m10x1",
+   "url": "https://www.jbl.de/en-us/productsv2/detail/25211541",
+   "quote": "fits again on all disposable CO2 cylinders with a M10x1 thread",
+   "rules": [
+    "co2_thread"
+   ],
+   "read": "2026-12-11",
+   "note": "JBL, same page: «By unscrewing the adapter, the pressure reducer then fits again on all disposable CO2 cylinders with a M10x1 thread»."
+  },
+  {
+   "id": "jbl_adapt_m10x125",
+   "url": "https://www.jbl.de/en-us/productsv2/detail/25210807",
+   "quote": "pressure reducers with thread M 10x1.25 to disposable cylinders with thread M 10x1",
+   "rules": [
+    "co2_thread"
+   ],
+   "read": "2026-12-11",
+   "note": "JBL «PROFLORA CO2 ADAPT U - Dennerle»: «Adapts all pressure reducers with thread M 10x1.25 ...». A third thread (Dennerle disposable system, M 10x1.25) that does not fit M 10x1 without an adapter."
+  },
+  {
+   "id": "wiki_din477_w2180",
+   "url": "https://de.wikipedia.org/wiki/Gasflasche",
+   "quote": "W 21,80 × 1/14″",
+   "rules": [
+    "co2_thread"
+   ],
+   "read": "2026-12-11",
+   "note": "German Wikipedia «Gasflasche», table of valve outlets after DIN 477 (standard): connection no. 6, «W 21,80 × 1/14″», lists Kohlendioxid (CO2) among its gases. Second, independent domain for the block of co2_thread: the refillable CO2 thread is a DIN 477 standard connection."
+  },
+  {
+   "id": "eheim_c250_hose",
+   "url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "quote": "Hose Ø Suction side: 12.0/16.0 mm",
+   "rules": [
+    "hose_size"
+   ],
+   "read": "2026-12-11",
+   "note": "EHEIM (filter maker) «classic 250», technical data: the filter takes a hose of 12 mm inside / 16 mm outside. The comparison table of the same page lists 16.0/22.0 mm and 25.0/34.0 mm for bigger models: the size is a pair (inside/outside)."
+  },
+  {
+   "id": "jbl_e902_hoses",
+   "url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "quote": "including 12/16 hoses & pipes",
+   "rules": [
+    "hose_size"
+   ],
+   "read": "2026-12-11",
+   "note": "JBL (filter maker) «CRISTALPROFI e902 greenline», scope of delivery: second, independent maker domain that sells a filter with one hose pair (12/16). A hose of another pair does not seal on the connector."
+  },
+  {
+   "id": "eheim_c250_upto",
+   "url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "quote": "For aquariums up to approx.: 250l",
+   "rules": [
+    "rated_volume_upto",
+    "rated_volume_max"
+   ],
+   "read": "2026-12-11",
+   "note": "EHEIM «classic 250»: the maker states the largest tank («For aquariums of about.: 80l», «up to approx.: 250l»). A page that states it is the basis of the rule (basis list, the page quote)."
+  },
+  {
+   "id": "jbl_e902_range",
+   "url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "quote": "for aquariums from 90 to 300 litres (80 to 120 cm)",
+   "rules": [
+    "rated_volume_max",
+    "rated_volume_min"
+   ],
+   "read": "2026-12-11",
+   "note": "JBL «CRISTALPROFI e902»: «Closed water circulation system for aquariums from 90 to 300 litres (80 to 120 cm)». The maker gives a range of tank volumes."
+  },
+  {
+   "id": "eheim_tc300_upto",
+   "url": "https://eheim.com/en_GB/aquatics/technology/aquarium-heaters/thermocontrol-e/thermocontrol-e-300",
+   "quote": "For aquariums up to approx.: 1000l",
+   "rules": [
+    "heater_power",
+    "rated_volume_upto"
+   ],
+   "read": "2026-12-11",
+   "note": "EHEIM «thermocontrol+ e 300»: «Performance at 50 Hz: 300 Watt», «For aquariums of about.: 600l», «up to approx.: 1000l» = 0,3 W per litre at the upper bound. This REFUTES the v1 lower bound of 0,5 W/l; the warning starts below 0,3 W/l."
+  },
+  {
+   "id": "jbl_s51_range",
+   "url": "https://www.jbl.de/en-us/productsv2/detail/25152780",
+   "quote": "in aquariums with 30 - 80 l content (40 – 80 cm length)",
+   "rules": [
+    "heater_power",
+    "rated_volume_min"
+   ],
+   "read": "2026-12-11",
+   "note": "JBL «PROTEMP S 51» (50 W): «Heating for an ideal temperature in aquariums with 30 - 80 l content (40 – 80 cm length)» = 0,6 to 1,7 W per litre."
+  },
+  {
+   "id": "aquael_handles",
+   "url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-plant/",
+   "quote": "the extending handles allow it to be installed also on tanks of non-standard size",
+   "rules": [
+    "light_tank_length"
+   ],
+   "read": "2026-12-11",
+   "note": "AQUAEL (lamp maker) «LEDDY SLIM PLANT»: the handles of a lamp extend within a range of tank lengths the maker states."
+  },
+  {
+   "id": "aquael_plant_range",
+   "url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-plant/",
+   "quote": "freshwater planted open tanks from 20 to 127 cm in length",
+   "rules": [
+    "light_tank_length",
+    "water_type_gear"
+   ],
+   "read": "2026-12-11",
+   "note": "AQUAEL «LEDDY SLIM PLANT»: «LEDDY SLIM PLANT LED lamps are designed to illuminate freshwater planted open tanks from 20 to 127 cm in length.» The maker states the tank lengths and the water type of a lamp."
+  },
+  {
+   "id": "aquael_marine",
+   "url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-duo-marineactinic-en/",
+   "quote": "illuminating small open sea tanks with a length of 20 to 30 cm",
+   "rules": [
+    "water_type_gear",
+    "light_tank_length"
+   ],
+   "read": "2026-12-11",
+   "note": "AQUAEL «LEDDY SLIM DUO MARINE&ACTINIC»: «Designed for illuminating small open sea tanks ...». A lamp made for sea tanks: in fresh water it is a warning (another light spectrum), never a block."
+  },
+  {
+   "id": "eheim_tc300_both",
+   "url": "https://eheim.com/en_GB/aquatics/technology/aquarium-heaters/thermocontrol-e/thermocontrol-e-300",
+   "quote": "Suitable for both fresh and marine water",
+   "rules": [
+    "water_type_gear",
+    "water_type"
+   ],
+   "read": "2026-12-11",
+   "note": "EHEIM «thermocontrol+ e 300»: makers state the water type («Freshwater: Yes», «Sea water: Yes»); a page that says both fits both."
+  },
+  {
+   "id": "seachem_salt_plants",
+   "url": "https://seachem.zendesk.com/hc/en-us/articles/360021951614-FAQ-Which-Seachem-products-can-I-use-with-my-plants",
+   "quote": "None of the Seachem® saltwater supplements are suitable for planted aquariums",
+   "rules": [
+    "water_type"
+   ],
+   "read": "2026-12-11",
+   "note": "Seachem (maker of water care products) FAQ: a water care product made for salt water is not for a freshwater planted tank. Second, independent maker domain for the water type of consumables; the rule blocks only with the page quote (basis list)."
+  },
+  {
+   "id": "eheim_c250_spares",
+   "url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "quote": "Cover f. classic 250",
+   "rules": [
+    "filter_part_model"
+   ],
+   "read": "2026-12-11",
+   "note": "EHEIM «classic 250», spare parts tab: every spare part is listed for one filter model («EHEIM_classic_250_spare_parts_GB»). A part or a filter medium is made for the filter models its page lists."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+# Market principles (aquarium equipment and supplies)
+
+These are rules for the WHOLE market (every shop of `aquarium`). A shop admin does not decide them; an admin who disagrees for one
+product gives an owner answer (an exception, stored with its source), and we review the rule only if several admins contest it.
+Market created on 2026-12-11 by a task agent from the v1 pack `aquarium` (levers/pachete/aquarium.json) and new research. Nothing below
+is decided by Alex yet: the prudent verdict is used until he decides. Sources are in `evidence/aquarium.json` (quote ids in the last column).
+The v1 pack named one shop in its `seen_on`, `readable_sites` and rule evidence; none of that is carried over (no shop name or domain in git).
+
+## Principles
+| id | principle | standard / source | rule ids | basis | quotes |
+|---|---|---|---|---|---|
+| P1 | A CO2 pressure reducer screws only on the cylinder thread it is made for: M10x1 (disposable), M10x1,25 (Dennerle disposable), W21,8 x 1/14 (refillable, DIN 477 connection 6). Between two threads an adapter is needed. A page that names two threads (an adapter) is a conflict = unknown | DIN 477 (valve outlets, via de.wikipedia «Gasflasche»), JBL adapter pages | `co2_thread` | standard (block) | jbl_adapt_w218, jbl_adapt_m10x1, jbl_adapt_m10x125, wiki_din477_w2180 |
+| P2 | A hose seals only on the connector of its own pair (inside / outside mm: 12/16, 16/22 ...). Another pair does not fit | maker sheets (EHEIM classic 250 «12.0/16.0 mm», JBL e902 «12/16 hoses») | `hose_size` | physical (block) | eheim_c250_hose, jbl_e902_hoses |
+| P3 | A filter, heater or pump page that states the largest tank (range «90-300 l» or «până la 250 l»): a bigger tank is past the maker limit | the page (maker sheet), EHEIM and JBL data | `rated_volume_max`, `rated_volume_upto` | list (block only with the page quote) | jbl_e902_range, eheim_c250_upto, eheim_tc300_upto |
+| P4 | A tank below the lower bound of the page range: the device still works (strong current, too much heat): a warning | JBL e902, JBL ProTemp S 51 | `rated_volume_min` | practice (warn) | jbl_e902_range, jbl_s51_range |
+| P5 | A heater with no tank range on the page: under 0,3 W per litre it may not heat enough: a warning. 0,3 W/l is the smallest maker rating read (EHEIM 300 W up to 1000 l) | EHEIM thermocontrol e 300, JBL ProTemp S 51 | `heater_power` | practice (warn; tolerance source eheim_tc300_upto) | eheim_tc300_upto, jbl_s51_range |
+| P6 | A lamp page that states the tank lengths it is for («20 to 127 cm»): another length is a warning (the handles may not reach, zones stay dark) | AQUAEL Leddy pages | `light_tank_length` | practice (warn) | aquael_handles, aquael_plant_range, aquael_marine |
+| P7 | Salt, water care, tests, fertilizers, substrate and filter media made for one water type (fresh or marine): the other type does not fit. A page that says both fits both | Seachem FAQ, EHEIM heater page | `water_type` | list (block only with the page quote) | seachem_salt_plants, eheim_tc300_both |
+| P8 | Equipment (lamps, pumps, filters, heaters) made for the other water type still works: a warning | AQUAEL sea lamp, AQUAEL plant lamp, EHEIM heater | `water_type_gear` | practice (warn) | aquael_marine, aquael_plant_range, eheim_tc300_both |
+| P9 | A filter medium or spare part is made for the filter models its page lists: unknown, read the page list | EHEIM spare parts per model | `filter_part_model` | list (unknown, never a block) | eheim_c250_spares |
+
+Block rules: `co2_thread` (standard: two domains, JBL and DIN 477 via de.wikipedia) and `hose_size` (physical: two maker domains, EHEIM
+and JBL). `rated_volume_max`, `rated_volume_upto` and `water_type` are list rules: they block only with the quote of the product page
+(the engine turns a list block without a quote into unknown). No block rule rests on practice, premise or an assumed tolerance.
+
+Main slots (an unknown there is never lifted by a fitting optional part): `co2`, `hose`, `water`, `volume`, `model`. The heat, light and
+lower-volume slots are optional warnings.
+
+## The v1 rules (pack `aquarium`, 14 engine rules; 13 graph rules, only the CO2 one with a standard basis)
+| v1 rule | what it did | v3 | why |
+|---|---|---|---|
+| `cyl` (enum_fit, list) | cylinder class (disposable / refillable) from the shop words vs the buyer's cylinder | **changed** to `co2_thread` (enum_fit, standard) | the thread itself is compared (M10x1, M10x1,25, W21,8); two domains (JBL maker pages, DIN 477). The class words alone are not read: Dennerle disposable cylinders use M10x1,25, not M10x1 (open question) |
+| `cyl_both` (table, list) | a title that names both threads (an adapter) = unknown | **kept** inside `co2_thread` | map_attrs reads two threads in one title as a conflict = unknown; no separate rule needed |
+| `hose` (derived pair, physical, tol 0,5 mm) | hose inside / outside vs the buyer's hose or the filter table | **changed** to `hose_size` (enum_fit on the maker pairs) | no `derived` kind and no filter table in v3; the ±0,5 mm tolerance had no source (the maker pairs are exact): an equal pair or nothing |
+| `vol` (range_fit, practice) | buyer's litres inside the title range | **changed**: split into `rated_volume_max` (list, block with the page quote), `rated_volume_upto` (list, «până la») and `rated_volume_min` (practice, warn) | the upper bound is the maker limit (EHEIM, JBL state it); below the lower bound the device still works |
+| `flow` (range_fit, practice, 3-10 times per hour) | filter flow / tank volume | **refuted**, dropped | maker sheets: EHEIM classic 250 gives 440 l/h for up to 250 l (1,8 times), JBL e902 900 l/h for up to 300 l (3 times). The 3× floor would warn on maker-rated filters. The page range (P3) is used instead; `flow_lph` stays a value |
+| `heat` (range_fit, practice, 0,5-2 W/l) | heater power per litre | **changed** to `heater_power` (min 0,3 W/l, warn, only without a page range) | refuted in v1 INFIRMATE.md (EHEIM 300 W for 600-1000 l = 0,3-0,5 W/l); the upper bound 2 W/l is wrong too (JBL 25 W from 10 l = 2,5 W/l) and has no source: dropped |
+| `len_range` (range_fit, practice) | tank length inside the lamp's title range | **kept** as `light_tank_length` (practice, warn) | AQUAEL states the tank lengths per lamp |
+| `len_one` (range_fit, practice, 0,5-1 of the tank) | one lamp length vs the tank length | **dropped** | the half-length bound had no source; a lamp length alone is often the length with adapters (JBL retrofit) |
+| `water` (enum_fit, list) | «marin» in the title vs a freshwater tank | **kept** as `water_type` (consumables, list) and `water_type_gear` (equipment, practice) | a salt or water care product for the other water is wrong (page quote, Seachem); a lamp or pump still works: warn |
+| `water_cat` (table, practice, block case) | the shop category «apă sărată» | **changed** to a warning case of `water_type_gear`; the category is not read | a block on practice is not allowed; a category is not the page's own words |
+| `spare` (enum_fit, list, model tokens) | exact filter model in the title list | **changed** to `filter_part_model` (table, unknown) | no model list kind in v3 (RULE_KINDS.md P2c) and no host table; unknown with the title quote, never a block |
+| `spare_family` (table, list) | only the series in the title | **dropped** into `filter_part_model` | same reason |
+| `filter_model` (enum_fit, list) | a whole filter of another model of the series | **dropped** | needs the buyer's filter model (host table); no host table in v3 (known gap) |
+| `hose_len` (calc) | hose metres in whole packs | **dropped** | no `calc` kind in v3; known gap |
+
+Graph rules of v1 (outside the engine): 1 filter_ext flow (refuted, as `flow`), 2 filter_int range (as `vol`), 3 heater W/l (refuted, as
+`heat`), 4 lamp length (as `len_range`), 5 hose (as `hose`), 6 CO2 reducer thread (standard, verified in v1: now P1 with two domains),
+7 CO2 accessories thread (premise in v1: covered by `co2_thread`, the accessory role reads the same thread), 8 spare list (as `spare`),
+9 same-model filter (dropped), 10 water type (as `water`), 11 tank range (as `vol`), 12 CO2 kit and 13 thermometer next to a heater
+(kit suggestions: no kit kind in v3, known gap). The v1 evidence quoted shop pages; v3 cites only maker pages, a standard and Wikipedia.
+
+## Left out (no v3 kind or no source)
+- Filter turnover times per hour: refuted by maker sheets (see `flow`).
+- Exact filter model lists for spare parts and the same-model filter rule (`model_list`), hose packs (`calc`), CO2 kit lists (kit suggestions): no v3 kind (RULE_KINDS.md P2c). Do not change the engine for them without Alex.
+- The ±0,5 mm hose tolerance and the 0,5-2 W/l heater band of v1: no source.
+
+## Decided by the task agent, waiting for Alex (prudent; change only with his yes)
+| id | question | prudent verdict now | choices |
+|---|---|---|---|
+| N1 | a tank above the maker maximum on the page | block with the page quote (list) | (a) keep, (b) warn only |
+| N2 | «unică folosință» without a thread | not read (Dennerle uses M10x1,25) | (a) keep, (b) read as M10x1 |
+| N3 | heater under 0,3 W/l | warn | (a) keep, (b) another bound with a maker source |
+| N4 | a bare «60-80 cm» in a lamp title | read as the tank length range (warn only) | (a) keep, (b) read only with «acvarii» before it |

@@ -1,0 +1,32 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "filter turnover (v1 flow: flow l/h / tank l between 3 and 10, practice): REFUTED by maker sheets (EHEIM classic 250: 440 l/h for up to 250 l = 1,8 times per hour); dropped; flow_lph is a value only"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "exact filter model of a spare part (v1 spare, spare_family, filter_model on model tokens): no model list kind in v3; a filter medium or part gets unknown"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.heat_and_light",
+  "detail": "lamp shorter than half the tank (v1 len_one, 0,5-1, no source): dropped"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "hose length in whole packs (v1 hose_len, calc kind): no calc kind in v3"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "aquarium.co2_setup",
+  "detail": "CO2 kit list (v1 graph rule completes_kit, suggest) and thermometer next to a heater: no kit kind in v3"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "aquarium.filter_and_hose",
+  "detail": "the buyer's filter model: no host table in v3; the buyer types the hose pair of his filter"
+ }
+]

@@ -1,0 +1,6 @@
+{
+ "format": 1,
+ "market": "aquarium",
+ "note": "Market knowledge for pair judging (docs/CRAWL_PLAN.md section C). No row yet: a future row could let a filter B give its hose pair to a hose or connector A, with its basis.",
+ "rows": []
+}

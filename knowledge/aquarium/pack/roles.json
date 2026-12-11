@@ -1,0 +1,32 @@
+{
+ "host": [
+  "aquarium.aquarium_tank"
+ ],
+ "component": [
+  "aquarium.canister_filter",
+  "aquarium.internal_filter",
+  "aquarium.filter_media",
+  "aquarium.aquarium_hose",
+  "aquarium.aquarium_heater",
+  "aquarium.aquarium_light",
+  "aquarium.co2_regulator",
+  "aquarium.co2_accessory",
+  "aquarium.co2_diffuser",
+  "aquarium.air_pump",
+  "aquarium.circulation_pump",
+  "aquarium.aquarium_cooler",
+  "aquarium.aquarium_thermometer",
+  "aquarium.ro_unit"
+ ],
+ "consumable": [
+  "aquarium.co2_cylinder",
+  "aquarium.aquarium_substrate",
+  "aquarium.water_conditioner",
+  "aquarium.plant_fertilizer",
+  "aquarium.water_test",
+  "aquarium.marine_salt"
+ ],
+ "tool": [
+  "aquarium.aquarium_cleaning"
+ ]
+}

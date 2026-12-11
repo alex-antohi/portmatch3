@@ -1,0 +1,454 @@
+{
+ "version": 2,
+ "main_slots": [
+  "co2",
+  "hose",
+  "water",
+  "volume",
+  "model"
+ ],
+ "labels": {
+  "co2_thread": {
+   "m10x1": "M10x1 (butelie de unică folosință)",
+   "m10x1_25": "M10x1,25 (butelie de unică folosință Dennerle)",
+   "w21_8": "W21,8 x 1/14 (butelie reîncărcabilă)"
+  },
+  "hose_mm": {
+   "4/6": "4/6 mm",
+   "9/12": "9/12 mm",
+   "12/16": "12/16 mm",
+   "16/22": "16/22 mm",
+   "19/27": "19/27 mm",
+   "25/34": "25/34 mm"
+  },
+  "water_type": {
+   "fresh": "apă dulce",
+   "marine": "apă sărată (marin)"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga acvariul tău: volumul (litri), lungimea, apa (dulce sau sărată), furtunul filtrului sau butelia CO2; fiecare produs primește un verdict.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se leagă de acest produs; deschide pagina produsului."
+ },
+ "rules": [
+  {
+   "id": "co2_thread",
+   "slot": "co2",
+   "kind": "enum_fit",
+   "basis": "standard",
+   "roles": [
+    "co2_regulator",
+    "co2_cylinder",
+    "co2_accessory"
+   ],
+   "host": "h.co2_thread",
+   "prod": "sp.co2_thread",
+   "enum": [
+    "m10x1",
+    "m10x1_25",
+    "w21_8"
+   ],
+   "labels": "co2_thread",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.jbl.de/en-us/productsv2/detail/25211541",
+    "quote": "The pressure reducer then fits on refillable CO2 cylinders (thread W 21.8 x 1/14)",
+    "text": "v1 rule cyl (basis list) and graph rule 5 (standard): a reducer screws only on the cylinder thread it is made for; M10x1 (disposable), M10x1,25 (Dennerle disposable) and W21,8 x 1/14 (refillable, DIN 477) need an adapter between them"
+   },
+   "msgs": {
+    "fits": "Se potrivește: produsul are filetul {prod_lab}, ca butelia ta.",
+    "block": "Nu se potrivește: produsul are filetul {prod_lab}, iar butelia ta are {host_lab}; între ele trebuie un adaptor.",
+    "missing_prod": "Nu știm: pagina nu scrie filetul (M10x1, M10x1,25 sau W21,8); verifică pe pagina produsului.",
+    "missing_host": "Nu știm: spune ce butelie CO2 ai (de unică folosință M10x1 sau reîncărcabilă W21,8).",
+    "out_of_enum": "Nu știm: pagina scrie un filet pe care nu îl știm compara."
+   },
+   "note": "an adapter page names two threads: a conflict in map_attrs = unknown (never fits on one end only)",
+   "evidence_id": "jbl_adapt_w218",
+   "evidence_ids": [
+    "jbl_adapt_w218",
+    "jbl_adapt_m10x1",
+    "jbl_adapt_m10x125",
+    "wiki_din477_w2180"
+   ],
+   "evidence_url": "https://www.jbl.de/en-us/productsv2/detail/25211541",
+   "evidence_quote": "The pressure reducer then fits on refillable CO2 cylinders (thread W 21.8 x 1/14)"
+  },
+  {
+   "id": "hose_size",
+   "slot": "hose",
+   "kind": "enum_fit",
+   "basis": "physical",
+   "roles": [
+    "aquarium_hose"
+   ],
+   "host": "h.hose_mm",
+   "prod": "sp.hose_mm",
+   "enum": [
+    "4/6",
+    "9/12",
+    "12/16",
+    "16/22",
+    "19/27",
+    "25/34"
+   ],
+   "labels": "hose_mm",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+    "quote": "Hose Ø Suction side: 12.0/16.0 mm",
+    "text": "v1 rule hose (derived pair, physical): a hose seals only on the connector of its own pair (inside / outside mm); EHEIM and JBL state one pair per filter"
+   },
+   "msgs": {
+    "fits": "Se potrivește: furtunul are {prod_lab}, ca racordul filtrului tău.",
+    "block": "Nu se potrivește: produsul are {prod_lab}, iar filtrul tău folosește furtun de {host_lab}; nu se îmbină etanș.",
+    "missing_prod": "Nu știm: pagina nu scrie diametrul furtunului (interior / exterior, ex. 12/16 mm).",
+    "missing_host": "Nu știm: spune ce furtun folosește filtrul tău (interior / exterior, ex. 12/16 mm).",
+    "out_of_enum": "Nu știm: pagina scrie un diametru de furtun pe care nu îl știm compara."
+   },
+   "note": "v1 tolerance ±0,5 mm on each number (source «standard», not read): not kept; the pairs are the maker pairs, an equal pair or nothing",
+   "evidence_id": "eheim_c250_hose",
+   "evidence_ids": [
+    "eheim_c250_hose",
+    "jbl_e902_hoses"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "evidence_quote": "Hose Ø Suction side: 12.0/16.0 mm"
+  },
+  {
+   "id": "rated_volume_max",
+   "slot": "volume",
+   "kind": "range_fit",
+   "basis": "list",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.rated_tank_l",
+     "empty": true
+    }
+   },
+   "x": "h.tank_l",
+   "range": {
+    "max": "sp.rated_tank_l.hi"
+   },
+   "unit": "l",
+   "quote": "sp.rated_tank_l.q",
+   "note": "v1 rules vol, 2 (warn, practice): the upper bound the page states is the maker limit; it blocks with the page quote (basis list)",
+   "msgs": {
+    "ok": "Se potrivește: acvariul tău are {x} l, cel mult cât scrie pagina («{q}»).",
+    "above": "Nu se potrivește: pagina scrie «{q}», iar acvariul tău are {x} l, peste volumul maxim.",
+    "missing_host": "Nu știm: pagina scrie pentru ce acvarii e produsul («{sp.rated_tank_l.q}»); spune volumul acvariului tău (litri)."
+   },
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "eheim_c250_upto"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
+  },
+  {
+   "id": "rated_volume_upto",
+   "slot": "volume",
+   "kind": "range_fit",
+   "basis": "list",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.rated_tank_max_l",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.rated_tank_l",
+      "empty": true
+     }
+    ]
+   },
+   "x": "h.tank_l",
+   "range": {
+    "max": "sp.rated_tank_max_l"
+   },
+   "unit": "l",
+   "quote": "sp.rated_tank_max_l.q",
+   "note": "a page with «până la 200 l» (no range): the same maker limit",
+   "msgs": {
+    "ok": "Se potrivește: acvariul tău are {x} l, cel mult cât scrie pagina («{q}»).",
+    "above": "Nu se potrivește: pagina scrie «{q}», iar acvariul tău are {x} l, peste volumul maxim.",
+    "missing_host": "Nu știm: pagina scrie până la ce volum merge produsul; spune volumul acvariului tău (litri)."
+   },
+   "evidence_id": "eheim_c250_upto",
+   "evidence_ids": [
+    "eheim_c250_upto",
+    "eheim_tc300_upto"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "evidence_quote": "For aquariums up to approx.: 250l"
+  },
+  {
+   "id": "rated_volume_min",
+   "slot": "volume_low",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.rated_tank_l",
+     "empty": true
+    }
+   },
+   "x": "h.tank_l",
+   "range": {
+    "min": "sp.rated_tank_l.lo"
+   },
+   "unit": "l",
+   "quote": "sp.rated_tank_l.q",
+   "note": "below the lower bound the device still works (strong current, too much heat): a warning",
+   "msgs": {
+    "ok": "Se potrivește: acvariul tău de {x} l nu e sub volumul minim scris pe pagină.",
+    "below": "Atenție: pagina scrie «{q}», iar acvariul tău are doar {x} l; produsul e făcut pentru acvarii mai mari (curent sau căldură prea mari)."
+   },
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "jbl_s51_range"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
+  },
+  {
+   "id": "heater_power",
+   "slot": "heat",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "aquarium_heater"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.heater_w",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.rated_tank_l",
+      "empty": true
+     },
+     {
+      "p": "sp.rated_tank_max_l",
+      "empty": true
+     }
+    ]
+   },
+   "x": {
+    "expr": "w / vol",
+    "vars": {
+     "w": "sp.heater_w",
+     "vol": "h.tank_l"
+    }
+   },
+   "range": {
+    "min": 0.3
+   },
+   "unit": "W/l",
+   "tolerance": {
+    "min": 0.3,
+    "source": "eheim_tc300_upto"
+   },
+   "note": "v1 rule heat (0,5-2 W/l, refuted in v1 INFIRMATE.md by the EHEIM 300 W for 600-1000 l rating): the lower bound is now the smallest maker rating read (0,3 W/l); no upper bound (no source); used only when the page gives no tank range",
+   "msgs": {
+    "ok": "Se potrivește: {v.w|fmt} W la {v.vol|fmt} l înseamnă {x} W pe litru, cel puțin cât dau producătorii (0,3 W/l).",
+    "below": "Atenție: {v.w|fmt} W la {v.vol|fmt} l înseamnă doar {x} W pe litru, sub cel mai mic raport dat de producători (0,3 W/l); poate să nu încălzească destul.",
+    "missing_host": "Nu știm: spune volumul acvariului tău (litri), ca să verificăm puterea încălzitorului."
+   },
+   "evidence_id": "eheim_tc300_upto",
+   "evidence_ids": [
+    "eheim_tc300_upto",
+    "jbl_s51_range"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/aquarium-heaters/thermocontrol-e/thermocontrol-e-300",
+   "evidence_quote": "For aquariums up to approx.: 1000l"
+  },
+  {
+   "id": "light_tank_length",
+   "slot": "light",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "aquarium_light"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.light_tank_cm",
+     "empty": true
+    }
+   },
+   "x": "h.tank_len_cm",
+   "range_from": {
+    "min": "sp.light_tank_cm.lo",
+    "max": "sp.light_tank_cm.hi"
+   },
+   "unit": "cm",
+   "quote": "sp.light_tank_cm.q",
+   "note": "v1 rules len_range (practice) and len_one (practice, 0,5-1 of the tank length, no source): the page range is kept as a warning; the half-length bound is dropped (no source)",
+   "msgs": {
+    "ok": "Se potrivește: acvariul tău are {x} cm, în intervalul scris pe pagină («{q}»).",
+    "below": "Atenție: pagina scrie «{q}», iar acvariul tău are {x} cm; lampa e făcută pentru acvarii mai lungi și poate să nu se prindă pe margini.",
+    "above": "Atenție: pagina scrie «{q}», iar acvariul tău are {x} cm; lampa e făcută pentru acvarii mai scurte și lasă zone neluminate.",
+    "missing_host": "Nu știm: pagina scrie pentru ce lungime de acvariu e lampa («{sp.light_tank_cm.q}»); spune lungimea acvariului tău (cm)."
+   },
+   "evidence_id": "aquael_handles",
+   "evidence_ids": [
+    "aquael_handles",
+    "aquael_plant_range",
+    "aquael_marine"
+   ],
+   "evidence_url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-plant/",
+   "evidence_quote": "the extending handles allow it to be installed also on tanks of non-standard size"
+  },
+  {
+   "id": "water_type",
+   "slot": "water",
+   "kind": "enum_fit",
+   "basis": "list",
+   "roles": [
+    "marine_salt",
+    "water_conditioner",
+    "plant_fertilizer",
+    "water_test",
+    "aquarium_substrate",
+    "filter_media"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.water_type",
+     "empty": true
+    }
+   },
+   "host": "h.water_type",
+   "prod": "sp.water_type.k",
+   "enum": [
+    "fresh",
+    "marine"
+   ],
+   "wildcard": [
+    "both"
+   ],
+   "labels": "water_type",
+   "quote": "sp.water_type.q",
+   "note": "v1 rule water (list, block with the title quote; it applied only to a page that names the water): salt, water care, tests, fertilizers, substrate and filter media made for one water type; the page quote is the basis",
+   "msgs": {
+    "fits": "Se potrivește: produsul e pentru {prod_lab}, ca acvariul tău.",
+    "fits_wild": "Se potrivește: pagina scrie că produsul merge și în apă dulce, și în apă sărată.",
+    "block": "Nu se potrivește: pagina scrie «{q}» (produs pentru {prod_lab}), iar acvariul tău are {host_lab}.",
+    "missing_host": "Nu știm: spune dacă acvariul tău are apă dulce sau apă sărată (marin)."
+   },
+   "evidence_id": "seachem_salt_plants",
+   "evidence_ids": [
+    "seachem_salt_plants",
+    "eheim_tc300_both"
+   ],
+   "evidence_url": "https://seachem.zendesk.com/hc/en-us/articles/360021951614-FAQ-Which-Seachem-products-can-I-use-with-my-plants",
+   "evidence_quote": "None of the Seachem® saltwater supplements are suitable for planted aquariums"
+  },
+  {
+   "id": "water_type_gear",
+   "slot": "water",
+   "kind": "enum_fit",
+   "basis": "practice",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "aquarium_light",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.water_type",
+     "empty": true
+    }
+   },
+   "host": "h.water_type",
+   "prod": "sp.water_type.k",
+   "enum": [
+    "fresh",
+    "marine"
+   ],
+   "wildcard": [
+    "both"
+   ],
+   "labels": "water_type",
+   "quote": "sp.water_type.q",
+   "note": "v1 rules water and water_cat for lamps and pumps: equipment for the other water type still works (light spectrum, salt-proof parts): a warning",
+   "msgs": {
+    "fits": "Se potrivește: produsul e pentru {prod_lab}, ca acvariul tău.",
+    "fits_wild": "Se potrivește: pagina scrie că produsul merge și în apă dulce, și în apă sărată.",
+    "block": "Atenție: pagina scrie «{q}» (produs pentru {prod_lab}), iar acvariul tău are {host_lab}; verifică dacă merge și la tine."
+   },
+   "evidence_id": "aquael_marine",
+   "evidence_ids": [
+    "aquael_marine",
+    "aquael_plant_range",
+    "eheim_tc300_both"
+   ],
+   "evidence_url": "https://www.aquael.com/products/aquaristics/aquaristics/leddy-slim-duo-marineactinic-en/",
+   "evidence_quote": "illuminating small open sea tanks with a length of 20 to 30 cm"
+  },
+  {
+   "id": "filter_part_model",
+   "slot": "model",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "filter_media"
+   ],
+   "note": "v1 rules spare, spare_family, filter_model (enum_fit / table on exact model tokens, list): no model list kind in v3; the part is made for the filter models its page lists: unknown, never a block",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "quote": "p.t",
+     "msg": "Nu știm: piesa sau materialul filtrant e făcut pentru anumite modele de filtru («{p.t|cut:70}»); verifică lista de pe pagină (Tidal 75 și Tidal 110 sunt modele diferite)."
+    }
+   ],
+   "evidence_id": "eheim_c250_spares",
+   "evidence_ids": [
+    "eheim_c250_spares"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "evidence_quote": "Cover f. classic 250"
+  }
+ ]
+}

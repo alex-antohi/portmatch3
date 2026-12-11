@@ -1,0 +1,15 @@
+{
+ "market": "aquarium",
+ "thresholds": {
+  "need_in_a_row": 3,
+  "min_correct_pct": 90.0,
+  "max_false_allows": 0,
+  "max_unknown_pct": 25.0,
+  "min_roles_pct": 95.0,
+  "max_gap_not_asked": 0,
+  "max_automatable_pct": 5.0,
+  "plateau_rounds": 3,
+  "set_by": "defaults copied from knowledge/network/rounds.json on 2026-12-11 (market created); no aquarium round yet"
+ },
+ "rounds": []
+}

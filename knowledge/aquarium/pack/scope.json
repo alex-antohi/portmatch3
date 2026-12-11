@@ -1,0 +1,26 @@
+{
+ "in_scope": [
+  "air_pump",
+  "aquarium_cleaning",
+  "aquarium_cooler",
+  "aquarium_heater",
+  "aquarium_hose",
+  "aquarium_light",
+  "aquarium_substrate",
+  "aquarium_tank",
+  "aquarium_thermometer",
+  "canister_filter",
+  "circulation_pump",
+  "co2_accessory",
+  "co2_cylinder",
+  "co2_diffuser",
+  "co2_regulator",
+  "filter_media",
+  "internal_filter",
+  "marine_salt",
+  "plant_fertilizer",
+  "ro_unit",
+  "water_conditioner",
+  "water_test"
+ ]
+}

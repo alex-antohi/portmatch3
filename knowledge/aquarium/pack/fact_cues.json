@@ -1,0 +1,33 @@
+{
+ "units": [
+  "l",
+  "cm",
+  "mm",
+  "w",
+  "g",
+  "kg"
+ ],
+ "cues": [
+  "\\b(?:apa\\s+dulce|apa\\s+sarata|marin\\w*|reef|freshwater|saltwater)\\b",
+  "\\bm\\s?10\\s?x\\s?1\\b|\\bw\\s?21[.,]8\\b",
+  "\\b\\d{1,2}\\s?/\\s?\\d{2}\\s?mm\\b",
+  "\\bco2\\b",
+  "\\b(?:l|litri)\\s?/\\s?(?:h|ora)\\b",
+  "\\bacvari\\w*\\s+(?:de\\s+)?(?:pana\\s+la|intre)\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-11 with the aquarium pack: water type, CO2 thread, hose pair, flow and tank range words the build reads in a description"
+}

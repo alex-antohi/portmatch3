@@ -1,0 +1,105 @@
+[
+ {
+  "id": "aquarium.filter_and_hose",
+  "goal_ro": "Filtru sau furtun potrivit acvariului tău (volum, diametrul furtunului)",
+  "phrases_ro": [
+   "filtru acvariu",
+   "filtru extern",
+   "filtru intern",
+   "furtun 12/16",
+   "furtun filtru"
+  ],
+  "slots": [
+   {
+    "role": "filter",
+    "node_ids": [
+     "aquarium.canister_filter",
+     "aquarium.internal_filter"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "hose",
+    "node_ids": [
+     "aquarium.aquarium_hose"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "aquarium.co2_setup",
+  "goal_ro": "Instalație CO2 pentru plante (reductor, butelie, difuzor) cu același filet",
+  "phrases_ro": [
+   "co2 acvariu",
+   "reductor co2",
+   "butelie co2",
+   "difuzor co2",
+   "m10x1",
+   "w21.8"
+  ],
+  "slots": [
+   {
+    "role": "regulator",
+    "node_ids": [
+     "aquarium.co2_regulator"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "cylinder",
+    "node_ids": [
+     "aquarium.co2_cylinder"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "diffuser",
+    "node_ids": [
+     "aquarium.co2_diffuser"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "aquarium.heat_and_light",
+  "goal_ro": "Încălzitor și lampă pentru acvariul tău (litri, lungime)",
+  "phrases_ro": [
+   "incalzitor acvariu",
+   "lampa acvariu",
+   "led acvariu",
+   "termostat acvariu"
+  ],
+  "slots": [
+   {
+    "role": "heater",
+    "node_ids": [
+     "aquarium.aquarium_heater"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "light",
+    "node_ids": [
+     "aquarium.aquarium_light"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]
