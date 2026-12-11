@@ -4,7 +4,7 @@
 |---|---|---|---|
 | craft | published (36 shops) | not reviewed | deep-research files to check |
 | network | published (9 shops) | not reviewed | deep-research files to check |
-| wheels | 18 shops built, AI answered, published: 11 ports, 22.9% missing, 2,756 products in scope (current builds) | FAIL (round 1, 2026-12-11): lines 1-7 and 10 pass, line 8 fails (7 AI files missing), line 9 open | terms in 2+ shops 37 of 40; public files stale (built at f9f867b, before round 2); valve_hole rests on 2 shops; no held-out set (see review below) |
+| wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
 | carbulbs | pack + research done; 12 of 29 shops passed dry run; crawl running | not reviewed | ECE R37 text not reachable (maker sheets cite it); hid_kit_legal 1 source |
 | 3dprint | pack + research done (9 ports, 11 rules); shop scan running | not reviewed | nozzle_family 1 maker source (warn) |
 | aquarium | not started | | |
@@ -67,6 +67,53 @@ Review agent, measured on the working tree at 6343970 (data folder: shops/w*, pu
 5. Say in the method text that valve_hole rests on 2 shops, or count a shop for a median only with 5+ products.
 6. Clear the stale flow_ai_pending.json lists in store/shops/w*.
 
+## Review wheels (2026-12-11, round 2)
+Review agent, measured on the working tree at faa04ff (fixes in 460d70b; data folder: shops/w*, public/wheels/, store/shops/w*). Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (one fix: the public files are not current).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 29 shop.json with pack `wheels`; 18 with raw rows and a build (store/shops/w*/data/products.json). |
+| 2 | PASS | 9,138 built; 17 shops with 200+ (only w29 under, 92). Top shop 15.9% of built. |
+| 3 | PASS | Published file: 11 ports, shops_counted 6-9, products_should_have 131-482, 6 non-null medians. Regenerated now (to scratch, not published): 11 ports, shops_counted 7-11, 10 non-null medians. Both pass. |
+| 4 | PASS (but stale, see risks) | market_gap, fit_funnel, value_sources and index (public_index schema) are schema-valid; all three data files publishable. |
+| 5 | PASS | 35 engine rules: physical 18, practice 8, standard 4, list 4, identity 1. Practice is capped to warn by engine.js `capBasis`. The 4 list rules and ring_inner_unread give only `unknown` (no block). |
+| 6 | PASS | 35/35 evidence_id and every evidence_also found in evidence/wheels.json; evidence_url and evidence_quote equal the file. |
+| 7 | PASS | `pytest -q tests`: 1043 passed, 1 skipped (67.9 s). test_wheels_pack.py exists; test_no_shop_data and the generic-engine test pass. |
+| 8 | PASS | All 18 built shops have category_map.json, key_map.json and ai_reads.json in shops/<id>/ai/ (the 7 missing files of round 1 now hold empty answers). Every store ai_* folder with items has an answer (ai_jobs: jobs = answers in each folder). No flow_ai_pending file left in store. |
+| 9 | OPEN | `measure.check w02 --no-save`: build hit, no held-out set, products 525, role known 99.8%, port fill 89.1%, «OPEN: no held-out set, the gate did not run», exit 3. Same for w11 (exit 3). No wheels shop has a held-out set. |
+| 10 | PASS | Scope 2,756 (1,447 no fit port + 1,309 checkable, current funnel). Unknown-role share 69.8% (6,382 of 9,138). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 29 quotes (maker 13, reference 12, standard 4); every field present; every listed rule exists. |
+| block rule: 2 domains, 1 standard or maker | PASS | Every rule that can block has 2+ domains with a maker or ISO source. The 4 with one source (tpms_fit, tool_fit, vehicle_part, ring_inner_unread) give only `unknown`. |
+| quotes under 15 words | PASS | Evidence quotes max 14 words. The v1 `src.quote` history fields of 3 rules are still 15+ words (test-shop quotes, not evidence). |
+| URLs live + quote on page | PASS | 7 GETs, all 200, quote found on all 7: ISO 4107 and ISO 24163 committee pages, de.wikipedia Radschraube (2 quotes), McGard lug bolts, Unified Thread Standard, Lug nut. |
+| decisions.md | PASS | Principles with standard, rule ids and basis; every v1 rule marked kept / changed / refuted / dropped. |
+| terms.md | PASS | 70 terms, 49 seen in 2+ shops (was 37). 7 of the 49 carry no port (material, finish, strength class, short head, alloy/steel rim, imbus, thread length): 42 with a port or role. Spot check of 10 counts from titles and spec lines: equal to the file (one within 1). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 8, known_gaps 12, open_questions 10; rounds.json 0 rounds, pair_slots 0 rows (as in network). |
+| tolerances | PASS | 6 tolerance blocks, source `rounding_half_unit` (a quote id); none assumed. 3 range_fit rules (spacer_rim, spacer_hub, adapter_hub) have an edge band of 0.2 mm with no source; it gives only warn. |
+
+### Risks
+- Public files not current (round-1 fix 3 only half done): market_gap.json and index.json were made 2026-12-11T11:03Z at b0a0478; fit_funnel.json and value_sources.json at f9f867b (10:43Z). The fix commit 460d70b is 11:13Z. The published headline is 19.4% of 2,997 pairs; the current code on the same builds gives 22.9% of 3,135 (shops_counted per port 7 -> 10). The published funnel says no_value 7.2%, scope 2,737; current: 12.3%, 2,756. This status row already quotes 22.9%, so the row and the public file disagree.
+- Shop name or domain in git or public files: none. 162 domains of all shops/*/shop.json vs every git ls-files file and public/wheels: 0 hits; 58 wheels name and domain stems (word match): 0 hits.
+- Port row under 3 shops: none. Median under 5 shops: none (with the 5+ product rule, current code). Min or max: none (only threshold keys).
+- Pooled count over 85% from one shop: none; top shop share per listed port 49-68%. valve_hole: 2 shops give 157 of 167 products (median now null; the pooled 70.7% still rests on 2 shops).
+- One shop over 50% of products: no (15.9%).
+- AI files of round-1 fix 1 carry the time «2026-12-11T18:00:00», later than this review (13:20 local): an invented time, not a product value.
+- Robots: every wheels crawl.json records robots. No POST in portmatch/. No paid API call seen.
+- Domain words outside the pack: the generic-engine test passes.
+
+### Round-1 fixes re-checked
+1. AI files: done (all 54 present). 2. Terms: done (49 in 2+ shops). 3. Rebuild and republish: NOT done (see risks). 4. check prints OPEN, exit 3: done; held-out set: not made (line 9 stays OPEN). 5. A shop enters a median only with 5+ products: done in code and tests, not yet in the published file. 6. Stale flow_ai_pending files: gone; enrich.py deletes the result file after reading.
+
+### Fixes needed (most important first)
+1. Republish public/wheels at 460d70b or later (`python -m portmatch.market.publish wheels`), then update this row from the new files.
+2. Make one wheels held-out set so line 9 can pass (now OPEN, allowed).
+3. Give the edge band of spacer_rim, spacer_hub, adapter_hub a source (or mark it `assumed`); write real times in the AI answer files.
+
 ## Irrigation pack: lead decisions (2026-12-11)
 - N1 5/8" hose: a class that maps to two connector sizes (15 and 16 mm) must give unknown, not fit (0 false allows rule). Fix in pack round 2.
 - N2 «24 V» with no AC/DC: read as unknown current, not AC. Fix in pack round 2.
@@ -90,3 +137,8 @@ Review agent, measured on the working tree at 6343970 (data folder: shops/w*, pu
 - check how a single-number ai_read fills a range port (`.lo`).
 - no role for 3D pens and 3D scanners (out of scope is fine; say so).
 - p07 text extraction drops spec-table labels (engine, generic): look at portmatch/text.
+
+## Lead note on wheels review round 2 (2026-12-11)
+- Fix 1 (stale public files): republished at HEAD; the files did not change, so write_public kept the old stamps (it keeps stamps when the content is equal). The 19.4% of 2,997 is the current number on the round-2 builds; the review's scratch rebuild (22.9% of 3,135) used pre-round-2 builds.
+- Fix 2 (held-out set): queued: port the v1 golden held-out set of a wheels shop that v1 and v3 both crawled.
+- Minor: the 0.2 mm edge bands of spacer_rim, spacer_hub and adapter_hub only warn (no source); the time stamp in the 8 empty AI answer files is not a real time: to fix with the held-out task.
