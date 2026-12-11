@@ -249,3 +249,5 @@ Review agent, measured at HEAD 0075485 (same HEAD copy and cache as the aquarium
 - Then republish both and run review round 2.
 - carbulbs published on the round-2 pack (12 shops): 4 ports, 36.0% of 3,167 pairs missing; 6,288 products, 1,415 in scope. Before its review: answer the l14 AI jobs (99) and recheck the false-fit pattern (a fit while a key check had no value).
 - Open AI jobs after recrawl: l14 (99), i10 (145), p13 (61).
+- coffee: 15 of 26 candidates passed the dry run (c02-c04, c06-c13, c15-c17, c19); bike: 12 of 24 (b01-b03, b05, b06, b08, b09, b12-b16). Full crawls running.
+- Bug: feed_scan crashed with UnicodeEncodeError on a zero-width space (U+200B), probably in a header value: test first, then fix.
