@@ -199,6 +199,14 @@
    "role": "bike_tyre_tube_set",
    "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|handicap|kart\\w*|atv)\\b|\\bscaun\\w*\\s+rulant\\b|\\bcarucio\\w*",
    "to": "uncertain"
+  },
+  {
+   "role": "bike_crankset",
+   "re": "^angrenaj\\w*\\s+(?:[\\w.-]+\\s+){0,4}?\\d{2}\\s?t\\b",
+   "unless": "\\bpedalier\\w*\\b|\\bfc[\\s-]?[a-z]*\\d|\\b1[2-8]\\d(?:[.,]5)?\\s?mm\\b|\\d{2}\\s?[x/-]\\s?\\d{2}\\s?t\\b|\\bax\\b|\\bbrat\\w*\\b",
+   "page_re": "^(?![\\s\\S]*(?:(?<![\\d.,])1[2-8]\\d(?:[.,]5)?\\s?mm|\\bbrat\\w*[^|]{0,30}?\\d{2,3}\\s?(?:mm|cm)|tip\\s+ax\\b|\\bax\\s+(?:patrat|rotund|integrat)\\b|\\bhollowtech\\b|\\bbb\\s?\\d{2}\\b))",
+   "to": "uncertain",
+   "note": "round 5 (review round 3 fix 5): «Angrenaj <brand> 44T» with no crank arm length, axle or crank model code on the title or the page may be a single chainring: not a crankset"
   }
  ],
  "suspect": [

@@ -572,7 +572,8 @@
    "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
    "quote": "Other terms for this press fit standard include BB86, BB89.5, BB92",
    "rules": [
-    "bb_shell"
+    "bb_shell",
+    "bb_width_pf41"
    ],
    "read": "2026-12-11",
    "note": "Park Tool on PF41; the same list ends with «Shimano® Press-Fit»: «Shimano Press-Fit» and «Press Fit 89,5 / 92» are read as PF41"

@@ -106,13 +106,13 @@
   "no_bare_number": true,
   "re": [
    "(?<![\\w.,/])(1[0-3]\\d|[1-9]\\d)\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?!\\d|[.,]\\d)",
-   "\\b700\\s?[x×]\\s?(\\d{2})\\s?c\\b",
-   "\\b650\\s?[x×]\\s?(\\d{2})\\s?c\\b"
+   "(?<!nlocui )(?<!nlocui si )(?<!nlocui și )(?<!nlocui şi )(?<! sau )(?<!-\\d{3} )(?<!-\\d{3}/)(?<!-\\d{3} /)(?<!-\\d{3}/ )(?<!-\\d{3} / )(?<!-\\d{3}\\) )(?<!-\\d{3}\\)/)(?<!-\\d{3}, )\\b700\\s?[x×]\\s?(\\d{2})\\s?c\\b(?![\\s\\S]*?(?<![\\w.,/])(?:1[0-3]\\d|[1-9]\\d)\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?!\\d))",
+   "(?<!nlocui )(?<!nlocui si )(?<!nlocui și )(?<!nlocui şi )(?<! sau )(?<!-\\d{3} )(?<!-\\d{3}/)(?<!-\\d{3} /)(?<!-\\d{3}/ )(?<!-\\d{3} / )(?<!-\\d{3}\\) )(?<!-\\d{3}\\)/)(?<!-\\d{3}, )\\b650\\s?[x×]\\s?(\\d{2})\\s?c\\b(?![\\s\\S]*?(?<![\\w.,/])(?:1[0-3]\\d|[1-9]\\d)\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?!\\d))"
   ],
   "spec_re": [
    "^\\s*(\\d{2,3})\\s*(?:mm)?\\s*$"
   ],
-  "note": "a bare number only under its own mm key («Balon [mm]: 28»); «Balon: 1.75» is inches and is not read; round 4 (review 2026-12-12): the width is 10-139 mm and never follows a letter («K935 - 622» is a model number); a comma after the size ends it («54-622,»); a page with two different widths (a size table, «700x23C, 700x25C») gives unknown (veto), so a table row is never read as the width",
+  "note": "a bare number only under its own mm key («Balon [mm]: 28»); «Balon: 1.75» is inches and is not read; round 4 (review 2026-12-12): the width is 10-139 mm and never follows a letter («K935 - 622» is a model number); a comma after the size ends it («54-622,»); a page with two different widths (a size table, «700x23C, 700x25C») gives unknown (veto), so a table row is never read as the width; round 5 (review 2026-12-12 round 3): a French size next to an ETRTO size («700x35C (37-622)», «37-622 / 700x35C») is the same tyre: only the ETRTO width (the real width in mm) is read, the French size is not (French and ETRTO widths differ by design); a French size after «înlocui (și)» or «sau» names another tyre the product replaces, not its own size",
   "veto": [
    {
     "name": "several_sizes",
@@ -121,8 +121,8 @@
    },
    {
     "name": "several_french_sizes",
-    "re": "\\b(?:700|650)\\s?[x×]\\s?(\\d{2})\\s?c\\b[\\s\\S]*?\\b(?:700|650)\\s?[x×]\\s?(?!\\1\\s?c)\\d{2}\\s?c\\b",
-    "basis": "a page that writes two French sizes with different widths («700x23C, 700x25C») sells several widths: unknown"
+    "re": "^(?![\\s\\S]*?(?<![\\w.,/])(?:1[0-3]\\d|[1-9]\\d)\\s?-\\s?(?:203|254|305|349|355|406|451|507|540|559|571|584|590|597|622|630|635)(?!\\d))[\\s\\S]*?\\b(?:700|650)\\s?[x×]\\s?(\\d{2})\\s?c\\b[\\s\\S]*?\\b(?:700|650)\\s?[x×]\\s?(?!\\1\\s?c)\\d{2}\\s?c\\b",
+    "basis": "a page that writes two French sizes with different widths («700x23C, 700x25C») and no ETRTO size sells several widths: unknown; with an ETRTO size on the page the ETRTO width is read and the French sizes are not (round 5: «700x35C (37-622)» is one tyre, 37 mm)"
    }
   ]
  },
@@ -376,7 +376,7 @@
    ],
    "89.5": [
     "(?<![\\d.,x×])89[.,]5(?![\\d.,])",
-    "\\b(?:bb|pf)\\s?92\\b"
+    "\\b(?:bb|pf)\\s?89[.,]5\\b"
    ],
    "92": [
     "(?<![\\d.,x×])92(?![\\d.,])\\s?(?:mm\\b|/)",
@@ -384,7 +384,7 @@
     "\\b(?:bb|pf)\\s?92\\b"
    ]
   },
-  "note": "«68/73» is a list (both shell widths); «68x113», «68-113», «68/113» = shell 68, axle 113; 100 mm and up are not read alone (spindle lengths)"
+  "note": "«68/73» is a list (both shell widths); «68x113», «68-113», «68/113» = shell 68, axle 113; 100 mm and up are not read alone (spindle lengths); round 5: «BB92» / «PF92» names the 92 mm shell only (no maker quote says one bottom bracket fits 89,5 and 92 mm shells; a page that writes «89.5/92» names both)"
  },
  "spindle": {
   "type": "enum",

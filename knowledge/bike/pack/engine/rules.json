@@ -121,7 +121,7 @@
      ]
     },
     "lvl": "unknown",
-    "msg": "Nu știm: pagina nu scrie lățimea anvelopei (primul număr ETRTO, ex. 47 din 47-622); lățimea trebuie să se potrivească jantei și cadrului tău."
+    "msg": "Nu știm: pagina nu dă o singură lățime a anvelopei (nu o scrie sau scrie mai multe mărimi; primul număr ETRTO, ex. 47 din 47-622); lățimea trebuie să se potrivească jantei și cadrului tău."
    }
   ],
   "note": "round 3: the unknown twin of tyre_width (a range_fit writes nothing when the page has no width)",
@@ -2314,10 +2314,111 @@
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
   "evidence_quote": "refer to the nominal width of the shell in millimeters",
-  "aliases": {
-   "92": "89.5"
-  },
-  "note": "BB89.5 and BB92 name one PF41 MTB shell (Park Tool park_pf41_names: «Other terms for this press fit standard include BB86, BB89.5, BB92»; Shimano sells one press-fit bottom bracket for 89,5 and 92 mm shells): one class, never a block between them (review bike round 2, 2026-12-12)"
+  "note": "round 5 (review round 3 fix 4): 89,5 vs 92 mm is «nu știm» (rule bb_width_pf41), never a fit and never a block: Park Tool lists BB89.5 and BB92 as names of the PF41 standard (park_pf41_names), but no maker quote says one bottom bracket fits both shells (SRAM and Shimano press-fit bottom brackets use other spacers for 89,5 and 92 mm); the round 4 alias {92: 89.5} is gone",
+  "applies": {
+   "not": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "h.bb_width",
+        "eq": "92"
+       },
+       {
+        "p": "sp.bb_width",
+        "includes": "89.5"
+       },
+       {
+        "not": {
+         "p": "sp.bb_width",
+         "includes": "92"
+        }
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "h.bb_width",
+        "eq": "89.5"
+       },
+       {
+        "p": "sp.bb_width",
+        "includes": "92"
+       },
+       {
+        "not": {
+         "p": "sp.bb_width",
+         "includes": "89.5"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "bb_width_pf41",
+  "slot": "bb_width",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_bottom_bracket"
+  ],
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.bb_width",
+       "eq": "92"
+      },
+      {
+       "p": "sp.bb_width",
+       "includes": "89.5"
+      },
+      {
+       "not": {
+        "p": "sp.bb_width",
+        "includes": "92"
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: monoblocul este pentru carcasa de 89,5 mm, iar a ta are 92 mm; ambele sunt PF41 (Press Fit MTB), dar pagina nu spune că se potrivește și la 92 mm; verifică la producător."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.bb_width",
+       "eq": "89.5"
+      },
+      {
+       "p": "sp.bb_width",
+       "includes": "92"
+      },
+      {
+       "not": {
+        "p": "sp.bb_width",
+        "includes": "89.5"
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: monoblocul este pentru carcasa de 92 mm, iar a ta are 89,5 mm; ambele sunt PF41 (Press Fit MTB), dar pagina nu spune că se potrivește și la 89,5 mm; verifică la producător."
+   }
+  ],
+  "note": "round 5 (review round 3 fix 4): BB89.5 and BB92 are names of one bore standard (Park Tool), not one width; a bottom bracket made for one of them gives «nu știm» for the other (bb_width skips this pair)",
+  "evidence_id": "park_pf41_names",
+  "evidence_ids": [
+   "park_pf41_names"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+  "evidence_quote": "Other terms for this press fit standard include BB86, BB89.5, BB92"
  },
  {
   "id": "bb_spindle",
@@ -2587,7 +2688,7 @@
      ]
     },
     "lvl": "unknown",
-    "msg": "Nu știm: pagina nu scrie diametrul tijei de șa (ex. 27,2 mm); trebuie să fie cel al tijei tale."
+    "msg": "Nu știm: pagina nu dă un singur diametru al tijei de șa (nu îl scrie sau scrie mai multe mărimi, ex. 27,2 mm); trebuie să fie cel al tijei tale."
    }
   ],
   "note": "round 3: the unknown twin of seatpost_diameter (a range_fit writes nothing when the page has no diameter)",
@@ -2690,7 +2791,7 @@
      ]
     },
     "lvl": "unknown",
-    "msg": "Nu știm: pagina nu scrie diametrul ghidonului la prindere (ex. 31,8 mm); trebuie să fie cel al pipei tale."
+    "msg": "Nu știm: pagina nu dă un singur diametru al ghidonului la prindere (nu îl scrie sau scrie mai multe mărimi, ex. 31,8 mm); trebuie să fie cel al pipei tale."
    }
   ],
   "note": "round 3: the unknown twin of handlebar_clamp (a range_fit writes nothing when the page has no clamp diameter)",
@@ -2718,7 +2819,7 @@
     },
     "lvl": "unknown",
     "slot": "bar_clamp",
-    "msg": "Nu știm: pagina nu scrie diametrul de prindere a ghidonului (ex. 31,8 mm)."
+    "msg": "Nu știm: pagina nu dă un singur diametru de prindere a ghidonului (nu îl scrie sau scrie mai multe mărimi, ex. 31,8 mm)."
    },
    {
     "when": {

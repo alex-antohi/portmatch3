@@ -349,7 +349,7 @@ def test_shop_rows_values(built):
     assert sp['14'] == {'speeds': '12', 'freehub': 'xd'} and sp['15'] == {'speeds': '11', 'freehub': 'hg'}
     assert sp['16'] == {'rotor_mount': 'six_bolt', 'rotor_mm': 160} and sp['17'] == {'rotor_mount': 'centerlock', 'rotor_mm': 180}
     assert sp['19'] == {'bb_shell': 'bsa', 'bb_width': ['68', '73'], 'spindle': '24'}
-    assert sp['20'] == {'bb_shell': 'pf41', 'bb_width': ['89.5', '92'], 'spindle': 'dub'}
+    assert sp['20'] == {'bb_shell': 'pf41', 'bb_width': ['92'], 'spindle': 'dub'}      # round 5: «BB92» names the 92 mm shell only
     assert sp['21'] == {'bb_shell': 'bsa', 'bb_width': ['68'], 'spindle': 'square'}   # «68x113» = shell 68, axle 113 (round 2: read like «68/113»)
     assert sp['22'] == {'spindle': '24'}
     assert sp['23'] == {'seatpost_mm': 27.2} and sp['24'] == {'seatpost_mm': 31.6}
@@ -770,11 +770,12 @@ def test_round4_verdicts(pack, built4):
         ev = lambda rid, h, extra=None: run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra or {})}])[0]
         for rid in ('301', '302', '303', '305'):
             assert ev(rid, MTB29)['lvl'] != 'fits' and ev(rid, ROAD)['lvl'] != 'fits', rid   # no width: never fits
-        for h in (PF92, {}):   # fix 2: BB89.5 and BB92 are one PF41 MTB shell (Park Tool: «BB86, BB89.5, BB92» name one standard)
+        for h in (PF92, {}):   # round 5: 89,5 vs 92 mm: no maker quote says one bottom bracket fits both shells: «nu știm», never fit, never block
             r = ev('308', h, {} if h else {'bb_width': '92'})
-            assert r['lvl'] != 'block' and any(x['slot'] == 'bb_width' and x['lvl'] == 'fits' for x in r['parts']), r
+            assert r['lvl'] == 'unknown' and any(x['slot'] == 'bb_width' and x['lvl'] == 'unknown' for x in r['parts']), r
+            assert not any(x['slot'] == 'bb_width' and x['lvl'] in ('fits', 'block') for x in r['parts']), r
         r = ev('309', {}, {'bb_width': '89.5'})
-        assert any(x['slot'] == 'bb_width' and x['lvl'] == 'fits' for x in r['parts']), r
+        assert [x['lvl'] for x in r['parts'] if x['slot'] == 'bb_width'] == ['unknown'], r
         r = ev('309', {}, {'bb_width': '73'})
         assert any(x['slot'] == 'bb_width' and x['lvl'] == 'block' for x in r['parts']), r
         # fix 5: a value missing on both sides never prints an empty value («camera are valvă ;»)
@@ -784,3 +785,98 @@ def test_round4_verdicts(pack, built4):
             assert not [m for m in msgs if re.search(r'\s[;,.]|\{|de ;|  ', m)], (rid, msgs)
         r = ev('314', {}, {'bb_shell': 'bsa'})   # the tube range is named when the buyer's tyre width is missing
         assert '25-35' in json.dumps(r, ensure_ascii=False), r
+
+
+# ---------------------------------------------------------------- round 5 (review round 3 fixes 2-5; invented titles shaped like the built rows)
+ROLE5 = [   # (title, categories, spec, desc, role)
+    ('Angrenaj single speed 46 T', [], {}, '- Dinti: 46 | Cod Produs: 00001', 'uncertain'),       # fix 5: one ring, no arm length, no axle: a chainring?
+    ('Angrenaj Vela C8.5 42T otel negru', [], {}, 'Cod Produs: 00002', 'uncertain'),
+    ('Angrenaj Brandx 36T negru', [], {}, '-Lungimea bratului: 127 mm', 'bike_crankset'),            # an arm length on the page: a crankset
+    ('Angrenaj Sturmey Archer T66 46T rosu', [], {}, '- numar de dinti: 46 | - lungime brat: 170 mm', 'bike_crankset'),
+    ('Angrenaj Kidsy bicicleta junior 36 T', [], {}, 'Model: 36TDimensiune: 127 mmUtilizare: CityMarca: XTip ax: patrat', 'bike_crankset'),
+    ('Angrenaj Prowheel Pro-648PP 48T, aluminiu, 170mm', [], {}, '', 'bike_crankset'),
+    ('Angrenaj Shimano FC-M351 44T', [], {}, '', 'bike_crankset'),                                # a crankset model code
+    ('Angrenaj pedalier Sturmey Archer FCT24 44T', [], {}, '', 'bike_crankset'),
+]
+
+
+def test_round5_roles(pack):
+    rows = [R(900 + i, t, c, sp, d) for i, (t, c, sp, d, _) in enumerate(ROLE5)]
+    roles = classify_role.classify_all(rows, pack)[0]
+    got = [(t, roles[str(900 + i)]) for i, (t, _, _, _, _) in enumerate(ROLE5)]
+    assert got == [(t, w) for t, _, _, _, w in ROLE5]
+
+
+SPEED_TABLE = ('ETRTO Dimension Technology Color TPI g PSI 47-622 28x1.75 SafetySystem Breaker black 3/180 770 45-58 '
+               '42-622 28x1.60 SafetySystem Breaker black 3/180 645 50-85 28-622 28x1 5/8x1 1/8 SafetySystem Breaker black 3/180 480 80-102')
+ROWS5 = [
+    R(401, 'Anvelopa Marathon 700 X 35C 28 X 1.40 (37-622) Negru', [], {}),              # fix 2: «700xNNC (WW-622)» is one size: the ETRTO width
+    R(402, 'Cauciuc 28x1 5/8x1 3/8 Luta (37-622 / 700x35C), Oras', [], {}),
+    R(403, 'Anvelopa 700x40C (42-622) Land', [], {}, 'Anvelopa de oras. Dimensiune 700x40C (42-622).'),
+    R(404, 'Anvelopa 40-622 700x38C Road crema', [], {}, '-marimea: 40-622 700x40c'),   # two French sizes, one ETRTO: the ETRTO width
+    R(405, 'Cauciuc 700x23C (23-622) Cursiera', [], {}, 'Cauciuc 700x23C (ETRTO 23-622) pentru cursiere. Poate inlocui si 700x25C sau 700x28C pe asfalt.'),
+    R(406, 'Anvelopa Contact Speed 28, Negru, 28-622, 700x28C', [], {}, SPEED_TABLE),  # a size table of the model on the page
+    R(407, 'Anvelopa Contact Speed 28x1.60', [], {}, SPEED_TABLE),                     # no title size, a size table: never a table row
+    R(408, 'Anvelopa Atacama 700x45C (47-622)', [], {}, 'Dimensiune 37-622 Greutate 600 g'),   # the page writes another width: conflict
+    R(409, 'Anvelopa Road 700x25C', [], {}, 'Dimensiuni disponibile: 700x23C, 700x25C, 700x28C.'),   # several French sizes, no ETRTO: varies
+    R(410, 'Butuc pedalier Press Fit BB92 DUB', [], {}),
+    R(411, 'Butuc pedalier Deore XT BB-MT800-PA, 41 x 89.5/92 mm', [], {}),           # the page names both shell widths
+    R(412, 'Tija de sa SP-D215', [], {}, 'Material: Aluminiu Lungime: 380 mm Diametru: 27.2 mm, 31.6 mm'),
+]
+
+
+@pytest.fixture(scope='module')
+def built5(pack):
+    roles, why, _, _ = classify_role.classify_all(ROWS5, pack)
+    mapped, _ = map_attrs.map_all(ROWS5, pack, roles)
+    return roles, why, mapped
+
+
+def test_round5_values(built5):
+    roles = built5[0]
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built5[2].items()}
+    assert all(roles[str(i)] == 'bike_tyre' for i in range(401, 410))
+    assert sp['401'] == {'bsd': '622', 'tyre_width_mm': 37}     # not 35 (the French width) and not a «list»
+    assert sp['402'] == {'bsd': '622', 'tyre_width_mm': 37}
+    assert sp['403'] == {'bsd': '622', 'tyre_width_mm': 42}
+    assert sp['404'] == {'bsd': '622', 'tyre_width_mm': 40}     # the French veto needs a page with no ETRTO size
+    assert sp['405'] == {'bsd': '622', 'tyre_width_mm': 23}     # «poate înlocui 700x25C»: another tyre, not a second size
+    assert sp['406'].get('tyre_width_mm') in (None, 28)         # a size table never gives a width (47, 42); the title size or unknown
+    assert sp['407'] == {'bsd': '622'}                          # a table only: unknown
+    assert 'tyre_width_mm' not in sp['408']                     # title 47 vs page 37: unknown
+    assert sp['409'] == {'bsd': '622'}
+    assert sp['410']['bb_width'] == ['92'] and sp['411']['bb_width'] == ['89.5', '92']
+    assert roles['412'] == 'bike_seatpost' and 'seatpost_mm' not in sp['412']
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_round5_verdicts(pack, built5):
+    from portmatch.engine import bundle, run
+    roles, why, mapped = built5
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS5, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS5}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        ev = lambda rid, h, extra=None: run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra or {})}])[0]
+        r37 = {'bsd': '622', 'rim_valve': 'presta', 'tyre_width_mm': 37}
+        assert ev('401', {}, r37)['lvl'] == 'fits' and ev('402', {}, r37)['lvl'] == 'fits'
+        assert ev('401', {}, dict(r37, tyre_width_mm=35))['lvl'] == 'unknown'
+        for rid in ('406', '407'):   # a table row never fits
+            assert ev(rid, {}, dict(r37, tyre_width_mm=47))['lvl'] != 'fits' and ev(rid, {}, dict(r37, tyre_width_mm=42))['lvl'] != 'fits', rid
+        # fix 3: a value dropped because the page gives several sizes is never «pagina nu scrie»
+        for rid, h in (('409', {'bsd': '622', 'rim_valve': 'presta', 'tyre_width_mm': 25}), ('412', P272)):
+            r = ev(rid, h)
+            assert r['lvl'] == 'unknown' and 'mai multe' in r['msg'] and 'pagina nu scrie' not in r['msg'], (rid, r)
+        # fix 4: 89,5 vs 92 mm is «nu știm»; a page that names both fits both; 92 vs 92 fits; 73 vs 92 blocks
+        for w in ('89.5', '92'):
+            r = ev('411', {}, {'bb_width': w})
+            assert [x['lvl'] for x in r['parts'] if x['slot'] == 'bb_width'] == ['fits'], (w, r)
+        assert [x['lvl'] for x in ev('410', {}, {'bb_width': '92'})['parts'] if x['slot'] == 'bb_width'] == ['fits']
+        assert [x['lvl'] for x in ev('410', {}, {'bb_width': '89.5'})['parts'] if x['slot'] == 'bb_width'] == ['unknown']
+        assert [x['lvl'] for x in ev('410', {}, {'bb_width': '73'})['parts'] if x['slot'] == 'bb_width'] == ['block']
+        r = ev('410', {}, {'bb_width': '89.5'})
+        assert '89,5' in json.dumps(r, ensure_ascii=False) and 'BB92)' not in json.dumps(r, ensure_ascii=False), r
