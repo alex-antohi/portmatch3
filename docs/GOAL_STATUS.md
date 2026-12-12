@@ -6,8 +6,8 @@
 | network | 9 shops built (5,909 products), round 2 fixes in (b965834, 173a564), published: 15 ports, 47.5% of 5,445 pairs missing (equal to a HEAD rebuild) | FAIL (review round 3, 2026-12-12; line 9 PASS: n02 and n05 held-out sets, 0 false allows) | 0 false fits in 1,115 (all read); round 2 fixes hold (Cat6A/Cat 6 patch cord and plugs with no AWG give «Nu știm»; conductor not read from the power pair). Line 8: a cold HEAD build asks 2 category questions no stored answer covers (n13: a kitchen-furniture and a seed-spreader category, 3 products, made role-less by the round 2 vetoes). Doubtful: 6 products with no category or no shield «fit» the cable buyers on the warn rules (16 verdicts). About 25 out-of-market products still in checkable roles (furniture as rack_shelf, building wire as network_cable, household extension leads as pdu, switch frames as faceplate; 0 fits). Method text still does not say the «no fit port» products are mostly outside the market |
 | wheels | 18 shops, published: 11 ports, 19.4% of 2,997 pairs missing | PASS with line 9 OPEN (lead, after review round 2) | held-out set: port a v1 golden set for a shop crawled in both v1 and v3 |
 | carbulbs | 12 shops built (6,288 products), review round 1 fixes in (31b9815), published: 4 ports, 28.8% of 2,621 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 43; scope 1,003 (about 1,001 real: the margin over 1,000 is 1 to 3 products); one shop gives 48.3% of the products in scope; no held-out set; method line «3 of 12 shops add no bulb» not written; 254 of 720 bulbs have no category (other codes from related-product text in the description: a conflict, unknown) |
-| 3dprint | 10 shops built (6,130 products), round 2 in, published: 6 ports, 47.5% of 9,909 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a nozzle fits any FDM printer with no family, a 1,75 mm nozzle fits a 2,85 mm printer, solder rosin and silicone resin fit a resin printer; min_nozzle_mm 1,75 on 343 filaments; bed_temp_c from print temps; 2 block rules with 1 domain; terms «seen in» unknown |
-| aquarium | 13 shops built (6,269 products), round 2 in, published: 5 ports, 76.6% of 3,311 pairs missing | FAIL (review round 1, 2026-12-11; line 9 OPEN) | false fits: a filter or pump with no rated volume read fits any tank (page max 60 l fits 400 l); role errors (pet food, dishwasher, terrarium lamp); rated_volume_upto 1 domain; terms «seen in» unknown |
+| 3dprint | 11 shops built (6,623 products), round 2 and review round 1 fixes in (f83ca29, 2f9ce66, 3604552, 31b9815, b965834), published (stamps 023b681 / 3ede8ce, before b965834; content equal to a HEAD rebuild): 6 ports, 50.5% of 10,644 pairs missing | FAIL (review round 2, 2026-12-12; line 9 OPEN) | round 1 fixes 1-5 hold (0 nozzle fits without a family, 0 nozzle fits for the 2,85 mm buyer, 129 of 129 print_resin titles are resins, 0 min_nozzle_mm 1,75/2,85, 0 bed_temp_c over 130 °C, block rules 2 domains, «seen in» filled). Line 8: 0 uncovered questions. 49 false fits in 2,327: 43 high-temperature filaments (PEI, PPSU, PEEK, PPS, PPA; 29 products) fit the V6 brass and Nextruder buyers with no temperature on either side; 2 from a label-less «210–230 °C» line; 2 wood filaments (page «duze de 0.5 mm minim» not read) and 2 carbon-fibre PLA (abrasive not read) fit the 0,25 mm buyer. About 470 electronics parts (sensors, buttons, jacks) in printer_part. No held-out set |
+| aquarium | 13 shops built (5,008 products), round 2 and review round 1 fixes in (f83ca29, 2f9ce66, 3604552, 31b9815, 64dde43, b965834), published (a6849c9, equal to a HEAD rebuild): 5 ports, 70.0% of 2,982 pairs missing | FAIL (review round 2, 2026-12-12; line 9 OPEN) | round 1 fixes 1-4 hold (every gear fit has a rated volume; «până la maximum 250 L» read; pet, dishwasher and terrarium roles gone; rated_volume_upto 2 domains; «seen in» filled). Line 8: 0 uncovered questions. 6 false fits in 1,066 (all read, 3 products): a filter page gives a sibling model's «până la 120 l» (its own spec «până la 80 l» not read); a lamp typo «35-450cm» fits 4 buyers; a cascade filter with title «80 - 140l» and page «max 45L» (conflict not seen). Pond pumps and pond filters (178) still count in scope; a few garden items (drill, irrigation timer, hose reel) in aquarium roles (0 fits). No held-out set |
 | irrigation | 12 shops built (5,457 products), round 3 and review round 1 fixes in (31b9815), published: 7 ports, 76.3% of 4,052 pairs missing | PASS with line 9 OPEN (review round 2, 2026-12-11) | 0 false fits in 186; doubtful: pop-up rotors and a pressure regulator fit the drip and hose buyers through the tap thread (host meaning still open); garden_pump: 300 of 328 from one shop, with about 67 drainage/sewage, 12 pond and 32 normalised process pumps (real scope about 1,020 of 1,130); no held-out set |
 | powertools | 15 shops built (6,949 products), round 2 in (5282ebb), published: 6 ports, 68.0% of 1,654 pairs missing | PASS with line 9 OPEN (review round 1, 2026-12-11) | 0 false fits in 148; 1 false block (a flap disc page gives an «ideal» speed range 6.000-7.000 rpm, read as the maximum speed); disc and blade with no speed give warn, not unknown (lead decision open); battery_platform and shank_mm rows count corded tools and SDS bits as missing; about 15 wrong roles in tool_battery, oscillating_blade, multitool; t14 has about 35 rows with another product's title (0 fits); stale open_questions and decisions «Left out» (XGT, Einhell); no held-out set |
 | coffee | 23 shops built (10,910 products), round 4 in (ed9b8eb), published: 4 ports, 25.8% of 1,780 pairs missing (equal to a HEAD rebuild) | FAIL (review round 2, 2026-12-12; line 9 OPEN) | 0 false fits in 374 (all read); round 1 false fits gone. Line 8: a cold HEAD build asks 36 category and 3 spec-key questions that no stored answer covers (7 shops; most come from the round 4 role vetoes). A shop name in git HEAD: the house brand and domain stem of one coffee shop is in 2 test titles of test_coffee_pack.py (added in ed9b8eb). 1 false block: a «Sita 58mm ... E61» basket blocks the 58 mm buyer through an unlabelled spec row «58,4 sau 58,5 mm» read as the portafilter range. capsule_system counts about 100 pages that name a system the pack has no value for (iperEspresso, Bialetti, Senseo, Uno System, Firma) as missing. No held-out set |
@@ -1070,3 +1070,122 @@ Review agent, measured at HEAD 359839d (bike round 4 in b5a52ce; 359839d touches
 3. Messages: when a size-table or two-value veto drops a value, say «pagina scrie mai multe mărimi» (as the conflict text does), not «pagina nu scrie».
 4. bb_width alias: add a maker quote that one PF41 MTB bottom bracket fits 89,5 and 92 mm shells (Shimano or SRAM sheet), or make 89,5 vs 92 «nu știm» instead of a fit.
 5. Minor: single chainrings («Angrenaj ... 44T») out of bike_crankset; rounds.json and pair_slots.json have 0 rows.
+
+## Review aquarium (2026-12-12, round 2)
+Review agent, measured at HEAD a703f68 in a fresh `git archive` copy of HEAD with its own store, cache, build, rows and publish folders in scratch (other agents edit coffee, craft, network, uncommitted). The 13 shops were built cold at HEAD. Data folder: shops/q*, public/aquarium/. Tests and check with PORTMATCH2_BUILD in a temp folder. Verdict: **FAIL** (6 false fits on 3 products; line 9 OPEN).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 20 shop.json with pack `aquarium`; 13 with raw rows and a cold build at HEAD (q01-q05, q07, q09, q12, q14, q15, q17, q19, q20). |
+| 2 | PASS | 5,008 built from 6,270 raw rows (round 2 vetoes take the rest out); 9 shops with 200+ (q01 960, q07 687, q03 525, q09 490, q02 489, q20 466, q15 398, q14 311, q04 211). Top shop 19.2% of built. |
+| 3 | PASS | HEAD rebuild publishable; 5 ports (rated_tank_l 613, rated_tank_max_l 613, water_type 1,401, light_tank_cm 198, hose_mm 157 products_should_have), shops_counted 10-13; 5 non-null medians (94.5, 81.9, 71.5, 60.0, 74.5). Headline 70.0% of 2,982 pairs missing (round 1: 76.6% of 3,311). |
+| 4 | PASS | market_gap, fit_funnel, value_sources, index written and schema-checked by `market.publish`. public/aquarium (stamped a6849c9) equals the HEAD rebuild: all 4 files equal after `generated_at` and `build_commit` are left out. Funnel: 5 buyers, 1,066 fits, 711 warn, 669 block. |
+| 5 | PASS | 14 rules: standard 1, physical 1, list 7, practice 5. Practice rules only warn or give unknown; list rules block only with the page quote. New since round 1: rated_volume_missing, heater_volume_missing, water_type_missing, light_tank_missing (unknown twins), rated_volume_min. |
+| 6 | PASS | 14/14 rules have an evidence_id; every id in evidence_id and evidence_ids is in evidence/aquarium.json (16 quotes, 4-14 words, all fields set). |
+| 7 | PASS | `pytest -q tests` at HEAD: 1,438 passed, 1 skipped (155 s). test_aquarium_pack.py exists; test_no_shop_data and the generic-engine test pass. |
+| 8 | PASS | `ai.ai uncovered --market aquarium --fresh` on the cold HEAD builds: 0 questions no stored answer covers (13 built shops; 7 shops have no raw rows). All 13 shops have category_map, key_map, ai_reads in shops/<id>/ai/; every store ai_* folder has its answers file. |
+| 9 | OPEN | `measure.check q01 --no-save`: build hit, no held-out set, products 960, role known 65.7%, port fill 43.9%, «OPEN». No aquarium shop has a golden folder. |
+| 10 | PASS | Funnel scope 2,436 (681 no fit port + 1,755 checkable). Real scope about 2,250: pond_pump (106) and pond_filter (72) are pond gear, not aquarium gear (0 checks now), and a few garden items are in aquarium roles. Unknown-role share 51.4% (2,572 of 5,008). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 16 quotes with id, url, quote, rules, read; 4-14 words. |
+| URLs live + quote on page | PASS | Plain GET today of all 16 quotes (JBL 4 pages, EHEIM 2, AQUAEL 2, Seachem FAQ, de.wikipedia Gasflasche): 16 of 16 pages answer 200 and hold the quote (tags, case, diacritics and whitespace folded). |
+| block rule: 2 domains, 1 standard or maker | PASS | co2_thread (JBL + de.wikipedia DIN 477), hose_size (EHEIM + JBL), rated_volume_max (EHEIM + JBL), rated_volume_upto (EHEIM + JBL; round 1 fix 4 done), water_type (Seachem + EHEIM). The twins and filter_part_model give only unknown. |
+| decisions.md | PASS | Principles, v1 rules, round 2 table, «Review round 1 fixes» and «Twins round» sections with rule ids. |
+| terms.md | PASS | 55 rows with «seen in». Own count over the raw rows of the 13 shops (title, categories, spec, facts; diacritics folded): 52 rows in 2+ shops. Wrong counts: «M10x1,25» says 13 shops (own count 1), «adaptor CO2» says 0 (the bare word matches in all shops; the full adaptor form in none). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 5 buyers; known_gaps 11; open_questions 7; rounds.json has thresholds but no round; pair_slots 0 rows. |
+| tolerances | PASS | 1 tolerance (heater_power, practice, warn only, quote id). |
+
+### Risks
+- **False fits (most important): 6 verdicts on 3 products, in 1,066 (all read, grouped by product: 445 products).**
+  - A canister filter page (the smaller of two models) holds a sentence about the larger model: «Pentru acvarii mai mari, de până la 120 l, alege ...». The AI read takes 120 l as its rated_tank_max_l. Its own spec row «Volum acvariu recomandat: până la 80 l» and the text «până la cam 80 l» are not read. It fits the 112 l buyer. The same spec key is mapped, but in that shop its «până la N l» values do not parse (5 products have the spec row and no page value).
+  - An LED lamp page writes «pentru acvarii intre 35-450cm» (a typo: the lamp is 35 cm and extends to 45 cm, both on the page). light_tank_cm = 35-450 fits the 60, 80, 120 and 150 cm buyers (4).
+  - A cascade filter with «80 - 140l» in the title and «pentru acvariu max 45L» on the page: the range wins and the conflict is not seen. It fits the 112 l buyer.
+- Doubtful (not counted):
+  - An internal filter with the spec «60–120 l» gets only the max 120 (AI read), so the 25 l marine buyer gets «fits» where a below-min warn is due.
+  - Large gear fits small tanks on an «up to» value only: chillers and heater-chillers for 500-2,000 l and 1,000 l canister filters «fit» the 25 l marine tank. rated_volume_min is practice and needs a minimum on the page.
+  - A thermo filter «250» is read as 100 l (safe side).
+  - Wrong roles with harmless fits: a CO2 drop checker and a filter conditioner as plant_fertilizer; a precision scale as water_test.
+- Every other fit is right: water_type quotes, hose 12/16 mm, light lengths, CO2 threads, rated volumes. Every gear fit (468) has a rated volume; a gear product with no rated volume gives unknown (round 1 fix 1 holds).
+- Blocks: 669, all read by kind: 438 over the page maximum (quote shown), 189 water type (quote shown), 36 hose pair, 6 CO2 thread. Each names a product value or a page quote: 0 blocks from a missing value.
+- AI reads: 528 ai_read values; each carries a check mark (checked or quoted) and its quote is in the crawled row (81 differ only in the spec «key: value» and line joins; 2 checked by hand). 20 random reads checked against the row text: 20 right.
+- Roles: sample of 20 (seed 20261212): 19 right; 1 wrong (an agricultural foliar fertilizer as plant_fertilizer); 1 pond aerator as air_pump. Garden items in aquarium roles: a drill as aquarium_cleaning, an irrigation timer, a hose reel and a garden hose tee as aquarium_hose (0 fits). The round 1 role errors (pet food, cat litter, dishwasher, terrarium lamp, pet bowl) are gone.
+- Privacy: 5 rows, each from 10-13 shops; top shop 28.8-32.3% of products_should_have; every median from 5+ shops; no min or max key. No shop domain stem of q01-q20 in git HEAD or in public/aquarium (only a common Romanian word for an aquarium keeper, as in round 1). One shop over 50% of products: no (19.2%).
+- Data unchanged since round 1 (6,270 raw rows); robots recorded; no POST; no paid API call (AI reads `claude-desktop-agent`).
+
+### Round 1 fixes re-checked
+1. Gear with no rated volume gives unknown: done (0 of 468 gear fits lack a rated volume; «până la maximum 250 L» read, a 250 l filter blocks the 400 l buyer). Not done: a page with two different maxima (the cascade filter above).
+2. Role vetoes: done for pet, household and terrarium items; pond gear moved to pond roles (no checks), but still counted in scope.
+3. «seen in» in terms.md: done (2 rows with wrong counts).
+4. rated_volume_upto: done (EHEIM + JBL).
+5. Held-out set: not done.
+
+### Fixes needed (most important first)
+1. Value conflicts: when the title or spec and the page text give different rated volumes for the same product («80 - 140l» vs «max 45L»), give unknown. Do not take an «up to» value from a sentence that names another model («alege ...»). Read the spec row «Volum acvariu recomandat: până la 80 l» (and «60–120 l» as min and max). Tests first.
+2. light_tank_cm: a lamp range whose top is over about 3 times the lamp length or over 300 cm (a typo like «35-450cm») gives unknown; or prefer the lamp's own length and «extindere maxima» value.
+3. Scope: count pond_pump and pond_filter as outside the market (or say so in the method text), and keep garden tools, irrigation timers and garden hoses out of aquarium roles.
+4. terms.md: fix the «M10x1,25» and «adaptor CO2» counts.
+5. Make one aquarium held-out set so line 9 can pass.
+
+## Review 3dprint (2026-12-12, round 2)
+Review agent, measured at HEAD a703f68 (same HEAD copy, store and cache as the aquarium review). The 11 shops were built cold at HEAD. Data folder: shops/p*, public/3dprint/. Verdict: **FAIL** (49 false fits; line 9 OPEN).
+
+### Done for one market
+| # | result | measured (how) |
+|---|---|---|
+| 1 | PASS | 14 shop.json with pack `3dprint`; 11 with raw rows and a cold build at HEAD (p01-p03, p07-p14; p13 is new). p04-p06 have no raw rows. |
+| 2 | PASS | 6,623 built (6,642 raw rows); all 11 shops 200+ (lowest p02 401). Top shop p08: 18.8% of built. |
+| 3 | PASS | HEAD rebuild publishable; 6 ports (abrasive, bed_temp_c, print_temp_c, material 2,055 each, filament_dia_mm 2,295, resin_nm 129 products_should_have); 5 ports with shops_counted 8, resin_nm 4; 5 non-null medians (89.7, 87.3, 70.6, 13.9, 3.4; resin_nm null). Headline 50.5% of 10,644 pairs missing (round 1: 47.5% of 9,909). |
+| 4 | PASS | All 4 files written and schema-checked. public/3dprint equals the HEAD rebuild after `generated_at` and `build_commit` are left out. Its stamps are older than b965834: market_gap and value_sources 023b681 (2026-12-11 13:13Z), fit_funnel 3ede8ce (18:18Z). So public/3dprint was not republished after b965834 (or the stable write kept the stamps); its content is still the HEAD content. Funnel: 6 buyers, 2,327 fits, 453 warn, 4,570 block. |
+| 5 | PASS | 12 rules: standard 1, physical 1, list 4, practice 6. bed_temperature and min_nozzle_diameter are now practice (warn); round 1 fix 4 done. |
+| 6 | PASS | 12/12 rules have an evidence_id; every id is in evidence/3dprint.json (19 quotes, 3-13 words, all fields set). |
+| 7 | PASS | Same run: 1,438 passed, 1 skipped. test_3dprint_pack.py exists; generic-engine and no-shop-data tests pass. |
+| 8 | PASS | `ai.ai uncovered --market 3dprint --fresh`: 0 uncovered questions (11 built shops). All 11 shops have the 3 AI files; every store ai_* folder has its answers file. |
+| 9 | OPEN | `measure.check p08 --no-save`: build hit, no held-out set, products 1,244, role known 86.3%, port fill 40.8%, «OPEN». No 3dprint shop has a golden folder. |
+| 10 | PASS | Funnel scope 3,874 (1,450 no fit port + 2,424 checkable). Real scope about 3,300: scanner_3d (100) and pen_3d (7) are out of the market by decision, and about 470 printer_part titles are general electronics (sensors, buttons, DC jacks, Dupont wires, potentiometers) from 3 electronics shops. Unknown-role share 41.5% (2,749 of 6,623). |
+
+### Deep research
+| item | result | measured |
+|---|---|---|
+| evidence fields | PASS | 19 quotes with id, url, quote, rules, read; 3-13 words. |
+| URLs live + quote on page | PASS | Plain GET today of all 19 quotes (Prusa help 7 pages, UltiMaker S5, Wikipedia FFF and stereolithography, Creality K2 nozzle kit): 19 of 19 pages answer 200 and hold the quote (folded). |
+| block rule: 2 domains, 1 standard or maker | PASS | filament_diameter (Prusa + UltiMaker), print_technology (Wikipedia + Prusa), nozzle_temperature (Prusa + UltiMaker), hardened_required (Prusa + Wikipedia). bed_temperature and min_nozzle_diameter now warn only. |
+| decisions.md | PASS | Principles, v1 rules, round 2 table, «Review round 1 fixes» and «Twins round» sections. |
+| terms.md | PASS | 61 rows with «seen in». Own count (same method): 61 of 61 in 2+ shops («MK10, MK7» 5 shops, «print core» 2). |
+| rounds, hosts, pair_slots, known_gaps, open_questions | PASS (weak) | hosts 6 buyers; known_gaps 13; open_questions 9 (one asks which round 2 materials need an enclosure: PEI, PPSU, PPS, PPA); rounds.json has thresholds but no round; pair_slots 0 rows. |
+| tolerances | PASS | No tolerance field. |
+
+### Risks
+- **False fits (most important): 49 verdicts.** I read all 20 nozzle fits, all 105 resin fits, a sample of 301 fit verdicts stratified by buyer and role (seed 20261212), and all 203 fit lines whose value comes from an AI read.
+  - 43 verdicts on 29 products: high-temperature filaments (PEI 22, PEEK/PEKK 8, PPSU 6, PPA 4, PPS 3) fit the V6 brass buyer and the Nextruder buyer. Neither buyer gives a hotend maximum, and these pages give no print temperature, so only diameter and technology are checked. A V6 brass hotend or a stock Nextruder cannot print PEEK or PEI (350-450 °C on the pages that write it). The enclosure set also leaves out PEI and PPSU (open question).
+  - 2 verdicts: one shop's pages drop the spec labels; a bare «210–230 °C» line on a PPSU page is read as the print temperature, so it fits the 240 °C and 300 °C buyers.
+  - 2 verdicts: two wood filaments with «Recomandam folosirea unei duze de 0.5 mm minim» on the page have no min_nozzle_mm and fit the 0,25 mm buyer.
+  - 2 verdicts: two carbon-fibre PLA pages («armat cu fibră de carbon», «insertie de fibra de carbon») have no abrasive value and fit the 0,25 mm buyer. The same 2 products fit the 300 °C buyer (doubtful: the abrasive twin should give unknown).
+- Doubtful (lost reads on warn rules): ABS, ASA and PETG pages with «Temperatura suportului: 70 – 90 ° C» not read fit the 60 °C bed buyer; wood filaments with no minimum nozzle fit the 0,25 mm buyer.
+- Right: no 2,85 mm filament sold as 1,75 mm (one «3,0 mm» noise line only); every CF and GF filament with abrasive = yes fits only the hardened buyer; a sparkle PLA gets warn on 0,25 mm; every nozzle fit has a family that matches; every print_resin fit is a 405 nm or «both» resin.
+- Blocks: 4,570 (4,815 block reasons), all read by kind: technology 2,940, diameter 1,800, nozzle temperature 59 (quote shown, for example ABS «250 – 265°C» on the 240 °C buyer), brass nozzle 15 (quote shown). Each names a product value or a quote: 0 blocks from a missing value. 25 blocks on products with an inferred value come from the role or the diameter, not from the inferred value.
+- AI reads: 452 ai_read values; each quote is in the crawled row (3 differ only in line joins). 20 random reads checked: 20 right (one quote has a broken character «190a??210», value 190-210 right).
+- Roles: sample of 20 (seed 20261212): 17 right; 3 wrong (a DC jack module and a touch sensor as printer_part; an MK8 0,5 mm nozzle as printer_3d). About 20 printer_3d titles are filaments, nozzles or parts (lost checks, safe). 129 of 129 print_resin titles are resins (round 1 fix 2 holds).
+- Inferred values (rule `family`, 51): the «Nu știm» text still says «pagina scrie temperatura de printare («...»)» with a quote from a sibling product page (round 1 fix 6 not done; 0 blocks from it).
+- Privacy: 6 rows, 4-8 shops each (resin_nm 4 shops, median null); top shop 31.5% (resin_nm 47.3%) of products_should_have; medians from 5+ shops; no min or max key. No shop domain stem of p01-p14 in git HEAD or in public/3dprint; no house brand in git HEAD. One shop over 50%: no (18.8%).
+- Robots recorded (p13 crawl.json too); no POST; no paid API call.
+
+### Round 1 fixes re-checked
+1. Nozzle family and diameter: done. 0 nozzle fits without a family; the 2,85 mm buyer gets 60 block and 34 unknown on 94 nozzles, 0 fits.
+2. print_resin roles: done (129 of 129 are resins; rosin, silicone, cleaners, filters and category pages gone).
+3. min_nozzle_mm and bed_temp_c patterns: done (0 values of 1,75 or 2,85; min_nozzle values 0.1-0.8; 0 bed_temp_c over 130 °C).
+4. bed_temperature and min_nozzle_diameter: done (practice, warn).
+5. «seen in» in terms.md: done.
+6. Inferred quote text and held-out set: not done.
+
+### Fixes needed (most important first)
+1. High-temperature filaments: when the buyer gives no hotend maximum and the filament is PEI, PEEK, PEKK, PPSU, PPS or PPA (or its page gives a print temperature over about 300 °C), give unknown, not fit. Or give the V6 brass and Nextruder buyers their hotend maximum from a maker page. Test first.
+2. Do not read a bare, label-less «NNN–NNN °C» line as the print temperature in the shop whose pages drop the spec labels.
+3. Read «duze de 0.5 mm minim» (and «duză de minim 0,5 mm») as min_nozzle_mm.
+4. Read «armat cu fibră de carbon», «insertie de fibra de carbon» (and the glass-fibre forms) as abrasive = yes.
+5. Read «Temperatura suportului: 70 – 90 ° C» as bed_temp_c.
+6. Keep general electronics (sensors, buttons, jacks, wires, potentiometers) out of printer_part; filaments and nozzles out of printer_3d.
+7. Show an inferred value's quote as from a sibling product; republish public/3dprint so its stamps match HEAD; make one 3dprint held-out set so line 9 can pass.
