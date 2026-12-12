@@ -241,6 +241,11 @@
    "family": "craft_material"
   },
   {
+   "id": "loom_band",
+   "label_ro": "Benzi elastice pentru brățări (loom bands)",
+   "family": "craft_material"
+  },
+  {
    "id": "artificial_flower",
    "label_ro": "Flori artificiale și buchete",
    "family": "decor"
@@ -298,6 +303,11 @@
   {
    "id": "smart_home_device",
    "label_ro": "Casă inteligentă: prize, termostate, roboți",
+   "family": "home"
+  },
+  {
+   "id": "furniture",
+   "label_ro": "Mobilier pentru casă (rafturi, etajere, comode)",
    "family": "home"
   },
   {
@@ -551,8 +561,18 @@
    "family": "power"
   },
   {
+   "id": "extension_lead",
+   "label_ro": "Prelungitoare și prize multiple de uz casnic",
+   "family": "power"
+  },
+  {
    "id": "ground_cable",
    "label_ro": "Cabluri de împământare",
+   "family": "power"
+  },
+  {
+   "id": "electric_wire",
+   "label_ro": "Conductoare și cabluri electrice de instalații (MYF, FY, MYYUP)",
    "family": "power"
   },
   {
@@ -753,6 +773,11 @@
   {
    "id": "sewing_needle",
    "label_ro": "Ace de cusut de mână",
+   "family": "sewing"
+  },
+  {
+   "id": "sewing_pin",
+   "label_ro": "Ace cu gămălie și bolduri de croitorie",
    "family": "sewing"
   },
   {

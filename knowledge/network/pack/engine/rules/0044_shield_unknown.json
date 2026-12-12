@@ -1,0 +1,50 @@
+{
+ "id": "shield_unknown",
+ "slot": "shield",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord",
+  "rj45_plug",
+  "keystone",
+  "coupler",
+  "patch_panel",
+  "faceplate"
+ ],
+ "basis": "standard",
+ "applies": {
+  "all": [
+   {
+    "p": "h.system_shield",
+    "eq": "ecranat"
+   },
+   {
+    "p": "sp.shield.k",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of shield (review network round 3, 2026-12-12): the buyer's system is shielded and the page names no shield: unknown, never «se potrivește». A UTP buyer gets no part: every shield fits a UTP system (the shield table), so a missing shield changes nothing for him",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie dacă produsul este ecranat; instalația ta e ecranată, verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "belden_shield",
+ "evidence_url": "https://www.belden.com/blog/effective-shielding-cabling-system",
+ "evidence_quote": "Removing the shield at one end simply leaves it exposed",
+ "evidence_ids": [
+  "belden_shield"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.belden.com/blog/effective-shielding-cabling-system",
+  "quote": "Removing the shield at one end simply leaves it exposed",
+  "text": "see the parent rule; this rule gives only «Nu știm»"
+ }
+}

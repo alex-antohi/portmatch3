@@ -437,10 +437,11 @@
   "re": [
    "(?<![\\d.,])(\\d{2})\\s*(?:awg)?\\s*(?:-|–|~|sau|ori|p[aâ]n[aă]\\s+la|/)\\s*(\\d{2})\\s*awg(?!\\d)",
    "\\bawg\\s*(?=(?:22\\s*(?:-|–|~|/)\\s*2[3-6]|23\\s*(?:-|–|~|/)\\s*2[4-6]|24\\s*(?:-|–|~|/)\\s*2[56]|25\\s*(?:-|–|~|/)\\s*26)(?!\\d))(\\d{2})\\s*(?:-|–|~|/)\\s*(\\d{2})",
-   "\\bawg\\s*(?=(?:2[3-6]\\s*(?:-|–|~|/)\\s*22|2[4-6]\\s*(?:-|–|~|/)\\s*23|2[56]\\s*(?:-|–|~|/)\\s*24|26\\s*(?:-|–|~|/)\\s*25)(?!\\d))(?=\\d{2}\\s*(?:-|–|~|/)\\s*(\\d{2}))(\\d{2})"
+   "\\bawg\\s*(?=(?:2[3-6]\\s*(?:-|–|~|/)\\s*22|2[4-6]\\s*(?:-|–|~|/)\\s*23|2[56]\\s*(?:-|–|~|/)\\s*24|26\\s*(?:-|–|~|/)\\s*25)(?!\\d))(?=\\d{2}\\s*(?:-|–|~|/)\\s*(\\d{2}))(\\d{2})",
+   "^(?=.*?\\bcompatibil\\w*\\s+cu\\s+fire\\s+(?:de\\s+)?(\\d{2})\\s*(?:awg\\s*)?(?:-|–|~|p[aâ]n[aă]\\s+la)\\s*(\\d{2})\\s*awg)"
   ],
   "port": "awg",
-  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3.",
+  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3. Review round 3 (2026-12-12): «compatibil cu fire de 23 până la 26 AWG» names the wires the part itself takes; the use-sentence scope gives a clause after «compatibil cu» to another product, so the last regex matches from the sentence start (a zero-width look-ahead) and the first regex then reads the range and its quote in that sentence.",
   "ai_single": "none"
  },
  "conductor_mm": {

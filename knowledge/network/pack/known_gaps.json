@@ -42,6 +42,11 @@
  {
   "kind": "missing_value",
   "intent": "network.rack_setup",
-  "detail": "AWG range in a usage sentence («compatibil cu fire de 23 până la 26 AWG»): the description scope gives the clause to another product (portmatch/text/mention_scope.py, generic), and the page-read AI job asks the port awg as one number, not the range; such a plug or keystone gives «Nu știm» for a buyer who gave his AWG (awg_unknown). Needs a generic change (lead)"
+  "detail": "AWG range in a usage sentence: «compatibil cu fire de 23 până la 26 AWG» is read since review round 3 (a pack regex from the sentence start, attr_synonyms awg_range). Other wordings of a range after a use cue («se folosește cu cablu de 22-24 AWG») stay unread (generic description scope), and the page-read AI job asks the port awg as one number, not the range, when awg is missing: such a plug or keystone gives «Nu știm» for a buyer who gave his AWG (awg_unknown)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "network.structured_cabling",
+  "detail": "a missing shield for a UTP buyer gives no part (every shield fits a UTP system); a missing category or a missing shield for a shielded buyer gives «Nu știm» since review round 3 (cat_sys_unknown, shield_unknown)"
  }
 ]

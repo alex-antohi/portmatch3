@@ -56,9 +56,10 @@ No rule was refuted or dropped: every block rule found a standard body or a make
 | N3 | A cable conductor given only in mm: read as AWG only at the nominal table values (0,644 / 0,573 / 0,511 / 0,405 mm and their 2-decimal forms); «0,50 mm», «0,52 mm» stay unknown | unknown | (a) keep, (b) nearest AWG within ±0,01 mm |
 | N4 | A «Schuko» plug written with no CEE number (most Romanian pages): the buyer slot `cord_plug` needs CEE 7/4 or CEE 7/7; a French-socket PDU is out of the enum, so it is **Nu știm**, never a block | unknown on French outlets | (a) keep, (b) treat «Schuko» as CEE 7/7 (most plugs sold today are hybrid) |
 | N5 | A plug with no conductor kind on the page is **Nu știm** for a buyer who gave his conductor (a main slot), even when the category and the shield fit | unknown | (a) keep, (b) make `conductor` optional (a fitting category lifts it) |
+| N6 | Which products a buyer of one kind sees. A PDU buyer (he gives the number of devices to power, `devices_count`) looks for a PDU. A device buyer «(caut un rack)» looks for a rack, but a shelf carries his device too | PDU buyer: every rack part that is no PDU is **Nu se potrivește** (rule `pdu_wanted`: it has no outlets, so it powers no device; basis physical, the sources of `pdu_count`); device buyer: shelves stay, judged by load (`rack_load`, safety); a shelf's list of rack depths is about the rack, not the device | (a) keep, (b) PDU buyer: non-PDU parts get no verdict («Nu știm: nimic ... nu se leagă»), (c) device buyer: racks only |
 
 ## Open principles (Alex decides)
-N1-N5 above.
+N1-N6 above.
 
 ## Pack reading choices (2026-12-02, market-neutral fixes of the shared build)
 - `other_nouns` (pack key; `portmatch/text/mention_scope.py`): a value in a description that sits next to one of these nouns belongs to ANOTHER
@@ -102,3 +103,15 @@ A rule that can block and acts only when the product has the value gives «Se po
 - conductor: «cupru masiv» is solid; a conductor word followed by a pair count («LITAT 2 X 0.75», the power pair of a combined cable) is never the data conductor.
 - roles: furniture, garden and pet items (feet, wheels, chairs, tables) are no rack accessories (uncertain); hubcaps go to `wheel_cover`, smart thermostats and locks to `smart_home_device`, gate rack-and-pinion parts to `gate_automation`; an alarm-panel cabinet (DSC, PowerSeries, EN 50131) goes to `alarm_device`; a bathroom, kitchen or wooden cabinet is no rack.
 - Open (generic code, not a pack change): «compatibil cu fire de 23 până la 26 AWG» in a description is not read, because the usage-sentence scope (`portmatch/text/mention_scope.py`, «compatibil cu») gives the clause to another product. For an accepted-range port the clause is the product's own value. The page-read AI job asks only the port `awg` (a number), never the range entry. Such a keystone now gives «Nu știm» (`awg_unknown`).
+
+## Review round 3 fixes (2026-12-12)
+- `cat_sys_unknown` (companion of `cat_system`): the buyer gave the category of his system (no demanded category) and the page gives none, or two different ones: **Nu știm**, never «Se potrivește» («Patchcord UTP, material CCA» against a Cat6 UTP buyer). `cat_system` only warns, so before this the missing category was silent.
+- `shield_unknown` (companion of `shield`): the buyer's system is shielded and the page names no shield: **Nu știm**. For a UTP buyer a missing shield gives no part on purpose: every shield value fits a UTP system (the shield table), so «Nu știm» would hide a true fit.
+- `pdu_wanted` (decision N6): see the table above.
+- AWG range: «compatibil cu fire de 23 până la 26 AWG» is read as the part's own accepted range (attr_synonyms `awg_range`, last regex). The generic description scope gives a clause after «compatibil cu» to another product; here the wires are what the keystone takes, so a zero-width regex from the sentence start makes the sentence the product's own, and the first range regex reads the value and its quote. No engine or extract code changed. The keystone no longer gets the wrong «pagina nu scrie» message.
+- Roles (vetoes, first match per role; catalogue roles `furniture`, `electric_wire`, `extension_lead` added to knowledge/roles.json):
+  home shelves with no rack, 19″, U or tray word -> `furniture`; trailer socket -> `car_part`; car navigation frame -> `car_part`; milking-machine sleeve -> uncertain;
+  building wire (MYF, FY, MYYUP, NYM, CYY) -> `electric_wire` (from network_cable and power_cord); household extension leads (no rack, PDU, UPS, IEC or C13/C14 word) -> `extension_lead`;
+  Wi-Fi smart power strips -> `smart_home_device`; light-switch frames -> `smart_home_device`; intercom mounting frames -> `intercom`;
+  a cabinet with three dimensions, the last under 100 mm, and no rack word («Cabinet metalic 288 x 298 x 78 mm») -> `enclosure` (no 19″ device fits under 100 mm);
+  a network cable with a short length in the title (0,3-19 m, not a roll) -> `patch_cord`; a combined data + power cable («Cat5e+2×0.75») stays `network_cable` (it has a category, a shield and a conductor; the power pair is no IEC cord); a twin coax + power cable -> `coax_cable`.

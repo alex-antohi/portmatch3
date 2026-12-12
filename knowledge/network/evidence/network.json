@@ -256,7 +256,8 @@
    "url": "https://www.belden.com/blog/why-hasnt-category-7-and-category-8-cable-taken-off",
    "quote": "the system drops to the performance level of the lowest Category",
    "rules": [
-    "cat_system"
+    "cat_system",
+    "cat_sys_unknown"
    ],
    "read": "2026-12-11",
    "note": "Belden (cable maker): mixing categories works, the channel drops to the lowest part (cat_system: warning, never a block)."
@@ -267,7 +268,8 @@
    "url": "https://www.belden.com/blog/effective-shielding-cabling-system",
    "quote": "Removing the shield at one end simply leaves it exposed",
    "rules": [
-    "shield"
+    "shield",
+    "shield_unknown"
    ],
    "read": "2026-12-11",
    "note": "Belden: an unshielded part in a shielded channel does not keep the shield (warning; the link still works)."
@@ -437,7 +439,8 @@
    "quote": "features 10 C13 outlets",
    "rules": [
     "pdu_count",
-    "pdu_count_unknown"
+    "pdu_count_unknown",
+    "pdu_wanted"
    ],
    "read": "2026-12-11",
    "note": "Tripp Lite PDUMH15HVAT: the maker gives the number of outlets; one plug per outlet (physical)."
@@ -451,7 +454,8 @@
     "cord_supply_end",
     "pdu_count",
     "pdu_outlet",
-    "pdu_count_unknown"
+    "pdu_count_unknown",
+    "pdu_wanted"
    ],
    "read": "2026-12-11",
    "note": "Rittal socket strip 7604000: the number and the type of the outlets are maker values."

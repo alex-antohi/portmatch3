@@ -571,3 +571,118 @@ def test_review2_conductor_not_from_the_power_pair(pack):
 def test_review2_roles_outside_the_rack(pack, title, cats, want):
     roles, _, _, _ = classify_role.classify_all([R(50, title, cats, {})], pack)
     assert roles['50'] == want
+
+
+# ---------------------------------------------------------------- review network round 3 (2026-12-12): roles outside the network roles
+@pytest.mark.parametrize('title,cats,want', [   # invented titles written from the review cases (no shop or house brand)
+    ('Comodă discuri, alb, 100x38x48 cm, lemn prelucrat', ['Mobila si Saltele', 'Rafturi si Etajere'], 'furniture'),
+    ('Rafturi de perete 2 buc., 100x23,5 cm, negru oțel inoxidabil', ['Rafturi si Etajere'], 'furniture'),
+    ('Raft cu 3 niveluri, gri sonoma, 60x21x78,5 cm, lemn prelucrat', ['Rafturi si Etajere'], 'furniture'),
+    ('Raft pentru lavoar montat pe perete, oțel și lemn masiv fag', ['Masa Toaleta Machiaj'], 'furniture'),
+    ('Mufă mamă pentru remorcă din plastic, rezistentă la uzură', ['Mufe si Conectori Diverse'], 'car_part'),
+    ('Ramă navigație 9" cu cablaj și modul CANBUS pentru VW Touareg 7L', ['Rame Adaptoare Player Auto'], 'car_part'),
+    ('Manson scurt din cauciuc pentru aparat de muls vaci', ['Articole Zootehnie'], 'uncertain'),
+    ('Cablu conductor flexibil MYF 1,5mm, rola 100 metri, albastru', ['Cabluri', 'Cabluri electrice'], 'electric_wire'),
+    ('Conductor FY 4 mm, solid, 100 m', ['Cabluri', 'Cabluri electrice'], 'electric_wire'),
+    ('Cablu alimentare 2X1 MYYUP, 100m', [], 'electric_wire'),
+    ('Prelungitor cu 3 prize, cablu 10m, 3x1.5mm, alb', ['Alimentatori si surse', 'Prelungitoare'], 'extension_lead'),
+    ('Prelungitor cu 6 prize, 16A, 3500W, lungime 1.5m, protectie la supratensiune', ['Prelungitoare'], 'extension_lead'),
+    ('Prelungitor Wi-Fi Smart, 3 prize, 1 x USB-C, 2 x USB-A', ['Prize smart'], 'smart_home_device'),
+    ('Prelungitor Wi-Fi Smart, 3 prize, 1 x USB-C, 2 x USB-A', [], 'smart_home_device'),
+    ('Ramă pentru 3 întrerupătoare, 3 locuri', ['Accesorii sisteme de alarmă'], 'smart_home_device'),
+    ('Rama montaj ingropat din otel inoxidabil, 3 module, pentru Interfon modular', [], 'intercom'),
+    ('Cabinet metalic 288 x 298 x 78 mm', ['Diverse accesorii efracție'], 'enclosure'),
+    ('Cablu LAN Cat.6A S/FTP 0,3m negru', [], 'patch_cord'),
+    ('Cablu 3m Cat.6A S/FTP LSZH Network', [], 'patch_cord'),
+    ('Cablu LAN Cat.6 U/UTP 1m alb', [], 'patch_cord'),
+    ('Cablu UTP cu alimentare Cat5e+2×0.75 exterior, 0.51mm Cupru, rola 305m', ['Cabluri', 'Cabluri de retea'], 'network_cable'),
+    ('Cablu twin coaxial + alimentare 2x0.5mm', ['Cabluri'], 'coax_cable'),
+    # kept
+    ('Raft fix rack 19 inch, Tava Rack 1U 350 mm, cu prindere reglabila', ['Accesorii rack-uri'], 'rack_shelf'),
+    ('Raft cu montare fixă între stâlpi, pentru rack 19” cu adâncime de gabarit de 800 mm', ['Polițe rack 19”'], 'rack_shelf'),
+    ('Prelungitor Rackabil cu 9 Prize Schuko', ['Accesorii Cablare Structurata'], 'pdu'),
+    ('Prelungitor UPS/IEC/C14 cu 3 Prize Schuko', ['Accesorii Cablare Structurata'], 'pdu'),
+    ('Priză de rack 19 inch, PDU Smart Management 1U, 8 posturi C13', ['Prize pentru rack (PDU)'], 'pdu'),
+    ('Priza dubla UTP Cat5e 2 port', ['Prize de retea'], 'faceplate'),
+    ('Cabinet metalic rack 19″ 12U 600x450, montare pe perete', ['Cabinete rack 19″'], 'rack'),
+    ('Cablu FTP Cat6, 23 AWG cupru 100%, 100m', ['Cabluri', 'Cabluri de retea'], 'network_cable'),
+    ('Cablu UTP Cat6, 0.57mm CCA, rola 305m', ['Cabluri', 'Cabluri de retea'], 'network_cable'),
+    ('Cablu Alimentare C13 la C14 3 m', ['Mufe si Adaptoare pentru Cabluri de Date'], 'power_cord'),
+    ('Cablu C14 to C13 0.5m portocaliu', [], 'power_cord'),
+])
+def test_review3_roles_outside_the_network(pack, title, cats, want):
+    roles, _, _, _ = classify_role.classify_all([R(60, title, cats, {})], pack)
+    assert roles['60'] == want
+
+
+# ---------------------------------------------------------------- review network round 3: no category or shield on the page = «nu știm»
+R3_ROWS = [
+    R(71, 'Patchcord UTP, material CCA', ['Patch cord'], {'Material': 'CCA'}),            # no category on the page
+    R(72, 'Patch cord Cat6 litat 2m', ['Patch cord'], {'Categorie': 'Cat6'}),              # no shield on the page
+]
+R3_EXPECT = [   # (row id, host name start, slot, part level, part message start)
+    ('71', 'Instalare Cat6 UTP', 'cat_sys', 'unknown', 'Nu știm'),       # the buyer's system is Cat6: never «se potrivește» with no category
+    ('71', 'Patch cord făcut din cablu Cat5e UTP litat', 'cat_sys', 'unknown', 'Nu știm'),
+    ('72', 'Cablu FTP Cat5e', 'shield', 'unknown', 'Nu știm'),           # the buyer's system is shielded, the page names no shield
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review3_missing_category_or_shield_is_unknown(pack):
+    from portmatch.engine import bundle, run
+    rows = R3_ROWS
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    assert [roles[r['id']] for r in rows] == ['patch_cord', 'patch_cord']
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    assert 'category' not in mapped['71']['sp'] and 'shield' not in mapped['72']['sp']
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in rows}
+    cases = [(rid, HOSTS[next(h for h in HOSTS if h.startswith(hs))], slot, lvl, msg) for rid, hs, slot, lvl, msg in R3_EXPECT]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': h} for rid, h, _, _, _ in cases])
+    for (rid, h, slot, lvl, msg), r in zip(cases, res):
+        assert r['lvl'] != 'fits', (rid, h, r)
+        assert any(p['slot'] == slot and p['lvl'] == lvl for p in r['parts']), (rid, h, r['parts'])
+        assert msg in r['msg'], (rid, h, r['msg'])
+
+
+@pytest.mark.parametrize('desc,want', [
+    ('Keystone Jack Cat6A este optimizat pentru canale 10GBASE-T, suportând conexiuni Ethernet de 10 Gigabiți și fiind compatibil cu fire '
+     'de 23 până la 26 AWG, fie solide, fie multifir.', (23, 26)),   # the accepted wire range of the keystone itself (review round 3)
+    ('Modulul este compatibil cu fire de 22-24 AWG.', (22, 24)),
+    ('Se folosește cu cablul de rețea de 23 AWG.', None),             # one figure in a use sentence: no range
+])
+def test_review3_awg_range_compatible_with_wires(pack, desc, want):
+    row = R(80, 'Conector modul Keystone Jack Cat6A FTP ecranat', ['Keystone'], {'Categorie': 'Cat6A'}, desc)
+    sp = map_attrs.map_all([row], pack, {'80': 'keystone'})[0]['80']['sp']
+    assert (_val(sp['awg_range']) if 'awg_range' in sp else None) == want, sp
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review3_pdu_buyer_sees_only_pdus(pack):
+    """decision N6 (review round 3): a buyer who gave the number of devices to power looks for a PDU; a rack part with no outlets
+    (shelf, blank panel, switch) is «Nu se potrivește» for him, never «Se potrivește» by width and units; a PDU is judged as before"""
+    from portmatch.engine import bundle, run
+    rows = [R(91, 'Raft fix rack 19 inch, Tava Rack 1U 350 mm', ['Accesorii rack-uri'], {'Număr unități': '1U', 'Flanșe de montaj': '19″'}),
+            R(92, 'Panou blank 1U pentru rack 19″', ['Accesorii rack'], {'Număr unități': '1U', 'Flanșe de montaj': '19″'}),
+            ROWS[2]]
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    assert [roles[r['id']] for r in rows] == ['rack_shelf', 'rack_accessory', 'pdu']
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    pdu6 = HOSTS[next(h for h in HOSTS if h.startswith('PDU pentru 6 aparate'))]
+    rack = HOSTS[next(h for h in HOSTS if h.startswith('Rack 19″ 42U'))]
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in rows}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[i], 'host': h} for i, h in (('91', pdu6), ('92', pdu6), ('3', pdu6), ('91', rack))])
+    assert [r['lvl'] for r in res[:3]] == ['block', 'block', 'fits'], res
+    assert all(any(x['slot'] == 'outlet_count' and x['lvl'] == 'block' for x in r['parts']) for r in res[:2]), res
+    assert res[3]['lvl'] != 'block', res[3]   # a rack buyer (no devices to power) still gets the shelf judged by width and units

@@ -1,0 +1,54 @@
+{
+ "id": "cat_sys_unknown",
+ "slot": "cat_sys",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord",
+  "rj45_plug",
+  "keystone",
+  "coupler",
+  "patch_panel",
+  "faceplate"
+ ],
+ "basis": "standard",
+ "applies": {
+  "all": [
+   {
+    "p": "h.system_cat",
+    "truthy": true
+   },
+   {
+    "p": "h.required_cat",
+    "empty": true
+   },
+   {
+    "p": "sp.category.k",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "companion of cat_system (review network round 3, 2026-12-12): the buyer gave the category of his system and the page gives none (or two different ones): unknown, never «se potrivește» (cat_system only warns, so the worst true verdict is a warning; the buyer must see that the category is not known)",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie clar categoria (sau scrie două diferite); restul instalației tale este {h.system_cat|lab:cat}, verifică pe pagina produsului."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "belden_lowest",
+ "evidence_url": "https://www.belden.com/blog/why-hasnt-category-7-and-category-8-cable-taken-off",
+ "evidence_quote": "the system drops to the performance level of the lowest Category",
+ "evidence_ids": [
+  "belden_lowest"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.belden.com/blog/why-hasnt-category-7-and-category-8-cable-taken-off",
+  "quote": "the system drops to the performance level of the lowest Category",
+  "text": "see the parent rule; this rule gives only «Nu știm»"
+ }
+}

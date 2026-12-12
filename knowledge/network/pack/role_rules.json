@@ -226,6 +226,102 @@
  "veto": [
   {
    "role": "uncertain",
+   "re": "^prelungitor\\w*\\b.*\\b(?:wi-?fi|smart)\\b",
+   "to": "smart_home_device",
+   "note": "review network round 3 (2026-12-12): a Wi-Fi smart power strip is no PDU"
+  },
+  {
+   "role": "uncertain",
+   "re": "^prelungitor\\w*\\b(?!.*(?:rack|\\b19|\\bpdu\\b|\\bups\\b|\\biec\\b|\\bc1[349]\\b|\\bc20\\b))",
+   "to": "extension_lead",
+   "note": "review network round 3 (2026-12-12): a household extension lead (no rack, PDU, UPS or IEC word) is no PDU"
+  },
+  {
+   "role": "uncertain",
+   "re": "^(?:cabinet|dulap)\\b(?!.*(?:rack|\\b19|\\b\\d{1,2}\\s*u\\b|retea|server)).*\\b\\d{2,4}\\s*x\\s*\\d{2,4}\\s*x\\s*\\d{2}\\s*mm\\b",
+   "to": "enclosure",
+   "note": "review network round 3 (2026-12-12): a metal box under 100 mm deep with no rack word («Cabinet metalic 288 x 298 x 78 mm», an alarm-panel box) holds no 19″ equipment: no rack"
+  },
+  {
+   "role": "pdu",
+   "re": "^prelungitor\\w*\\b.*\\b(?:wi-?fi|smart)\\b",
+   "to": "smart_home_device",
+   "note": "review network round 3 (2026-12-12): a Wi-Fi smart power strip is no PDU"
+  },
+  {
+   "role": "pdu",
+   "re": "^prelungitor\\w*\\b(?!.*(?:rack|\\b19|\\bpdu\\b|\\bups\\b|\\biec\\b|\\bc1[349]\\b|\\bc20\\b))",
+   "to": "extension_lead",
+   "note": "review network round 3 (2026-12-12): a household extension lead is no PDU"
+  },
+  {
+   "role": "rack",
+   "re": "^(?:cabinet|dulap)\\b(?!.*(?:rack|\\b19|\\b\\d{1,2}\\s*u\\b|retea|server)).*\\b\\d{2,4}\\s*x\\s*\\d{2,4}\\s*x\\s*\\d{2}\\s*mm\\b",
+   "to": "enclosure",
+   "note": "review network round 3 (2026-12-12): a box under 100 mm deep with no rack word is no rack"
+  },
+  {
+   "role": "rack_shelf",
+   "re": "^(?!.*(?:rack|\\b19|\\b10\\s*(?:\"|inch|″|”)|\\b\\d{1,2}\\s*u\\b|\\btava\\b|server))",
+   "to": "furniture",
+   "note": "review network round 3 (2026-12-12): a home shelf (no rack, 19″, U or tray word) is no rack shelf"
+  },
+  {
+   "role": "faceplate",
+   "re": "intrerupat",
+   "to": "smart_home_device",
+   "note": "review network round 3 (2026-12-12): a light-switch frame is no network faceplate"
+  },
+  {
+   "role": "faceplate",
+   "re": "interfon",
+   "to": "intercom",
+   "note": "review network round 3 (2026-12-12): an intercom mounting frame is no network faceplate"
+  },
+  {
+   "role": "faceplate",
+   "re": "navigat|canbus|\\bauto\\b|\\bvw\\b|volkswagen|\\bplayer\\b",
+   "to": "car_part",
+   "note": "review network round 3 (2026-12-12): a car navigation frame is no network faceplate"
+  },
+  {
+   "role": "rj45_plug",
+   "re": "remorc|carlig\\s+(?:de\\s+)?remorcare",
+   "to": "car_part",
+   "note": "review network round 3 (2026-12-12): a trailer socket is no RJ45 plug"
+  },
+  {
+   "role": "plug_boot",
+   "re": "\\bmuls\\b|\\bvac[ia]\\b|mulgat|zootehn",
+   "to": "uncertain",
+   "note": "review network round 3 (2026-12-12): a milking-machine rubber sleeve is no plug boot"
+  },
+  {
+   "role": "network_cable",
+   "re": "\\bmyf\\b|\\bfy\\b|\\bmyyup\\b|\\bcyy\\w*|\\bnym\\b|conductor\\s+flexibil",
+   "to": "electric_wire",
+   "note": "review network round 3 (2026-12-12): building wire (MYF, FY, MYYUP) is no network cable"
+  },
+  {
+   "role": "network_cable",
+   "re": "coaxial|\\brg[\\s-]?(?:6|11|58|59)\\b",
+   "to": "coax_cable",
+   "note": "review network round 3 (2026-12-12): a twin coax + power cable is no network or power cord (before the «alimentare» veto)"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?=.*\\balimentare\\b)(?=.*\\bcat\\.?\\s*[5-8])",
+   "to": "network_cable",
+   "note": "review network round 3 (2026-12-12): a combined data + power cable («Cat5e+2×0.75») is a network cable with a power pair, no power cord (before the «alimentare» veto)"
+  },
+  {
+   "role": "power_cord",
+   "re": "\\bmyf\\b|\\bfy\\b|\\bmyyup\\b|\\bcyy\\w*|\\bnym\\b|conductor\\s+flexibil",
+   "to": "electric_wire",
+   "note": "review network round 3 (2026-12-12): building wire (MYYUP) is no IEC power cord"
+  },
+  {
+   "role": "uncertain",
    "re": "\\bdsc\\b|\\bhsc\\d|powerseries|\\ben\\s?50131\\b|\\bcentral\\w*\\s+(?:de\\s+)?(?:alarm\\w*|efractie)|\\bpentru\\s+central\\w*\\b|\\balarm\\w*|\\befractie\\b|\\bparadox\\b",
    "to": "alarm_device",
    "note": "review network round 2 (2026-12-11): an alarm-panel cabinet is no 19″ rack"
@@ -325,6 +421,13 @@
    "re": "alimentare|\\bc1[349]\\b|\\bc20\\b|schuko",
    "to": "power_cord",
    "note": "a power cord in the cable category"
+  },
+  {
+   "role": "network_cable",
+   "re": "(?<![\\d.,])(?:0[.,]\\d{1,2}|[1-9](?:[.,]\\d)?|1\\d)\\s*m\\b",
+   "unless": "\\brola\\b|\\btambur\\b|\\b305\\b",
+   "to": "patch_cord",
+   "note": "review network round 3 (2026-12-12): a network cable of a short length (0,3-19 m, not a roll) is a patch cord"
   },
   {
    "role": "network_cable",

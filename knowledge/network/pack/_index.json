@@ -122,7 +122,10 @@
       "0039_cat_unknown.json",
       "0040_awg_unknown.json",
       "0041_cable_awg_unknown.json",
-      "0042_pdu_count_unknown.json"
+      "0042_pdu_count_unknown.json",
+      "0043_cat_sys_unknown.json",
+      "0044_shield_unknown.json",
+      "0045_pdu_wanted.json"
      ]
     }
    }

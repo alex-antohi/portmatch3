@@ -1,0 +1,43 @@
+{
+ "id": "pdu_wanted",
+ "slot": "outlet_count",
+ "kind": "table",
+ "roles": [
+  "rack_shelf",
+  "patch_panel",
+  "cable_manager",
+  "rack_accessory",
+  "rack_device",
+  "switch"
+ ],
+ "basis": "physical",
+ "applies": {
+  "p": "h.devices_count",
+  "truthy": true
+ },
+ "note": "decision N6 (review network round 3, 2026-12-12): a buyer who gives the number of devices to power looks for a PDU; a rack part of another role has no outlets, so it cannot power one device (the parent rule pdu_count: outlets >= devices). It blocks, so a shelf or a blank panel is never «se potrivește» by width and units for him",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "block",
+   "msg": "Nu se potrivește: cauți prize pentru {h.devices_count} aparate, iar produsul nu este o bară de prize (PDU) și nu are prize.",
+   "quote": "p.t"
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "tl_pdu_outlets",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+ "evidence_quote": "features 10 C13 outlets",
+ "evidence_ids": [
+  "tl_pdu_outlets",
+  "rittal_strip"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/pdumh15hvat.pdf",
+  "quote": "features 10 C13 outlets",
+  "text": "see the parent rule pdu_count: a part with no outlets powers no device"
+ }
+}
