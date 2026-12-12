@@ -5,15 +5,22 @@
  "roles": [
   "rack_shelf",
   "patch_panel",
-  "pdu",
   "cable_manager",
   "rack_accessory",
   "rack_device",
   "switch"
  ],
  "applies": {
-  "p": "sp.height_u",
-  "truthy": true
+  "all": [
+   {
+    "p": "sp.height_u",
+    "truthy": true
+   },
+   {
+    "p": "h.devices_count",
+    "falsy": true
+   }
+  ]
  },
  "basis": "physical",
  "x": {
@@ -33,7 +40,7 @@
   "plus": 0,
   "source": "standard"
  },
- "note": "EIA-310 / IEC 60297: the height of rack equipment is counted in whole rack units (1U = 44,45 mm); a device needs as many free units as it has",
+ "note": "EIA-310 / IEC 60297: the height of rack equipment is counted in whole rack units (1U = 44,45 mm); a device needs as many free units as it has Decision N6 (b) (lead, 2026-12-12): a buyer who gives devices_count looks for a PDU; a rack part that is no PDU gets no verdict from this rule for him (the PDU twin dev_u_fit_pdu judges PDUs).",
  "msgs": {
   "ok": "Se potrivește: ocupă {v.u|fmt} U, iar în rack ai {v.free|fmt} U libere.",
   "below": "Nu se potrivește: ocupă {v.u|fmt} U, iar în rack ai doar {v.free|fmt} U libere."

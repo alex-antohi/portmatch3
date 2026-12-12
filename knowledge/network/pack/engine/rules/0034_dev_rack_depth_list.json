@@ -5,7 +5,6 @@
  "roles": [
   "rack_shelf",
   "patch_panel",
-  "pdu",
   "cable_manager",
   "rack_accessory",
   "rack_device",
@@ -13,15 +12,23 @@
  ],
  "basis": "list",
  "applies": {
-  "p": "sp.compat_rack_depth_mm",
-  "truthy": true
+  "all": [
+   {
+    "p": "sp.compat_rack_depth_mm",
+    "truthy": true
+   },
+   {
+    "p": "h.devices_count",
+    "falsy": true
+   }
+  ]
  },
  "host": "h.rack_depth_mm",
  "prod": "sp.compat_rack_depth_mm.k",
  "mode": "num",
  "tol": 0,
  "quote": "sp.compat_rack_depth_mm.q",
- "note": "the page LISTS the rack depths the part is made for (rails, brackets): the buyer's rack depth must be one of them; a depth not in the list blocks only with the page quote (basis list)",
+ "note": "the page LISTS the rack depths the part is made for (rails, brackets): the buyer's rack depth must be one of them; a depth not in the list blocks only with the page quote (basis list) Decision N6 (b) (lead, 2026-12-12): a buyer who gives devices_count looks for a PDU; a rack part that is no PDU gets no verdict from this rule for him (the PDU twin dev_rack_depth_list_pdu judges PDUs).",
  "msgs": {
   "fits": "Se potrivește: pagina îl dă pentru rack de {host} mm adâncime, cât are rackul tău.",
   "block": "Nu se potrivește: pagina îl dă doar pentru rack de {prod} mm adâncime, iar rackul tău are {host} mm.",

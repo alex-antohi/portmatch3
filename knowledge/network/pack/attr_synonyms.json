@@ -294,6 +294,9 @@
    "title"
   ],
   "enum": {
+   "cat5": [
+    "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )(?<!-)\\bcat(?:egori[ae])?\\.?\\s*-?\\s*5(?![e0-9])(?!-)(?!\\s+e\\b)(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
+   ],
    "cat5e": [
     "(?<![,/]\\s)(?<![,/])(?<!cu cablu )(?<!cu cabluri )(?<!pentru cablu )(?<!pentru cabluri )\\bcat(?:egori[ae])?\\.?\\s*-?\\s*5e(?!\\s*[/,]\\s*(?:cat\\.?\\s*)?(?:5e?|6a?|7a?|8)\\b(?!\\s*u\\b))"
    ],
@@ -314,7 +317,7 @@
    ]
   },
   "port": "category",
-  "note": "the category of the part itself (TIA-568 / ISO 11801). A LIST of categories («Categorie: Cat5e, Cat6, Cat6A, Cat7», «pentru cabluri cat6/6a/7», «compatibilitate și cu cablu cat5e») is never read as the category: the guards skip a category next to «,» or «/» or after «cu / pentru cablu(ri)». Never read from the description (it compares categories) A comma then a NUMBER that is not a category («Cat6, 1U») is not a list (2026-12-02, shop n06 «Patch Panel 12 porturi RJ45 UTP Cat6, 1U»)."
+  "note": "the category of the part itself (TIA-568 / ISO 11801). A LIST of categories («Categorie: Cat5e, Cat6, Cat6A, Cat7», «pentru cabluri cat6/6a/7», «compatibilitate și cu cablu cat5e») is never read as the category: the guards skip a category next to «,» or «/» or after «cu / pentru cablu(ri)». Never read from the description (it compares categories) A comma then a NUMBER that is not a category («Cat6, 1U») is not a list (2026-12-02, shop n06 «Patch Panel 12 porturi RJ45 UTP Cat6, 1U»). «cat5» (review network round 4, 2026-12-12): plain «CAT5» cords (shop n11 «Patchcord retea CAT5, 2m»); Category 5 is its own, lower category (TIA/EIA-568-A, 100 MHz), replaced by Cat5e (TIA/EIA-568-B); source: https://en.wikipedia.org/wiki/Category_5_cable («Category 5 cable was superseded by the Category 5e specification»). The rules already rank cat5 below cat5e. «CAT5» inside a model code («RJ45-CAT5-XY», a hyphen on either side) is not read as cat5."
  },
  "shield": {
   "type": "enum",

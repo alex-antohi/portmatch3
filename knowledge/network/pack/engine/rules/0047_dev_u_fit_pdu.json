@@ -1,0 +1,53 @@
+{
+ "id": "dev_u_fit_pdu",
+ "slot": "rack_u",
+ "kind": "range_fit",
+ "roles": [
+  "pdu"
+ ],
+ "applies": {
+  "p": "sp.height_u",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "free - u",
+  "vars": {
+   "free": "h.rack_free_u",
+   "u": "sp.height_u"
+  }
+ },
+ "range": {
+  "min": 0
+ },
+ "unit": "U",
+ "quote": "sp.height_u.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 0,
+  "source": "standard"
+ },
+ "note": "the PDU twin of dev_u_fit (decision N6 b, lead 2026-12-12): the same check on a PDU, for every buyer. EIA-310 / IEC 60297: the height of rack equipment is counted in whole rack units (1U = 44,45 mm); a device needs as many free units as it has",
+ "msgs": {
+  "ok": "Se potrivește: ocupă {v.u|fmt} U, iar în rack ai {v.free|fmt} U libere.",
+  "below": "Nu se potrivește: ocupă {v.u|fmt} U, iar în rack ai doar {v.free|fmt} U libere."
+ },
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_unit",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "One rack unit or U is equivalent to 1.75 inches or 44.45 millimeters.",
+ "evidence_ids": [
+  "vertiv_unit",
+  "eia310_unit",
+  "vertiv_height",
+  "tl_pdu_1u"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "One rack unit or U is equivalent to 1.75 inches or 44.45 millimeters.",
+  "text": "a device needs as many free units as it takes (EIA-310 / IEC 60297, 1U = 44,45 mm)"
+ }
+}

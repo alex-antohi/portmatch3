@@ -125,7 +125,13 @@
       "0042_pdu_count_unknown.json",
       "0043_cat_sys_unknown.json",
       "0044_shield_unknown.json",
-      "0045_pdu_wanted.json"
+      "0046_shelf_depth_unknown.json",
+      "0047_dev_u_fit_pdu.json",
+      "0048_dev_width_pdu.json",
+      "0049_dev_depth_pdu.json",
+      "0050_dev_u_unknown_pdu.json",
+      "0051_dev_rack_depth_list_pdu.json",
+      "0052_dev_depth_unknown_pdu.json"
      ]
     }
    }

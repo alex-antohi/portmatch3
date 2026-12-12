@@ -37,7 +37,7 @@
  {
   "kind": "out_of_market",
   "intent": "network.rack_setup",
-  "detail": "most «no fit port» products of the n* shops are security and active-network gear (cameras, alarms, access control, gate automation, access points, solar): role other_device, outside this market"
+  "detail": "most «no fit port» products of the n* shops are security and active-network gear (cameras, alarms, access control, gate automation, access points, solar): roles outside this market (review round 4: 3,641 of 4,747 products in the funnel scope). The public fit_funnel method text says only that the pack has no fit check for them; it does not say that most are outside the market. That text is written by portmatch/market/funnel.py, not by the pack, so the note lives here until the code reads it from the pack."
  },
  {
   "kind": "missing_value",
@@ -48,5 +48,10 @@
   "kind": "missing_rule",
   "intent": "network.structured_cabling",
   "detail": "a missing shield for a UTP buyer gives no part (every shield fits a UTP system); a missing category or a missing shield for a shielded buyer gives «Nu știm» since review round 3 (cat_sys_unknown, shield_unknown)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "network.rack_setup",
+  "detail": "a shelf with a depth on the page has no depth check against the device of a device buyer (no source gives how far a device may stand over a shelf); a shelf with no depth is «Nu știm» since review round 4 (shelf_depth_unknown)"
  }
 ]

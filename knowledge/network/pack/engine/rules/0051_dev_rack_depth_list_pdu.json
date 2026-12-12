@@ -1,0 +1,40 @@
+{
+ "id": "dev_rack_depth_list_pdu",
+ "slot": "rack_depth",
+ "kind": "enum_fit",
+ "roles": [
+  "pdu"
+ ],
+ "basis": "list",
+ "applies": {
+  "p": "sp.compat_rack_depth_mm",
+  "truthy": true
+ },
+ "host": "h.rack_depth_mm",
+ "prod": "sp.compat_rack_depth_mm.k",
+ "mode": "num",
+ "tol": 0,
+ "quote": "sp.compat_rack_depth_mm.q",
+ "note": "the PDU twin of dev_rack_depth_list (decision N6 b, lead 2026-12-12): the same check on a PDU, for every buyer. the page LISTS the rack depths the part is made for (rails, brackets): the buyer's rack depth must be one of them; a depth not in the list blocks only with the page quote (basis list)",
+ "msgs": {
+  "fits": "Se potrivește: pagina îl dă pentru rack de {host} mm adâncime, cât are rackul tău.",
+  "block": "Nu se potrivește: pagina îl dă doar pentru rack de {prod} mm adâncime, iar rackul tău are {host} mm.",
+  "missing_prod": "Nu știm: pagina nu scrie pentru ce adâncime de rack e făcut."
+ },
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "rittal_rails",
+ "evidence_url": "https://www.rittal.com/com-en/products/PG20231215ZUB101/PG20240408ZUB109/PG20240409ZUB102/PRO14947?variantId=7063752",
+ "evidence_quote": "The slide rails are pulled out to the required length",
+ "evidence_ids": [
+  "rittal_rails",
+  "tl_wall_depth"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.rittal.com/com-en/products/PG20231215ZUB101/PG20240408ZUB109/PG20240409ZUB102/PRO14947?variantId=7063752",
+  "quote": "The slide rails are pulled out to the required length",
+  "text": "a rail or bracket made for listed rack depths: another depth blocks only with the page list (basis list)"
+ }
+}

@@ -225,6 +225,36 @@
  ],
  "veto": [
   {
+   "role": "plug_boot",
+   "re": "coax|\\bcap\\s*system\\b|\\bsertizabil\\w*\\b(?!.*\\brj)",
+   "to": "connector_adapter",
+   "note": "review network round 4 (2026-12-12): a coax crimp sleeve («Manson sertizabil ... CAP SYSTEM», page «pentru toate cablurile coaxiale») is no RJ45 boot; it fitted a Cat6 UTP buyer"
+  },
+  {
+   "role": "rj45_plug",
+   "re": "\\bmuf[ae]\\s+f\\b|\\bf\\s+(?:compresie|sertiz\\w*)\\b|\\brg[\\s-]?(?:6|7|11|58|59)\\b|coax",
+   "to": "connector_adapter",
+   "note": "review network round 4 (2026-12-12): a coax F connector («Mufa F compresie RG6») is no RJ45 plug"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "\\d\\s*rpm\\b|\\bspacer\\b",
+   "to": "pc_part",
+   "note": "review network round 4 (2026-12-12): a PC case fan («Ventilator Spacer 120mm, 1400RPM») is no rack fan"
+  },
+  {
+   "role": "rack_accessory",
+   "re": "^sin[ae]\\b(?!.*\\b(?:rack|19|10)\\b)",
+   "to": "uncertain",
+   "note": "review network round 4 (2026-12-12): a rail with no rack word in the title (a lighting mounting rail, a 2 m DIN rail for electrical boards) is no rack part; a «Sina DIN pentru Montare in Rack» stays"
+  },
+  {
+   "role": "faceplate",
+   "re": "\\brack\\b",
+   "to": "rack_accessory",
+   "note": "review network round 4 (2026-12-12): a frame for rack equipment («Rama ... Echipamente Rack 1U») is no wall faceplate"
+  },
+  {
    "role": "uncertain",
    "re": "^prelungitor\\w*\\b.*\\b(?:wi-?fi|smart)\\b",
    "to": "smart_home_device",

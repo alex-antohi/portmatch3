@@ -662,27 +662,109 @@ def test_review3_awg_range_compatible_with_wires(pack, desc, want):
     assert (_val(sp['awg_range']) if 'awg_range' in sp else None) == want, sp
 
 
-@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
-def test_review3_pdu_buyer_sees_only_pdus(pack):
-    """decision N6 (review round 3): a buyer who gave the number of devices to power looks for a PDU; a rack part with no outlets
-    (shelf, blank panel, switch) is «Nu se potrivește» for him, never «Se potrivește» by width and units; a PDU is judged as before"""
+def _verdicts(pack, rows, cases):
+    """the engine verdicts of (row id, buyer values) pairs on a shop built from `rows`"""
     from portmatch.engine import bundle, run
-    rows = [R(91, 'Raft fix rack 19 inch, Tava Rack 1U 350 mm', ['Accesorii rack-uri'], {'Număr unități': '1U', 'Flanșe de montaj': '19″'}),
-            R(92, 'Panou blank 1U pentru rack 19″', ['Accesorii rack'], {'Număr unități': '1U', 'Flanșe de montaj': '19″'}),
-            ROWS[2]]
     roles, why, _, _ = classify_role.classify_all(rows, pack)
-    assert [roles[r['id']] for r in rows] == ['rack_shelf', 'rack_accessory', 'pdu']
     mapped, _ = map_attrs.map_all(rows, pack, roles)
     shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
     data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
     js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
-    pdu6 = HOSTS[next(h for h in HOSTS if h.startswith('PDU pentru 6 aparate'))]
-    rack = HOSTS[next(h for h in HOSTS if h.startswith('Rack 19″ 42U'))]
     url = {r['id']: r['url'][len(shop['url_base']):] for r in rows}
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'engine.js'
         p.write_text(js, encoding='utf-8')
-        res = run.evaluate(p, [{'u': url[i], 'host': h} for i, h in (('91', pdu6), ('92', pdu6), ('3', pdu6), ('91', rack))])
-    assert [r['lvl'] for r in res[:3]] == ['block', 'block', 'fits'], res
-    assert all(any(x['slot'] == 'outlet_count' and x['lvl'] == 'block' for x in r['parts']) for r in res[:2]), res
-    assert res[3]['lvl'] != 'block', res[3]   # a rack buyer (no devices to power) still gets the shelf judged by width and units
+        return roles, run.evaluate(p, [{'u': url[i], 'host': h} for i, h in cases])
+
+
+def _host(start):
+    return HOSTS[next(h for h in HOSTS if h.startswith(start))]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review4_pdu_buyer_gets_no_verdict_for_other_parts(pack):
+    """decision N6 (b) (lead, 2026-12-12): a buyer who gave the number of devices to power looks for a PDU; a rack part that is no PDU
+    (shelf, blank panel) gets no verdict for him («Nu știm: nimic ... nu se leagă», as a rack or a cable), never a block resting on the role
+    and never «Se potrivește» by width and units; a PDU is judged as before; a rack buyer still gets the shelf judged by width and units"""
+    rows = [R(91, 'Raft fix rack 19 inch, Tava Rack 1U 350 mm', ['Accesorii rack-uri'], {'Număr unități': '1U', 'Flanșe de montaj': '19″'}),
+            R(92, 'Panou blank 1U pentru rack 19″', ['Accesorii rack'], {'Număr unități': '1U', 'Flanșe de montaj': '19″'}),
+            ROWS[2]]
+    pdu6, rack = _host('PDU pentru 6 aparate'), _host('Rack 19″ 42U')
+    roles, res = _verdicts(pack, rows, (('91', pdu6), ('92', pdu6), ('3', pdu6), ('91', rack)))
+    assert [roles[r['id']] for r in rows] == ['rack_shelf', 'rack_accessory', 'pdu']
+    assert [r['lvl'] for r in res[:3]] == ['unknown', 'unknown', 'fits'], res
+    for r in res[:2]:
+        assert not r['parts'] and r['msg'] in (pack['engine']['msgs']['nothing_related'], pack['engine']['msgs']['empty_host']), r   # no rule part: no verdict
+    assert res[3]['lvl'] != 'block' and res[3]['parts'], res[3]
+    assert 'pdu_wanted' not in {r['id'] for r in rules_of(pack)}
+
+
+# ---------------------------------------------------------------- review network round 4 (2026-12-12)
+@pytest.mark.parametrize('title,cats,want', [
+    ('Manson sertizabil VERDE pentru conectori - CAP SYSTEM CAP-V', [], 'connector_adapter'),   # a coax crimp sleeve is no RJ45 boot
+    ('Manson sertizabil pentru conectori coaxiali, cablu până la 7 mm', ['Prize de retea'], 'connector_adapter'),
+    ('Mufa F compresie RG6', ['Retelistica', 'Prize de retea'], 'connector_adapter'),   # a coax F connector is no RJ45 plug
+    ('Ventilator Spacer 120mm, 1400RPM, albastru', [], 'pc_part'),                        # a PC case fan
+    ('SINA MONTAJ XY0001', [], 'uncertain'),                                               # a rail with no rack word: not a rack part
+    ('Sina DIN 35x15mm, perforata, lungime 2m', [], 'uncertain'),                          # an electrical DIN rail, 2 m
+    ('Rama Aparenta pentru Instalare Echipamente Rack 1U', ['Accesorii Cablare Structurata'], 'rack_accessory'),   # a rack frame, no wall faceplate
+    # kept
+    ('Manson mufa RJ45 Transparent, set 50 buc, OD: 8.50mm', ['Retelistica', 'Prize de retea'], 'plug_boot'),
+    ('Manson Protectie Mufa RJ45', ['Mufe si Adaptoare pentru Cabluri de Date'], 'plug_boot'),
+    ('Mufa RJ-45 Cat.5e EZ Pass-Through, 100 buc.', ['Video balun si mufe'], 'rj45_plug'),
+    ('Ventilator Rack 12x12cm', ['Accesorii Cablare Structurata'], 'rack_accessory'),
+    ('Ventilator rack 1U, 2 fan', ['Accesorii rack-uri'], 'rack_accessory'),
+    ('Sina DIN pentru Montare in Rack 19', ['Accesorii Cablare Structurata'], 'rack_accessory'),
+    ('Priza dubla UTP Cat5e 2 port', ['Prize de retea'], 'faceplate'),
+])
+def test_review4_roles(pack, title, cats, want):
+    roles, _, _, _ = classify_role.classify_all([R(60, title, cats, {})], pack)
+    assert roles['60'] == want
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review4_coax_sleeve_no_fit_for_cat6_buyer(pack):
+    """review round 4: the coax crimp sleeve («pentru toate cablurile coaxiale de pana la ... 7 mm») fitted the Cat6 UTP Ø 6 mm buyer as a plug boot"""
+    rows = [R(93, 'Manson sertizabil VERDE pentru conectori - CAP SYSTEM CAP-V', [], {'Diametru maxim cablu': '7 mm'},
+              'Manson pentru toate cablurile coaxiale de pana la un diametru de 7 mm.')]
+    roles, res = _verdicts(pack, rows, (('93', _host('Instalare Cat6 UTP')),))
+    assert roles['93'] != 'plug_boot'
+    assert res[0]['lvl'] != 'fits', res[0]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review4_shelf_with_no_depth_is_unknown_for_a_device_buyer(pack):
+    """lead decision N6 (2026-12-12): a shelf with no depth of its own on the page is «Nu știm» for the device buyer, never «se potrivește»
+    by load only; a page list of rack depths is about the rack, not the device, so it does not lift it"""
+    rows = [R(94, 'Raft fix pentru rack 19″, 1U', ['Polițe rack 19”'], {'Număr unități': '1U', 'Flanșe de montaj': '19″', 'Sarcină maximă': '60 kg'}),
+            R(95, 'Raft fix pentru rack 19″ cu adâncime de gabarit de 450 mm', ['Polițe rack 19”'],
+              {'Număr unități': '1U', 'Flanșe de montaj': '19″', 'Sarcină maximă': '60 kg'})]
+    dev = _host('Aparat 19″ de 2U')
+    roles, res = _verdicts(pack, rows, (('94', dev), ('95', dev), ('94', _host('Rack 19″ 42U'))))
+    assert [roles[r['id']] for r in rows] == ['rack_shelf', 'rack_shelf']
+    for r in res[:2]:
+        assert r['lvl'] == 'unknown', r
+        assert any(p['slot'] == 'shelf_depth' and p['lvl'] == 'unknown' for p in r['parts']), r['parts']
+    assert not any(p['slot'] == 'shelf_depth' for p in res[2]['parts']), res[2]   # a rack buyer gave no device depth
+
+
+@pytest.mark.parametrize('title,spec,want', [
+    ('Patchcord retea CAT5, 2m, galben', {}, 'cat5'),             # plain «CAT5» cords (review round 4: no enum value before)
+    ('Cablu UTP Patch cord cat. 5, 1m', {}, 'cat5'),
+    ('Patch cord', {'Categorie': 'Cat5'}, 'cat5'),
+    ('Patchcord retea CAT5e, 2m', {}, 'cat5e'),
+    ('Patch cord Cat 5e UTP 3m', {}, 'cat5e'),
+    ('Patch cord Cat6, 1U', {}, 'cat6'),
+    ('Mufa RJ45 pentru cabluri cat5/cat5e', {}, None),             # a list of categories is never the category
+    ('Mufa RJ-45 Cat.5e Pass-Through, 100 buc. RJ45-CAT5-XY', {}, 'cat5e'),   # «CAT5» inside a model code is no second category
+])
+def test_review4_cat5_value(pack, title, spec, want):
+    sp = map_attrs.map_all([R(61, title, ['Patch cord'], spec)], pack, {'61': 'patch_cord'})[0]['61']['sp']
+    assert (_val(sp['category']) if 'category' in sp else None) == want, sp
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review4_cat5_cord_warns_a_cat6_buyer(pack):
+    rows = [R(96, 'Patchcord retea CAT5, 2m, galben', ['Patch cord'], {'Ecranare': 'Neecranat (UTP)'})]
+    _, res = _verdicts(pack, rows, (('96', _host('Instalare Cat6 UTP')),))
+    assert res[0]['lvl'] == 'warn' and any(p['slot'] == 'cat_sys' and p['lvl'] == 'warn' for p in res[0]['parts']), res[0]

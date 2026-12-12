@@ -12,7 +12,9 @@
     "dev_u_fit",
     "dev_u_unknown",
     "rack_u_fit",
-    "rack_u_unknown"
+    "rack_u_unknown",
+    "dev_u_fit_pdu",
+    "dev_u_unknown_pdu"
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «19-inch rack»; the same page names EIA-310 and IEC 60297 as the formal standards. 1U = 44,45 mm."
@@ -26,7 +28,9 @@
     "dev_u_fit",
     "dev_u_unknown",
     "rack_u_fit",
-    "rack_u_unknown"
+    "rack_u_unknown",
+    "dev_u_fit_pdu",
+    "dev_u_unknown_pdu"
    ],
    "read": "2026-12-11",
    "note": "Vertiv (rack maker), «Server rack sizes matter». A device takes whole units."
@@ -38,7 +42,8 @@
    "quote": "ensuring they do not exceed the height dimensions of your rack",
    "rules": [
     "dev_u_fit",
-    "rack_u_fit"
+    "rack_u_fit",
+    "dev_u_fit_pdu"
    ],
    "read": "2026-12-11",
    "note": "Vertiv, same page: «Determining how many devices can fit inside the rack is simply a matter of adding up the sizes of each device ...». More units than the rack has free = no fit (physical)."
@@ -50,7 +55,9 @@
    "quote": "mounts in 1U of space in EIA-standard 19-inch racks",
    "rules": [
     "dev_u_fit",
-    "dev_width"
+    "dev_width",
+    "dev_u_fit_pdu",
+    "dev_width_pdu"
    ],
    "read": "2026-12-11",
    "note": "Tripp Lite (PDU maker) sheet PDUMH15HVAT: a rack part is sold for a width class (19″) and a number of units."
@@ -62,7 +69,8 @@
    "quote": "Dimensions of mechanical structures of the 482,6 mm (19 in) series",
    "rules": [
     "dev_width",
-    "rack_width"
+    "rack_width",
+    "dev_width_pdu"
    ],
    "read": "2026-12-11",
    "note": "IEC 60297-3-100:2008 (IEC webstore abstract): the basic dimensions of front panels, racks and cabinets of the 482,6 mm (19 in) series."
@@ -74,7 +82,8 @@
    "quote": "Each module has a front panel that is 19 inches (482.6 mm) wide.",
    "rules": [
     "dev_width",
-    "rack_width"
+    "rack_width",
+    "dev_width_pdu"
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «19-inch rack»; also «a narrower 10-inch format with the same unit height». A 19″ part does not mount in a 10″ rack and the other way round."
@@ -86,7 +95,8 @@
    "quote": "it refers to the mounting width specifically",
    "rules": [
     "dev_width",
-    "rack_width"
+    "rack_width",
+    "dev_width_pdu"
    ],
    "read": "2026-12-11",
    "note": "Vertiv: the 19-inch figure is the mounting width (between the rails), not the outside width of the cabinet."
@@ -101,7 +111,10 @@
     "dev_depth_unknown",
     "rack_depth",
     "rack_depth_unknown",
-    "rack_usable_depth"
+    "rack_usable_depth",
+    "shelf_depth_unknown",
+    "dev_depth_pdu",
+    "dev_depth_unknown_pdu"
    ],
    "read": "2026-12-11",
    "note": "Vertiv: the rack must be deeper than the deepest device (physical). How much deeper is not given: the 100 mm warning margin stays assumed (decision N1)."
@@ -127,7 +140,10 @@
     "dev_depth_unknown",
     "rack_depth",
     "rack_depth_unknown",
-    "rack_usable_depth"
+    "rack_usable_depth",
+    "shelf_depth_unknown",
+    "dev_depth_pdu",
+    "dev_depth_unknown_pdu"
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «19-inch rack»: «Although there is no standard for the depth of equipment»: the depth rules read the depths the pages write."
@@ -141,7 +157,9 @@
     "dev_depth",
     "dev_rack_depth_list",
     "rack_depth",
-    "rack_usable_depth"
+    "rack_usable_depth",
+    "dev_depth_pdu",
+    "dev_rack_depth_list_pdu"
    ],
    "read": "2026-12-11",
    "note": "Tripp Lite sheet SRW12US (wall cabinet): the maker gives the deepest equipment the cabinet takes."
@@ -209,7 +227,8 @@
    "url": "https://www.rittal.com/com-en/products/PG20231215ZUB101/PG20240408ZUB109/PG20240409ZUB102/PRO14947?variantId=7063752",
    "quote": "The slide rails are pulled out to the required length",
    "rules": [
-    "dev_rack_depth_list"
+    "dev_rack_depth_list",
+    "dev_rack_depth_list_pdu"
    ],
    "read": "2026-12-11",
    "note": "Rittal slide rail 7063752: «distance between levels: 550-750 mm». A rail or bracket is made for a range or a list of rack depths; the rule blocks only with the product page list (basis list)."
@@ -439,8 +458,7 @@
    "quote": "features 10 C13 outlets",
    "rules": [
     "pdu_count",
-    "pdu_count_unknown",
-    "pdu_wanted"
+    "pdu_count_unknown"
    ],
    "read": "2026-12-11",
    "note": "Tripp Lite PDUMH15HVAT: the maker gives the number of outlets; one plug per outlet (physical)."
@@ -454,8 +472,7 @@
     "cord_supply_end",
     "pdu_count",
     "pdu_outlet",
-    "pdu_count_unknown",
-    "pdu_wanted"
+    "pdu_count_unknown"
    ],
    "read": "2026-12-11",
    "note": "Rittal socket strip 7604000: the number and the type of the outlets are maker values."

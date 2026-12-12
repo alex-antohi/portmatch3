@@ -1,0 +1,57 @@
+{
+ "id": "dev_depth_pdu",
+ "slot": "rack_depth",
+ "kind": "range_fit",
+ "roles": [
+  "pdu"
+ ],
+ "applies": {
+  "p": "sp.device_depth_mm",
+  "truthy": true
+ },
+ "basis": "physical",
+ "x": {
+  "expr": "rd - dd",
+  "vars": {
+   "rd": "h.rack_depth_mm",
+   "dd": "sp.device_depth_mm"
+  }
+ },
+ "range": {
+  "min": 1
+ },
+ "edge": {
+  "lo": 100
+ },
+ "edge_lvl": "warn",
+ "unit": "mm",
+ "quote": "sp.device_depth_mm.q",
+ "tolerance": {
+  "minus": 0,
+  "plus": 100,
+  "source": "assumed"
+ },
+ "note": "the PDU twin of dev_depth (decision N6 b, lead 2026-12-12): the same check on a PDU, for every buyer. the buyer gives the depth of the rack as its sheet writes it (outside depth). Deeper than that = it cannot fit (physical). Less than 100 mm to spare = a warning only: the rails, the door and the cables take part of it; the 100 mm is assumed (no source gives a number), so it never blocks. As deep as the outside depth = it does not fit either (2026-12-02): the outside depth includes the walls and the door (range min 1 mm).",
+ "msgs": {
+  "ok": "Se potrivește: are {v.dd|fmt} mm adâncime, iar rackul tău are {v.rd|fmt} mm.",
+  "edge_lo": "Atenție: are {v.dd|fmt} mm adâncime, iar rackul tău are {v.rd|fmt} mm (exterior): rămân sub 10 cm pentru șine, ușă și cabluri; verifică adâncimea utilă dintre șine.",
+  "below": "Nu se potrivește: are {v.dd|fmt} mm adâncime, cel puțin cât rackul tău ({v.rd|fmt} mm exterior); pereții și ușa ocupă și ei loc."
+ },
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_depth",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+ "evidence_ids": [
+  "vertiv_depth",
+  "rack_depth_vendor",
+  "tl_wall_depth"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+  "text": "a device deeper than the rack depth does not fit (physical; makers give the deepest equipment a rack takes)"
+ }
+}

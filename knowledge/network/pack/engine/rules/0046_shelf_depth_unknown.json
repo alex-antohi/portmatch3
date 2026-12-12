@@ -1,0 +1,45 @@
+{
+ "id": "shelf_depth_unknown",
+ "slot": "shelf_depth",
+ "kind": "table",
+ "roles": [
+  "rack_shelf"
+ ],
+ "basis": "physical",
+ "applies": {
+  "all": [
+   {
+    "p": "h.device_depth_mm",
+    "truthy": true
+   },
+   {
+    "p": "sp.device_depth_mm",
+    "falsy": true
+   }
+  ]
+ },
+ "note": "decision N6 (lead, 2026-12-12, review network round 4): a device buyer («caut un rack», he gave the depth of his device) sees shelves too; a shelf with no depth of its own on the page is unknown for him, never «se potrivește» by load only. A page list of rack depths («pentru rack 19″ cu adâncime de gabarit de 450 mm») is about the rack, not the device, so it does not lift this.",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie adâncimea raftului; verifică dacă aparatul tău de {h.device_depth_mm|fmt} mm stă pe el."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "vertiv_depth",
+ "evidence_url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+ "evidence_quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+ "evidence_ids": [
+  "vertiv_depth",
+  "rack_depth_vendor"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.vertiv.com/en-us/about/news-and-events/articles/educational-articles/server-rack-sizes-matter-get-these-3-critical-rack-server-dimensions-right/",
+  "quote": "usable rack depth that is a bit deeper than your largest piece of equipment",
+  "text": "see the parent rule; this rule gives only «Nu știm» or a warning"
+ }
+}

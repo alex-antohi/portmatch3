@@ -5,15 +5,22 @@
  "roles": [
   "rack_shelf",
   "patch_panel",
-  "pdu",
   "cable_manager",
   "rack_accessory",
   "rack_device",
   "switch"
  ],
  "applies": {
-  "p": "sp.device_depth_mm",
-  "truthy": true
+  "all": [
+   {
+    "p": "sp.device_depth_mm",
+    "truthy": true
+   },
+   {
+    "p": "h.devices_count",
+    "falsy": true
+   }
+  ]
  },
  "basis": "physical",
  "x": {
@@ -37,7 +44,7 @@
   "plus": 100,
   "source": "assumed"
  },
- "note": "the buyer gives the depth of the rack as its sheet writes it (outside depth). Deeper than that = it cannot fit (physical). Less than 100 mm to spare = a warning only: the rails, the door and the cables take part of it; the 100 mm is assumed (no source gives a number), so it never blocks. As deep as the outside depth = it does not fit either (2026-12-02): the outside depth includes the walls and the door (range min 1 mm).",
+ "note": "the buyer gives the depth of the rack as its sheet writes it (outside depth). Deeper than that = it cannot fit (physical). Less than 100 mm to spare = a warning only: the rails, the door and the cables take part of it; the 100 mm is assumed (no source gives a number), so it never blocks. As deep as the outside depth = it does not fit either (2026-12-02): the outside depth includes the walls and the door (range min 1 mm). Decision N6 (b) (lead, 2026-12-12): a buyer who gives devices_count looks for a PDU; a rack part that is no PDU gets no verdict from this rule for him (the PDU twin dev_depth_pdu judges PDUs).",
  "msgs": {
   "ok": "Se potrivește: are {v.dd|fmt} mm adâncime, iar rackul tău are {v.rd|fmt} mm.",
   "edge_lo": "Atenție: are {v.dd|fmt} mm adâncime, iar rackul tău are {v.rd|fmt} mm (exterior): rămân sub 10 cm pentru șine, ușă și cabluri; verifică adâncimea utilă dintre șine.",

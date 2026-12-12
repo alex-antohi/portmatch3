@@ -1,0 +1,53 @@
+{
+ "id": "dev_width_pdu",
+ "slot": "rack_width",
+ "kind": "enum_fit",
+ "roles": [
+  "pdu"
+ ],
+ "basis": "standard",
+ "host": "h.rack_width_in",
+ "prod": "sp.mount_width_in.k",
+ "enum": [
+  "19",
+  "10"
+ ],
+ "labels": "width_in",
+ "quote": "sp.mount_width_in.q",
+ "note": "the PDU twin of dev_width (decision N6 b, lead 2026-12-12): the same check on a PDU, for every buyer. IEC 60297 / EIA-310: a 19″ panel (482,6 mm) needs a 19″ rack; a 10″ part needs a 10″ rack",
+ "msgs": {
+  "fits": "Se potrivește: se montează în rack de {prod_lab}, ca al tău.",
+  "block": "Nu se potrivește: se montează în rack de {prod_lab}, iar rackul tău este de {host_lab}.",
+  "missing_prod": "Nu știm: pagina nu scrie dacă e pentru rack de 19″ sau de 10″."
+ },
+ "verified": true,
+ "evidence": "standard_quote",
+ "evidence_id": "iec_19in",
+ "evidence_url": "https://webstore.iec.ch/en/publication/1283",
+ "evidence_quote": "Dimensions of mechanical structures of the 482,6 mm (19 in) series",
+ "applies": {
+  "any": [
+   {
+    "p": "sp.mount_width_in",
+    "falsy": true
+   },
+   {
+    "p": "sp.mount_width_in.k",
+    "truthy": true
+   }
+  ]
+ },
+ "evidence_ids": [
+  "iec_19in",
+  "eia310_width",
+  "vertiv_width",
+  "tl_pdu_1u"
+ ],
+ "src": {
+  "kind": "standard",
+  "verified": true,
+  "url": "https://webstore.iec.ch/en/publication/1283",
+  "quote": "Dimensions of mechanical structures of the 482,6 mm (19 in) series",
+  "text": "19″ parts mount in a 19″ rack, 10″ parts in a 10″ rack (IEC 60297-3-100, EIA-310)"
+ }
+}
