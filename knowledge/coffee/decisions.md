@@ -15,9 +15,9 @@ the moka pot rule, and adds what an espresso and capsule shop sells: capsules pe
 |---|---|---|---|---|---|
 | P1 | A tamper, a distributor or a puck screen is made for one portafilter size. 1 mm or more over the buyer's size does not enter the basket (block). A little over the size is unknown (too close). Smaller is a warning (a ring of loose coffee). A tamper base of 58,0-58,35 mm fits a 58 mm basket | Breville and De'Longhi tamper pages (one size each), Decent Espresso basket page | `pf_tool_size` | physical (block) | breville_tamper_54, delonghi_tamper_51, decent_58_35, decent_no_58_5, decent_smaller |
 | P2 | A machine has ONE portafilter size. A portafilter, a basket, a blind basket or a dosing funnel of another class does not fit (block). The same class: a basket is a warning (fits most portafilters of the class, not all), a portafilter is unknown (the lugs differ between machines), a funnel fits | Breville Barista Express sheet, De'Longhi tamper page, Decent Espresso basket page | `pf_class` | physical (block) | breville_pf_54, delonghi_tamper_51, decent_baskets_most |
-| P3 | A range the page writes («57-58,4 mm») holds the buyer's portafilter size; outside it is a block that cites the page | the page itself; De'Longhi (a part names the portafilter sizes it fits) | `pf_range` | list (block only with the page quote) | delonghi_tamper_51 |
+| P3 | A range the page writes («57-58,4 mm») holds the buyer's portafilter size; outside it is a block that cites the page. A distributor or puck screen whose page range is under the buyer's size warns (a smaller tool, as P1, round 5). A bare table cell («58,4 sau 58,5 mm» with no label) is no range | the page itself; De'Longhi (a part names the portafilter sizes it fits); Decent (a smaller tool leaves a ring) | `pf_range` | list (block only with the page quote) | delonghi_tamper_51, decent_smaller |
 | P4 | A capsule fits the machines of its own system. Nespresso Original and Vertuo never mix. A T DISC works only in TASSIMO. A page with a bare «Nespresso», Dolce Gusto vs NEO, Nespresso Professional, Lavazza Blue vs Espresso Point: unknown | Nespresso FAQ and shop pages, Which?, TASSIMO, NESCAFÉ Dolce Gusto FAQ, Lavazza | `capsule_system` | physical (block) | nespresso_lines, nespresso_interact, nespresso_vertuo_only, which_two_systems, tassimo_only, tassimo_own_design, nescafe_designed, lavazza_for_nespresso |
-| P5 | A same-system capsule that the sources say does not fit every machine: a Vertuo capsule (sizes), an A Modo Mio capsule (Espria, Magia, Fantasia), a third-party capsule «compatibil» with Original (most machines; «compatib...» in the title, the spec or the description, round 4): a warning | Which?, Lavazza UK | `capsule_line_note` | practice (warn) | which_vertuo_sizes, which_third_party, lavazza_amm_exceptions |
+| P5 | A same-system capsule that the sources say does not fit every machine: a Vertuo capsule (sizes), an A Modo Mio capsule (Espria, Magia, Fantasia), a third-party capsule «compatibil» with Original (most machines; «compatib...» in the title, the spec or the description, round 4), and (round 5) a reusable Original capsule and a third-party or reusable Dolce Gusto capsule (the maker designs machines and capsules together): a warning. A third-party or reusable TASSIMO capsule: unknown (TASSIMO: only official T DISCs), never a fit | Which?, Lavazza UK, NESCAFÉ Dolce Gusto FAQ, TASSIMO | `capsule_line_note`, `capsule_system` | practice (warn); physical (the TASSIMO unknown) | which_vertuo_sizes, which_third_party, lavazza_amm_exceptions, nescafe_designed, tassimo_only |
 | P6 | A water filter cartridge fits the machines of its maker system (Philips / Saeco AquaClean, Bosch / Siemens BRITA Intenza, De'Longhi DLSC002, JURA CLARIS, Krups F088, Melitta Pro Aqua). Two types of one maker are unknown. A third-party cartridge («compatibil AquaClean», Eurofilter, Wessper) is NOT the maker's cartridge: unknown on the buyer of that system, never a fit (round 4) | Philips AquaClean page, Bosch TCZ7003 page | `water_filter_system` | identity (block) | philips_aquaclean_only, bosch_filter_bosch |
 | P7 | A burr set of another diameter than the grinder does not fit. The same diameter is NOT proof: burrs are model-specific (unknown, never fits) | Baratza ring burr page, Mahlkönig X54 burr page | `burr_size` | physical (block) | baratza_only_models, mahlkoenig_original_spec |
 | P8 | V60 paper is sold per dripper size (01, 02, 03); another size is a warning | Hario UK (one domain) | `v60_filter_size` | practice (warn) | hario_v60_sizes |
@@ -100,6 +100,7 @@ New in v3 (no v1 rule): `capsule_system`, `capsule_line_note`, `water_filter_sys
 | N6 | a tool smaller than the portafilter | warn | (a) keep, (b) block when 1 mm or more smaller |
 | N7 | (round 3) a bean-to-cup machine whose page names the buyer's filter system | fits | (a) keep, (b) warn (older machines of one maker take another cartridge) |
 | N8 | (round 3) a grinder with the burr diameter the buyer names | unknown (burrs are model-specific) | (a) keep, (b) a list rule on the burr models the page names |
+| N9 | (round 5) a third-party or reusable capsule of the buyer's system | Original and Dolce Gusto: warn (most machines); TASSIMO: unknown (the maker says only official T DISCs) | (a) keep, (b) unknown for all, (c) fits for Original and Dolce Gusto |
 
 ## Round 2 (2026-12-11): roles and values from the built shops
 Measured on the 13 first builds: the pack missed many real titles, and some roles were wrong. Changed (each with a test in
@@ -196,3 +197,35 @@ Changed (each with a test in `tests/packs/test_coffee_pack.py`, rows 124-174, an
   tool (no role); an automatic tamper is a tamper; a «coșuleț» is a basket; «Espressor pentru acasa» is a machine. A portable espresso
   kit (Flair + tamper) is no tamper; a milk frother is no capsule machine. One general shop adds household products; they now have no
   role, so they leave the market numbers.
+
+## Round 5 (2026-12-12): review round 2 fixes (1 false block, 3 doubtful fit groups, the open AI questions, the row counts)
+The review of round 4 (docs/GOAL_STATUS.md «Review coffee (2026-12-12, round 2)») found 0 false fits, 1 false block and 36 + 3 AI questions
+that a cold build asks and no stored answer covers. Changed (each with a test in `tests/packs/test_coffee_pack.py`, rows 175-206):
+- A bare table cell is no page claim (P3): a description cell that holds only a size or two («| 58,9 mm |», «| 58,4 sau 58,5 mm |») is
+  read neither as `pf_mm` nor as `pf_range_mm`; a bare value is read only under its own spec key (`spec_re`). «Sita 58mm ... E61» with
+  such cells now reads 58 mm from the title: a warning on the 58 mm buyer (P2, a basket), no block. 7 page ranges of baskets from bare
+  cells («58 / 58.5 mm») and 2 portafilter sizes from bare cells are no longer read (unknown, safe).
+- `pf_range` is a table rule now (basis list, every block cites the page quote): inside the range fits; a distributor or puck screen whose
+  range is under the buyer's size warns, as `pf_tool_size` does for a smaller tool (N6); a larger tool, a funnel or a basket outside the
+  range still blocks. The 57 mm and 51 mm distributors on a 58 mm buyer now warn in both rules.
+- Third-party and reusable capsules (P5, N9): a TASSIMO capsule whose title says «compatib...», whose page carries the `capsule_compat`
+  claim, or whose role is a reusable capsule gives «Nu știm» on a TASSIMO buyer (`capsule_system`, quote tassimo_only), never a fit; the
+  official T DISCs still fit. A third-party or reusable Dolce Gusto capsule warns (`capsule_line_note`, quote nescafe_designed), the same
+  as a third-party Original capsule; a reusable Original capsule warns too. A steel capsule («din oțel inoxidabil», SEALPOD) is a
+  reusable capsule, and a third-party Dolce Gusto brand next to «Dolce Gusto» (Gimoka, Dolce Vita, Ristora, Lavazza, Borbone, Bonini)
+  carries the `capsule_compat` claim without the word «compatib...» (read from the fit verdicts after the first rebuild).
+- Capsule systems the rule does not compare are values now, not «missing» (like `cafissimo`): `iperespresso`, `bialetti` («compatibil(e)
+  cu Bialetti», «Capsule Bialetti ...» with no other system and no «compatib...»), `senseo`, `uno_system`, `lavazza_firma`. The rule gives
+  «Nu știm» for them on every buyer (no maker quote read for these systems), and a page that names one of them with another system is
+  a conflict (no value). They count as stated in the market row.
+- Machine kinds (the water filter row counts only bean-to-cup machines and machines of unknown kind): «9 gr» is grams, not 9 groups
+  (only 1-4 groups are read), so «Espressor Profesional Automat Saeco Iperautomatica» is bean-to-cup; «cafea boabe» after «manual» is
+  not bean-to-cup. Portafilter: Barista Signature / Express / Pro / Touch, La Specialista, Baristina, Graef Salita, illy X1 Anniversary.
+  Capsule: Andy Multix. Bean-to-cup: Iperautomatica, Magnifica, Xelsis, GranAroma, Gaggia Brera, JURA, Schaerer.
+- Roles: a tamper keychain («Breloc»), a rubber tamping mat («Bază tamper cauciuc»), an AeroPress tamper, a WDT tool in a tamper category
+  and a puck screen magnet are not portafilter tools (vetoes, also over a category role); a tamper with a WDT tool stays a tamper.
+- The general shop that adds household products: the public method text comes from the code (no pack field), so the note is in
+  `known_gaps.json` (kind note); those products have no role and do not count.
+- AI questions (line 8): every c* shop was rebuilt with `next <id> --restart`; every exported job (category map, key map, value map, page
+  reads) was answered and collected, and the three AI files were copied to shops/<id>/ai/ right after the collect (a later build copies
+  shops/<id>/ai/ over the build, so an answer that was collected but not saved is lost: that is how the 36 + 3 questions stayed open).

@@ -39,7 +39,7 @@
    "unless": "^(?:suport|capac)\\b|\\baspirati\\w*\\b|^(?:espressor|aparat|cana|carafa|kit)\\w*|\\b(?:watercooler\\w*|chiuvet\\w*|ionizator\\w*|osmoz\\w*|purificator\\w*|abonament\\w*|robinet\\w*|dozator\\w*|potabil\\w*)\\b|\\bbwt\\b|\\bbest(?:max|taste|protect|drink|min|ico)\\b|\\bpurity\\b|\\bcuno\\b|\\beverpure\\b|\\bcap\\s+(?:de\\s+)?filtr\\w*|\\bmicrofiltr\\w*|\\b(?:profine|vending|frigider\\w*|karcher|aspirator\\w*|calcat|fier)\\b|\\bfrigorific\\w*|\\bside\\s+by\\s+side\\b|\\b3m\\b"
   },
   {
-   "re": "\\bcapsul\\w*\\s+(?:\\w+\\s+)?(?:reutilizabil|reincarcabil|refolosibil)\\w*|\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*\\s+capsul\\w*",
+   "re": "\\bcapsul\\w*\\s+(?:\\w+\\s+)?(?:reutilizabil|reincarcabil|refolosibil)\\w*|\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*\\s+capsul\\w*|\\bsealpod\\b|\\bcapsul\\w*\\s+(?:\\w+\\s+)?din\\s+(?:otel|inox)\\w*",
    "role": "reusable_capsule",
    "unless": "^(?:suport|cutie|organizator|dozator)\\w*"
   },
@@ -223,6 +223,16 @@
    "role": "coffee_grinder",
    "re": "^(?:set\\s+)?cutit\\w*\\b|\\bset\\s+(?:de\\s+)?discuri\\s+de\\s+macinare\\b|\\bcutit\\w*\\s+rasnit",
    "to": "grinder_burr"
+  },
+  {
+   "role": "tamper",
+   "re": "\\bbreloc\\w*|\\bbaza\\s+(?:de\\s+)?tamp\\w*\\s+(?:din\\s+)?cauciuc\\b|\\bcauciuc\\w*\\s+(?:pentru\\s+)?tamp|\\baero\\s?press\\b|\\bwdt\\s+tool\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "puck_screen",
+   "re": "^magnet\\w*\\b",
+   "to": "uncertain"
   }
  ],
  "suspect": [

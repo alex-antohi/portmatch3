@@ -90,7 +90,8 @@
    "url": "https://nescafe.com/au/nescafe-dolce-gusto-faqs",
    "quote": "machines are designed to interact together",
    "rules": [
-    "capsule_system"
+    "capsule_system",
+    "capsule_line_note"
    ],
    "read": "2026-12-11",
    "note": "NESCAFÉ Dolce Gusto FAQ (maker): «The NESCAFÉ Dolce Gusto capsules and the NESCAFÉ Dolce Gusto machines are designed to interact together.» The maker does not comment on other capsules."
@@ -164,7 +165,8 @@
    "url": "https://decentespresso.com/baskets",
    "quote": "less close-fitting tamper can leave an untamped ring of coffee",
    "rules": [
-    "pf_tool_size"
+    "pf_tool_size",
+    "pf_range"
    ],
    "read": "2026-12-11",
    "note": "Decent Espresso, same page: «A smaller, less close-fitting tamper can leave an untamped ring of coffee around the puck.» A smaller tool is a warning."

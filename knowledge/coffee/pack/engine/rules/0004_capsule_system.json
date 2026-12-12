@@ -39,6 +39,38 @@
   },
   {
    "when": {
+    "all": [
+     {
+      "p": "sp.capsule_system",
+      "eq": "tassimo"
+     },
+     {
+      "p": "h.capsule_system",
+      "eq": "tassimo"
+     },
+     {
+      "any": [
+       {
+        "p": "p.t",
+        "re": "compatib"
+       },
+       {
+        "p": "sp.capsule_compat",
+        "eq": "yes"
+       },
+       {
+        "p": "p.r",
+        "eq": "reusable_capsule"
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: TASSIMO spune că aparatele lui merg doar cu T DISC-urile originale, iar aceasta e o capsulă compatibilă sau reutilizabilă."
+  },
+  {
+   "when": {
     "any": [
      {
       "all": [
@@ -322,7 +354,7 @@
    "msg": "Nu se potrivește: capsula e pentru {sp.capsule_system|lab:capsule_system}, iar aparatul tău e {h.capsule_system|lab:capsule_system}; fiecare sistem are capsula lui."
   }
  ],
- "note": "a page that names two systems is a conflict (unknown); «compatibil Nespresso» without Original or Vertuo is unknown",
+ "note": "a page that names two systems is a conflict (unknown); «compatibil Nespresso» without Original or Vertuo is unknown; round 5: a third-party or reusable TASSIMO capsule is «Nu știm» on a TASSIMO buyer (tassimo_only), never a fit",
  "evidence_id": "nespresso_lines",
  "evidence_ids": [
   "nespresso_lines",

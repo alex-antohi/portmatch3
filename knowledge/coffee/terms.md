@@ -94,3 +94,12 @@ Recounted on 2026-12-12 (round 4) from the titles of the 23 builds, with one reg
 | Francis Francis / iperEspresso | machine_kind = capsule (round 4) | - | illy X1, X7.1, Y3.3 | 5 of 23 shops |
 | Pachet Barista | no role (round 4): a machine and a grinder in one bundle | - | Pachet Home Barista | 2 of 23 shops |
 | suport capsule | no role (round 4): a stand, holder, container or lid is not a capsule | - | suport cub capsule, recipient pentru capsule, capace de schimb | 8 of 23 shops |
+| iperEspresso | capsule_system = iperespresso (round 5): a system the rule does not compare (unknown on every buyer), never «missing» | - | illy Iperespresso, capsule Iper | 5 of 23 shops |
+| compatibil Bialetti | capsule_system = bialetti (round 5): «compatibile cu Bialetti», «Capsule Bialetti ...» with no other system; a Bialetti-brand Nespresso capsule is Nespresso | - | sistem Bialetti, Mokespresso | 4 of 23 shops |
+| Senseo | capsule_system = senseo (round 5): pads, unknown on every buyer | - | paduri Senseo, compatibile cu Senseo | 5 of 23 shops |
+| Uno System | capsule_system = uno_system (round 5): unknown on every buyer | - | compatibile cu Uno System | 3 of 23 shops |
+| Lavazza Firma | capsule_system = lavazza_firma (round 5): not Espresso Point, not Blue; unknown on every buyer | - | compatibile Lavazza Firma | 5 of 23 shops |
+| compatibil Dolce Gusto | capsule_compat = yes; a warning on a Dolce Gusto buyer (round 5, P5); also a third-party brand next to «Dolce Gusto» (Gimoka, Dolce Vita, Ristora) | - | compatibile cu NESCAFÉ Dolce Gusto | 7 of 23 shops |
+| capsulă reîncărcabilă Tassimo | role reusable_capsule; «Nu știm» on a TASSIMO buyer (round 5: only official T DISCs) | - | capsule reutilizabile pentru Tassimo, compatibile Tassimo | 1 of 23 shops |
+| breloc tamper | no role (round 5): a keychain, not a tamper; also a rubber tamping mat, an AeroPress tamper, a puck screen magnet | - | breloc, bază tamper cauciuc | 1 of 23 shops |
+| bare table cell | not read (round 5): a description cell that is only «58,9 mm» or «58,4 sau 58,5 mm», with no label, is no page claim (pf_mm, pf_range_mm) | mm | 58 / 58.5 mm | 1 of 23 shops |

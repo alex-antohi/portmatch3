@@ -22,9 +22,13 @@
   "to": "mm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<!\\d[-–])(?<!\\d [-–])(?<!\\d[-–] )(?<!\\d [-–] )(?<!sau )(?<!si )(?<!or )(?<!mm[-–/])(?<!mm [-–/])(?<!mm[-–/] )(?<!mm [-–/] )(?<!mm, )(?<!mm,)(?<!portafiltrele de )(?<!portafiltre de )(?<!portafiltrelor de )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)(?!\\s*,\\s*(?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?\\s?mm)",
-   "ø\\s?((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)(?![\\d.,])(?!\\s*[-–/]\\s*\\d)"
-  ]
+   "(?!^\\s*(?:ø\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm\\s*)?(?:(?:[-–/]|sau|si|or)\\s*\\d+(?:[.,]\\d+)?\\s*)?mm\\s*$)(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<!\\d[-–])(?<!\\d [-–])(?<!\\d[-–] )(?<!\\d [-–] )(?<!sau )(?<!si )(?<!or )(?<!mm[-–/])(?<!mm [-–/])(?<!mm[-–/] )(?<!mm [-–/] )(?<!mm, )(?<!mm,)(?<!portafiltrele de )(?<!portafiltre de )(?<!portafiltrelor de )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)(?!\\s*,\\s*(?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?\\s?mm)",
+   "(?!^\\s*(?:ø\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm\\s*)?(?:(?:[-–/]|sau|si|or)\\s*\\d+(?:[.,]\\d+)?\\s*)?mm\\s*$)ø\\s?((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)(?![\\d.,])(?!\\s*[-–/]\\s*\\d)"
+  ],
+  "spec_re": [
+   "^\\s*(?:ø\\s*)?((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\s*$"
+  ],
+  "note": "round 5 (2026-12-12): a value that is the whole text of a description cell («| 58,9 mm |», «| 58,4 sau 58,5 mm |») has no label: no page claim about the portafilter; a bare value is read only under its own spec key (spec_re)"
  },
  "pf_range_mm": {
   "type": "range",
@@ -46,10 +50,14 @@
    "q": "$q"
   },
   "re": [
-   "(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*[-–]\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b",
-   "(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*(?:/|sau|si)\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b(?!\\s*[-–/]\\s*\\d)"
+   "(?!^\\s*(?:ø\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm\\s*)?(?:(?:[-–/]|sau|si|or)\\s*\\d+(?:[.,]\\d+)?\\s*)?mm\\s*$)(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*[-–]\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b",
+   "(?!^\\s*(?:ø\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm\\s*)?(?:(?:[-–/]|sau|si|or)\\s*\\d+(?:[.,]\\d+)?\\s*)?mm\\s*$)(?<![\\d.,])((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*(?:/|sau|si)\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\b(?!\\s*[-–/]\\s*\\d)"
   ],
-  "port": "pf_mm"
+  "port": "pf_mm",
+  "spec_re": [
+   "^\\s*((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s*(?:mm)?\\s*(?:[-–/]|sau|si)\\s*((?:4[5-9]|5\\d|60)(?:[.,]\\d{1,2})?)\\s*mm\\s*$"
+  ],
+  "note": "round 5 (2026-12-12): a value that is the whole text of a description cell («| 58,9 mm |», «| 58,4 sau 58,5 mm |») has no label: no page claim about the portafilter; a bare value is read only under its own spec key (spec_re)"
  },
  "capsule_system": {
   "type": "enum",
@@ -117,9 +125,27 @@
    ],
    "cafissimo": [
     "\\bcafissimo\\b"
+   ],
+   "iperespresso": [
+    "\\bip?er\\s?espresso\\b"
+   ],
+   "bialetti": [
+    "\\bcompatib\\w*\\s+(?:cu\\s+)?(?:(?:aparat|espressoar|sistem|masin)\\w*\\s+)?bialetti\\b",
+    "\\bsistem\\w*\\s+bialetti\\b",
+    "^(?!.*\\b(?:compatib\\w*|nespresso|dolce\\s?gusto|tassimo|ese\\d*|paduri|pods?)\\b)(?:\\d+\\s+)?capsul\\w*\\s+(?:(?:de\\s+)?cafea\\s+)?bialetti\\b",
+    "^(?!.*\\b(?:compatib\\w*|nespresso|dolce\\s?gusto|tassimo|ese\\d*|paduri|pods?)\\b)bialetti\\b.*\\bcapsul\\w*"
+   ],
+   "senseo": [
+    "\\bsenseo\\b"
+   ],
+   "uno_system": [
+    "\\buno\\s?system\\b"
+   ],
+   "lavazza_firma": [
+    "\\blavazza\\s+firma\\b"
    ]
   },
-  "note": "round 4 (2026-12-12): «Cafissimo» is read as its own value so that a page that names Cafissimo, Caffitaly and Beanz is a conflict (no value); one system the rule does not know is «Nu știm»"
+  "note": "round 4 (2026-12-12): «Cafissimo» is read as its own value so that a page that names Cafissimo, Caffitaly and Beanz is a conflict (no value); one system the rule does not know is «Nu știm»; round 5: iperEspresso, Bialetti («compatibil(e) cu Bialetti», «sistem Bialetti»; a title «Capsule Bialetti ...» or «Bialetti ... capsule» that names no other system and no «compatibil»; a Bialetti-brand capsule for Nespresso is not this system), Senseo, Uno System and Lavazza Firma are values too: a page that names them is not «missing» a system; the rule gives «Nu știm» for them"
  },
  "capsule_compat": {
   "type": "enum",
@@ -136,10 +162,11 @@
   "list_cue": "(?=\\bcompatib)",
   "enum": {
    "yes": [
-    "\\bcompatib\\w*\\s+(?:cu\\s+)?(?:\\w+\\W{1,3}){0,3}?(?:nespresso|original|vertuo|dolce\\s?gusto|tassimo|modo\\s?mio|lavazza|caffitaly|cafissimo|k[\\s-]?fee|espresso\\s+point|aparat\\w*|espressoar\\w*|sistem\\w*|masin\\w*)"
+    "\\bcompatib\\w*\\s+(?:cu\\s+)?(?:\\w+\\W{1,3}){0,3}?(?:nespresso|original|vertuo|dolce\\s?gusto|tassimo|modo\\s?mio|lavazza|caffitaly|cafissimo|k[\\s-]?fee|bialetti|senseo|uno\\s?system|ip?er\\s?espresso|espresso\\s+point|aparat\\w*|espressoar\\w*|sistem\\w*|masin\\w*)",
+    "\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini)\\b.{0,60}dolce\\s?gusto\\b|\\bdolce\\s?gusto\\b.{0,60}\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini)\\b"
    ]
   },
-  "note": "written 2026-12-12 (coffee round 4): a capsule page that says «compatibil(e) ...» (title, spec or description) is a third-party capsule: P5 warns. A flag: optional, never counted as missing."
+  "note": "written 2026-12-12 (coffee round 4): a capsule page that says «compatibil(e) ...» (title, spec or description) is a third-party capsule: P5 warns. A flag: optional, never counted as missing.; round 5: a third-party Dolce Gusto brand next to «Dolce Gusto» (Gimoka, Dolce Vita, Ristora, Lavazza, Borbone, Bonini) is the same claim without the word"
  },
  "water_filter": {
   "type": "enum",
@@ -377,17 +404,24 @@
   ],
   "enum": {
    "bean_to_cup": [
-    "(?<!semi-)(?<!semi )(?<!semi)\\b(?:super\\W?|complet\\s+)?automat\\w*\\b(?!.*\\b(?:\\d\\s?gr(?:up\\w*)?|grup\\w*|portafiltru|espresso\\s+point|capsul\\w*|iperespresso|dually|esperto)\\b)",
-    "\\bcafea\\s+boabe\\b",
+    "(?<!semi-)(?<!semi )(?<!semi)\\b(?:super\\W?|complet\\s+)?automat\\w*\\b(?!.*\\b(?:[1-4]\\s?gr(?:up\\w*)?|grup\\w*|portafiltru|espresso\\s+point|capsul\\w*|iperespresso|dually|esperto)\\b)",
+    "^(?!.*\\bmanual\\w*).*\\bcafea\\s+boabe\\b",
     "\\bbean\\W?to\\W?cup\\b",
-    "\\blattego\\b"
+    "\\blattego\\b",
+    "\\biperautomatic\\w*",
+    "\\bmagnifica\\b",
+    "\\bxelsis\\b",
+    "\\bgran\\s?aroma\\b",
+    "\\bgaggia\\s+brera\\b",
+    "\\bjura\\b",
+    "\\bschaerer\\b"
    ],
    "portafilter": [
     "\\bsemi\\W?automat\\w*",
     "\\bmanual\\w*",
     "\\bportafiltru\\b",
     "\\bcu\\s+parghie\\b",
-    "\\b\\d\\s?gr(?:up\\w*)?\\b",
+    "\\b[1-4]\\s?gr(?:up\\w*)?\\b",
     "\\bgrup\\w*\\b",
     "\\be\\s?61\\b",
     "\\bdual\\s+boiler\\b",
@@ -397,7 +431,12 @@
     "\\bgaggia\\s+classic\\b",
     "\\bhem-?\\s?\\d{3,4}",
     "\\bgroup\\w*\\b",
-    "\\bhx\\b"
+    "\\bhx\\b",
+    "\\bbarista\\s+(?:signature|express|pro|touch)\\b",
+    "\\bla\\s+specialista\\b",
+    "\\bbaristina\\b",
+    "\\bsalita\\b",
+    "\\bx1\\s+anniversary\\b"
    ],
    "capsule": [
     "\\bcapsul\\w*",
@@ -415,7 +454,8 @@
     "\\bep\\s+mini\\b",
     "\\bdually\\b",
     "\\besperto\\b",
-    "\\bcf\\s?\\d{2,3}\\b"
+    "\\bcf\\s?\\d{2,3}\\b",
+    "\\bmultix\\b"
    ],
    "other": [
     "\\bmoka\\b",

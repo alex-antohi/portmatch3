@@ -1,7 +1,7 @@
 {
  "id": "pf_range",
  "slot": "pf_range",
- "kind": "range_fit",
+ "kind": "table",
  "basis": "list",
  "roles": [
   "dosing_funnel",
@@ -15,26 +15,86 @@
    "empty": true
   }
  },
- "x": {
-  "path": "h.pf_class",
-  "num": true
- },
- "range_from": {
-  "min": "sp.pf_range_mm.lo",
-  "max": "sp.pf_range_mm.hi"
- },
- "unit": "mm",
- "quote": "sp.pf_range_mm.q",
- "msgs": {
-  "ok": "Se potrivește: pagina scrie «{q}», iar portafiltrul tău are {x} mm.",
-  "below": "Nu se potrivește: pagina scrie «{q}», iar portafiltrul tău are doar {x} mm.",
-  "above": "Nu se potrivește: pagina scrie «{q}», iar portafiltrul tău are {x} mm.",
-  "missing_host": "Nu știm: pagina scrie «{sp.pf_range_mm.q}»; spune mărimea portafiltrului tău (mm)."
- },
- "note": "v1 rules c317 / c318 (funnel ranges 57-58,4 and 57-60 mm, web_claim tolerance 0,6 mm dropped): the range the page writes, basis list: a block cites the page",
+ "cases": [
+  {
+   "when": {
+    "p": "h.pf_class",
+    "empty": true
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina scrie «{sp.pf_range_mm.q}»; spune mărimea portafiltrului tău (mm)."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "h.pf_class",
+      "gte": {
+       "path": "sp.pf_range_mm.lo"
+      }
+     },
+     {
+      "p": "h.pf_class",
+      "lte": {
+       "path": "sp.pf_range_mm.hi"
+      }
+     }
+    ]
+   },
+   "lvl": "fits",
+   "msg": "Se potrivește: pagina scrie «{sp.pf_range_mm.q}», iar portafiltrul tău are {h.pf_class} mm.",
+   "quote": "sp.pf_range_mm.q"
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "p.r",
+      "in": [
+       "coffee_distributor",
+       "puck_screen"
+      ]
+     },
+     {
+      "p": "h.pf_class",
+      "gt": {
+       "path": "sp.pf_range_mm.hi"
+      }
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: pagina scrie «{sp.pf_range_mm.q}», mai puțin decât portafiltrul tău de {h.pf_class} mm; lasă un inel de cafea netasată pe margine.",
+   "quote": "sp.pf_range_mm.q"
+  },
+  {
+   "when": {
+    "p": "h.pf_class",
+    "lt": {
+     "path": "sp.pf_range_mm.lo"
+    }
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: pagina scrie «{sp.pf_range_mm.q}», iar portafiltrul tău are doar {h.pf_class} mm.",
+   "quote": "sp.pf_range_mm.q"
+  },
+  {
+   "when": {
+    "p": "h.pf_class",
+    "gt": {
+     "path": "sp.pf_range_mm.hi"
+    }
+   },
+   "lvl": "block",
+   "msg": "Nu se potrivește: pagina scrie «{sp.pf_range_mm.q}», iar portafiltrul tău are {h.pf_class} mm.",
+   "quote": "sp.pf_range_mm.q"
+  }
+ ],
+ "note": "v1 rules c317 / c318 (funnel ranges 57-58,4 and 57-60 mm, web_claim tolerance 0,6 mm dropped): the range the page writes, basis list: a block cites the page; round 5 (2026-12-12): a table rule so that a distributor or puck screen whose page range is under the buyer's size warns like pf_tool_size (a smaller tool leaves a ring, N6); a larger tool, a funnel or a basket outside the range still blocks with the page quote",
  "evidence_id": "delonghi_tamper_51",
  "evidence_ids": [
-  "delonghi_tamper_51"
+  "delonghi_tamper_51",
+  "decent_smaller"
  ],
  "evidence_url": "https://www.delonghi.com/en-au/p/tampers-and-knock-boxes-coffee-tamper/DLSC058.html",
  "evidence_quote": "fits 51mm portafilters"

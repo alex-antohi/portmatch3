@@ -482,6 +482,40 @@ ROWS = [
     R(172, 'Espressor Automat Saeco Dually Espresso Point (rezervor independent)', [], {}),
     R(173, 'Filtru de apa Jura Claris Smart/compatibil Claris Blue', [], {}),                  # a JURA page: «compatibil» is a claim too (unknown, safe)
     R(174, 'Tamper 53 mm, 58 mm', [], {}),
+    # round 5 (2026-12-12): review round 2 fixes
+    R(175, 'Sita 58mm Brewvia, Single, E61 | 7-8gr |', [], {},
+      'Sita single – Brewvia | E61, 58mm, 7-8g | 3,1 mm | 70 mm | 60 mm | 58,9 mm | 58,4 sau 58,5 mm | 21 mm'),   # bare table cells: no page claim
+    R(176, 'Capsulă reîncărcabilă pentru Tassimo, inox', [], {}),                                # a reusable TASSIMO capsule
+    R(177, 'Capsule Cafea Brewvia Cappuccino, 16 capsule, compatibile Tassimo', [], {}),
+    R(178, 'Capsule Cafea Brewvia Espresso, 16 capsule, compatibile Dolce Gusto', [], {}),
+    R(179, 'Capsule Cafea Brewvia Nero, 10 capsule, compatibile cu Bialetti', [], {}),
+    R(180, 'Illy Capsule Iperespresso Classico, 18 buc', [], {}),
+    R(181, 'Capsule Cafea Brewvia Classico, 18 paduri, compatibile cu Senseo', [], {}),
+    R(182, 'Capsule Cafea Brewvia Arabica, 10 capsule, compatibile cu Uno System', [], {}),
+    R(183, 'Brewvia Miscela Oro Lavazza Firma 80 Capsule Compatibile', [], {}),
+    R(184, 'Espressor Profesional Automat Saeco Iperautomatica Premium 9 gr', [], {}),          # «9 gr» is grams, not groups
+    R(185, 'Breloc Tamper Brewvia', ['Tampere Cafea'], {}),                                     # a keychain
+    R(186, 'Bază tamper cauciuc', [], {}),                                                      # a rubber tamping mat
+    R(187, 'Magnet pentru Indepartarea Puck Screen-ului', [], {}),
+    R(188, 'Brewvia Filtru Tamper din oțel inoxidabil pentru Aeropress', [], {}),
+    R(189, 'Distribuitor cafea Brewvia', [], {'Compatibil': '53-54 mm'}),                      # a page range on a tool
+    R(190, 'Espressor Barista Signature cu tehnologie Dual Thermoblock', [], {}),
+    R(191, "Espressor manual de cafea boabe DE'LONGHI La Specialista ARTE EC 9155.MB", [], {}),
+    R(192, 'Espressor Philips Baristina BAR300, Negru', [], {}),
+    R(193, 'Espressor Graef, Salita ES403', [], {}),
+    R(194, 'Espressor Illy X1 Anniversary ECOMODE, negru', [], {}),
+    R(195, 'Espressor Andy Multix 5in1', [], {}),
+    R(196, 'Espressor DeLonghi Magnifica S ECAM20.116.B Revizionat', [], {}),
+    R(197, 'Espressor Jura ONO Coffee Black', [], {}),
+    R(198, 'Capsulă reutilizabilă pentru Nespresso Original, inox', [], {}),
+    R(199, 'Tamper cu reglare a presiunii și WDT 51 mm', [], {}),                               # a tamper with a WDT tool stays a tamper
+    R(200, 'Subminimal Flick WDT Tool | Distribuitor de ace', ['Tampere'], {}),                 # a WDT tool is no tamper
+    R(201, 'Capsule cafea Bialetti Napoli, 16 buc', [], {}),                                     # a Bialetti system capsule
+    R(202, 'Capsule Bialetti compatibile Nespresso Intenso, 10 buc', [], {}),                      # a Bialetti-brand Nespresso capsule
+    R(203, '1 capsulă din oțel inoxidabil SEALPOD pentru Dolce Gusto ®', [], {}),               # a steel capsule is reusable
+    R(204, 'Capsule Cafea Gimoka Dolce Gusto 16Caps Cappuccino', [], {}),                       # a third-party brand without «compatib»
+    R(205, 'Dolce Vita Cappuccino capsule Dolce Gusto, 16 buc', [], {}),
+    R(206, 'Capsule Cafea Lavazza 16CapsDolce Gusto Espresso Cremoso', [], {}),                 # words run together
 ]
 WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
               'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
@@ -509,7 +543,13 @@ WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puc
               'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'espresso_machine',
               'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
               'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
-              'coffee_water_filter', 'tamper']
+              'coffee_water_filter', 'tamper',
+              # round 5
+              'filter_basket', 'reusable_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
+              'coffee_capsule', 'coffee_capsule', 'espresso_machine', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'coffee_distributor',
+              'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
+              'espresso_machine', 'espresso_machine', 'reusable_capsule', 'tamper', 'uncertain', 'coffee_capsule', 'coffee_capsule',
+              'reusable_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule']
 
 
 def _val(v):
@@ -553,7 +593,7 @@ def test_shop_rows_values(built):
     assert sp['54'].get('pf_mm') is None               # «57 sau 57 mm» (a list) is never one size; the title range is 57-58
     assert sp['55'] == {'pf_mm': 58.35}                # «aparat cu grup de 58 mm» is the machine, not the tamper
     assert sp['56'] == {'paper_filter_for': 'kalita'} and sp['57'] == {'paper_filter_for': 'espresso'}
-    assert sp['83'] == {'capsule_system': 'lavazza_ep'} and sp['84'] == {'capsule_compat': 'yes'}
+    assert sp['83'] == {'capsule_system': 'lavazza_ep'} and sp['84'] == {'capsule_system': 'lavazza_firma', 'capsule_compat': 'yes'}   # round 5: Firma is its own system
     assert sp['76'] == {'pf_mm': 58} and sp['77'] == {'pf_mm': 58} and sp['78'] == {'paper_filter_for': 'espresso'} and sp['82'] == {}
     assert sp['59'] == {'aeropress_size': 'standard', 'paper_filter_for': 'aeropress'}
     # round 3: the grinder's burr size and the machine's water filter and kind
@@ -586,6 +626,23 @@ def test_shop_rows_values(built):
     for i in ('162', '165', '166', '169', '171', '172'):
         assert sp[i] == {'machine_kind': 'capsule'}, i
     assert sp['170'] == {'machine_kind': 'other'}
+    # round 5: a bare table cell is no page claim; systems the rule does not compare are values, not «missing»; machine kinds
+    assert sp['175'] == {'pf_mm': 58}                                  # «58,9 mm», «58,4 sau 58,5 mm» bare cells: neither a size nor a range
+    assert sp['176'] == {'capsule_system': 'tassimo'} and sp['177'] == {'capsule_system': 'tassimo', 'capsule_compat': 'yes'}
+    assert sp['178'] == {'capsule_system': 'dolce_gusto', 'capsule_compat': 'yes'}
+    assert sp['179'] == {'capsule_system': 'bialetti', 'capsule_compat': 'yes'} and sp['180'] == {'capsule_system': 'iperespresso'}
+    assert sp['181'] == {'capsule_system': 'senseo', 'capsule_compat': 'yes'} and sp['182'] == {'capsule_system': 'uno_system', 'capsule_compat': 'yes'}
+    assert sp['183'] == {'capsule_system': 'lavazza_firma'}
+    assert sp['184'] == {'machine_kind': 'bean_to_cup'}
+    assert sp['189']['pf_range_mm']['lo'] == 53 and sp['189']['pf_range_mm']['hi'] == 54
+    for i in ('190', '191', '192', '193', '194'):
+        assert sp[i] == {'machine_kind': 'portafilter'}, i
+    assert sp['195'] == {'machine_kind': 'capsule'} and sp['196'] == {'machine_kind': 'bean_to_cup'} and sp['197'] == {'machine_kind': 'bean_to_cup'}
+    assert sp['198'] == {'capsule_system': 'nespresso_original'} and sp['199'] == {'pf_mm': 51}
+    assert sp['201'] == {'capsule_system': 'bialetti'} and sp['202'] == {'capsule_system': 'nespresso', 'capsule_compat': 'yes'}
+    assert sp['203'] == {'capsule_system': 'dolce_gusto'}
+    assert sp['204'] == sp['205'] == {'capsule_system': 'dolce_gusto', 'capsule_compat': 'yes'}   # third-party Dolce Gusto brands
+    assert sp['206'] == {'capsule_compat': 'yes'}                      # «16CapsDolce Gusto»: the claim is read, the system is not (unknown)
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -625,7 +682,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('16', AMM, {}, 'block', 'capsule'),
     ('17', AMM, {}, 'warn', 'capsule_note'),                         # Lavazza: not every A Modo Mio machine
     ('17', ORIG, {}, 'block', 'capsule'),
-    ('18', ORIG, {}, 'fits', None),
+    ('18', ORIG, {}, 'warn', 'capsule_note'),                       # round 5: a reusable capsule is not the maker's: most machines, not all (P5)
     ('19', AQC, {}, 'fits', None),
     ('19', BSH, {}, 'block', 'water_filter'),
     ('19', {}, {'water_filter': 'philips_intenza'}, 'unknown', 'water_filter'),   # same maker, another type
@@ -687,6 +744,25 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('36', IND, {}, 'unknown', 'hob'),                               # «aluminiu» alone: the page does not say
     ('35', DG, {}, 'unknown', None),
     ('161', AQC, {}, 'unknown', None),                               # a portafilter machine has no cartridge: no part either
+    # round 5: review round 2
+    ('175', P58, {}, 'warn', 'pf'),                                  # a 58 mm basket on a 58 mm buyer (bare cells are no range): never a block
+    ('176', TAS, {}, 'unknown', 'capsule'),                          # TASSIMO: only official T DISCs (tassimo_only); a reusable capsule never fits
+    ('177', TAS, {}, 'unknown', 'capsule'),                          # a third-party «compatibile Tassimo» capsule never fits
+    ('177', DG, {}, 'block', 'capsule'),
+    ('15', TAS, {}, 'fits', None),                                   # the official T DISC still fits
+    ('178', DG, {}, 'warn', 'capsule_note'),                         # a third-party Dolce Gusto capsule warns, like Original (P5)
+    ('14', DG, {}, 'fits', None),
+    ('179', ORIG, {}, 'unknown', 'capsule'),                         # a system the rule does not compare: never fits, never blocks
+    ('181', DG, {}, 'unknown', 'capsule'),
+    ('198', ORIG, {}, 'warn', 'capsule_note'),                       # a reusable Original capsule: most machines, not all
+    ('203', DG, {}, 'warn', 'capsule_note'),                         # a steel (reusable) Dolce Gusto capsule
+    ('204', DG, {}, 'warn', 'capsule_note'),                         # a third-party brand: a warning, as P5
+    ('205', DG, {}, 'warn', 'capsule_note'),
+    ('206', DG, {}, 'unknown', 'capsule'),                          # no system read: never a fit
+    ('189', P54, {}, 'fits', None),                                  # inside the page range 53-54
+    ('189', P58, {}, 'warn', 'pf_range'),                            # a tool smaller than the portafilter warns, as pf_tool_size (N6)
+    ('189', P51, {}, 'block', 'pf_range'),                           # a tool larger than the portafilter does not enter: the page quote is the basis
+    ('184', AQC, {}, 'unknown', 'water_filter'),                     # a bean-to-cup machine that names no filter
 ]
 
 

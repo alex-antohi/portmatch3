@@ -66,6 +66,10 @@
        {
         "p": "sp.capsule_compat",
         "eq": "yes"
+       },
+       {
+        "p": "p.r",
+        "eq": "reusable_capsule"
        }
       ]
      }
@@ -73,14 +77,47 @@
    },
    "lvl": "warn",
    "msg": "Atenție: capsulele compatibile (nu Nespresso) merg în majoritatea aparatelor Original, nu în toate; verifică modelul tău pe pagina produsului."
+  },
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.capsule_system",
+      "eq": "dolce_gusto"
+     },
+     {
+      "p": "h.capsule_system",
+      "eq": "dolce_gusto"
+     },
+     {
+      "any": [
+       {
+        "p": "p.t",
+        "re": "compatib"
+       },
+       {
+        "p": "sp.capsule_compat",
+        "eq": "yes"
+       },
+       {
+        "p": "p.r",
+        "eq": "reusable_capsule"
+       }
+      ]
+     }
+    ]
+   },
+   "lvl": "warn",
+   "msg": "Atenție: NESCAFÉ spune că aparatele și capsulele Dolce Gusto sunt făcute să meargă împreună; o capsulă compatibilă sau reutilizabilă nu e verificată de producător pe aparatul tău."
   }
  ],
- "note": "a same-system capsule that the sources say does not fit EVERY machine of the system: a warning; round 4: the third-party claim is read in the title, the spec and the description (sp.capsule_compat)",
+ "note": "a same-system capsule that the sources say does not fit EVERY machine of the system: a warning; round 4: the third-party claim is read in the title, the spec and the description (sp.capsule_compat); round 5 (2026-12-12): a third-party or reusable Dolce Gusto capsule warns too (nescafe_designed), as a third-party Original capsule; a reusable Original capsule warns",
  "evidence_id": "which_vertuo_sizes",
  "evidence_ids": [
   "which_vertuo_sizes",
   "which_third_party",
-  "lavazza_amm_exceptions"
+  "lavazza_amm_exceptions",
+  "nescafe_designed"
  ],
  "evidence_url": "https://www.which.co.uk/reviews/coffee-machines/article/nespresso-original-vs-vertuo-which-one-should-you-buy-aDhrl1R47IcZ",
  "evidence_quote": "not all are compatible with every Vertuo machine"

@@ -58,5 +58,15 @@
   "kind": "unfillable_port",
   "intent": "coffee.machine_care",
   "detail": "machine_kind from the title only (round 3): a capsule machine whose title names no system word (illy X7.1, Lavazza «Ep Mini», Bialetti CF80) or a pump espresso without «manual» (Heinner HEM) stays unknown and counts as a machine that should state its water filter; a spare grinder unit titled «Rasnita Cafea Espressor Siemens EQ9» still has the grinder role"
+ },
+ {
+  "kind": "note",
+  "intent": "coffee.machine_care",
+  "detail": "one general shop of the 23 adds household products (cleaners, laundry and septic pods, fridge and dishwasher parts); they have no role (round 4 vetoes), so they leave the market numbers. The public method text is written by the code (no pack field), so the note stays here."
+ },
+ {
+  "kind": "note",
+  "intent": "coffee.capsules",
+  "detail": "capsule systems with no maker quote read (iperEspresso, Bialetti, Senseo, Uno System, Lavazza Firma, Cafissimo): read as their own value (never «missing») and always «Nu știm» on a buyer; a block or a fit needs the maker page of each system"
  }
 ]
