@@ -1,0 +1,40 @@
+{
+ "id": "moka_induction_unread",
+ "slot": "hob",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "moka_pot"
+ ],
+ "src": {
+  "kind": "decision",
+  "verified": true,
+  "text": "twin of moka_induction: a moka pot whose page does not say yes or no on induction is unknown on an induction hob (a hob of another kind needs nothing)"
+ },
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.induction",
+      "empty": true
+     },
+     {
+      "p": "h.hob",
+      "eq": "induction"
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu spune dacă ibricul merge pe inducție (materialul singur nu ajunge); verifică să aibă bază pentru inducție."
+  }
+ ],
+ "note": "unknown twin (round 4, 2026-12-12): writes only «Nu știm», never a block or a fit",
+ "evidence_id": "bosch_ferromagnetic",
+ "evidence_ids": [
+  "bosch_ferromagnetic",
+  "bialetti_plate"
+ ],
+ "evidence_url": "https://www.bosch-home.co.uk/customer-service/get-support/hobs/induction-hob-pans",
+ "evidence_quote": "only ferromagnetic cookware is suitable"
+}

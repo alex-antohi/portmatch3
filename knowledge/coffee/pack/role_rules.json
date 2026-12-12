@@ -36,7 +36,7 @@
   {
    "re": "\\bfiltr\\w*\\s+(?:\\w+\\s+)?(?:de\\s+)?apa\\b|\\bcartus\\w*\\s+filtr\\w*|\\baqua\\s?clean\\b|\\bclaris\\b|\\bbrita\\s+inten?za\\b|\\bintenza\\b|\\bdlsc\\s?002\\b|\\bpro\\s?aqua\\b",
    "role": "coffee_water_filter",
-   "unless": "^(?:suport|capac)\\b|\\baspirati\\w*\\b|^(?:espressor|aparat|cana|carafa|kit)\\w*|\\b(?:watercooler\\w*|chiuvet\\w*|ionizator\\w*|osmoz\\w*|purificator\\w*|abonament\\w*|robinet\\w*|dozator\\w*|potabil\\w*)\\b|\\bbwt\\b|\\bbest(?:max|taste|protect|drink|min|ico)\\b|\\bpurity\\b|\\bcuno\\b|\\beverpure\\b|\\bcap\\s+(?:de\\s+)?filtr\\w*|\\bmicrofiltr\\w*|\\b(?:profine|vending|frigider\\w*|karcher|aspirator\\w*|calcat|fier)\\b"
+   "unless": "^(?:suport|capac)\\b|\\baspirati\\w*\\b|^(?:espressor|aparat|cana|carafa|kit)\\w*|\\b(?:watercooler\\w*|chiuvet\\w*|ionizator\\w*|osmoz\\w*|purificator\\w*|abonament\\w*|robinet\\w*|dozator\\w*|potabil\\w*)\\b|\\bbwt\\b|\\bbest(?:max|taste|protect|drink|min|ico)\\b|\\bpurity\\b|\\bcuno\\b|\\beverpure\\b|\\bcap\\s+(?:de\\s+)?filtr\\w*|\\bmicrofiltr\\w*|\\b(?:profine|vending|frigider\\w*|karcher|aspirator\\w*|calcat|fier)\\b|\\bfrigorific\\w*|\\bside\\s+by\\s+side\\b|\\b3m\\b"
   },
   {
    "re": "\\bcapsul\\w*\\s+(?:\\w+\\s+)?(?:reutilizabil|reincarcabil|refolosibil)\\w*|\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*\\s+capsul\\w*",
@@ -67,12 +67,12 @@
   {
    "re": "\\bgarnitur\\w*\\b.*\\b(?:grup\\w*|port\\W?a?filtr\\w*|cap\\s+(?:de\\s+)?preparare|suport\\s+filtru)\\b|\\bgarnitur\\w*\\b.*\\b\\d{2}(?:[.,]\\d)?\\s?[x×]\\s?\\d{2}|\\bgroup\\s+gasket\\b",
    "role": "group_gasket",
-   "unless": "^(?:espressor|aparat|ibric|cafetier)\\w*|\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\b\\d+\\s*(?:-\\s*\\d+\\s*)?(?:cesti|ceasca|cupe|cupa)\\b|\\bpiston\\b|\\bcontrapiston\\b|\\b(?:rezervor\\w*|valv\\w*|furtun\\w*|duza|duze|electroventil\\w*|electrovalv\\w*|boiler\\w*|pomp\\w*|supap\\w*|robinet\\w*|o-?ring\\w*|service|intretinere|infuz\\w*)\\b|\\bracord\\w*\\b"
+   "unless": "^(?:espressor|aparat|ibric|cafetier)\\w*|\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\b\\d+\\s*(?:-\\s*\\d+\\s*)?(?:cesti|ceasca|cupe|cupa)\\b|\\bpiston\\b|\\bcontrapiston\\b|\\b(?:rezervor\\w*|valv\\w*|furtun\\w*|duza|duze|electroventil\\w*|electrovalv\\w*|boiler\\w*|pomp\\w*|supap\\w*|robinet\\w*|o-?ring\\w*|service|intretinere|infuz\\w*)\\b|\\bracord\\w*\\b|\\b(?:frigider\\w*|frigorific\\w*|usa|vase|evacuare)\\b"
   },
   {
    "re": "\\b(?:distribuitor|nivelator|leveler|distributor)\\w*\\b|\\bwdt\\b",
    "role": "coffee_distributor",
-   "unless": "^(?:tamper|presor)\\w*|^(?=.*\\b(?:wdt|ace)\\b)(?!.*(?:4[5-9]|5\\d)(?:[.,]\\d+)?\\s?mm\\b)|\\b(?:apa|lapte|duza|capac|ornament|complet|espressor\\w*|delonghi|gaggia)\\b|\\b(?:jura|saeco|philips|krups|siemens|melitta|nivona|bosch|ecam|esam|infuz\\w*)\\b|\\bautomat\\w*\\b|^motor\\w*|\\bpalete\\b"
+   "unless": "^(?:tamper|presor)\\w*|^(?=.*\\b(?:wdt|ace)\\b)(?!.*(?:4[5-9]|5\\d)(?:[.,]\\d+)?\\s?mm\\b)|\\b(?:apa|lapte|duza|capac|ornament|complet|espressor\\w*|delonghi|gaggia)\\b|\\b(?:jura|saeco|philips|krups|siemens|melitta|nivona|bosch|ecam|esam|infuz\\w*)\\b|\\bautomat\\w*\\b|^motor\\w*|\\bpalete\\b|\\b(?:farfuri\\w*|rezistent\\w*)\\b"
   },
   {
    "re": "\\btamper\\w*\\b|\\bpresor\\w*\\b|\\btasator\\w*\\b",
@@ -82,7 +82,7 @@
   {
    "re": "\\b(?:palnie|funnel|dosing\\s+ring)\\b|\\binel\\w*\\s+(?:de\\s+)?dozare\\b",
    "role": "dosing_funnel",
-   "unless": "\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\b\\d+\\s*(?:-\\s*\\d+\\s*)?(?:cesti|ceasca|cupe|cupa)\\b|\\b(?:rasnit\\w*|macinat\\w*|zat)\\b|\\b(?:jura|saeco|philips|krups|siemens|melitta|nivona|bosch|ecam|esam|infuz\\w*)\\b|\\bapa\\b|\\bnecta\\b|\\b(?:wittenborg|schaerer|wmf|mixer\\w*|necta|vending|bianchi)\\b"
+   "unless": "\\b(?:bialetti|moka|brikka|ibric\\w*|cafetier\\w*)\\b|\\b\\d+\\s*(?:-\\s*\\d+\\s*)?(?:cesti|ceasca|cupe|cupa)\\b|\\b(?:rasnit\\w*|macinat\\w*|zat)\\b|\\b(?:jura|saeco|philips|krups|siemens|melitta|nivona|bosch|ecam|esam|infuz\\w*)\\b|\\bapa\\b|\\bnecta\\b|\\b(?:wittenborg|schaerer|wmf|mixer\\w*|necta|vending|bianchi)\\b|\\b(?:vase|sare|spalat)\\b"
   },
   {
    "re": "^(?:sita|site|cos|cosuri|filtru)\\b.*\\b(?:portafiltr\\w*|port[\\s-]?filtr\\w*|espresso|\\d\\s?(?:cesti|cani|g)\\b|simpl\\w*|dubl\\w*|presurizat\\w*)|\\bfilter\\s+basket\\b|^(?:set\\s+)?sit[ae]\\s+(?:\\w+\\s+){0,2}?(?:(?:4[5-9]|5\\d)(?:[.,]\\d+)?\\s?mm|single|dubl\\w*|simpl\\w*|ims|vst|b\\.?i\\.?t\\b)",
@@ -129,6 +129,76 @@
   }
  ],
  "veto": [
+  {
+   "role": "coffee_capsule",
+   "re": "^(?:suport|recipient\\w*|capac\\w*|cutie|organizator|dozator|sertar|tava|stand|zahar|sirop|kit|palete|pahar\\w*|can[ai]|cest\\w*|ceasc\\w*)\\b|^cafea\\s+(?:boabe|macinata)\\b|^set\\s+\\d+\\s+(?:de\\s+)?(?:cesti|pahare)\\b|\\bsuport\\s+(?:\\w+\\s+)?capsul|\\brecipient\\w*\\s+(?:pentru\\s+)?capsul|\\bcapace\\b|\\b(?:detergent\\w*|rufe|spalari|fos[ae]\\w*|septic\\w*|hidrosolubil\\w*|wc)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "reusable_capsule",
+   "re": "^(?:suport|recipient\\w*|cutie|organizator|dozator)\\b|\\bcapace\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_descaler",
+   "re": "\\b(?:baie|bagno|wc|cabin\\w*|vetr[oi]|doccia|sanitar\\w*|geam\\w*|oglinzi|pardosel\\w*|rufe|spalat|vase|bucatari\\w*|crom|argint|mobilier|javel|inalbitor|hipoclorit|antiaburire|chanteclair|chante\\s+claire|viakal|calgon|quasar|cif|smac|felce\\s+azzurra|wpro|rowenta)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_cleaner",
+   "re": "\\b(?:baie|bagno|wc|cabin\\w*|vetr[oi]|doccia|sanitar\\w*|geam\\w*|oglinzi|pardosel\\w*|rufe|spalat|vase|bucatari\\w*|crom|argint|mobilier|javel|inalbitor|hipoclorit|antiaburire|chanteclair|chante\\s+claire|viakal|calgon|quasar|cif|smac|felce\\s+azzurra|wpro|rowenta)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_water_filter",
+   "re": "\\bfrigider\\w*|\\bfrigorific\\w*|\\bside\\s+by\\s+side\\b|\\b3m\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "espresso_portafilter",
+   "re": "\\bespressor\\w*\\s+pentru\\s+acasa\\b",
+   "to": "espresso_machine"
+  },
+  {
+   "role": "espresso_portafilter",
+   "re": "\\btamper\\w*",
+   "to": "tamper"
+  },
+  {
+   "role": "espresso_portafilter",
+   "re": "\\bcosulet\\w*",
+   "to": "filter_basket"
+  },
+  {
+   "role": "espresso_portafilter",
+   "re": "\\bsuport\\s+(?:\\w+\\s+){0,2}?(?:pentru\\s+)?portafiltr|\\bstand\\b|\\bstatie\\b|\\bcurat\\w*|\\bperi[ei]\\b|\\bcapete\\b|\\bwdt\\b|\\bdistribuitor\\w*|^(?:rezistent\\w*|arc)\\b|\\brezistent\\w*\\b|\\bboiler\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "tamper",
+   "re": "\\bespressor\\w*\\s+portabil\\w*|\\bkit\\s+manometru\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "capsule_machine",
+   "re": "\\bspumar\\w*\\s+(?:a\\s+)?laptelui\\b|\\bspumator\\w*|\\bfrother\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "\\bpachet\\s+(?:home\\s+)?barista\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "\\bespressor\\w*\\s+automat\\w*\\s+(?:\\w+\\s+)?cu\\s+rasnit",
+   "to": "espresso_machine"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "^rasnit\\w*\\s+(?:de\\s+)?cafea\\s+(?:espressor|jura|saeco|philips|delonghi|siemens|bosch)\\b",
+   "to": "uncertain"
+  },
   {
    "role": "coffee_capsule",
    "re": "^(?:espressor|aparat)\\w*",

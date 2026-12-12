@@ -99,7 +99,12 @@
       "0009_aeropress_filter_size.json",
       "0010_moka_induction.json",
       "0011_grinder_burr_size.json",
-      "0012_machine_water_filter.json"
+      "0012_machine_water_filter.json",
+      "0013_pf_size_unread.json",
+      "0014_capsule_unread.json",
+      "0015_water_filter_unread.json",
+      "0016_burr_unread.json",
+      "0017_moka_induction_unread.json"
      ]
     }
    }

@@ -1,5 +1,7 @@
 [
  "milk_ml",
  "paper_filter_for",
- "machine_kind"
+ "machine_kind",
+ "filter_compat",
+ "capsule_compat"
 ]

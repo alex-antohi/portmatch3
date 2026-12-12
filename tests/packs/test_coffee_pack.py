@@ -236,6 +236,8 @@ def test_fit_ports(pack):
     assert not set(fp) & set(pack['port_optional'])
     assert 'coffee_grinder' in fp['burr_mm']['roles'] and 'espresso_machine' in fp['water_filter']['roles']   # round 3: host ports
     assert 'machine_kind' not in fp and pack['port_applies']['water_filter'] == {'espresso_machine': {'machine_kind': 'bean_to_cup'}}
+    # round 4: the «compatibil» claims of capsules and cartridges are flags (optional, never counted as missing)
+    assert {'filter_compat', 'capsule_compat'} <= set(pack['port_optional']) and not {'filter_compat', 'capsule_compat'} & set(fp)
 
 
 # ---------------------------------------------------------------- roles: catalogue, scope, groups
@@ -425,6 +427,61 @@ ROWS = [
     R(121, 'Expresor automat profesional Jura X8, Platin', [], {}, 'CLARIS sistem de filtrare. CLARIS Pro Smart & CLARIS Pro Smart maxi.'),
     R(122, 'Filtru de apa Claris Pro Smart+ Jura', [], {}),                         # the professional cartridge is another type
     R(123, 'Expresor automat profesional Jura WE8', [], {}, 'CLARIS sistem de filtrare. CLARIS Pro Smart+ & CLARIS Smart+.'),   # two types: unknown
+    # round 4 (2026-12-12): review round 1 fixes (invented rows in the forms the review found)
+    R(124, 'Filtru Eurofilter WF046 compatibil AquaClean CA6903/10', ['Filtre de apa'], {},
+      'Filtrul se potrivește în locașul AquaClean la modelele confirmate Philips și Saeco.'),   # a third-party cartridge
+    R(125, 'Filtru compatibil DeLonghi DLSC002 WF042 – Eurofilter', [], {}),
+    R(126, 'Filtru de apă Philips AquaClean CA6903/10, original', [], {}, 'Se folosește în espressoarele Philips și Saeco cu AquaClean.'),
+    R(127, 'Suport Capsule Sara Compatibil Dolce Gusto', ['Capsule Dolce Gusto'], {}),          # a stand for 28 capsules
+    R(128, 'Suport capsule Krups Dolce Gusto Infinissima KP170', [], {}),
+    R(129, 'Recipient pentru capsule DeLonghi Nespresso, 5313265761', ['Nespresso'], {}),       # a machine part
+    R(130, 'Capace de schimb SEALPOD 100 buc. pentru Nespresso', ['Capsule Nespresso'], {}),   # lids of a reusable capsule
+    R(131, 'Dash Pods Classico, capsule detergent pentru rufe, 44 spălări', [], {}),
+    R(132, 'Set Capsule Hidrosolubile Septice Pentru Fose Biologice WC, 12 buc', [], {}),
+    R(133, 'Cafea boabe Arabica Cremoso, 1 KG, Capsulino', [], {}),                              # a brand name with «capsul»
+    R(134, 'Zahar Brun Pliculete 100 BUC, Capsulino', [], {}),
+    R(135, 'Eureka Tamper cu prindere perfecta D53 mm -58.3 mm', [], {}),                       # two sizes: no size
+    R(136, 'Nivelator Edream, Baza inox 58.5 mm, Ajustabil', [], {'Compatibil': '57-58 mm'},
+      'Diametru baza 58.5 mm | – potrivit pentru portafiltrele de 58 mm'),                        # the portafilter size is not the base
+    R(137, 'Lavazza Qualita Rossa Capsule Nespresso aluminiu 10 buc', [], {},
+      'Lavazza Qualita Rossa Capsule Nespresso aluminiu 10 buc – capsule compatibile Nespresso® Original, espresso echilibrat.'),
+    R(138, 'Capsule Cafea Mokaccino, 12 capsule, compatibile cu Tchibo Cafissimo, Caffitaly si Beanz', [], {}),   # three systems
+    R(139, 'Filtru de apa pentru combina frigorifica side by side, LG, WF010, EUROFILTER', ['Filtre de apa'], {}),
+    R(140, 'Cartuș filtru apa 3M CS-51', [], {}),                                               # a plumbed-in cartridge
+    R(141, 'Solutie Anticalcar Pentru Baie Chanteclair, 625 ml', [], {}),
+    R(142, 'Spuma Activa Detartranta Pentru WC, 625 ml', [], {}),
+    R(143, 'Tablete 3 in 1 anticalcar si degresant pentru masina de spalat, 12 buc', [], {}),
+    R(144, 'Palnie pentru sare masina de spalat vase', [], {}),
+    R(145, 'Garnitura usa frigider pentru aparate frigorifice, 57,5 x 99 x 1,5 cm', [], {}),
+    R(146, 'Set 2 Produse – Soluție Curățare Geamuri cu Alcool 580 ml + Detergent Pardoseli', [], {}),
+    R(147, 'Timemore suport silicon pentru portafiltru Magic Cube', [], {}),
+    R(148, 'Edream Stand de tampare pentru portafiltru', [], {}),
+    R(149, 'Curatator automat portafiltru cafenele - Negru', [], {}),
+    R(150, 'Rezistenta boiler 1000W aparat de cafea cu portafiltru Delonghi EC', [], {}),
+    R(151, 'Arc portafiltru Philips 996530011667', [], {}),
+    R(152, 'Joe Frex WDT Distribuitor cafea în portafiltru', [], {}),
+    R(153, 'Gemilai Ele G3028A - Espressor pentru acasa, Sistem Hybrid Boiler, Portafiltru 58 mm', [], {}),
+    R(154, 'PuqPress M5 D58.3 mm – Tamper Automat Profesional pentru Portafiltru', ['Portafiltre'], {}),
+    R(155, 'Flair Classic + Kit Manometru + Tamper Espressor Portabil', [], {}),                 # a portable espresso kit
+    R(156, 'Aparat pentru spumarea laptelui Caffitaly Buongiorno, White', [], {}),               # a milk frother
+    R(157, 'PACHET BARISTA: Gaggia Classic UP + Rasnita Eureka Mignon Zero 55 S + ACCESORII', [], {}),
+    R(158, 'Rasnita Cafea Espressor Siemens EQ9', [], {}),                                      # a part of a bean-to-cup machine
+    R(159, 'Rasnita Cafea Jura P.A.G.', [], {}),
+    R(160, 'Bartscher KV1 Deluxe – Espressor automat premium cu rasnita integrata', [], {}),
+    R(161, 'Espressor La Marzocco Linea Micra – Negru', [], {}),
+    R(162, 'Espressor illy Francis Francis X7.1 – Negru', [], {}),
+    R(163, 'Espressor Lelit Mara PL62T', [], {}),
+    R(164, 'Espressor HEINNER HEM-350WH', [], {}),
+    R(165, 'Espressor Lavazza LB 300 Classy Mini', [], {}),
+    R(166, 'Espressor Tchibo Esperto 2 Milk negru', [], {}),
+    R(167, 'Espressor Gaggia Classic E24 Blue', [], {}),
+    R(168, 'Aparat de cafea Carimali Cento 2 groupuri', [], {}),
+    R(169, 'ESPRESSOR BIALETTI CF80 CUORE ALB', [], {}),
+    R(170, 'Aparat de cafea de voiaj Staresso (roz)', [], {}),
+    R(171, 'Espressor Lavazza Ep Mini, Negru', [], {}),
+    R(172, 'Espressor Automat Saeco Dually Espresso Point (rezervor independent)', [], {}),
+    R(173, 'Filtru de apa Jura Claris Smart/compatibil Claris Blue', [], {}),                  # a JURA page: «compatibil» is a claim too (unknown, safe)
+    R(174, 'Tamper 53 mm, 58 mm', [], {}),
 ]
 WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
               'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
@@ -443,7 +500,16 @@ WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puc
               'espresso_machine', 'coffee_grinder', 'uncertain', 'uncertain', 'espresso_machine', 'espresso_machine', 'grinder_burr',
               'uncertain', 'uncertain', 'uncertain', 'uncertain', 'grinder_burr', 'uncertain',
               'uncertain', 'uncertain', 'uncertain', 'espresso_machine', 'uncertain', 'coffee_grinder', 'coffee_grinder',
-              'espresso_machine', 'coffee_water_filter', 'espresso_machine']
+              'espresso_machine', 'coffee_water_filter', 'espresso_machine',
+              # round 4
+              'coffee_water_filter', 'coffee_water_filter', 'coffee_water_filter', 'uncertain', 'uncertain', 'uncertain', 'uncertain',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'tamper', 'coffee_distributor', 'coffee_capsule', 'coffee_capsule',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'espresso_machine', 'tamper',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'espresso_machine',
+              'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
+              'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
+              'coffee_water_filter', 'tamper']
 
 
 def _val(v):
@@ -466,9 +532,9 @@ def test_shop_rows_values(built):
     assert sp['1'] == {'pf_mm': 58} and sp['2'] == {'pf_mm': 58.35} and sp['3'] == {'pf_mm': 58.5} and sp['4'] == {'pf_mm': 51}
     assert sp['5'] == {'pf_mm': 53} and sp['6'] == {'pf_mm': 58.5} and sp['7'] == {'pf_mm': 54} and sp['8'] == {'pf_mm': 58} and sp['9'] == {'pf_mm': 58}
     assert sp['10']['pf_range_mm']['lo'] == 57 and sp['10']['pf_range_mm']['hi'] == 58.4 and 'pf_mm' not in sp['10']   # a range is never one size
-    assert sp['11'] == {'capsule_system': 'nespresso_original'} and sp['12'] == {'capsule_system': 'nespresso'}   # «Nespresso» alone: no line
+    assert sp['11'] == {'capsule_system': 'nespresso_original'} and sp['12'] == {'capsule_system': 'nespresso', 'capsule_compat': 'yes'}   # «Nespresso» alone: no line
     assert sp['13'] == {'capsule_system': 'nespresso_vertuo'} and sp['14'] == {'capsule_system': 'dolce_gusto'} and sp['15'] == {'capsule_system': 'tassimo'}
-    assert sp['16'] == {'capsule_system': 'nespresso_original'}   # «Lavazza» is a brand, not the A Modo Mio system
+    assert sp['16'] == {'capsule_system': 'nespresso_original', 'capsule_compat': 'yes'}   # «Lavazza» is a brand, not the A Modo Mio system
     assert sp['17'] == {'capsule_system': 'lavazza_amm'} and sp['18'] == {'capsule_system': 'nespresso_original'}
     assert sp['19'] == {'water_filter': 'philips_aquaclean'} and sp['20'] == {'water_filter': 'bsh_intenza'} and sp['21'] == {'water_filter': 'delonghi'}
     assert sp['22'] == {'burr_mm': 64} and sp['23'] == {'burr_mm': 54}
@@ -487,7 +553,7 @@ def test_shop_rows_values(built):
     assert sp['54'].get('pf_mm') is None               # «57 sau 57 mm» (a list) is never one size; the title range is 57-58
     assert sp['55'] == {'pf_mm': 58.35}                # «aparat cu grup de 58 mm» is the machine, not the tamper
     assert sp['56'] == {'paper_filter_for': 'kalita'} and sp['57'] == {'paper_filter_for': 'espresso'}
-    assert sp['83'] == {'capsule_system': 'lavazza_ep'} and sp['84'] == {}
+    assert sp['83'] == {'capsule_system': 'lavazza_ep'} and sp['84'] == {'capsule_compat': 'yes'}
     assert sp['76'] == {'pf_mm': 58} and sp['77'] == {'pf_mm': 58} and sp['78'] == {'paper_filter_for': 'espresso'} and sp['82'] == {}
     assert sp['59'] == {'aeropress_size': 'standard', 'paper_filter_for': 'aeropress'}
     # round 3: the grinder's burr size and the machine's water filter and kind
@@ -504,6 +570,22 @@ def test_shop_rows_values(built):
     assert sp['121'] == {'water_filter': 'jura_claris_pro', 'machine_kind': 'bean_to_cup'} and sp['122'] == {'water_filter': 'jura_claris_pro'}
     assert sp['123'] == {'machine_kind': 'bean_to_cup'}   # CLARIS Pro and CLARIS Smart on one page: never one type
     assert sp['105'] == {'machine_kind': 'bean_to_cup'} and sp['106'] == {'machine_kind': 'portafilter'} and sp['107'] == {'burr_mm': 65}
+    # round 4: third-party cartridges and capsules say so; two sizes or systems on one page are no value
+    assert sp['124'] == {'water_filter': 'philips_aquaclean', 'filter_compat': 'yes'}
+    assert sp['125'] == {'water_filter': 'delonghi', 'filter_compat': 'yes'}
+    assert sp['126'] == {'water_filter': 'philips_aquaclean'}          # «se folosește în ... cu AquaClean»: the maker's own cartridge
+    assert sp['173'] == {'water_filter': 'jura_claris', 'filter_compat': 'yes'}
+    assert sp['135'] == {} and sp['174'] == {}                         # «D53 mm -58.3 mm», «53 mm, 58 mm»: two sizes
+    assert sp['136']['pf_mm'] == 58.5 and sp['136']['pf_range_mm']['lo'] == 57   # «portafiltrele de 58 mm» is the machine, not the base
+    assert sp['137'] == {'capsule_system': 'nespresso_original', 'capsule_compat': 'yes'}   # «compatibile» in the description
+    assert sp['138'] == {'capsule_compat': 'yes'}                      # Cafissimo, Caffitaly and Beanz: three systems, no value
+    assert sp['154'] == {'pf_mm': 58.3}
+    assert sp['160'] == {'machine_kind': 'bean_to_cup'}
+    for i in ('161', '163', '164', '167', '168'):
+        assert sp[i] == {'machine_kind': 'portafilter'}, i
+    for i in ('162', '165', '166', '169', '171', '172'):
+        assert sp[i] == {'machine_kind': 'capsule'}, i
+    assert sp['170'] == {'machine_kind': 'other'}
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -583,6 +665,28 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('121', {}, {'water_filter': 'jura_claris_pro'}, 'fits', None),
     ('122', {}, {'water_filter': 'jura_claris'}, 'unknown', 'water_filter'),
     ('96', {}, {'water_filter': 'jura_claris_pro'}, 'unknown', 'water_filter'),
+    # round 4: review round 1 (0 false fits)
+    ('124', AQC, {}, 'unknown', 'water_filter'),                     # a third-party «compatibil AquaClean» cartridge: never fits
+    ('124', BSH, {}, 'block', 'water_filter'),                       # it is still made for the AquaClean slot
+    ('125', {}, {'water_filter': 'delonghi'}, 'unknown', 'water_filter'),
+    ('126', AQC, {}, 'fits', None),                                  # the maker's own cartridge still fits
+    ('127', DG, {}, 'unknown', None),                                # a capsule stand is no capsule
+    ('135', P58, {}, 'unknown', 'pf'),                               # two sizes in the title
+    ('174', P58, {}, 'unknown', 'pf'),
+    ('136', P58, {}, 'unknown', 'pf'),                               # a 58,5 mm base on a 58 mm buyer, although the page range fits
+    ('137', ORIG, {}, 'warn', 'capsule_note'),                       # «compatibile Nespresso Original» in the description (P5)
+    ('138', {}, {'capsule_system': 'caffitaly'}, 'unknown', 'capsule'),   # three systems named: no system
+    ('16', ORIG, {}, 'warn', 'capsule_note'),
+    # the unknown twins: a missing product value with a buyer value is «Nu știm», never «Se potrivește»
+    ('37', P58, {}, 'unknown', 'pf'),                                # a tamper with no one size
+    ('82', P58, {}, 'unknown', 'pf'),
+    ('90', G54, {}, 'unknown', 'burr'),                              # a grinder page with no burr size
+    ('81', G54, {}, 'unknown', 'burr'),                              # a burr set with no size
+    ('99', AQC, {}, 'unknown', 'water_filter'),                      # a bean-to-cup machine page with no filter
+    ('68', AQC, {}, 'unknown', 'water_filter'),
+    ('36', IND, {}, 'unknown', 'hob'),                               # «aluminiu» alone: the page does not say
+    ('35', DG, {}, 'unknown', None),
+    ('161', AQC, {}, 'unknown', None),                               # a portafilter machine has no cartridge: no part either
 ]
 
 

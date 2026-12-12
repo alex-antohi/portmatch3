@@ -1,0 +1,53 @@
+{
+ "id": "water_filter_unread",
+ "slot": "water_filter",
+ "kind": "table",
+ "basis": "identity",
+ "roles": [
+  "coffee_water_filter",
+  "espresso_machine"
+ ],
+ "src": {
+  "kind": "decision",
+  "verified": true,
+  "text": "twin of water_filter_system and machine_water_filter: a cartridge with no filter system, or a machine (bean-to-cup or of unknown kind) that names none, is unknown on a buyer who gave his filter"
+ },
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.water_filter",
+      "empty": true
+     },
+     {
+      "not": {
+       "p": "h.water_filter",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.machine_kind",
+       "in": [
+        "portafilter",
+        "capsule",
+        "other"
+       ]
+      }
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie ce filtru de apă e (sau ce filtru folosește espressorul); verifică să fie {h.water_filter|lab:water_filter}."
+  }
+ ],
+ "note": "unknown twin (round 4, 2026-12-12): writes only «Nu știm», never a block or a fit",
+ "evidence_id": "philips_aquaclean_only",
+ "evidence_ids": [
+  "philips_aquaclean_only",
+  "bosch_filter_bosch"
+ ],
+ "evidence_url": "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
+ "evidence_quote": "Please use only Philips AquaClean water filter"
+}

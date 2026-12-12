@@ -22,7 +22,7 @@
   "to": "mm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<!\\d[-–])(?<!\\d [-–])(?<!\\d[-–] )(?<!\\d [-–] )(?<!sau )(?<!si )(?<!or )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)",
+   "(?<![\\d.,/])(?<!/ )(?<!\\d, )(?<!\\d[-–])(?<!\\d [-–])(?<!\\d[-–] )(?<!\\d [-–] )(?<!sau )(?<!si )(?<!or )(?<!mm[-–/])(?<!mm [-–/])(?<!mm[-–/] )(?<!mm [-–/] )(?<!mm, )(?<!mm,)(?<!portafiltrele de )(?<!portafiltre de )(?<!portafiltrelor de )((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)\\s?mm\\b(?!\\s*[-–/]\\s*\\d)(?!\\s*,\\s*(?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?\\s?mm)",
    "ø\\s?((?:4[5-9]|5\\d)(?:[.,]\\d{1,2})?)(?![\\d.,])(?!\\s*[-–/]\\s*\\d)"
   ]
  },
@@ -114,8 +114,32 @@
    ],
    "ese": [
     "\\bese\\b"
+   ],
+   "cafissimo": [
+    "\\bcafissimo\\b"
    ]
-  }
+  },
+  "note": "round 4 (2026-12-12): «Cafissimo» is read as its own value so that a page that names Cafissimo, Caffitaly and Beanz is a conflict (no value); one system the rule does not know is «Nu știm»"
+ },
+ "capsule_compat": {
+  "type": "enum",
+  "keys": [],
+  "roles": [
+   "coffee_capsule",
+   "reusable_capsule"
+  ],
+  "sources": [
+   "spec",
+   "title",
+   "desc"
+  ],
+  "list_cue": "(?=\\bcompatib)",
+  "enum": {
+   "yes": [
+    "\\bcompatib\\w*\\s+(?:cu\\s+)?(?:\\w+\\W{1,3}){0,3}?(?:nespresso|original|vertuo|dolce\\s?gusto|tassimo|modo\\s?mio|lavazza|caffitaly|cafissimo|k[\\s-]?fee|espresso\\s+point|aparat\\w*|espressoar\\w*|sistem\\w*|masin\\w*)"
+   ]
+  },
+  "note": "written 2026-12-12 (coffee round 4): a capsule page that says «compatibil(e) ...» (title, spec or description) is a third-party capsule: P5 warns. A flag: optional, never counted as missing."
  },
  "water_filter": {
   "type": "enum",
@@ -164,6 +188,26 @@
     "\\bpro\\s?aqua\\b"
    ]
   }
+ },
+ "filter_compat": {
+  "type": "enum",
+  "keys": [],
+  "roles": [
+   "coffee_water_filter"
+  ],
+  "sources": [
+   "spec",
+   "title",
+   "desc"
+  ],
+  "list_cue": "(?=\\bcompatib)",
+  "enum": {
+   "yes": [
+    "\\bcompatib\\w*\\s+(?:cu\\s+)?(?:\\w+\\W{1,3}){0,2}?(?:aqua\\s?clean|claris|brita|inten?za|dlsc\\s?\\d+|ca\\s?6903|ca\\s?6702|tcz\\s?7003|tz\\s?70003|pro\\s?aqua|ser\\s?3017|f\\s?088)\\b",
+    "\\b(?:eurofilter|wessper|scanpart|aquafilter)\\b"
+   ]
+  },
+  "note": "written 2026-12-12 (coffee round 4): a cartridge that says it is «compatibil <system>» or carries a third-party filter brand (Eurofilter, Wessper, ...) is not the maker's cartridge: the water filter rule gives «Nu știm», never a fit. A flag: optional, never counted as missing; in the description only the words after «compatib...» are read."
  },
  "burr_mm": {
   "type": "number",
@@ -333,7 +377,7 @@
   ],
   "enum": {
    "bean_to_cup": [
-    "(?<!semi-)(?<!semi )(?<!semi)\\b(?:super\\W?|complet\\s+)?automat\\w*\\b(?!.*\\b(?:\\d\\s?gr(?:up\\w*)?|grup\\w*|portafiltru)\\b)",
+    "(?<!semi-)(?<!semi )(?<!semi)\\b(?:super\\W?|complet\\s+)?automat\\w*\\b(?!.*\\b(?:\\d\\s?gr(?:up\\w*)?|grup\\w*|portafiltru|espresso\\s+point|capsul\\w*|iperespresso|dually|esperto)\\b)",
     "\\bcafea\\s+boabe\\b",
     "\\bbean\\W?to\\W?cup\\b",
     "\\blattego\\b"
@@ -346,7 +390,14 @@
     "\\b\\d\\s?gr(?:up\\w*)?\\b",
     "\\bgrup\\w*\\b",
     "\\be\\s?61\\b",
-    "\\bdual\\s+boiler\\b"
+    "\\bdual\\s+boiler\\b",
+    "\\blinea\\s+(?:micra|mini|classic)\\b",
+    "\\bla\\s+marzocco\\b",
+    "\\blelit\\b",
+    "\\bgaggia\\s+classic\\b",
+    "\\bhem-?\\s?\\d{3,4}",
+    "\\bgroup\\w*\\b",
+    "\\bhx\\b"
    ],
    "capsule": [
     "\\bcapsul\\w*",
@@ -358,12 +409,20 @@
     "\\blavazza\\s+blue\\b",
     "\\bnespresso\\b",
     "\\bdolce\\s?gusto\\b",
-    "\\btassimo\\b"
+    "\\btassimo\\b",
+    "\\bfrancis[\\s-]+francis\\b",
+    "\\blb\\s?\\d{3,4}\\b",
+    "\\bep\\s+mini\\b",
+    "\\bdually\\b",
+    "\\besperto\\b",
+    "\\bcf\\s?\\d{2,3}\\b"
    ],
    "other": [
     "\\bmoka\\b",
     "\\bportabil\\w*",
-    "\\bnanopresso\\b"
+    "\\bnanopresso\\b",
+    "\\bvoiaj\\b",
+    "\\bstaresso\\b"
    ]
   }
  }

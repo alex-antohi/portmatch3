@@ -1,0 +1,43 @@
+{
+ "id": "capsule_unread",
+ "slot": "capsule",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "coffee_capsule",
+  "reusable_capsule"
+ ],
+ "src": {
+  "kind": "decision",
+  "verified": true,
+  "text": "twin of capsule_system: a capsule with no system (or several) is unknown on a buyer who gave his system"
+ },
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.capsule_system",
+      "empty": true
+     },
+     {
+      "not": {
+       "p": "h.capsule_system",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie pentru ce sistem e capsula (sau scrie mai multe); verifică să fie pentru {h.capsule_system|lab:capsule_system}."
+  }
+ ],
+ "note": "unknown twin (round 4, 2026-12-12): writes only «Nu știm», never a block or a fit",
+ "evidence_id": "nespresso_lines",
+ "evidence_ids": [
+  "nespresso_lines",
+  "tassimo_only"
+ ],
+ "evidence_url": "https://www.contact.nespresso.com/faq/pl/en/detail/7062",
+ "evidence_quote": "Vertuo capsules are only suitable for Vertuo coffee machines"
+}

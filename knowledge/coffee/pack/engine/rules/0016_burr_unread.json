@@ -1,0 +1,43 @@
+{
+ "id": "burr_unread",
+ "slot": "burr",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "grinder_burr",
+  "coffee_grinder"
+ ],
+ "src": {
+  "kind": "decision",
+  "verified": true,
+  "text": "twin of burr_size and grinder_burr_size: a burr set or a grinder with no burr diameter (or two) is unknown on a buyer who gave his burr size"
+ },
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.burr_mm",
+      "empty": true
+     },
+     {
+      "not": {
+       "p": "h.grinder_burr",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie diametrul frezelor; frezele tale au {h.grinder_burr} mm."
+  }
+ ],
+ "note": "unknown twin (round 4, 2026-12-12): writes only «Nu știm», never a block or a fit",
+ "evidence_id": "baratza_only_models",
+ "evidence_ids": [
+  "baratza_only_models",
+  "mahlkoenig_original_spec"
+ ],
+ "evidence_url": "https://www.baratza.com/en-fi/product/ring-burr-and-holder-for-conical-burr-grinders-sp0100801",
+ "evidence_quote": "This Ring Burr and Holder is only compatible with the following models"
+}

@@ -170,5 +170,30 @@
   "types": {
    "coffee.espresso_machine": "offer"
   }
+ },
+ {
+  "key": "filter_compat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "cartuș compatibil (nu al producătorului aparatului)",
+  "label_product_ro": "cartuș compatibil",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "coffee.coffee_water_filter": "offer"
+  }
+ },
+ {
+  "key": "capsule_compat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "capsulă compatibilă (alt producător decât sistemul)",
+  "label_product_ro": "capsulă compatibilă",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "coffee.coffee_capsule": "offer",
+   "coffee.reusable_capsule": "offer"
+  }
  }
 ]

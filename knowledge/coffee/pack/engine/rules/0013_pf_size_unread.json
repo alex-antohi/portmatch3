@@ -1,0 +1,52 @@
+{
+ "id": "pf_size_unread",
+ "slot": "pf",
+ "kind": "table",
+ "basis": "physical",
+ "roles": [
+  "tamper",
+  "coffee_distributor",
+  "puck_screen",
+  "espresso_portafilter",
+  "filter_basket",
+  "blind_basket",
+  "dosing_funnel"
+ ],
+ "src": {
+  "kind": "decision",
+  "verified": true,
+  "text": "twin of pf_tool_size and pf_class: a tamper, distributor, puck screen, portafilter, basket or funnel with no diameter (or two) and no page range is unknown on a buyer who gave his portafilter size; pf_range is covered here (a range missing too)"
+ },
+ "cases": [
+  {
+   "when": {
+    "all": [
+     {
+      "p": "sp.pf_mm",
+      "empty": true
+     },
+     {
+      "p": "sp.pf_range_mm",
+      "empty": true
+     },
+     {
+      "not": {
+       "p": "h.pf_class",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: pagina nu scrie un singur diametru al produsului (sau scrie două); verifică să fie pentru portafiltrul tău de {h.pf_class} mm."
+  }
+ ],
+ "note": "unknown twin (round 4, 2026-12-12): writes only «Nu știm», never a block or a fit",
+ "evidence_id": "breville_tamper_54",
+ "evidence_ids": [
+  "breville_tamper_54",
+  "delonghi_tamper_51"
+ ],
+ "evidence_url": "https://www.breville.com/en-au/product/BEA202WLW0ZAN1",
+ "evidence_quote": "Compatible with 54mm Breville portafilters."
+}

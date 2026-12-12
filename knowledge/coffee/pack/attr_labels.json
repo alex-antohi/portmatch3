@@ -12,5 +12,7 @@
  "hob": "tipul plitei",
  "milk_ml": "capacitatea canei (ml)",
  "paper_filter_for": "aparatul pentru care e filtrul",
- "machine_kind": "felul espressorului"
+ "machine_kind": "felul espressorului",
+ "filter_compat": "cartuș compatibil",
+ "capsule_compat": "capsulă compatibilă"
 }

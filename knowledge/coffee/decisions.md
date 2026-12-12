@@ -17,8 +17,8 @@ the moka pot rule, and adds what an espresso and capsule shop sells: capsules pe
 | P2 | A machine has ONE portafilter size. A portafilter, a basket, a blind basket or a dosing funnel of another class does not fit (block). The same class: a basket is a warning (fits most portafilters of the class, not all), a portafilter is unknown (the lugs differ between machines), a funnel fits | Breville Barista Express sheet, De'Longhi tamper page, Decent Espresso basket page | `pf_class` | physical (block) | breville_pf_54, delonghi_tamper_51, decent_baskets_most |
 | P3 | A range the page writes («57-58,4 mm») holds the buyer's portafilter size; outside it is a block that cites the page | the page itself; De'Longhi (a part names the portafilter sizes it fits) | `pf_range` | list (block only with the page quote) | delonghi_tamper_51 |
 | P4 | A capsule fits the machines of its own system. Nespresso Original and Vertuo never mix. A T DISC works only in TASSIMO. A page with a bare «Nespresso», Dolce Gusto vs NEO, Nespresso Professional, Lavazza Blue vs Espresso Point: unknown | Nespresso FAQ and shop pages, Which?, TASSIMO, NESCAFÉ Dolce Gusto FAQ, Lavazza | `capsule_system` | physical (block) | nespresso_lines, nespresso_interact, nespresso_vertuo_only, which_two_systems, tassimo_only, tassimo_own_design, nescafe_designed, lavazza_for_nespresso |
-| P5 | A same-system capsule that the sources say does not fit every machine: a Vertuo capsule (sizes), an A Modo Mio capsule (Espria, Magia, Fantasia), a third-party capsule «compatibil» with Original (most machines): a warning | Which?, Lavazza UK | `capsule_line_note` | practice (warn) | which_vertuo_sizes, which_third_party, lavazza_amm_exceptions |
-| P6 | A water filter cartridge fits the machines of its maker system (Philips / Saeco AquaClean, Bosch / Siemens BRITA Intenza, De'Longhi DLSC002, JURA CLARIS, Krups F088, Melitta Pro Aqua). Two types of one maker are unknown | Philips AquaClean page, Bosch TCZ7003 page | `water_filter_system` | identity (block) | philips_aquaclean_only, bosch_filter_bosch |
+| P5 | A same-system capsule that the sources say does not fit every machine: a Vertuo capsule (sizes), an A Modo Mio capsule (Espria, Magia, Fantasia), a third-party capsule «compatibil» with Original (most machines; «compatib...» in the title, the spec or the description, round 4): a warning | Which?, Lavazza UK | `capsule_line_note` | practice (warn) | which_vertuo_sizes, which_third_party, lavazza_amm_exceptions |
+| P6 | A water filter cartridge fits the machines of its maker system (Philips / Saeco AquaClean, Bosch / Siemens BRITA Intenza, De'Longhi DLSC002, JURA CLARIS, Krups F088, Melitta Pro Aqua). Two types of one maker are unknown. A third-party cartridge («compatibil AquaClean», Eurofilter, Wessper) is NOT the maker's cartridge: unknown on the buyer of that system, never a fit (round 4) | Philips AquaClean page, Bosch TCZ7003 page | `water_filter_system` | identity (block) | philips_aquaclean_only, bosch_filter_bosch |
 | P7 | A burr set of another diameter than the grinder does not fit. The same diameter is NOT proof: burrs are model-specific (unknown, never fits) | Baratza ring burr page, Mahlkönig X54 burr page | `burr_size` | physical (block) | baratza_only_models, mahlkoenig_original_spec |
 | P8 | V60 paper is sold per dripper size (01, 02, 03); another size is a warning | Hario UK (one domain) | `v60_filter_size` | practice (warn) | hario_v60_sizes |
 | P9 | Standard AeroPress filters fit Original, Clear, Premium, Go and Go Plus; the XL takes XL filters; a mismatch is a warning | AeroPress filter guide (one domain) | `aeropress_filter_size` | practice (warn) | aeropress_standard, aeropress_xl |
@@ -157,3 +157,42 @@ system, about 11 the portafilter size), moka pots 48 in 4 shops, no kettle role.
 - AI page reads (session mode): 38 values given on 8 shops (burr sizes, AquaClean), 0 dropped by the code; model numbers in titles were
   read only with «mm» («Dalla Corte DC TWO 65mm»).
 
+## Round 4 (2026-12-12): review round 1 fixes (3 false fits, the unknown twins, the row counts)
+The review of round 3 (docs/GOAL_STATUS.md «Review coffee (2026-12-11, round 1)») read all 379 fit verdicts and found 3 false fits.
+Changed (each with a test in `tests/packs/test_coffee_pack.py`, rows 124-174, and the generic `tests/packs/test_unknown_twins.py`):
+- Third-party water filter cartridges (P6): new flag `filter_compat` (yes when the title or spec says «compatibil <filter system>», when the
+  description says it after «compatib...», or when the title carries a third-party filter brand: Eurofilter, Wessper, Scanpart, Aquafilter).
+  `water_filter_system` gives «Nu știm» when such a cartridge is of the buyer's system (Philips: «use only Philips AquaClean water filter»);
+  another system still blocks. A JURA page «Claris Smart/compatibil Claris Blue» is read as a claim too (unknown, safe). The flag is
+  optional (`port_optional`): never counted as missing. «Se folosește în espressoarele ... cu AquaClean» is no claim (the maker's own text).
+- Third-party capsules (P5): new flag `capsule_compat`, read in the title, the spec and the description (the words after «compatib...» must
+  name a system or a machine). `capsule_line_note` warns when it or the title says «compatib». Optional, never counted. Many shop
+  descriptions of maker capsules also say «compatibile cu aparatele ...»: those warn on an Original buyer too (safe, it never blocks).
+- Capsule roles: stands, holders, cubes, «Recipient pentru capsule» machine parts, lids («Capace de schimb»), laundry pods, WC and
+  septic-tank «capsule», and the non-capsule products of a shop whose brand word contains «capsul» (coffee beans, sugar, syrups, cups,
+  paper cups, stirrers, kits) are not capsules (vetoes, also over a category role).
+- Two diameters in one title («D53 mm -58.3 mm», «53 mm, 58 mm») are no size (`pf_mm` reads neither). «pentru portafiltrele de 58 mm»
+  (plural: the machines it is for) is not the product's own diameter, so «Diametru baza 58.5 mm» is read and `pf_tool_size` runs
+  (58,5 on a 58 mm buyer = unknown, N2) even when the page range fits.
+- A page that names Cafissimo, Caffitaly and Beanz is three systems: `capsule_system` reads «Cafissimo» as its own value
+  (`cafissimo`), so the three names are a conflict (no value). One Cafissimo capsule gives «Nu știm» (a system the rule does not compare).
+- The unknown twins (0 false allows): a product with the value missing, on a buyer who gave the value, gets an explicit «Nu știm» part on
+  the main slot, never a silent fit: `pf_size_unread` (slot pf: a tamper, distributor, puck screen, portafilter, basket or funnel with no
+  diameter AND no page range; it covers `pf_tool_size`, `pf_class` and `pf_range`), `capsule_unread` (slot capsule), `water_filter_unread`
+  (slot water_filter: a cartridge with no system, or a bean-to-cup machine or a machine of unknown kind that names no filter),
+  `burr_unread` (slot burr: a burr set or a grinder with no diameter), `moka_induction_unread` (slot hob: an induction buyer and a page
+  that does not say yes or no). `pf_range` is exempt in the generic test: with a diameter and no range the size rules decide; a twin on
+  the range would hold back every right size fit.
+- Host rows (P12, P11): `machine_kind` reads more title words: portafilter (Linea Micra / Mini / Classic, La Marzocco, Lelit, Gaggia Classic,
+  HEM pump machines, «groupuri», HX), capsule (Francis Francis, Lavazza LB, EP Mini, Dually, Esperto, Bialetti CF), other (travel,
+  Staresso); «automat» next to «Espresso Point», «capsule», «Iperespresso», «Dually» or «Esperto» is not bean-to-cup. So `water_filter`
+  is counted on fewer machines that cannot take a cartridge. «Pachet (Home) Barista» bundles (machine + grinder), grinder parts of a
+  bean-to-cup («Rasnita cafea espressor Siemens EQ9», «Rasnita cafea Jura P.A.G.») have no role; «Espressor automat ... cu rasnita
+  integrata» is a machine: `burr_mm` is counted on grinders only.
+- Roles outside coffee: household descalers and cleaners (bath, WC, shower, window, floor, laundry, dishwasher, silver, furniture,
+  bleach; household brands Chanteclair, Viakal, Calgon, Quasar, Cif, Smac, Felce Azzurra, Wpro, Rowenta), a fridge or side-by-side water
+  filter, 3M plumbed-in cartridges, a dishwasher salt funnel, fridge door and dishwasher gaskets, a plate warmer heater: no role. Not a
+  portafilter: tamping stands and holders, cleaning heads and brushes, an automatic portafilter cleaner, a boiler heater, a spring, a WDT
+  tool (no role); an automatic tamper is a tamper; a «coșuleț» is a basket; «Espressor pentru acasa» is a machine. A portable espresso
+  kit (Flair + tamper) is no tamper; a milk frother is no capsule machine. One general shop adds household products; they now have no
+  role, so they leave the market numbers.

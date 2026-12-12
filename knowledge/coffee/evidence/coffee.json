@@ -8,7 +8,8 @@
    "url": "https://www.contact.nespresso.com/faq/pl/en/detail/7062",
    "quote": "Vertuo capsules are only suitable for Vertuo coffee machines",
    "rules": [
-    "capsule_system"
+    "capsule_system",
+    "capsule_unread"
    ],
    "read": "2026-12-11",
    "note": "Nespresso customer FAQ «Do Original capsules match Vertuo coffee machines?»: «No, Original capsules are only suitable for coffee machines from Original line, while ...». Original and Vertuo never mix."
@@ -68,7 +69,8 @@
    "url": "https://www.tassimo.com/gb/compatible-coffee-pods",
    "quote": "TASSIMO coffee machines are only compatible with official TASSIMO T DISCs.",
    "rules": [
-    "capsule_system"
+    "capsule_system",
+    "capsule_unread"
    ],
    "read": "2026-12-11",
    "note": "TASSIMO (maker), «Compatible TASSIMO coffee pods»: «No other pods or capsules—such as those from Nespresso, Dolce Gusto ...—will work in a TASSIMO machine.»"
@@ -118,7 +120,8 @@
    "url": "https://www.breville.com/en-au/product/BEA202WLW0ZAN1",
    "quote": "Compatible with 54mm Breville portafilters.",
    "rules": [
-    "pf_tool_size"
+    "pf_tool_size",
+    "pf_size_unread"
    ],
    "read": "2026-12-11",
    "note": "Breville (maker), the Force Gauge Tamper 54 mm: a tamper is made for one portafilter size."
@@ -130,7 +133,8 @@
    "rules": [
     "pf_tool_size",
     "pf_class",
-    "pf_range"
+    "pf_range",
+    "pf_size_unread"
    ],
    "read": "2026-12-11",
    "note": "De'Longhi (maker), DLSC058 coffee tamper: «Specially designed for use with all standard pump espresso machines (fits 51mm portafilters).» Second, independent maker domain."
@@ -191,7 +195,8 @@
    "quote": "Please use only Philips AquaClean water filter",
    "rules": [
     "water_filter_system",
-    "machine_water_filter"
+    "machine_water_filter",
+    "water_filter_unread"
    ],
    "read": "2026-12-11",
    "note": "Philips (maker), CA6903/22 AquaClean filter: «... to ensure the maximum lifetime and the safety of your Philips and Saeco appliances.» The page lists the compatible machine series."
@@ -202,7 +207,8 @@
    "quote": "Compatible with Bosch countertop fully automatic espresso machines",
    "rules": [
     "water_filter_system",
-    "machine_water_filter"
+    "machine_water_filter",
+    "water_filter_unread"
    ],
    "read": "2026-12-11",
    "note": "Bosch (maker), TCZ7003 water filter (BRITA Intenza for BSH machines): second, independent maker domain. A filter cartridge is made for the machines of its maker."
@@ -213,7 +219,8 @@
    "quote": "This Ring Burr and Holder is only compatible with the following models",
    "rules": [
     "burr_size",
-    "grinder_burr_size"
+    "grinder_burr_size",
+    "burr_unread"
    ],
    "read": "2026-12-11",
    "note": "Baratza (grinder maker), ring burr and holder SP0100801: «Encore - ZCG485/ZCG484, Virtuoso+ - ZCG587». Burrs are model-specific: the same diameter is not proof of a fit."
@@ -224,7 +231,8 @@
    "quote": "Only parts that comply with the original appliance specification may be used",
    "rules": [
     "burr_size",
-    "grinder_burr_size"
+    "grinder_burr_size",
+    "burr_unread"
    ],
    "read": "2026-12-11",
    "note": "Mahlkönig (grinder maker), X54 54 mm burrs («Diameter: 54mm»): second, independent maker domain. A burr set of another diameter is not the original specification."
@@ -264,7 +272,8 @@
    "url": "https://www.bosch-home.co.uk/customer-service/get-support/hobs/induction-hob-pans",
    "quote": "only ferromagnetic cookware is suitable",
    "rules": [
-    "moka_induction"
+    "moka_induction",
+    "moka_induction_unread"
    ],
    "read": "2026-12-11",
    "note": "Bosch UK (hob maker), «Induction hob pans»: «Due to the heating method of induction cooking, only ferromagnetic cookware is suitable.»"
@@ -284,7 +293,8 @@
    "url": "https://www.bialetti.co.nz/products/bialetti-induction-plate",
    "quote": "designed by Bialetti to allow aluminium coffee makers to correctly function on induction hobs",
    "rules": [
-    "moka_induction"
+    "moka_induction",
+    "moka_induction_unread"
    ],
    "read": "2026-12-11",
    "note": "Bialetti New Zealand (moka maker), induction plate: an aluminium moka pot needs the adapter plate on an induction hob. Second, independent maker domain."

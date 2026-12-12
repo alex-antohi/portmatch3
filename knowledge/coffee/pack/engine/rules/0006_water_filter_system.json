@@ -30,6 +30,24 @@
   },
   {
    "when": {
+    "all": [
+     {
+      "p": "sp.filter_compat",
+      "eq": "yes"
+     },
+     {
+      "p": "sp.water_filter",
+      "eq": {
+       "path": "h.water_filter"
+      }
+     }
+    ]
+   },
+   "lvl": "unknown",
+   "msg": "Nu știm: cartușul e compatibil cu {sp.water_filter|lab:water_filter}, dar nu e al producătorului aparatului; producătorul cere filtrul lui original, iar cel compatibil merge doar pe modelele pe care le confirmă pagina; verifică lista de modele."
+  },
+  {
+   "when": {
     "any": [
      {
       "all": [
@@ -182,7 +200,7 @@
    "msg": "Nu se potrivește: filtrul e {sp.water_filter|lab:water_filter}, iar espressorul tău folosește {h.water_filter|lab:water_filter}; cartușul e făcut pentru aparatele producătorului lui."
   }
  ],
- "note": "only part codes and system names are read; a bare «BRITA Intenza» or «Claris» is not read (two makers use the name)",
+ "note": "only part codes and system names are read; a bare «BRITA Intenza» or «Claris» is not read (two makers use the name); round 4: a cartridge that says «compatibil <system>» or carries a third-party filter brand (sp.filter_compat) is unknown on the buyer of that system, never a fit (Philips: use only Philips AquaClean)",
  "evidence_id": "philips_aquaclean_only",
  "evidence_ids": [
   "philips_aquaclean_only",

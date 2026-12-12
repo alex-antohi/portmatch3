@@ -58,8 +58,16 @@
       "eq": "nespresso_original"
      },
      {
-      "p": "p.t",
-      "re": "compatib"
+      "any": [
+       {
+        "p": "p.t",
+        "re": "compatib"
+       },
+       {
+        "p": "sp.capsule_compat",
+        "eq": "yes"
+       }
+      ]
      }
     ]
    },
@@ -67,7 +75,7 @@
    "msg": "Atenție: capsulele compatibile (nu Nespresso) merg în majoritatea aparatelor Original, nu în toate; verifică modelul tău pe pagina produsului."
   }
  ],
- "note": "a same-system capsule that the sources say does not fit EVERY machine of the system: a warning",
+ "note": "a same-system capsule that the sources say does not fit EVERY machine of the system: a warning; round 4: the third-party claim is read in the title, the spec and the description (sp.capsule_compat)",
  "evidence_id": "which_vertuo_sizes",
  "evidence_ids": [
   "which_vertuo_sizes",
