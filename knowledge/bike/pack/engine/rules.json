@@ -5,7 +5,8 @@
   "kind": "enum_fit",
   "basis": "standard",
   "roles": [
-   "bike_tyre"
+   "bike_tyre",
+   "bike_tyre_tube_set"
   ],
   "host": "h.bsd",
   "prod": "sp.bsd",
@@ -60,50 +61,555 @@
   "evidence_quote": "the inner diameter of the tire must match the diameter of the rim shoulder."
  },
  {
+  "id": "tyre_width",
+  "slot": "tyre_width",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_tyre",
+   "bike_tyre_tube_set"
+  ],
+  "x": {
+   "expr": "t - w",
+   "vars": {
+    "t": "sp.tyre_width_mm",
+    "w": "h.tyre_width_mm"
+   }
+  },
+  "range": {
+   "min": -1,
+   "max": 1
+  },
+  "out_lvl": "unknown",
+  "unit": "mm",
+  "msgs": {
+   "ok": "Se potrivește: anvelopa are {v.t} mm lățime, ca anvelopa ta ({v.w} mm).",
+   "below": "Nu știm: anvelopa are {v.t} mm lățime, iar a ta {v.w} mm; altă lățime cere o jantă potrivită (lățimea interioară); verifică janta.",
+   "above": "Nu știm: anvelopa are {v.t} mm lățime, iar a ta {v.w} mm; o anvelopă mai lată cere o jantă potrivită și loc în cadru și furcă; verifică.",
+   "missing_host": "Nu știm: spune lățimea anvelopei tale (primul număr din 47-622); lățimea trebuie să se potrivească jantei și cadrului."
+  },
+  "note": "round 3: the buyer gives the width of the tyre he rides; the same width (Schwalbe: a tyre is +/- 1 mm wide on another rim) fits; another width depends on the rim inner width and the frame clearance, which the buyer does not give: «nu știm»",
+  "evidence_id": "schwalbe_width_1mm",
+  "evidence_ids": [
+   "schwalbe_width_1mm",
+   "schwalbe_width_rim"
+  ],
+  "evidence_url": "https://www.schwalbe.com/en/special-pages/road-bike-technology/",
+  "evidence_quote": "The tire width may vary by +/- 1 mm depending on the rim"
+ },
+ {
+  "id": "tyre_width_missing",
+  "slot": "tyre_width",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_tyre",
+   "bike_tyre_tube_set"
+  ],
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.tyre_width_mm",
+       "empty": true
+      },
+      {
+       "p": "h.tyre_width_mm",
+       "empty": false
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie lățimea anvelopei (primul număr ETRTO, ex. 47 din 47-622); lățimea trebuie să se potrivească jantei și cadrului tău."
+   }
+  ],
+  "note": "round 3: the unknown twin of tyre_width (a range_fit writes nothing when the page has no width)",
+  "evidence_id": "schwalbe_width_rim",
+  "evidence_ids": [
+   "schwalbe_width_rim"
+  ],
+  "evidence_url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+  "evidence_quote": "tire width and inner rim width must be matched."
+ },
+ {
+  "id": "tyre_rim_width",
+  "slot": "tyre_rim_width",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_tyre",
+   "bike_tyre_tube_set"
+  ],
+  "x": {
+   "expr": "t / w",
+   "vars": {
+    "t": "sp.tyre_width_mm",
+    "w": "h.tyre_width_mm"
+   }
+  },
+  "range": {
+   "min": 0.75,
+   "max": 1.3333
+  },
+  "unit": "",
+  "msgs": {
+   "ok": "Se potrivește: lățimea anvelopei este aproape de a ta, în plaja jantei tale după regula Park Tool (anvelopa = 1,5-2 × lățimea jantei).",
+   "below": "Atenție: anvelopa de {v.t} mm este mult mai îngustă decât a ta ({v.w} mm); după regula Park Tool (anvelopa = 1,5-2 × lățimea jantei) janta ta este prea lată pentru ea.",
+   "above": "Atenție: anvelopa de {v.t} mm este mult mai lată decât a ta ({v.w} mm); după regula Park Tool (anvelopa = 1,5-2 × lățimea jantei) janta ta este prea îngustă pentru ea."
+  },
+  "note": "round 3: Park Tool loose rule tyre width = 1.5-2 x rim inner width; the buyer rim R holds his tyre W, so W/2 <= R <= W/1.5 and a tyre T on any such rim is 0.75 W <= T <= 1.33 W; outside: a warning (a loose rule, practice); the verdict stays «nu știm» through tyre_width",
+  "evidence_id": "park_width_rule",
+  "evidence_ids": [
+   "park_width_rule",
+   "sheldon_wide_narrow"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+  "evidence_quote": "between one and a half to two times the ISO rim width"
+ },
+ {
   "id": "tube_bsd",
   "slot": "bsd",
-  "kind": "enum_fit",
-  "basis": "practice",
+  "kind": "table",
+  "basis": "physical",
   "roles": [
    "bike_tube"
   ],
-  "host": "h.bsd",
-  "prod": "sp.bsd",
-  "enum": [
-   "203",
-   "254",
-   "305",
-   "349",
-   "355",
-   "406",
-   "451",
-   "507",
-   "540",
-   "559",
-   "571",
-   "584",
-   "590",
-   "597",
-   "622",
-   "630",
-   "635"
+  "cases": [
+   {
+    "when": {
+     "p": "h.bsd",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: spune diametrul ETRTO al jantei (al doilea număr scris pe anvelopă, ex. 622 din 47-622)."
+   },
+   {
+    "when": {
+     "p": "sp.bsd",
+     "empty": true
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie diametrul ETRTO (ex. 47-622 sau 700x35C); din mărimea în inch nu se poate afla (26\" și 28\" au câte mai multe diametre)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.bsd",
+       "eq": {
+        "path": "h.bsd"
+       }
+      }
+     ]
+    },
+    "lvl": "fits",
+    "msg": "Se potrivește: camera este pentru diametrul ETRTO {sp.bsd} mm, ca janta ta."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "622"
+        },
+        {
+         "p": "h.bsd",
+         "eq": "630"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "630"
+        },
+        {
+         "p": "h.bsd",
+         "eq": "622"
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: camera este pentru diametrul ETRTO {sp.bsd} mm, iar janta ta are {h.bsd} mm; o cameră de 630 merge și în anvelopa de 622 (Park Tool); verifică eticheta camerei."
+   },
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "203"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 103
+          },
+          {
+           "p": "h.bsd",
+           "gte": 303
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "254"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 154
+          },
+          {
+           "p": "h.bsd",
+           "gte": 354
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "305"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 205
+          },
+          {
+           "p": "h.bsd",
+           "gte": 405
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "349"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 249
+          },
+          {
+           "p": "h.bsd",
+           "gte": 449
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "355"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 255
+          },
+          {
+           "p": "h.bsd",
+           "gte": 455
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "406"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 306
+          },
+          {
+           "p": "h.bsd",
+           "gte": 506
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "451"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 351
+          },
+          {
+           "p": "h.bsd",
+           "gte": 551
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "507"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 407
+          },
+          {
+           "p": "h.bsd",
+           "gte": 607
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "540"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 440
+          },
+          {
+           "p": "h.bsd",
+           "gte": 640
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "559"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 459
+          },
+          {
+           "p": "h.bsd",
+           "gte": 659
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "571"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 471
+          },
+          {
+           "p": "h.bsd",
+           "gte": 671
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "584"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 484
+          },
+          {
+           "p": "h.bsd",
+           "gte": 684
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "590"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 490
+          },
+          {
+           "p": "h.bsd",
+           "gte": 690
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "597"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 497
+          },
+          {
+           "p": "h.bsd",
+           "gte": 697
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "622"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 522
+          },
+          {
+           "p": "h.bsd",
+           "gte": 722
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "630"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 530
+          },
+          {
+           "p": "h.bsd",
+           "gte": 730
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.bsd",
+         "eq": "635"
+        },
+        {
+         "any": [
+          {
+           "p": "h.bsd",
+           "lte": 535
+          },
+          {
+           "p": "h.bsd",
+           "gte": 735
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: camera este pentru diametrul ETRTO {sp.bsd} mm, iar janta ta are {h.bsd} mm; diferența este de peste 100 mm, camera nu se potrivește anvelopei."
+   },
+   {
+    "when": true,
+    "lvl": "unknown",
+    "msg": "Nu știm: camera este pentru diametrul ETRTO {sp.bsd} mm, iar janta ta are {h.bsd} mm; o cameră merge doar cu anvelopele scrise pe eticheta ei; verifică."
+   }
   ],
-  "labels": "bsd",
-  "msgs": {
-   "missing_prod": "Nu știm: pagina nu scrie diametrul ETRTO (ex. 47-622 sau 700x35C); din mărimea în inch nu se poate afla (26\" și 28\" au câte mai multe diametre).",
-   "missing_host": "Nu știm: spune diametrul ETRTO al jantei (al doilea număr scris pe anvelopă, ex. 622 din 47-622).",
-   "out_of_enum": "Nu știm: pagina scrie un diametru pe care nu îl știm compara.",
-   "fits": "Se potrivește: camera este pentru diametrul ETRTO {prod} mm, ca janta ta.",
-   "block": "Atenție: camera este pentru diametrul ETRTO {prod} mm, iar janta ta are {host} mm; camera trebuie să aibă diametrul anvelopei."
+  "note": "round 3 (review fix 5): same BSD fits; 630 / 622 is the near pair Park Tool names (a warning); a BSD 100 mm or more away (305 on 622) blocks: the tube must match the tyre diameter closely and only the labelled sizes are approved; any other difference is «nu știm» (tubes for 27,5 / 29 exist, no source gives a span)",
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "The tube should match the tire size diameter closely.",
+   "text": "Park Tool: the tube matches the tyre diameter closely, only close bead diameters share a tube (630 / 622); Schwalbe: only the tyre sizes on the tube label are approved"
   },
-  "note": "a tube stretches (Park Tool: a 630 tube fits a 622 tyre): another BSD is a warning, never a block",
   "evidence_id": "park_tube_match",
   "evidence_ids": [
    "park_tube_match",
+   "park_tube_close",
+   "park_tube_630",
+   "schwalbe_tube_label",
    "park_700c",
    "schwalbe_28",
    "park_26_several",
-   "schwalbe_tube_range",
    "park_650c"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
@@ -145,12 +651,48 @@
   "evidence_quote": "If the inner tube is too narrow for the tire width"
  },
  {
+  "id": "tube_width_missing",
+  "slot": "tube_width",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_tube"
+  ],
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.tube_width_mm",
+       "empty": true
+      },
+      {
+       "p": "h.tyre_width_mm",
+       "empty": false
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie pentru ce lățimi de anvelopă este camera (ex. 28/47-622); verifică eticheta camerei."
+   }
+  ],
+  "note": "round 3 (review fix 4): the unknown twin of tube_width (it stays silent when the page has no range)",
+  "evidence_id": "schwalbe_tube_label",
+  "evidence_ids": [
+   "schwalbe_tube_label",
+   "park_tube_narrow"
+  ],
+  "evidence_url": "https://www.schwalbe.com/en/technology-faq/tube/",
+  "evidence_quote": "combination with the tyre dimensions approved according to the labelling"
+ },
+ {
   "id": "tube_valve",
   "slot": "valve",
   "kind": "table",
   "basis": "physical",
   "roles": [
-   "bike_tube"
+   "bike_tube",
+   "bike_tyre_tube_set"
   ],
   "src": {
    "kind": "maker_sheet",
@@ -247,7 +789,7 @@
     "msg": "Nu știm: camera are valvă {sp.valve|lab:valve}; sursele citite nu spun ce gaură de jantă îi trebuie; verifică."
    }
   ],
-  "note": "Dunlop vs the rim hole stays unknown (no source read gives the Dunlop hole); an empty page value is unknown, never a skip",
+  "note": "Dunlop vs the rim hole stays unknown (no source read gives the Dunlop hole); an empty page value is unknown, never a skip; round 3: a tyre + tube set (role bike_tyre_tube_set) is checked by its tube valve",
   "evidence_id": "park_valve_hole",
   "evidence_ids": [
    "park_valve_hole",
@@ -939,6 +1481,22 @@
   "cases": [
    {
     "when": {
+     "all": [
+      {
+       "p": "sp.speeds",
+       "empty": true
+      },
+      {
+       "p": "h.speeds",
+       "empty": false
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie câte viteze are caseta; transmisia ta este de {h.speeds|lab:speeds}; verifică."
+   },
+   {
+    "when": {
      "any": [
       {
        "all": [
@@ -1450,7 +2008,7 @@
     "msg": "Nu știm: caseta este de {sp.speeds|lab:speeds}, iar transmisia ta de {h.speeds|lab:speeds}; manetele și schimbătorul spate sunt făcute pentru un anumit număr de pinioane; verifică."
    }
   ],
-  "note": "round 2 (2026-12-11): a cassette of another speed count than the buyer drivetrain never fits through the freehub rule alone; no source read says which counts work together, so this rule only writes «nu știm» (it never blocks, it never makes a fit); the same count or a missing count writes no part",
+  "note": "round 2 (2026-12-11): a cassette of another speed count than the buyer drivetrain never fits through the freehub rule alone; no source read says which counts work together, so this rule only writes «nu știm» (it never blocks, it never makes a fit); the same count or a missing count writes no part; round 3 (review fix 6): a cassette with no speed count against a buyer with speeds is «nu știm» (Micro Spline, XD, XDR fit the freehub rule alone)",
   "evidence_id": "park_index_shifter",
   "evidence_ids": [
    "park_index_shifter",
@@ -1576,19 +2134,14 @@
    "bike_brake_rotor"
   ],
   "mode": "num",
-  "applies": {
-   "not": {
-    "p": "sp.rotor_mm",
-    "empty": true
-   }
-  },
   "host": "h.rotor_mm",
   "prod": "sp.rotor_mm",
   "msgs": {
    "fits": "Se potrivește: discul are {prod} mm, ca discul pe care îl ai acum.",
-   "block": "Atenție: discul are {prod} mm, iar tu ai acum {host} mm; altă mărime cere alt adaptor de etrier (și o furcă sau un cadru care o permit)."
+   "block": "Atenție: discul are {prod} mm, iar tu ai acum {host} mm; altă mărime cere alt adaptor de etrier (și o furcă sau un cadru care o permit).",
+   "missing_prod": "Nu știm: pagina nu scrie diametrul discului (ex. 160 mm); tu ai {h.rotor_mm} mm."
   },
-  "note": "no missing_host message: a buyer who gives no rotor size gets no part",
+  "note": "no missing_host message: a buyer who gives no rotor size gets no part; round 3 (review fix 6): a rotor with no diameter is «nu știm» for a buyer who gave one",
   "evidence_id": "park_rotor_size",
   "evidence_ids": [
    "park_rotor_size",
@@ -1666,7 +2219,7 @@
    "verified": true,
    "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
    "quote": "refer to the nominal width of the shell in millimeters",
-   "text": "new: the shell width (68, 73, 86.5, 89.5, 92 mm) is part of the standard; «68/73» is a list"
+   "text": "Park Tool: the shell standard names the nominal shell width in mm; Wheels Manufacturing (bottom bracket maker): identify the shell by its inner diameter AND width"
   },
   "msgs": {
    "fits": "Se potrivește: monoblocul este pentru carcasa de {prod_lab}, ca a ta.",
@@ -1677,7 +2230,7 @@
   "evidence_id": "park_bb_width",
   "evidence_ids": [
    "park_bb_width",
-   "sheldon_bb_width"
+   "wheels_bb_measure"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
   "evidence_quote": "refer to the nominal width of the shell in millimeters"
@@ -1699,6 +2252,22 @@
    "text": "new: the bottom bracket bearings and the crank spindle have one diameter (24 mm, 30 mm, DUB 28.99 mm, GXP)"
   },
   "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.spindle",
+       "empty": true
+      },
+      {
+       "p": "sp.spindle",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie axul (24 mm Hollowtech II, 30 mm, DUB, GXP, pătrat); spune și ce ax are angrenajul (pedalierul) tău."
+   },
    {
     "when": {
      "p": "h.spindle",
@@ -1815,6 +2384,33 @@
   "evidence_quote": "Bearing adapters are made to fit different crank spindle diameters"
  },
  {
+  "id": "crank_shell",
+  "slot": "crank_shell",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_crankset"
+  ],
+  "cases": [
+   {
+    "when": {
+     "p": "h.bb_width",
+     "empty": false
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: axul angrenajului trebuie să fie făcut pentru carcasa ta de {h.bb_width|lab:bb_width}; pagina nu scrie pentru ce lățime de carcasă este; verifică la producător."
+   }
+  ],
+  "note": "round 3: a crankset spindle is made for a shell width (road cranks for 68 mm, others for 73 mm or more); the pages give no axle length, so a crankset never fits a buyer who gave his shell width on the spindle alone",
+  "evidence_id": "park_bb_width",
+  "evidence_ids": [
+   "park_bb_width",
+   "wheels_bb_measure"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
+  "evidence_quote": "refer to the nominal width of the shell in millimeters"
+ },
+ {
   "id": "seatpost_diameter",
   "slot": "seatpost",
   "kind": "range_fit",
@@ -1885,6 +2481,40 @@
   "evidence_quote": "If the post is too small, it cannot be properly secured in the bike."
  },
  {
+  "id": "seatpost_missing",
+  "slot": "seatpost",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_seatpost"
+  ],
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.seatpost_mm",
+       "empty": true
+      },
+      {
+       "p": "h.seat_tube_mm",
+       "empty": false
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie diametrul tijei de șa (ex. 27,2 mm); trebuie să fie cel al tijei tale."
+   }
+  ],
+  "note": "round 3: the unknown twin of seatpost_diameter (a range_fit writes nothing when the page has no diameter)",
+  "evidence_id": "park_post_large",
+  "evidence_ids": [
+   "park_post_large"
+  ],
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
+  "evidence_quote": "If the post is too large, it will not fit"
+ },
+ {
   "id": "handlebar_clamp",
   "slot": "bar_clamp",
   "kind": "range_fit",
@@ -1952,6 +2582,40 @@
   ],
   "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
   "evidence_quote": "shims available to make a smaller diameter bar compatible with a larger sized stem"
+ },
+ {
+  "id": "handlebar_missing",
+  "slot": "bar_clamp",
+  "kind": "table",
+  "basis": "practice",
+  "roles": [
+   "bike_handlebar"
+  ],
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.bar_clamp_mm",
+       "empty": true
+      },
+      {
+       "p": "h.bar_clamp_mm",
+       "empty": false
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie diametrul ghidonului la prindere (ex. 31,8 mm); trebuie să fie cel al pipei tale."
+   }
+  ],
+  "note": "round 3: the unknown twin of handlebar_clamp (a range_fit writes nothing when the page has no clamp diameter)",
+  "evidence_id": "park_bar_same",
+  "evidence_ids": [
+   "park_bar_same"
+  ],
+  "evidence_url": "https://www.parktool.com/en-int/blog/repair-help/handlebar-removal-installation-flat-bars",
+  "evidence_quote": "the bar diameter and the stem clamp diameter are the same"
  },
  {
   "id": "stem_values",
@@ -2084,7 +2748,7 @@
    "verified": true,
    "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
    "quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”.",
-   "text": "new: the stem inside diameter is the fork steerer outside diameter (1\", 1 1/8\", 1 1/4\", 1.5\"); a thicker steerer does not enter"
+   "text": "Park Tool threadless stem page: steerer diameters 1\", 1 1/8\", 1 1/4\", 1 1/2\"; Cane Creek (headset maker): most modern steerers are 28.6 mm (1 1/8\") at the top; a stem clamp only fits its steerer"
   },
   "msgs": {
    "ok": "Se potrivește: pipa este pentru furcă de {sp.steerer_mm|lab:steerer_mm}, cât are furca ta.",
@@ -2094,8 +2758,7 @@
   "evidence_id": "park_steerer",
   "evidence_ids": [
    "park_steerer",
-   "sheldon_stem_id",
-   "sheldon_quill_222"
+   "canecreek_steerer"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
   "evidence_quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”."

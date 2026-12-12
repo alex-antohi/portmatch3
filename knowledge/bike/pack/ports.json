@@ -9,7 +9,8 @@
   "fit_mode": "eq",
   "types": {
    "bike.bike_tyre": "offer",
-   "bike.bike_tube": "offer"
+   "bike.bike_tube": "offer",
+   "bike.bike_tyre_tube_set": "offer"
   }
  },
  {
@@ -21,7 +22,8 @@
   "side": "product",
   "fit_mode": null,
   "types": {
-   "bike.bike_tyre": "offer"
+   "bike.bike_tyre": "offer",
+   "bike.bike_tyre_tube_set": "offer"
   }
  },
  {
@@ -45,7 +47,8 @@
   "side": "product",
   "fit_mode": "eq",
   "types": {
-   "bike.bike_tube": "offer"
+   "bike.bike_tube": "offer",
+   "bike.bike_tyre_tube_set": "offer"
   }
  },
  {

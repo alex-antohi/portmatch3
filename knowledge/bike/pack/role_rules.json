@@ -2,6 +2,10 @@
  "drop": "^$",
  "categories": [
   {
+   "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|handicap|kart\\w*|atv)\\b|\\bscaun\\w*\\s+rulant\\b|\\bcarucio\\w*",
+   "role": "uncertain"
+  },
+  {
    "re": "^anvelope(?:\\s+(?:de\\s+)?biciclet\\w*)?$",
    "role": "bike_tyre"
   },
@@ -23,6 +27,11 @@
    "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?camer\\w*\\b",
    "role": "bike_tube",
    "unless": "\\b(?:video|foto|web|supraveghere|actiune|frigorific\\w*)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b"
+  },
+  {
+   "re": "^set\\s+(?:\\w+\\s+){0,2}?(?:anvelop\\w*|cauciuc\\w*)\\b.*\\bcamer\\w*|^(?:anvelop\\w*|cauciuc\\w*)\\s*(?:\\+|si|cu)\\s*camer\\w*",
+   "role": "bike_tyre_tube_set",
+   "unless": "\\btubular\\w*|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b"
   },
   {
    "re": "^(?:set\\s+)?(?:\\d\\s?x\\s?)?(?:anvelop\\w*|cauciuc\\w*)\\b",
@@ -113,7 +122,17 @@
   },
   {
    "role": "bike_tube",
-   "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b|^(?:banda|kit|valv\\w*|levier\\w*|adaptor\\w*|cap|capac\\w*|capace|dop\\w*|petic\\w*|solutie|lichid\\w*|distantier\\w*|pompa)\\b",
+   "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b|\\b\\d{2,3}/\\d{2,3}\\s?(?:-|zr|r|b)\\s?\\d{2}\\b|(?<![\\d.,])[2-5][.,]\\d{2}\\s?(?:-|r\\s?|x)\\s?\\d{1,2}\\b(?![.,]\\d)|\\btr(?:4|6|13|15|87a?)\\b|\\bjs\\s?87\\b|\\b(?:tl|tt)\\s+\\d{2}[a-z]\\b|^(?:anvelop\\w*|cauciuc\\w*|camer\\w*)\\s+(?:de\\s+)?auto\\b|\\bplin[ae]?\\b|^(?:banda|kit|valv\\w*|levier\\w*|adaptor\\w*|cap|capac\\w*|capace|dop\\w*|petic\\w*|solutie|lichid\\w*|distantier\\w*|pompa)\\b|(?<![\\d/.,])8\\s?(?:1/2\\s?)?x\\s?\\d|\\b\\d{2}\\s?-\\s?110\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_tyre",
+   "re": "\\bset\\s+(?:\\w+\\s+){0,2}?(?:anvelop\\w*|cauciuc\\w*)\\b.*\\bcamer\\w*|\\b(?:anvelop\\w*|cauciuc\\w*)\\s*(?:\\+|si|cu)\\s*camer\\w*",
+   "to": "bike_tyre_tube_set"
+  },
+  {
+   "role": "bike_tyre",
+   "re": "\\bhome\\s?-?\\s?trainer\\w*|\\btrainer\\b|\\btannus\\b|\\bairless\\b|\\bsolid\\w*\\b|\\bfull\\s+rubber\\b",
    "to": "uncertain"
   },
   {
@@ -133,7 +152,7 @@
   },
   {
    "role": "bike_cassette",
-   "re": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:ratchet|butuc)\\b",
+   "re": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:ratchet|butuc)\\b|\\binstant\\s?drive\\b|\\bcorp\\w*\\s+(?:de\\s+)?(?:caseta|liber|pinioane)\\b|\\b(?:freehub|driver)\\s+body\\b",
    "to": "uncertain"
   },
   {
@@ -174,6 +193,11 @@
   {
    "role": "bike_stem",
    "re": "\\b(?:filet\\w*|pan[aă]|quill|threaded|inaltime)\\b|\\bcu\\s+tij\\w*",
+   "to": "uncertain"
+  },
+  {
+   "role": "bike_tyre_tube_set",
+   "re": "\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|handicap|kart\\w*|atv)\\b|\\bscaun\\w*\\s+rulant\\b|\\bcarucio\\w*",
    "to": "uncertain"
   }
  ],

@@ -2,7 +2,7 @@
  {
   "kind": "missing_rule",
   "intent": "bike.tube_tyre",
-  "detail": "tyre width vs rim inner width (ETRTO table, v1 auto #1 needs_human): the table is not in the pack; no rule"
+  "detail": "round 3: tyre width vs rim inner width and frame clearance: the buyer gives only his tyre width; the same width (+/- 1 mm) fits, another width is «nu știm» (rule tyre_width) and far widths warn (tyre_rim_width, Park Tool 1.5-2 x rim); no rim-width slot, no block"
  },
  {
   "kind": "missing_rule",
@@ -73,5 +73,10 @@
   "kind": "missing_value",
   "intent": "bike.drivetrain",
   "detail": "round 2: «MegaExo 24» (FSA) and a bare «Hollowtech» are not read as a 24 mm spindle: no maker page was read"
+ },
+ {
+  "kind": "unfillable_port",
+  "intent": "bike.tube_tyre",
+  "detail": "round 3: an inch width alone («29x2.25», «Balon: 1.75») is not converted to mm (no maker table read; 2.25\" is written 57 by some makers and 55-58 by others): tyre_width_mm stays unknown, the tyre is «nu știm»"
  }
 ]

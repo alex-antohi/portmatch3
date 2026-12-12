@@ -1319,6 +1319,11 @@
    "id": "bike_tubular",
    "label_ro": "Baieuri (anvelope tubulare) de bicicletă",
    "family": "bike"
+  },
+  {
+   "id": "bike_tyre_tube_set",
+   "label_ro": "Seturi anvelopă + cameră de bicicletă",
+   "family": "bike"
   }
  ]
 }

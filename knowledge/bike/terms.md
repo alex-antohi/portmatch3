@@ -44,7 +44,7 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 | zală rapidă | no role (master link) | - | zala rapida, missing link, quick link | 7 shops |
 | viteze | speeds | - | 11 viteze, 11v, 11 vit., 11s, 11-speed | 12 shops |
 | 6/7/8 viteze | speeds c678 | - | 6/7/8v, 7/8 viteze, 8 viteze | 12 shops |
-| Flattop | speeds flattop (12 viteze SRAM) | - | Flat Top | 1 shop |
+| Flattop | speeds flattop (12 viteze SRAM) | - | Flat Top | 1 shop (rare) |
 | T-Type | speeds t_type (12 viteze SRAM) | - | T Type, Transmission | 4 shops |
 | casetă | role bike_cassette | - | caseta, casete, pinioane, pinioane spate | 12 shops |
 | pinion filetat | role bike_freewheel | - | pinioane filetate, liberă, freewheel | 8 shops |
@@ -52,7 +52,7 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 | HG | freehub hg | - | Hyperglide, corp HG, Shimano HG | 6 shops |
 | Micro Spline | freehub microspline | - | MicroSpline, micro-spline | 3 shops |
 | XD / XDR | freehub xd / xdr | - | XD driver, XD-R | 3 shops |
-| Hyperglide+ | not read (12-speed Shimano, body not named) | - | HG+ | 0 shops |
+| Hyperglide+ | not read (12-speed Shimano, body not named) | - | HG+ | 0 shops (rare) |
 | disc frână | role bike_brake_rotor | - | disc de frână, rotor, disc frana | 11 shops |
 | Center Lock | rotor_mount centerlock | - | CenterLock, Centre Lock, CL | 10 shops |
 | 6 șuruburi | rotor_mount six_bolt | - | 6 bolt, 6 găuri, IS 6 | 10 shops |
@@ -63,7 +63,7 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 | BB92 / BB86 | bb_shell pf41, bb_width | mm | Press Fit 92, PF92, BB86 | 3 shops |
 | PF30 | bb_shell pf46 | - | Press Fit 30, BB386EVO, BBright | 2 shops |
 | BB30 | bb_shell bb30 | - | BB30A | 4 shops |
-| T47 | bb_shell t47 | - | T 47 | 1 shop |
+| T47 | bb_shell t47 | - | T 47 | 1 shop (rare) |
 | lățime carcasă | bb_width | mm | 68 mm, 73 mm, 68/73 | 11 shops |
 | angrenaj | role bike_crankset | - | pedalier, angrenaje, FC-M6100 | 12 shops |
 | Hollowtech II | spindle 24 | mm | ax 24 mm, Hollowtech 2 | 8 shops |
@@ -85,7 +85,7 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 ## Round 2 terms (2026-12-11, from the built shops)
 | term | port | unit | variants | seen in | note |
 |---|---|---|---|---|---|
-| 650C | bsd (= 571) | mm | 650x18/25C, 650x23C, 650C | 1 shop | round 2: read as ISO 571 (Park Tool, Sheldon Brown); never 584 |
+| 650C | bsd (= 571) | mm | 650x18/25C, 650x23C, 650C | 1 shop (rare) | round 2: read as ISO 571 (Park Tool, Sheldon Brown); never 584 |
 | S60 / A40 / D26 | valve presta / schrader / dunlop | - | S42, S60, S80, A34, A40, D26, D40 | 8 shops | Continental valve codes (maker catalogue) |
 | AV13 / SV15 | valve (Schwalbe item codes) | - | AV13F, SV16, SV19 | 9 shops | AV = Schrader, SV = Presta only next to «Schwalbe»; a bare SV is not read |
 | Octalink | spindle octalink | - | Octalink, BB-ES25 | 6 shops | axle length not read: unknown on a Hollowtech II frame |
@@ -102,9 +102,9 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 | cheie / extractor | out of scope (tools) | - | cheie monobloc, extractor pinioane, sculă | 12 shops | a tool is not the part it removes |
 | foaie angrenaj | out of scope (chainrings) | - | foaie, coroană, chainring | 9 shops | no fit port read; review queue |
 | braț pedalier | out of scope (crank arms) | - | braț, brațe pedalier | 7 shops | review queue |
-| pipă cu pană (quill) | out of scope (threaded quill stems) | - | pipă filetată, cu pană, quill, 22,2 mm | 12 shops | a quill stem never fits a threadless steerer |
+| pipă cu pană (quill) | out of scope (threaded quill stems) | - | pipă filetată, cu pană, quill, 22,2 mm | 1 shop (rare) | a quill stem never fits a threadless steerer |
 | A-head | role bike_stem (threadless) | - | A-head, Ahead | 9 shops |  |
-| tijă telescopică / dropper | role bike_seatpost | - | dropper, tijă reglabilă | 12 shops | a dropper cartridge alone is out of scope |
+| tijă telescopică / dropper | role bike_seatpost | - | dropper, tijă reglabilă | 5 shops | a dropper cartridge alone is out of scope |
 | tubeless | not a fit port | - | tubeless, TLE, TLR, TL | 12 shops |  |
 | pliabil / sârmă | not a fit port (bead) | - | pliabilă, foldabil, sârmă | 12 shops |  |
 | TPI | not a fit port | - | 60 TPI, 120 TPI | 11 shops |  |
@@ -113,4 +113,4 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 | pedale SPD / cleat | out of scope (pedals, cleats) | - | SPD, cleat, KEO | 9 shops | never a brake pad |
 | lanternă / lanțișor | out of scope | - | lanternă, lanțișor | 2 shops | not a chain |
 | ax 24 mm | spindle 24 | mm | ax 24 mm, Hollowtech 24 mm | 8 shops |  |
-| centerlock (scris greșit) | rotor_mount centerlock | - | centerlook, center-lock | 1 shop | a misspelling read by the pattern |
+| centerlock (scris greșit) | rotor_mount centerlock | - | centerlook, center-lock | 1 shop (rare) | a misspelling read by the pattern |

@@ -50,7 +50,8 @@
    "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
    "quote": "If the inner tube is too narrow for the tire width",
    "rules": [
-    "tube_width"
+    "tube_width",
+    "tube_width_missing"
    ],
    "read": "2026-12-11",
    "note": "Park Tool, same page: «... it will become very thin when inflated inside the tire body.» A tyre width outside the tube range is a warning."
@@ -141,8 +142,7 @@
    "url": "https://www.schwalbe.com/en/technology-faq/tube/",
    "quote": "A tube covers many tire sizes through its high elasticity and quality.",
    "rules": [
-    "tube_width",
-    "tube_bsd"
+    "tube_width"
    ],
    "read": "2026-12-11",
    "note": "Schwalbe tube FAQ: one tube number covers a range of tyre widths (e.g. 28 to 47 mm). The range the page writes («28/47-622») is the tube range."
@@ -372,7 +372,8 @@
    "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
    "quote": "refer to the nominal width of the shell in millimeters",
    "rules": [
-    "bb_width"
+    "bb_width",
+    "crank_shell"
    ],
    "read": "2026-12-11",
    "note": "Park Tool, same page: «The numbers ranging from 86 to 132 ...». The shell width is part of the standard."
@@ -398,16 +399,6 @@
    "note": "Sheldon Brown «Threaded Bottom Bracket Crib Sheet», «What happens if you try to mix different sizes». Second domain for the shell block."
   },
   {
-   "id": "sheldon_bb_width",
-   "url": "https://www.sheldonbrown.com/cribsheet-bottombrackets.html",
-   "quote": "O.S. 73 mm",
-   "rules": [
-    "bb_width"
-   ],
-   "read": "2026-12-11",
-   "note": "Sheldon Brown, same page, the British / ISO row: shell widths 68 mm (standard) and 73 mm (oversize). Second domain for the width block. (round 2: the cell holds «Standard 68 mm» and «O.S. 73 mm» on two lines; the quote is one line)"
-  },
-  {
    "id": "sheldon_bb_spindle",
    "url": "https://www.sheldonbrown.com/cribsheet-unthreaded-bottombrackets.html",
    "quote": "19 mm or 24 mm spindle",
@@ -422,7 +413,8 @@
    "url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost",
    "quote": "If the post is too large, it will not fit",
    "rules": [
-    "seatpost_diameter"
+    "seatpost_diameter",
+    "seatpost_missing"
    ],
    "read": "2026-12-11",
    "note": "Park Tool «How to Remove and Install a Seatpost»: «... or could get stuck if forced into the seat tube.»"
@@ -463,8 +455,9 @@
    "quote": "the bar diameter and the stem clamp diameter are the same",
    "rules": [
     "handlebar_clamp",
-    "stem_bar_clamp",
-    "stem_values"
+    "handlebar_missing",
+    "stem_values",
+    "stem_bar_clamp"
    ],
    "read": "2026-12-11",
    "note": "Park Tool «Handlebar Removal & Installation: Flat Bars»: «When selecting a new bar it is also important that ...»."
@@ -496,22 +489,12 @@
    "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
    "quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”.",
    "rules": [
+    "stem_values",
     "stem_steerer",
-    "stem_steerer_big",
-    "stem_values"
+    "stem_steerer_big"
    ],
    "read": "2026-12-11",
    "note": "Park Tool «Stem Removal & Installation: Threadless»."
-  },
-  {
-   "id": "sheldon_stem_id",
-   "url": "https://www.sheldonbrown.com/cribsheet-headsets.html",
-   "quote": "Threadless Headsets/Steerers",
-   "rules": [
-    "stem_steerer"
-   ],
-   "read": "2026-12-11",
-   "note": "Sheldon Brown «Headset dimension crib sheet»: the threadless table has one column for the stem inside diameter and the steerer outside diameter (1 1/8\" = 28.6 mm). Second domain for the steerer block. (round 2: the table header; the size cells read «1 1/8\" (28.6 mm)»)"
   },
   {
    "id": "park_650c",
@@ -615,16 +598,6 @@
    "note": "BMX Mid is not in the bb_shell enum: a Mid bottom bracket stays unknown (known gap)"
   },
   {
-   "id": "sheldon_quill_222",
-   "url": "https://www.sheldonbrown.com/cribsheet-headsets.html",
-   "quote": "This is the standard 1\" size.",
-   "rules": [
-    "stem_steerer"
-   ],
-   "read": "2026-12-11",
-   "note": "Sheldon Brown threaded headsets: the 1\" ISO row gives a 22,2 mm (7/8\") quill. A quill stem (threaded fork, wedge «pană») is not a threadless stem: round 2 sends quill stems to the review queue; a 1\" steerer stays unknown"
-  },
-  {
    "id": "park_index_shifter",
    "url": "https://www.parktool.com/en-int/blog/repair-help/how-a-rear-derailleur-works",
    "quote": "an index shifter that moves the cable a small predetermined amount with each click",
@@ -643,6 +616,90 @@
    ],
    "read": "2026-12-11",
    "note": "Park Tool: cassettes differ by the number of cogs"
+  },
+  {
+   "id": "schwalbe_width_1mm",
+   "url": "https://www.schwalbe.com/en/special-pages/road-bike-technology/",
+   "quote": "The tire width may vary by +/- 1 mm depending on the rim",
+   "rules": [
+    "tyre_width"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "schwalbe_width_rim",
+   "url": "https://www.schwalbe.com/en/technology-faq/tire-sizes/",
+   "quote": "tire width and inner rim width must be matched.",
+   "rules": [
+    "tyre_width",
+    "tyre_width_missing"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "park_width_rule",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "between one and a half to two times the ISO rim width",
+   "rules": [
+    "tyre_rim_width"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "sheldon_wide_narrow",
+   "url": "https://www.sheldonbrown.com/tire-sizing.html",
+   "quote": "a very wide tire on a narrow rim, you risk sidewall or rim failure",
+   "rules": [
+    "tyre_rim_width"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "park_tube_close",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "tires that are close in bead diameter may use the same inner tube.",
+   "rules": [
+    "tube_bsd"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "park_tube_630",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "inner tube for an ISO 630 tire (27-inch) will also fit an ISO 622",
+   "rules": [
+    "tube_bsd"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "schwalbe_tube_label",
+   "url": "https://www.schwalbe.com/en/technology-faq/tube/",
+   "quote": "combination with the tyre dimensions approved according to the labelling",
+   "rules": [
+    "tube_bsd",
+    "tube_width_missing"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "canecreek_steerer",
+   "url": "https://www.canecreek.com/pages/the-ultimate-guide-to-identifying-and-choosing-a-bicycle-headset",
+   "quote": "Most modern fork steerers are 28.6mm (also referred to as 1 1/8th inch)",
+   "rules": [
+    "stem_steerer"
+   ],
+   "read": "2026-12-11"
+  },
+  {
+   "id": "wheels_bb_measure",
+   "url": "https://wheelsmfg.com/bb-standards",
+   "quote": "To accurately identify your frame's BB shell, always measure the ID and width.",
+   "rules": [
+    "bb_width",
+    "crank_shell"
+   ],
+   "read": "2026-12-11"
   }
  ]
 }

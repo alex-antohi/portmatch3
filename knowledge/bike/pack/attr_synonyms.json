@@ -10,7 +10,8 @@
   ],
   "roles": [
    "bike_tyre",
-   "bike_tube"
+   "bike_tube",
+   "bike_tyre_tube_set"
   ],
   "enum": {
    "203": [
@@ -98,7 +99,8 @@
    "latime etrto"
   ],
   "roles": [
-   "bike_tyre"
+   "bike_tyre",
+   "bike_tyre_tube_set"
   ],
   "to": "mm",
   "no_bare_number": true,
@@ -140,7 +142,8 @@
    "ventil"
   ],
   "roles": [
-   "bike_tube"
+   "bike_tube",
+   "bike_tyre_tube_set"
   ],
   "enum": {
    "presta": [

@@ -25,7 +25,7 @@ BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'prem
 V1_RULES = ['etrto', 'speeds', 'rotor_mount', 'freehub', 'rider', 'valve', 'other_part']   # the 7 engine rules of the v1 pack `bike`
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 MAKERS_OR_STANDARDS = {'www.parktool.com', 'parktool.com', 'www.schwalbe.com', 'sram.com', 'www.sram.com', 'enve.com', 'www.whiteind.com',
-                       'www.iso.org', 'www.etrto.org', 'www.continental-tires.com', 'www.schwalbetires.com'}
+                       'www.iso.org', 'www.etrto.org', 'www.continental-tires.com', 'www.schwalbetires.com', 'www.canecreek.com', 'wheelsmfg.com'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'www.sheldonbrown.com'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
@@ -114,7 +114,7 @@ def _can_block(r):
 def test_no_block_on_practice_or_premise(pack):
     for r in rules_of(pack):
         if r['basis'] in ('practice', 'premise'):
-            assert r.get('out_lvl') in (None, 'warn') and all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
+            assert r.get('out_lvl') in (None, 'warn', 'unknown') and all(c['lvl'] != 'block' for c in r.get('cases') or []), r['id']
 
 
 def test_every_rule_has_evidence(pack):
@@ -153,7 +153,7 @@ def test_messages_follow_the_label_words(pack):
         m = r.get('msgs') or {}
         for k in ('below', 'above', 'block', 'unmet'):
             if k in m:
-                start = 'Atenție:' if r['basis'] in ('practice', 'premise') or r.get('out_lvl') == 'warn' else 'Nu se potrivește:'
+                start = 'Nu știm:' if r.get('out_lvl') == 'unknown' else 'Atenție:' if r['basis'] in ('practice', 'premise') or r.get('out_lvl') == 'warn' else 'Nu se potrivește:'
                 assert m[k].startswith(start), (r['id'], k)
         for k in ('ok', 'fits', 'fits_wild', 'met'):
             if k in m:
@@ -366,13 +366,13 @@ P272, P316, COCK = 'Tijă de șa 27,2 mm', 'Tijă de șa 31,6 mm', 'Ghidon și p
 EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or None)
     ('1', ROAD, {}, 'fits', None),
     ('1', MTB29, {}, 'warn', 'valve'),                                     # a Presta tube in a car-valve hole: a grommet
-    ('1', MTB27, {}, 'warn', 'bsd'),                                       # a tube of another BSD: a warning, never a block
+    ('1', MTB27, {}, 'unknown', 'bsd'),                                    # round 3: a 622 tube on a 584 rim: no source gives the span, unknown
     ('2', ROAD, {}, 'block', 'valve'),                                     # a Schrader valve does not pass a Presta hole
     ('2', {}, {'bsd': '559', 'rim_valve': 'schrader', 'tyre_width_mm': 50}, 'fits', None),
     ('2', {}, {'bsd': '559', 'rim_valve': 'schrader', 'tyre_width_mm': 35}, 'warn', 'tube_width'),
     ('3', MTB29, {}, 'unknown', 'bsd'),                                    # «28 inch»: never fits
     ('3', {}, {'bsd': '622', 'rim_valve': 'schrader'}, 'unknown', 'bsd'),
-    ('4', ROAD, {}, 'fits', None),
+    ('4', ROAD, {}, 'unknown', 'tyre_width'),                              # round 3: a 25 mm tyre for the 28 mm road buyer
     ('4', MTB27, {}, 'block', 'bsd'),
     ('5', MTB29, {}, 'fits', None),
     ('6', MTB29, {}, 'block', 'bsd'),
@@ -404,7 +404,8 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('19', {}, {'bb_shell': 'bsa', 'bb_width': '83', 'spindle': '24'}, 'block', 'bb_width'),
     ('20', PF92, {}, 'fits', None),
     ('21', BSA73, {}, 'block', 'bb_width'),                                # a 68 mm cartridge in a 73 mm shell
-    ('22', BSA73, {}, 'fits', None),
+    ('22', BSA73, {}, 'unknown', 'crank_shell'),                           # round 3: a road crank (68 mm axle) on a 73 mm shell? the page gives no axle length
+    ('22', {}, {'spindle': '24'}, 'fits', None),
     ('22', PF92, {}, 'block', 'spindle'),
     ('23', P272, {}, 'fits', None),
     ('23', P316, {}, 'warn', 'seatpost_small'),
@@ -541,7 +542,8 @@ def test_round2_values(built2):
     sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built2[2].items()}
     tw = {k: (v['tube_width_mm']['lo'], v['tube_width_mm']['hi']) for k, v in sp.items() if 'tube_width_mm' in v}
     assert sp['101']['bsd'] == '571' and sp['101']['valve'] == 'presta' and tw['101'] == (18, 25)   # 650C = ISO 571
-    assert sp['102']['valve'] == 'presta' and sp['103']['valve'] == 'schrader' and sp['104']['valve'] == 'dunlop'   # Continental S / A / D codes
+    assert sp['102']['valve'] == 'presta' and sp['103']['valve'] == 'schrader'   # Continental S / A codes
+    assert built2[0]['104'] == 'uncertain'                                 # round 3: an 8" (54-110) scooter or pram tube is out of scope
     assert sp['105']['valve'] == 'schrader' and sp['105']['bsd'] == '559' and sp['106']['valve'] == 'presta'   # Schwalbe AV / SV codes
     assert 'valve' not in sp['107'] and 'valve' not in sp['120']           # a bare «SV» is Presta at one maker and Schrader at another
     assert sp['108'] == {'rotor_mount': 'centerlock', 'rotor_mm': 203}
@@ -558,7 +560,7 @@ def test_round2_values(built2):
 
 
 EXPECT2 = [
-    ('101', ROAD, {}, 'warn', 'bsd'),                                      # a 571 tube in a 622 tyre: a warning
+    ('101', ROAD, {}, 'unknown', 'bsd'),                                   # a 571 tube in a 622 tyre: not the near pair 630/622
     ('101', {}, {'bsd': '571', 'rim_valve': 'presta', 'tyre_width_mm': 23}, 'fits', None),
     ('115', ROAD, {}, 'block', 'bsd'),                                     # a 650C tyre on a 700C rim
     ('119', ROAD, {}, 'unknown', None),                                    # a tubular needs a tubular rim: never fits a clincher buyer
@@ -588,3 +590,123 @@ def test_round2_verdicts(pack, built2):
             assert r['lvl'] == lvl, (rid, h, extra, r)
             if slot:
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+# ---------------------------------------------------------------- round 3 (review round 1 fixes 1-10; invented titles shaped like the built rows)
+ROLE3 = [   # (title, categories, role)
+    ('Set Anvelopa + Camera SXT 29 x 2.10(54-622) AV 33 mm Negru', ['Anvelope pe Sarma'], 'bike_tyre_tube_set'),   # fix 2: a set has its own role
+    ('Set Cauciuc + Camera City Lite 28x2.0 Presta', ['Cauciucuri Bicicleta'], 'bike_tyre_tube_set'),
+    ('Caseta Instant Drive 360 Micro Spline 12S', ['Butuci', 'Componente si accesorii butuci'], 'uncertain'),   # fix 3: a freehub body
+    ('Corp caseta freehub body Micro Spline', [], 'uncertain'),
+    ('Anvelopa pliabila Hometrainer II 50-584 negru', ['Anvelope'], 'uncertain'),          # fix 7: trainer-only tyre
+    ('Anvelopa Airless Solid rubber Semi-slick anti-puncture 700x28c', ['Anvelope'], 'uncertain'),   # fix 7: airless / solid
+    ('Anvelopa Tannus Armour 700x28c', [], 'uncertain'),
+    ('Camera 2 1/4-19 SV40', ['Anvelopa moto', 'Camera aer moto'], 'uncertain'),         # fix 7: moto category
+    ('Camera 25-540/541 24x1 FV', ['Anvelopa pt carucior handicap', 'Camera pt carucior handicap'], 'uncertain'),
+    ('Placute Frana Disc Semi-Metalice Rotunde 18mm cu Ureche', ['Piese Trotinete'], 'uncertain'),
+    ('Camera 8 1/2 x 2 AV 25mm', [], 'uncertain'),                                        # scooter / pram sizes
+    ('Camera Compact 8, 54-110, 8x1/2-1 3/4, D26', [], 'uncertain'),
+    ('Caseta Deore CS-M6100 12 viteze 10-51T Micro Spline', [], 'bike_cassette'),         # still a cassette
+    ('Anvelopa MTB 29x2.25 (57-622)', ['Anvelope'], 'bike_tyre'),
+    ('Camera 28/47-622 valva Presta', ['Camere'], 'bike_tube'),
+]
+
+
+def test_round3_roles(pack):
+    rows = [R(700 + i, t, c, {}) for i, (t, c, _) in enumerate(ROLE3)]
+    roles = classify_role.classify_all(rows, pack)[0]
+    got = [(t, roles[str(700 + i)]) for i, (t, _, _) in enumerate(ROLE3)]
+    assert got == [(t, w) for t, _, w in ROLE3]
+
+
+ROWS3 = [
+    R(201, 'Anvelopa MTB 29x2.40 (60-622)', [], {}),
+    R(202, 'Anvelopa 700x25C (25-622)', [], {}),
+    R(203, 'Anvelopa Road 28-622', [], {}),
+    R(204, 'Anvelopa Road Race 700C', [], {}),
+    R(205, 'Anvelopa 27.5x2.25 (57-584)', [], {}),
+    R(206, 'Set Anvelopa + Camera SXT 29 x 2.10(54-622) AV 33 mm Negru', [], {}),
+    R(207, 'Set Cauciuc + Camera City Lite 28x2.0 Presta', [], {}),
+    R(209, '25/35-622 AV Camera', ['Camere'], {}, '25/35-622/630 / (700x25/38 C)'),
+    R(210, 'Camera 700x25/38 C Presta', [], {}),
+    R(211, 'Camera 29 Plus AV 48mm', [], {'ETRTO': '622'}),
+    R(212, 'Camera 16x1.75 (47/57-305) AV', [], {}),
+    R(213, 'Camera 28/32-630 Presta', [], {}),
+    R(214, 'Caseta Micro Spline 10-51T', [], {}),
+    R(215, 'Disc frana Center Lock SM-RT64', [], {}),
+    R(216, 'Angrenaj Deore 170 mm', [], {}),
+    R(217, 'Tija de sa carbon 350 mm', [], {}),
+    R(218, 'Ghidon MTB 780 mm', [], {}),
+    R(219, '25/35-622 AV Camera', ['Camere'], {}),
+]
+
+
+@pytest.fixture(scope='module')
+def built3(pack):
+    roles, why, _, _ = classify_role.classify_all(ROWS3, pack)
+    mapped, _ = map_attrs.map_all(ROWS3, pack, roles)
+    return roles, why, mapped
+
+
+def test_round3_values(built3):
+    roles = built3[0]
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built3[2].items()}
+    tw = {k: (v['tube_width_mm']['lo'], v['tube_width_mm']['hi']) for k, v in sp.items() if 'tube_width_mm' in v}
+    assert roles['206'] == roles['207'] == 'bike_tyre_tube_set'
+    assert sp['206'] == {'bsd': '622', 'tyre_width_mm': 54, 'valve': 'schrader'}   # the set: tyre BSD and width, tube valve
+    assert sp['207'] == {'valve': 'presta'}                                         # «28x2.0»: an inch size alone
+    assert tw['219'] == (25, 35) and sp['219']['bsd'] == '622'                       # fix 4: a range at the title start
+    assert tw['210'] == (25, 38) and sp['210']['bsd'] == '622'                       # fix 4: «700x25/38 C»
+    assert 'tube_width_mm' not in sp['211'] and sp['211']['bsd'] == '622'
+    assert 'speeds' not in sp['214'] and sp['214']['freehub'] == 'microspline'
+    assert sp['215'] == {'rotor_mount': 'centerlock'}
+
+
+ROAD54 = {'bsd': '622', 'rim_valve': 'schrader', 'tyre_width_mm': 54}
+EXPECT3 = [   # (row id, host, extra, level, slot that decides or None)
+    ('201', ROAD, {}, 'unknown', 'tyre_width'),                          # fix 1: a 60 mm tyre for the 28 mm road buyer never fits
+    ('201', ROAD, {}, 'unknown', 'tyre_rim_width'),                       # ... and the rim-width rule warns (Park Tool 1.5-2 x rim)
+    ('202', MTB29, {}, 'unknown', 'tyre_width'),                          # a 25 mm tyre for the 57 mm MTB buyer
+    ('203', ROAD, {}, 'fits', None),                                      # same width, same BSD
+    ('203', {}, {'bsd': '622', 'rim_valve': 'presta', 'tyre_width_mm': 29}, 'fits', None),   # within Schwalbe's +/- 1 mm
+    ('203', {}, {'bsd': '622', 'rim_valve': 'presta', 'tyre_width_mm': 32}, 'unknown', 'tyre_width'),
+    ('204', ROAD, {}, 'unknown', 'tyre_width'),                           # no width on the page: unknown, never fit
+    ('205', MTB27, {}, 'fits', None),
+    ('206', ROAD, {}, 'block', 'valve'),                                  # fix 2: the AV tube of the set never passes a Presta hole
+    ('206', {}, ROAD54, 'fits', None),
+    ('207', MTB29, {}, 'unknown', 'bsd'),
+    ('207', MTB29, {}, 'unknown', 'valve'),                               # a Presta tube in a car-valve hole: a grommet (warn) under the unknown
+    ('209', MTB29, {}, 'warn', 'tube_width'),                             # fix 4: never fits the 57 mm buyer
+    ('219', MTB29, {}, 'warn', 'tube_width'),
+    ('210', ROAD, {}, 'fits', None),
+    ('210', {}, {'bsd': '622', 'rim_valve': 'presta', 'tyre_width_mm': 45}, 'warn', 'tube_width'),
+    ('211', MTB29, {}, 'unknown', 'tube_width'),                          # fix 4: a tube with no width range
+    ('212', MTB29, {}, 'block', 'bsd'),                                   # fix 5: a 305 tube in a 622 tyre
+    ('213', ROAD, {}, 'warn', 'bsd'),                                     # a 630 tube in a 622 tyre (Park Tool): a warning
+    ('214', DT12, {}, 'unknown', 'cassette_speeds'),                      # fix 6: no speed count
+    ('215', CL160, {}, 'unknown', 'rotor_size'),                          # fix 6: no rotor diameter
+    ('217', P272, {}, 'unknown', 'seatpost'),
+    ('218', COCK, {}, 'unknown', 'bar_clamp'),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_round3_verdicts(pack, built3):
+    from portmatch.engine import bundle, run
+    roles, why, mapped = built3
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS3, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS3}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra)} for rid, h, extra, _, _ in EXPECT3])
+        for (rid, h, extra, lvl, slot), r in zip(EXPECT3, res):
+            assert r['lvl'] == lvl, (rid, h, extra, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] in (lvl, 'warn' if slot in ('tyre_rim_width', 'valve') else lvl) for x in r['parts']), (rid, h, r)
+        sp = run.evaluate(p, [{'u': url['216'], 'host': {'bb_shell': 'bsa'}}])[0]   # fix 10: no spindle on either side
+        assert [x for x in sp['parts'] if x['slot'] == 'spindle' and x['lvl'] == 'unknown'], sp
+        assert 'axul' in sp['msg'] and 'axul ;' not in sp['msg'] and ' ;' not in sp['msg'], sp

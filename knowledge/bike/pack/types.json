@@ -33,6 +33,22 @@
   "seen_on": []
  },
  {
+  "id": "bike.bike_tyre_tube_set",
+  "name_ro": "Seturi anvelopă + cameră de bicicletă",
+  "role": "component",
+  "aliases_ro": [
+   "set anvelopa camera",
+   "set cauciuc camera"
+  ],
+  "ports": [
+   "bsd",
+   "tyre_width_mm",
+   "valve"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
   "id": "bike.bike_tubular",
   "name_ro": "Baieuri (anvelope tubulare)",
   "role": "component",
