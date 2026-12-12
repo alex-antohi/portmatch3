@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "data/ai_reads.json (build) and shops/<id>/ai/ai_reads.json (stored): the page_read answers, checked by code (portmatch.ai.claude_read). Keys are job keys (claude_read.job_key: sha1 of product id + page text + prompt version, 16 hex). build/export_data uses only the readings of the product's current page text.",
+ "type": "object",
+ "required": ["format", "reads"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": 2},
+  "reads": {"type": "object", "propertyNames": {"pattern": "^[0-9a-f]{16}$"}, "additionalProperties": {"$ref": "#/$defs/slot"}}
+ },
+ "$defs": {
+  "slot": {"type": "object", "required": ["id", "by"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "description": "product key (portmatch.ids.key of the url)"},
+    "asked": {"type": "object", "required": ["fields", "text"], "additionalProperties": false, "description": "the question: the ports asked and the page text (absent on readings from before 2026-11-30)",
+     "properties": {"fields": {"type": "array", "items": {"$ref": "#/$defs/field"}}, "text": {"type": "string"}}},
+    "by": {"type": "object", "additionalProperties": false, "properties": {"api": {"$ref": "#/$defs/reading"}, "agent": {"$ref": "#/$defs/reading"}}}
+   }},
+  "field": {"type": "object", "required": ["attr", "label", "kind"], "additionalProperties": false,
+   "properties": {"attr": {"type": "string"}, "label": {"type": "string"}, "kind": {"enum": ["enum", "number", "range"]}, "allowed": {"type": "array", "items": {"type": "string"}}}},
+  "reading": {"type": "object", "required": ["values"], "additionalProperties": false,
+   "properties": {
+    "at": {"type": ["string", "null"]}, "model": {"type": ["string", "null"]},
+    "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/value"}},
+    "dropped": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "description": "[attr, reason]"}},
+    "not_stated": {"type": "array", "items": {"type": "string"}, "description": "ports the reader said the page does not state"},
+    "open": {"type": "array", "items": {"type": "string"}, "description": "ports still to ask (the rest were carried)"},
+    "carried": {"type": "object", "additionalProperties": {"type": "string"}, "description": "port -> job key of the earlier text it was carried from"},
+    "note": {"type": "string"}, "error": {"type": "string"}
+   }},
+  "value": {"type": "object", "required": ["value", "quote", "check"], "additionalProperties": false,
+   "properties": {
+    "value": {"oneOf": [{"type": "string"}, {"type": "number"}, {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "number"}}]},
+    "quote": {"type": "string", "minLength": 1}, "check": {"enum": ["checked", "quoted"]},
+    "note": {"type": "string"}, "reader": {"type": ["string", "null"]}, "read_at": {"type": ["string", "null"]}
+   }}
+ }
+}

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from portmatch.build import export_data as E
+from portmatch.ai import claude_read as CR
 
 
 def _w(p, x):
@@ -33,7 +34,8 @@ def make_shop(root):
     rows = [{'id': 1, 'url': 'https://x.ro/a', 'title': 'Panou a', 'spec': {}, 'desc': ''}, {'id': 2, 'url': 'https://x.ro/b', 'title': 'Panou b', 'spec': {}, 'desc': 'rack standard 19 inch, 1U'}]
     (d / 'raw').mkdir(parents=True, exist_ok=True)
     (d / 'raw' / 'products.jsonl').write_text('\n'.join(json.dumps(r) for r in rows) + '\n', encoding='utf-8')
-    _w(d / 'data' / 'ai_reads.json', {'format': 2, 'reads': {'k1': {'id': 'b', 'by': {'agent': {'model': 'm', 'values': {
+    K1 = CR.job_key('b', CR.page_text(rows[1]), [])   # the job key of b's current page text (the export reads no other reading)
+    _w(d / 'data' / 'ai_reads.json', {'format': 2, 'reads': {K1: {'id': 'b', 'by': {'agent': {'model': 'm', 'values': {
         'mount_width_in': {'value': '19', 'quote': 'rack standard 19', 'check': 'quoted'},
         'height_u': {'value': 1.0, 'quote': '1U', 'check': 'quoted'}}}}}}})
     return d
@@ -68,12 +70,12 @@ def test_old_range_reading_is_missing_and_a_range_reading_reaches_lo_hi(build_ro
     d = make_shop(build_root)
     rng = 'awg_range'   # a range port of the patch panel
     st = json.loads((d / 'data' / 'ai_reads.json').read_text(encoding='utf-8'))
-    st['reads']['k1']['by']['agent']['values'][rng] = {'value': 23.0, 'quote': '23AWG', 'check': 'quoted'}
+    st['reads'][next(iter(st['reads']))]['by']['agent']['values'][rng] = {'value': 23.0, 'quote': '23AWG', 'check': 'quoted'}
     _w(d / 'data' / 'ai_reads.json', st)
     out = E.build(d, write=False)
     b = next(p for p in out['products']['products'] if p['id'].endswith('b'))['ports']
     assert b[rng]['source'] in ('missing', 'not_applicable') and b[rng]['value'] is None   # no value (one port read by two attrs: not_applicable)
-    st['reads']['k1']['by']['agent']['values'][rng] = {'value': [22.0, 24.0], 'quote': '22-24AWG', 'check': 'quoted'}
+    st['reads'][next(iter(st['reads']))]['by']['agent']['values'][rng] = {'value': [22.0, 24.0], 'quote': '22-24AWG', 'check': 'quoted'}
     _w(d / 'data' / 'ai_reads.json', st)
     b = next(p for p in E.build(d, write=False)['products']['products'] if p['id'].endswith('b'))['ports']
     assert b[rng]['source'] == 'ai_read' and b[rng]['value']['lo'] == 22.0 and b[rng]['value']['hi'] == 24.0

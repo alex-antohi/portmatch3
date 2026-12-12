@@ -18,7 +18,7 @@ from portmatch.build.map_attrs import shape_apply
 from portmatch.build.views import engine_set   # moved: the name stays here for measure/golden.py
 from portmatch.ids import key
 from portmatch.review import review_queue as R
-from portmatch.ai import key_map as KEYMAP
+from portmatch.ai import key_map as KEYMAP, claude_read as CR
 SCHEMA = paths.SCHEMA
 known = INFER.known
 
@@ -106,10 +106,16 @@ def build(site_dir, write=True, ai_backends=('api', 'agent')):   # final tests: 
     for p in P:
         for a, v in km.get(key(p.get('u')), {}).items():
             if not known(p['sp'].get(a)): p['sp'][a] = v[0]
-    ai = {}   # L131: Claude readings of the page, already checked by code (levers/ai/claude_read.py); only for ports still missing
-    for r in ((jl(d / 'data' / 'ai_reads.json') or {}).get('reads') or {}).values():   # format 2: one reading per backend; the API (production) wins over an agent (testing)
-        for be in [b for b in ('api', 'agent') if b in (r.get('by') or {}) and b in ai_backends][:1]:
-            for a, v in (r['by'][be].get('values') or {}).items(): ai.setdefault(r['id'], {})[a] = dict(v, model=r['by'][be].get('model'), backend=be)
+    # L131: Claude readings of the page, already checked by code (ai/claude_read.py); only for ports still missing. ONLY the readings made on
+    # the product's CURRENT page text count (its job keys, which hold the values carried from an earlier text after a re-check): a reading of
+    # an old text may hold a value whose quote is gone (never invent a value). A value keeps its own reader (a carried value: the first one).
+    reads = (jl(d / 'data' / 'ai_reads.json') or {}).get('reads') or {}; ai = {}
+    for p in P:
+        k = key(p.get('u')); row = rowof(p)
+        if not row or not reads: continue
+        for r in [reads[x] for x in CR.text_keys(k, CR.page_text(row)) if x in reads]:
+            for be in [b for b in ('api', 'agent') if b in (r.get('by') or {}) and b in ai_backends][:1]:   # format 2: the API (production) wins over an agent (testing)
+                for a, v in (r['by'][be].get('values') or {}).items(): ai.setdefault(k, {}).setdefault(a, dict(v, model=v.get('reader') or r['by'][be].get('model'), backend=be))
     filled, report = INFER.infer(P, by_role, pack.get('infer') or [], family_suffix=bool(pack.get('infer_family_suffix')))
     inferred = {key(P[i].get('u')): v for i, v in filled.items()}
     products = []

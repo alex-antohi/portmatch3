@@ -99,8 +99,13 @@ def _same(a, b):
 
 def job_key(pid, text, fields):
     """the same page = the same job, for every backend; a job with a range port has its own prompt version"""
-    ver = RANGE_PROMPT_VERSION if any(f['kind'] == 'range' for f in fields) else PROMPT_VERSION
-    return hashlib.sha1(('%s|%s|%d' % (pid, text, ver)).encode('utf-8')).hexdigest()[:16]
+    return text_keys(pid, text)[0 if any(f['kind'] == 'range' for f in fields) else 1]
+
+
+def text_keys(pid, text):
+    """the job keys of a product on ONE page text, the range-question key first: only the readings under these keys were made on this text
+    (build/export_data uses no other reading: a reading of an old text may hold a value whose quote is gone)"""
+    return [hashlib.sha1(('%s|%s|%d' % (pid, text, v)).encode('utf-8')).hexdigest()[:16] for v in (RANGE_PROMPT_VERSION, PROMPT_VERSION)]
 
 
 CARRY_NOTE = 'carried from an earlier text'
