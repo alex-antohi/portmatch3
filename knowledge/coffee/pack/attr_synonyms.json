@@ -163,10 +163,14 @@
   "enum": {
    "yes": [
     "\\bcompatib\\w*\\s+(?:cu\\s+)?(?:\\w+\\W{1,3}){0,3}?(?:nespresso|original|vertuo|dolce\\s?gusto|tassimo|modo\\s?mio|lavazza|caffitaly|cafissimo|k[\\s-]?fee|bialetti|senseo|uno\\s?system|ip?er\\s?espresso|espresso\\s+point|aparat\\w*|espressoar\\w*|sistem\\w*|masin\\w*)",
-    "\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini)\\b.{0,60}dolce\\s?gusto\\b|\\bdolce\\s?gusto\\b.{0,60}\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini)\\b"
+    "\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini|dallmayr|snickers|bounty|twix|milky\\s+way|mars)\\b.{0,60}dolce\\s?gusto\\b|\\bdolce\\s?gusto\\b.{0,60}\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini|dallmayr|snickers|bounty|twix|milky\\s+way|mars)\\b"
+   ],
+   "no": [
+    "^(?!.*\\bcompatib)(?!.*\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*)(?!.*\\b(?:gimoka|dolce\\s+vita|ristora|lavazza|borbone|bonini|dallmayr|snickers|bounty|twix|milky\\s+way|mars)\\b)(?=.*\\bnescaf\\w*).*?\\bdolce\\s?gusto\\b",
+    "^(?!.*\\bcompatib)(?!.*\\b(?:reutilizabil|reincarcabil|refolosibil)\\w*)(?=.*\\b(?:jacobs|l\\W?or|milka|hag|kenco|carte\\s+noire|gevalia|grand\\W?mere|suchard|oreo|twinings|costa|cadbury)\\b).*?\\b(?:tassimo|t\\W?dis[ck]s?)\\b"
    ]
   },
-  "note": "written 2026-12-12 (coffee round 4): a capsule page that says «compatibil(e) ...» (title, spec or description) is a third-party capsule: P5 warns. A flag: optional, never counted as missing.; round 5: a third-party Dolce Gusto brand next to «Dolce Gusto» (Gimoka, Dolce Vita, Ristora, Lavazza, Borbone, Bonini) is the same claim without the word"
+  "note": "written 2026-12-12 (coffee round 4): a capsule page that says «compatibil(e) ...» (title, spec or description) is a third-party capsule: P5 warns. A flag: optional, never counted as missing.; round 5: a third-party Dolce Gusto brand next to «Dolce Gusto» (Gimoka, Dolce Vita, Ristora, Lavazza, Borbone, Bonini) is the same claim without the word; round 6 (2026-12-12): Dallmayr and the Mars brands (Snickers, Bounty, Twix, Milky Way, Mars) next to «Dolce Gusto» are third-party too, even when a shop's title template adds «Nescafe»; value «no» = the title names the system maker's own brand (NESCAFÉ for Dolce Gusto; Jacobs, L'OR, Milka, Café HAG, Kenco, Carte Noire, Gevalia, Grand'Mère, Suchard, Oreo, Twinings, Costa, Cadbury for TASSIMO) with no «compatib...» and no third-party brand in the title: the maker's own capsule. A description that then says «compatibil(e) cu sistemul ...» gives a conflict (no value), so the official capsule is not read as third-party"
  },
  "water_filter": {
   "type": "enum",
@@ -190,7 +194,8 @@
    "philips_intenza": [
     "\\bca\\s?6702\\b",
     "\\b(?:saeco|philips|phillips|gaggia)\\b.{0,40}\\bbrita\\s+inten?za\\b",
-    "\\bbrita\\s+inten?za\\b.{0,40}\\b(?:saeco|philips|phillips|gaggia)\\b"
+    "\\bbrita\\s+inten?za\\b.{0,40}\\b(?:saeco|philips|phillips|gaggia)\\b",
+    "\\bbrita\\s+inten?za\\s?(?:\\+|plus\\b)"
    ],
    "bsh_intenza": [
     "\\btcz\\s?7003\\b",
@@ -214,7 +219,8 @@
    "melitta_pro_aqua": [
     "\\bpro\\s?aqua\\b"
    ]
-  }
+  },
+  "note": "round 6 (2026-12-12): «BRITA Intenza+ / Plus» is the Philips Saeco cartridge (CA6702: Philips names it «BRITA INTENZA+»; Bosch names its TCZ7003 «BRITA Intenza», no plus): philips_intenza; with a Bosch / Siemens / Neff word too it is a conflict (no value)"
  },
  "filter_compat": {
   "type": "enum",
@@ -421,8 +427,8 @@
     "\\bmanual\\w*",
     "\\bportafiltru\\b",
     "\\bcu\\s+parghie\\b",
-    "\\b[1-4]\\s?gr(?:up\\w*)?\\b",
-    "\\bgrup\\w*\\b",
+    "\\b[1-4]\\s?gr(?:up\\w*)?\\b(?!.*\\b(?:monodoz\\w*|cialde)\\b)",
+    "\\bgrup\\w*\\b(?!.*\\b(?:monodoz\\w*|cialde)\\b)",
     "\\be\\s?61\\b",
     "\\bdual\\s+boiler\\b",
     "\\blinea\\s+(?:micra|mini|classic)\\b",
@@ -436,7 +442,10 @@
     "\\bla\\s+specialista\\b",
     "\\bbaristina\\b",
     "\\bsalita\\b",
-    "\\bx1\\s+anniversary\\b"
+    "\\bx1\\s+anniversary\\b",
+    "\\bxenia\\b",
+    "\\bmeraki\\b",
+    "\\bcarimali\\s+nimble\\b"
    ],
    "capsule": [
     "\\bcapsul\\w*",
@@ -464,6 +473,7 @@
     "\\bvoiaj\\b",
     "\\bstaresso\\b"
    ]
-  }
+  },
+  "note": "round 6 (2026-12-12): portafilter: Mahlkönig XENIA (page: «Portafiltru: 58 mm»), Meraki (page: «portfiltre standard E61 de 58 mm»), Carimali Nimble (a traditional machine in the maker's range); groups followed by «monodoze» / «cialde» are an ESE pod machine: capsule"
  }
 }

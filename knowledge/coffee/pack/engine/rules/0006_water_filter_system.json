@@ -204,7 +204,8 @@
  "evidence_id": "philips_aquaclean_only",
  "evidence_ids": [
   "philips_aquaclean_only",
-  "bosch_filter_bosch"
+  "bosch_filter_bosch",
+  "philips_intenza_plus"
  ],
  "evidence_url": "https://www.usa.philips.com/c-p/CA6903_22R0/calc-and-water-filter",
  "evidence_quote": "Please use only Philips AquaClean water filter"

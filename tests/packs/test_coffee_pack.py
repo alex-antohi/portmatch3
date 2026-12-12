@@ -516,6 +516,25 @@ ROWS = [
     R(204, 'Capsule Cafea Gimoka Dolce Gusto 16Caps Cappuccino', [], {}),                       # a third-party brand without «compatib»
     R(205, 'Dolce Vita Cappuccino capsule Dolce Gusto, 16 buc', [], {}),
     R(206, 'Capsule Cafea Lavazza 16CapsDolce Gusto Espresso Cremoso', [], {}),                 # words run together
+    # round 6 (2026-12-12): review round 3 fixes
+    R(207, 'Capsule Cafea Nescafe 16Caps Dolce Gusto Dallmayr Crema D`Oro Intensa', [], {}),    # a title template adds «Nescafe» to a third-party brand
+    R(208, 'Capsule Cafea Nescafe 8Caps 120G Dolce Gusto Snickers Chocolate', [], {}),
+    R(209, 'Nescafe Dolce Gusto Espresso Roma Capsule, 30 buc', [], {},
+      'Capsule de cafea espresso compatibile cu sistemul NESCAFÉ Dolce Gusto, cu profil aromatic echilibrat.'),   # the maker's own capsule
+    R(210, 'Jacobs Kronung XL Capsule Tassimo, 16 buc', [], {},
+      'Capsule Jacobs Kronung XL compatibile Tassimo, ideale pentru o cafea lungă.'),
+    R(211, 'Jacobs Tassimo Cappuccino capsule cafea 8 bauturi', [], {'Sistem compatibil': 'Tassimo'},
+      'Aceste capsule (T-Discs) sunt compatibile exclusiv cu gama de espressoare TASSIMO.'),
+    R(212, 'Capsule Brewvia Gusto Top compatibile Nescafe Dolce Gusto 16buc', [], {}),          # «compatibile Nescafe»: third-party
+    R(213, 'Espressor Mahlkonig XENIA Brew-by-Sync', [], {}),
+    R(214, 'Meraki Gen2 Espressor cu Rasnita Incorporata + Kit Barista Cadou', [], {}),
+    R(215, 'Espressor profesional electronic Carimali Nimble E2, High Black', [], {}),
+    R(216, 'Espressor Brewvia Jessica 2 grupuri de cafea – monodoze ESE (cialde)', [], {}),      # an ESE pod machine with groups
+    R(217, 'Brita Intenza Plus Filtru dedurizator', [], {}),                                    # «INTENZA+» is the Philips Saeco cartridge
+    R(218, 'Esprssor capsule Lavazza LB 2301 – Refurbish', [], {}),                              # a capsule machine (typo in the title)
+    R(219, 'Expressor capsule Lavazza LB 2500 Plus (refurbish)', [], {}),
+    R(220, 'Caseta reziduuri capsule uzate Lavazza LB 900', [], {}),                             # a used-capsule drawer
+    R(221, 'Brewvia Blue kit garnituri grup cafea capsule RLA 63990', [], {}),                   # a gasket kit of a capsule group
 ]
 WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
               'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
@@ -549,7 +568,11 @@ WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puc
               'coffee_capsule', 'coffee_capsule', 'espresso_machine', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'coffee_distributor',
               'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine',
               'espresso_machine', 'espresso_machine', 'reusable_capsule', 'tamper', 'uncertain', 'coffee_capsule', 'coffee_capsule',
-              'reusable_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule']
+              'reusable_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
+              # round 6
+              'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
+              'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'coffee_water_filter',
+              'capsule_machine', 'capsule_machine', 'uncertain', 'uncertain']
 
 
 def _val(v):
@@ -573,7 +596,7 @@ def test_shop_rows_values(built):
     assert sp['5'] == {'pf_mm': 53} and sp['6'] == {'pf_mm': 58.5} and sp['7'] == {'pf_mm': 54} and sp['8'] == {'pf_mm': 58} and sp['9'] == {'pf_mm': 58}
     assert sp['10']['pf_range_mm']['lo'] == 57 and sp['10']['pf_range_mm']['hi'] == 58.4 and 'pf_mm' not in sp['10']   # a range is never one size
     assert sp['11'] == {'capsule_system': 'nespresso_original'} and sp['12'] == {'capsule_system': 'nespresso', 'capsule_compat': 'yes'}   # «Nespresso» alone: no line
-    assert sp['13'] == {'capsule_system': 'nespresso_vertuo'} and sp['14'] == {'capsule_system': 'dolce_gusto'} and sp['15'] == {'capsule_system': 'tassimo'}
+    assert sp['13'] == {'capsule_system': 'nespresso_vertuo'} and sp['14'] == {'capsule_system': 'dolce_gusto', 'capsule_compat': 'no'} and sp['15'] == {'capsule_system': 'tassimo'}
     assert sp['16'] == {'capsule_system': 'nespresso_original', 'capsule_compat': 'yes'}   # «Lavazza» is a brand, not the A Modo Mio system
     assert sp['17'] == {'capsule_system': 'lavazza_amm'} and sp['18'] == {'capsule_system': 'nespresso_original'}
     assert sp['19'] == {'water_filter': 'philips_aquaclean'} and sp['20'] == {'water_filter': 'bsh_intenza'} and sp['21'] == {'water_filter': 'delonghi'}
@@ -643,6 +666,17 @@ def test_shop_rows_values(built):
     assert sp['203'] == {'capsule_system': 'dolce_gusto'}
     assert sp['204'] == sp['205'] == {'capsule_system': 'dolce_gusto', 'capsule_compat': 'yes'}   # third-party Dolce Gusto brands
     assert sp['206'] == {'capsule_compat': 'yes'}                      # «16CapsDolce Gusto»: the claim is read, the system is not (unknown)
+    # round 6: third-party brands next to «Dolce Gusto»; the maker's own page that writes «compatibil(e) cu sistemul ...»; machine kinds
+    assert sp['207'] == sp['208'] == {'capsule_system': 'dolce_gusto', 'capsule_compat': 'yes'}   # Dallmayr, Snickers: third-party
+    assert sp['209'] == {'capsule_system': 'dolce_gusto'}             # NESCAFÉ title, «compatibile cu sistemul» text: no third-party claim
+    assert sp['210'] == {'capsule_system': 'tassimo'}                  # Jacobs title, «compatibile Tassimo» text: a conflict, no claim
+    assert sp['211'] == {'capsule_system': 'tassimo', 'capsule_compat': 'no'}   # Jacobs TASSIMO: the maker's own T DISC (round 6: «no»)
+    assert sp['212'] == {'capsule_system': 'dolce_gusto', 'capsule_compat': 'yes'}
+    for i in ('213', '214', '215'):
+        assert sp[i] == {'machine_kind': 'portafilter'}, i
+    assert sp['216'] == {'machine_kind': 'capsule'}                    # ESE pods: no water cartridge
+    assert sp['217'] == {'water_filter': 'philips_intenza'}
+    assert sp['218'] == sp['219'] == {}
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -708,7 +742,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('56', V02, {}, 'unknown', None),                                # a Kalita filter: no V60 size, never fits a V60
     ('59', V02, {}, 'unknown', None),                                # an AeroPress filter on a V60 host: never fits
     # round 3: the host product carries the port
-    ('89', G54, {}, 'block', 'burr'),                                # a 65 mm grinder is not the 54 mm burr size the buyer asks
+    ('89', G54, {}, 'unknown', 'burr'),                              # round 6: a whole grinder is no burr set for the buyer's grinder: never a block
     ('89', {}, {'grinder_burr': '65'}, 'unknown', 'burr'),           # same diameter: burrs are model-specific, never fits
     ('88', {}, {'grinder_burr': '55'}, 'unknown', 'burr'),
     ('90', G54, {}, 'unknown', None),                                # no burr size on the page
@@ -763,6 +797,17 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('189', P58, {}, 'warn', 'pf_range'),                            # a tool smaller than the portafilter warns, as pf_tool_size (N6)
     ('189', P51, {}, 'block', 'pf_range'),                           # a tool larger than the portafilter does not enter: the page quote is the basis
     ('184', AQC, {}, 'unknown', 'water_filter'),                     # a bean-to-cup machine that names no filter
+    # round 6: review round 3
+    ('22', G54, {}, 'block', 'burr'),                                # a 64 mm burr set still blocks the 54 mm grinder
+    ('120', G54, {}, 'unknown', 'burr'),                             # a 64 mm grinder: never «Nu se potrivește» on the burr buyer
+    ('88', G54, {}, 'unknown', 'burr'),
+    ('207', DG, {}, 'warn', 'capsule_note'),                         # Dallmayr next to «Dolce Gusto»: third-party (P5)
+    ('208', DG, {}, 'warn', 'capsule_note'),
+    ('209', DG, {}, 'fits', None),                                   # the NESCAFÉ page that says «compatibile cu sistemul»
+    ('210', TAS, {}, 'fits', None),                                  # the Jacobs T DISC that says «compatibile Tassimo»
+    ('211', TAS, {}, 'fits', None),
+    ('212', DG, {}, 'warn', 'capsule_note'),
+    ('217', AQC, {}, 'unknown', 'water_filter'),                     # Intenza+ is Philips, but not AquaClean
 ]
 
 

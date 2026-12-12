@@ -216,6 +216,16 @@
    "note": "Bosch (maker), TCZ7003 water filter (BRITA Intenza for BSH machines): second, independent maker domain. A filter cartridge is made for the machines of its maker."
   },
   {
+   "id": "philips_intenza_plus",
+   "url": "https://www.usa.philips.com/c-p/CA6702_00/saeco-brita-intenza-plus-water-filter-cartridge",
+   "quote": "all Saeco espresso machines can be optionally fitted with the innovative INTENZA+ water filter",
+   "rules": [
+    "water_filter_system"
+   ],
+   "read": "2026-12-12",
+   "note": "Philips (maker), CA6702/00, titled «Philips Saeco Brita Intenza+ water filter cartridge»: «Intenza+» names the Philips Saeco cartridge. The Bosch TCZ7003 page (bosch_filter_bosch) does not write «Intenza» at all; Bosch's EU pages name it «BRITA Intenza» (no plus). Round 6: a page that writes «BRITA Intenza Plus / +» reads philips_intenza (with a Bosch word too: a conflict, no value)."
+  },
+  {
    "id": "baratza_only_models",
    "url": "https://www.baratza.com/en-fi/product/ring-burr-and-holder-for-conical-burr-grinders-sp0100801",
    "quote": "This Ring Burr and Holder is only compatible with the following models",

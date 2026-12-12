@@ -23,7 +23,7 @@ the moka pot rule, and adds what an espresso and capsule shop sells: capsules pe
 | P8 | V60 paper is sold per dripper size (01, 02, 03); another size is a warning | Hario UK (one domain) | `v60_filter_size` | practice (warn) | hario_v60_sizes |
 | P9 | Standard AeroPress filters fit Original, Clear, Premium, Go and Go Plus; the XL takes XL filters; a mismatch is a warning | AeroPress filter guide (one domain) | `aeropress_filter_size` | practice (warn) | aeropress_standard, aeropress_xl |
 | P10 | A moka pot that the page says does not work on induction does not work on an induction hob (it needs an adapter plate) | Bosch induction pages (hob maker), Bialetti induction plate | `moka_induction` | physical (block) | bosch_ferromagnetic, bosch_aluminium, bialetti_plate |
-| P11 | (round 3, host port) A grinder carries its burr diameter (the maker sheet states it). A buyer who names a burr size gets a block from a grinder of another diameter; the same diameter is NOT proof (burrs are model-specific): unknown, never fits | Eureka grinder sheet, Baratza ring burr page, Mahlkönig X54 burr page | `grinder_burr_size` | physical (block) | eureka_burr_diameter, baratza_only_models, mahlkoenig_original_spec |
+| P11 | (round 3, host port) A grinder carries its burr diameter (the maker sheet states it). Round 6: the buyer names the burrs of his own grinder, and a whole grinder is no part of it: the rule gives only «Nu știm», never a block (the block stays on burr sets, `burr_size`); it never fits | Eureka grinder sheet, Baratza ring burr page, Mahlkönig X54 burr page | `grinder_burr_size` | physical (unknown only) | eureka_burr_diameter, baratza_only_models, mahlkoenig_original_spec |
 | P12 | (round 3, host port) A bean-to-cup machine takes the water filter cartridge of its maker system, as its page names it (AquaClean, CLARIS, DLSC002, ...). Another system does not fit (block); two types of one maker are unknown. A portafilter, capsule or other machine is not judged | JURA cartridge page, Philips AquaClean page, Bosch TCZ7003 page | `machine_water_filter` | identity (block) | jura_cartridge_machines, philips_aquaclean_only, bosch_filter_bosch |
 
 Block rules and their two independent domains: `pf_tool_size` (breville.com, delonghi.com, decentespresso.com), `pf_class` (breville.com,
@@ -229,3 +229,23 @@ that a cold build asks and no stored answer covers. Changed (each with a test in
 - AI questions (line 8): every c* shop was rebuilt with `next <id> --restart`; every exported job (category map, key map, value map, page
   reads) was answered and collected, and the three AI files were copied to shops/<id>/ai/ right after the collect (a later build copies
   shops/<id>/ai/ over the build, so an answer that was collected but not saved is lost: that is how the 36 + 3 questions stayed open).
+
+## Round 6 (2026-12-12): review round 3 fixes (line 9 stays open; 0 false fits)
+The review of round 5 (docs/GOAL_STATUS.md «Review coffee (2026-12-12, round 3)») passed with 0 false fits and 0 false blocks. Fix list 2-5
+(each with a test in `tests/packs/test_coffee_pack.py`, rows 207-221):
+- `grinder_burr_size` (P11): a whole grinder gives «Nu știm» to the «Râșniță cu freze de 54 mm» buyer, never «Nu se potrivește» (110
+  wrong blocks gone; 12 blocks of burr sets stay).
+- Third-party Dolce Gusto (P5): Dallmayr and the Mars brands (Snickers, Bounty, Twix, Milky Way, Mars) next to «Dolce Gusto» carry the
+  `capsule_compat` claim, also when a shop's title template adds «Nescafe» (2 c04 capsules warn now, they fitted).
+- The maker's own capsule: a title that names the system maker's brand (NESCAFÉ for Dolce Gusto; Jacobs, L'OR, Milka, Café HAG, Kenco,
+  Carte Noire, Gevalia, Grand'Mère, Suchard, Oreo, Twinings, Costa, Cadbury for TASSIMO) with no «compatib...», no third-party brand and no
+  reusable word reads `capsule_compat` = «no». A description that then writes «compatibil(e) cu sistemul ...» is a conflict: no claim. 9
+  official NESCAFÉ Dolce Gusto pages (warned) and 4 Jacobs TASSIMO pages («Nu știm») fit now.
+- Machine kinds (the water filter row): Mahlkönig XENIA, Meraki and Carimali Nimble are portafilter machines; groups with «monodoze» /
+  «cialde» are an ESE pod machine (capsule kind). «BRITA Intenza Plus / +» is the Philips Saeco cartridge (Philips names CA6702 «BRITA
+  INTENZA+»; Bosch names TCZ7003 «BRITA Intenza»): `philips_intenza`, quote philips_intenza_plus. The row: 145 should-have, 99 missing.
+- Roles: a capsule machine whose title has a typo («Esprssor», «Expressor») is a capsule machine; a used-capsule drawer («Caseta
+  reziduuri», «capsule uzate») and a gasket kit are out of the capsule role.
+- Checked and kept: «Sita 53mm ... (compatibil Breville / Sage)» blocks the 54 mm buyer on the page's own size (53 mm in the title).
+- Numbers (23 shops, cold rebuild): fits 147 -> 158, warn 428 -> 421, block 3,324 -> 3,210; headline 18.8% of 1,770 -> 18.4% of 1,760
+  pairs; `ai.ai uncovered --market coffee --fresh`: 0. Every fit verdict was read: no false fit.
