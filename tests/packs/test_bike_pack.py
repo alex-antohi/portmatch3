@@ -710,3 +710,77 @@ def test_round3_verdicts(pack, built3):
         sp = run.evaluate(p, [{'u': url['216'], 'host': {'bb_shell': 'bsa'}}])[0]   # fix 10: no spindle on either side
         assert [x for x in sp['parts'] if x['slot'] == 'spindle' and x['lvl'] == 'unknown'], sp
         assert 'axul' in sp['msg'] and 'axul ;' not in sp['msg'] and ' ;' not in sp['msg'], sp
+
+
+# ---------------------------------------------------------------- round 4 (review round 2 fixes 2-5; invented titles shaped like the built rows)
+TABLE = ('Caracteristici: Cod produs ETRTO Dimensiune Culoare 150548 65-622 29x2.60 Negru 150545 58-622 29x2.30 Negru '
+         '150541 54-622 29x2.10 Negru')
+ROWS4 = [
+    R(301, 'Anvelopa pe sarma Trail 29, Negru, 54-622, 29x2.1', [], {}, TABLE),   # fix 3: a comma after the size; a size table in the text
+    R(302, 'Anvelopa Trail 29x2.30', [], {}, TABLE),                             # fix 3: no title size, a size table: varies
+    R(303, 'Anvelopa Khan K935 - 622 - 35mm', [], {}),                           # fix 3: a model number is never a width
+    R(304, 'Anvelopa City 47-622, 28x1.75, negru', [], {}),
+    R(305, 'Anvelopa Road 700x25C', [], {}, 'Dimensiuni disponibile: 700x23C, 700x25C, 700x28C.'),
+    R(306, 'Tija de sa SP-D215', [], {}, 'Material: Aluminiu Lungime: 380 mm Diametru: 27.2 mm, 31.6 mm'),   # fix 4: two diameters
+    R(307, 'Ghidon city 25.4 / 31.8 mm', [], {}),
+    R(308, 'Butuc pedalier Deore XT BB-MT800-PA, Press Fit', [], {}, 'Monobloc Press Fit, 2 rulmenti Latime 89.5 mm'),   # fix 2
+    R(309, 'Butuc pedalier Press Fit 92 mm DUB', [], {}),
+    R(310, 'Camera bicicleta 28 inch', [], {}),                                  # fix 5: no valve, no width, no BSD
+    R(311, 'Lant bicicleta 116 zale', [], {}),
+    R(312, 'Caseta 12 viteze 10-51T', [], {}),
+    R(313, 'Disc frana 160 mm', [], {}),
+    R(314, '25/35-622 AV Camera', ['Camere'], {}),
+]
+
+
+@pytest.fixture(scope='module')
+def built4(pack):
+    roles, why, _, _ = classify_role.classify_all(ROWS4, pack)
+    mapped, _ = map_attrs.map_all(ROWS4, pack, roles)
+    return roles, why, mapped
+
+
+def test_round4_values(built4):
+    roles = built4[0]
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built4[2].items()}
+    assert roles['301'] == roles['302'] == roles['303'] == roles['304'] == roles['305'] == 'bike_tyre'
+    assert sp['301'] == {'bsd': '622'}                         # title 54 vs a table of 65 / 58 / 54: varies, unknown (never the first row)
+    assert sp['302'] == {'bsd': '622'}                         # a size table only (every row 622): the width is unknown
+    assert sp['303'] == {'bsd': '622'}                         # «K935 - 622»: never a width of 935 mm
+    assert sp['304'] == {'bsd': '622', 'tyre_width_mm': 47}    # «47-622,»: the comma ends the size
+    assert sp['305'] == {'bsd': '622'}                         # three French sizes on one page: varies
+    assert roles['306'] == 'bike_seatpost' and sp['306'] == {}  # «27.2 mm, 31.6 mm»: two diameters, unknown
+    assert roles['307'] == 'bike_handlebar' and 'bar_clamp_mm' not in sp['307']
+    assert sp['308']['bb_width'] == ['89.5']
+    assert sp['309']['bb_width'] == ['92']
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_round4_verdicts(pack, built4):
+    from portmatch.engine import bundle, run
+    roles, why, mapped = built4
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ROWS4, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ROWS4}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        ev = lambda rid, h, extra=None: run.evaluate(p, [{'u': url[rid], 'host': _host(h, extra or {})}])[0]
+        for rid in ('301', '302', '303', '305'):
+            assert ev(rid, MTB29)['lvl'] != 'fits' and ev(rid, ROAD)['lvl'] != 'fits', rid   # no width: never fits
+        for h in (PF92, {}):   # fix 2: BB89.5 and BB92 are one PF41 MTB shell (Park Tool: «BB86, BB89.5, BB92» name one standard)
+            r = ev('308', h, {} if h else {'bb_width': '92'})
+            assert r['lvl'] != 'block' and any(x['slot'] == 'bb_width' and x['lvl'] == 'fits' for x in r['parts']), r
+        r = ev('309', {}, {'bb_width': '89.5'})
+        assert any(x['slot'] == 'bb_width' and x['lvl'] == 'fits' for x in r['parts']), r
+        r = ev('309', {}, {'bb_width': '73'})
+        assert any(x['slot'] == 'bb_width' and x['lvl'] == 'block' for x in r['parts']), r
+        # fix 5: a value missing on both sides never prints an empty value («camera are valvă ;»)
+        for rid in ('310', '311', '312', '313'):
+            r = ev(rid, {}, {'bb_shell': 'bsa'})
+            msgs = [r.get('msg') or ''] + [x.get('msg') or '' for x in r.get('all') or []]
+            assert not [m for m in msgs if re.search(r'\s[;,.]|\{|de ;|  ', m)], (rid, msgs)
+        r = ev('314', {}, {'bb_shell': 'bsa'})   # the tube range is named when the buyer's tyre width is missing
+        assert '25-35' in json.dumps(r, ensure_ascii=False), r

@@ -178,6 +178,22 @@
   "cases": [
    {
     "when": {
+     "all": [
+      {
+       "p": "h.bsd",
+       "empty": true
+      },
+      {
+       "p": "sp.bsd",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie diametrul ETRTO (ex. 47-622 sau 700x35C); spune și diametrul ETRTO al jantei tale (al doilea număr scris pe anvelopă)."
+   },
+   {
+    "when": {
      "p": "h.bsd",
      "empty": true
     },
@@ -640,7 +656,7 @@
    "ok": "Se potrivește: anvelopa ta de {x} mm intră în plaja camerei ({range}).",
    "below": "Atenție: anvelopa ta are {x} mm, sub plaja camerei ({range}); camera va fi prea largă.",
    "above": "Atenție: anvelopa ta are {x} mm, peste plaja camerei ({range}); camera se subțiază și se poate sparge.",
-   "missing_host": "Nu știm: camera este pentru anvelope de {range}; spune lățimea anvelopei tale (primul număr din 47-622)."
+   "missing_host": "Nu știm: camera este pentru anvelope de {sp.tube_width_mm.lo}-{sp.tube_width_mm.hi} mm; spune lățimea anvelopei tale (primul număr din 47-622)."
   },
   "evidence_id": "park_tube_narrow",
   "evidence_ids": [
@@ -702,6 +718,22 @@
    "text": "v1 rule valve (table; physical block, practice warn; port note only): a Schrader stem (8 mm) does not pass a Presta hole; a Presta stem in a Schrader hole needs a grommet"
   },
   "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.rim_valve",
+       "empty": true
+      },
+      {
+       "p": "sp.valve",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie tipul valvei (Presta / FV, auto / AV, Dunlop / DV); spune și ce gaură de valvă are janta ta (Presta îngustă sau auto / Schrader largă)."
+   },
    {
     "when": {
      "p": "h.rim_valve",
@@ -820,6 +852,22 @@
    "text": "v1 rule speeds (enum_fit num, tol 0, standard): the chain follows the number of rear cogs; a chain for fewer speeds is too wide for the cog spacing of more speeds"
   },
   "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.speeds",
+       "empty": true
+      },
+      {
+       "p": "sp.speeds",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie clar pentru câte viteze este lanțul; spune și câte viteze are caseta (pinioanele) din spate."
+   },
    {
     "when": {
      "p": "h.speeds",
@@ -1235,6 +1283,22 @@
    "text": "v1 rule freehub (enum_fit, standard): the cassette fits the freehub body standard it names; XD on XDR and HG 8-10 on the long road body only with a spacer"
   },
   "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "h.freehub",
+       "empty": true
+      },
+      {
+       "p": "sp.freehub",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie pentru ce corp liber (HG, Micro Spline, XD, XDR) este caseta; spune și ce corp liber are roata ta."
+   },
    {
     "when": {
      "p": "h.freehub",
@@ -2035,6 +2099,22 @@
   "cases": [
    {
     "when": {
+     "all": [
+      {
+       "p": "h.rotor_mount",
+       "empty": true
+      },
+      {
+       "p": "sp.rotor_mount",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie prinderea discului (6 șuruburi sau Center Lock); spune și ce prindere are butucul tău."
+   },
+   {
+    "when": {
      "p": "h.rotor_mount",
      "empty": true
     },
@@ -2233,7 +2313,11 @@
    "wheels_bb_measure"
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards-and-terminology",
-  "evidence_quote": "refer to the nominal width of the shell in millimeters"
+  "evidence_quote": "refer to the nominal width of the shell in millimeters",
+  "aliases": {
+   "92": "89.5"
+  },
+  "note": "BB89.5 and BB92 name one PF41 MTB shell (Park Tool park_pf41_names: «Other terms for this press fit standard include BB86, BB89.5, BB92»; Shimano sells one press-fit bottom bracket for 89,5 and 92 mm shells): one class, never a block between them (review bike round 2, 2026-12-12)"
  },
  {
   "id": "bb_spindle",

@@ -112,5 +112,5 @@ regex over the folded text; a scratch count, not a test). «0 / 1 shops» = rare
 | bandă jantă | out of scope (rim tape) | - | bandă de jantă, fond de jantă | 6 shops | not a tube |
 | pedale SPD / cleat | out of scope (pedals, cleats) | - | SPD, cleat, KEO | 9 shops | never a brake pad |
 | lanternă / lanțișor | out of scope | - | lanternă, lanțișor | 2 shops | not a chain |
-| ax 24 mm | spindle 24 | mm | ax 24 mm, Hollowtech 24 mm | 8 shops |  |
+| ax 24 mm | spindle 24 | mm | ax 24 mm, Hollowtech (24 mm), spindle diameter 24 mm | 3 shops (recount 2026-12-12; one of them is a SRAM GXP «24 mm» side, not a 24 mm spindle) | the same port as the Hollowtech II row; most shops write «Hollowtech II», not the axle diameter |
 | centerlock (scris greșit) | rotor_mount centerlock | - | centerlook, center-lock | 1 shop (rare) | a misspelling read by the pattern |
