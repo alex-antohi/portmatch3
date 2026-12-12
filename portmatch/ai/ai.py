@@ -8,6 +8,9 @@
   python -m portmatch.ai.ai ask     <build> [--yes]       session: write the jobs for a Claude Code session (free)
                                                           api: call the API for every step (PAID: refused without --yes)
   python -m portmatch.ai.ai collect <build>               session: import the answers the session wrote, through the code checks
+  python -m portmatch.ai.ai uncovered [<ids>|--market <m>] [--fresh]   the questions a build would ask that no stored answer in
+                                                          shops/<id>/ai/ covers (no job folder needed; portmatch/ai/uncovered.py);
+                                                          --fresh builds into a temp folder first. Default --out: store/ai_uncovered.json
   every command takes --out FILE: the full JSON goes there. Default: <build>/ai_<command>.json (status and pending: none)
 
 stdout is a SHORT summary (the last line names the file); the flow (portmatch/flow/enrich.py) reads the --out file, not stdout.
@@ -19,6 +22,7 @@ key answer is imported) -> page_read (values in the page text). One question per
 import argparse, json, sys
 from pathlib import Path
 
+from portmatch import paths
 from portmatch.ai import backend as AI
 
 NO_ANSWER = 'no answer yet'
@@ -84,9 +88,16 @@ def summary(cmd, r):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('command', choices=['status', 'pending', 'plan', 'ask', 'collect']); ap.add_argument('site', nargs='?'); ap.add_argument('--yes', action='store_true')
-    ap.add_argument('--out', help='write the full JSON here (default for plan, ask, collect: <build>/ai_<command>.json)')
-    a = ap.parse_args(argv)
+    ap.add_argument('command', choices=['status', 'pending', 'plan', 'ask', 'collect', 'uncovered']); ap.add_argument('sites', nargs='*', metavar='site')
+    ap.add_argument('--yes', action='store_true'); ap.add_argument('--market', help='uncovered: every shop of this market'); ap.add_argument('--fresh', action='store_true', help='uncovered: build into a temp folder first')
+    ap.add_argument('--out', help='write the full JSON here (default for plan, ask, collect: <build>/ai_<command>.json; uncovered: store/ai_uncovered.json)')
+    a = ap.parse_args(argv); a.site = a.sites[0] if a.sites else None
+    if a.command == 'uncovered':
+        from portmatch.ai import uncovered as U
+        r = U.run(ids=a.sites, market=a.market, fresh=a.fresh); out = Path(a.out or paths.STORE / 'ai_uncovered.json')
+        out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+        L = U.summary(r); L[-1] += '; details in %s' % out; print('\n'.join(L))
+        return 0
     if a.command == 'status':
         r = {'mode': AI.mode(), 'model': AI.model(), 'api_key_set': AI.has_key(), 'max_usd_per_run': AI.max_usd()}
     elif a.command == 'pending': r = AI.pending()

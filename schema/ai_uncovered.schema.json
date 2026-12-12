@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "store/ai_uncovered.json (or --out): `python -m portmatch.ai.ai uncovered`: per shop, the AI questions a build would ask that no stored answer in shops/<id>/ai/ covers (local only, not in git)",
+ "type": "object",
+ "required": ["format", "market", "fresh", "shops", "total"],
+ "additionalProperties": false,
+ "$defs": {
+  "counts": {
+   "type": "object", "additionalProperties": false, "required": ["category_map", "key_map", "value_map", "page_read"],
+   "properties": {
+    "category_map": {"type": "integer", "minimum": 0},
+    "key_map": {"type": "integer", "minimum": 0},
+    "value_map": {"type": "integer", "minimum": 0},
+    "page_read": {"type": "integer", "minimum": 0, "description": "ports (one product page may ask several)"}
+   }
+  }
+ },
+ "properties": {
+  "format": {"const": 1},
+  "market": {"type": ["string", "null"]},
+  "fresh": {"type": "boolean", "description": "true = each shop was built into a temp folder first"},
+  "total": {"$ref": "#/$defs/counts"},
+  "shops": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {"type": "object", "additionalProperties": false, "required": ["shop", "error"],
+      "properties": {"shop": {"type": "string"}, "error": {"type": "string"}}},
+     {"type": "object", "additionalProperties": false, "required": ["shop", "build", "counts", "uncovered"],
+      "properties": {
+       "shop": {"type": "string"},
+       "build": {"type": "string"},
+       "counts": {"$ref": "#/$defs/counts"},
+       "uncovered": {
+        "type": "object", "additionalProperties": false, "required": ["category_map", "key_map", "value_map", "page_read"],
+        "properties": {
+         "category_map": {"type": "array", "items": {"type": "object", "required": ["category", "products", "no_role", "titles"],
+                          "properties": {"category": {"type": "string"}, "products": {"type": "integer"}, "no_role": {"type": "integer"}, "titles": {"type": "array", "items": {"type": "string"}}}}},
+         "key_map": {"type": "array", "items": {"type": "object", "required": ["key", "products", "samples"],
+                     "properties": {"key": {"type": "string"}, "products": {"type": "integer"}, "samples": {"type": "array", "items": {"type": "string"}}}}},
+         "value_map": {"type": "array", "items": {"type": "object", "required": ["key", "attr", "samples"],
+                       "properties": {"key": {"type": "string"}, "attr": {"type": "string"}, "samples": {"type": "array", "items": {"type": "string"}}}}},
+         "page_read": {"type": "array", "items": {"type": "object", "required": ["key", "id", "attrs"],
+                       "properties": {"key": {"type": "string"}, "id": {"type": "string"}, "attrs": {"type": "array", "items": {"type": "string"}}}}}
+        }
+       }
+      }}
+    ]
+   }
+  }
+ }
+}

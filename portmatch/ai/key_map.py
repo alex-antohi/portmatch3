@@ -326,21 +326,28 @@ def export_job(site_dir):
     return out / 'job.json'
 
 
-def _stored_key_answer(d):
-    st = _store(d)
+def _stored_key_answer(d, st=None):
+    st = st if st is not None else _store(d)
     for be in ('api', 'agent'):
         if be in st['by']: return split_answer(st['by'][be]['answer'])[0], be
     return None, None
 
 
+def value_job_open(site_dir, st=None):
+    """job 2 (value_map) as it would be asked: the keys the stored key answer (of `st`, default the build's key_map.json) maps to an enum
+    port that have no value words yet -> job dict, or None when there is no key answer yet or no such key"""
+    d = Path(site_dir); st = st if st is not None else _store(d); ka, be = _stored_key_answer(d, st)
+    if not ka: return None
+    j = valuemap_job(d, ka); done = {x.get('key') for x in split_answer(st['by'][be]['answer'])[1]['keys']}
+    j['keys'] = [x for x in j['keys'] if x['key'] not in done]   # keys that already have value words (an old combined answer, or an earlier job 2)
+    return j if j['keys'] else None
+
+
 def export_valuemap_job(site_dir):
     """job 2 (value_map): -> <shop>/data/ai_valuemap/job.json + README.md, for the keys the stored key answer maps to an enum port
     (None when there is no key answer yet or no such key)"""
-    d = Path(site_dir); ka, _ = _stored_key_answer(d)
-    if not ka: return None
-    j = valuemap_job(d, ka); done = {x.get('key') for x in split_answer(_store(d)['by'][_stored_key_answer(d)[1]]['answer'])[1]['keys']}
-    j['keys'] = [x for x in j['keys'] if x['key'] not in done]   # keys that already have value words (an old combined answer, or an earlier job 2)
-    if not j['keys']: return None
+    d = Path(site_dir); j = value_job_open(d)
+    if not j: return None
     out = d / 'data' / 'ai_valuemap'; out.mkdir(parents=True, exist_ok=True)
     (out / 'job.json').write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n'); (out / 'README.md').write_text(VALUE_AGENT_RULES, encoding='utf-8', newline='\n')
     return out / 'job.json'
