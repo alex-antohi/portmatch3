@@ -41,22 +41,25 @@ TEXT_KEYS = {'msgs', 'msg', 'quote', 'note', 'src', 'evidence', 'evidence_id', '
 
 # (market, rule id): why a missing product value means «not needed» (the rule then may stay silent)
 EXEMPT = {
+    ('coffee', 'pf_range'): 'the page range (basis list) reads only pf_range_mm; a product with no range AND no diameter gets «nu știm» '
+                            'from pf_size_unread on slot pf (tested in test_coffee_pack.py); a product with a diameter and no range is '
+                            'decided by pf_tool_size / pf_class, so a twin on pf_range would hold back every right size fit',
     ('3dprint', 'hardened_required'): 'the page\'s own demand for a hardened nozzle (list, with its quote): a page that says '
                                       'nothing demands nothing; abrasive fibres are covered by abrasive_nozzle, which writes '
                                       '«nu știm» when the buyer gives no nozzle material',
+    ('irrigation', 'thread_gender'): 'a PE or drip fitting joins by the pipe and a zone controller has no thread: with no thread on the page the rule writes nothing (decision N4); the roles that always join by a thread (and a tap timer) give «nu știm», tested in test_irrigation_pack.py',
+    ('irrigation', 'thread_size'): 'a PE or drip fitting joins by the pipe and a zone controller has no thread: with no thread on the page the rule writes nothing (decision N4); the roles that always join by a thread (and a tap timer) give «nu știm», tested in test_irrigation_pack.py',
+    ('irrigation', 'thread_standard'): 'a PE or drip fitting joins by the pipe and a zone controller has no thread: with no thread on the page the rule writes nothing (decision N4); the roles that always join by a thread (and a tap timer) give «nu știm», tested in test_irrigation_pack.py',
+    ('wheels', 'fastener_type'): 'it decides bolts against nuts by the ROLE and the buyer\'s fastener (no product value); its one product '
+                                 'value, the stud kind, is checked in test_wheels_pack.py: a stud of unread kind on a bolt car is «nu știm»',
+    ('wheels', 'ring_outer'): 'no reference car gives a rim bore (h.center_bore_mm is the rim\'s value, not the car\'s); the unread path '
+                              '(ring_outer_unread, warn) is tested in test_wheels_pack.py with a rim bore added to a reference car',
+    ('wheels', 'spacer_rim'): 'no reference car gives a rim bore (h.center_bore_mm is the rim\'s value, not the car\'s); the unread path '
+                              '(spacer_hub_unread, unknown) is tested in test_wheels_pack.py with a rim bore added to a reference car',
 }
 
 # market: reason (failing rules listed) — packs another agent owns; the lead hands them out
 XFAIL_PACKS = {   # state 2026-12-11 (twins round); the lead hands these out
-    'bike': 'bike pack: handlebar_clamp [bike_handlebar], seatpost_diameter [bike_seatpost] stay silent on a missing value',
-    'coffee': 'coffee pack: burr_size, capsule_system, grinder_burr_size, machine_water_filter, moka_induction, pf_class, '
-              'pf_range, pf_tool_size, water_filter_system stay silent on a missing value',
-    'irrigation': 'irrigation pack: thread_gender, thread_size, thread_standard [drip_fitting, irrigation_controller, '
-                  'pe_fitting] stay silent on a missing thread (or EXEMPT: a fitting with no thread needs none?)',
-    'powertools': 'powertools pack: bit_shank [drill_bit, screwdriver_bit, sds_chisel], chuck_capacity [drill_bit], '
-                  'tool_platform [7 tool roles] stay silent on a missing value',
-    'wheels': 'wheels pack: adapter_hub (+ _dec1, _int), fastener_type, inch_thread_spacer, spacer_fixing, spacer_thread, '
-              'spacer_thread_list stay silent; ring_outer and spacer_rim have no reference buyer with h.center_bore_mm',
 }
 
 MARKETS = sorted(d.name for d in KNOW.iterdir() if (d / 'pack' / '_index.json').exists())

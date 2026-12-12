@@ -2,6 +2,16 @@
  "drop": "^$",
  "categories": [
   {
+   "re": "\\bpompe\\s+(?:de|pentru)\\s+iaz\\w*",
+   "role": "pond_pump",
+   "note": "review round 2 (2026-12-11): a pond or fountain pump is a catalogue role outside this market (no irrigation port)"
+  },
+  {
+   "re": "^pompe\\b.*\\b(?:circula\\w*|recircula\\w*|incalzire|industrial\\w*|chimic\\w*)\\b",
+   "role": "circulation_pump",
+   "note": "lead 2026-12-12: a pump category that says circulation, heating, industrial or chemical is outside this market (catalogue role, no irrigation port); a category rule cannot give «uncertain»"
+  },
+  {
    "re": "\\bpicuratori\\b|\\bmicroaspersoare\\b",
    "role": "dripper"
   },
@@ -205,10 +215,34 @@
    "note": "review 2026-12-11: sprayer, oil, hydraulic, vacuum, grease, AC condensate, in-line circulation and process (normalised) pumps and a pump series page («22-262kW») are no garden water pump"
   },
   {
+   "role": "garden_pump",
+   "re": "\\b(?:ape\\s+murdare|apa\\s+murdara|ape\\s+reziduale|apa\\s+reziduala|reziduala|drenaj|incalzire|industrial\\w*|chimic\\w*)\\b",
+   "to": "uncertain",
+   "note": "review round 2 (2026-12-11): drainage, dirty-water and sewage pumps are no garden water pump; lead 2026-12-12: EN 733 end-suction surface pumps («32-125») pump irrigation water and stay, unless the title says heating, industrial or chemical"
+  },
+  {
+   "role": "garden_pump",
+   "re": "\\b(?:iaz\\w*|cascad\\w*|acvari\\w*)\\b",
+   "to": "pond_pump",
+   "note": "review round 2 (2026-12-11): a pump for a pond, a cascade or an aquarium is a pond pump (catalogue role outside this market)"
+  },
+  {
    "role": "irrigation_controller",
    "re": "^(?:cablu|baterie|baterii|acumulator\\w*|senzor\\w*|modul\\w*|transformator\\w*|alimentator\\w*)\\b",
    "to": "uncertain",
    "note": "review 2026-12-11: a 9 V battery, a cable, a rain sensor, an extension module is no controller"
+  },
+  {
+   "role": "irrigation_valve",
+   "re": "^(?:cot|teu|mufa|racord|cruce|reductie)\\w*\\s+(?:16|20|25|32|40|50|63)\\s?x",
+   "to": "pe_fitting",
+   "note": "review round 2 (2026-12-11): «Cot 25 x 1″ FI ... pentru electrovalve» joins a PE pipe to a valve: a fitting, not the valve"
+  },
+  {
+   "role": "irrigation_valve",
+   "re": "^(?:cot|teu|mufa|racord|cruce|reductie|niplu|distribuitor|manifold)\\w*\\b",
+   "to": "threaded_fitting",
+   "note": "review round 2 (2026-12-11): an elbow, a tee or a manifold «pentru electrovane» is a threaded fitting, not the valve"
   },
   {
    "role": "irrigation_valve",

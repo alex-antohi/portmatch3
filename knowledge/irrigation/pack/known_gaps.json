@@ -53,5 +53,10 @@
   "kind": "unfillable_port",
   "intent": "irrigation.hose_fittings",
   "detail": "«rezistent până la X bar» and «suportă o presiune de până la X bari» are not read as max_bar: they may be the burst pressure (round 2)"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "irrigation.automatic",
+  "detail": "solenoid coils («Solenoid 24V ...») and garden taps («Robinet de grădină») keep the irrigation_valve role: the thread check always applies to that role, so a coil or a tap with no thread read is «nu știm» on the thread (lead 2026-12-12: left as it is)"
  }
 ]

@@ -124,3 +124,17 @@ invented rows for each in `tests/packs/test_irrigation_pack.py`):
 | `emitter_flow` 80 % edge | no source, no mark | `edge_source: assumed` (warn only, practice) and an open question |
 Generic (portmatch/market/gap.py): a market_gap port row is left out when one shop gives more than 85 % of its should-have or of its missing
 count (the rule of every pooled count; `pooled` is one function for all public files). The irrigation pump rows (one shop gave 88.6 %) drop.
+
+## Review round 2 fixes and the twins round (2026-12-12)
+A test on invented rows for each in `tests/packs/test_irrigation_pack.py` (`test_round3_roles`, `test_missing_thread_is_unknown_where_a_thread_is_needed`).
+| case | before | now |
+|---|---|---|
+| drainage, dirty-water and sewage pumps («ape murdare», «drenaj», «reziduală») | garden_pump | `uncertain` (veto) |
+| EN 733 end-suction surface pumps («32-125/1,1») | garden_pump | kept `garden_pump` (lead 2026-12-12: widely used to pump irrigation water from wells, tanks and reservoirs); a title that says heating, industrial or chemical: `uncertain` (veto); a category that says circulation, heating, industrial or chemical: `circulation_pump` (catalogue role outside this market; a category rule cannot give `uncertain`) |
+| pond and fountain pumps («Pompe de iazuri» category; «iaz», «cascadă», «acvariu» in the title) | garden_pump | `pond_pump` (catalogue role outside this market: no port) |
+| «Cot 25 x 1″ FI ... pentru electrovalve», «Racord 32 x 1″ FI ... electrovalve» | irrigation_valve | `pe_fitting` (veto) |
+| elbows, tees, crosses, unions, «Distribuitor pentru N electrovane», «Manifold N electrovalve» | irrigation_valve | `threaded_fitting` (veto) |
+| a tap timer whose title names a hose or «tap timer» but not «robinet» («Programator irigații pentru furtun 1 zonă») | no thread part: the voltage alone could fit | `thread_size` and `thread_gender` apply to a controller whose title names «robinet», «furtun» or «tap timer»: a missing thread is unknown |
+| a PE or drip fitting with no thread on its page; a zone controller | no thread part | unchanged (N4: it joins by the pipe; a zone controller has no thread). Exempt in `tests/packs/test_unknown_twins.py`; every role that always joins by a thread gives «nu știm» on a missing thread |
+
+Left as it is (lead 2026-12-12, in `known_gaps.json`): solenoid coils and «Robinet de grădină» keep `irrigation_valve`; with no thread read they are «nu știm» on the thread.

@@ -661,3 +661,80 @@ def test_assumed_edges_are_marked(pack):
             assert r.get('edge_source') == 'assumed' and r.get('edge_lvl') == 'warn' and r['basis'] == 'practice', r['id']
             assert r['id'] in oq, r['id']
     assert 'branșare' in (KDIR / 'terms.md').read_text(encoding='utf-8')
+
+
+# ---------------------------------------------------------------- review round 2 and the twins round (2026-12-12)
+ROUND3_ROLES = [   # (title, categories, role): invented rows written like the pages review round 2 flagged
+    ('Pompa Ape Murdare 100 DML/A 515', ['Pompa Ape Murdare D'], 'uncertain'),
+    ('Pompa Drenaj Portabila DUMPER/A 10', ['Pompa Drenaj DUMPER'], 'uncertain'),
+    ('Pompă Submersibilă pentru APĂ Reziduală 600W', ['Pompe'], 'uncertain'),
+    ('Pompa apa murdara, drenaj submersibila cu flotor 1000W', ['Irigații', 'Pompe apă'], 'uncertain'),
+    ('Pompa Syncra 3.0 – 2700 l/h, Hmax 3 m, 45 W', ['Pompe de iazuri', 'Iazuri'], 'pond_pump'),
+    ('Pompa + Filtru 12 800 l/h pentru iaz și cascade', ['Pompe de iazuri', 'Filtre si accesorii', 'Iazuri'], 'pond_pump'),
+    ('Pompa submersibila 3000 l/h pentru iazuri si fantani', ['Pompe'], 'pond_pump'),
+    ('Pompa Centrifugala 3D 32-125/1,1 M', ['Pompa Centrifugala 3D'], 'garden_pump'),         # lead 2026-12-12: an EN 733 end-suction surface pump pumps irrigation water
+    ('Pompa Centrifugala 3LM/I 50-125/2,2 220/380-50 IE3', ['Pompa Centrifugala 3M'], 'garden_pump'),
+    ('Pompa Centrifugala MD/I 32-250/11 IE3', ['Pompa Centrifugala MD'], 'garden_pump'),
+    ('Pompa centrifugala industriala 40-160/4 inox', ['Pompe'], 'uncertain'),                 # industrial / process / chemical / HVAC stay out
+    ('Pompa centrifugala pentru industria chimica 32-125', ['Pompe'], 'uncertain'),
+    ('Pompa pentru incalzire 25-60/180', ['Pompe'], 'uncertain'),
+    ('Pompa centrifugala 50-125/2,2 kW', ['Pompe industriale'], 'circulation_pump'),        # a category that says industrial or circulation
+    ('Pompa apa de suprafata multietajata 1300W', ['Pompe recirculare', 'Pompe apă'], 'circulation_pump'),
+    ('Pompa Centrifugala CMA/A 0.75 M', ['Pompa Centrifugala CM'], 'garden_pump'),             # a small house and garden pump stays
+    ('Pompa Autoamorsanta JE/I 150 IE3', ['Pompa Autoamorsare JES'], 'garden_pump'),
+    ('Pompa Submersibila 4" 4WN1-10', ['Pompa Submersibila 4WN'], 'garden_pump'),             # a well pump stays
+    ('Pompă autoamorsantă JSW 3AL – 160 L/min', ['Sisteme de pompare', 'Pompe de suprafata'], 'garden_pump'),
+    ('Cot 25 x 1″ FI cu olandez – racord 90° pentru electrovalve', ['Electrovalve'], 'pe_fitting'),
+    ('Racord 32 x 1″ FI cu olandez – racord plastic între țeavă de 32 mm și electrovalve', ['Electrovalve'], 'pe_fitting'),
+    ('Cot cu olandez 1″ FI/FE – racord 90° pentru electrovalve și conducte irigații', ['Electrovalve'], 'threaded_fitting'),
+    ('Distribuitor pentru 4 electrovane, 1”', ['Electrovane'], 'threaded_fitting'),
+    ('Manifold 3 electrovalve 1″ FI/FI/FI/FI/FE cu olandez – distribuitor irigații', ['Electrovalve'], 'threaded_fitting'),
+    ('Teu cu olandez 1″ FI/FI/FI – racord T pentru electrovalve', ['Electrovalve'], 'threaded_fitting'),
+    ('Electrovalvă 1″ FE 24V – control automat irigații', ['Electrovalve'], 'irrigation_valve'),
+]
+
+
+def test_round3_roles(pack):
+    rows = [R(300 + i, t, c, {}) for i, (t, c, _) in enumerate(ROUND3_ROLES)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    got = [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, ROUND3_ROLES)]
+    assert got == [(t, want) for t, _, want in ROUND3_ROLES]
+
+
+def _parts(pack, cases):
+    """[(role, title, sp, host)] -> the parts the whole pack writes for each case (through portmatch/engine/rule_kinds_harness.js)"""
+    import subprocess
+    prods = [{'r': role, 't': t, 'sp': sp, 'p': 10.0, 'u': 'u', 's': True} for role, t, sp, _ in cases]
+    g = {'name': MARKET, 'engine': pack['engine'], 'pack': pack, 'data': {'P': prods},
+         'cases': [{'id': str(i), 'pi': i, 'host': h} for i, (_, _, _, h) in enumerate(cases)]}
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / 'in.json'
+        f.write_text(json.dumps({'groups': [g]}, ensure_ascii=False), encoding='utf-8')
+        res = subprocess.run(['node', str(paths.ROOT / 'portmatch' / 'engine' / 'rule_kinds_harness.js'), str(f)],
+                             capture_output=True, text=True, encoding='utf-8')
+    assert res.returncode == 0, res.stderr[:800]
+    out = json.loads(res.stdout)['groups'][0]
+    assert not out.get('error'), out.get('error')
+    return [{(x['slot'], x['lvl']) for x in c['parts']} for c in out['cases']]
+
+
+THREAD_ROLES = ['threaded_fitting', 'tap_connector', 'irrigation_valve', 'irrigation_filter', 'pressure_reducer', 'garden_pump', 'sprinkler']
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_missing_thread_is_unknown_where_a_thread_is_needed(pack):
+    """twins round: a role that always joins by a thread (and a tap timer) with no thread read is «nu știm» on the thread for a buyer
+    who gave his thread; a PE or drip fitting with no thread on its page joins by the pipe (decision N4: no thread part), and so does
+    a zone controller"""
+    buyers = [_host(DRIP, {}), _host(DRIP, {'thread_std': 'bsp'}), _host(DRIP, {'thread_gender': 'female'})]
+    need = [(r, 'x', {}) for r in THREAD_ROLES] + [('irrigation_controller', t, {}) for t in (
+        'Programator robinet cu baterie', 'Programator irigatii pentru furtun 1 zona', 'Programator Tap Timer Click cu baterie')]
+    none = [('pe_fitting', 'Cot compresiune 16 mm', {'pipe_od_mm': '16'}), ('drip_fitting', 'Teu tub picurare 16 mm', {'pipe_od_mm': '16'}),
+            ('irrigation_controller', 'Programator 6 zone interior 24V', {'valve_v': '24vac'})]
+    cases = [(r, t, sp, h) for r, t, sp in need + none for h in buyers]
+    got = _parts(pack, cases)
+    for (r, t, sp, h), parts in zip(cases, got):
+        if (r, t, sp) in need:
+            assert ('thread', 'unknown') in parts, (r, t, h, parts)
+        else:
+            assert not [p for p in parts if p[0] in ('thread', 'gender', 'thread_std')], (r, t, h, parts)

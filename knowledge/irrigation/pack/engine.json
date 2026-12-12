@@ -141,7 +141,7 @@
        },
        {
         "p": "p.t",
-        "re": "robinet"
+        "re": "robinet|furtun|tap\\s*timer"
        }
       ]
      },
@@ -247,7 +247,7 @@
          },
          {
           "p": "p.t",
-          "re": "robinet"
+          "re": "robinet|furtun|tap\\s*timer"
          }
         ]
        },
