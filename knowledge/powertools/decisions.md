@@ -69,7 +69,8 @@ Graph rules of v1 (outside the engine): 207 and 535 (bit vs plug or anchor, fixi
 ## Left out (no v3 kind or no source)
 - Battery adapters (`adapter_bridge`), kit suggestions (no kit kind), jigsaw T/U shank, sander pad attachment, rotary tool collets, screw drives: see known_gaps.json. Do not change the engine for them without Alex.
 - The v1 tolerances (0 mm on blade diameter and bore, 0,05 mm on collets) were `assumed`: not kept.
-- DeWalt, Einhell, Ryobi, Parkside, Makita XGT/CXT and Bosch green platforms: no maker page read; out of the enum (unknown).
+- DeWalt XR / FlexVolt, Ryobi ONE+, Parkside, Makita CXT, HiKOKI MultiVolt and Bosch green (Power for ALL) platforms: no maker page read for their pairs;
+  out of the enum (unknown). Makita XGT and Einhell Power X-Change are in the enum since round 2 (P11, a maker page each).
 
 ## Decided by the task agent, waiting for Alex (prudent; change only with his yes)
 | id | question | prudent verdict now | choices |
@@ -116,3 +117,25 @@ Fixes (0 false allows):
 - `disc_speed_missing`, `blade_speed_missing`: no maximum speed on the page gives a `warn` part («check the speed printed on the disc»),
   not `unknown`: most discs and blades print the speed on the product, and a warning keeps the answer honest without hiding it.
   This is a lead decision point: make it `unknown` if a fit with a warning still counts as an allow.
+
+## Round 3 (2026-12-11, review powertools round 1 fixes; task agent)
+- Lead decision (Alex, 2026-12-11): `disc_speed_missing` and `blade_speed_missing` now give an explicit `unknown` part, not `warn`
+  (hard rule: missing = unknown; the maximum speed is a safety value). A disc or blade with no maximum speed on the page never fits.
+- Speed values: an «ideal» or recommended working speed is not the maximum speed. A figure after a range dash («6.000 – 7.000 rpm»,
+  «8000-10000 rpm») is not read, and a page that writes «viteza ideală / recomandată / optimă» or «de lucru recomandată» gives no
+  speed value (veto `working_speed` in attr_synonyms). It blocked a 125 mm flap disc for both grinder buyers (a false block).
+- port_applies (the public «missing» numbers): `battery_platform` is a port of a tool only when the tool is cordless; a page read as
+  corded (new optional port `power_source`: a watt rating, 220-400 V, «pneumatic», «cablu de alimentare», «cu fir») is `not_applicable`.
+  Batteries and chargers keep the port. `shank_mm` is a port of round-shank bits only: an SDS or hex shank is `not_applicable`.
+  `power_source` is in port_optional (never published, never asked); both a cordless and a corded word on one page = unknown.
+  `tool_platform` does not run on a page read as corded.
+- Roles (vetoes; the AI category map gave most of them): a laser level, a rangefinder cell, a tiller, a pump, a sprayer, a hedge-shear
+  kit, a heated-clothing pack, a chainsaw battery, a concrete vibrator and loose 3,6-3,7 V / AA / 18650 cells are no `tool_battery`
+  (uncertain); an impact wrench sold with batteries is `impact_wrench`. A multi-tool (scula / unealta multifuncționala) is no
+  `oscillating_blade` (it is `multitool`); a dust-extraction part or a garden trimmer attachment is uncertain. A hand multitool
+  («16 in 1»), a set of sanding sheets or blades and a heat-gun kit are no `multitool`. A core-bit extension («prelungitor») is no
+  `drill_bit`.
+- Unknown twins (lead, test_unknown_twins): `bit_shank_unknown` gives «Nu știm» for a bit, chisel or screwdriver bit with no
+  shank on the page (it also covers `chuck_capacity`: a round shank with no diameter in a jaw chuck is already unknown in `bit_shank`).
+  `tool_platform` now runs on every tool page not read as corded: no platform on the page gives its `missing_prod` «Nu știm».
+- Not done here (other owners): the t14 parse of category pages and related-product titles (extract code), the powertools held-out set.

@@ -294,6 +294,42 @@
    "evidence_quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks."
   },
   {
+   "id": "bit_shank_unknown",
+   "slot": "shank",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "drill_bit",
+    "sds_chisel",
+    "screwdriver_bit"
+   ],
+   "applies": {
+    "p": "sp.shank",
+    "empty": true
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie coada accesoriului (SDS-plus, SDS-max, hexagonală 1/4\" sau rotundă)."
+    }
+   ],
+   "note": "round 3 (unknown twins, 2026-12-11): a bit, chisel or screwdriver bit whose page gives no single shank: an explicit unknown part, so the chuck or another part never makes it fit. It also covers chuck_capacity (a round shank with no diameter on a jaw chuck is unknown in bit_shank itself)",
+   "evidence_id": "bosch_sds_plus",
+   "evidence_ids": [
+    "bosch_sds_plus"
+   ],
+   "evidence_url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+   "evidence_quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks.",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
+    "quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks.",
+    "text": "the tool holder decides the shank: no shank on the page = unknown (missing = unknown)"
+   }
+  },
+  {
    "id": "chuck_capacity",
    "slot": "chuck",
    "kind": "range_fit",
@@ -507,11 +543,11 @@
    "cases": [
     {
      "when": true,
-     "lvl": "warn",
-     "msg": "Atenție: pagina nu scrie turația maximă a discului; verifică pe disc că este cel puțin turația polizorului tău."
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie turația maximă a discului; verifică pe disc că este cel puțin turația polizorului tău."
     }
    ],
-   "note": "a disc whose page gives no maximum speed: a warning part: the buyer checks the speed printed on the disc (round 2, 2026-12-11: 0 false allows; a range rule writes no part when the product value is missing)",
+   "note": "a disc whose page gives no maximum speed: an explicit UNKNOWN part (lead decision 2026-12-11: missing = unknown; a safety value); the buyer checks the speed printed on the disc",
    "evidence_id": "bosch_rated_speed",
    "evidence_ids": [
     "bosch_rated_speed"
@@ -856,11 +892,11 @@
    "cases": [
     {
      "when": true,
-     "lvl": "warn",
-     "msg": "Atenție: pagina nu scrie turația maximă a pânzei; verifică pe pânză că este peste turația fierăstrăului tău."
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie turația maximă a pânzei; verifică pe pânză că este cel puțin turația fierăstrăului tău."
     }
    ],
-   "note": "a circular saw blade whose page gives no maximum speed: a warning part: the buyer checks the speed printed on the blade (round 2, 2026-12-11: 0 false allows; a range rule writes no part when the product value is missing)",
+   "note": "a circular saw blade whose page gives no maximum speed: an explicit UNKNOWN part (lead decision 2026-12-11: missing = unknown; a safety value); the buyer checks the speed printed on the blade",
    "evidence_id": "bosch_saw_speed",
    "evidence_ids": [
     "bosch_saw_speed"
@@ -941,8 +977,8 @@
    ],
    "applies": {
     "not": {
-     "p": "sp.battery_platform",
-     "empty": true
+     "p": "sp.power_source",
+     "eq": "corded"
     }
    },
    "host": "h.battery_platform",
@@ -972,7 +1008,7 @@
     "quote": "AMPShare™ batteries are compatible with Bosch 18V tools and chargers",
     "text": "v1 rule battery_sys: a cordless tool sold «fără acumulator» takes the batteries of its platform only"
    },
-   "note": "a corded tool or a page without a platform: the rule does not apply. Makita XGT (40V) and Einhell Power X-Change added 2026-12-11 with a maker page each; DeWalt XR/FlexVolt, HiKOKI MultiVolt and Bosch green Power for ALL stay unknown (cross-platform batteries, no maker page read for the pairs)",
+   "note": "a page read as corded: the rule does not apply; a cordless (or not known) tool page without a platform gives «Nu știm» (missing_prod; round 3 unknown twins, 2026-12-11). Makita XGT (40V) and Einhell Power X-Change added 2026-12-11 with a maker page each; DeWalt XR/FlexVolt, HiKOKI MultiVolt and Bosch green Power for ALL stay unknown (cross-platform batteries, no maker page read for the pairs).",
    "evidence_id": "ampshare_bosch",
    "evidence_ids": [
     "ampshare_bosch",

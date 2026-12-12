@@ -92,8 +92,8 @@
   "to": "rpm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rp\\s?/\\s?min|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)",
-   "(?<![\\d.,])(\\d{1,2}\\.\\d{3})(?=\\s?(?:rpm|rp\\s?/|rot\\s?/|rotatii\\s?/|min-1|1\\s?/\\s?min))"
+   "(?<![\\d.,])(?<![-–]\\s)(?<![-–])(\\d{4,5})\\s?(?:rpm|rp\\s?/\\s?min|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)",
+   "(?<![\\d.,])(?<![-–]\\s)(?<![-–])(\\d{1,2}\\.\\d{3})(?=\\s?(?:rpm|rp\\s?/|rot\\s?/|rotatii\\s?/|min-1|1\\s?/\\s?min))"
   ],
   "unit_in": {
    " rp": 1000,
@@ -110,7 +110,14 @@
   "spec_re": [
    "^\\s*(\\d{4,5})\\s*$"
   ],
-  "note": "the maximum speed marked on the accessory. Plain digits with a speed unit («13300 rpm», «12230 rp/min»); a dot thousands separator («8.500 rot/min», «13.300 rpm») is read ONLY when a speed unit follows it (the second regex stops before the unit; unit_in turns the 8.5 into 8500: unit_in applies only to that form, because the first regex consumes its unit). A space or comma separator («12 250», «12,250») and m/s are not read. A bare 4-5 digit value is read only under its own spec key («Nr max de rotatii: 5400»)."
+  "note": "the maximum speed marked on the accessory. Plain digits with a speed unit («13300 rpm», «12230 rp/min»); a dot thousands separator («8.500 rot/min», «13.300 rpm») is read ONLY when a speed unit follows it (the second regex stops before the unit; unit_in turns the 8.5 into 8500: unit_in applies only to that form, because the first regex consumes its unit). A space or comma separator («12 250», «12,250») and m/s are not read. A bare 4-5 digit value is read only under its own spec key («Nr max de rotatii: 5400»). Round 3 (review 2026-12-11): a figure after a range dash («6.000 – 7.000 rpm», «8000-10000 rpm») is not read, and a page that writes an ideal or recommended working speed («Viteza ideală de lucru») gives no value (veto `working_speed`): a working speed is never the maximum speed.",
+  "veto": [
+   {
+    "name": "working_speed",
+    "re": "\\b(?:viteza|turatia?)\\s+(?:ideala|recomandata|optima)\\b[^|.\\d]{0,20}\\d|\\bde\\s+lucru\\s+(?:ideala|recomandata|optima)\\b[^|.\\d]{0,5}\\d",
+    "basis": "safety: an ideal or recommended working speed («Viteza ideală de lucru: 6.000 – 7.000 rpm») is not the maximum speed marked on the accessory (EN 12413, EN 847-1); the value stays unknown (review powertools round 1, 2026-12-11); only when a figure follows the words («Viteză de lucru optimă pentru eficiență» is no speed)"
+   }
+  ]
  },
  "grinder_mount": {
   "type": "enum",
@@ -238,8 +245,8 @@
   "to": "rpm",
   "no_bare_number": true,
   "re": [
-   "(?<![\\d.,])(\\d{4,5})\\s?(?:rpm|rp\\s?/\\s?min|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)",
-   "(?<![\\d.,])(\\d{1,2}\\.\\d{3})(?=\\s?(?:rpm|rp\\s?/|rot\\s?/|rotatii\\s?/|min-1|1\\s?/\\s?min))"
+   "(?<![\\d.,])(?<![-–]\\s)(?<![-–])(\\d{4,5})\\s?(?:rpm|rp\\s?/\\s?min|rot\\s?/\\s?min|rotatii\\s?/\\s?min|min-1|min\\^-1|min⁻¹|1\\s?/\\s?min|u\\s?/\\s?min)",
+   "(?<![\\d.,])(?<![-–]\\s)(?<![-–])(\\d{1,2}\\.\\d{3})(?=\\s?(?:rpm|rp\\s?/|rot\\s?/|rotatii\\s?/|min-1|1\\s?/\\s?min))"
   ],
   "unit_in": {
    " rp": 1000,
@@ -256,7 +263,14 @@
   "spec_re": [
    "^\\s*(\\d{4,5})\\s*$"
   ],
-  "note": "the maximum speed marked on the accessory. Plain digits with a speed unit («13300 rpm», «12230 rp/min»); a dot thousands separator («8.500 rot/min», «13.300 rpm») is read ONLY when a speed unit follows it (the second regex stops before the unit; unit_in turns the 8.5 into 8500: unit_in applies only to that form, because the first regex consumes its unit). A space or comma separator («12 250», «12,250») and m/s are not read. A bare 4-5 digit value is read only under its own spec key («Nr max de rotatii: 5400»)."
+  "note": "the maximum speed marked on the accessory. Plain digits with a speed unit («13300 rpm», «12230 rp/min»); a dot thousands separator («8.500 rot/min», «13.300 rpm») is read ONLY when a speed unit follows it (the second regex stops before the unit; unit_in turns the 8.5 into 8500: unit_in applies only to that form, because the first regex consumes its unit). A space or comma separator («12 250», «12,250») and m/s are not read. A bare 4-5 digit value is read only under its own spec key («Nr max de rotatii: 5400»). Round 3 (review 2026-12-11): a figure after a range dash («6.000 – 7.000 rpm», «8000-10000 rpm») is not read, and a page that writes an ideal or recommended working speed («Viteza ideală de lucru») gives no value (veto `working_speed`): a working speed is never the maximum speed.",
+  "veto": [
+   {
+    "name": "working_speed",
+    "re": "\\b(?:viteza|turatia?)\\s+(?:ideala|recomandata|optima)\\b[^|.\\d]{0,20}\\d|\\bde\\s+lucru\\s+(?:ideala|recomandata|optima)\\b[^|.\\d]{0,5}\\d",
+    "basis": "safety: an ideal or recommended working speed («Viteza ideală de lucru: 6.000 – 7.000 rpm») is not the maximum speed marked on the accessory (EN 12413, EN 847-1); the value stays unknown (review powertools round 1, 2026-12-11); only when a figure follows the words («Viteză de lucru optimă pentru eficiență» is no speed)"
+   }
+  ]
  },
  "battery_platform": {
   "type": "enum",
@@ -391,5 +405,47 @@
     "\\bois\\b"
    ]
   }
+ },
+ "power_source": {
+  "type": "enum",
+  "keys": [
+   "alimentare",
+   "sursa alimentare",
+   "sursa de alimentare",
+   "tip alimentare",
+   "putere",
+   "putere nominala",
+   "putere absorbita",
+   "tensiune",
+   "tensiune alimentare",
+   "tensiune acumulator",
+   "tensiune nominala"
+  ],
+  "roles": [
+   "rotary_hammer",
+   "drill_driver",
+   "impact_driver",
+   "angle_grinder",
+   "circular_saw",
+   "jigsaw",
+   "multitool"
+  ],
+  "enum": {
+   "cordless": [
+    "\\bacumulator\\w*\\b",
+    "\\bfara\\s+(?:fir|cablu)\\b",
+    "\\bli[\\s-]?ion\\b",
+    "(?<![\\d.,])(?:10[.,]8|12|14[.,]4|16|18|20|36|40|54)\\s?v(?:\\s?max)?\\b"
+   ],
+   "corded": [
+    "(?<![\\d.,])\\d{3,4}\\s?w\\b",
+    "(?<![\\d.,])(?:220|230|240|400)\\s?v\\b",
+    "\\bpneumatic\\w*\\b",
+    "(?<!fara )\\bcablu\\s+(?:de\\s+)?alimentare\\b",
+    "\\bcu\\s+(?:fir|cablu)\\b",
+    "\\balimentare\\s+(?:de\\s+la\\s+|la\\s+)?retea\\b"
+   ]
+  },
+  "note": "round 3 (review 2026-12-11): is the tool corded or cordless? only the condition of port_applies battery_platform (a corded tool is not «missing» a battery platform) and of tool_platform (a corded page never fits a platform). cordless: «acumulator», «fără fir / cablu», «Li-ion», a tool battery voltage (10,8-54 V); corded: a watt rating (3-4 digits), 220-400 V, «pneumatic», «cablu de alimentare», «cu fir», «alimentare la rețea». Both on one page = unknown (a conflict). An optional port (port_optional): never published, never asked."
  }
 }

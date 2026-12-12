@@ -269,7 +269,10 @@ def test_rounds_pair_slots_and_research_files():
     assert doc['market'] == MARKET
     assert jl(paths.pack_dir(MARKET) / 'known_gaps.json') and jl(paths.pack_dir(MARKET) / 'open_questions.json')
     terms = (KDIR / 'terms.md').read_text(encoding='utf-8')
-    assert len([ln for ln in terms.splitlines() if ln.startswith('| ') and not ln.startswith('| term')]) >= 40
+    rows = [ln for ln in terms.splitlines() if ln.startswith('| ') and ln.count('|') == 6 and not ln.startswith('| term')]
+    seen = [int(re.search(r'\| (\d+) shops? (?:\(under 2\) )?\|$', ln).group(1)) for ln in rows]
+    assert len([n for n in seen if n >= 2]) >= 40                     # 40+ terms seen in 2+ shops
+    assert all(n >= 2 or ln.endswith('(under 2) |') for n, ln in zip(seen, rows))   # a term seen in under 2 shops is marked
     dec = (KDIR / 'decisions.md').read_text(encoding='utf-8')
     for rid in [r['id'] for r in rules_of(load_pack(MARKET))] + V1_RULES:
         assert '`%s`' % rid in dec, rid
@@ -360,6 +363,11 @@ ROWS = [
     R(71, 'Disc debitare metal 125x1x22,23 mm', [], {}),
     R(72, 'Disc lamelar pentru slefuit 125 mm', [], {'Turatie maxima': '12200 rpm'}),
     R(73, 'Panza circulara pentru lemn 30 mm 24 dinti', [], {}),
+    # round 3 review: an «ideal» or working speed range is not the maximum speed
+    R(74, 'Disc lamelar frontal 125 mm zirconiu', [], {}, 'Tip produs: Disc lamelar frontal Diametru disc: 125 mm Viteza ideală de lucru: 6.000 – 7.000 rpm'),
+    R(75, 'Disc lamelar pentru slefuit 125 x 22,23 mm', [], {}, 'Turație de lucru recomandată: 8000-10000 rpm.'),
+    R(76, 'Disc abraziv debitare metal 125x1x22,23 mm', [], {}, 'Viteză maximă de lucru: 80 m/s Viteză maximă de rotație: 13300 rpm'),
+    R(77, 'Disc lamelar cu alezaj 200x30x20 mm', [], {}, 'Viteză de lucru optimă pentru eficiență maximă. Diametru disc: 200 mm Viteză de lucru: 40 m/s Turație maximă: 3.850 rpm'),
 ]
 WANT_ROLES = ['drill_bit', 'drill_bit', 'drill_bit', 'drill_bit', 'screwdriver_bit', 'sds_chisel', 'abrasive_disc', 'abrasive_disc', 'diamond_disc',
               'abrasive_disc', 'circular_saw_blade', 'circular_saw_blade', 'circular_saw_blade', 'tool_battery', 'tool_battery', 'tool_charger',
@@ -372,7 +380,8 @@ WANT_ROLES = ['drill_bit', 'drill_bit', 'drill_bit', 'drill_bit', 'screwdriver_b
               'demolition_hammer', 'impact_wrench',
               'abrasive_disc', 'abrasive_disc', 'abrasive_disc', 'circular_saw_blade', 'abrasive_disc', 'abrasive_disc',
               'rotary_hammer', 'tool_battery', 'circular_saw', 'tool_battery', 'tool_battery', 'drill_driver', 'drill_driver', 'drill_bit', 'drill_bit',
-              'abrasive_disc', 'abrasive_disc', 'abrasive_disc', 'circular_saw_blade']
+              'abrasive_disc', 'abrasive_disc', 'abrasive_disc', 'circular_saw_blade',
+              'abrasive_disc', 'abrasive_disc', 'abrasive_disc', 'abrasive_disc']
 
 
 def _val(v):
@@ -391,7 +400,7 @@ def test_shop_rows_roles(built):
 
 
 def test_shop_rows_values(built):
-    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q') and a != 'voltage_v'} for k, m in built[2].items()}
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q') and a not in ('voltage_v', 'power_source')} for k, m in built[2].items()}
     assert sp['1'] == {'shank': 'sds_plus'} and sp['2'] == {'shank': 'sds_max'} and sp['6'] == {'shank': 'sds_max'}
     assert sp['3'] == {'shank': 'round', 'shank_mm': 12} and sp['4'] == {} and sp['5'] == {'shank': 'hex_1_4'}
     assert sp['7'] == {'disc_mm': 125, 'disc_max_rpm': 12250, 'grinder_mount': 'b22'}
@@ -411,7 +420,7 @@ def test_shop_rows_values(built):
 def test_round2_values(built):
     """round 2: a speed with a dot thousands separator is read only with a speed unit after it; the new spellings of shank and
     platforms; a model code or a value no maker page backs stays unknown"""
-    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q') and a != 'voltage_v'} for k, m in built[2].items()}
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q') and a not in ('voltage_v', 'power_source')} for k, m in built[2].items()}
     assert sp['41'] == {'shank': 'round'} and sp['42'] == {'shank': 'sds_max'}
     assert sp['43'] == {'disc_mm': 115, 'grinder_mount': 'x_lock'}
     assert sp['55'].get('disc_max_rpm') == 8500 and sp['56'].get('disc_max_rpm') == 13300 and sp['57'].get('disc_max_rpm') == 12230
@@ -422,6 +431,77 @@ def test_round2_values(built):
     assert sp['63'] == {} and sp['66'] == {} and sp['67'] == {}                # «40V LXT» contradicts itself; a Bosch model code; Ingco P20S
     assert sp['64'] == {'battery_platform': 'einhell_pxc', 'battery_ah': 4} and sp['65'] == {'battery_platform': 'metabo_cas_18v', 'battery_ah': 5.5}
     assert sp['68'] == {} and sp['69'] == {}                                    # SDS-Quick and a Morse taper are no shank value
+
+
+def test_round3_working_speed_is_no_maximum(built):
+    """round 3 review: «Viteza ideală de lucru: 6.000 – 7.000 rpm» and a recommended working range are not the maximum speed of the disc
+    (they blocked both grinder buyers); a maximum speed next to an m/s working speed is still read"""
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in built[2].items()}
+    assert 'disc_max_rpm' not in sp['74'] and 'disc_max_rpm' not in sp['75']
+    assert sp['76'].get('disc_max_rpm') == 13300
+    assert sp['77'].get('disc_max_rpm') == 3850                                # «de lucru optimă» with no speed after it is no working speed
+
+
+def test_round3_missing_speed_is_unknown(pack):
+    """lead decision 2026-12-11: a disc or blade page with no maximum speed gives an explicit UNKNOWN part (missing = unknown; a safety value)"""
+    rs = {r['id']: r for r in rules_of(pack)}
+    for rid in ('disc_speed_missing', 'blade_speed_missing'):
+        assert [c['lvl'] for c in rs[rid]['cases']] == ['unknown'], rid
+
+
+def test_round3_power_source_and_port_applies(pack, built):
+    """round 3 review: battery_platform is a port of cordless tools (and batteries and chargers): a corded tool is not «missing» it;
+    shank_mm is a port of round-shank bits only (an SDS or hex shank has no round diameter)"""
+    pa = pack['port_applies']
+    tools = next(r for r in rules_of(pack) if r['id'] == 'tool_platform')['roles']
+    assert pa['battery_platform'] == {t: {'power_source': 'cordless'} for t in tools}
+    assert pa['shank_mm'] == {'drill_bit': {'shank': 'round'}}
+    assert 'power_source' in pack['port_optional']
+    ps = {k: _val(m['sp'].get('power_source')) for k, m in built[2].items()}
+    assert ps['17'] == 'cordless' and ps['66'] == 'cordless' and ps['63'] == 'cordless' and ps['21'] == 'corded'
+    assert ps['38'] is None and ps['61'] is None                                # no power word (a model code says nothing)
+    for t, want in [('Ciocan rotopercutor SDS-Plus 800 W, 2.8 J', 'corded'), ('Bormasina cu percutie 230 V, 750W', 'corded'),
+                    ('Polizor unghiular pneumatic 125 mm', 'corded'), ('Polizor unghiular fără fir 20V, fără acumulator', 'cordless'),
+                    ('Polizor unghiular fără cablu de alimentare Bosch EasyCut&Grind', 'cordless'), ('Masina de gaurit 18V 500W', None),
+                    ('Fierastrau circular cu acumulator 18 V, cablu de alimentare inclus', None)]:
+        row = R(900, t, [], {})
+        sp = map_attrs.map_all([row], pack, {'900': 'drill_driver'})[0]['900']['sp']
+        assert _val(sp.get('power_source')) == want, t
+
+
+def test_round3_role_vetoes(pack):
+    """round 3 review: garden tools, pumps, sprayers, a laser level, heated-clothing packs, loose cells, a concrete vibrator and an impact
+    wrench are no tool battery; a tool or a dust part is no oscillating blade; a hand multitool, sanding sheets and a heat-gun kit are no
+    multitool; an extension for core bits is no drill bit. The AI category map gave most of them: the vetoes of the mapped role apply"""
+    rr = pack['role_rules']
+    cases = [
+        ('tool_battery', 'Nivela Laser Profesionala 16V, laser verde 360°, 0-35 m, 1H + 2V', 'uncertain'),
+        ('tool_battery', 'Sapa electrica motocultor 48v cu 2 acumulatori 8AH', 'uncertain'),
+        ('tool_battery', 'Pompa butoi cu acumulator 12V 2.0Ah', 'uncertain'),
+        ('tool_battery', 'Pompa de stropit 12L cu acumulator 12V 8Ah', 'uncertain'),
+        ('tool_battery', 'Pachet scule acumulatori foarfeca de gard 10.8V / 2.0Ah, lame 200 / 120 mm', 'uncertain'),
+        ('tool_battery', 'Acumulator extern pentru haine încălzite 12V', 'uncertain'),
+        ('tool_battery', 'Acumulator reincarcabil cu varf LI-Ion 3,7V 8800mAh', 'uncertain'),
+        ('tool_battery', 'Acumulator 1608M00C43, 3.7 V, 1.0 Ah, pentru telemetru', 'uncertain'),
+        ('tool_battery', 'Acumulator pentru drujba electrica, 40 V, 4 Ah', 'uncertain'),
+        ('tool_battery', 'Vibrator pentru beton XGT 40Vmax, 1,2 m, livrat cu un acumulator 4,0Ah', 'uncertain'),
+        ('tool_battery', 'Cheie de strans cu impact cu acumulatori 18V/3Ah, 180 Nm', 'impact_wrench'),
+        ('tool_battery', 'Acumulator 18V 4.0Ah', 'tool_battery'),
+        ('tool_battery', 'Acumulator LXT BL1850B 18V 5.0Ah', 'tool_battery'),
+        ('oscillating_blade', 'Sculă multifuncțională StarlockMax GOP 55-36', 'multitool'),
+        ('oscillating_blade', 'Accesoriu de aspirare a prafului pentru scule multifuncționale', 'uncertain'),
+        ('oscillating_blade', 'Accesoriu cu fir STA1700, atasament pentru multifunctionala', 'uncertain'),
+        ('oscillating_blade', 'Pânză multitool Starlock BIM 20TPI 10x30 mm', 'oscillating_blade'),
+        ('multitool', 'Unealta multifunctionala 16 in 1 DWHT71844-9', 'uncertain'),
+        ('multitool', 'Set șmirghel 80 mm pentru unealtă multifuncțională, 20 bucăți', 'uncertain'),
+        ('multitool', 'Set pistol de aer cald și unealtă multifuncțională 20V cu acumulatori 2Ah și 4Ah', 'uncertain'),
+        ('multitool', 'Unealtă multifuncțională oscilantă 300W + accesorii', 'multitool'),
+        ('drill_bit', 'Prelungitor pentru burghie coroana 450 mm, maner SDS+', 'uncertain'),
+    ]
+    for role, title, want in cases:
+        row = R(901, title, ['Categorie test'], {})
+        got = classify_role.classify_row(row, rr, {'categorie test': role})[0]
+        assert got == want, (role, title, got)
 
 
 HOSTS = json.loads((KDIR / 'hosts.json').read_text(encoding='utf-8'))['hosts']
@@ -441,21 +521,21 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('5', DRILL, {}, 'unknown', 'shank'),                           # hex in a jaw chuck: the maker says not for all chucks
     ('5', SDSP, {}, 'block', 'shank'),
     ('6', SDSP, {}, 'block', 'shank'),
-    ('4', DRILL, {}, 'unknown', None),                              # no shank on the page: never «nu se potrivește»
+    ('4', DRILL, {}, 'unknown', 'shank'),                           # no shank on the page: an explicit unknown part (bit_shank_unknown)
     ('7', GR125, {}, 'fits', None),
     ('7', GRX, {}, 'block', 'mount'),                               # a 22,23 mm disc on an X-LOCK grinder
     ('7', GR125, {'disc_mm': 115}, 'block', 'disc'),                # a 125 mm disc on a 115 mm grinder
     ('8', GR125, {}, 'block', 'disc'),
     ('8', {}, {'disc_mm': 230, 'grinder_rpm': 8500, 'grinder_mount': 'b22'}, 'block', 'disc_rpm'),   # 6600 rpm disc on an 8500 rpm grinder
-    ('9', GR125, {}, 'warn', 'disc_rpm'),                           # a 125 mm X-LOCK disc on a classic grinder (no speed on the page)
-    ('9', GRX, {}, 'warn', 'disc_rpm'),
+    ('9', GR125, {}, 'unknown', 'disc_rpm'),                        # a 125 mm X-LOCK disc on a classic grinder (no speed on the page)
+    ('9', GRX, {}, 'unknown', 'disc_rpm'),
     ('10', GR125, {}, 'unknown', 'mount'),                          # a 115 mm flap disc with no bore on the page
     ('56', GR125, {}, 'warn', 'disc_small'),                        # a 115 mm disc on a 125 mm grinder
     ('11', SAW190, {}, 'fits', None),
     ('11', SAW165, {}, 'block', 'blade'),
     ('11', {}, {'blade_mm': 190, 'blade_bore': '30', 'saw_rpm': 9000}, 'block', 'blade_rpm'),
     ('11', {}, {'blade_mm': 190, 'blade_bore': '20'}, 'block', 'bore'),
-    ('12', SAW165, {}, 'warn', 'blade_rpm'),                        # 30 mm bore with a 20 mm ring on a 20 mm arbor (no speed on the page)
+    ('12', SAW165, {}, 'unknown', 'blade_rpm'),                     # 30 mm bore with a 20 mm ring on a 20 mm arbor (no speed on the page)
     ('13', SAW190, {}, 'block', 'blade'),
     ('14', LXT, {}, 'warn', 'platform_note'),                       # a 5,0 Ah LXT battery: only tools with the star
     ('14', M18, {}, 'block', 'platform'),
@@ -476,7 +556,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('62', LXT, {}, 'block', 'platform'),                           # an XGT 40V battery is not an LXT battery
     ('62', {}, {'battery_platform': 'makita_xgt'}, 'fits', None),
     ('63', LXT, {}, 'unknown', None),                               # no platform read: the tool rule does not apply
-    ('66', {}, {'battery_platform': 'bosch_pro_18v'}, 'unknown', None),
+    ('66', {}, {'battery_platform': 'bosch_pro_18v'}, 'unknown', 'platform'),   # no platform read: tool_platform says «Nu știm»
     ('64', LXT, {}, 'block', 'platform'),
     ('56', {}, {'disc_mm': 115, 'grinder_rpm': 12000, 'grinder_mount': 'b22'}, 'fits', None),
     ('56', {}, {'disc_mm': 115, 'grinder_rpm': 14000, 'grinder_mount': 'b22'}, 'block', 'disc_rpm'),
@@ -484,7 +564,10 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('46', LXT, {}, 'unknown', None),                               # out-of-scope roles: never a fit
     ('49', GR125, {}, 'unknown', None),
     ('70', GR125, {}, 'unknown', 'disc'),                           # two sizes on one page: the mount alone never fits
-    ('71', GR125, {}, 'warn', 'disc_rpm'),                          # no speed on the page: a warning, never a plain fit
+    ('71', GR125, {}, 'unknown', 'disc_rpm'),                       # no speed on the page: unknown (lead decision 2026-12-11), never a fit
+    ('75', GR125, {}, 'unknown', 'disc_rpm'),                       # a working speed range is no maximum speed: unknown, never a block
+    ('76', GR125, {}, 'fits', None),
+    ('76', {}, {'disc_mm': 125, 'grinder_rpm': 14000, 'grinder_mount': 'b22'}, 'block', 'disc_rpm'),
     ('72', GR125, {}, 'unknown', 'mount'),                          # no bore or X-LOCK on the page: never fits
     ('73', SAW190, {}, 'unknown', 'blade'),                         # no blade diameter: never fits
 ]

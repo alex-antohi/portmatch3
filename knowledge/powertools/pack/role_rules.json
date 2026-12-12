@@ -301,6 +301,36 @@
    "role": "tool_charger",
    "re": "\\b(?:redresor\\w*|auto|telefon\\w*|wireless)\\b|(?<!v)\\+|\\b(?:set|kit|pachet|starter)\\b",
    "to": "uncertain"
+  },
+  {
+   "role": "tool_battery",
+   "re": "\\b(?:cheie|pistol\\w*)\\s+(?:de\\s+strans\\s+)?(?:cu\\s+|de\\s+)?impact\\b",
+   "to": "impact_wrench"
+  },
+  {
+   "role": "tool_battery",
+   "re": "\\b(?:nivel\\w*|laser\\w*|telemetr\\w*|motocultor\\w*|motosap\\w*|sap[ai]\\s+electric\\w*|pomp\\w*|stropit\\w*|pulveriz\\w*|vibrator\\w*|haine|jachet\\w*|vest[aei]?|incalzit\\w*|drujb\\w*|motocoas\\w*|trimmer\\w*|foarfec\\w*|gard|gradin\\w*|cu\\s+varf)\\b|\\bpachet\\s+scul\\w*|(?<![\\d.,])(?:3[.,]6|3[.,]7|1[.,]2)\\s?v\\b|\\b(?:18650|21700|aa|aaa)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "oscillating_blade",
+   "re": "^(?:\\S+\\s+){0,1}(?:scul\\w*|unealt\\w*|masin\\w*)\\s+(?:multifunctional\\w*|oscilant\\w*)\\b",
+   "to": "multitool"
+  },
+  {
+   "role": "oscillating_blade",
+   "re": "\\b(?:aspir\\w*|praf\\w*|atasament\\w*|trimmer\\w*|motocoas\\w*)\\b|\\baccesoriu\\s+cu\\s+fir\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "multitool",
+   "re": "\\b\\d{1,2}\\s+in\\s+1\\b|^(?:set\\s+|kit\\s+)?(?:\\d+\\s+)?(?:smirghel\\w*|foi|foaie|hartie|lam[ae]|panz\\w*|accesori\\w*|disc\\w*)\\b|\\bpistol\\w*\\s+(?:de\\s+)?aer\\s+cald\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "drill_bit",
+   "re": "^(?:\\S+\\s+){0,1}prelungitor\\w*",
+   "to": "uncertain"
   }
  ],
  "suspect": [

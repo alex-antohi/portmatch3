@@ -16,8 +16,8 @@
  },
  {
   "rule": "battery_platform (attr)",
-  "text": "DeWalt XR 18V / 20V MAX, Einhell Power X-Change, Ryobi ONE+, Parkside X20V, Makita XGT and CXT: add them to the enum?",
-  "why": "no maker page of these platforms was read; they are out of the enum (unknown). Add each with its own maker quote"
+  "text": "DeWalt XR 18V / 20V MAX and FlexVolt, Ryobi ONE+, Parkside X20V, Makita CXT, HiKOKI MultiVolt: add them to the enum?",
+  "why": "no maker page of these platforms was read for their pairs; they are out of the enum (unknown). Add each with its own maker quote. Makita XGT and Einhell Power X-Change were added in round 2 (a maker page each)"
  },
  {
   "rule": "osc_interface",
@@ -32,6 +32,6 @@
  {
   "rule": "disc_speed, blade_speed (attr)",
   "text": "a speed written with a thousands separator («12.250 rot/min») or as peripheral speed («80 m/s»)",
-  "why": "not read now (12.250 could be read as 12,25): only 4-5 digits written together are read. 80 m/s needs the diameter to give rot/min; not computed"
+  "why": "not read now (12.250 could be read as 12,25): only 4-5 digits written together are read. 80 m/s needs the diameter to give rot/min; not computed. Round 3: a working or ideal speed range («Viteza ideală de lucru: 6.000 – 7.000 rpm») is not read either"
  }
 ]

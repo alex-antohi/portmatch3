@@ -10,7 +10,8 @@
   ],
   "ports": [
    "battery_platform",
-   "voltage_v"
+   "voltage_v",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []
@@ -27,7 +28,8 @@
   ],
   "ports": [
    "battery_platform",
-   "voltage_v"
+   "voltage_v",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []
@@ -42,7 +44,8 @@
   ],
   "ports": [
    "battery_platform",
-   "voltage_v"
+   "voltage_v",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []
@@ -57,7 +60,8 @@
   ],
   "ports": [
    "battery_platform",
-   "voltage_v"
+   "voltage_v",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []
@@ -71,7 +75,8 @@
   ],
   "ports": [
    "battery_platform",
-   "voltage_v"
+   "voltage_v",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []
@@ -85,7 +90,8 @@
   ],
   "ports": [
    "battery_platform",
-   "voltage_v"
+   "voltage_v",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []
@@ -102,7 +108,8 @@
   "ports": [
    "battery_platform",
    "voltage_v",
-   "osc_interface"
+   "osc_interface",
+   "power_source"
   ],
   "pack_size": null,
   "seen_on": []

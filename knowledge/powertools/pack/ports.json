@@ -200,5 +200,23 @@
    "powertools.oscillating_blade": "offer",
    "powertools.multitool": "offer"
   }
+ },
+ {
+  "key": "power_source",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "alimentarea sculei (cu acumulator sau cu fir)",
+  "label_product_ro": "alimentarea sculei (cu acumulator sau cu fir)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "powertools.rotary_hammer": "offer",
+   "powertools.drill_driver": "offer",
+   "powertools.impact_driver": "offer",
+   "powertools.angle_grinder": "offer",
+   "powertools.circular_saw": "offer",
+   "powertools.jigsaw": "offer",
+   "powertools.multitool": "offer"
+  }
  }
 ]

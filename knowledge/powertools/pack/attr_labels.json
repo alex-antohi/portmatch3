@@ -14,5 +14,6 @@
  "battery_platform": "sistemul de acumulatori",
  "battery_ah": "capacitatea acumulatorului (Ah)",
  "voltage_v": "tensiunea (V)",
- "osc_interface": "prinderea accesoriului multitool"
+ "osc_interface": "prinderea accesoriului multitool",
+ "power_source": "alimentarea sculei (cu acumulator sau cu fir)"
 }

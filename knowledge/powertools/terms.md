@@ -4,7 +4,7 @@ A term that means something else in this market makes the checker judge the wron
 Written on 2026-12-11 from the maker pages (Bosch, Makita, Milwaukee, Metabo, FEIN, RUKO, BAER, Weiler, SafeWork NSW: see
 `evidence/powertools.json`), the v1 pack `diy` and the way Romanian shops title power tool products. The column «seen in» counts the shops
 (of the 15 built t* shops, newest build of each) whose titles, categories, spec lines or descriptions name the term or one of its variants
-(diacritics folded, whole words); counted 2026-12-11 after round 2. A term seen in fewer than 2 shops is still a guess from the maker pages.
+(diacritics folded, whole words); counted 2026-12-11 after round 2. A term seen in fewer than 2 shops is marked «(under 2)»: a maker-page term or one shop's spelling, not yet a market term; it does not count for the 40 terms (round 3: «OIS» recounted without the variant «universal»; «disc de polizare», seen in no shop, dropped).
 
 ## What the buyer fits together (the ports)
 | port | what it is | where shops write it |
@@ -43,7 +43,6 @@ Written on 2026-12-11 from the maker pages (Bosch, Makita, Milwaukee, Metabo, FE
 | mașină de înșurubat cu impact | role impact_driver | - | șurubelniță cu impact, impact driver | 9 shops |
 | polizor unghiular | role angle_grinder | - | flex, polizor | 14 shops |
 | disc de debitare | role abrasive_disc | - | disc tăiere, disc metal, disc inox | 6 shops |
-| disc de polizare | role abrasive_disc | - | disc șlefuire metal, disc degroșare | 0 shops |
 | disc lamelar | role abrasive_disc | - | disc flap, disc evantai | 7 shops |
 | disc diamantat | role diamond_disc | - | disc diamant, disc gresie, disc beton | 13 shops |
 | disc cu arici | role sanding_disc | - | disc velcro, disc scai, foaie abrazivă | 5 shops |
@@ -57,15 +56,15 @@ Written on 2026-12-11 from the maker pages (Bosch, Makita, Milwaukee, Metabo, FE
 | fierăstrău circular | role circular_saw | - | circular de mână, fierăstrău circular cu acumulator | 13 shops |
 | pânză circular | role circular_saw_blade | - | disc fierăstrău circular, pânză lemn | 6 shops |
 | diametru pânză | blade_mm | mm | 190x30, Ø190 | 2 shops |
-| inel de reducție | blade_bore | mm | inel 30/20, bucșă de reducție | 1 shop |
+| inel de reducție | blade_bore | mm | inel 30/20, bucșă de reducție | 1 shop (under 2) |
 | dinți | not read | - | Z48, 48 dinți, număr dinți | 14 shops |
 | fierăstrău pendular | role jigsaw | - | pendular, traforaj electric | 10 shops |
 | pânză pendular | role jigsaw_blade | - | lamă pendular, T101B, coadă T, coadă U | 4 shops |
 | multitool | role multitool | - | unealtă multifuncțională, unealtă oscilantă, multi-cutter | 8 shops |
 | Starlock | osc_interface = starlock | - | StarLock | 6 shops |
-| StarlockPlus | osc_interface = starlock_plus | - | Starlock Plus | 1 shop |
-| StarlockMax | osc_interface = starlock_max | - | Starlock Max | 1 shop |
-| OIS | osc_interface = ois | - | prindere OIS, universal | 14 shops |
+| StarlockPlus | osc_interface = starlock_plus | - | Starlock Plus | 1 shop (under 2) |
+| StarlockMax | osc_interface = starlock_max | - | Starlock Max | 1 shop (under 2) |
+| OIS | osc_interface = ois | - | prindere OIS | 1 shop (under 2) |
 | acumulator | role tool_battery | - | baterie, acumulator Li-Ion | 15 shops |
 | încărcător | role tool_charger | - | încărcător rapid, stație de încărcare | 13 shops |
 | fără acumulator | tool sold bare (no value) | - | solo, body only, fără baterie și încărcător | 12 shops |
@@ -85,7 +84,7 @@ Written on 2026-12-11 from the maker pages (Bosch, Makita, Milwaukee, Metabo, FE
 | pânză ferăstrău vertical | role jigsaw_blade | - | pânză pentru ferăstrău vertical, pânză fierăstrău vertical, lamă pentru fierăstrău vertical | 2 shops |
 | foi abrazive | role sanding_disc | - | foaie abrazivă, hârtie abrazivă, foi de șlefuit | 10 shops |
 | CYL | shank = round | - | CYL-3, CYL-9, cilindric | 10 shops |
-| SDS - MAX | shank = sds_max | - | SDS - PLUS | 1 shop |
+| SDS - MAX | shank = sds_max | - | SDS - PLUS | 1 shop (under 2) |
 | disc fibră vulcanică | role abrasive_disc | - | disc abraziv din fibră | 2 shops |
 | disc cu diamant | role diamond_disc | - | disc diamant | 2 shops |
 | rp/min | disc_max_rpm / blade_max_rpm | rot/min | nr max de rotații, viteză maximă de rotație | 13 shops |
@@ -93,10 +92,10 @@ Written on 2026-12-11 from the maker pages (Bosch, Makita, Milwaukee, Metabo, FE
 | XGT | battery_platform = makita_xgt | - | 40V max, BL4040, DC40RA | 5 shops |
 | Power X-Change | battery_platform = einhell_pxc | - | PXC | 2 shops |
 | M18™ | battery_platform = milwaukee_m18 | - | M18BLH, M18 FUEL | 3 shops |
-| Li-HD | battery_platform = metabo_cas_18v only with CAS | - | LiHD, Li-HDX | 1 shop |
+| Li-HD | battery_platform = metabo_cas_18v only with CAS | - | LiHD, Li-HDX | 1 shop (under 2) |
 | fierăstrău sabie | role reciprocating_saw (out of scope) | - | fierăstrău alternativ, Sawzall, Hackzall | 10 shops |
-| pânză sabie | role reciprocating_saw_blade (out of scope) | - | lamă fierăstrău sabie | 1 shop |
-| pânză fierăstrău cu bandă | role band_saw_blade (out of scope) | - | pânză bandă | 1 shop |
+| pânză sabie | role reciprocating_saw_blade (out of scope) | - | lamă fierăstrău sabie | 1 shop (under 2) |
+| pânză fierăstrău cu bandă | role band_saw_blade (out of scope) | - | pânză bandă | 1 shop (under 2) |
 | carotă diamantată | role core_bit (out of scope) | - | coroană diamantată, coroană carotă | 10 shops |
 | carotă bimetal | role hole_saw (out of scope) | - | carotă TCT, carotă HSS, carotă bimetalică | 6 shops |
 | polizor drept | role straight_grinder (out of scope) | - | polizor axial | 6 shops |

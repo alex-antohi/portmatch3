@@ -1,1 +1,30 @@
-{}
+{
+ "battery_platform": {
+  "rotary_hammer": {
+   "power_source": "cordless"
+  },
+  "drill_driver": {
+   "power_source": "cordless"
+  },
+  "impact_driver": {
+   "power_source": "cordless"
+  },
+  "angle_grinder": {
+   "power_source": "cordless"
+  },
+  "circular_saw": {
+   "power_source": "cordless"
+  },
+  "jigsaw": {
+   "power_source": "cordless"
+  },
+  "multitool": {
+   "power_source": "cordless"
+  }
+ },
+ "shank_mm": {
+  "drill_bit": {
+   "shank": "round"
+  }
+ }
+}

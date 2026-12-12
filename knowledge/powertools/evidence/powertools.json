@@ -157,7 +157,8 @@
    "url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
    "quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks.",
    "rules": [
-    "bit_shank"
+    "bit_shank",
+    "bit_shank_unknown"
    ],
    "read": "2026-12-11",
    "note": "Bosch help pages, rotary hammer «Tools and bit changes» (Bosch created the SDS system). The SDS-plus holder takes SDS-plus shanks."
