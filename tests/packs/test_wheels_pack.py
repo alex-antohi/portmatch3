@@ -337,7 +337,7 @@ ROWS = [
     R(9, 'Adaptor PCD de la 5x100 la 5x112 20mm', ['Distantiere'], {'Alezaj butuc': '57.1/57.1'}),
     R(10, 'Valva camion V3.20.1 clamp-in', ['Valve'], {}),
     R(11, 'Senzor presiune TPMS 433 MHz', ['Senzori presiune'], {}),
-    R(12, 'Distantiere 15mm 5x112 CB 57', ['Distantiere'], {'Filet': 'M14x1.5', 'Tip montaj': 'prindere dubla'}),
+    R(12, 'Distantiere 15mm 5x112 CB 57', ['Distantiere'], {'Filet': 'M14x1.5', 'Tip montaj': 'prindere dubla (prezoane fixare distantier)'}),
     R(13, 'Piulita roata ATV M10x1.25 conica', ['Piulite'], {}),
     R(14, 'Bolt roata M12x1.5 cu randalina', ['Bolturi'], {}),
     R(15, 'Cheie roti in cruce 17-19-21-23', ['Chei roti'], {}),
@@ -389,8 +389,8 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('2', 'BMW 3 Series F30', {}, 'block', 'thread'),                 # M12x1.25 on M14x1.25
     ('3', 'Ford Focus 3', {}, 'fits', None),
     ('3', 'Dacia Logan 2', {}, 'block', 'fastener'),                  # a nut on a car with bolts
-    ('4', 'VW Golf 7', {}, 'fits', None),
-    ('4', 'VW Golf 7', {'center_bore_mm': 57.1}, 'fits', None),
+    ('4', 'VW Golf 7', {}, 'unknown', 'fastener'),                    # twins round: a double spacer, its car fixing not on the page
+    ('4', 'VW Golf 7', {'center_bore_mm': 57.1}, 'unknown', 'fastener'),
     ('4', 'Mercedes C-Class W205', {}, 'block', 'hub'),               # 57,1 mm hole on a 66,6 mm hub
     ('5', 'VW Golf 7', {}, 'warn', 'hub'),                            # 66,5 on 57,1: a centring ring is needed
     ('5', 'Mercedes C-Class W205', {}, 'warn', 'hub'),                # 66,5 (one decimal) on 66,6: maybe rounded, check (decision 2026-11-28)
@@ -527,3 +527,49 @@ def test_role_labels_are_romanian(pack):
     for r in fam:
         lab = cat[r]['label_ro']
         assert lab and lab.lower() != r.replace('_', ' ') and not re.search(r'\b(?:wheel|tyre|ring|bolt|nut|cover|spacer)\b', lab, re.I), (r, lab)
+
+
+# ---------------------------------------------------------------- twins round (2026-12-12): a missing product value is never skipped
+def _parts(pack, cases):
+    """[(role, sp, host)] -> the parts the whole pack writes for each case (through portmatch/engine/rule_kinds_harness.js)"""
+    import subprocess
+    prods = [{'r': role, 't': 'x', 'sp': sp, 'p': 10.0, 'u': 'u', 's': True} for role, sp, _ in cases]
+    g = {'name': MARKET, 'engine': pack['engine'], 'pack': pack, 'data': {'P': prods},
+         'cases': [{'id': str(i), 'pi': i, 'host': h} for i, (_, _, h) in enumerate(cases)]}
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / 'in.json'
+        f.write_text(json.dumps({'groups': [g]}, ensure_ascii=False), encoding='utf-8')
+        res = subprocess.run(['node', str(paths.ROOT / 'portmatch' / 'engine' / 'rule_kinds_harness.js'), str(f)],
+                             capture_output=True, text=True, encoding='utf-8')
+    assert res.returncode == 0, res.stderr[:800]
+    out = json.loads(res.stdout)['groups'][0]
+    assert not out.get('error'), out.get('error')
+    return [{(x['slot'], x['lvl']) for x in c['parts']} for c in out['cases']]
+
+
+GOLF = {'bolt_pattern': '5x112', 'hub_bore': 57.1, 'thread_size': 'M14x1.5', 'mounting_seat': 'sphere_r13', 'fastener': 'bolt'}
+FOCUS = {'bolt_pattern': '5x108', 'hub_bore': 63.4, 'thread_size': 'M12x1.5', 'mounting_seat': 'cone', 'fastener': 'nut'}
+MISSING = [   # (role, product values, buyer, (slot, level) that must be written, (slot, level) that must not)
+    ('wheel_adapter', {}, GOLF, ('hub', 'unknown'), None),                       # adapter_hub: no car-side bore read
+    ('wheel_adapter', {}, GOLF, ('fastener', 'unknown'), None),                  # spacer_fixing: no car fixing read
+    ('wheel_spacer', {}, GOLF, ('fastener', 'unknown'), None),                   # mount unread: it may be a bolt-on spacer
+    ('wheel_spacer', {'mount': 'double'}, FOCUS, ('fastener', 'unknown'), None),
+    ('wheel_spacer', {'mount': 'single'}, GOLF, None, ('fastener', 'unknown')),  # slip-on: the wheel bolts pass through, no fixing of its own
+    ('wheel_spacer', {}, GOLF, ('thread', 'warn'), None),                        # spacer_thread: mount and thread unread
+    ('wheel_spacer', {'mount': 'single'}, GOLF, None, ('thread', 'warn')),
+    ('wheel_stud', {}, GOLF, ('fastener', 'unknown'), ('fastener', 'block')),    # a stud of unread kind on a bolt car: unknown, never a block
+    ('wheel_stud', {'stud_kind': 'press_in'}, GOLF, ('fastener', 'block'), None),
+    ('wheel_stud', {'stud_kind': 'screw_in'}, GOLF, None, ('fastener', 'block')),
+    ('wheel_centering_ring', {'inner_diameter_mm': 57.1}, dict(GOLF, center_bore_mm=72.6), ('ring_od', 'warn'), None),   # ring_outer
+    ('wheel_spacer', {'mount': 'double', 'car_fixing': 'bolt'}, dict(GOLF, center_bore_mm=72.6), ('hub', 'unknown'), None),  # spacer_rim
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_missing_product_values_are_never_skipped(pack):
+    got = _parts(pack, [(r, sp, h) for r, sp, h, _, _ in MISSING])
+    for (role, sp, h, want, never), parts in zip(MISSING, got):
+        if want:
+            assert want in parts, (role, sp, want, parts)
+        if never:
+            assert never not in parts, (role, sp, never, parts)

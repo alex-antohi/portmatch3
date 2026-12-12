@@ -123,7 +123,8 @@
    "quote": "screw into a tapped (threaded) hole in the wheel's hub",
    "rules": [
     "fastener_type",
-    "spacer_fixing"
+    "spacer_fixing",
+    "spacer_fixing_unread"
    ],
    "read": "2026-12-11",
    "note": "Lug bolts go into threaded hub holes; the same page: lug nuts «secure a wheel to threaded wheel studs». A hub has one or the other: a nut needs a stud, a bolt needs a threaded hole."
@@ -136,7 +137,8 @@
    "rules": [
     "fastener_type",
     "spacer_fixing",
-    "spacer_thread_unknown"
+    "spacer_thread_unknown",
+    "spacer_fixing_unread"
    ],
    "read": "2026-12-11",
    "note": "H&R TRAK+ DRA Series (double mount, bolt car): «spacers bolt to the hub with special wheel bolts (included)»."
@@ -150,7 +152,8 @@
     "fastener_type",
     "spacer_fixing",
     "spacer_thread_unknown",
-    "adapter_thread_unknown"
+    "adapter_thread_unknown",
+    "spacer_fixing_unread"
    ],
    "read": "2026-12-11",
    "note": "H&R TRAK+ DRM Series (double mount, stud car): «Wheel is bolted to new DRM wheel studs.» Its own fasteners must take the car thread."
@@ -207,7 +210,8 @@
     "spacer_rim",
     "ring_inner",
     "ring_outer",
-    "ring_inner_unread"
+    "ring_inner_unread",
+    "adapter_hub_unread"
    ],
    "read": "2026-12-11",
    "note": "The page: «Centerbore on aftermarket wheels must be equal to or greater than that of the hub». The physical relation of every centre-bore rule: a hole smaller than the collar or hub it goes on does not go on."
@@ -222,7 +226,8 @@
     "spacer_hub_dec1",
     "spacer_hub_int",
     "spacer_hub_unread",
-    "spacer_rim"
+    "spacer_rim",
+    "adapter_hub_unread"
    ],
    "read": "2026-12-11",
    "note": "A hub-centric spacer sits on the car hub (its centre hole) and carries a hub collar for the wheel (its collar in the rim bore)."
@@ -237,7 +242,8 @@
     "adapter_hub_dec1",
     "adapter_hub_int",
     "ring_inner",
-    "ring_outer"
+    "ring_outer",
+    "adapter_hub_unread"
    ],
    "read": "2026-12-11",
    "note": "H&R Hub Adapters «convert the vehicle hub to fit wheels of like bolt patterns but different hub center bores»: a hub and a wheel bore of different size need a part sized for both. Same role as a centring ring."

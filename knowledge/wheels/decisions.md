@@ -44,6 +44,16 @@ every engine rule names a quote of `evidence/wheels.json` (rule fields `evidence
 | R2-5 | Valves, valve caps, cores, extensions, plugs and valve tools in a «caps» or «valves» category | the title names the role (`tyre_valve`, `valve_accessory`, `tool`); never a bolt cover (no wrench-size question) | `role_rules.json` veto |
 | R2-6 | Universal wheel covers and centre caps | role `wheel_cover` (catalogue, family `wheel_cover`), outside the scope: no ports, «Nu știm»; never `car_part` | `roles.json`, `role_rules.json`, `role_labels.json` |
 
+### Twins round (2026-12-12, tests/packs/test_unknown_twins.py: a missing product value is never skipped)
+| id | case | before | now |
+|---|---|---|---|
+| T1 | an adapter whose page gives no car-side centre hole, a buyer who gave the hub | silent: the pattern alone could say «fits» | `adapter_hub_unread`: **Nu știm** (twin of `spacer_hub_unread`) |
+| T2 | an adapter, or a spacer whose mount is double or not read, whose page does not say how it is fixed on the car (bolts or nuts) | silent | `spacer_fixing_unread`: **Nu știm**; a slip-on (single) spacer has no fixing of its own: no part |
+| T3 | a spacer whose page gives neither the mount nor its own thread | silent on the thread (only the length warning) | `spacer_thread_unknown` third case: **Atenție** (same level as the double-mount case) |
+| T4 | a stud whose page does not say press-in or screw-in, a car with bolts | **Nu se potrivește** (a missing value blocked) | `fastener_type`: **Nu știm**; a press-in stud still blocks (A1), a screw-in stud is never blocked |
+| T5 | `ring_outer`, `spacer_rim` (the buyer's rim bore) | no reference car gives a rim bore (a rim value, not a car value) | exempt in the generic test; their unread paths (`ring_outer_unread` warn, `spacer_hub_unread` unknown) are tested in `test_wheels_pack.py` with a rim bore added to the Golf |
+| T6 | `fastener_type` for bolts and nuts | it reads the role and the buyer's fastener, no product value | exempt in the generic test (only the stud reads a product value: T4) |
+
 ### What the deep research changed (2026-12-11)
 - No rule changed its verdict. The 35 rules of the v3 port were checked against the hard rules:
   - no block rule has basis `practice` or `premise`: the 8 practice rules (`bolt_length_check`, `spacer_bolt_length`, `spacer_thread_unknown`,

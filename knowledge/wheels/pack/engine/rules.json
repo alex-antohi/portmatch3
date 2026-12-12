@@ -213,15 +213,33 @@
        "eq": "bolt"
       },
       {
-       "not": {
-        "p": "sp.stud_kind",
-        "eq": "screw_in"
-       }
+       "p": "sp.stud_kind",
+       "eq": "press_in"
       }
      ]
     },
     "lvl": "block",
     "msg": "Nu se potrivește: e un știft presat în butuc, pentru roți strânse cu piulițe, iar mașina ta are prezoane."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "wheel_stud"
+      },
+      {
+       "p": "h.fastener",
+       "eq": "bolt"
+      },
+      {
+       "p": "sp.stud_kind",
+       "empty": true
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie dacă știftul se presează în butuc (pentru roți strânse cu piulițe) sau se înfiletează (conversie de la prezoane), iar mașina ta are prezoane."
    }
   ],
   "src": {
@@ -442,6 +460,75 @@
    "verified": true,
    "text": "same physical fact as fastener_type: a double-mount spacer fixed with bolts needs threaded hub holes, one fixed with nuts needs studs (terms_wheels.md, DISTANȚIER)"
   },
+  "evidence_id": "hr_dra_threads",
+  "evidence_url": "https://hrsprings.com/products/detail/trak",
+  "evidence_quote": "provide new threaded holes for the existing wheel bolts.",
+  "evidence_also": [
+   "lug_bolt_hub",
+   "hr_drm_studs"
+  ]
+ },
+ {
+  "id": "spacer_fixing_unread",
+  "slot": "fastener",
+  "kind": "table",
+  "roles": [
+   "wheel_spacer",
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "wheel_adapter"
+      },
+      {
+       "p": "sp.car_fixing",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.fastener",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie cum se prinde adaptorul pe mașină (cu prezoane înfiletate în butuc sau cu piulițe pe știfturi); verifică să fie ca la mașina ta."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "wheel_spacer"
+      },
+      {
+       "not": {
+        "p": "sp.mount",
+        "eq": "single"
+       }
+      },
+      {
+       "p": "sp.car_fixing",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.fastener",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: pagina nu scrie cum se prinde distanțierul pe mașină; dacă are prindere dublă (prezoane sau piulițe proprii), trebuie să se prindă ca la mașina ta."
+   }
+  ],
   "evidence_id": "hr_dra_threads",
   "evidence_url": "https://hrsprings.com/products/detail/trak",
   "evidence_quote": "provide new threaded holes for the existing wheel bolts.",
@@ -693,6 +780,32 @@
     },
     "lvl": "warn",
     "msg": "Atenție: distanțierul cu prindere dublă se prinde pe mașină cu prezoanele sau piulițele lui, iar pagina nu le scrie filetul; verifică să fie {h.thread_size|lab:thread_size}, ca la mașina ta."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.mount",
+       "empty": true
+      },
+      {
+       "p": "sp.car_thread_size",
+       "empty": true
+      },
+      {
+       "p": "sp.accepted_thread",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.thread_size",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "warn",
+    "msg": "Atenție: pagina nu scrie cum se prinde distanțierul nici filetul; dacă are prezoane sau piulițe proprii (prindere dublă), verifică să fie {h.thread_size|lab:thread_size}, ca la mașina ta."
    }
   ],
   "evidence_id": "hr_dra_threads",
@@ -1716,5 +1829,41 @@
    "plus": 0,
    "source": "rounding_half_unit"
   }
+ },
+ {
+  "id": "adapter_hub_unread",
+  "slot": "hub",
+  "kind": "table",
+  "roles": [
+   "wheel_adapter"
+  ],
+  "basis": "physical",
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.car_side_hub_mm",
+       "empty": true
+      },
+      {
+       "not": {
+        "p": "h.hub_bore",
+        "empty": true
+       }
+      }
+     ]
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: nu am găsit pe pagină gaura centrală a părții dinspre mașină a adaptorului; butucul tău are {h.hub_bore|fmt} mm."
+   }
+  ],
+  "evidence_id": "wheel_sizing_bore",
+  "evidence_url": "https://en.wikipedia.org/wiki/Wheel_sizing",
+  "evidence_quote": "must be equal to or greater than that of the hub",
+  "evidence_also": [
+   "hr_hubcentric",
+   "hr_hub_adapter"
+  ]
  }
 ]
