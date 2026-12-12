@@ -54,8 +54,8 @@ descriptions name the term or one of its variants (diacritics folded); counted 2
 | reîncărcabilă | co2_thread (not read alone) | - | reutilizabilă, refillable | 2 shops |
 | M10x1 | co2_thread | - | M 10x1, M10 x 1 | 2 shops |
 | W21,8 | co2_thread | - | W 21,8 x 1/14, W21.8 | 3 shops |
-| M10x1,25 | co2_thread | - | M 10x1.25 (Dennerle) | 13 shops |
-| adaptor CO2 | role co2_accessory | - | adaptor M10x1 - W21,8 | 0 shops (not seen) |
+| M10x1,25 | co2_thread | - | M 10x1.25 (Dennerle) | 1 shop (recounted 2026-12-12: «m10 x 1,25» in one description) |
+| adaptor CO2 | role co2_accessory | - | adaptor M10x1 - W21,8 | 0 shops (recounted 2026-12-12: no title, spec or description names a CO2 thread adaptor; «adaptor» alone is seen in 8 shops for other parts) |
 | numărător de bule | role co2_accessory | - | bubble counter | 3 shops |
 | electrovalvă | role co2_accessory | - | valvă solenoid, electrovalvă de noapte | 3 shops |
 | valvă antiretur | role co2_accessory | - | supapă de sens, check valve | 1 shop (one-shop term) |

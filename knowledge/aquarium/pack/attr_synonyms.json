@@ -83,7 +83,10 @@
    "volum maxim",
    "volum maxim acvariu",
    "acvarii pana la",
-   "max. acvariu"
+   "max. acvariu",
+   "volum acvariu",
+   "volum recomandat",
+   "capacitate acvariu"
   ],
   "roles": [
    "canister_filter",
@@ -101,9 +104,9 @@
    "q": "$q"
   },
   "re": [
-   "(?<!debit )(?<!debitul )(?<!debit  )(?<!flow )(?:p[aâ]n[aă]\\s+la(?:\\s+(?:maxim(?:um)?|max\\.?))?|max(?:im(?:um)?)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*(?:/|pe\\s+(?:minut|or)))"
+   "(?<!mai mari, de )(?<!mai mari de )(?<!debit )(?<!debitul )(?<!debit  )(?<!flow )(?:p[aâ]n[aă]\\s+la(?:\\s+(?:maxim(?:um)?|max\\.?))?|max(?:im(?:um)?)?\\.?|up\\s+to(?:\\s+approx\\.?)?)\\s*:?\\s*(\\d{1,4})\\s*(?:l|litri|litre|liters?)\\b(?!\\s*(?:/|pe\\s+(?:minut|or)))"
   ],
-  "note": "Twins round (2026-12-11): «Debit maxim: 3000 litri» is the pump flow, never a tank volume (q09 pond pump read as a 3000 l tank); «litri pe minut / pe oră» is a flow."
+  "note": "Twins round (2026-12-11): «Debit maxim: 3000 litri» is the pump flow, never a tank volume (q09 pond pump read as a 3000 l tank); «litri pe minut / pe oră» is a flow. review round 2 (2026-12-12): the spec row «Volum acvariu recomandat: până la 80 l» is read (keys); «până la cam 80 l» stays unread (the bigger model's page says «Pentru acvarii de până la cam 80 l ajunge [the smaller model]»); «Pentru acvarii mai mari, de până la 120 l, alege ...» names a larger model and is never this product's limit"
  },
  "flow_lph": {
   "type": "number",
@@ -165,10 +168,11 @@
    "q": "$q"
   },
   "re": [
-   "(?:acvari\\w*|tanks?|aquariums?)[^|\\d]{0,30}?(\\d{2,3})\\s*(?:cm)?\\s*[-–]\\s*(\\d{2,3})\\s*cm\\b",
-   "(?<![\\d.,x×])(\\d{2,3})\\s*[-–]\\s*(\\d{2,3})\\s*cm\\b"
+   "(?:acvari\\w*|tanks?|aquariums?)[^|\\d]{0,30}?(\\d{2}|1\\d{2}|2[0-4]\\d)\\s*(?:cm)?\\s*[-–]\\s*(\\d{2}|1\\d{2}|2[0-4]\\d)\\s*cm\\b",
+   "(?<![\\d.,x×])(\\d{2}|1\\d{2}|2[0-4]\\d)\\s*[-–]\\s*(\\d{2}|1\\d{2}|2[0-4]\\d)\\s*cm\\b"
   ],
-  "ai_single": "none"
+  "ai_single": "none",
+  "note": "review round 2 (2026-12-12): a bound is at most 249 cm (aquarium lamps seen: up to 180 cm); a typo range «35-450cm» gives no value («nu știm»)"
  },
  "hose_mm": {
   "type": "enum",

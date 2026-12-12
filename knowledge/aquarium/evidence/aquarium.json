@@ -71,7 +71,8 @@
     "rated_volume_upto",
     "rated_volume_max",
     "rated_volume_missing",
-    "heater_volume_missing"
+    "heater_volume_missing",
+    "rated_volume_conflict"
    ],
    "read": "2026-12-11",
    "note": "EHEIM «classic 250»: the maker states the largest tank («For aquariums of about.: 80l», «up to approx.: 250l»). A page that states it is the basis of the rule (basis list, the page quote)."
@@ -85,7 +86,8 @@
     "rated_volume_min",
     "rated_volume_upto",
     "rated_volume_missing",
-    "heater_volume_missing"
+    "heater_volume_missing",
+    "rated_volume_conflict"
    ],
    "read": "2026-12-11",
    "note": "JBL «CRISTALPROFI e902»: «Closed water circulation system for aquariums from 90 to 300 litres (80 to 120 cm)». The maker gives a range of tank volumes."

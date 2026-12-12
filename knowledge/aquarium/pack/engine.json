@@ -133,10 +133,28 @@
     "aquarium_cooler"
    ],
    "applies": {
-    "not": {
-     "p": "sp.rated_tank_l",
-     "empty": true
-    }
+    "all": [
+     {
+      "not": {
+       "p": "sp.rated_tank_l",
+       "empty": true
+      }
+     },
+     {
+      "any": [
+       {
+        "p": "sp.rated_tank_max_l",
+        "empty": true
+       },
+       {
+        "p": "sp.rated_tank_max_l.v",
+        "eq": {
+         "path": "sp.rated_tank_l.hi"
+        }
+       }
+      ]
+     }
+    ]
    },
    "x": "h.tank_l",
    "range": {
@@ -144,7 +162,7 @@
    },
    "unit": "l",
    "quote": "sp.rated_tank_l.q",
-   "note": "v1 rules vol, 2 (warn, practice): the upper bound the page states is the maker limit; it blocks with the page quote (basis list)",
+   "note": "v1 rules vol, 2 (warn, practice): the upper bound the page states is the maker limit; it blocks with the page quote (basis list); review round 2 (2026-12-12): skipped when the page also gives a different «până la» volume (rated_volume_conflict: unknown)",
    "msgs": {
     "ok": "Se potrivește: acvariul tău are {x} l, cel mult cât scrie pagina («{q}»).",
     "above": "Nu se potrivește: pagina scrie «{q}», iar acvariul tău are {x} l, peste volumul maxim.",
@@ -206,6 +224,58 @@
    ],
    "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
    "evidence_quote": "For aquariums up to approx.: 250l"
+  },
+  {
+   "id": "rated_volume_conflict",
+   "slot": "volume",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.rated_tank_l",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.rated_tank_max_l",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.rated_tank_max_l.v",
+      "ne": {
+       "path": "sp.rated_tank_l.hi"
+      }
+     }
+    ]
+   },
+   "note": "review round 2 (2026-12-12): a page with two different volumes («80 - 140l» in the title, «max 45L» in the text) is «nu știm», never a fit on one of them",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie două volume diferite («{sp.rated_tank_l.q}» și «{sp.rated_tank_max_l.q}»); verifică pe pagina produsului sau întreabă magazinul."
+    }
+   ],
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "eheim_c250_upto"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
   },
   {
    "id": "rated_volume_missing",

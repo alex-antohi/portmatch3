@@ -222,7 +222,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     sc = in_scope(pack)
     jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
     rr = pack['role_rules']
-    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] != 'uncertain'} | {x['role'] for x in rr['veto']}
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] not in ('uncertain', 'drop')} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat
@@ -521,15 +521,15 @@ ROLE_ROWS = [   # (title, categories, role); the new roles are outside the scope
     ('Difuzor aer acvariu cu bule fine', [], 'air_stone'),
     ('Difuzor CO2 din sticlă', [], 'co2_diffuser'),
     ('Pompă de aer pentru acvariu cu piatră de aer', [], 'air_pump'),
-    ('Pompă aer iaz 60 l/min', [], 'air_pump'),
-    ('Pompă iaz 5000 l/h', [], 'pond_pump'),
-    ('Pompa pentru fantani arteziene 1000 l/h', [], 'pond_pump'),
-    ('Pompa iaz PF3000', ['Pompe de apa'], 'pond_pump'),
+    ('Pompă aer iaz 60 l/min', [], 'drop'),
+    ('Pompă iaz 5000 l/h', [], 'drop'),
+    ('Pompa pentru fantani arteziene 1000 l/h', [], 'drop'),
+    ('Pompa iaz PF3000', ['Pompe de apa'], 'drop'),
     ('Pompa apa pentru acvariu, iaz sau fantana arteziana', [], 'circulation_pump'),
-    ('Filtru iaz sub presiune 4000 UV', [], 'pond_filter'),
-    ('Filtru iaz sub presiune 6000', ['Filtre externe'], 'pond_filter'),
-    ('Set filtrare PondClear 6000', [], 'pond_filter'),
-    ('Burete filtru iaz 50x50 cm', [], 'filter_media'),
+    ('Filtru iaz sub presiune 4000 UV', [], 'drop'),
+    ('Filtru iaz sub presiune 6000', ['Filtre externe'], 'drop'),
+    ('Set filtrare PondClear 6000', [], 'drop'),
+    ('Burete filtru iaz 50x50 cm', [], 'drop'),
     ('Stand pentru acvariu 85 alb', [], 'aquarium_stand'),
     ('Dulap acvariu 100x40 cm', [], 'aquarium_stand'),
     ('Stand pentru lampa acvariu', [], 'aquarium_light'),
@@ -582,8 +582,7 @@ def test_round2_engine_verdicts(pack):
     cases = [('800', HOSTS[FR60], 'unknown'),        # a 13/17 hose is read, never judged against a 12/16 filter
              ('801', {'tank_len_cm': 40}, 'fits'), ('801', {'tank_len_cm': 120}, 'warn'),
              ('802', {'tank_l': 400}, 'unknown'),     # 1000 W on 400 l: no rated volume on the page, power alone never fits (twins round)
-             ('803', HOSTS[MAR25], 'fits'), ('803', HOSTS[FR60], 'fits'),
-             ('804', HOSTS[FR60], 'unknown')]         # a pond pump: outside the scope
+             ('803', HOSTS[MAR25], 'fits'), ('803', HOSTS[FR60], 'fits')]   # 804 (a pond pump) is dropped: not built (review round 2)
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'engine.js'
         p.write_text(js, encoding='utf-8')
@@ -659,7 +658,7 @@ PET_ROWS = [   # (title, categories, role): pet, terrarium and household product
     ('Pompa evacuare apa drenaj 2500 L/h, 1.6 m H max reglaj debit', [], 'uncertain'),
     ('Pompa electrica cu plutitor 15000 l/h', [], 'uncertain'),
     ('Solutie SuperFish pentru curatare pompe si UVC-uri', [], 'uncertain'),
-    ('Incalzitor iaz profesional 1kW', [], 'uncertain'),          # a pond heater: no aquarium size check
+    ('Incalzitor iaz profesional 1kW', [], 'drop'),               # a pond heater: out of the market (review round 2)
     # kept: aquarium products that also name turtles or terrariums
     ('Filtru acvariu pesti si broaste testoase 500 l/h', [], 'internal_filter'),
     ('Nisip colorat pentru acvarii și terarii, 0,3–1,4 mm, 2 kg', [], 'aquarium_substrate'),
@@ -683,7 +682,7 @@ def test_review1_upto_rule_cites_two_domains(pack):
 
 
 # ---------------------------------------------------------------- twins round (2026-12-11): pond and pet products out, pump flow is no volume, missing values are «nu știm»
-POND_ROWS = [   # (title, categories, role): written from the review cases (q shops); pond gear and pet items are no aquarium roles
+POND_ROWS = [   # (title, categories, role): written from the review cases (q shops); pond gear and pet items are no aquarium roles (review round 2: pond gear is dropped)
     ('Ham Julius-K9 IDC M: Verde Neon', [], 'uncertain'),
     ('Copca anti inghet cu incalzitor-600w', ['Sisteme anti îngheț la iazuri'], 'uncertain'),
     ('Senzor anti inghet pentru incalzitor titanium 600w', ['Sisteme anti îngheț la iazuri'], 'uncertain'),
@@ -693,16 +692,16 @@ POND_ROWS = [   # (title, categories, role): written from the review cases (q sh
     ('Disc Anti ICE Velda', ['Incalzitoare iaz'], 'uncertain'),
     ('Protecție Plastic Pentru Încălzitoare 200-300 W', ['Incalzitoare profesionale'], 'uncertain'),
     ('Protectie Creveti Filtru Extern Neo Inlet M 12/16 mm', ['Accesorii și piese filtre externe'], 'filter_media'),
-    ('Filtru bio sub presiune-CPF-250 UVC 11W până la 10000l', ['Filtre sub presiune'], 'pond_filter'),
-    ('Filtru sub presiune Osaga OPF 8000', ['Filtre sub presiune'], 'pond_filter'),
-    ('Pompa Pontec PondoCompact 3000', ['Power Head/Pompe apa'], 'pond_pump'),
-    ('Pompa arteziana Pondovario 1500', ['Arteziene iaz'], 'pond_pump'),
-    ('Arteziana iaz Pontec PondoAir Set 1200 LED', [], 'pond_pump'),
-    ('Proiector iaz Pontec PondoStar LED Set 1', [], 'uncertain'),
-    ('Set 3 spoturi LED iluminare iazuri gradina cu senzor de lumina', [], 'uncertain'),
-    ('Iluminare iaz Osaga LED', [], 'uncertain'),
+    ('Filtru bio sub presiune-CPF-250 UVC 11W până la 10000l', ['Filtre sub presiune'], 'drop'),
+    ('Filtru sub presiune Osaga OPF 8000', ['Filtre sub presiune'], 'drop'),
+    ('Pompa Pontec PondoCompact 3000', ['Power Head/Pompe apa'], 'drop'),
+    ('Pompa arteziana Pondovario 1500', ['Arteziene iaz'], 'drop'),
+    ('Arteziana iaz Pontec PondoAir Set 1200 LED', [], 'drop'),
+    ('Proiector iaz Pontec PondoStar LED Set 1', [], 'drop'),
+    ('Set 3 spoturi LED iluminare iazuri gradina cu senzor de lumina', [], 'drop'),
+    ('Iluminare iaz Osaga LED', [], 'drop'),
     ('Bazin de carantina complect sistem de filtrare si pompa', ['Bazine carantina koi'], 'uncertain'),
-    ('Set aerare iaz Hailea ACO-388D cu furtun și difuzor', ['Seturi aerare complete'], 'air_pump'),
+    ('Set aerare iaz Hailea ACO-388D cu furtun și difuzor', ['Seturi aerare complete'], 'drop'),
     # kept: aquarium gear, also when it names a pond
     ('Încălzitor acvariu 50 W', [], 'aquarium_heater'),
     ('Incalzitor cu protectie pentru acvariu cu termostat 25W', ['Incalzitoare'], 'aquarium_heater'),
@@ -760,3 +759,95 @@ def test_twins_missing_values_are_unknown(pack):
         assert r['lvl'] == lvl, (rid, h, r)
         if slot:
             assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+# ---------------------------------------------------------------- review round 2 (2026-12-12): 6 false fits on 3 products, pond gear out
+REV2_ROWS = [
+    # the smaller of two canister models: its own spec row says 80 l; a sentence names the larger model (120 l)
+    R(1500, 'Filtru Extern Nordaqua KF-602', ['Filtre Externe'], {'Debit pompă': '400 l/h', 'Volum acvariu recomandat': 'până la 80 l'},
+      'Filtru extern pentru acvarii de până la cam 80 l | Pompă de 400 l/h | KF-602 sau KF-603? | Ambele au aceeași pompă. '
+      'KF-602 e potrivit pentru acvarii de până la cam 80 l. Pentru acvarii mai mari, de până la 120 l, alege | Nordaqua KF-603'),
+    # a cascade filter: «80 - 140l» in the title, «max 45L» on the page: two volumes
+    R(1501, 'Filtru cascada pentru acvariu 80 - 140l', ['Filtre cascada'], {}, 'Filtru cascada silențios | - pentru acvariu max 45L | - debit 300 l/h'),
+    # a lamp page with a typo range (35 cm lamp that extends to 45 cm)
+    R(1502, 'Lampa Nordaqua 24W 6500K', ['Iluminare'], {}, 'Lampa LED de 35 cm, extensibila pana la 45 cm, pentru acvarii intre 35-450cm.'),
+    R(1503, 'Lampa LED pentru acvarii 60-90 cm', [], {}),                              # a normal range stays
+    R(1504, 'Filtru extern pentru acvarii', [], {'Volum acvariu recomandat': 'până la 200 l'}),
+    # the larger model: its page names the smaller one («până la cam 80 l ajunge»)
+    R(1505, 'Filtru Extern Nordaqua KF-603', ['Filtre Externe'], {'Volum acvariu recomandat': 'până la 120 l'},
+      'Filtru extern pentru acvarii de până la 120 l | KF-603 sau KF-602? | KF-603 e alegerea potrivită spre 100–120 l. '
+      'Pentru acvarii de până la cam 80 l ajunge | Nordaqua KF-602'),
+]
+
+
+def test_review2_volume_and_length_values(pack):
+    roles, _, _, _ = classify_role.classify_all(REV2_ROWS, pack)
+    assert [roles[r['id']] for r in REV2_ROWS] == ['canister_filter', 'internal_filter', 'aquarium_light', 'aquarium_light', 'canister_filter', 'canister_filter']
+    mapped, _ = map_attrs.map_all(REV2_ROWS, pack, roles)
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in mapped.items()}
+    assert sp['1500'].get('rated_tank_max_l') == 80, sp['1500']      # the spec row and the own sentences, never the other model's 120 l
+    assert 'light_tank_cm' not in sp['1502'], sp['1502']             # «35-450cm» is no lamp range
+    assert (sp['1503']['light_tank_cm']['lo'], sp['1503']['light_tank_cm']['hi']) == (60, 90)
+    assert sp['1504'].get('rated_tank_max_l') == 200
+    assert sp['1505'].get('rated_tank_max_l') == 120, sp['1505']
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review2_false_fits_are_gone(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(REV2_ROWS, pack)
+    mapped, _ = map_attrs.map_all(REV2_ROWS, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(REV2_ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    cases = [('1500', FR112, 'block', 'volume'), ('1500', FR60, 'fits', None),
+             ('1501', FR112, 'unknown', 'volume'),    # two different volumes on one page: «nu știm», never a fit
+             ('1501', FR400, 'unknown', 'volume'),    # the range rule is skipped on a conflict: «nu știm»
+             ('1502', FR60, 'unknown', 'light'), ('1502', FR240, 'unknown', 'light'), ('1502', FR400, 'unknown', 'light'),
+             ('1503', FR60, 'fits', None),
+             ('1504', FR112, 'fits', None), ('1504', FR240, 'block', 'volume'),
+             ('1505', FR112, 'fits', None), ('1505', FR240, 'block', 'volume')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': HOSTS[h]} for rid, h, _, _ in cases])
+    for (rid, h, lvl, slot), r in zip(cases, res):
+        assert r['lvl'] == lvl, (rid, h, r)
+        if slot:
+            assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+def test_review2_light_range_patterns_never_read_a_typo(pack):
+    rxs = pack['attr_synonyms']['light_tank_cm']['re']
+    for t in ('pentru acvarii intre 35-450cm', 'acvarii 30-300 cm', 'lampa 40-600 cm'):
+        assert not any(re.search(rx, map_attrs.fold(t), re.I) for rx in rxs), t
+    for t in ('pentru acvarii intre 35-45cm', 'acvarii 90-120 cm', '120 - 150 cm'):
+        assert any(re.search(rx, map_attrs.fold(t), re.I) for rx in rxs), t
+
+
+POND_DROP_ROWS = [   # (title, categories, role): pond and garden gear is out of the market (not built, not counted)
+    ('Pompa iaz Nordaqua NP 5000', ['Pompe submersibile'], 'drop'),
+    ('Cascada 90 cm LED', ['Cascade'], 'drop'),
+    ('Filtru sub presiune Nordaqua OPF 8000', ['Filtre sub presiune'], 'drop'),
+    ('Set filtrare iaz 9000 litri model 2', ['Seturi filtrare iaz'], 'drop'),
+    ('Aerator iaz Nordaqua HAP 100', ['Aeratoare'], 'drop'),
+    ('Pompă aer iaz Nordaqua MK-30, 30 l/min, 25 W', ['Aeratoare iaz'], 'drop'),
+    ('Furtun Poros Aerare Iaz Nordaqua 25/16 mm', ['Dispozitive aerare'], 'drop'),
+    ('Teu pentru furtun de grădină 25/32/40mm', [], 'drop'),
+    ('Sterilizator iaz UV-C Nordaqua 24W', ['Sterilizatoare UV-C'], 'drop'),
+    ('Aspirator iaz si piscina Nordaqua Vac 4', ['Aspiratoare de iaz'], 'drop'),
+    ('Iaz preformat Nordaqua 500 l', ['Acvaristica'], 'drop'),
+    ('Bacterii benefice pentru iaz 1 L', ['Tratamente pesti'], 'drop'),
+    ('Fântâna arteziana FJ-600', ['Arteziene iaz'], 'drop'),
+    # kept: aquarium gear, also when it names a pond
+    ('Aerator iaz si acvarii Nordaqua 110 litri / minut', ['Compresor iaz acvariu si aerat'], 'air_pump'),
+    ('Pompa apa pentru acvariu, iaz sau fantana arteziana KM 7000', [], 'circulation_pump'),
+    ('Filtru cascada pentru acvariu 80 - 140l', ['Filtre cascada'], 'internal_filter'),
+    ('Test de nitriți pentru iazuri și acvarii', ['Teste apa'], 'water_test'),
+]
+
+
+def test_review2_pond_and_garden_gear_is_dropped(pack):
+    rows = [R(1600 + i, t, c, {}) for i, (t, c, _) in enumerate(POND_DROP_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, POND_DROP_ROWS)] == [(t, w) for t, _, w in POND_DROP_ROWS]

@@ -1,5 +1,5 @@
 {
- "drop": "^(?!.*\\b(?:acvari\\w*|aquari\\w*|pesti|fish)\\b).*(?:\\b(?:pisic\\w*|caini|caine|catel\\w*|cats?|dogs?|litier\\w*|rozatoar\\w*|hamster\\w*|pasari|papagal\\w*|blan(?:a|ii|uri)|lesa|lese|zgard\\w*|feliway|adaptil|terari\\w*|terrarium\\w*|reptil\\w*|testoas\\w*|turtle|tortoise|serpi|exo\\s+terra|habistat|komodo|arcadia|repti\\s?\\w*|uvb)\\b|\\bmasin\\w*\\s+(?:\\w+\\s+){0,2}de\\s+spalat\\b|\\bspalat\\s+vase\\b)",
+ "drop": "^(?!.*\\b(?:acvari\\w*|aquari\\w*|pesti|fish)\\b).*(?:\\b(?:iaz\\w*|pond\\w*|helesteu\\w*|koi|gradin\\w*|garden|piscin\\w*|artezian\\w*|fantan\\w*|deversor\\w*)\\b|\\b(?:pisic\\w*|caini|caine|catel\\w*|cats?|dogs?|litier\\w*|rozatoar\\w*|hamster\\w*|pasari|papagal\\w*|blan(?:a|ii|uri)|lesa|lese|zgard\\w*|feliway|adaptil|terari\\w*|terrarium\\w*|reptil\\w*|testoas\\w*|turtle|tortoise|serpi|exo\\s+terra|habistat|komodo|arcadia|repti\\s?\\w*|uvb)\\b|\\bmasin\\w*\\s+(?:\\w+\\s+){0,2}de\\s+spalat\\b|\\bspalat\\s+vase\\b)",
  "categories": [
   {
    "re": "^filtr\\w*\\s+extern\\w*",
@@ -226,7 +226,7 @@
   {
    "role": "aquarium_light",
    "re": "^(?!.*\\bacvari).*\\b(?:arteziene?|fantan\\w*|cascad\\w*|deversor\\w*|pondoair|pondojet)\\b",
-   "to": "pond_pump",
+   "to": "drop",
    "note": "twins round (2026-12-11): a pond fountain or waterfall with LEDs is pond gear"
   },
   {
@@ -244,13 +244,13 @@
   {
    "role": "internal_filter",
    "re": "\\bsub\\s+presiune\\b|\\bpresurizat\\w*|\\bpressure\\s+filter",
-   "to": "pond_filter",
+   "to": "drop",
    "note": "twins round (2026-12-11): pressurised filters (up to 8000-10000 l) are pond filters"
   },
   {
    "role": "circulation_pump",
    "re": "^(?!.*\\bacvari).*(?:\\bpondo\\w*|\\barteziene?\\b|\\bfantan\\w*)",
-   "to": "pond_pump",
+   "to": "drop",
    "note": "twins round (2026-12-11): Pontec Pondo..., fountain pumps: pond pumps"
   },
   {
@@ -306,19 +306,19 @@
   {
    "role": "canister_filter",
    "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b",
-   "to": "pond_filter",
+   "to": "drop",
    "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
   },
   {
    "role": "internal_filter",
    "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b.*\\b(?:filtr\\w*|filter)\\b",
-   "to": "pond_filter",
+   "to": "drop",
    "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
   },
   {
    "role": "circulation_pump",
    "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b",
-   "to": "pond_pump",
+   "to": "drop",
    "note": "round 2: outside the scope (no fit rule): no ports, «nu știm»"
   },
   {
@@ -362,6 +362,18 @@
    "re": "^(?!.*\\bacvari).*\\b(?:iaz\\w*|pond)\\b",
    "to": "uncertain",
    "note": "review round 1 (2026-12-11): a pond heater has no aquarium size check"
+  },
+  {
+   "role": "pond_pump",
+   "re": ".",
+   "to": "drop",
+   "note": "review round 2 (2026-12-12): pond pumps, fountains and waterfalls are out of the market (not built, not counted)"
+  },
+  {
+   "role": "pond_filter",
+   "re": ".",
+   "to": "drop",
+   "note": "review round 2 (2026-12-12): pond and pressurised filters are out of the market (not built, not counted)"
   }
  ],
  "suspect": [
