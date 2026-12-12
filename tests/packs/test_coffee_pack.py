@@ -441,7 +441,7 @@ ROWS = [
     R(133, 'Cafea boabe Arabica Cremoso, 1 KG, Capsulino', [], {}),                              # a brand name with «capsul»
     R(134, 'Zahar Brun Pliculete 100 BUC, Capsulino', [], {}),
     R(135, 'Eureka Tamper cu prindere perfecta D53 mm -58.3 mm', [], {}),                       # two sizes: no size
-    R(136, 'Nivelator Edream, Baza inox 58.5 mm, Ajustabil', [], {'Compatibil': '57-58 mm'},
+    R(136, 'Nivelator Brewvia, Baza inox 58.5 mm, Ajustabil', [], {'Compatibil': '57-58 mm'},
       'Diametru baza 58.5 mm | – potrivit pentru portafiltrele de 58 mm'),                        # the portafilter size is not the base
     R(137, 'Lavazza Qualita Rossa Capsule Nespresso aluminiu 10 buc', [], {},
       'Lavazza Qualita Rossa Capsule Nespresso aluminiu 10 buc – capsule compatibile Nespresso® Original, espresso echilibrat.'),
@@ -455,7 +455,7 @@ ROWS = [
     R(145, 'Garnitura usa frigider pentru aparate frigorifice, 57,5 x 99 x 1,5 cm', [], {}),
     R(146, 'Set 2 Produse – Soluție Curățare Geamuri cu Alcool 580 ml + Detergent Pardoseli', [], {}),
     R(147, 'Timemore suport silicon pentru portafiltru Magic Cube', [], {}),
-    R(148, 'Edream Stand de tampare pentru portafiltru', [], {}),
+    R(148, 'Brewvia Stand de tampare pentru portafiltru', [], {}),
     R(149, 'Curatator automat portafiltru cafenele - Negru', [], {}),
     R(150, 'Rezistenta boiler 1000W aparat de cafea cu portafiltru Delonghi EC', [], {}),
     R(151, 'Arc portafiltru Philips 996530011667', [], {}),
