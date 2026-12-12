@@ -16,14 +16,14 @@
   "Sârmă 0,5 mm, două fire prin tub": {"wire_mm": 0.5, "strand_mult": 4}
  },
  "host_sources": {
-  "Fir de mătase Griffin nr. 2": ["https://shop-q.example.test/products/griffin-white-silk-bead-cord-cards-sizes-0-16 (size 2 = 0.45 mm / 0.018 in)", "https://shop-o.example.test/griffin-silk-sizing (sizes 0-16 with millimetres)"],
-  "Fir de mătase Griffin nr. 4": ["https://shop-q.example.test/products/griffin-white-silk-bead-cord-cards-sizes-0-16 (size 4 = 0.60 mm / 0.024 in)", "https://shop-o.example.test/griffin-silk-sizing (sizes 0-16 with millimetres)"],
-  "Elastic Stretch Magic 0,7 mm": ["https://shop-r.example.test/products/stretch-magic-clear-stretchy-cord-7mm-028-inch-width-5-meters (.7mm / .028 in, round)", "https://shop-v.example.test/products/6960631-elastic-beading-cord-clear-color-0-7mm-in-diameter-5 (0.7 mm diameter)"],
-  "Sârmă Beadalon 49 de fire 0,38 mm, un fir prin tub": ["https://shop-s.example.test/Beadalon-49-Strand-Bead-Stringing-Wire-Bright-015-In-0-38-Mm-30-Ft-Spool-JW10T-0/product_2246542 (.015 in = 0.38 mm)", "https://shop-u.example.test/jf19100 (.015 inch diameter, 49 strand)", "strand_mult 2 = one strand through the tube (Fire Mountain Gems crimp chart, pack rule crimp_strands)"],
-  "Mărgele Miyuki Delica 11/0": ["https://www.miyuki-beads.co.jp/english/seedbeads/shape/delica.html (maker sheet, read 2026-12-11: Delica 11/0 «Hole Diameter Approx. 0.8 mm»)", "https://shop-o.example.test/blog/seed-bead-size-reference/ (Delica 11/0: 1.6 mm, hole 0.8 mm)","https://shop-t.example.test/seed-beads/delica-beads/miyuki-size-11-0/78094.html (11/0 Delica, .8mm hole)", "exception seen: shop-o lists 0.7 mm for DB0001 metallic hematite; a case about a bead hole between 0.7 and 0.8 mm is not written on this host"],
-  "Șnur cerat 1 mm": ["profile: a value the buyer types (a 1 mm waxed cord); no product fact", "the same value is written on the products of both phase A shops («Rola snur cerat 1mm», shop-d.example.test; «Șnur cerat 1 mm», shop-b.example.test)"],
-  "Mărgele cu gaura de 2 mm": ["profile: a value the buyer types (the hole of the beads the buyer has); no product fact", "the most common hole written on shop-b.example.test titles («gaură 2 mm»)"],
-  "Închizătoare cu inelul de 2 mm": ["profile: a value the buyer types (the opening of the clasp ring); no product fact", "pack rules cord_clasp and jump_ring read it"],
-  "Sârmă 0,5 mm, două fire prin tub": ["profile: a value the buyer types; no product fact", "strand_mult 4 = two strands through the tube (Fire Mountain Gems crimp chart, pack rule crimp_strands)"]
+  "Fir de mătase Griffin nr. 2": ["https://artbeads.com/griffin-silk-sizing (retailer size table, read 2026-12-12: size 2 = 0.45 mm)", "assumed: no Griffin maker page was read; retailer listings agree on 0.45 mm"],
+  "Fir de mătase Griffin nr. 4": ["https://artbeads.com/griffin-silk-sizing (retailer size table, read 2026-12-12: size 4 = 0.6 mm)", "assumed: no Griffin maker page was read; retailer listings agree on 0.60 mm"],
+  "Elastic Stretch Magic 0,7 mm": ["assumed: 0.7 mm is the size in the product name (Stretch Magic .7mm / .028 in); no maker page was read (searched 2026-12-12); retailer listings agree"],
+  "Sârmă Beadalon 49 de fire 0,38 mm, un fir prin tub": ["https://artbeads.com/jewelry-supplies/beadalon-49-015-30ft-bright (read 2026-12-12: «.015\"»); 0.015 in x 25.4 = 0.38 mm (unit conversion)", "assumed: no Beadalon maker page was read", "strand_mult 2 = one strand through the tube (Fire Mountain Gems crimp chart, pack rule crimp_strands)"],
+  "Mărgele Miyuki Delica 11/0": ["https://www.miyuki-beads.co.jp/english/seedbeads/shape/delica.html (maker sheet, read 2026-12-11: Delica 11/0 «Hole Diameter Approx. 0.8 mm»)", "the maker writes the hole as approximate and lot-dependent; a case about a bead hole between 0.7 and 0.8 mm is not written on this host"],
+  "Șnur cerat 1 mm": ["assumed: a profile value the buyer types (a 1 mm waxed cord); no product fact", "1 mm waxed cord is written on products of several craft shops (terms.md)"],
+  "Mărgele cu gaura de 2 mm": ["assumed: a profile value the buyer types (the hole of the beads the buyer has); no product fact", "«gaură 2 mm» is a common hole in craft shop titles (terms.md)"],
+  "Închizătoare cu inelul de 2 mm": ["assumed: a profile value the buyer types (the opening of the clasp ring); no product fact", "pack rules cord_clasp and jump_ring read it"],
+  "Sârmă 0,5 mm, două fire prin tub": ["assumed: a profile value the buyer types; no product fact", "strand_mult 4 = two strands through the tube (Fire Mountain Gems crimp chart, pack rule crimp_strands)"]
  }
 }

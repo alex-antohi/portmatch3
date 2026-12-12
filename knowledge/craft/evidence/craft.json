@@ -75,7 +75,8 @@
     "attach_gap_cord"
    ],
    "read": "2026-12-11",
-   "note": "MIYUKI (bead maker), Macrame Beads: «Macrame Beads have large holes ...»; the hole size decides which cord goes through (7 mm bead, hole approx. 3.0 mm)."
+   "note": "MIYUKI (bead maker), Macrame Beads: «Macrame Beads have large holes ...»; the hole size decides which cord goes through (7 mm bead, hole approx. 3.0 mm). Honest note (review craft round 2, 2026-12-12): the MIYUKI macrame quote ties large holes to thicker cords; it does not state that a cord thicker than an opening cannot pass. The pass relation is geometry (basis physical) and the second, retailer source; no maker page stating it was found (MIYUKI, Beadalon, Griffin, Preciosa searched).",
+   "states_relation": false
   },
   {
    "id": "fmg_cord_through",
@@ -140,7 +141,8 @@
    "quote": "Hole diameters and cord size recommendations",
    "rules": [
     "cord_end_cord",
-    "cord_end_gap"
+    "cord_end_gap",
+    "cord_end_thin"
    ],
    "read": "2026-12-11",
    "note": "Fire Mountain Gems and Beads chart «How Big Are Cord Cap Holes?»: «... for both crimp style and glue-in style cord caps.» A retailer chart; the maker side of cord_end_cord is the hole-and-cord relation of MIYUKI."

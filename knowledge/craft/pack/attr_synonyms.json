@@ -190,7 +190,7 @@
    "cord"
   ],
   "re": [
-   "(?<!\\d\\s[-–]\\s)(?<!\\d[-–]\\s)(?<!\\d\\s[-–])(?<!\\d[-–])(?<!\\d)(?<!\\d[.,])(?<![x×])(?<![x×]\\s)(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?:(?<![a-zăâîșşțţ])(?:(?:cristal\\w*|l[aă][tțţ]ime\\w*)\\s*(?:de\\s*|:\\s*|=\\s*)?|(?:m[aă]rgel\\w*|m[aă]rgea|perl[aeă]\\w*|sfer\\w*|pietr\\w*|beads?)\\s+de\\s+)(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?\\d+(?:[.,]\\d+)?\\s*mm\\b)|(?<!\\d\\s[-–]\\s)(?<!\\d[-–]\\s)(?<!\\d\\s[-–])(?<!\\d[-–])(?<!\\d)(?<!\\d[.,])(?<![x×])(?<![x×]\\s)(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
    "(?<![\\d.,x×])(\\d+(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*(?:aprox\\.?\\s*|~\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:m|metri)\\b"
   ],
   "to": "mm",
@@ -212,14 +212,14 @@
    "elastic_cord"
   ],
   "re": [
-   "(?<!\\d\\s[-–]\\s)(?<!\\d[-–]\\s)(?<!\\d\\s[-–])(?<!\\d[-–])(?<!\\d)(?<!\\d[.,])(?<![x×])(?<![x×]\\s)(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "(?:(?<![a-zăâîșşțţ])(?:(?:cristal\\w*|l[aă][tțţ]ime\\w*)\\s*(?:de\\s*|:\\s*|=\\s*)?|(?:m[aă]rgel\\w*|m[aă]rgea|perl[aeă]\\w*|sfer\\w*|pietr\\w*|beads?)\\s+de\\s+)(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?\\d+(?:[.,]\\d+)?\\s*mm\\b)|(?<!\\d\\s[-–]\\s)(?<!\\d[-–]\\s)(?<!\\d\\s[-–])(?<!\\d[-–])(?<!\\d)(?<!\\d[.,])(?<![x×])(?<![x×]\\s)(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
    "(?<![\\d.,x×])(\\d+(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*(?:aprox\\.?\\s*|~\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:m|metri)\\b",
    "(?<![\\d.,x×])\\d{2,3}\\s*[x×]\\s*([01](?:[.,]\\d+)?)\\s*mm\\b",
    "(?<![\\d.,x×])([01][.,]\\d+)\\s*[x×]\\s*\\d{2,3}\\s*mm\\b"
   ],
   "to": "mm",
   "port": "thickness_mm",
-  "note": "memory wire «115 x 0,6 mm» / «0,6 x 55 mm»: the figure under 2 mm is the wire, the 2-3 digit figure is the coil diameter; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is"
+  "note": "memory wire «115 x 0,6 mm» / «0,6 x 55 mm»: the figure under 2 mm is the wire, the 2-3 digit figure is the coil diameter; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is; review craft round 2 (2026-12-12): a crystal, bead, pearl or stone size and a width («dimensiune cristal: 1.9mm, lățime 2mm», «pentru mărgele de 4 mm») are another value: the first pattern consumes them and gives no number"
  },
  "headpin_d": {
   "type": "number",

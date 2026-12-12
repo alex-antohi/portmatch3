@@ -1,6 +1,11 @@
 {
  "categories": [
   {
+   "re": "^bratari gata de purtat",
+   "role": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): «Brățări gata de purtat» holds finished bracelets (a «Brățară elastică» is a bracelet on elastic, not an elastic cord)"
+  },
+  {
    "re": "^fir siliconat",
    "role": "beading_wire",
    "note": "class B17m: «fir siliconat» is a nylon-coated steel wire («fir de oțel siliconat sau sârmă siliconată»)"
@@ -175,6 +180,22 @@
   }
  ],
  "title": [
+  {
+   "re": "^(?:set\\s+)?(?:(?:de\\s+)?\\d+\\s+(?:buc\\w*\\s+)?)?(?:ace?|bolduri?)\\s+(?:de\\s+|cu\\s+)?gamalie\\b|^bolduri?\\b",
+   "role": "sewing_pin",
+   "note": "review craft round 2 (2026-12-12): «ace (cu) gămălie», «bolduri» are dressmaker pins (a glass or plastic head), not jewelry head pins («ace cu cap»)"
+  },
+  {
+   "re": "\\bbenzi\\s+elastice\\b",
+   "unless": "\\b(?:croitori\\w*|lenjerie|\\d+(?:[.,]\\d+)?\\s*cm)\\b",
+   "role": "loom_band",
+   "note": "review craft round 2 (2026-12-12): «Set 1000 benzi elastice» are loom bands (small rubber rings for loom bracelets), not an elastic cord; their «grosime 1 mm» is the band"
+  },
+  {
+   "re": "^baz[aăe]\\b.*\\b(?:placaj|pentru\\s+(?:crosetat|tricotat))\\b",
+   "role": "knitting_accessory",
+   "note": "review craft round 2 (2026-12-12): a plywood crochet base with holes on its edge («Bază placaj ... pentru croșetat cu 24 orificii») is a crochet accessory, not a jewelry blank"
+  },
   {
    "re": "^ace\\s+(?:cu\\s+)?(?:bucla\\b|cap\\s+(?:drept|plat|rotund\\w*)\\b|bijuterii\\b|bilut\\w*|bila\\b)",
    "role": "headpin",
@@ -643,6 +664,60 @@
  ],
  "veto": [
   {
+   "role": "cord",
+   "re": "^brat[aă]r\\w*\\b",
+   "to": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): a title that starts with «Brățară» is a finished bracelet («Brățară elastică cu cristale»), never a cord, elastic or wire"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "^brat[aă]r\\w*\\b",
+   "to": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): a title that starts with «Brățară» is a finished bracelet («Brățară elastică cu cristale»), never a cord, elastic or wire"
+  },
+  {
+   "role": "beading_wire",
+   "re": "^brat[aă]r\\w*\\b",
+   "to": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): a title that starts with «Brățară» is a finished bracelet («Brățară elastică cu cristale»), never a cord, elastic or wire"
+  },
+  {
+   "role": "headpin",
+   "re": "^brat[aă]r\\w*\\b",
+   "to": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): a title that starts with «Brățară» is a finished bracelet («Brățară elastică cu cristale»), never a cord, elastic or wire"
+  },
+  {
+   "role": "jump_ring",
+   "re": "^brat[aă]r\\w*\\b",
+   "to": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): a title that starts with «Brățară» is a finished bracelet («Brățară elastică cu cristale»), never a cord, elastic or wire"
+  },
+  {
+   "role": "flat_cord",
+   "re": "^brat[aă]r\\w*\\b",
+   "to": "finished_jewelry",
+   "note": "review craft round 2 (2026-12-12): a title that starts with «Brățară» is a finished bracelet («Brățară elastică cu cristale»), never a cord, elastic or wire"
+  },
+  {
+   "role": "headpin",
+   "re": "\\b(?:gamalie|bolduri?)\\b",
+   "to": "sewing_pin",
+   "note": "review craft round 2 (2026-12-12): «ace cu gămălie» are dressmaker pins"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "\\bbenzi\\s+elastice\\b",
+   "to": "loom_band",
+   "note": "review craft round 2 (2026-12-12): «benzi elastice» are loom bands"
+  },
+  {
+   "role": "jewelry_blank",
+   "re": "\\b(?:placaj|pentru\\s+(?:crosetat|tricotat))\\b",
+   "to": "knitting_accessory",
+   "note": "review craft round 2 (2026-12-12): a crochet base, not a jewelry blank"
+  },
+  {
    "role": "bead",
    "re": "^baz[ae]\\s+(?:de\\s+|pentru\\s+)?inel",
    "to": "jewelry_blank",
@@ -977,6 +1052,32 @@
    "re": "\\bmetalic\\w*\\s+de\\s+conectare\\b",
    "to": "connector",
    "note": "class N23m (beads 23m, machine-translated titles): «Panglică metalică de conectare»: a metal connector, not a ribbon"
+  },
+  {
+   "role": "cord",
+   "re": "\\blatime\\w*\\s*:?\\s*(?:de\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\b|\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\s+latime\\b",
+   "to": "flat_cord",
+   "note": "review craft round 2 (2026-12-12): a title that states a width («Elastic standard, lățime 5 mm») names a flat cord or band: its figures are no diameter (M3); after every other veto, so a ribbon stays trim; a spec key «lățime (cm): 1.9» (a parcel size) is no width of the cord"
+  },
+  {
+   "role": "cord",
+   "re": "^",
+   "page_re": "\\blatime\\w*\\s*:?\\s*(?:de\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\b|\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\s+latime\\b",
+   "to": "flat_cord",
+   "note": "review craft round 2 (2026-12-12): a page that states a width («lățime 10 mm, grosime 2.5 mm») describes a flat cord: the thickness is no diameter (M3: unknown against a round hole)"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "\\blatime\\w*\\s*:?\\s*(?:de\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\b|\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\s+latime\\b",
+   "to": "flat_cord",
+   "note": "review craft round 2 (2026-12-12): a title that states a width («Elastic standard, lățime 5 mm») names a flat cord or band: its figures are no diameter (M3); after every other veto, so a ribbon stays trim; a spec key «lățime (cm): 1.9» (a parcel size) is no width of the cord"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "^",
+   "page_re": "\\blatime\\w*\\s*:?\\s*(?:de\\s*)?(?:aprox\\w*\\.?\\s*|cca\\.?\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\b|\\d+(?:[.,]\\d+)?\\s*(?:mm|cm)\\s+latime\\b",
+   "to": "flat_cord",
+   "note": "review craft round 2 (2026-12-12): a page that states a width («lățime 10 mm, grosime 2.5 mm») describes a flat cord: the thickness is no diameter (M3: unknown against a round hole)"
   }
  ],
  "drop": "^$"

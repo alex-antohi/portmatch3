@@ -30,9 +30,9 @@
   "min": "sp.thickness_mm.mm"
  },
  "msgs": {
-  "ok": "Se potrivește: șnurul de {min} mm trece prin orificiul capătului tău de {v.v|fmt} mm (cu joc).",
-  "tol_lo": "Atenție: șnurul de {min} mm trece prin orificiul capătului tău de {v.v|fmt} mm, dar aproape fără joc (sub 0,5 mm); se poate bloca.",
-  "below": "Nu se potrivește: șnurul de {min} mm este mai gros decât orificiul capătului tău de {v.v|fmt} mm."
+  "ok": "Se potrivește: șnurul de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm (cu joc).",
+  "tol_lo": "Atenție: șnurul de {min} mm trece prin ochiul închizătorii tale de {v.v|fmt} mm, dar aproape fără joc (sub 0,5 mm); se poate bloca.",
+  "below": "Nu se potrivește: șnurul de {min} mm este mai gros decât ochiul închizătorii tale de {v.v|fmt} mm."
  },
  "evidence": "quote",
  "evidence_id": "miyuki_macrame_cords",
@@ -47,7 +47,8 @@
   "verified": true,
   "url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
   "quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
-  "text": "the eye of a clasp is an opening like a bead hole: a cord thicker than it cannot pass (the same geometry; MIYUKI ties the hole size to the cord, a retailer guide says to slide the part through the clasp loop). Block when the cord is thicker than the eye; the 0,5 mm margin is assumed (warn)"
+  "text": "the eye of a clasp is an opening like a bead hole: a cord thicker than it cannot pass (the same geometry; MIYUKI ties the hole size to the cord, a retailer guide says to slide the part through the clasp loop). Block when the cord is thicker than the eye; the 0,5 mm margin is assumed (warn) Honest note (review craft round 2, 2026-12-12): the MIYUKI macrame quote ties large holes to thicker cords; it does not state that a cord thicker than an opening cannot pass. The pass relation is geometry (basis physical) and the second, retailer source; no maker page stating it was found (MIYUKI, Beadalon, Griffin, Preciosa searched).",
+  "states_relation": false
  },
  "verified": true
 }

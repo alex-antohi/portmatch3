@@ -207,9 +207,48 @@ def test_a_slot_is_read_only_under_a_hole_key():
     assert 'hole_slot' not in sp('Pandantiv sidef, semigaurit', 'pendant', {'Orificii': '5x1 mm'})   # half-drilled: no through hole
 
 
+# ---------------------------------------------------------------- finished jewelry, pins and loom bands (review craft round 2)
+def test_finished_jewelry_pins_and_loom_bands_are_not_thin_roles(pack):
+    rr = pack['role_rules']
+    role = lambda t, cats=None: classify_role.classify_row(R(1, t, cats=cats), rr)[0]
+    thin = {'cord', 'elastic_cord', 'beading_wire', 'headpin', 'jump_ring', 'flat_cord'}
+    assert role('Bratara elastica cu cristale, rosu, interior 5.5cm - x1', ['Martisoare', 'Bratari gata de purtat']) == 'finished_jewelry'
+    assert role('Bratara elastica cu cristale, rosu, interior 5.5cm - x1') == 'finished_jewelry'
+    assert role('Brățară elastică cu cristale metalice') == 'finished_jewelry'
+    assert role('Bratara reglabila din snur cerat') not in thin
+    for t in ('Ace gamalie cu cap de sticla 0,6 x 43 mm', 'Ace cu gămălie de sticlă, diverse culori', 'Set ace cu gamalie, fine, 30x0.60 mm',
+              'Ace de gamalie cu cap de sticla 30 x 0.6 mm', 'Bolduri cu gamalie mici'):
+        assert role(t) == 'sewing_pin', t
+    for t in ('Set 1000 benzi elastice culori inchise', 'Set benzi elastice (500 buc si accesorii)'):
+        assert role(t) == 'loom_band', t
+    assert role('Baza placaj rotunda pentru crosetat cu 24 orificii pe margine 10cm') == 'knitting_accessory'
+    assert role('Elastic transparent 0,8 mm, 10 m') == 'elastic_cord' and role('Ace cu cap plat 0,7 x 50 mm, 50 buc') == 'headpin'
+
+def test_a_cord_or_elastic_with_a_width_is_flat(pack):
+    """a page that states a width («lățime 10 mm») describes a flat cord or band: its thickness is no diameter (principle M3: unknown)"""
+    rr = pack['role_rules']
+    row = R(1, 'Snur piele naturala 10*2,5mm', desc='Aproximativ: latime 10 mm, grosime 2.5 mm', cats=['Mercerie', 'Snur piele'])
+    assert classify_role.classify_row(row, rr)[0] == 'flat_cord'
+    assert classify_role.classify_row(R(2, 'Elastic standard, latime 5 mm, lungime 10 m, alb'), rr)[0] == 'flat_cord'
+    assert classify_role.classify_row(R(3, 'Elastic alb', desc='Elastic, lățime 5 mm.'), rr)[0] == 'flat_cord'
+    assert classify_role.classify_row(R(4, 'Snur cerat 1 mm, 10 m', desc='Grosime 1 mm.'), rr)[0] == 'cord'
+
+
+def test_a_crystal_size_or_width_is_never_a_cord_or_wire_diameter():
+    desc = 'Bratara cu cristale, elastica, dimensiune cristal: 1.9mm, latime 2mm, diametru interior 5.5cm.'
+    assert 'diameter_mm' not in sp('Elastic cu cristale', 'elastic_cord', desc=desc)
+    assert 'diameter_mm' not in sp('Elastic transparent', 'elastic_cord', desc='Elastic plat, lățime 2mm.')
+    assert 'diameter_mm' not in sp('Elastic transparent', 'elastic_cord', desc='Potrivit pentru mărgele de 4 mm.')
+    assert 'diameter_mm' not in sp('Sarma siliconata', 'beading_wire', desc='Pentru perle de 6 mm.')
+    assert 'thickness_mm' not in sp('Snur cerat', 'cord', desc='Potrivit pentru margele de 3 mm.')
+    assert sp('Elastic transparent', 'elastic_cord', desc='Elastic 0,8 mm, pentru margele de 4 mm.')['diameter_mm']['mm'] == 0.8
+    assert sp('Elastic transparent 0,8 mm', 'elastic_cord')['diameter_mm']['mm'] == 0.8
+    assert sp('Sarma pentru margele 0,38 mm, 10 m', 'beading_wire')['diameter_mm']['mm'] == 0.38   # «pentru mărgele» names the use, the figure is the wire
+
+
 # ---------------------------------------------------------------- shop rows (invented) and engine verdicts
-def R(i, t, spec=None, desc=''):
-    return {'id': str(i), 'title': t, 'categories': [], 'spec': spec or {}, 'desc': desc, 'url': 'https://shop.example.test/produs/p%d/' % i}
+def R(i, t, spec=None, desc='', cats=None):
+    return {'id': str(i), 'title': t, 'categories': cats or [], 'spec': spec or {}, 'desc': desc, 'url': 'https://shop.example.test/produs/p%d/' % i}
 
 
 ROWS = [
@@ -243,10 +282,14 @@ ROWS = [
     R(28, 'Margele Toho 8/0, gaura 1 mm'),
     R(29, 'Pandantiv inima argintiu, gaura 2,5 mm'),
     R(30, 'Zale argintii 6 mm, grosime 0,8 mm, diametru interior 4 mm, 100 buc'),
+    R(31, 'Bratara elastica cu cristale, rosu, interior 5.5cm - x1', desc='Bratara cu cristale, elastica, dimensiune cristal: 1.9mm, latime 2mm, '
+      'diametru interior 5.5cm.', cats=['Martisoare', 'Bratari gata de purtat']),
+    R(32, 'Capete snur pentru snur de 3 mm, 10 buc'),
 ]
 WANT_ROLES = ['bead', 'bead', 'bead', 'bead', 'bead', 'cord', 'cord', 'flat_cord', 'beading_wire', 'beading_wire', 'elastic_cord',
               'elastic_cord', 'headpin', 'headpin', 'jewelry_clasp', 'jewelry_clasp', 'jump_ring', 'jump_ring', 'crimp_end', 'crimp_end',
-              'cord_end', 'cord_end', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'bead', 'seed_bead', 'pendant', 'jump_ring']
+              'cord_end', 'cord_end', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'bead', 'seed_bead', 'pendant', 'jump_ring',
+              'finished_jewelry', 'cord_end']
 
 EXPECT = [   # (row id, buyer, level, rule that decides or None)
     ('5', {'cord_mm': 1.0}, 'block', 'not_strung'),
@@ -311,6 +354,10 @@ EXPECT = [   # (row id, buyer, level, rule that decides or None)
     ('21', {'cord_mm': 1.0}, 'fits', None),
     ('21', {'cord_mm': 2.5}, 'block', 'cord_end_cord'),
     ('22', {'cord_mm': 1.0}, 'unknown', 'cord_end_gap'),
+    ('32', {'cord_mm': 1.0}, 'warn', 'cord_end_thin'),                     # a cord at most a third of the end's inside: glue or double it
+    ('32', {'cord_mm': 1.5}, 'fits', None),
+    ('31', {'hole_mm': 2.0}, 'unknown', None),                              # a finished bracelet is no elastic cord: no fit
+    ('31', {'attach_id_mm': 2.0}, 'unknown', None),
     ('23', {'needle_mm': 4.5}, 'fits', None),
     ('23', {'needle_mm': 7.0}, 'warn', 'needle_range'),
     ('24', {'needle_mm': 3.5}, 'fits', None),
@@ -349,6 +396,7 @@ def test_shop_rows_values(built):
     assert sp_['9'] == {'diameter_mm': 0.38} and sp_['11'] == {'diameter_mm': 0.8} and sp_['13'] == {'headpin_d': 0.7}
     assert sp_['15'] == {'attach_id_mm': 2.0} and sp_['17'] == {'ring_wire_mm': 0.8} and sp_['18'] == {'inner_diameter_mm': 4.0}
     assert sp_['19'] == {'inner_diameter_mm': 1.3} and sp_['21'] == {'inner_diameter_mm': 2.0} and sp_['20'] == {} and sp_['22'] == {}
+    assert sp_['31'] == {} and sp_['32'] == {'inner_diameter_mm': 3.0}
     assert sp_['24'] == {'rec_needle1': 3.5} and sp_['25'] == {'rec_hook1': 3.0} and sp_['26'] == {}
 
 

@@ -147,7 +147,8 @@
       "0038_bead_wire_slot.json",
       "0039_attach_gap_cord.json",
       "0040_attach_gap_wire.json",
-      "0041_attach_gap_ring.json"
+      "0041_attach_gap_ring.json",
+      "0042_cord_end_thin.json"
      ]
     }
    }

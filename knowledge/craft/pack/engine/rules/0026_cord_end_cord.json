@@ -29,7 +29,7 @@
  },
  "note": "physical floor only: the cord must enter the cap. How tight it must be is not stated as a number on the chart page.",
  "msgs": {
-  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm intră în capătul cu interiorul de {max} mm. Dacă șnurul este mult mai subțire, se lipește sau se pune dublu.",
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm intră în capătul cu interiorul de {max} mm.",
   "above": "Nu se potrivește: șnurul tău de {v.v|fmt} mm este mai gros decât interiorul de {max} mm al capătului."
  },
  "evidence": "quote",
@@ -45,7 +45,8 @@
   "verified": true,
   "url": "https://www.miyuki-beads.co.jp/english/seedbeads/shape/macrame.html",
   "quote": "They are easy to use with thicker cords, leather cords, and similar materials.",
-  "text": "a cord thicker than the inside of a cord end cannot enter it (MIYUKI: the opening decides the cord; Fire Mountain Gems cord cap chart pairs hole and cord sizes)"
+  "text": "a cord thicker than the inside of a cord end cannot enter it (MIYUKI: the opening decides the cord; Fire Mountain Gems cord cap chart pairs hole and cord sizes) Honest note (review craft round 2, 2026-12-12): the MIYUKI macrame quote ties large holes to thicker cords; it does not state that a cord thicker than an opening cannot pass. The pass relation is geometry (basis physical) and the second, retailer source; no maker page stating it was found (MIYUKI, Beadalon, Griffin, Preciosa searched).",
+  "states_relation": false
  },
  "verified": true
 }

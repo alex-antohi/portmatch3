@@ -1,0 +1,44 @@
+{
+ "id": "cord_end_thin",
+ "slot": "cord",
+ "kind": "range_fit",
+ "roles": [
+  "cord_end"
+ ],
+ "applies": {
+  "p": "sp.inner_diameter_mm.mm",
+  "truthy": true
+ },
+ "basis": "practice",
+ "unit": "mm",
+ "quote": "sp.inner_diameter_mm.q",
+ "x": {
+  "expr": "v / d",
+  "vars": {
+   "v": "h.cord_mm",
+   "d": "sp.inner_diameter_mm.mm"
+  }
+ },
+ "range": {
+  "min": 0.3334
+ },
+ "out_lvl": "warn",
+ "tolerance": {
+  "minus": null,
+  "plus": null,
+  "source": "assumed"
+ },
+ "note": "review craft round 2 (2026-12-12): a cord at most a third of the cord end's inside (a 4 mm end, a 1 mm cord) enters it but is not held: it must be glued in or doubled. The factor 3 is assumed (no source states a number); the cord cap chart pairs each hole with a recommended cord size. Practice: warn only.",
+ "msgs": {
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm nu este mult mai subțire decât interiorul de {v.d|fmt} mm al capătului.",
+  "below": "Atenție: șnurul tău de {v.v|fmt} mm este mult mai subțire decât interiorul de {v.d|fmt} mm al capătului (cel mult o treime); nu va fi prins: se lipește sau se pune dublu."
+ },
+ "evidence": "quote",
+ "evidence_id": "fmg_cordcap",
+ "evidence_ids": [
+  "fmg_cordcap"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/CORDCAPHOLES-charts.html",
+ "evidence_quote": "Hole diameters and cord size recommendations",
+ "verified": true
+}
