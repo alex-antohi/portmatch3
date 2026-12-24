@@ -84,6 +84,48 @@
    "roles": [
     "aquarium_hose"
    ],
+   "applies": {
+    "not": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.hose_title_mm",
+         "eq": 13
+        },
+        {
+         "not": {
+          "p": "sp.hose_mm",
+          "empty": true
+         }
+        },
+        {
+         "p": "sp.hose_mm",
+         "ne": "12/16"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.hose_title_mm",
+         "eq": 17
+        },
+        {
+         "not": {
+          "p": "sp.hose_mm",
+          "empty": true
+         }
+        },
+        {
+         "p": "sp.hose_mm",
+         "ne": "16/22"
+        }
+       ]
+      }
+     ]
+    }
+   },
    "host": "h.hose_mm",
    "prod": "sp.hose_mm",
    "enum": [
@@ -110,6 +152,70 @@
     "out_of_enum": "Nu știm: pagina scrie un diametru de furtun pe care nu îl știm compara."
    },
    "note": "v1 tolerance ±0,5 mm on each number (source «standard», not read): not kept; the pairs are the maker pairs, an equal pair or nothing",
+   "evidence_id": "eheim_c250_hose",
+   "evidence_ids": [
+    "eheim_c250_hose",
+    "jbl_e902_hoses"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "evidence_quote": "Hose Ø Suction side: 12.0/16.0 mm"
+  },
+  {
+   "id": "hose_title_conflict",
+   "slot": "hose",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "aquarium_hose"
+   ],
+   "applies": {
+    "any": [
+     {
+      "all": [
+       {
+        "p": "sp.hose_title_mm",
+        "eq": 13
+       },
+       {
+        "not": {
+         "p": "sp.hose_mm",
+         "empty": true
+        }
+       },
+       {
+        "p": "sp.hose_mm",
+        "ne": "12/16"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "p": "sp.hose_title_mm",
+        "eq": 17
+       },
+       {
+        "not": {
+         "p": "sp.hose_mm",
+         "empty": true
+        }
+       },
+       {
+        "p": "sp.hose_mm",
+        "ne": "16/22"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "review round 3 (2026-12-24): a lily-pipe title names one size (13 mm tube = 12/16 hose, 17 mm = 16/22) and the page gives the hose pair of another size of the set: «nu știm», never a block or a fit on one of them",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: titlul scrie {sp.hose_title_mm} mm, iar pagina scrie furtun {sp.hose_mm} mm, adică altă mărime; verifică pe pagina produsului sau întreabă magazinul."
+    }
+   ],
    "evidence_id": "eheim_c250_hose",
    "evidence_ids": [
     "eheim_c250_hose",
@@ -381,6 +487,59 @@
    "unit": "l",
    "quote": "sp.rated_tank_l.q",
    "note": "below the lower bound the device still works (strong current, too much heat): a warning",
+   "msgs": {
+    "ok": "Se potrivește: acvariul tău de {x} l nu e sub volumul minim scris pe pagină.",
+    "below": "Atenție: pagina scrie «{q}», iar acvariul tău are doar {x} l; produsul e făcut pentru acvarii mai mari (curent sau căldură prea mari)."
+   },
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "jbl_s51_range"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
+  },
+  {
+   "id": "rated_volume_min_spec",
+   "slot": "volume_low",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.rated_tank_l",
+      "empty": true
+     },
+     {
+      "not": {
+       "p": "sp.rated_tank_max_l",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.rated_tank_min_l",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "x": "h.tank_l",
+   "range": {
+    "min": "sp.rated_tank_min_l"
+   },
+   "unit": "l",
+   "quote": "sp.rated_tank_min_l.q",
+   "note": "review round 3 (2026-12-24): the page range is not read as one range (the text lists other models), only its maximum: the lower end of the spec row still warns below it",
    "msgs": {
     "ok": "Se potrivește: acvariul tău de {x} l nu e sub volumul minim scris pe pagină.",
     "below": "Atenție: pagina scrie «{q}», iar acvariul tău are doar {x} l; produsul e făcut pentru acvarii mai mari (curent sau căldură prea mari)."

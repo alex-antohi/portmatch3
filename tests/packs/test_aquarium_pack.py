@@ -222,7 +222,7 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     sc = in_scope(pack)
     jsonschema.validate(pack['scope'], jl(paths.SCHEMA / 'pack_scope.schema.json'))
     rr = pack['role_rules']
-    used = {x['role'] for k in ('categories', 'title') for x in rr[k]} | {x['to'] for x in rr['veto'] if x['to'] not in ('uncertain', 'drop')} | {x['role'] for x in rr['veto']}
+    used = {x['role'] for k in ('categories', 'title') for x in rr[k] if x['role'] != 'drop'} | {x['to'] for x in rr['veto'] if x['to'] not in ('uncertain', 'drop')} | {x['role'] for x in rr['veto']}
     used |= type_roles(pack) | set(pack['type_roles'].values()) | set(pack['role_labels'])
     assert used <= cat, sorted(used - cat)
     assert sc == type_roles(pack) and sc <= cat

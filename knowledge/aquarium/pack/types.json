@@ -26,6 +26,7 @@
   "ports": [
    "rated_tank_l",
    "rated_tank_max_l",
+   "rated_tank_min_l",
    "flow_lph",
    "hose_mm",
    "water_type"
@@ -45,6 +46,7 @@
   "ports": [
    "rated_tank_l",
    "rated_tank_max_l",
+   "rated_tank_min_l",
    "flow_lph",
    "water_type"
   ],
@@ -78,7 +80,8 @@
    "robinet"
   ],
   "ports": [
-   "hose_mm"
+   "hose_mm",
+   "hose_title_mm"
   ],
   "pack_size": null,
   "seen_on": []
@@ -95,6 +98,7 @@
   "ports": [
    "rated_tank_l",
    "rated_tank_max_l",
+   "rated_tank_min_l",
    "heater_w",
    "water_type"
   ],
@@ -173,7 +177,8 @@
   ],
   "ports": [
    "rated_tank_l",
-   "rated_tank_max_l"
+   "rated_tank_max_l",
+   "rated_tank_min_l"
   ],
   "pack_size": null,
   "seen_on": []
@@ -189,6 +194,7 @@
   "ports": [
    "rated_tank_l",
    "rated_tank_max_l",
+   "rated_tank_min_l",
    "flow_lph"
   ],
   "pack_size": null,
@@ -206,6 +212,7 @@
   "ports": [
    "rated_tank_l",
    "rated_tank_max_l",
+   "rated_tank_min_l",
    "flow_lph",
    "water_type"
   ],
@@ -224,6 +231,7 @@
   "ports": [
    "rated_tank_l",
    "rated_tank_max_l",
+   "rated_tank_min_l",
    "water_type"
   ],
   "pack_size": null,

@@ -46,8 +46,9 @@ def split_sentences(text):
     if not t: return []
     t = re.sub(r'(?<=[a-zăâîșț\)"”])\.(?=[A-ZĂÂÎȘȚ])', '. ', t)           # 'montaj rapid.Avantajele' glued sentences
     # class N15m (beads 19m): «Dimensiune orificiu: aprox. 1,5 mm.» - an abbreviation before a number never ends the sentence
+    # aquarium review round 3: «Recomandare: max. 150 L» - «max.» before a number never ends the sentence (before a word it still can)
     # class B22m (beads 22m): ' | ' joins the blocks of a description (page_claims.cells); a block boundary ends the sentence
-    parts = re.split(r'\s+\|\s+|(?<![Aa]prox\.)(?<![Cc]ca\.)(?<![Nn]r\.)(?<![Ee]x\.)(?<![Dd]iam\.)(?<![Bb]uc\.)(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚ✔✅•\-–]|\d)|\s*[✔✅•]\s*|\s+(?=(?:Caracteristici\s+tehnice|Montaj\s+și\s+utilizare|Tips\s*&\s*Tricks|Utilizare\s+recomandat\w*|Avantaje|Specificații|Dimensiuni|Utilizare|Material|Rezistență|Montaj)\s*:)', t)
+    parts = re.split(r'\s+\|\s+|(?<![Aa]prox\.)(?<![Cc]ca\.)(?<![Nn]r\.)(?<![Ee]x\.)(?<![Dd]iam\.)(?<![Bb]uc\.)(?!(?<=[Mm][Aa][Xx]\.)\s+\d)(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚ✔✅•\-–]|\d)|\s*[✔✅•]\s*|\s+(?=(?:Caracteristici\s+tehnice|Montaj\s+și\s+utilizare|Tips\s*&\s*Tricks|Utilizare\s+recomandat\w*|Avantaje|Specificații|Dimensiuni|Utilizare|Material|Rezistență|Montaj)\s*:)', t)
     out = []
     for p in parts:
         if p is None: continue

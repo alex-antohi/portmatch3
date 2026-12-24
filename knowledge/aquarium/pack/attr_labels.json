@@ -8,5 +8,7 @@
  "light_tank_cm": "lungimea de acvariu a lămpii (cm)",
  "hose_mm": "diametrul furtunului (interior / exterior)",
  "co2_thread": "filetul CO2",
- "water_type": "tipul de apă (dulce, sărată)"
+ "water_type": "tipul de apă (dulce, sărată)",
+ "rated_tank_min_l": "volumul minim de acvariu (l)",
+ "hose_title_mm": "diametrul țevii scris în titlu (mm)"
 }

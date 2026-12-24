@@ -1,3 +1,5 @@
 [
- "flow_lph"
+ "flow_lph",
+ "rated_tank_min_l",
+ "hose_title_mm"
 ]

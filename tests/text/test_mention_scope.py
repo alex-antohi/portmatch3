@@ -68,3 +68,9 @@ def test_network_nouns_never_name_the_shops_own_products():
         assert not rx.match(w), w
     t = 'Mufă RJ45 Cat6 pentru cablu 23 AWG'
     assert [h['scope'] for h in M.scope_mentions(t, {'a': r'\d{2}\s*AWG'}, 'title', [], load_pack('network')['other_nouns'])] == ['own']
+
+
+def test_max_before_a_number_does_not_end_the_sentence():
+    from portmatch.text.mention_scope import split_sentences
+    assert split_sentences('Potrivit pentru acvarii: maxim 300L | Recomandare: max. 150 L') == ['Potrivit pentru acvarii: maxim 300L', 'Recomandare: max. 150 L']
+    assert split_sentences('Debit max. Pentru acvarii mici.') == ['Debit max.', 'Pentru acvarii mici.']

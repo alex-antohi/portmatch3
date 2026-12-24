@@ -48,7 +48,8 @@
    "url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
    "quote": "Hose Ø Suction side: 12.0/16.0 mm",
    "rules": [
-    "hose_size"
+    "hose_size",
+    "hose_title_conflict"
    ],
    "read": "2026-12-11",
    "note": "EHEIM (filter maker) «classic 250», technical data: the filter takes a hose of 12 mm inside / 16 mm outside. The comparison table of the same page lists 16.0/22.0 mm and 25.0/34.0 mm for bigger models: the size is a pair (inside/outside)."
@@ -58,7 +59,8 @@
    "url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
    "quote": "including 12/16 hoses & pipes",
    "rules": [
-    "hose_size"
+    "hose_size",
+    "hose_title_conflict"
    ],
    "read": "2026-12-11",
    "note": "JBL (filter maker) «CRISTALPROFI e902 greenline», scope of delivery: second, independent maker domain that sells a filter with one hose pair (12/16). A hose of another pair does not seal on the connector."
@@ -87,7 +89,8 @@
     "rated_volume_upto",
     "rated_volume_missing",
     "heater_volume_missing",
-    "rated_volume_conflict"
+    "rated_volume_conflict",
+    "rated_volume_min_spec"
    ],
    "read": "2026-12-11",
    "note": "JBL «CRISTALPROFI e902»: «Closed water circulation system for aquariums from 90 to 300 litres (80 to 120 cm)». The maker gives a range of tank volumes."
@@ -109,7 +112,8 @@
    "quote": "in aquariums with 30 - 80 l content (40 – 80 cm length)",
    "rules": [
     "heater_power",
-    "rated_volume_min"
+    "rated_volume_min",
+    "rated_volume_min_spec"
    ],
    "read": "2026-12-11",
    "note": "JBL «PROTEMP S 51» (50 W): «Heating for an ideal temperature in aquariums with 30 - 80 l content (40 – 80 cm length)» = 0,6 to 1,7 W per litre."

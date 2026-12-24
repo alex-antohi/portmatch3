@@ -60,6 +60,24 @@
   }
  },
  {
+  "key": "rated_tank_min_l",
+  "kind": "numeric",
+  "unit": "l",
+  "label_ro": "volumul minim de acvariu scris pe pagină",
+  "label_product_ro": "volumul minim de acvariu (l)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "aquarium.canister_filter": "offer",
+   "aquarium.internal_filter": "offer",
+   "aquarium.aquarium_heater": "offer",
+   "aquarium.co2_diffuser": "offer",
+   "aquarium.air_pump": "offer",
+   "aquarium.circulation_pump": "offer",
+   "aquarium.aquarium_cooler": "offer"
+  }
+ },
+ {
   "key": "flow_lph",
   "kind": "numeric",
   "unit": "l/h",
@@ -146,6 +164,18 @@
    "aquarium.water_test": "offer",
    "aquarium.aquarium_substrate": "offer",
    "aquarium.filter_media": "offer"
+  }
+ },
+ {
+  "key": "hose_title_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul țevii scris în titlu (mm)",
+  "label_product_ro": "diametrul țevii scris în titlu (mm)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "aquarium.aquarium_hose": "offer"
   }
  }
 ]

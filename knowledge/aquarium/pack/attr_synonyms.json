@@ -333,5 +333,51 @@
    ]
   },
   "note": "round 2: «both» = a fresh word and a sea word joined by a connector («și», «sau», «,», «/», «cât și», «dar și», «atât ... cât și»), in either order, with or without diacritics; «marine» and «fresh» never fire on a text that says both; fix round 3 (2026-12-11): «|» as a connector, «din», «la», «pe», «medii», «sisteme» and «salmastră (și)» between the two words, a short bracket after the first word, «recif» as the sea word, the typo «dule», «apele dulci» as fresh"
+ },
+ "rated_tank_min_l": {
+  "type": "number",
+  "keys": [
+   "volum acvariu",
+   "volum recomandat",
+   "capacitate acvariu"
+  ],
+  "roles": [
+   "canister_filter",
+   "internal_filter",
+   "aquarium_heater",
+   "co2_diffuser",
+   "air_pump",
+   "circulation_pump",
+   "aquarium_cooler"
+  ],
+  "to": "l",
+  "no_bare_number": true,
+  "sources": [
+   "spec"
+  ],
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "re": [],
+  "spec_re": [
+   "^\\s*(\\d{1,4})\\s*(?:l|litri)?\\s*[-–]\\s*\\d{1,4}\\s*(?:l|litri|litre|liters?)\\s*$"
+  ],
+  "note": "review round 3 (2026-12-24): the lower end of the product's own spec row («Volum acvariu recomandat: 60–120 l»), kept also when the text lists the ranges of other models and rated_tank_l is a conflict"
+ },
+ "hose_title_mm": {
+  "type": "number",
+  "keys": [],
+  "roles": [
+   "aquarium_hose"
+  ],
+  "to": "mm",
+  "sources": [
+   "title"
+  ],
+  "re": [
+   "\\b(?:XS|S|M|L|XL)\\s*[-–]\\s*(\\d{2})\\s*mm\\b"
+  ],
+  "note": "review round 3 (2026-12-24): the tube size a lily-pipe title names with its size letter («M - 13mm»); used only to see that the title and the page hose pair disagree"
  }
 }
