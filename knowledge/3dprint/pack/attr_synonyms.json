@@ -141,13 +141,14 @@
   ],
   "sources": [
    "spec",
-   "title"
+   "title",
+   "desc"
   ],
   "enum": {
    "yes": [
     "\\b(?:pla|petg|pet|abs|asa|pa\\d*|pc|nylon|pp|paht)[\\s-]?(?:cf|gf)\\d*\\b",
     "\\b(?:cf|gf)\\d*\\b",
-    "\\bfibr\\w*\\s+(?:de\\s+)?(?:carbon|sticla)\\b",
+    "\\bfibr\\w*\\s+(?:de\\s+|din\\s+)?(?:carbon|sticla)\\b",
     "\\bcarbon\\s+fib(?:er|re)\\b",
     "\\bglass\\s+fib(?:er|re)\\b",
     "\\bkevlar\\b",
@@ -217,22 +218,26 @@
    "bed",
    "masa",
    "uscare",
-   "drying"
+   "drying",
+   "suport",
+   "suportului"
   ],
   "roles": [
    "filament"
   ],
   "to": "°C",
   "re": [
-   "^\\s*[±~]?\\s*(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$",
-   "(?:duz\\w*|printare|imprimare|se\\s+imprim\\w*|tip.rire|extrudare|nozzle|hotend|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
+   "(?:duz\\w*|printare|imprimare|se\\s+imprim\\w*|tip.rire|extrudare|nozzle|hotend|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying|suport\\w*)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
   ],
   "shape": {
    "lo": "$lo",
    "hi": "$hi",
    "q": "$q"
   },
-  "ai_single": "none"
+  "ai_single": "none",
+  "spec_re": [
+   "^\\s*[±~]?\\s*(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$"
+  ]
  },
  "bed_temp_c": {
   "type": "range",
@@ -242,14 +247,16 @@
    "temperatura masa",
    "temperatura mesei",
    "bed temperature",
-   "temperatura placii"
+   "temperatura placii",
+   "temperatura suportului",
+   "temperatura suport"
   ],
   "roles": [
    "filament"
   ],
   "to": "°C",
   "re": [
-   "(?:\\bpat\\w*|\\bbed\\b|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
+   "(?:\\bpat\\w*|\\bbed\\b|\\btemperatur\\w*\\s+(?:a\\s+)?suport\\w*|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
   ],
   "shape": {
    "lo": "$lo",
@@ -277,7 +284,8 @@
   "no_bare_number": true,
   "re": [
    "(?:duz\\w*|nozzle)[^.|\\d]{0,30}?(?:minim\\w*|min\\.|cel\\s+pu[tț]in|at\\s+least|>=|≥)\\s*(\\d[.,]\\d{1,2})\\s*mm",
-   "(?:minim\\w*|cel\\s+pu[tț]in|at\\s+least)\\s*(\\d[.,]\\d{1,2})\\s*mm\\s+(?:pentru\\s+)?(?:duz\\w*|nozzle)"
+   "(?:minim\\w*|cel\\s+pu[tț]in|at\\s+least)\\s*(\\d[.,]\\d{1,2})\\s*mm\\s+(?:pentru\\s+)?(?:duz\\w*|nozzle)",
+   "(?:duz\\w*|nozzle)\\s+(?:de\\s+)?(\\d[.,]\\d{1,2})\\s*mm\\s+(?:minim\\w*|sau\\s+mai\\s+mar\\w*|or\\s+(?:larger|bigger))"
   ],
   "shape": {
    "v": "$v",

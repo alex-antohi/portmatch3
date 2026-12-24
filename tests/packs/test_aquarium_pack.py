@@ -851,3 +851,147 @@ def test_review2_pond_and_garden_gear_is_dropped(pack):
     rows = [R(1600 + i, t, c, {}) for i, (t, c, _) in enumerate(POND_DROP_ROWS)]
     roles, _, _, _ = classify_role.classify_all(rows, pack)
     assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, POND_DROP_ROWS)] == [(t, w) for t, _, w in POND_DROP_ROWS]
+
+
+# ---------------------------------------------------------------- review round 3 (2026-12-12): non-aquarium items out, «60–120 l» as min and max, conflicts on one page
+REV3_ROLE_ROWS = [   # (title, categories, role): a general DIY shop's heating pumps, crop fertilizers, taps, tools, kitchen, baby, car and lighting items
+    ('Pompa de circulatie Brandix ALPHA1 L 25-40 130, racord G 1 1/2, 230 V', [], 'drop'),
+    ('Pompa dubla circulatie Brandix-Stratos GIGA-D, DN 80/1-21/3,5', [], 'drop'),
+    ('Pompa hidrofor Jet 4-4, autoamorsanta cu rezervor de presiune', [], 'drop'),
+    ('Pompa submersibila SQ 7-15, debit 7 m3/h', [], 'drop'),
+    ('Pompa de podea, fier cromat, cu manometru, 57x35cm', [], 'drop'),
+    ('Ingrasamant hidrosolubil 20-20-20+ME, sac 25 kg, pentru fertirigare, sere si solarii', [], 'drop'),
+    ('Ingrasamant organo-mineral pentru legume cu fructe, cu guano, NPK 3,5-2,7-7, granulat', [], 'drop'),
+    ('Biostimulator radicular si ingrasamant starter, acizi humici si fulvici, 1 L', [], 'drop'),
+    ('Corector multiplu de microelemente, fier, zinc, mangan, aplicare foliara si radiculara', [], 'drop'),
+    ('Ingrasamant complet solubil, azotat de calciu 15,5% N, perlat, 25 kg', [], 'drop'),
+    ('Pamant universal cu perlit, substrat pe baza de turba, pH 6,5, 20 litri', [], 'drop'),
+    ('Substrat pentru trandafiri, 50 L, cu turba si humus', [], 'drop'),
+    ('Set 12 bucati lopeti rotunde pentru nisip, 300 x 270 mm', [], 'drop'),
+    ('Robinet fluture FI-FE PN40, 3/4 inch', [], 'drop'),
+    ('Robinet cu bila, D1 cu olandeza si clapeta de sens, 1 x 6/4', [], 'drop'),
+    ('Set robineti radiator coltar, robinet tur termostatat si cap termostatic', [], 'drop'),
+    ('Robinet coltar slim cromat, 1/2 x 3/8, apa rece/calda', [], 'drop'),
+    ('Racord flexibil apa, I-I, L=80 3/8x1/2', [], 'drop'),
+    ('Teava PE-RT/AL/PE-RT izolata, 26x3mm, colac 50m', [], 'drop'),
+    ('Set 5 bucati niplu zincat redus, 3/4 x 1/2 inch', ['Racorduri'], 'drop'),
+    ('Distribuitor alama cu debitmetre, 3 cai, racord teava multistrat 16x1/2 inch', [], 'drop'),
+    ('Manometru pentru apa radial, 0-10 bar, racord 1/4 inch', [], 'drop'),
+    ('Sifon flexibil pentru cadita cu ventil si cot, 40 mm', [], 'drop'),
+    ('Programator irigare, display LCD, 2 iesiri, racord 3/4 inch', [], 'drop'),
+    ('Conector reductie pentru furtun, imbinare 1/2-3/4 inch', [], 'drop'),
+    ('Cupla rapida aer mama cu filet exterior, 3/8 inch, pentru unelte pneumatice', ['Racorduri'], 'drop'),
+    ('Masina de gaurit si insurubat cu percutie fara perii, 18 V', [], 'drop'),
+    ('Ferastrau sabie fara perii 18V, cursa 29 mm, 2 viteze', [], 'drop'),
+    ('Perie industriala cu sarma de cupru', [], 'drop'),
+    ('Perie cu aer cald 800 W, tehnologie ionica, 4 accesorii', [], 'drop'),
+    ('Perie verticala pentru curatare cuptoare cu fire din alama', [], 'drop'),
+    ('Racleta pentru emulsificator si masini multifunctionale', [], 'drop'),
+    ('Aparat de sifon, 2 sticle si barometru', [], 'drop'),
+    ('Set spalare pisoar incastrat, cu sifon senzor, 230 V', [], 'drop'),
+    ('Incalzitor pentru biberon, control inteligent al temperaturii', [], 'drop'),
+    ('Termostat programabil fara fir', [], 'drop'),
+    ('Baterie de bucatarie, pipa inalta rabatabila, cartus ceramic 40 mm', [], 'drop'),
+    ('Filtru combinat Rd40 A2P3, EN 143 si EN 14387', [], 'drop'),
+    ('Filtru statie A/C 7950024130', [], 'drop'),
+    ('Filtru de zgomot pentru semnal audio, intre player si amplificator', [], 'drop'),
+    ('Panou LED rotund rosu 12+4W, 840 lm, 6500K', [], 'drop'),
+    ('Panou LED patrat 60x60 cm, 40W, 2800 lm, 4500K', [], 'drop'),
+    ('Banda LED cu 2 randuri de LED-uri, 14 W/m, 240 LED', [], 'drop'),
+    ('Termometru bucatarie de buzunar, 0-100 gr C, sonda inox', [], 'drop'),
+    ('Incubator electric cu termometru, 60 oua', [], 'drop'),
+    ('Dezinfectant spray 750 ml, fara alcool, bactericid, levuricid', [], 'drop'),
+    # pet grooming brushes are no aquarium cleaning tools; pet food is no light; fountain pumps are no aquarium pumps
+    ('Perie din cauciuc, 13,3x9,2cm', [], 'drop'),
+    ('Perie retractabila 2 randuri', [], 'drop'),
+    ('Perie dubla ovala', [], 'drop'),
+    ('Perie moale din plastic', [], 'drop'),
+    ('Perie pentru scame dubla', [], 'drop'),
+    ('Perie cu maner din lemn, ace din metal invelite in plastic', [], 'drop'),
+    ('Perie pentru animale mici', [], 'drop'),
+    ('Mini Grain Free Light & Sterilised iepure si somon', [], 'drop'),
+    ('Pompa solara Nordaqua 1500', [], 'drop'),
+    ('Set pompe jet de apa cu LED', [], 'drop'),
+    # the departments of a general DIY shop are not the aquarium market (whatever the title says)
+    ('Ingrasamant lichid cu microelemente, Fe 5%, Mn 4%, 1 kg', ['Fitofarmacie', 'Ingrasaminte'], 'drop'),
+    ('Pompa submersibila, debit 7 m3/h', ['Sanitare', 'Apa', 'Pompe Submersibile'], 'drop'),
+    ('Filtru auto pentru habitaclu', ['Auto'], 'drop'),
+    ('Lampa LED 12 W', ['Materiale de constructii', 'Electrice si iluminat'], 'drop'),
+    # kept: aquarium gear
+    ('Filtru intern pentru acvariu 1100 L/h', ['Petshop'], 'internal_filter'),
+    ('Pompa de circulatie pentru acvariu 3000 l/h', [], 'circulation_pump'),
+    ('Pompa de valuri 6000 l/h cu suport magnetic', [], 'circulation_pump'),
+    ('Banda LED pentru acvariu 60 cm', [], 'aquarium_light'),
+    ('Lampă LED pentru acvarii 60-80 cm', [], 'aquarium_light'),
+    ('Ingrasamant lichid pentru plante de acvariu, 250 ml', [], 'plant_fertilizer'),
+    ('Îngrășământ lichid pentru plante, apă dulce', [], 'plant_fertilizer'),
+    ('Substrat nutritiv pentru plante de acvariu 3 l', [], 'aquarium_substrate'),
+    ('Incalzitor acvariu cu termostat 100 W', [], 'aquarium_heater'),
+    ('Furtun transparent 12/16 mm 3 m', [], 'aquarium_hose'),
+    ('Perie pentru curatat geamul acvariului', [], 'aquarium_cleaning'),
+    ('Perie curățare', [], 'aquarium_cleaning'),
+    ('Sifon acvariu autoamorsant cu racleta pentru alge', [], 'aquarium_cleaning'),
+    ('Magnet curatare acvariu M', [], 'aquarium_cleaning'),
+    ('Condiționer de apă pentru apă dulce și sărată', [], 'water_conditioner'),
+]
+
+
+def test_review3_non_aquarium_items_are_dropped(pack):
+    rows = [R(1700 + i, t, c, {}) for i, (t, c, _) in enumerate(REV3_ROLE_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, REV3_ROLE_ROWS)] == [(t, w) for t, _, w in REV3_ROLE_ROWS]
+
+
+REV3_ROWS = [
+    # a spec range («60–120 l») with the other models' ranges in the text: the range port is a conflict, the reader took the upper bound as a maximum
+    R(1800, 'Filtru Intern Nordaqua Orca 350', ['Filtre Interne'], {'Volum acvariu recomandat': '60–120 l'},
+      'Filtru intern pentru acvarii de 60–120 l | : 250 l/h, pentru acvarii de 20–60 l | : 600 l/h, pentru acvarii de 120–250 l'),
+    # a lily-pipe set: the title names size M (13 mm, for 12/16 hoses), the page the facts of size L (16/22)
+    R(1801, 'Lily pipe Nordaqua Flow M - 13mm', ['Furtunuri'], {'Furtun adecvat': '16/22 mm'}),
+    R(1802, 'Lily pipe Nordaqua Flow L - 17mm', ['Furtunuri'], {'Furtun adecvat': '16/22 mm'}),
+    R(1803, 'Lily pipe Nordaqua Flow M - 13mm v2', ['Furtunuri'], {'Furtun adecvat': '12/16 mm'}),
+    R(1804, 'Furtun acvariu verde 12 X 16 mm', ['Furtunuri'], {'Diametru furtun': '12/16 mm'}),
+    # two different maxima on one page: «nu știm»
+    R(1805, 'Filtru extern Nordaqua 300 Thermo', ['Filtre Externe'], {},
+      'Potrivit pentru apă marină (sărată) | Potrivit pentru acvarii: maxim 300L | Recomandare: max. 150 L | Debit maxim: 1000 l/h'),
+    R(1806, 'Filtru extern Nordaqua 200', ['Filtre Externe'], {}, 'Pentru acvarii de până la 200 l | Volum maxim: 200 l | Debit maxim: 800 l/h'),
+]
+
+
+def test_review3_two_maxima_are_unknown(pack):
+    roles, _, _, _ = classify_role.classify_all(REV3_ROWS, pack)
+    mapped, _ = map_attrs.map_all(REV3_ROWS, pack, roles)
+    sp = {k: {a: _val(v) for a, v in m['sp'].items() if not a.endswith('_q')} for k, m in mapped.items()}
+    assert 'rated_tank_max_l' not in sp['1805'], sp['1805']          # «maxim 300L» and «max. 150 L»
+    assert sp['1806'].get('rated_tank_max_l') == 200, sp['1806']     # the same maximum twice is one value
+    assert sp['1801']['hose_mm'] == '16/22' and sp['1803']['hose_mm'] == '12/16' and sp['1804']['hose_mm'] == '12/16'
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review3_engine_verdicts(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(REV3_ROWS, pack)
+    assert [roles[r['id']] for r in REV3_ROWS] == ['internal_filter'] + ['aquarium_hose'] * 4 + ['canister_filter'] * 2
+    mapped, _ = map_attrs.map_all(REV3_ROWS, pack, roles)
+    assert 'rated_tank_l' not in mapped['1800']['sp'] and 'rated_tank_max_l' not in mapped['1800']['sp']
+    # the checked page reading (ai_read) of the spec row, as the export writes it: one number with its quote
+    mapped['1800']['sp']['rated_tank_max_l'] = {'v': 120.0, 'q': 'Volum acvariu recomandat: 60–120 l'}
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(REV3_ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    cases = [('1800', MAR25, 'warn', 'volume_low'),     # 25 l is under the written minimum 60 l: a warning, never «se potrivește»
+             ('1800', FR60, 'fits', None), ('1800', FR112, 'fits', None), ('1800', FR240, 'block', 'volume'),
+             ('1801', FR60, 'unknown', 'hose'), ('1801', FR400, 'unknown', 'hose'),   # title M - 13mm, page 16/22: «nu știm», never a block
+             ('1802', FR60, 'block', 'hose'),                                         # L - 17mm and 16/22 agree: a real block
+             ('1803', FR60, 'fits', None),
+             ('1804', FR60, 'fits', None),
+             ('1805', FR240, 'unknown', 'volume'), ('1805', MAR25, 'unknown', 'volume'),
+             ('1806', FR112, 'fits', None), ('1806', FR240, 'block', 'volume')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': HOSTS[h]} for rid, h, _, _ in cases])
+    for (rid, h, lvl, slot), r in zip(cases, res):
+        assert r['lvl'] == lvl, (rid, h, r)
+        if slot:
+            assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)

@@ -2,6 +2,11 @@
  "drop": "^(?!.*\\b(?:acvari\\w*|aquari\\w*|pesti|fish)\\b).*(?:\\b(?:iaz\\w*|pond\\w*|helesteu\\w*|koi|gradin\\w*|garden|piscin\\w*|artezian\\w*|fantan\\w*|deversor\\w*)\\b|\\b(?:pisic\\w*|caini|caine|catel\\w*|cats?|dogs?|litier\\w*|rozatoar\\w*|hamster\\w*|pasari|papagal\\w*|blan(?:a|ii|uri)|lesa|lese|zgard\\w*|feliway|adaptil|terari\\w*|terrarium\\w*|reptil\\w*|testoas\\w*|turtle|tortoise|serpi|exo\\s+terra|habistat|komodo|arcadia|repti\\s?\\w*|uvb)\\b|\\bmasin\\w*\\s+(?:\\w+\\s+){0,2}de\\s+spalat\\b|\\bspalat\\s+vase\\b)",
  "categories": [
   {
+   "re": "^(?:igiena publica|fitofarmacie|sanitare|electrocasnice si vesela|ferma|mama si copilul|ingrijire personala|echipamente de protectie|auto|materiale de constructii|scule si unelte|timp liber & tehnologie)$",
+   "role": "drop",
+   "note": "review round 3 (2026-12-12): the departments of a general DIY shop (crop protection, sanitary, kitchen, farm, baby, personal care, protective gear, car, building materials, tools, leisure) are not the aquarium market; the shop files its aquarium items under its pet department"
+  },
+  {
    "re": "^filtr\\w*\\s+extern\\w*",
    "role": "canister_filter"
   },
@@ -374,6 +379,84 @@
    "re": ".",
    "to": "drop",
    "note": "review round 2 (2026-12-12): pond and pressurised filters are out of the market (not built, not counted)"
+  },
+  {
+   "role": "circulation_pump",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:hidrofor\\w*|autoamorsant\\w*|grundfos|wilo|stratos|magna\\d*|alpha\\d|dn\\s?\\d{2,3}|pn\\s?\\d{1,2}|m3/h|foraj|centrala|calorifer\\w*|incalzire|podea|biciclet\\w*|umflat|solar[aei]?|jet\\s+de\\s+apa|aquarius\\s+(?:universal|solar))\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): heating circulators, pressure and borehole pumps, bicycle floor pumps, solar and fountain jet pumps are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "plant_fertilizer",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:fertirigar\\w*|foliar\\w*|legum\\w*|cereal\\w*|gazon\\w*|sere|solari\\w*|trandafir\\w*|pomi|vita\\s+de\\s+vie|biostimulator\\w*|corector\\w*|azotat\\w*|guano|granulat\\w*|humic\\w*|fulvic\\w*|hidrosolubil\\w*|sac|\\d{2,}\\s?kg)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): crop and garden fertilizers are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_substrate",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:pamant\\w*|turba|perlit\\w*|trandafir\\w*|ghiveci\\w*|lopat\\w*|lopeti|gazon\\w*)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): garden soil and spades are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_hose",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:robinet\\w*\\s+(?:coltar|tur|retur|radiator)|fi-?fe|clapeta\\s+de\\s+sens|radiator\\w*|pe-?rt|multistrat|niplu\\w*|manometr\\w*|programator\\w*|irigar\\w*|tambur\\w*|cupla\\s+rapida|pneumatic\\w*|cadita|chiuvet\\w*|inch|flexibil\\s+apa|apa\\s+rece|pomp\\w*\\s+(?:dubla\\s+)?(?:de\\s+)?circulatie)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): sanitary taps, pipes and fittings, irrigation programmers and air couplings are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_cleaning",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:gaurit|insurubat|ferastrau|fierastrau|acumulator\\w*|sarma|alama|aer\\s+cald|ionic\\w*|cuptoar\\w*|industrial\\w*|emulsificator\\w*|pisoar\\w*|aparat\\s+de\\s+sifon|barometru|cadita|lavoar\\w*|chiuvet\\w*)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): power tools, kitchen, hair and sanitary devices are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_cleaning",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquari\\w*|aqua\\w*|filtr\\w*|furtun\\w*|sticl\\w*|geam\\w*|alge|curat\\w*|iaz\\w*|icre)\\b).*\\bperi(?:e|i|uta)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): pet grooming brushes (a brush that names no tank, glass, filter, hose or cleaning) are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_heater",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:biberon\\w*|bebelus\\w*|fara\\s+fir|wireless|programabil\\w*|centrala|calorifer\\w*|pardoseala|boiler\\w*)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): baby-bottle warmers and room thermostats are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "filter_media",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:baterie|bucatari\\w*|chiuvet\\w*|lavoar\\w*|hota|frigider\\w*)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): kitchen taps and cartridges are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "internal_filter",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:a/c|habitaclu|polen|auto|autoturism\\w*|semimasc\\w*|masca|respirat\\w*|rd\\s?40|en\\s?\\d{3,5}|zgomot|audio|semnal|amplificator\\w*|ulei|motorin\\w*|combustibil)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): car, respirator and audio filters are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:panou\\w*|plafonier\\w*|tavan|corp\\w*\\s+de\\s+iluminat|e27|e14|gu10|\\d+\\s?w/m)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): ceiling panels, room lamps and LED strips sold by the metre are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_light",
+   "re": "\\b(?:grain\\s+free|sterilised|sterilizat\\w*|iepure|somon|miel|curcan|crochete)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): pet food («Light & Sterilised») are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "aquarium_thermometer",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:bucatari\\w*|incubator\\w*|oua|sonda|frigider\\w*|congelator\\w*|carne|cuptor\\w*|gratar\\w*|corporal|febra)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): kitchen thermometers and egg incubators are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "water_conditioner",
+   "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:dezinfectant\\w*|bactericid\\w*|levuricid\\w*|virucid\\w*|fungicid\\w*|suprafete)\\b",
+   "to": "drop",
+   "note": "review round 3 (2026-12-12): surface disinfectants are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
   }
  ],
  "suspect": [

@@ -664,6 +664,116 @@
  ],
  "veto": [
   {
+   "role": "jump_ring",
+   "re": "(?<!ne)\\bsudat\\w*|\\b(?:zale|inele)\\s+inchise\\b|\\binel\\s+inchis\\b(?!\\s*(?:la|cu)\\b)|\\bintregi\\b|\\bsoldered\\b",
+   "to": "closed_ring",
+   "note": "review craft round 3 (2026-12-12): soldered or closed rings («Zale sudate», «Zale închise», «întregi») do not open: they cannot be threaded through a closed clasp eye (8 false fits); «nesudate» (open) and the colour «argintiu închis» stay jump rings"
+  },
+  {
+   "role": "jump_ring",
+   "re": "\\bchei\\b|\\bbreloc\\w*",
+   "to": "bag_hardware",
+   "note": "review craft round 3 (2026-12-12): key rings («Inele chei/breloc», «Zale breloc») are key-fob hardware, not jump rings"
+  },
+  {
+   "role": "bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:zale|za|inele?)\\b.*(?:(?<!ne)\\bsudat\\w*|\\binchise\\b|\\bintregi\\b)",
+   "to": "closed_ring",
+   "note": "review craft round 3 (2026-12-12): a soldered or closed ring sold in a bead or wire category (before the «zale» veto to jump_ring)"
+  },
+  {
+   "role": "seed_bead",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:zale|za|inele?)\\b.*(?:(?<!ne)\\bsudat\\w*|\\binchise\\b|\\bintregi\\b)",
+   "to": "closed_ring",
+   "note": "review craft round 3 (2026-12-12): a soldered or closed ring sold in a bead or wire category (before the «zale» veto to jump_ring)"
+  },
+  {
+   "role": "beading_wire",
+   "re": "^(?:(?:set|kit|pachet|lot|mix)\\s+(?:de\\s+)?(?:\\d+\\s*(?:buc\\w*\\.?|bucati)?\\s+)?(?:de\\s+)?)?(?:[\\w/\\-]+\\W+){0,1}?(?:zale|za|inele?)\\b.*(?:(?<!ne)\\bsudat\\w*|\\binchise\\b|\\bintregi\\b)",
+   "to": "closed_ring",
+   "note": "review craft round 3 (2026-12-12): a soldered or closed ring sold in a bead or wire category (before the «zale» veto to jump_ring)"
+  },
+  {
+   "role": "cord",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "to": "finished_cord",
+   "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
+  },
+  {
+   "role": "beading_wire",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "to": "finished_cord",
+   "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
+  },
+  {
+   "role": "elastic_cord",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "to": "finished_cord",
+   "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
+  },
+  {
+   "role": "flat_cord",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "to": "finished_cord",
+   "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "\\bcataram\\w*|\\binel\\w*\\s+carabin\\w*|\\bgeant\\w*|\\bgenti\\b|\\bposet\\w*|\\bportofel\\w*|\\bbreloc\\w*|\\bvartej\\b|\\brotativ\\w*|^caps[ae]\\b|\\bdecorativ\\w*|\\bclick[\\s-]?clack\\b",
+   "to": "bag_hardware",
+   "note": "review craft round 3 (2026-12-12): bag and key-fob hardware (buckles, carabiner rings, swivels, bag closures, purse frames) is not a jewelry clasp"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "^carabin\\w*",
+   "page_re": "\\b(?:genti|posete?|geant\\w*|breloc\\w*|chei)\\b",
+   "to": "bag_hardware",
+   "note": "review craft round 3 (2026-12-12): a carabiner whose page names bags, purses or key fobs"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "\\bcrimp\\w*",
+   "to": "crimp_end",
+   "note": "review craft round 3 (2026-12-12): crimp beads sold among clasps"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "\\bbead\\s+tips?\\b|\\bcalot\\w*",
+   "to": "finding",
+   "note": "review craft round 3 (2026-12-12): bead tips (calottes) hide a knot; the cord goes through their hole"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "\\btortit\\w*|\\bcercei\\b",
+   "unless": "\\bcheit\\w*",
+   "to": "earring_hook",
+   "note": "review craft round 3 (2026-12-12): earring hooks and earring findings sold among clasps («Tortițe», «Închizătoare cercei»); earring backs («Cheiță») stay"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "\\b(?:pt\\.?|pentru)\\s+(?:bratari\\s+(?:din\\s+)?)?piele\\b",
+   "to": "cord_end",
+   "note": "review craft round 3 (2026-12-12): a clasp with a tube for leather («pt piele, interior 4 mm») is a cord end with a clasp: the cord goes INTO the tube, so the cord-end rules (and the thin-cord warn) apply"
+  },
+  {
+   "role": "jewelry_blank",
+   "re": "\\bportofel\\w*|\\bposet\\w*|\\bgenti\\b|\\bgeant\\w*|\\bbreloc\\w*",
+   "to": "bag_hardware",
+   "note": "review craft round 3 (2026-12-12): purse frames, bag bases and key-fob rings are bag hardware, not jewelry blanks"
+  },
+  {
+   "role": "pendant",
+   "re": "\\binel\\w*\\b[^,]{0,20}\\bbreloc\\w*|\\bbreloc\\w*\\s+(?:de\\s+|pentru\\s+)?chei\\b|\\binel\\w*\\s+(?:de\\s+|pentru\\s+)?chei\\b",
+   "to": "bag_hardware",
+   "note": "review craft round 3 (2026-12-12): key rings («Inele breloc chei 20mm») are key-fob hardware, not pendants"
+  },
+  {
+   "role": "cord_end",
+   "re": "^terminati\\w*\\s+lant\\b",
+   "to": "chain",
+   "note": "review craft round 3 (2026-12-12): a chain tab («Terminație lanț 10x3x0.5mm») ends a chain; its hole is no cord channel"
+  },
+  {
    "role": "cord",
    "re": "^brat[aă]r\\w*\\b",
    "to": "finished_jewelry",

@@ -259,11 +259,11 @@
    },
    "unit": "°C",
    "quote": "sp.print_temp_c.q",
-   "note": "v1 rule req_nozzle (host_requirement, basis list): the lower bound the page states; no page value = no part (never a guess)",
+   "note": "v1 rule req_nozzle (host_requirement, basis list): the lower bound the page states; no page value = no part (never a guess); review round 2 (2026-12-12): the texts cite the value, never «pagina scrie» (a value may be inferred from a sibling product, rule family)",
    "msgs": {
-    "ok": "Se potrivește: duza ta ajunge la {x} °C, cel puțin cât cere pagina («{q}»).",
-    "below": "Nu se potrivește: pagina scrie «{q}», iar duza ta ajunge doar la {x} °C, sub temperatura minimă.",
-    "missing_host": "Nu știm: pagina scrie temperatura de printare («{sp.print_temp_c.q}»); spune temperatura maximă a duzei tale."
+    "ok": "Se potrivește: duza ta ajunge la {x} °C, cel puțin cât cere filamentul («{q}»).",
+    "below": "Nu se potrivește: filamentul se printează la «{q}», iar duza ta ajunge doar la {x} °C, sub temperatura minimă.",
+    "missing_host": "Nu știm: filamentul se printează la «{sp.print_temp_c.q}»; spune temperatura maximă a duzei tale."
    },
    "evidence_id": "prusa_abs_nozzle",
    "evidence_ids": [
@@ -312,6 +312,56 @@
    ]
   },
   {
+   "id": "high_temp_material",
+   "slot": "hotend_temp",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "filament"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.material",
+      "in": [
+       "PEI",
+       "PEEK",
+       "PPSU",
+       "PPS",
+       "PPA"
+      ]
+     },
+     {
+      "p": "sp.print_temp_c",
+      "empty": true
+     },
+     {
+      "p": "h.hotend_max_c",
+      "empty": true
+     }
+    ]
+   },
+   "note": "review round 2 (2026-12-12): a high-temperature material (PEI 370-420 °C, PPSU 370-410 °C, PPS 330-370 °C, PEEK melts at 343 °C, PPA 300-320 °C) whose page gives no print temperature, for a buyer who gave no nozzle maximum: «nu știm», never «se potrivește» (it fitted the V6 brass and Nextruder buyers); with a nozzle maximum the companion rule nozzle_temperature_missing says «nu știm»; never a block (the page gives no value)",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: {sp.material} se printează la temperaturi înalte (de obicei 300 - 420 °C), peste ce ating multe duze, iar pagina nu scrie temperatura de printare; spune temperatura maximă a duzei tale."
+    }
+   ],
+   "evidence_id": "prusa_pei_nozzle",
+   "evidence_ids": [
+    "prusa_pei_nozzle",
+    "prusa_ppsu_nozzle",
+    "prusa_pps_nozzle",
+    "wiki_peek_melt",
+    "siraya_ppa_nozzle",
+    "ultimaker_nozzle_temp"
+   ],
+   "evidence_url": "https://help.prusa3d.com/article/pei-ultem_725809",
+   "evidence_quote": "Recommended nozzle temperature: 370 - 420 °C"
+  },
+  {
    "id": "bed_temperature",
    "slot": "bed_temp",
    "kind": "range_fit",
@@ -331,11 +381,11 @@
    },
    "unit": "°C",
    "quote": "sp.bed_temp_c.q",
-   "note": "review round 1 (2026-12-11): one maker domain only (Prusa); a second independent source was not read (UltiMaker pages give no bed temperature, Polymaker refused with HTTP 429): practice, it warns",
+   "note": "review round 1 (2026-12-11): one maker domain only (Prusa); a second independent source was not read (UltiMaker pages give no bed temperature, Polymaker refused with HTTP 429): practice, it warns; review round 2 (2026-12-12): the texts cite the value, never «pagina scrie» (a value may be inferred from a sibling product)",
    "msgs": {
-    "ok": "Se potrivește: patul tău ajunge la {x} °C, cel puțin cât cere pagina («{q}»).",
-    "below": "Atenție: pagina scrie «{q}», iar patul tău ajunge doar la {x} °C; piesa se poate desprinde sau deforma.",
-    "missing_host": "Nu știm: pagina scrie temperatura patului («{sp.bed_temp_c.q}»); spune temperatura maximă a patului tău."
+    "ok": "Se potrivește: patul tău ajunge la {x} °C, cel puțin cât cere filamentul («{q}»).",
+    "below": "Atenție: filamentul cere patul la «{q}», iar patul tău ajunge doar la {x} °C; piesa se poate desprinde sau deforma.",
+    "missing_host": "Nu știm: filamentul cere patul la «{sp.bed_temp_c.q}»; spune temperatura maximă a patului tău."
    },
    "evidence_id": "prusa_abs_bed",
    "evidence_ids": [
@@ -366,8 +416,8 @@
    "quote": "sp.min_nozzle_mm.q",
    "note": "review round 1 (2026-12-11): one maker domain only (Prusa); a second independent source was not read: practice, it warns",
    "msgs": {
-    "ok": "Se potrivește: duza ta de {x} mm respectă minimul scris pe pagină («{q}»).",
-    "below": "Atenție: pagina scrie «{q}», iar duza ta are doar {x} mm; filamentul o poate înfunda."
+    "ok": "Se potrivește: duza ta de {x} mm respectă minimul cerut pentru filament («{q}»).",
+    "below": "Atenție: filamentul cere «{q}», iar duza ta are doar {x} mm; filamentul o poate înfunda."
    },
    "evidence_id": "prusa_composite_nozzle_d",
    "evidence_ids": [
@@ -392,7 +442,10 @@
      "PC",
      "PA",
      "PEEK",
-     "PC-ABS"
+     "PC-ABS",
+     "PEI",
+     "PPSU",
+     "PPS"
     ]
    },
    "known": {
@@ -405,7 +458,7 @@
     "p": "h.enclosed",
     "eq": "yes"
    },
-   "note": "v1 rule encl (practice): a warning, never a block; round 2 (2026-12-11): PC-ABS added (a blend of two materials of the set); PCTG, PET, PPS, PPA, PPSU, PEI and the rest are not in the set (no maker source read): see open_questions",
+   "note": "v1 rule encl (practice): a warning, never a block; round 2 (2026-12-11): PC-ABS added (a blend of two materials of the set); PCTG, PET, PPS, PPA, PPSU, PEI and the rest are not in the set (no maker source read): see open_questions; review round 2 (2026-12-12): PEI, PPSU and PPS added (Prusa material guides ask a heated chamber); PCTG, PET, PPA and the rest stay out",
    "msgs": {
     "met": "Se potrivește: imprimanta ta are incintă, potrivită pentru {sp.material}.",
     "unmet": "Atenție: {sp.material} se deformează sau crapă ușor fără incintă (carcasă închisă), iar imprimanta ta nu are incintă; poți încerca, dar riști crăpături."
@@ -413,7 +466,9 @@
    "evidence_id": "prusa_abs_enclosure",
    "evidence_ids": [
     "prusa_abs_enclosure",
-    "wiki_fff_chamber"
+    "wiki_fff_chamber",
+    "prusa_ppsu_enclosure",
+    "prusa_pei_chamber"
    ],
    "evidence_url": "https://help.prusa3d.com/article/abs_2058",
    "evidence_quote": "the printer should be inside an enclosure with a higher ambient temperature"

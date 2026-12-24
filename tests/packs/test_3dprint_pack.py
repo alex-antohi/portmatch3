@@ -24,7 +24,7 @@ BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'prem
 V1_RULES = ['tech', 'model', 'thr', 'fil', 'excl_page', 'nozd_excl', 'kit_model', 'nozmat', 'nozd', 'encl', 'mstd_nozzle', 'req_nozzle',
             'req_bed', 'req_chamber', 'encl_parts', 'size_plate', 'size_volume']   # the 17 engine rules of the v1 pack
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
-MAKERS_OR_STANDARDS = {'help.prusa3d.com', 'ultimaker.com', 'store.creality.com', 'iso.org', 'www.iso.org'}
+MAKERS_OR_STANDARDS = {'help.prusa3d.com', 'ultimaker.com', 'store.creality.com', 'siraya.tech', 'iso.org', 'www.iso.org'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'en.wikipedia.org'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
@@ -391,7 +391,7 @@ def _reads(attr, text):
     return set(map_attrs.enum_hits(load_pack(MARKET)['attr_synonyms'][attr], text))
 
 
-ABRASIVE = [   # (spec, title, abrasive or None): the description is not read for this port (`sources`); a page «no» comes by spec or AI quote
+ABRASIVE = [   # (spec, title, abrasive or None): since review round 2 the description is read too (fibre words, `sources`)
     ({'Abraziv': 'Nu'}, 'Filament PLA 1.75mm', 'no'),
     ({'Abraziv': 'Da'}, 'Filament PLA 1.75mm', 'yes'),
     ({'Abraziv': 'Nu'}, 'Filament PLA-CF 1.75mm', None),   # the title says fibres, the spec says no: a conflict = unknown
@@ -656,3 +656,169 @@ def test_review1_resin_roles(pack):
     rows = [R(950 + i, t, c, {}) for i, (t, c, _) in enumerate(RESIN_ROLE_ROWS)]
     roles, _, _, _ = classify_role.classify_all(rows, pack)
     assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, RESIN_ROLE_ROWS)] == [(t, w) for t, _, w in RESIN_ROLE_ROWS]
+
+
+# ---------------------------------------------------------------- review round 2 (2026-12-12): false fits, invented rows and brands
+def _verdicts(pack, rows, roles, cases):
+    """the engine verdicts of invented rows: cases [(row id, host)] -> [result]"""
+    from portmatch.engine import bundle, run
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    why = {r['id']: 'title' for r in rows}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in rows}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        return run.evaluate(p, [{'u': url[rid], 'host': _host(h, {})} for rid, h in cases])
+
+
+HIGH_TEMP_ROWS = [   # high-temperature materials whose page gives no print temperature (invented brand «Termix»)
+    R(1100, 'Filament Termix PEI 1010 Natural 1.75 mm 500 g', [], {'Material': 'PEI'}),
+    R(1101, 'Filament Termix PEKK Negru 1.75 mm 500 g', [], {}),
+    R(1102, 'Filament Termix PEEK GF10 1.75 mm 1 kg', [], {}),
+    R(1103, 'Filament Termix PPSU Natural 1.75 mm 1 kg', [], {}),
+    R(1104, 'Filament Termix PPS-CF 1.75 mm 500 g', [], {}),
+    R(1105, 'Filament Termix PPA-CF Negru 1.75 mm 1 kg', [], {}),
+    R(1106, 'Filament Termix ULTEM 9085 1.75 mm', [], {}),
+    R(1107, 'Filament Termix PEEK 1.75 mm', [], {'Temperatura de printare': '380-420 °C'}),
+    R(1108, 'Filament Termix PLA 1.75 mm', [], {}),   # an ordinary material without a print temperature: unchanged
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review2_high_temperature_material_without_temperature_is_unknown(pack):
+    """fix 1: PEI, PEEK/PEKK, PPSU, PPS and PPA need 290-440 °C; a page with no print temperature and a buyer with no nozzle maximum is «nu știm»"""
+    roles = {r['id']: 'filament' for r in HIGH_TEMP_ROWS}
+    cases = [(r['id'], h) for r in HIGH_TEMP_ROWS[:7] for h in (V6, NX)]
+    for (rid, h), res in zip(cases, _verdicts(pack, HIGH_TEMP_ROWS, roles, cases)):
+        assert res['lvl'] in ('unknown', 'warn', 'block') and res['lvl'] != 'fits', (rid, h, res)
+        assert any(x['slot'] == 'hotend_temp' and x['lvl'] == 'unknown' for x in res['parts']), (rid, h, res)
+    more = [('1107', V6), ('1107', HOT), ('1100', HOT), ('1108', V6), ('1108', NX)]
+    got = [r['lvl'] for r in _verdicts(pack, HIGH_TEMP_ROWS, roles, more)]
+    assert got == ['unknown', 'block', 'unknown', 'fits', 'fits'], got
+    rule = next(r for r in rules_of(pack) if r['id'] == 'high_temp_material')
+    assert {'PEI', 'PEEK', 'PPSU', 'PPS', 'PPA'} <= set(rule['applies']['all'][0]['in'])
+    hosts = {urlparse(evidence()[i]['url']).netloc for i in rule['evidence_ids']}
+    assert len(hosts) >= 2 and hosts & MAKERS_OR_STANDARDS, hosts
+
+
+def test_review2_bare_temperature_line_is_not_the_print_temperature():
+    """fix 2: a shop whose pages drop the spec labels: a bare «210–230 °C» cell is not read as the print temperature"""
+    rows = [R(1200, 'Filament Termix PPSU', [], {}, 'Rezistă până la 220°C pe termen scurt | 210–230 °C | 50–70 °C | ≥ 0,4 mm | 40–80 mm/s'),
+            R(1201, 'Filament Termix PPSU', [], {}, '± 360 – 400° C'),
+            R(1202, 'Filament Termix PETG', [], {'Temperatura duzei': '210–230 °C'}),
+            R(1203, 'Filament Termix PETG', [], {}, 'Temperatura de printare: 210–230 °C')]
+    sp = _map(rows)
+    assert 'print_temp_c' not in sp['1200'] and 'print_temp_c' not in sp['1201'], (sp['1200'], sp['1201'])
+    assert 'bed_temp_c' not in sp['1200'] and 'min_nozzle_mm' not in sp['1200']
+    assert sp['1202']['print_temp_c']['lo'] == 210 and sp['1203']['print_temp_c']['lo'] == 210   # a labelled value is still read
+
+
+MIN_NOZZLE_TEXTS = [   # fix 3: (description, min_nozzle_mm)
+    ('Recomandam folosirea unei duze de 0.5 mm minim.', 0.5),
+    ('Recomandăm folosirea unei duze de 0,5 mm minim pentru a evita înfundarea.', 0.5),
+    ('Folosiți o duză de minim 0,5 mm.', 0.5),
+    ('Necesită o duză de cel puțin 0.6 mm.', 0.6),
+    ('Se recomandă o duză de 0.6 mm sau mai mare.', 0.6),
+    ('Duza de 0.4 mm din alamă este inclusă.', None),
+]
+
+
+def test_review2_min_nozzle_after_the_number():
+    rows = [R(1300 + i, 'Filament Termix PLA Wood 1.75mm', [], {}, d) for i, (d, _) in enumerate(MIN_NOZZLE_TEXTS)]
+    sp = _map(rows)
+    for i, (d, want) in enumerate(MIN_NOZZLE_TEXTS):
+        assert sp[str(1300 + i)].get('min_nozzle_mm') == want, (d, sp[str(1300 + i)])
+
+
+ABRASIVE_DESC = [   # fix 4: (description, abrasive): the description is read for the fibre words
+    ('Filament PLA armat cu fibră de carbon, rigid și ușor.', 'yes'),
+    ('PLA cu insertie de fibra de carbon pentru piese rigide.', 'yes'),
+    ('Filament ranforsat cu fibre de sticlă.', 'yes'),
+    ('Compozit cu fibră din carbon tocată.', 'yes'),
+    ('Un filament neabraziv, ușor de printat.', 'no'),
+    ('Filament ușor de printat, culori vii.', None),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review2_fibre_words_in_the_description_are_abrasive(pack):
+    rows = [R(1400 + i, 'Filament Termix PLA Pro 1.75mm', [], {}, d) for i, (d, _) in enumerate(ABRASIVE_DESC)]
+    sp = _map(rows)
+    for i, (d, want) in enumerate(ABRASIVE_DESC):
+        assert sp[str(1400 + i)].get('abrasive') == want, (d, sp[str(1400 + i)])
+    roles = {r['id']: 'filament' for r in rows}
+    got = [r['lvl'] for r in _verdicts(pack, rows, roles, [('1400', SMALL), ('1400', HOT), ('1400', V6), ('1401', SMALL)])]
+    assert got == ['unknown', 'unknown', 'warn', 'unknown'], got
+
+
+def test_review2_support_temperature_is_the_bed():
+    """fix 5: «Temperatura suportului» is the bed (support plate) temperature, never the print temperature"""
+    rows = [R(1500, 'Filament Termix ABS 1.75mm', [], {'Temperatura suportului': '70 – 90 ° C'}),
+            R(1501, 'Filament Termix ASA 1.75mm', [], {}, 'Temperatura de printare: 240 – 260 ° C | Temperatura suportului: 70 – 90 ° C'),
+            R(1502, 'Filament Termix PETG 1.75mm', [], {}, 'Temperatura suportului: 70 – 90 ° C')]
+    sp = _map(rows)
+    assert sp['1500']['bed_temp_c']['lo'] == 70 and 'print_temp_c' not in sp['1500']
+    assert sp['1501']['bed_temp_c']['lo'] == 70 and sp['1501']['print_temp_c']['lo'] == 240
+    assert sp['1502']['bed_temp_c']['lo'] == 70 and 'print_temp_c' not in sp['1502']
+
+
+PART_ROLE_ROWS = [   # fix 6: (title, categories, role): general electronics are not printer parts; filaments and nozzles are not printers
+    ('Rezistor metal film, rezistenta 100kΩ 0.6W', ['Componente electronice|Rezistente si termistori'], 'uncertain'),
+    ('Condensator ceramic 100 pF, 2,54mm', ['Componente electronice'], 'uncertain'),
+    ('Releu Solid State SSR-25DA, 25A', ['Componente Electronice', 'Relee'], 'uncertain'),
+    ('Senzor proximitate SN04-P2, 3 fire, PNP', ['Mecatronica si IoT'], 'uncertain'),
+    ('Senzor de temperatura si umiditate DHT22', ['Arduino si ESP32'], 'uncertain'),
+    ('Senzor touch capacitiv, TTP223', [], 'uncertain'),
+    ('40 fire Dupont 10cm, Tata-Tata', ['Componente Electronice'], 'uncertain'),
+    ('Cablu Dupont mama mama 3 pin 200mm', [], 'uncertain'),
+    ('Cablu adaptor mufa DC jack mama 5.5x2.1mm', [], 'uncertain'),
+    ('Potentiometru reglabil 3386P 50KΩ', ['Componente electronice'], 'uncertain'),
+    ('Buton PCB, Mini, 6x6x5, 4 pini', ['Componente Electronice'], 'uncertain'),
+    ('Motor DC cu reductor 25GA370, 12V, 10RPM', [], 'uncertain'),
+    ('Modul BMS 2S, 5A, Litiu', ['Componente Electronice'], 'uncertain'),
+    ('Cablu USB 2.0 tip B 50cm', [], 'uncertain'),
+    ('Senzor culoare TCS34725', [], 'uncertain'),
+    ('Motorul JGB37-520 DC12V 35RPM/MIN', ['Mecanice'], 'uncertain'),
+    ('Cablu UTP Cat6 – 305 m, cu conductor din cupru', ['Cablu Ethernet'], 'uncertain'),
+    ('Senzor de apasare circular', ['Senzori'], 'uncertain'),
+    ('Cablu motor Nema 1.5m', [], 'printer_part'),
+    ('Motor Termix 42HS63 pentru axa Z', ['Piese imprimante 3D|Motoare'], 'printer_part'),
+    ('Senzor de limita a axei Z Termix X1', ['Piese imprimante 3D|Senzori'], 'printer_part'),
+    ('Motor pas cu pas Termix', ['Piese imprimante 3D'], 'printer_part'),
+    ('Cablu adaptor Termix Single', ['Piese imprimante 3D|Extrudere'], 'printer_part'),
+    ('Cablu USB intern Artillery Hornet', ['Piese imprimante 3D'], 'printer_part'),
+    ('Senzor Nivelare Presiune Elegoo Centauri', ['Piese imprimante 3D|Senzori'], 'printer_part'),
+    ('Kit upgrade motor spindle Termix 500W, 12000 rpm, ER11', ['Piese imprimante 3D'], 'uncertain'),
+    ('Senzor autonivelare CR-Touch', ['Accesorii|Imprimare 3D'], 'printer_part'),
+    ('Ventilator 4010 24V', [], 'printer_part'),
+    ('Termistor 100K cu mufa', [], 'printer_part'),
+    ('Motor pas cu pas NEMA 17, imprimanta 3D', [], 'printer_part'),
+    ('Modul MOSFET 30A pentru pat incalzit imprimanta 3D', ['Piese si componente imprimante 3D si CNC'], 'printer_part'),
+    ('Rulment liniar LM8UU', [], 'printer_part'),
+    ('Ventilator axial 3010, 12V DC', ['Piese si componente imprimante 3D si CNC'], 'printer_part'),
+    ('Duza cap printare 0.5mm, MK8', ['Imprimante 3D si CNC'], 'print_nozzle'),
+    ('Filament Termix ABS 1KG 1.75 mm - Albastru', ['Imprimante 3D'], 'filament'),
+    ('Filament LED COB Flexibil, Verde, 185mm, 3V', ['Componente Electronice'], 'uncertain'),
+    ('Cartus incalzire hotend, 24V, 40W', ['Imprimante 3D si CNC'], 'printer_part'),
+    ('Conector PC4, M6, ID 4mm', ['Imprimante 3D si CNC'], 'printer_part'),
+    ('Imprimanta 3D Termix X1, duza 0.4 mm', ['Imprimante 3D'], 'printer_3d'),
+    ('Rasina Termix standard – 1 kg, pentru imprimante 3D cu rasina UV', ['Rășină Standard'], 'print_resin'),
+    ('Termix Foto 13.3 LCD Resin Printer', ['Rășină Standard'], 'printer_3d'),
+]
+
+
+def test_review2_part_and_printer_roles(pack):
+    rows = [R(1600 + i, t, c, {}) for i, (t, c, _) in enumerate(PART_ROLE_ROWS)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(t, roles[r['id']]) for r, (t, _, _) in zip(rows, PART_ROLE_ROWS)] == [(t, w) for t, _, w in PART_ROLE_ROWS]
+
+
+def test_review2_temperature_texts_do_not_claim_the_page(pack):
+    """fix 7: a print or bed temperature may be inferred from a sibling product (rule `family`): the text cites the value, never «pagina scrie»"""
+    for r in rules_of(pack):
+        if r.get('quote') in ('sp.print_temp_c.q', 'sp.bed_temp_c.q') or r['id'] in ('nozzle_temperature', 'bed_temperature'):
+            for k, m in (r.get('msgs') or {}).items():
+                assert 'pagina' not in m.lower(), (r['id'], k, m)

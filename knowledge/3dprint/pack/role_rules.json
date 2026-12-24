@@ -42,7 +42,7 @@
    "role": "printer_enclosure"
   },
   {
-   "re": "^piese\\b|^componente\\b|^spare\\s+parts",
+   "re": "^piese\\b|^componente\\b.*\\b(?:imprimant\\w*|3d|printer)\\b|^spare\\s+parts",
    "role": "printer_part"
   }
  ],
@@ -109,6 +109,12 @@
    "to": "filament_dryer"
   },
   {
+   "role": "filament",
+   "re": "\\bled\\b|\\bcob\\b|\\bbec\\w*\\b|\\blamp\\w*\\b",
+   "to": "uncertain",
+   "note": "review round 2 (2026-12-12): an LED filament (COB, bulb) is a light source, not a printing filament"
+  },
+  {
    "role": "hotend",
    "re": "\\b(?:ventilator\\w*|fan|termistor\\w*|thermistor|heater|incalzitor\\w*|silicon\\w*|sock|heatbreak|senzor\\w*|sensor|motor\\w*|cablu\\w*|husa|huse)\\b",
    "to": "printer_part"
@@ -149,7 +155,45 @@
    "role": "print_resin",
    "re": "\\b(?:imprimant\\w*|printer)\\b",
    "to": "printer_3d",
-   "note": "review round 1 (2026-12-11): print_resin only for a printing resin; soldering flux, two-part silicone or epoxy, cleaners, filters, pigments and category pages are not"
+   "note": "review round 1 (2026-12-11): print_resin only for a printing resin; soldering flux, two-part silicone or epoxy, cleaners, filters, pigments and category pages are not",
+   "unless": "^(?:rasin\\w*|resin)\\b|\\bpentru\\s+imprimant\\w*"
+  },
+  {
+   "role": "printer_part",
+   "re": "\\b(?:rezistor\\w*|condensator\\w*|diod[ae]\\w*|tranzistor\\w*|potentiometr\\w*|releu\\w*|relee|dupont|arduino|esp32|esp8266|raspberry|breadboard|bms|acumulator\\w*|baterie|baterii|powerbank|multimetru|osciloscop|tester\\w*|invertor\\w*|dron\\w*|servomotor\\w*|led\\w*|buton\\w*|intrerupator\\w*|comutator\\w*|jack|crocodil\\w*|sonoff|wifi|bluetooth|zigbee|gps|oled|tft|afisaj\\w*|tastatura|difuzor\\w*|microfon\\w*|buzzer|anten\\w*|rfid|cositor\\w*|transformator\\w*|sigurant\\w*|soclu|tahometru|trotinet\\w*|incarcator\\w*|modul\\w*|reductor|rpm|usb|rs232|ttl|fotorezistor|ldr|sertizare|dht\\d*|am2302|ds18b20|hx711|mq-?\\d+|ttp\\d+|proximitate|umiditate|flacara|alcool|radar|calitat\\w*\\s+aerului|puls|ritm|gaz|co2|culo\\w*|lumin\\w*|apasare|i2c|utp|ethernet|cat\\s?[5-8]\\w*|tcs\\d+|jgb\\d+\\S*|debitmetru|spindle|\\d+\\s?rpm|tensiune|curent|hall|inductiv|tactil|touch|greutate|nivel\\s+apa|sol)\\b|\\bmotor\\w*\\s+(?:dc|universal|sincron|metalic|mini|drona|coreless|cu\\s+reductor)\\b|\\bmotor\\w*\\s+\\d{3}\\b",
+   "unless": "\\b(?:imprimant\\w*|3d|printer|hot\\s?end|extrud\\w*|ender|prusa|creality|bambu|anycubic|artillery|sidewinder|flashforge|snapmaker|creatbot|wanhao|anet|raise3d|bondtech|elegoo|craftbot|qidi|sovol|flsun|biqu|ultimaker|toolhead|nivelare|bltouch|cr-?touch|autonivel\\w*|autolevel|voron|nema|gt2|pat\\s+incalzit|heatbed|hotbed|mks|bigtreetech|btt|skr|ramps|marlin|klipper|filament\\w*|duz\\w*|nozzle|bowden|ptfe|v-?slot|pas\\s+cu\\s+pas|stepper|ax[aei]\\w*\\s+[xyz]|end-?stop)\\b",
+   "to": "uncertain",
+   "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
+  },
+  {
+   "role": "printer_3d",
+   "re": "^(?:\\d+\\s*x\\s*)?filament\\w*\\b",
+   "to": "filament",
+   "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
+  },
+  {
+   "role": "printer_3d",
+   "re": "^(?:cartus\\w*|volcano\\s+block|heater|incalzitor\\w*|conector\\w*|rol[ae]\\b|arc\\b|set\\s+surub\\w*|surub\\w*|adaptor\\w*|kit\\s+impingator|impingator\\w*|piulit\\w*|fulie|fulii|curea|ventilator\\w*|senzor\\w*|termistor\\w*)",
+   "to": "printer_part",
+   "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
+  },
+  {
+   "role": "printer_3d",
+   "re": "^(?:kit\\s+complet\\b.*\\b(?:e3d|v6|hot\\s?end)|kit\\s+extrud\\w*|extrud\\w*|hot\\s?end)",
+   "to": "hotend",
+   "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
+  },
+  {
+   "role": "printer_3d",
+   "re": "^(?:duz[aei]\\w*|nozzle)\\b",
+   "to": "print_nozzle",
+   "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
+  },
+  {
+   "role": "printer_3d",
+   "re": "^suprafat\\w*\\s+(?:de\\s+)?printare",
+   "to": "build_plate",
+   "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
   }
  ],
  "suspect": [

@@ -32,7 +32,7 @@
  {
   "rule": "enclosure_material",
   "text": "the round 2 materials (PCTG, PET, PPS, PPA, PPSU, PEI, PVB, LDPE, PCL, TPE): which need an enclosure?",
-  "why": "not in the set (no maker page read); their pages give no warning now, as before round 2 when they had no value. PPA is a polyamide (PA family) and PEI / PPSU / PPS are high-temperature plastics: likely candidates; add only with a maker source"
+  "why": "not in the set (no maker page read); their pages give no warning now, as before round 2 when they had no value. PPA is a polyamide (PA family) and PEI / PPSU / PPS are high-temperature plastics: likely candidates; add only with a maker source; review round 2 (2026-12-12): PEI, PPSU and PPS added with Prusa material guides; PCTG, PET, PPA, PVB, LDPE, PCL and TPE still open"
  },
  {
   "rule": "material (attr)",

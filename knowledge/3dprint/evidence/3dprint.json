@@ -39,7 +39,8 @@
    "quote": "180 - 280 °C",
    "rules": [
     "nozzle_temperature",
-    "nozzle_temperature_missing"
+    "nozzle_temperature_missing",
+    "high_temp_material"
    ],
    "read": "2026-12-11",
    "note": "UltiMaker S5 specifications, «Nozzle temperature»: a printer states the highest temperature its hotend reaches (here 280 °C)."
@@ -198,6 +199,76 @@
    ],
    "read": "2026-12-11",
    "note": "Creality (printer maker) official store, product title of the «Unicorn» quick-swap nozzle kit. The same store sells another «Unicorn» quick-swap kit for K1C / Ender-3 V3: the name «Unicorn» or «quick-swap» alone is no family. A search snippet of the Creality wiki (the page renders with script; not readable here) says the K2 Plus nozzle is only for the K2 Plus; so the family holds only the K2 Plus tokens (K2 Plus, K2P), never K2 or Hi alone."
+  },
+  {
+   "id": "prusa_pei_nozzle",
+   "url": "https://help.prusa3d.com/article/pei-ultem_725809",
+   "quote": "Recommended nozzle temperature: 370 - 420 °C",
+   "rules": [
+    "high_temp_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Prusa Research (printer and filament maker) material guide «PEI (Ultem)», relevant for the HT90: PEI is printed far above the 280-300 °C of a common hotend."
+  },
+  {
+   "id": "prusa_ppsu_nozzle",
+   "url": "https://help.prusa3d.com/article/ppsu-polyphenylsulfone_789273",
+   "quote": "Recommended nozzle temperature: 370 - 410 ºC",
+   "rules": [
+    "high_temp_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Prusa material guide «PPSU»; the page adds «This filament can be printed with the HT90 with the high-temperature print head.»"
+  },
+  {
+   "id": "prusa_pps_nozzle",
+   "url": "https://help.prusa3d.com/article/pps-polyphenylene-sulfide_788028",
+   "quote": "Recommended nozzle temperature: 330 - 370°C",
+   "rules": [
+    "high_temp_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Prusa material guide «PPS»; printed with the HT90 high-temperature print head."
+  },
+  {
+   "id": "wiki_peek_melt",
+   "url": "https://en.wikipedia.org/wiki/Polyether_ether_ketone",
+   "quote": "melts around 343 °C (662 °F)",
+   "rules": [
+    "high_temp_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Wikipedia «Polyether ether ketone» (PEEK; PEKK is read as PEEK by the pack): a hotend must go above the melting point to extrude it."
+  },
+  {
+   "id": "siraya_ppa_nozzle",
+   "url": "https://siraya.tech/pages/siraya-tech-fibreheart-paht-cf-ppa-based-tds",
+   "quote": "Nozzle Temperature 300-320°C",
+   "rules": [
+    "high_temp_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Siraya Tech (filament maker) data sheet of a PPA-CF filament, print settings table."
+  },
+  {
+   "id": "prusa_ppsu_enclosure",
+   "url": "https://help.prusa3d.com/article/ppsu-polyphenylsulfone_789273",
+   "quote": "Printing this material requires an enclosed and heated chamber",
+   "rules": [
+    "enclosure_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Prusa material guide «PPSU» (the PPS guide has the same sentence): PPSU and PPS join the enclosure set."
+  },
+  {
+   "id": "prusa_pei_chamber",
+   "url": "https://help.prusa3d.com/article/pei-ultem_725809",
+   "quote": "Recommended chamber temperature: 85 - 90 °C",
+   "rules": [
+    "enclosure_material"
+   ],
+   "read": "2026-12-12",
+   "note": "Prusa material guide «PEI (Ultem)»: a heated chamber, so PEI joins the enclosure set."
   }
  ]
 }

@@ -1349,6 +1349,21 @@
    "id": "bike_tyre_tube_set",
    "label_ro": "Seturi anvelopă + cameră de bicicletă",
    "family": "bike"
+  },
+  {
+   "id": "closed_ring",
+   "label_ro": "Zale închise (sudate), care nu se deschid",
+   "family": "jewelry_finding"
+  },
+  {
+   "id": "finished_cord",
+   "label_ro": "Șnururi și coliere gata făcute, cu închizătoare",
+   "family": "finished_good"
+  },
+  {
+   "id": "bag_hardware",
+   "label_ro": "Accesorii pentru genți și brelocuri (carabine, catarame, rame, inele de breloc)",
+   "family": "sewing"
   }
  ]
 }

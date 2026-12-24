@@ -45,6 +45,11 @@
     "name": "no_hole",
     "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
     "basis": "physical: the page says there is no hole"
+   },
+   {
+    "name": "locket",
+    "re": "\\bcutiut\\w*|\\blocket\\b|\\bmedalion\\w*\\s+(?:care\\s+)?se\\s+deschide\\b",
+    "basis": "review craft round 3 (2026-12-12): a locket («Pandantiv cutiuță», a medallion that opens): its «diametru interior» is the box inside, not the hole a cord goes through"
    }
   ],
   "re_by_role": {
@@ -195,7 +200,14 @@
   ],
   "to": "mm",
   "port": "thickness_mm",
-  "note": "a lone mm figure of a round cord title, or «2 mm x 10 m» (thickness x roll length); flat cords (\"4 x 1 mm\") and several different figures are unknown; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is"
+  "note": "a lone mm figure of a round cord title, or «2 mm x 10 m» (thickness x roll length); flat cords (\"4 x 1 mm\") and several different figures are unknown; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is",
+  "veto": [
+   {
+    "name": "several_sizes",
+    "re": "(?<![\\d.,])\\d+(?:[.,]\\d+)?\\s?mm\\s?(?:;|/|,)\\s?\\d+(?:[.,]\\d+)?\\s?mm\\s?(?:;|/|,)\\s?\\d+(?:[.,]\\d+)?\\s?(?:mm|cm)\\b",
+    "basis": "review craft round 3 (2026-12-12): a page that lists three or more sizes («Dimensiune: 0,12mm ; 0,15mm ; ... 1 mm») sells a variant choice: the diameter is unknown, never the first size (2 false fits in one shop)"
+   }
+  ]
  },
  "diameter_mm": {
   "type": "number",
@@ -219,7 +231,14 @@
   ],
   "to": "mm",
   "port": "thickness_mm",
-  "note": "memory wire «115 x 0,6 mm» / «0,6 x 55 mm»: the figure under 2 mm is the wire, the 2-3 digit figure is the coil diameter; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is; review craft round 2 (2026-12-12): a crystal, bead, pearl or stone size and a width («dimensiune cristal: 1.9mm, lățime 2mm», «pentru mărgele de 4 mm») are another value: the first pattern consumes them and gives no number"
+  "note": "memory wire «115 x 0,6 mm» / «0,6 x 55 mm»: the figure under 2 mm is the wire, the 2-3 digit figure is the coil diameter; class B22m (beads 22m): the upper end of a range («diametru 2 - 2.2 mm») is not read as one thickness; class B17m (beads 17m fresh rows): «groasa,1.4 mm» (a comma glued to the figure) is read; a decimal part never is; review craft round 2 (2026-12-12): a crystal, bead, pearl or stone size and a width («dimensiune cristal: 1.9mm, lățime 2mm», «pentru mărgele de 4 mm») are another value: the first pattern consumes them and gives no number",
+  "veto": [
+   {
+    "name": "several_sizes",
+    "re": "(?<![\\d.,])\\d+(?:[.,]\\d+)?\\s?mm\\s?(?:;|/|,)\\s?\\d+(?:[.,]\\d+)?\\s?mm\\s?(?:;|/|,)\\s?\\d+(?:[.,]\\d+)?\\s?(?:mm|cm)\\b",
+    "basis": "review craft round 3 (2026-12-12): a page that lists three or more sizes («Dimensiune: 0,12mm ; 0,15mm ; ... 1 mm») sells a variant choice: the diameter is unknown, never the first size (2 false fits in one shop)"
+   }
+  ]
  },
  "headpin_d": {
   "type": "number",
@@ -242,7 +261,14 @@
   ],
   "to": "mm",
   "port": "thickness_mm",
-  "note": "headpin \"0,6 x 50 mm\": the FIRST figure (under 3 mm) is the wire diameter, the second the length; or «lungime 4cm, grosime 0.6mm»; class N26m (beads 21m): «dimensiune totala ac: 40x0.8mm» = length x wire (the second figure, under 3 mm with a decimal); class B17m: a lone figure under 1 mm («0.7 mm», «,0.8mm») is the wire: lengths are in cm or 15+ mm, a head is 1.5+ mm; two different such figures = unknown"
+  "note": "headpin \"0,6 x 50 mm\": the FIRST figure (under 3 mm) is the wire diameter, the second the length; or «lungime 4cm, grosime 0.6mm»; class N26m (beads 21m): «dimensiune totala ac: 40x0.8mm» = length x wire (the second figure, under 3 mm with a decimal); class B17m: a lone figure under 1 mm («0.7 mm», «,0.8mm») is the wire: lengths are in cm or 15+ mm, a head is 1.5+ mm; two different such figures = unknown",
+  "veto": [
+   {
+    "name": "several_sizes",
+    "re": "(?<![\\d.,])\\d+(?:[.,]\\d+)?\\s?mm\\s?(?:;|/|,)\\s?\\d+(?:[.,]\\d+)?\\s?mm\\s?(?:;|/|,)\\s?\\d+(?:[.,]\\d+)?\\s?(?:mm|cm)\\b",
+    "basis": "review craft round 3 (2026-12-12): a page that lists three or more sizes («Dimensiune: 0,12mm ; 0,15mm ; ... 1 mm») sells a variant choice: the diameter is unknown, never the first size (2 false fits in one shop)"
+   }
+  ]
  },
  "inner_diameter_mm": {
   "type": "number",

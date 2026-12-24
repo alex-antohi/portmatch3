@@ -246,6 +246,49 @@ def test_a_crystal_size_or_width_is_never_a_cord_or_wire_diameter():
     assert sp('Sarma pentru margele 0,38 mm, 10 m', 'beading_wire')['diameter_mm']['mm'] == 0.38   # «pentru mărgele» names the use, the figure is the wire
 
 
+# ---------------------------------------------------------------- size lists, closed rings, finished cords, other roles (review craft round 3)
+def test_a_list_of_sizes_is_a_variant_choice_never_the_first_size():
+    """«Dimensiune: 0,12mm ; 0,15mm ; ... 1 mm»: the buyer picks one size; the page states no one diameter (unknown, never the first)"""
+    assert 'diameter_mm' not in sp('Guta elastica 100M', 'elastic_cord', desc='Dimensiune: 0,12mm ; 0,15mm ; 0,50 mm; 0,60 mm; 0,80 mm; 1 mm.')
+    assert 'thickness_mm' not in sp('Guta fixa', 'cord', desc='Dimensiune: 0,2 mm; 0,3 mm; 0,35 mm; 0,40 mm; 0,90 mm; 1 cm.')
+    assert 'diameter_mm' not in sp('Sarma siliconata', 'beading_wire', desc='Grosimi: 0.38mm / 0.45mm / 0.6mm.')
+    assert 'headpin_d' not in sp('Ace cu cap', 'headpin', desc='Grosime: 0,5 mm, 0,6 mm, 0,7 mm.')
+    assert sp('Guta elastica 0,8 mm', 'elastic_cord', desc='Elastic transparent, rola 10 m.')['diameter_mm']['mm'] == 0.8   # one size is read
+
+
+def test_closed_rings_finished_cords_and_other_roles(pack):
+    rr = pack['role_rules']
+    role = lambda t, cats=None, desc='': classify_role.classify_row(R(1, t, desc=desc, cats=cats), rr)[0]
+    for t in ('Zale sudate aplatizate argintiu - 30 buc, 8 mm, grosime 1mm', 'Zale din sudate inox de 4 mm, grosime 1.2 mm, 20 buc',
+              'Zale sudate (intregi) 6 mm, 100 buc', 'Zale închise, argint 925, grosime 1 mm, diametrul 5 mm', 'Zale argint 925, sudate, 5.8mm - x10'):
+        assert role(t, ['Zale']) == 'closed_ring', t                         # a closed ring cannot be threaded through a closed clasp eye
+    for t in ('Zale simple nesudate, otel inoxidabil 304, 6x0.8mm 50 buc', 'Zale argintiu inchis, 6 mm, 1 mm grosime, 100 buc'):
+        assert role(t, ['Zale']) == 'jump_ring', t                           # «nesudate» = open; «argintiu închis» = dark silver
+    for t, c in (('Ata cerata neagra, 1.5mm, cu inchizatoare, 45cm 1 buc', ['Snur']),
+                 ('Fir siliconat galben, pentru coliere cu inchizatoare, 48 cm, grosime 1 mm', ['Fir siliconat']),
+                 ('Snur lucios cu inchizatoare si lantisor, 1.5 mm, 45 cm', ['Snur'])):
+        assert role(t, c) == 'finished_cord', t
+    assert role('Snur cerat 1.5 mm, 10 m', ['Snur']) == 'cord'
+    for t in ('Cataramă metalică 25 mm interior', 'Inel carabină 50 mm', 'Închizătoare geantă/poșetă, 39×54 mm',
+              'Închizătoare decorativă pentru genți și accesorii 10 mm', 'Carabină rotativă 20 mm'):
+        assert role(t, ['Inchizatori metalice']) == 'bag_hardware', t
+    assert role('Carabină trifoi', ['Inchizatori metalice'], desc='Carabină pentru genți și brelocuri.') == 'bag_hardware'
+    assert role('Carabina argintie 12 mm, 10 buc', ['Inchizatori metalice']) == 'jewelry_clasp'
+    assert role('Ramă portofel 8×8,5 cm', ['Baze de bijuterii']) == 'bag_hardware'
+    assert role('Inele breloc chei 20mm', ['Pandantive']) == 'bag_hardware'
+    assert role('Crimp Beads Rondelle – Oțel 316, 2×1,5 mm', ['Inchizatori si accesorii']) == 'crimp_end'
+    assert role('Capete de Fir Bead Tips – Oțel 304, 6×4 mm', ['Inchizatori si accesorii']) == 'finding'
+    assert role('Tortițe Franceze cu Buclă Orizontală – Oțel 316, 15×16 mm', ['Inchizatori si accesorii']) == 'earring_hook'
+    assert role('Terminatie lant otel inoxidabil 304, 10x3x0.5mm 1 buc', ['Accesorii']) == 'chain'
+    assert role('Inchizatoare magnetica pt piele, interior 4 mm, 1 buc', ['Inchizatori']) == 'cord_end'   # a tube for leather: a cord end
+    assert role('Inchizatoare lobster 12 mm', ['Inchizatori']) == 'jewelry_clasp'
+
+
+def test_a_locket_inside_is_no_hole():
+    assert 'hole_mm' not in sp('Pandantiv cutiuta gravata', 'pendant', desc='Medalion care se deschide, diametru interior 10 mm.')
+    assert sp('Pandantiv inima', 'pendant', desc='Diametru interior 3 mm.')['hole_mm']['mm'] == 3.0
+
+
 # ---------------------------------------------------------------- shop rows (invented) and engine verdicts
 def R(i, t, spec=None, desc='', cats=None):
     return {'id': str(i), 'title': t, 'categories': cats or [], 'spec': spec or {}, 'desc': desc, 'url': 'https://shop.example.test/produs/p%d/' % i}
@@ -285,11 +328,15 @@ ROWS = [
     R(31, 'Bratara elastica cu cristale, rosu, interior 5.5cm - x1', desc='Bratara cu cristale, elastica, dimensiune cristal: 1.9mm, latime 2mm, '
       'diametru interior 5.5cm.', cats=['Martisoare', 'Bratari gata de purtat']),
     R(32, 'Capete snur pentru snur de 3 mm, 10 buc'),
+    R(33, 'Inchizatoare magnetica pt piele, interior 4 mm, 1 buc', cats=['Inchizatori']),
+    R(34, 'Zale sudate 6 mm, grosime 1 mm, 100 buc', cats=['Zale']),
+    R(35, 'Ata cerata neagra, 1.5mm, cu inchizatoare, 45cm 1 buc', cats=['Snur']),
+    R(36, 'Guta elastica 100M', desc='Dimensiune: 0,12mm ; 0,15mm ; 0,50 mm; 0,60 mm; 0,80 mm; 1 mm.', cats=['Elastic']),
 ]
 WANT_ROLES = ['bead', 'bead', 'bead', 'bead', 'bead', 'cord', 'cord', 'flat_cord', 'beading_wire', 'beading_wire', 'elastic_cord',
               'elastic_cord', 'headpin', 'headpin', 'jewelry_clasp', 'jewelry_clasp', 'jump_ring', 'jump_ring', 'crimp_end', 'crimp_end',
               'cord_end', 'cord_end', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'bead', 'seed_bead', 'pendant', 'jump_ring',
-              'finished_jewelry', 'cord_end']
+              'finished_jewelry', 'cord_end', 'cord_end', 'closed_ring', 'finished_cord', 'elastic_cord']
 
 EXPECT = [   # (row id, buyer, level, rule that decides or None)
     ('5', {'cord_mm': 1.0}, 'block', 'not_strung'),
@@ -358,6 +405,12 @@ EXPECT = [   # (row id, buyer, level, rule that decides or None)
     ('32', {'cord_mm': 1.5}, 'fits', None),
     ('31', {'hole_mm': 2.0}, 'unknown', None),                              # a finished bracelet is no elastic cord: no fit
     ('31', {'attach_id_mm': 2.0}, 'unknown', None),
+    ('33', {'cord_mm': 0.45}, 'warn', 'cord_end_thin'),                    # a thread far thinner than the leather tube is not held
+    ('33', {'cord_mm': 3.0}, 'fits', None),
+    ('34', {'attach_id_mm': 2.0}, 'unknown', None),                         # a closed ring never «passes through» a closed eye
+    ('35', {'hole_mm': 2.0}, 'unknown', None),                              # a finished cord with a clasp is no stringing cord
+    ('35', {'attach_id_mm': 2.0}, 'unknown', None),
+    ('36', {'hole_mm': 0.8}, 'unknown', 'hole_gap_elastic'),                # a size list: no diameter, never the first size
     ('23', {'needle_mm': 4.5}, 'fits', None),
     ('23', {'needle_mm': 7.0}, 'warn', 'needle_range'),
     ('24', {'needle_mm': 3.5}, 'fits', None),
@@ -397,6 +450,7 @@ def test_shop_rows_values(built):
     assert sp_['15'] == {'attach_id_mm': 2.0} and sp_['17'] == {'ring_wire_mm': 0.8} and sp_['18'] == {'inner_diameter_mm': 4.0}
     assert sp_['19'] == {'inner_diameter_mm': 1.3} and sp_['21'] == {'inner_diameter_mm': 2.0} and sp_['20'] == {} and sp_['22'] == {}
     assert sp_['31'] == {} and sp_['32'] == {'inner_diameter_mm': 3.0}
+    assert sp_['33'] == {'inner_diameter_mm': 4.0} and sp_['34'] == {} and sp_['35'] == {} and sp_['36'] == {}
     assert sp_['24'] == {'rec_needle1': 3.5} and sp_['25'] == {'rec_hook1': 3.0} and sp_['26'] == {}
 
 
