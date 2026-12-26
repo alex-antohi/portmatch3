@@ -18,7 +18,7 @@ Rules (never invent a value; unknown stays absent):
     a bare value («0,6 mm», «60-80 °C») means the port only under its own key; a bare description line «1.75 mm» is another value
   * the pack's `other_nouns` (regex stems) name ANOTHER product in a description (mention_scope); none = only the use cues decide
 Output mapped.json: {id: {sp, prov{key: spec|title|desc}, conflicts{key: {...}}}}, plus review items (ranked by products x (1 + rules affected))."""
-import argparse, json, re, sys
+import argparse, functools, json, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from portmatch.build.common import AutoError, fold, jdump, jload, load_pack
@@ -35,6 +35,12 @@ def fnum(s):
 
 
 def keymatch(speckey, keys):
+    """does a shop's spec key name one of these pack keys (the whole key, or whole words of it)?"""
+    return _keymatch(speckey, tuple(keys))
+
+
+@functools.lru_cache(maxsize=262144)   # pure; the same spec keys meet the same pack keys again for every product
+def _keymatch(speckey, keys):
     k = fold(speckey).strip(' :')
     for e in keys:
         e = fold(e)
