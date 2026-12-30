@@ -122,3 +122,14 @@ A rule that can block and acts only when the product has the value gives «Se po
 - `cat5`: a category value of its own (plain «CAT5» cords); it ranks below Cat5e, so a Cat5 cord warns a Cat5e or Cat6 buyer (`cat_system`) and blocks a buyer who demands Cat5e+ (`cat_required`). Source in attr_synonyms `category` note.
 - Roles (vetoes): a coax crimp sleeve («Manson sertizabil ... CAP SYSTEM», «coaxial») -> `connector_adapter` (it fitted a Cat6 UTP buyer as a plug boot: the one false fit of round 4); a coax F connector («Mufa F compresie RG6») -> `connector_adapter`; a PC fan («... 1400RPM», «Spacer») -> `pc_part`; a rail with no rack word (a lighting mounting rail, a 2 m DIN rail) -> uncertain; a frame for rack equipment («Rama ... Rack 1U») -> `rack_accessory`, no faceplate.
 - `rounds.json` stays with 0 rounds: the held-out rounds are measured by `measure.check` per shop (n02, n05); no market round was run.
+
+## Review round 5 fixes (2026-12-31)
+| What | Why | Basis |
+|---|---|---|
+| A page sentence that names the product itself («XX este o mufă Keystone Cat6A») is read as its category (`category.list_cue`). A title with another category is a conflict: unknown. | A Cat6 title against a Cat6A page blocked a Cat6A buyer. | Never invent a value. |
+| Shelf: «Adâncime utilă: N mm» is the shelf depth. Not read when the same text also gives «adâncime de gabarit:». | The page states the depth. | Page value. |
+| Shelf: a device deeper than the shelf is «Nu știm» (`shelf_depth_unknown`). | Without this, a read shelf depth gave «Se potrivește» for a deeper device. | No source for the overhang. |
+| Rack title «nU W×D», W 520-599, is read. «nU W×D×H» only for 15U+, D 300-699, H 700+. Else unknown. | Only there is the order certain. | Lead decision. |
+| Switch depth = D of «L × H × D» (never of the package). Organizer depth from «N mm x standard 19" x standard nU (adâncime ...)». Cable diameter «OD4.0mm». AWG «23AWG, 24AWG» and «23 AWG până la 22 AWG» after «compatibil cu / potrivit pentru cabluri». | Values on the page were unread. | Page value. |
+| A shelf rating below the weight of ALL the buyer's equipment is «Nu știm», not a block (`rack_load_shelf`; `rack_load` is for racks only). | One shelf does not carry all the equipment. | Lead decision. |
+| A CCA cable warns a Cat5e / Cat6 / Cat6A buyer (`cca_cable`), never a block. «Cca» as a fire class is not read. | A CCA cable does not comply with the cabling standards. | Practice; Fluke Networks quote `fluke_cca`. |

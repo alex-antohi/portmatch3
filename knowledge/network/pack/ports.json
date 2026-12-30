@@ -491,5 +491,18 @@
   "label_product_ro": null,
   "side": "buyer",
   "fit_mode": null
+ },
+ {
+  "key": "conductor_material",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "materialul firului (CCA)",
+  "label_product_ro": "materialul firului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "network.network_cable": "offer",
+   "network.patch_cord": "offer"
+  }
  }
 ]

@@ -131,7 +131,9 @@
       "0049_dev_depth_pdu.json",
       "0050_dev_u_unknown_pdu.json",
       "0051_dev_rack_depth_list_pdu.json",
-      "0052_dev_depth_unknown_pdu.json"
+      "0052_dev_depth_unknown_pdu.json",
+      "0053_rack_load_shelf.json",
+      "0054_cca_cable.json"
      ]
     }
    }

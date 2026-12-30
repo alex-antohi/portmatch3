@@ -27,7 +27,7 @@
  {
   "kind": "missing_rule",
   "intent": "network.structured_cabling",
-  "detail": "copper-clad aluminium (CCA) against PoE or standard cabling: read as a word, no rule (TIA-568 asks for copper); a warning would need a maker or standard quote"
+  "detail": "copper-clad aluminium (CCA): a warning since 2026-12-31 (rule cca_cable) only when the title or the sheet names it; a CCA named in the description only, or in a text that also names a fire class, is not read"
  },
  {
   "kind": "missing_value",
@@ -52,6 +52,11 @@
  {
   "kind": "missing_rule",
   "intent": "network.rack_setup",
-  "detail": "a shelf with a depth on the page has no depth check against the device of a device buyer (no source gives how far a device may stand over a shelf); a shelf with no depth is «Nu știm» since review round 4 (shelf_depth_unknown)"
+  "detail": "a shelf with a depth on the page: no block against the device of a device buyer (no source gives how far a device may stand over a shelf); a deeper device or a shelf with no depth is «Nu știm»"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "network.structured_cabling",
+  "detail": "a title category against another category in the page text is a conflict only when the text names the product itself («este o mufă ... Cat6A»); other wordings are not read"
  }
 ]

@@ -128,6 +128,8 @@
   "re": [
    "^\\s*\\d{3,4}\\s*[x×]\\s*(\\d{3,4})\\s*(?:mm)?\\s*$",
    "\\b\\d{1,2}\\s*U\\b[^|]{0,40}?(?<![\\d.,x×])(?<![x×]\\s)(?:600|800)\\s*[x×]\\s*(\\d{3,4})(?!\\d|[.,]\\d|\\s*[x×]\\s*\\d)\\s*(?:mm)?",
+   "\\b\\d{1,2}\\s*U\\b[^|]{0,40}?(?<![\\d.,x×])(?<![x×]\\s)5[2-9]\\d\\s*[x×]\\s*([2-9]\\d\\d|1[01]\\d\\d|1200)(?!\\d|[.,]\\d|\\s*[x×]\\s*\\d)",
+   "\\b(?:1[5-9]|[234]\\d)\\s*U\\b[^|]{0,40}?(?<![\\d.,x×])(?<![x×]\\s)(?:5[2-9]\\d|600|800)\\s*[x×]\\s*([3-6]\\d\\d)\\s*[x×]\\s*(?:[7-9]\\d\\d|[12]\\d{3})(?!\\d|[.,]\\d)",
    "(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*ad[aâ]ncime",
    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
@@ -141,7 +143,7 @@
   },
   "to": "mm",
   "port": "rack_depth_mm",
-  "note": "the OUTSIDE depth of a cabinet: shop-a «Dimensiuni exterioare (l × a): 600 × 800 mm» (lățime × adâncime: the second number), «adâncime de 80 cm», shop n04 «adâncime de gabarit de 800 mm» (gabarit = overall size), shop n02 «1100x600x800 (inaltime x latime x adancime)» (the value names its axes: the number at «adâncime»). A rack TITLE «42U 600×800» (units, then two numbers: a standard cabinet width 600 or 800 × depth) is read as width × depth (2026-12-02): every shop of the market that writes the order names width first — shop-a «Dimensiuni exterioare (l × a): 600 × 800 mm» on «Dulap rack ... 42U 600×800», shop n02 key «Rack 27u 600×800: 1388 x 600 x 800 mm (inaltime x latime x adancime)», shop n04 «42U 600x800 mm» with «adâncime de gabarit de 800 mm». A third number («600x600x640mm») is not read this way. no_bare_number: a value with several numbers that no regex reads gives no depth; a value that is ONE number («Adâncime de gabarit (mm): 450») is read by the last regex. Only the standard cabinet widths 600 / 800 mm open this title reading: shop n02 «Rack 4U, 530×400 mm» (page «530x400x200 mm», no axis names) stays unknown. `sources` spec + title (2026-12-02 r2): the description of a rack is not read for this value: shop n02 pages carry a general article («un rack 6U are aproximativ 600 mm adancime») and a copied paragraph of another cabinet («Rack 32U, shop n02, 800x800 mm» on the 22U page), so a description number contradicts the sheet.",
+  "note": "the OUTSIDE depth of a cabinet: shop-a «Dimensiuni exterioare (l × a): 600 × 800 mm» (lățime × adâncime: the second number), «adâncime de 80 cm», shop n04 «adâncime de gabarit de 800 mm» (gabarit = overall size), shop n02 «1100x600x800 (inaltime x latime x adancime)» (the value names its axes: the number at «adâncime»). A rack TITLE «42U 600×800» (units, then two numbers: a standard cabinet width 600 or 800 × depth) is read as width × depth (2026-12-02): every shop of the market that writes the order names width first — shop-a «Dimensiuni exterioare (l × a): 600 × 800 mm» on «Dulap rack ... 42U 600×800», shop n02 key «Rack 27u 600×800: 1388 x 600 x 800 mm (inaltime x latime x adancime)», shop n04 «42U 600x800 mm» with «adâncime de gabarit de 800 mm». A third number («600x600x640mm») is not read this way. no_bare_number: a value with several numbers that no regex reads gives no depth; a value that is ONE number («Adâncime de gabarit (mm): 450») is read by the last regex. Only the standard cabinet widths 600 / 800 mm open this title reading: shop n02 «Rack 4U, 530×400 mm» (page «530x400x200 mm», no axis names) stays unknown. `sources` spec + title (2026-12-02 r2): the description of a rack is not read for this value: shop n02 pages carry a general article («un rack 6U are aproximativ 600 mm adancime») and a copied paragraph of another cabinet («Rack 32U, shop n02, 800x800 mm» on the 22U page), so a description number contradicts the sheet. Review network round 5 (2026-12-31): lead: a rack title «nU W×D» with a width of 520-599 is read too; «nU W×D×H» only for 15U and more with D 300-699 and H 700 or more (D is then too small to be the height, H too large to be the depth); else unknown.",
   "sources": [
    "spec",
    "title"
@@ -199,7 +201,8 @@
    "^(?!.*(?:rack|dulap|cabinet)\\w*[^,|]{0,25}?\\bcu\\s+ad[aâ]ncime)(?!.*ad[aâ]ncime\\w*\\s+de\\s+gabarit).*?ad[aâ]ncime\\w*(?:\\s+de)?\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
    "(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*ad[aâ]ncime",
    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
-   "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime"
+   "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+   "(\\d{2,4}(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*standard\\s+19[\\\"”]?\\s*[x×]\\s*standard\\s+\\d{1,2}\\s*U\\s*\\(\\s*ad[aâ]ncime"
   ],
   "unit_in": {
    "cm": 10,
@@ -207,8 +210,26 @@
   },
   "to": "mm",
   "port": "device_depth_mm",
-  "note": "depth of a rack device: «1U, adâncime 48 mm», shop n04 «Dimensiuni de gabarit: 630 x 483 x 88 mm (adâncime x lățime x înălțime)» (the number at «adâncime»). NOT the depth of the RACK the part is made for: «pentru rack cu adâncime 800 mm», «rack 19″ cu adâncime de gabarit de 800 mm» give no device depth (they go to compat_rack_depth_mm). no_bare_number: a value with several numbers and no axis names gives nothing. The shop n04 key «Dimensiuni de gabarit» is NOT a key: its overall depth (with handles) disagrees with the title depth on server cases, and the template-key guard of the build then drops every «adâncime…» key of the shop. No one-number spec rule: the key «adancime» also matches «Adâncime rack compatibil (mm): 800» (the rack depth, not the part). Key «Date tehnice» (2026-12-11, review network round 1): a technical text that holds «Dimensiuni: 640.2 x 483 x 44 mm (adâncime x lățime x înălțime)»; only the labelled order is read (no_bare_number), a «A x B x C mm» with no axis names gives nothing.",
-  "no_bare_number": true
+  "note": "depth of a rack device: «1U, adâncime 48 mm», shop n04 «Dimensiuni de gabarit: 630 x 483 x 88 mm (adâncime x lățime x înălțime)» (the number at «adâncime»). NOT the depth of the RACK the part is made for: «pentru rack cu adâncime 800 mm», «rack 19″ cu adâncime de gabarit de 800 mm» give no device depth (they go to compat_rack_depth_mm). no_bare_number: a value with several numbers and no axis names gives nothing. The shop n04 key «Dimensiuni de gabarit» is NOT a key: its overall depth (with handles) disagrees with the title depth on server cases, and the template-key guard of the build then drops every «adâncime…» key of the shop. No one-number spec rule: the key «adancime» also matches «Adâncime rack compatibil (mm): 800» (the rack depth, not the part). Key «Date tehnice» (2026-12-11, review network round 1): a technical text that holds «Dimensiuni: 640.2 x 483 x 44 mm (adâncime x lățime x înălțime)»; only the labelled order is read (no_bare_number), a «A x B x C mm» with no axis names gives nothing. Review network round 5 (2026-12-31): for a shelf «Adâncime utilă: N mm» is its depth (not when the same text also gives «adâncime de gabarit:»); for a switch the D of a labelled «L × H × D» (never of the package).",
+  "no_bare_number": true,
+  "re_by_role": {
+   "rack_shelf": [
+    "^(?!.*(?:rack|dulap|cabinet)\\w*[^,|]{0,25}?\\bcu\\s+ad[aâ]ncime)(?!.*ad[aâ]ncime\\w*\\s+de\\s+gabarit).*?ad[aâ]ncime\\w*(?:\\s+de)?\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
+    "(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*ad[aâ]ncime",
+    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+    "(\\d{2,4}(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*standard\\s+19[\\\"”]?\\s*[x×]\\s*standard\\s+\\d{1,2}\\s*U\\s*\\(\\s*ad[aâ]ncime",
+    "^(?!.*ad[aâ]ncime\\w*\\s+de\\s+gabarit\\s*:)(?!.*(?:rack|dulap|cabinet)\\w*[^,|]{0,25}?\\bcu\\s+ad[aâ]ncime).*?ad[aâ]ncime\\w*\\s+util[aă]\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)"
+   ],
+   "switch": [
+    "^(?!.*(?:rack|dulap|cabinet)\\w*[^,|]{0,25}?\\bcu\\s+ad[aâ]ncime)(?!.*ad[aâ]ncime\\w*\\s+de\\s+gabarit).*?ad[aâ]ncime\\w*(?:\\s+de)?\\s*:?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=cm|mm)",
+    "(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*ad[aâ]ncime",
+    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+    "\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*\\d{2,4}(?:[.,]\\d+)?\\s*[x×]\\s*(\\d{2,4}(?:[.,]\\d+)?)\\s*(?:mm)?\\s*\\(\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*[a-zăâîșțţşA-ZĂÂÎȘȚ]+\\s*[x×]\\s*ad[aâ]ncime",
+    "(\\d{2,4}(?:[.,]\\d+)?)\\s*mm\\s*[x×]\\s*standard\\s+19[\\\"”]?\\s*[x×]\\s*standard\\s+\\d{1,2}\\s*U\\s*\\(\\s*ad[aâ]ncime",
+    "(?<!ambalaj )(?<!ambalaj \\()(?<!ambalajului )(?<!ambalajului \\()(?<!pachetului \\()(?<!coletului \\()\\bL\\s*[×x]\\s*H\\s*[×x]\\s*D\\s*\\)?\\s*:?\\s*\\d+(?:[.,]\\d+)?\\s*(?:mm)?\\s*[×x]\\s*\\d+(?:[.,]\\d+)?\\s*(?:mm)?\\s*[×x]\\s*(\\d+(?:[.,]\\d+)?)\\s*(?=mm)"
+   ]
+  }
  },
  "load_kg": {
   "type": "number",
@@ -317,7 +338,8 @@
    ]
   },
   "port": "category",
-  "note": "the category of the part itself (TIA-568 / ISO 11801). A LIST of categories («Categorie: Cat5e, Cat6, Cat6A, Cat7», «pentru cabluri cat6/6a/7», «compatibilitate și cu cablu cat5e») is never read as the category: the guards skip a category next to «,» or «/» or after «cu / pentru cablu(ri)». Never read from the description (it compares categories) A comma then a NUMBER that is not a category («Cat6, 1U») is not a list (2026-12-02, shop n06 «Patch Panel 12 porturi RJ45 UTP Cat6, 1U»). «cat5» (review network round 4, 2026-12-12): plain «CAT5» cords (shop n11 «Patchcord retea CAT5, 2m»); Category 5 is its own, lower category (TIA/EIA-568-A, 100 MHz), replaced by Cat5e (TIA/EIA-568-B); source: https://en.wikipedia.org/wiki/Category_5_cable («Category 5 cable was superseded by the Category 5e specification»). The rules already rank cat5 below cat5e. «CAT5» inside a model code («RJ45-CAT5-XY», a hyphen on either side) is not read as cat5."
+  "note": "the category of the part itself (TIA-568 / ISO 11801). A LIST of categories («Categorie: Cat5e, Cat6, Cat6A, Cat7», «pentru cabluri cat6/6a/7», «compatibilitate și cu cablu cat5e») is never read as the category: the guards skip a category next to «,» or «/» or after «cu / pentru cablu(ri)». Never read from the description (it compares categories) A comma then a NUMBER that is not a category («Cat6, 1U») is not a list (2026-12-02, shop n06 «Patch Panel 12 porturi RJ45 UTP Cat6, 1U»). «cat5» (review network round 4, 2026-12-12): plain «CAT5» cords (shop n11 «Patchcord retea CAT5, 2m»); Category 5 is its own, lower category (TIA/EIA-568-A, 100 MHz), replaced by Cat5e (TIA/EIA-568-B); source: https://en.wikipedia.org/wiki/Category_5_cable («Category 5 cable was superseded by the Category 5e specification»). The rules already rank cat5 below cat5e. «CAT5» inside a model code («RJ45-CAT5-XY», a hyphen on either side) is not read as cat5. Review network round 5 (2026-12-31): the page sentence that names the product itself («XX este o mufa Keystone Cat6A») is read too (list_cue), so a title «Cat6» against it is a conflict = unknown, never a block on the title alone.",
+  "list_cue": "\\beste\\s+(?:o|un)\\s+(?:mufa|conector|cablu|patch\\s?cord|keystone|jack|panou|patch\\s?panel|cupla|priza|modul)\\b(?:\\s+(?:keystone|jack|modulara?|rj[\\s-]?45|ecranata?|neecranata?|de\\s+retea|u/utp|f/utp|s/ftp|utp|ftp|stp|tip))*\\s*(?=(?:de\\s+)?cat)"
  },
  "shield": {
   "type": "enum",
@@ -438,13 +460,16 @@
    "q": "$q"
   },
   "re": [
+   "^(?=.*?\\b(?:compatibil\\w*\\s+cu|potrivit\\w*\\s+pentru)\\s+cabluri[^.|]{0,30}?\\d{2}\\s*awg\\s+p[aâ]n[aă]\\s+la\\s+(\\d{2})\\s*awg)(?=.*?\\b(?:compatibil\\w*\\s+cu|potrivit\\w*\\s+pentru)\\s+cabluri[^.|]{0,30}?(\\d{2})\\s*awg\\s+p[aâ]n[aă]\\s+la).*?\\d{2}\\s*awg\\s+p[aâ]n[aă]\\s+la\\s+\\d{2}\\s*awg",
    "(?<![\\d.,])(\\d{2})\\s*(?:awg)?\\s*(?:-|–|~|sau|ori|p[aâ]n[aă]\\s+la|/)\\s*(\\d{2})\\s*awg(?!\\d)",
    "\\bawg\\s*(?=(?:22\\s*(?:-|–|~|/)\\s*2[3-6]|23\\s*(?:-|–|~|/)\\s*2[4-6]|24\\s*(?:-|–|~|/)\\s*2[56]|25\\s*(?:-|–|~|/)\\s*26)(?!\\d))(\\d{2})\\s*(?:-|–|~|/)\\s*(\\d{2})",
    "\\bawg\\s*(?=(?:2[3-6]\\s*(?:-|–|~|/)\\s*22|2[4-6]\\s*(?:-|–|~|/)\\s*23|2[56]\\s*(?:-|–|~|/)\\s*24|26\\s*(?:-|–|~|/)\\s*25)(?!\\d))(?=\\d{2}\\s*(?:-|–|~|/)\\s*(\\d{2}))(\\d{2})",
-   "^(?=.*?\\bcompatibil\\w*\\s+cu\\s+fire\\s+(?:de\\s+)?(\\d{2})\\s*(?:awg\\s*)?(?:-|–|~|p[aâ]n[aă]\\s+la)\\s*(\\d{2})\\s*awg)"
+   "^(?=.*?\\bcompatibil\\w*\\s+cu\\s+fire\\s+(?:de\\s+)?(\\d{2})\\s*(?:awg\\s*)?(?:-|–|~|p[aâ]n[aă]\\s+la)\\s*(\\d{2})\\s*awg)",
+   "(?<![\\d.,])(\\d{2})\\s*awg\\s*,\\s*(\\d{2})\\s*awg(?!\\d)",
+   "^(?=.*?\\b(?:compatibil\\w*\\s+cu|potrivit\\w*\\s+pentru)\\s+cabluri[^.|]{0,30}?(\\d{2})\\s*awg\\s*(?:,|p[aâ]n[aă]\\s+la)\\s*(\\d{2})\\s*awg).*?\\d{2}\\s*awg\\s*(?:,|p[aâ]n[aă]\\s+la)\\s*\\d{2}\\s*awg"
   ],
   "port": "awg",
-  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3. Review round 3 (2026-12-12): «compatibil cu fire de 23 până la 26 AWG» names the wires the part itself takes; the use-sentence scope gives a clause after «compatibil cu» to another product, so the last regex matches from the sentence start (a zero-width look-ahead) and the first regex then reads the range and its quote in that sentence.",
+  "note": "the AWG range a plug, keystone or panel takes: «Fire solide de 22AWG până la 26AWG», «23AWG sau 24AWG»; lo = the thickest conductor (smaller AWG number) No word boundary after «AWG»: shop n06 glues the next row («Cabluri acceptate: 22-26 AWGRezistență»). «AWG 26 - 22» (the unit first, the thin end first, Solarix): read as 22-26 (R2 captures the second number first); «AWG 22-26» by R3. Review round 3 (2026-12-12): «compatibil cu fire de 23 până la 26 AWG» names the wires the part itself takes; the use-sentence scope gives a clause after «compatibil cu» to another product, so the last regex matches from the sentence start (a zero-width look-ahead) and the first regex then reads the range and its quote in that sentence. Review network round 5 (2026-12-31): «23AWG, 24AWG» and «23 AWG până la 22 AWG» after «compatibil cu / potrivit pentru cabluri» (the first regex reads the thinner-first order). The thinner-first regex stands FIRST: a description takes the first result of a sentence.",
   "ai_single": "none"
  },
  "conductor_mm": {
@@ -484,7 +509,8 @@
    "patch_cord"
   ],
   "re": [
-   "(?:diametr\\w*\\s+exterior\\w*|diametr\\w*\\s+(?:al\\s+)?cablului|[øØ]\\s*exterior)\\s*:?\\s*(?:de\\s*)?(?:aprox\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?=mm)"
+   "(?:diametr\\w*\\s+exterior\\w*|diametr\\w*\\s+(?:al\\s+)?cablului|[øØ]\\s*exterior)\\s*:?\\s*(?:de\\s*)?(?:aprox\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?=mm)",
+   "(?<![a-z])OD\\s?:?\\s?((?:[2-9]|1\\d)(?:[.,]\\d+)?)\\s*(?=mm)"
   ],
   "to": "mm",
   "port": "outer_diameter_mm",
@@ -727,5 +753,35 @@
   },
   "port": "compat_rack_depth_mm",
   "note": "the rack depths a part is MADE for, as the page lists them: shop n04 «Adâncime rack compatibil (mm)*: 900, 1000, 1100, 1200» (a pure list of numbers), or a title «pentru rack cu adâncime 800 mm» / «pentru rack 19″ cu adâncime de gabarit de 1000 mm» (one value). Rule dev_rack_depth_list (basis list, with the quote)."
+ },
+ "conductor_material": {
+  "type": "enum",
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "conductor",
+   "material conductor",
+   "material",
+   "material fir",
+   "fir"
+  ],
+  "roles": [
+   "network_cable",
+   "patch_cord"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "cca": [
+    "^(?!.*(?:ls[o0]h|lszh|halogen|\\bcpr\\b|euroclas|reactie\\s+la\\s+foc|\\bclasa\\b)).*?(?<![\\w-])(?<!fara )(?<!nu este )cca(?![\\w-])(?!\\s*[-,]?\\s*s[123]\\b)",
+    "(?<!fara )(?<!nu este )(?:alumini\\w+\\s+(?:placat|acoperit|cuprat)\\w*\\s+(?:cu\\s+)?cupru|copper[\\s-]+clad\\s+alumin\\w+)"
+   ]
+  },
+  "port": "conductor_material",
+  "note": "copper-clad aluminium (CCA) conductor, named in the title or the sheet. «Cca» is also a fire reaction class: a text that names LSZH, CPR, «clasa» or «-s1» is not read as the material."
  }
 }

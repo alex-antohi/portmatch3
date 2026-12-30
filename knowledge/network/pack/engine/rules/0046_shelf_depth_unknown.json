@@ -7,23 +7,29 @@
  ],
  "basis": "physical",
  "applies": {
-  "all": [
-   {
-    "p": "h.device_depth_mm",
-    "truthy": true
-   },
-   {
-    "p": "sp.device_depth_mm",
-    "falsy": true
-   }
-  ]
+  "p": "h.device_depth_mm",
+  "truthy": true
  },
- "note": "decision N6 (lead, 2026-12-12, review network round 4): a device buyer («caut un rack», he gave the depth of his device) sees shelves too; a shelf with no depth of its own on the page is unknown for him, never «se potrivește» by load only. A page list of rack depths («pentru rack 19″ cu adâncime de gabarit de 450 mm») is about the rack, not the device, so it does not lift this.",
+ "note": "decision N6 (lead, 2026-12-12, review network round 4): a device buyer («caut un rack», he gave the depth of his device) sees shelves too; a shelf with no depth of its own on the page is unknown for him, never «se potrivește» by load only. A page list of rack depths («pentru rack 19″ cu adâncime de gabarit de 450 mm») is about the rack, not the device, so it does not lift this. Review network round 5 (2026-12-31): a device deeper than the shelf is unknown too (no source says how far it may stand over).",
  "cases": [
   {
-   "when": true,
+   "when": {
+    "p": "sp.device_depth_mm",
+    "falsy": true
+   },
    "lvl": "unknown",
    "msg": "Nu știm: pagina nu scrie adâncimea raftului; verifică dacă aparatul tău de {h.device_depth_mm|fmt} mm stă pe el."
+  },
+  {
+   "when": {
+    "p": "h.device_depth_mm",
+    "gt": {
+     "path": "sp.device_depth_mm.v"
+    }
+   },
+   "lvl": "unknown",
+   "quote": "sp.device_depth_mm.q",
+   "msg": "Nu știm: raftul are {sp.device_depth_mm.v|fmt} mm adâncime, iar aparatul tău {h.device_depth_mm|fmt} mm; verifică dacă stă pe el."
   }
  ],
  "verified": true,

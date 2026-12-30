@@ -768,3 +768,103 @@ def test_review4_cat5_cord_warns_a_cat6_buyer(pack):
     rows = [R(96, 'Patchcord retea CAT5, 2m, galben', ['Patch cord'], {'Ecranare': 'Neecranat (UTP)'})]
     _, res = _verdicts(pack, rows, (('96', _host('Instalare Cat6 UTP')),))
     assert res[0]['lvl'] == 'warn' and any(p['slot'] == 'cat_sys' and p['lvl'] == 'warn' for p in res[0]['parts']), res[0]
+
+
+# ---------------------------------------------------------------- review network round 5 (2026-12-31)
+def _sp(pack, role, title, spec=None, desc=''):
+    row = R(70, title, [], spec or {}, desc)
+    mapped, _ = map_attrs.map_all([row], pack, {'70': role})
+    return {a: _val(v) for a, v in mapped['70']['sp'].items()}, mapped['70']['conflicts']
+
+
+@pytest.mark.parametrize('title,desc,want,conflict', [
+    ('Mufa ecranata RJ-45 UTP Cat.6 tool-less XX1', 'XX1 este o mufa Keystone Cat6A ecranata.', None, True),
+    ('Mufa Keystone Cat6A ecranata XX2', 'XX2 este o mufa Keystone Cat6 ecranata.', None, True),
+    ('Mufa Keystone Cat6 ecranata XX3', 'XX3 este o mufa Keystone Cat6 ecranata.', 'cat6', False),
+    ('Cablu UTP Cat6, rola 305m', 'Este un cablu mai bun decat Cat6A.', 'cat6', False),   # a comparison, not a self description
+    ('Mufa Keystone Cat6 XX4', 'Se foloseste cu un patch panel Cat6A.', 'cat6', False),   # another product
+])
+def test_review5_title_and_page_category_differ(pack, title, desc, want, conflict):
+    sp, conf = _sp(pack, 'keystone' if 'Mufa' in title else 'network_cable', title, desc=desc)
+    assert sp.get('category') == want and ('category' in conf) == conflict, (sp, conf)
+
+
+@pytest.mark.parametrize('role,spec,want', [
+    ('rack_shelf', {'Date tehnice': 'Adâncime utilă: 650 mm Incarcare statica: 60 Kg'}, 650),
+    ('rack_shelf', {'Date tehnice': 'Adâncime utilă: 350 mm Adâncime de gabarit: 390 mm'}, None),   # two depths: not the part's overall one
+    ('cable_manager', {'Date tehnice': 'Adâncime utilă: 650 mm'}, None),
+])
+def test_review5_shelf_usable_depth(pack, role, spec, want):
+    assert _sp(pack, role, 'Raft fix pentru rack 19″', spec)[0].get('device_depth_mm') == want
+
+
+@pytest.mark.parametrize('title,want', [
+    ('Rack 12U, 530×400 mm, montare pe perete', 400),
+    ('Cabinet de perete 19″, 4U 520x450 mm', 450),
+    ('Rack perete 4U 19\'\' 542X400, 50 kg', 400),
+    ('Cabinet Rack 19″ 18U 600x450x910mm', 450),      # 910 can only be the height, 450 cannot be the height of 18U
+    ('Cabinet rack 6U 600x368x450', None),            # which is the depth? not certain
+    ('Rack 4U, 530x400x200 mm', None),
+    ('Rack 9U 450x600', None),                        # first number is no cabinet width
+])
+def test_review5_rack_depth_from_the_title(pack, title, want):
+    assert _sp(pack, 'rack', title)[0].get('rack_depth_mm') == want
+
+
+def test_review5_switch_depth_from_labelled_l_h_d(pack):
+    t = 'Switch cu 4 porturi'
+    assert _sp(pack, 'switch', t, desc='Dimensiune (L × H × D): 440 mm × 44 mm × 220,8 mm')[0].get('device_depth_mm') == 220.8
+    assert _sp(pack, 'switch', t, desc='Dimensiune (L × H × D): 440 × 44 × 220,8 mm')[0].get('device_depth_mm') == 220.8
+    assert 'device_depth_mm' not in _sp(pack, 'switch', t, desc='Dimensiuni ambalaj (L × H × D): 500 × 100 × 300 mm')[0]
+    assert 'device_depth_mm' not in _sp(pack, 'switch', t, desc='Dimensiune: 440 × 44 × 220 mm')[0]
+
+
+@pytest.mark.parametrize('role,title,desc,attr,want', [
+    ('patch_cord', 'Patch cord Cat6A FTP 32AWG OD4.0mm, 0.5m', '', 'outer_diameter_mm', 4.0),
+    ('patch_cord', 'Patch cord Cat6 UTP OD 6,2 mm', '', 'outer_diameter_mm', 6.2),
+    ('switch', 'Switch 24 porturi', 'Se poate instala intr-un rack standard de 19 inchi.', 'mount_width_in', '19'),
+    ('rj45_plug', 'Mufa RJ45 Cat6 UTP', 'Mufa este compatibila cu cabluri UTP Cat6 23AWG, 24AWG.', 'awg_range', (23, 24)),
+    ('rj45_plug', 'Mufa RJ45 Cat6A', 'Potrivit pentru cabluri LAN de 23 AWG până la 22 AWG.', 'awg_range', (22, 23)),
+    ('cable_manager', 'Organizator de cabluri 1U', 'Dimensiuni de gabarit: 70 mm x standard 19" x standard 1U (adâncime x lățime x înălțime)',
+     'device_depth_mm', 70),
+])
+def test_review5_small_values(pack, role, title, desc, attr, want):
+    assert _sp(pack, role, title, desc=desc)[0].get(attr) == want
+
+
+@pytest.mark.parametrize('title,spec,want', [
+    ('Cablu FTP cu sufa Cat6 exterior CCA', {}, 'cca'),
+    ('Cablu UTP Cat5e', {'Conductor': 'Aluminiu placat cu cupru'}, 'cca'),
+    ('Cablu UTP Cat6 LSOH Cca 305m', {}, None),            # Cca = a fire class
+    ('Cablu UTP Cat6, clasa Cca-s1a,d1,a1', {}, None),
+    ('Cablu UTP Cat6 cupru, fara CCA', {}, None),
+])
+def test_review5_cca_value(pack, title, spec, want):
+    assert _sp(pack, 'network_cable', title, spec)[0].get('conductor_material') == want
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review5_cca_warns_and_never_blocks(pack):
+    rows = [R(97, 'Cablu FTP Cat6 exterior CCA', ['Cabluri'], {'Categorie': 'Cat6'})]
+    _, res = _verdicts(pack, rows, (('97', _host('Instalare Cat6 UTP')), ('97', {})))
+    part = [p for p in res[0]['parts'] if p['slot'] == 'conductor_material']
+    assert part and part[0]['lvl'] == 'warn' and res[0]['lvl'] == 'warn', res[0]
+    assert not any(p['slot'] == 'conductor_material' for p in res[1]['parts'])
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review5_shelf_load_against_all_equipment_is_unknown(pack):
+    rows = [R(98, 'Raft fix pentru rack 19″, 1U', ['Polițe rack 19”'],
+              {'Număr unități': '1U', 'Flanșe de montaj': '19″', 'Sarcină maximă': '60 kg', 'Adâncime': '750 mm'})]
+    _, res = _verdicts(pack, rows, (('98', _host('Echipamente 19″ de 30U')), ('98', _host('Aparat 19″ de 2U'))))
+    big = [p for p in res[0]['parts'] if p['slot'] == 'rack_load']
+    assert big[0]['lvl'] == 'unknown' and res[0]['lvl'] != 'block', res[0]
+    assert [p['lvl'] for p in res[1]['parts'] if p['slot'] == 'rack_load'] == ['fits'], res[1]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review5_device_deeper_than_the_shelf_is_unknown(pack):
+    rows = [R(99, 'Poliță rack 19″, 1U', ['Polițe rack 19”'],
+              {'Număr unități': '1U', 'Flanșe de montaj': '19″', 'Sarcină maximă': '60 kg', 'Date tehnice': 'Adâncime utilă: 350 mm'})]
+    _, res = _verdicts(pack, rows, (('99', _host('Aparat 19″ de 2U')),))   # 450 mm deep device
+    assert res[0]['lvl'] == 'unknown' and any(p['slot'] == 'shelf_depth' and p['lvl'] == 'unknown' for p in res[0]['parts']), res[0]

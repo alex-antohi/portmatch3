@@ -1,0 +1,62 @@
+{
+ "id": "cca_cable",
+ "slot": "conductor_material",
+ "kind": "table",
+ "roles": [
+  "network_cable",
+  "patch_cord"
+ ],
+ "basis": "practice",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.conductor_material.k",
+    "eq": "cca"
+   },
+   {
+    "any": [
+     {
+      "p": "h.system_cat",
+      "in": [
+       "cat5e",
+       "cat6",
+       "cat6a"
+      ]
+     },
+     {
+      "p": "h.required_cat",
+      "in": [
+       "cat5e",
+       "cat6",
+       "cat6a"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "note": "lead decision (2026-12-31): a CCA cable warns a buyer of a Cat5e / Cat6 / Cat6A installation; never a block.",
+ "cases": [
+  {
+   "when": true,
+   "lvl": "warn",
+   "quote": "sp.conductor_material.q",
+   "msg": "Atenție: firele sunt din aluminiu placat cu cupru (CCA), nu din cupru; un astfel de cablu nu respectă standardele de categorie."
+  }
+ ],
+ "verified": true,
+ "evidence": "maker_quote",
+ "evidence_id": "fluke_cca",
+ "evidence_url": "https://www.flukenetworks.com/blog/cabling-chronicles/cca-not-worth-savings-or-risk",
+ "evidence_quote": "Not only are they non-standards compliant",
+ "evidence_ids": [
+  "fluke_cca"
+ ],
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://www.flukenetworks.com/blog/cabling-chronicles/cca-not-worth-savings-or-risk",
+  "quote": "Not only are they non-standards compliant",
+  "text": "a tester maker: cables with copper-clad aluminium conductors do not comply with the cabling standards; warning only"
+ }
+}

@@ -171,7 +171,8 @@
    "quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
    "rules": [
     "rack_load",
-    "rack_load_unknown"
+    "rack_load_unknown",
+    "rack_load_shelf"
    ],
    "read": "2026-12-11",
    "note": "Tripp Lite SRW12US: the rated load of a cabinet is a maker value; more weight than the rating is a safety block with the page quote of the product."
@@ -183,7 +184,8 @@
    "quote": "The total static load capacity when using only one mounting level",
    "rules": [
     "rack_load",
-    "rack_load_unknown"
+    "rack_load_unknown",
+    "rack_load_shelf"
    ],
    "read": "2026-12-11",
    "note": "Rittal (rack maker) VX IT 5329111: «Static load capacity up to 7,500 N ... acc. to UL 2416». The load is rated by the maker."
@@ -498,6 +500,17 @@
    ],
    "read": "2026-12-11",
    "note": "Wikipedia «Schuko»: the hybrid CEE 7/7 plug; «Schuko sockets can accept two-pin unearthed Europlug (CEE 7/16)»."
+  },
+  {
+   "id": "fluke_cca",
+   "kind": "reference",
+   "url": "https://www.flukenetworks.com/blog/cabling-chronicles/cca-not-worth-savings-or-risk",
+   "quote": "Not only are they non-standards compliant",
+   "rules": [
+    "cca_cable"
+   ],
+   "read": "2026-12-31",
+   "note": "Fluke Networks blog, about cables made with copper clad aluminum (CCA) conductors; the same page: aluminium has about 55 % more resistance than copper."
   }
  ]
 }

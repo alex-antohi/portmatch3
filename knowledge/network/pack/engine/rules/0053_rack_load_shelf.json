@@ -1,0 +1,58 @@
+{
+ "id": "rack_load_shelf",
+ "slot": "rack_load",
+ "kind": "table",
+ "roles": [
+  "rack_shelf"
+ ],
+ "basis": "safety",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.load_kg",
+    "truthy": true
+   },
+   {
+    "p": "h.equipment_kg",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "lead decision (2026-12-31, review network round 5): equipment_kg is the weight of ALL the equipment of a buyer who looks for a rack. One shelf does not carry all of it: a smaller shelf rating is unknown, never a block; a rating at or above the total holds any part of it.",
+ "cases": [
+  {
+   "when": {
+    "p": "h.equipment_kg",
+    "gt": {
+     "path": "sp.load_kg.v"
+    }
+   },
+   "lvl": "unknown",
+   "quote": "sp.load_kg.q",
+   "msg": "Nu știm: raftul duce {sp.load_kg.v|fmt} kg, iar toate echipamentele tale au {h.equipment_kg|fmt} kg; depinde ce pui pe raft."
+  },
+  {
+   "when": true,
+   "lvl": "fits",
+   "quote": "sp.load_kg.q",
+   "msg": "Se potrivește: duce {sp.load_kg.v|fmt} kg, echipamentele tale au {h.equipment_kg|fmt} kg."
+  }
+ ],
+ "evidence_id": "tl_wall_load",
+ "evidence_url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+ "evidence_quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
+ "evidence_note": "the rated load is the maker value written on the page (quote sp.load_kg.q); the page quote is the basis of each block",
+ "evidence_ids": [
+  "tl_wall_load",
+  "rittal_load"
+ ],
+ "evidence": "maker_quote",
+ "verified": true,
+ "src": {
+  "kind": "maker_sheet",
+  "verified": true,
+  "url": "https://assets.tripplite.com/product-pdfs/en/srw12us.pdf",
+  "quote": "maximum load capacity of 200 pounds (90.7 kilograms)",
+  "text": "the maker rates the load of a cabinet or shelf; more weight than the rating is unsafe (safety, with the product page quote)"
+ }
+}
