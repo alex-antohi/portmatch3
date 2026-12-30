@@ -94,31 +94,11 @@ def open_shop(domain, opener=None, delay=1.0, sleep=time.sleep):
             f.load_robots()
             return f
         except CrawlStop as e:
-            twin = _twin_of(e, host)
-            if not twin:
+            m = _OTHER_HOST.search(e.reason or '')
+            if not (m and _twin(m.group(1), host)) or m.group(1).lower() == host:
                 raise
-            host = twin
+            host = m.group(1).lower()
     raise CrawlStop('redirect loop between %s and its www twin' % domain)
-
-
-def _twin_of(e, host):
-    """the www twin of `host` that a CrawlStop redirect names, or None"""
-    m = _OTHER_HOST.search(e.reason or '')
-    other = m.group(1).lower() if m else ''
-    return other if other != host.lower() and _twin(other, host) else None
-
-
-def _find_feed(domain, opener, delay, sleep):
-    """(fetcher, first feed or None); a feed URL that redirects to the www twin restarts the search there, once"""
-    f = open_shop(domain, opener, delay, sleep)
-    try:
-        return f, next(FEED.feed_attempts({}, f, max_pages=MAX_PAGES), None)
-    except CrawlStop as e:
-        twin = _twin_of(e, f.host)
-        if not twin:
-            raise
-    f = open_shop(twin, opener, delay, sleep)
-    return f, next(FEED.feed_attempts({}, f, max_pages=MAX_PAGES), None)
 
 
 def scan_shop(domain, niche=None, max_products=MAX_PRODUCTS, opener=None, delay=1.0, sleep=time.sleep):
@@ -127,8 +107,9 @@ def scan_shop(domain, niche=None, max_products=MAX_PRODUCTS, opener=None, delay=
     row = {'domain': domain, 'niche': niche, 'origin': None, 'status': 'no_feed', 'source': None, 'kind': None, 'products_checked': 0,
            'issues': {}, 'not_exposed': [], 'requests': 0, 'seconds': 0.0, 'reason': None}
     try:
-        f, found = _find_feed(domain, opener, delay, sleep)
+        f = open_shop(domain, opener, delay, sleep)
         row['origin'] = f.origin
+        found = next(FEED.feed_attempts({}, f, max_pages=MAX_PAGES), None)
         if found:
             label, raws = found
             raws = raws[:max_products]

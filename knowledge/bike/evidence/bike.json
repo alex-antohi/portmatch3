@@ -52,7 +52,6 @@
    "rules": [
     "tube_width",
     "tube_width_missing",
-    "tube_width_far",
     "tube_width_in"
    ],
    "read": "2026-12-11",
@@ -710,7 +709,7 @@
    "url": "https://www.schwalbe.com/en/technology-faq/tube/",
    "quote": "For larger widths, a different product is required.",
    "rules": [
-    "tube_width_far"
+    "tube_width"
    ],
    "read": "2026-12-31",
    "note": "Schwalbe tube FAQ: a tube has a maximum tyre width."

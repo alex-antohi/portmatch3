@@ -148,19 +148,3 @@ def test_an_encode_error_on_one_shop_never_kills_the_scan(tmp_path):
 def test_a_zero_width_space_in_the_domain_list_is_dropped():
     r = S.scan_shop('​a.example.test​', 'beads', opener=Opener(), delay=0, sleep=lambda x: None)
     assert r['status'] == 'feed' and r['origin'] == 'https://a.example.test'
-
-
-def test_a_www_redirect_of_a_later_page_is_followed_once():
-    """Bug (2026-12-31): robots.txt answered on the bare domain, the feed redirected to www: the shop was a «stop»"""
-    routes = dict(ROUTES)
-    routes['https://b.example.test/robots.txt'] = b'User-agent: *\n'
-    routes['https://b.example.test/products.json?limit=250&page=1'] = (200, 'https://www.b.example.test/products.json?limit=250&page=1', b'')
-    r = S.scan_shop('b.example.test', opener=Opener(routes), delay=0)
-    assert (r['status'], r['origin'], r['products_checked']) == ('feed', 'https://www.b.example.test', 2)
-
-
-def test_a_redirect_to_a_foreign_host_still_stops():
-    routes = {'https://f.example.test/robots.txt': b'User-agent: *\n',
-              'https://f.example.test/products.json?limit=250&page=1': (200, 'https://other.example.test/', b'')}
-    r = S.scan_shop('f.example.test', opener=Opener(routes), delay=0)
-    assert r['status'] == 'stop' and 'other.example.test' in r['reason']

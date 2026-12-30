@@ -690,7 +690,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('1', P51, {}, 'block', 'pf'),
     ('2', P58, {}, 'fits', None),                                    # 58,35 mm: the size the maker recommends for 58 mm baskets
     ('3', P58, {}, 'warn', 'pf'),                                    # 58,5 mm tamper: Decent does not recommend it, a warning
-    ('4', P58, {}, 'block', 'pf'),                                   # 51 mm on 58: 7 mm under, a wide untamped ring
+    ('4', P58, {}, 'warn', 'pf'),                                    # 51 mm on 58: a wide untamped ring; no source gives a limit, so a warning
     ('4', P51, {}, 'fits', None),
     ('5', P54, {}, 'warn', 'pf'),
     ('6', P58, {}, 'unknown', 'pf'),                                 # the 58,35 band is for tampers only
@@ -794,7 +794,7 @@ EXPECT = [   # (row id, host, extra buyer values, level, slot that decides or No
     ('205', DG, {}, 'warn', 'capsule_note'),
     ('206', DG, {}, 'unknown', 'capsule'),                          # no system read: never a fit
     ('189', P54, {}, 'fits', None),                                  # inside the page range 53-54
-    ('189', P58, {}, 'block', 'pf_range'),                            # 4 mm under the portafilter: a wide untamped ring, as pf_tool_size
+    ('189', P58, {}, 'warn', 'pf_range'),                            # 4 mm under the portafilter: a wide untamped ring, as pf_tool_size
     ('189', P51, {}, 'block', 'pf_range'),                           # a tool larger than the portafilter does not enter: the page quote is the basis
     ('184', AQC, {}, 'unknown', 'water_filter'),                     # a bean-to-cup machine that names no filter
     # round 6: review round 3
@@ -863,8 +863,8 @@ FIX_ROWS = [
 
 @pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
 def test_fix_tool_size_gap(pack):
-    cases = [('901', {'pf_class': '58'}, 'block'), ('901', {'pf_class': '54'}, 'block'), ('901', {'pf_class': '53'}, 'warn'),
-             ('902', {'pf_class': '58'}, 'warn'), ('903', {'pf_class': '58'}, 'block'), ('904', {'pf_class': '58'}, 'warn'),
+    cases = [('901', {'pf_class': '58'}, 'warn'), ('901', {'pf_class': '54'}, 'warn'), ('901', {'pf_class': '53'}, 'warn'),
+             ('902', {'pf_class': '58'}, 'warn'), ('903', {'pf_class': '58'}, 'warn'), ('904', {'pf_class': '58'}, 'warn'),
              ('905', {'pf_class': '58'}, 'warn'), ('906', {'pf_class': '54'}, 'unknown'), ('905', {'pf_class': '57'}, 'block')]
     res = _verdicts(pack, FIX_ROWS, [(i, h) for i, h, _ in cases])
     assert [r['lvl'] for r in res] == [lvl for _, _, lvl in cases]

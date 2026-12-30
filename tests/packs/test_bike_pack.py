@@ -676,8 +676,8 @@ EXPECT3 = [   # (row id, host, extra, level, slot that decides or None)
     ('206', {}, ROAD54, 'fits', None),
     ('207', MTB29, {}, 'unknown', 'bsd'),
     ('207', MTB29, {}, 'unknown', 'valve'),                               # a Presta tube in a car-valve hole: a grommet (warn) under the unknown
-    ('209', MTB29, {}, 'block', 'tube_width'),                             # fix 4: never fits the 57 mm buyer
-    ('219', MTB29, {}, 'block', 'tube_width'),
+    ('209', MTB29, {}, 'warn', 'tube_width'),                             # fix 4: never fits the 57 mm buyer
+    ('219', MTB29, {}, 'warn', 'tube_width'),
     ('210', ROAD, {}, 'fits', None),
     ('210', {}, {'bsd': '622', 'rim_valve': 'presta', 'tyre_width_mm': 45}, 'warn', 'tube_width'),
     ('211', MTB29, {}, 'unknown', 'tube_width'),                          # fix 4: a tube with no width range
@@ -933,7 +933,7 @@ def test_fix_verdicts(pack):
         R(920, 'Pipa ghidon A-Head 1 1/8" 25.4', [], {}),
     ]
     w = lambda x: {'tyre_width_mm': x, 'bsd': '622', 'rim_valve': 'presta'}
-    cases = [('911', w(57), 'block'), ('911', w(32), 'warn'), ('912', w(32), 'warn'), ('912', {'bsd': '584', 'rim_valve': 'presta', 'tyre_width_mm': 57}, 'warn'),
+    cases = [('911', w(57), 'warn'), ('911', w(32), 'warn'), ('912', w(32), 'warn'), ('912', {'bsd': '584', 'rim_valve': 'presta', 'tyre_width_mm': 57}, 'warn'),
              ('913', {'tyre_width_mm': 47}, 'unknown'), ('914', w(40), 'warn'), ('914', w(34), 'warn'), ('914', w(50), 'unknown'),
              ('915', {'rotor_mount': 'centerlock'}, 'block'), ('915', {'rotor_mount': 'six_bolt'}, 'fits'),
              ('916', {'rotor_mount': 'centerlock'}, 'unknown'), ('916', {'rotor_mount': 'six_bolt'}, 'unknown'),

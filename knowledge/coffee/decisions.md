@@ -252,8 +252,8 @@ The review of round 5 (docs/GOAL_STATUS.md «Review coffee (2026-12-12, round 3)
 
 ## Fix round 2026-12-31 (independent test)
 
-- `pf_tool_size` / `pf_range`: a tamper or leveler 3 mm or more below the basket class blocks (physical: it leaves a wide untamped ring,
-  Decent basket page); smaller gaps still warn. The 3 mm limit is our decision.
+- `pf_tool_size` / `pf_range`: a tamper or leveler below the basket class warns at any gap. The test wanted a block for a far too small
+  tool, but no source gives a limit, and an assumed limit never blocks. Open: a maker page that states the smallest usable size.
 - A 58.4-58.55 mm tamper on a 58 mm class machine warns: a precision size, tight in some baskets (Decent does not recommend 58.5).
   54.3 on a 54 mm machine stays «nu știm»: it is made for 54.3 mm baskets.
 - Read from the page: burr sets by a «cuțite plate/conice» title; more «not for induction» wordings; a Timemore paper filter

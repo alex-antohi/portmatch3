@@ -146,7 +146,7 @@ smaller wheel, and a 100 mm smaller rim leaves the tube folded inside the tyre; 
 
 | id | what | why | basis |
 |---|---|---|---|
-| F1 | `tube_width_far` blocks a tube whose top width is far below the tyre (about 1.5 times); smaller gaps still warn | a far too narrow tube is stretched thin and fails | physical (Park Tool, Schwalbe tube FAQ); the limit is our decision |
+| F1 | a tube far too narrow for the tyre stays a warning (`tube_width`) | the test wanted a block, but no source gives a limit, and an assumed limit never blocks | practice (Park Tool, Schwalbe tube FAQ) |
 | F2 | a tube for another rim diameter warns (`tube_bsd`), no longer «nu știm»; never a block | close diameters only sometimes share a tube | practice (Park Tool, Schwalbe) |
 | F3 | «Ventil Auto» read as car valve; inch ranges read as tube width, used by `tube_width_in` only when no mm range | inch names are nominal, so only a warning | practice |
 | F4 | quill stems get the stem role; `stem_fork` blocks a quill stem on a threadless fork; new buyer slot fork_type | a quill stem goes inside a threaded steerer | standard (Sheldon Brown, Park Tool) |
