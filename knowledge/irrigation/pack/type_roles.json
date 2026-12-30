@@ -16,5 +16,6 @@
  "irrigation_filter": "irrigation_filter",
  "pressure_reducer": "pressure_reducer",
  "garden_pump": "garden_pump",
- "irrigation_kit": "irrigation_kit"
+ "irrigation_kit": "irrigation_kit",
+ "pond_pump": "pond_pump"
 }

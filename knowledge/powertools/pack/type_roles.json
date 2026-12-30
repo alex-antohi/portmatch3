@@ -17,5 +17,6 @@
  "jigsaw_blade": "jigsaw_blade",
  "oscillating_blade": "oscillating_blade",
  "tool_battery": "tool_battery",
- "tool_charger": "tool_charger"
+ "tool_charger": "tool_charger",
+ "core_bit": "core_bit"
 }

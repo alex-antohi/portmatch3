@@ -185,6 +185,11 @@
  ],
  "veto": [
   {
+   "role": "drill_bit",
+   "re": "^\\s*(?:dalt|spit[\\s,])",
+   "to": "sds_chisel"
+  },
+  {
    "role": "abrasive_disc",
    "re": "^polizor\\w*",
    "to": "angle_grinder"

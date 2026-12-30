@@ -14,5 +14,9 @@
  "source_lph": "debitul sursei (l/h)",
  "emitter_count": "numărul de picurătoare sau aspersoare",
  "water_depth_m": "adâncimea apei (m)",
- "lift_m": "înălțimea de ridicare a apei (m)"
+ "lift_m": "înălțimea de ridicare a apei (m)",
+ "hose_text": "mărimea furtunului din text",
+ "thread_sizes": "mărimile de filet",
+ "thread_ends": "capetele filetate",
+ "inlet_fi": "filetul de la intrare"
 }

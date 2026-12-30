@@ -15,5 +15,7 @@
  "battery_ah": "capacitatea acumulatorului (Ah)",
  "voltage_v": "tensiunea (V)",
  "osc_interface": "prinderea accesoriului multitool",
- "power_source": "alimentarea sculei (cu acumulator sau cu fir)"
+ "power_source": "alimentarea sculei (cu acumulator sau cu fir)",
+ "blade_rings": "inelele de reducție incluse (mm)",
+ "rings_note": "inele de reducție pomenite pe pagină"
 }

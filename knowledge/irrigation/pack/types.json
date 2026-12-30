@@ -10,7 +10,8 @@
   ],
   "ports": [
    "hose_in",
-   "max_bar"
+   "max_bar",
+   "hose_text"
   ],
   "pack_size": null,
   "seen_on": []
@@ -26,7 +27,8 @@
    "reparator furtun"
   ],
   "ports": [
-   "hose_in"
+   "hose_in",
+   "hose_text"
   ],
   "pack_size": null,
   "seen_on": []
@@ -43,7 +45,9 @@
   "ports": [
    "thread_in",
    "thread_gender",
-   "thread_std"
+   "thread_std",
+   "thread_sizes",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -106,7 +110,8 @@
    "thread_in",
    "thread_gender",
    "thread_std",
-   "max_bar"
+   "max_bar",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -124,7 +129,8 @@
   "ports": [
    "thread_in",
    "thread_gender",
-   "thread_std"
+   "thread_std",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -161,7 +167,8 @@
    "pipe_od_mm",
    "thread_in",
    "thread_gender",
-   "thread_std"
+   "thread_std",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -198,7 +205,8 @@
    "thread_std",
    "max_bar",
    "work_bar",
-   "flow_lph"
+   "flow_lph",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -218,7 +226,8 @@
    "thread_std",
    "valve_v",
    "max_bar",
-   "work_bar"
+   "work_bar",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -238,7 +247,9 @@
    "thread_std",
    "valve_v",
    "max_bar",
-   "work_bar"
+   "work_bar",
+   "inlet_fi",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -257,7 +268,8 @@
    "thread_in",
    "thread_gender",
    "thread_std",
-   "max_bar"
+   "max_bar",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -273,7 +285,8 @@
   "ports": [
    "thread_in",
    "thread_gender",
-   "thread_std"
+   "thread_std",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -294,7 +307,8 @@
    "thread_gender",
    "thread_std",
    "suction_m",
-   "head_m"
+   "head_m",
+   "thread_ends"
   ],
   "pack_size": null,
   "seen_on": []
@@ -308,6 +322,21 @@
    "kit picurare"
   ],
   "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "irrigation.pond_pump",
+  "name_ro": "Pompă pentru iaz sau fântână arteziană",
+  "role": "host",
+  "aliases_ro": [
+   "pompa iaz",
+   "pompa de iaz",
+   "pompa fantana arteziana"
+  ],
+  "ports": [
+   "head_m"
+  ],
   "pack_size": null,
   "seen_on": []
  }

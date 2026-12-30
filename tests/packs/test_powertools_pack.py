@@ -25,7 +25,7 @@ V1_RULES = ['bit_drive', 'charger_sys', 'battery_sys', 'adapter_from', 'adapter_
             'cutoff_collet', 'bit_shank', 'bit_diameter', 'anchor_metal_load', 'anchor_plastic_load', 'hammer_mode']   # the 15 engine rules of the v1 pack `diy`
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 MAKERS_OR_STANDARDS = {'bosch-pt.co.in', 'www.bosch-pt.com.au', 'bosch-pt.com', 'www.bosch-professional.com', 'www.boschtools.com', 'www.ampshare.com',
-                       'makitatools.com', 'www.makita.co.nz', 'www.milwaukeetool.com', 'www.metabo.com', 'fein.com', 'baer.tools', 'ruko.de',
+                       'makitatools.com', 'www.makita.co.nz', 'www.milwaukeetool.com', 'www.metabo.com', 'metabo.com', 'fein.com', 'baer.tools', 'ruko.de',
                        'www.weilerabrasives.com', 'www.safework.nsw.gov.au', 'www.iso.org', 'www.cen.eu', 'www.einhell.co.uk', 'uk.milwaukeetool.eu'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
@@ -408,7 +408,7 @@ def test_shop_rows_values(built):
     assert sp['9'] == {'disc_mm': 125, 'grinder_mount': 'x_lock'}   # X-LOCK and 22,23 on one page: the X-LOCK mount (refine)
     assert sp['10'] == {'disc_mm': 115}
     assert sp['11'] == {'blade_mm': 190, 'blade_bore': ['30'], 'blade_max_rpm': 8000}   # «48 dinți» is never a bore
-    assert sp['12'] == {'blade_mm': 165, 'blade_bore': ['20', '30']}   # the reducing ring the page lists is one more bore
+    assert sp['12'] == {'blade_mm': 165, 'blade_bore': ['20', '30'], 'blade_rings': ['20'], 'rings_note': 'mentioned'}   # the reducing ring the page lists is one more bore
     assert sp['14'] == {'battery_platform': 'makita_lxt', 'battery_ah': 5} and sp['15'] == {'battery_platform': 'milwaukee_m18', 'battery_ah': 5}
     assert sp['16'] == {'battery_platform': 'makita_lxt'} and sp['17'] == {'battery_platform': 'makita_lxt'}
     assert sp['18'] == {'battery_ah': 2}   # «18V» alone is no platform
@@ -596,3 +596,71 @@ def test_engine_verdicts_on_shop_rows(pack, built):
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS if roles[r['id']] not in ('uncertain', 'drop')])
         assert not [x for x in empty if x['lvl'] == 'block']   # an empty host never blocks
+
+
+# ---------------------------------------------------------------- error classes of 2026-12-31 (invented rows)
+ERR_ROWS = [
+    R(901, 'Dalta plata SDS-plus 250 mm', [], {}),
+    R(902, 'Burghiu SDS-plus pentru beton 6x110 mm', [], {}),
+    R(903, 'Dalta ingusta HEX 28 mm x 400 mm pentru ciocan demolator', [], {}),
+    R(904, 'Burghiu metal HSS DIN 338 4 mm', [], {}),
+    R(905, 'Burghiu HSS 8 mm', [], {'Suport pentru scule': 'în formă de hexagon'}),
+    R(906, 'Burghiu HSS 9 mm', [], {'Sistem prindere': 'Cilindrica'}),
+    R(907, 'Carota diamantata pentru polizor unghiular M14, 35 mm', [], {}),
+    R(908, 'Carota diamantata pentru beton 68 mm', [], {}),
+    R(909, 'Panza circulara 185 x 30 mm 36 dinti', [], {}, 'Pachetul contine 3 inele de reductie pentru gauri de 16 mm, 20 mm si 25.4 mm.'),
+    R(910, 'Panza circulara 185 x 30 mm 40 dinti', [], {}, 'Potrivita pentru diverse axe datorita inelelor de reductie incluse.'),
+    R(911, 'Panza circulara 185 x 30 mm 24 dinti', [], {}, 'Inelele de reductie 20 mm nu sunt incluse.'),
+    R(912, 'Disc diamantat continuu 125x2x25.4 mm ceramica', [], {}),
+    R(913, 'Incarcator 6 porturi Milwaukee M1418 C6', [], {}, 'Sistem compatibil M14™ si M18™.'),
+    R(914, 'Masina de gaurit cu acumulator Bosch Professional GSR 18V-90', [], {}),
+    R(915, 'Masina de gaurit cu acumulator Bosch GSB 18V', [], {}),
+    R(916, 'Burghiu lemn elicoidal HEX 28x400x330', [], {}),
+]
+ERR_EXPECT = [   # (row, host, level, slot or None)
+    ('901', {'tool_holder': 'jaw_chuck'}, 'block', 'action'),
+    ('902', {'tool_holder': 'jaw_chuck'}, 'warn', 'shank'),
+    ('903', {'tool_holder': 'sds_plus'}, 'block', 'shank'),
+    ('903', {'tool_holder': 'jaw_chuck'}, 'block', 'shank'),
+    ('904', {'tool_holder': 'sds_plus'}, 'block', 'shank'),
+    ('905', {'tool_holder': 'sds_plus'}, 'block', 'shank'),
+    ('905', {'tool_holder': 'hex_1_4'}, 'unknown', 'shank'),
+    ('906', {'tool_holder': 'sds_plus'}, 'block', 'shank'),
+    ('907', {'grinder_mount': 'x_lock'}, 'block', 'mount'),
+    ('907', {'grinder_mount': 'b22', 'grinder_rpm': 11000}, 'unknown', 'disc_rpm'),
+    ('908', {'grinder_mount': 'b22'}, 'unknown', 'mount'),
+    ('909', {'blade_bore': '20', 'blade_mm': 190}, None, 'bore:fits'),
+    ('909', {'blade_bore': '30', 'blade_mm': 190}, None, 'bore:fits'),
+    ('909', {'blade_bore': '10', 'blade_mm': 190}, 'block', 'bore'),
+    ('910', {'blade_bore': '20', 'blade_mm': 190}, None, 'bore:unknown'),
+    ('910', {'blade_bore': '30', 'blade_mm': 190}, None, 'bore:fits'),
+    ('911', {'blade_bore': '20', 'blade_mm': 190}, 'block', 'bore'),
+    ('912', {'grinder_mount': 'b22', 'disc_mm': 125}, 'block', 'mount'),
+    ('913', {'battery_platform': 'milwaukee_m12'}, 'block', 'platform'),
+    ('914', {'battery_platform': 'makita_lxt'}, 'block', 'platform'),
+    ('915', {'battery_platform': 'makita_lxt'}, 'unknown', 'platform'),
+    ('916', {'tool_holder': 'jaw_chuck'}, 'unknown', 'shank'),   # «HEX 28x400» on a drill bit is its diameter
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_error_classes_of_20261231(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(ERR_ROWS, pack)
+    mapped, _ = map_attrs.map_all(ERR_ROWS, pack, roles)
+    assert roles['901'] == roles['903'] == 'sds_chisel' and roles['907'] == 'core_bit'
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ERR_ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ERR_ROWS}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[i], 'host': h} for i, h, _, _ in ERR_EXPECT])
+    bad = []
+    for (i, h, lvl, slot), r in zip(ERR_EXPECT, res):
+        name, _, part = (slot or '').partition(':')
+        ok = (lvl is None or r['lvl'] == lvl) and any(x['slot'] == name and x['lvl'] == (part or lvl) for x in r['parts'])
+        if not ok:
+            bad.append((i, h, r['lvl'], [(x['slot'], x['lvl']) for x in r['parts']]))
+    assert not bad, bad

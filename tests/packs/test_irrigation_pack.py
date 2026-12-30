@@ -418,7 +418,7 @@ def test_shop_rows_values(built):
     assert sp['5'] == {'pipe_od_mm': '32', 'thread_in': '1', 'thread_gender': 'male'}
     assert sp['6'] == {'pipe_od_mm': '25', 'thread_in': '3/4', 'thread_gender': 'female'}
     assert sp['7'] == {'thread_in': '3/4', 'thread_gender': 'male'}
-    assert sp['8'] == {}   # a reducer «1" x 3/4" FE-FI» names two sizes and two genders: conflict = unknown, never a guess
+    assert sp['8'] == {'thread_ends': 'both'}   # a reducer «1" x 3/4" FE-FI» names two sizes and two genders: conflict = unknown, never a guess
     assert sp['9'] == {'hose_in': ['1/2'], 'max_bar': 9}   # the outer diameter 16,9 mm is never read as a 5/8" hose
     assert set(sp['10']['hose_in']) == {'1/2', '15', '5/8'} and sp['11'] == {'hose_in': ['3/4']}   # N1: 15 mm and 16 mm are read apart
     assert set(sp['32']['hose_in']) == {'3/4', '16', '5/8'} and sp['33'] == {'hose_in': ['5/8']}
@@ -738,3 +738,65 @@ def test_missing_thread_is_unknown_where_a_thread_is_needed(pack):
             assert ('thread', 'unknown') in parts, (r, t, h, parts)
         else:
             assert not [p for p in parts if p[0] in ('thread', 'gender', 'thread_std')], (r, t, h, parts)
+
+
+# ---------------------------------------------------------------- error classes of an independent test (2026-12-31)
+ERR_ROWS = [
+    R(901, 'Conector rapid furtun 3/4"', [], {}, 'Conectorul se monteaza pe furtun de 1/2" in cateva secunde.'),
+    R(902, 'Conector rapid furtun 3/4"', [], {}, 'Conectorul se monteaza pe furtun de 3/4" in cateva secunde.'),
+    R(903, 'Adaptor robinet 1/2-3/4-1 FI', [], {}),
+    R(916, 'Adaptor robinet 1/2″–3/4″–1″ FI', [], {}),
+    R(917, 'Adaptor robinet filet interior 1/2” - 3/4”', [], {}),
+    R(918, 'Adaptor robinet filet interior 1/2”-3/4”', [], {'Dimensiunea filetului de conectare': 'G1/2 (F), G3/4 (F)'}),
+    R(904, 'Robinet FE/FI 3/4 rosu', ['Tub picurare'], {}),
+    R(905, 'Programator irigatii pentru furtun 1 zona', [], {}, 'Intr-un capat are Filet Interior 3/4" pentru conectarea la robinet, iar in celalalt Filet Exterior 3/4" pentru furtun.'),
+    R(906, 'Programator tap timer 1 zona', [], {}, 'Racord intrare: | G 3/4" interior | Racord iesire catre furtun: | G 3/4" exterior'),
+    R(907, 'Conector apa din plastic 3/4 FE', [], {}),
+    R(908, 'Conector cu filet extern 3/4"', [], {}),
+    R(909, 'Robinet plastic 1" FI/FE', [], {}),
+    R(910, 'Adaptor ½’’ FE furtun aspersor', [], {}),
+    R(911, 'Robinet purjare FE 16×3/8', ['Tub picurare'], {}),
+    R(912, 'Solenoid 24V AC pentru electrovana', [], {}),
+    R(913, 'Pompa Syncra 3.0 - 2700 l/h, Hmax 3 m, 45 W', ['Pompe de iazuri'], {}),
+    R(914, 'Furtun Lay Flat diametru 2", presiune lucru 4bar - rola 100 m', [], {}),
+    R(919, 'Furtun Lay Flat diametru 50mm, presiune lucru 4bar', [], {}, 'Presiune de lucru: | 4 bar | Presiune de spargere: | 12 bar'),
+    R(915, 'Electrovana 1" 24V AC FI', [], {}),
+]
+T34M, T34F = {'thread_in': '3/4', 'thread_gender': 'male'}, {'thread_in': '3/4', 'thread_gender': 'female'}
+ERR_EXPECT = [   # (row id, host, level)
+    ('901', {'hose_in': '3/4'}, 'unknown'), ('901', {'hose_in': '1/2'}, 'unknown'), ('902', {'hose_in': '3/4'}, 'fits'),
+    ('903', T34M, 'fits'), ('903', {'thread_in': '1 1/4', 'thread_gender': 'male'}, 'unknown'), ('903', T34F, 'block'),
+    ('916', T34M, 'fits'), ('917', T34M, 'fits'), ('917', {'thread_in': '1/2', 'thread_gender': 'male'}, 'fits'),
+    ('918', T34M, 'fits'), ('918', {'thread_in': '1/2', 'thread_gender': 'male'}, 'fits'),
+    ('904', T34M, 'fits'), ('904', T34F, 'fits'), ('904', {'thread_in': '1', 'thread_gender': 'male'}, 'block'),
+    ('905', T34M, 'fits'), ('905', T34F, 'block'), ('905', {'thread_in': '1', 'thread_gender': 'male'}, 'block'),
+    ('906', T34M, 'fits'), ('906', dict(T34M, thread_std='npt'), 'unknown'),
+    ('907', T34F, 'fits'), ('908', T34F, 'fits'), ('909', {'thread_in': '1', 'thread_gender': 'male'}, 'fits'),
+    ('910', {'thread_in': '1/2', 'thread_gender': 'female'}, 'fits'),
+    ('911', T34F, 'block'),
+    ('913', {'lift_m': 5}, 'block'), ('913', {'lift_m': 1}, 'fits'),
+    
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_error_classes_of_20261231(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(ERR_ROWS, pack)
+    mapped, _ = map_attrs.map_all(ERR_ROWS, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(ERR_ROWS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    assert bundle.check(js)[0] == 0
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in ERR_ROWS}
+    cases = ERR_EXPECT + [('912', {'supply_bar': 3, 'valve_v': '24vac'}, 'fits'), ('914', {'supply_bar': 6}, 'unknown'), ('919', {'supply_bar': 6}, 'unknown'),
+                          ('911', {'thread_in': '3/8', 'thread_gender': 'female', 'pipe_od_mm': '16'}, 'unknown')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[i], 'host': h} for i, h, _ in cases])
+    bad = [(i, h, want, r['lvl'], roles[i], r.get('msg')) for (i, h, want), r in zip(cases, res) if r['lvl'] != want]
+    assert not bad, '\n'.join(map(str, bad))
+    part = lambda n, slot: [x['lvl'] for x in res[n]['parts'] if x['slot'] == slot]
+    n = len(ERR_EXPECT)
+    assert part(n + 1, 'pressure_max') == ['warn'] == part(n + 2, 'pressure_max') and part(n + 3, 'thread') == ['fits']   # the layflat limit; the 3/8 thread is read

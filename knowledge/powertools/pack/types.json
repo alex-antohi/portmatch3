@@ -200,7 +200,8 @@
   "ports": [
    "disc_mm",
    "disc_max_rpm",
-   "grinder_mount"
+   "grinder_mount",
+   "rings_note"
   ],
   "pack_size": null,
   "seen_on": []
@@ -218,6 +219,21 @@
   "seen_on": []
  },
  {
+  "id": "powertools.core_bit",
+  "name_ro": "Carote diamantate pentru carotare",
+  "role": "consumable",
+  "aliases_ro": [
+   "carota diamantata",
+   "freza tip deget m14"
+  ],
+  "ports": [
+   "grinder_mount",
+   "disc_max_rpm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
   "id": "powertools.circular_saw_blade",
   "name_ro": "Pânze pentru fierăstrău circular",
   "role": "consumable",
@@ -228,7 +244,9 @@
   "ports": [
    "blade_mm",
    "blade_bore",
-   "blade_max_rpm"
+   "blade_max_rpm",
+   "blade_rings",
+   "rings_note"
   ],
   "pack_size": null,
   "seen_on": []

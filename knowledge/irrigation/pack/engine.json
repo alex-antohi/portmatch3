@@ -17,6 +17,7 @@
    "63": "63 mm"
   },
   "thread_in": {
+   "3/8": "3/8\" (G 3/8)",
    "1/2": "1/2\" (G 1/2)",
    "3/4": "3/4\" (G 3/4)",
    "1": "1\" (G 1)",
@@ -100,7 +101,25 @@
     "gardena_pipe25"
    ],
    "evidence_url": "https://committee.iso.org/standard/72184.html",
-   "evidence_quote": "specifies the pipes made from polyethylene (PE)"
+   "evidence_quote": "specifies the pipes made from polyethylene (PE)",
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "all": [
+        {
+         "p": "sp.thread_ends",
+         "eq": "both"
+        },
+        {
+         "p": "sp.pipe_od_mm",
+         "empty": true
+        }
+       ]
+      }
+     }
+    ]
+   }
   },
   {
    "id": "thread_size",
@@ -120,47 +139,99 @@
     "sprinkler"
    ],
    "applies": {
-    "any": [
+    "all": [
      {
-      "p": "p.r",
-      "in": [
-       "threaded_fitting",
-       "tap_connector",
-       "irrigation_valve",
-       "irrigation_filter",
-       "pressure_reducer",
-       "garden_pump",
-       "sprinkler"
-      ]
-     },
-     {
-      "all": [
+      "any": [
        {
         "p": "p.r",
-        "eq": "irrigation_controller"
+        "in": [
+         "threaded_fitting",
+         "tap_connector",
+         "irrigation_valve",
+         "irrigation_filter",
+         "pressure_reducer",
+         "garden_pump",
+         "sprinkler"
+        ]
        },
        {
-        "p": "p.t",
-        "re": "robinet|furtun|tap\\s*timer"
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "irrigation_controller"
+         },
+         {
+          "p": "p.t",
+          "re": "robinet|furtun|tap\\s*timer"
+         }
+        ]
+       },
+       {
+        "not": {
+         "p": "sp.thread_in",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "sp.thread_gender",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "sp.thread_std",
+         "empty": true
+        }
        }
       ]
      },
      {
       "not": {
-       "p": "sp.thread_in",
-       "empty": true
+       "p": "p.t",
+       "re": "^\\s*(?:solenoid(?!\\s+valve)|bobin)"
       }
      },
      {
       "not": {
-       "p": "sp.thread_gender",
-       "empty": true
+       "all": [
+        {
+         "not": {
+          "p": "sp.thread_sizes",
+          "empty": true
+         }
+        },
+        {
+         "p": "sp.thread_ends",
+         "empty": true
+        },
+        {
+         "not": {
+          "p": "p.t",
+          "re": "\\bredu[cs]"
+         }
+        }
+       ]
       }
      },
      {
       "not": {
-       "p": "sp.thread_std",
-       "empty": true
+       "all": [
+        {
+         "p": "p.r",
+         "eq": "irrigation_controller"
+        },
+        {
+         "p": "sp.thread_in",
+         "empty": true
+        },
+        {
+         "not": {
+          "p": "sp.inlet_fi",
+          "empty": true
+         }
+        }
+       ]
       }
      }
     ]
@@ -168,6 +239,7 @@
    "host": "h.thread_in",
    "prod": "sp.thread_in",
    "enum": [
+    "3/8",
     "1/2",
     "3/4",
     "1",
@@ -201,6 +273,86 @@
    "evidence_quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive"
   },
   {
+   "id": "thread_multi",
+   "slot": "thread",
+   "kind": "table",
+   "basis": "standard",
+   "roles": [
+    "tap_connector"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "p.t",
+       "re": "^\\s*(?:solenoid(?!\\s+valve)|bobin)"
+      }
+     },
+     {
+      "all": [
+       {
+        "not": {
+         "p": "sp.thread_sizes",
+         "empty": true
+        }
+       },
+       {
+        "p": "sp.thread_ends",
+        "empty": true
+       },
+       {
+        "not": {
+         "p": "p.t",
+         "re": "\\bredu[cs]"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.thread_in",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: piesa are mai multe mărimi de filet; spune mărimea filetului tău (1/2\", 3/4\", 1\")."
+    },
+    {
+     "when": {
+      "p": "sp.thread_sizes",
+      "includes": {
+       "path": "h.thread_in"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: mărimea {h.thread_in|lab:thread_in} este una dintre mărimile de filet din titlul piesei."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: piesa are mai multe mărimi de filet, iar mărimea {h.thread_in|lab:thread_in} nu apare în titlu; verifică pe pagina produsului."
+    }
+   ],
+   "src": {
+    "kind": "standard",
+    "verified": true,
+    "url": "https://committee.iso.org/standard/33777.html",
+    "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
+    "text": "v1 rules thread (thread_pair, the size part) and reducer_thread (thread_family): a pipe thread is designated by its size (ISO 228-1, ISO 7-1); two sizes do not screw together"
+   },
+   "evidence_id": "iso228_scope",
+   "evidence_ids": [
+    "iso228_scope",
+    "iso7_designation",
+    "gardena_pipe25",
+    "kaercher_g1"
+   ],
+   "evidence_url": "https://committee.iso.org/standard/33777.html",
+   "evidence_quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive"
+  },
+  {
    "id": "thread_gender",
    "slot": "gender",
    "kind": "table",
@@ -220,10 +372,42 @@
    "applies": {
     "all": [
      {
-      "not": {
-       "p": "h.thread_gender",
-       "empty": true
-      }
+      "any": [
+       {
+        "not": {
+         "p": "h.thread_gender",
+         "empty": true
+        }
+       },
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "p.r",
+            "eq": "irrigation_controller"
+           },
+           {
+            "p": "sp.thread_in",
+            "empty": true
+           },
+           {
+            "not": {
+             "p": "sp.inlet_fi",
+             "empty": true
+            }
+           }
+          ]
+         },
+         {
+          "not": {
+           "p": "h.thread_in",
+           "empty": true
+          }
+         }
+        ]
+       }
+      ]
      },
      {
       "any": [
@@ -270,6 +454,12 @@
         }
        }
       ]
+     },
+     {
+      "not": {
+       "p": "p.t",
+       "re": "^\\s*(?:solenoid(?!\\s+valve)|bobin)"
+      }
      }
     ]
    },
@@ -281,6 +471,189 @@
     "text": "v1 rule thread (thread_pair, the gender part, basis standard): a joint is a male thread in a female one; two male or two female ends do not join"
    },
    "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "irrigation_controller"
+         },
+         {
+          "p": "sp.thread_in",
+          "empty": true
+         },
+         {
+          "not": {
+           "p": "sp.inlet_fi",
+           "empty": true
+          }
+         }
+        ]
+       },
+       {
+        "p": "h.thread_gender",
+        "eq": "female"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: programatorul are la intrare filet interior (FI), ca și capătul tău; două filete interioare nu se înșurubează unul în altul.",
+     "slot": "thread"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "irrigation_controller"
+         },
+         {
+          "p": "sp.thread_in",
+          "empty": true
+         },
+         {
+          "not": {
+           "p": "sp.inlet_fi",
+           "empty": true
+          }
+         }
+        ]
+       },
+       {
+        "any": [
+         {
+          "p": "h.thread_in",
+          "empty": true
+         },
+         {
+          "p": "h.thread_gender",
+          "empty": true
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: spune mărimea filetului robinetului și dacă este exterior (FE) sau interior (FI).",
+     "slot": "thread"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "irrigation_controller"
+         },
+         {
+          "p": "sp.thread_in",
+          "empty": true
+         },
+         {
+          "not": {
+           "p": "sp.inlet_fi",
+           "empty": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "p": "sp.inlet_fi",
+         "includes": {
+          "path": "h.thread_in"
+         }
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: intrarea programatorului are altă mărime de filet decât robinetul tău de {h.thread_in|lab:thread_in}; ai nevoie de o reducție.",
+     "slot": "thread"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "irrigation_controller"
+         },
+         {
+          "p": "sp.thread_in",
+          "empty": true
+         },
+         {
+          "not": {
+           "p": "sp.inlet_fi",
+           "empty": true
+          }
+         }
+        ]
+       },
+       {
+        "p": "h.thread_std",
+        "eq": "npt"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu arată că filetul programatorului este NPT, ca al tău.",
+     "slot": "thread"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "p.r",
+        "eq": "irrigation_controller"
+       },
+       {
+        "p": "sp.thread_in",
+        "empty": true
+       },
+       {
+        "not": {
+         "p": "sp.inlet_fi",
+         "empty": true
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: programatorul are la intrare filet interior de mărimea robinetului tău cu filet exterior.",
+     "slot": "thread"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.thread_ends",
+        "eq": "both"
+       },
+       {
+        "not": {
+         "p": "sp.thread_in",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "p": "h.thread_in",
+         "empty": true
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: piesa are un capăt cu filet exterior (FE) și unul cu filet interior (FI), deci unul dintre ele intră pe capătul tău cu filet {h.thread_gender|lab:thread_gender}."
+    },
     {
      "when": {
       "p": "sp.thread_gender",
@@ -326,8 +699,16 @@
      "when": {
       "any": [
        {
-        "p": "sp.thread_in",
-        "empty": true
+        "all": [
+         {
+          "p": "sp.thread_in",
+          "empty": true
+         },
+         {
+          "p": "sp.thread_sizes",
+          "empty": true
+         }
+        ]
        },
        {
         "p": "h.thread_in",
@@ -375,32 +756,42 @@
    "applies": {
     "all": [
      {
-      "not": {
-       "p": "h.thread_std",
-       "empty": true
-      }
-     },
-     {
-      "any": [
+      "all": [
        {
         "not": {
-         "p": "sp.thread_std",
+         "p": "h.thread_std",
          "empty": true
         }
        },
        {
-        "not": {
-         "p": "sp.thread_in",
-         "empty": true
-        }
-       },
-       {
-        "not": {
-         "p": "sp.thread_gender",
-         "empty": true
-        }
+        "any": [
+         {
+          "not": {
+           "p": "sp.thread_std",
+           "empty": true
+          }
+         },
+         {
+          "not": {
+           "p": "sp.thread_in",
+           "empty": true
+          }
+         },
+         {
+          "not": {
+           "p": "sp.thread_gender",
+           "empty": true
+          }
+         }
+        ]
        }
       ]
+     },
+     {
+      "not": {
+       "p": "p.t",
+       "re": "^\\s*(?:solenoid(?!\\s+valve)|bobin)"
+      }
      }
     ]
    },
@@ -511,6 +902,104 @@
      },
      "lvl": "unknown",
      "msg": "Nu știm: pagina nu scrie pentru ce furtun este (1/2\", 5/8\", 3/4\"); verifică pe pagina produsului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "p": "sp.hose_text",
+         "empty": true
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.hose_in",
+           "includes": "1/2"
+          },
+          {
+           "p": "sp.hose_text",
+           "includes": "1/2"
+          }
+         ]
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.hose_in",
+           "includes": "15"
+          },
+          {
+           "p": "sp.hose_text",
+           "includes": "15"
+          }
+         ]
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.hose_in",
+           "includes": "16"
+          },
+          {
+           "p": "sp.hose_text",
+           "includes": "16"
+          }
+         ]
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.hose_in",
+           "includes": "5/8"
+          },
+          {
+           "p": "sp.hose_text",
+           "includes": "5/8"
+          }
+         ]
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.hose_in",
+           "includes": "3/4"
+          },
+          {
+           "p": "sp.hose_text",
+           "includes": "3/4"
+          }
+         ]
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.hose_in",
+           "includes": "1"
+          },
+          {
+           "p": "sp.hose_text",
+           "includes": "1"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: titlul și textul paginii scriu mărimi de furtun diferite; verifică pe pagina produsului înainte să cumperi."
     },
     {
      "when": {
@@ -792,10 +1281,20 @@
     "pe_fitting"
    ],
    "applies": {
-    "not": {
-     "p": "sp.max_bar",
-     "empty": true
-    }
+    "all": [
+     {
+      "not": {
+       "p": "sp.max_bar",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "p.t",
+       "re": "^\\s*(?:solenoid(?!\\s+valve)|bobin)"
+      }
+     }
+    ]
    },
    "x": "h.supply_bar",
    "range": {
@@ -831,10 +1330,20 @@
     "irrigation_controller"
    ],
    "applies": {
-    "not": {
-     "p": "sp.work_bar",
-     "empty": true
-    }
+    "all": [
+     {
+      "not": {
+       "p": "sp.work_bar",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "p.t",
+       "re": "^\\s*(?:solenoid(?!\\s+valve)|bobin)"
+      }
+     }
+    ]
    },
    "x": "h.supply_bar",
    "range": {
@@ -945,7 +1454,8 @@
    "kind": "range_fit",
    "basis": "list",
    "roles": [
-    "garden_pump"
+    "garden_pump",
+    "pond_pump"
    ],
    "applies": {
     "not": {
@@ -981,7 +1491,8 @@
    "main": true,
    "mode": "all",
    "roles": [
-    "garden_pump"
+    "garden_pump",
+    "pond_pump"
    ],
    "applies": {
     "any": [

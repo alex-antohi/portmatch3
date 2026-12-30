@@ -1,4 +1,6 @@
 [
  "voltage_v",
- "power_source"
+ "power_source",
+ "blade_rings",
+ "rings_note"
 ]

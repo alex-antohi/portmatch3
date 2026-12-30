@@ -139,3 +139,17 @@ Fixes (0 false allows):
   shank on the page (it also covers `chuck_capacity`: a round shank with no diameter in a jaw chuck is already unknown in `bit_shank`).
   `tool_platform` now runs on every tool page not read as corded: no platform on the page gives its `missing_prod` «Nu știm».
 - Not done here (other owners): the t14 parse of category pages and related-product titles (extract code), the powertools held-out set.
+
+## 2026-12-31: error classes from an independent test
+- `chisel_action` (new, block, physical): a chisel needs hammer action and the hammer lock, so a jaw chuck blocks it. A drill bit with
+  an SDS shank stays a warning (it still drills in a jaw chuck). Basis: Bosch hammer manual, RUKO shank guide.
+- `bit_shank`: shank values `hex` (size not stated: unknown in a jaw chuck or 1/4" holder) and `hex_large` (17-30 mm: block there). Both
+  block in SDS. «DIN 338» = round shank; the shank diameter is never taken from the drill diameter.
+- `core_mount`, `core_speed`, `core_speed_missing` (new): core bits are judged. M14 on an X-LOCK grinder blocks (Bosch, Makita X-LOCK
+  pages; Metabo M14 core bit page). A core bit with no mount on the page is unknown.
+- `blade_ring` (new): reducing rings listed in the text are accepted bores; rings named without sizes make a bore mismatch unknown, never
+  a block. «Not included» / «sold separately» rings do not count.
+- `grinder_mount`: a disc with a 25,4 mm bore blocks on a 22,23 mm or X-LOCK grinder; with a ring named on the page it is unknown.
+- Platforms: «M14 și M18» / «M1418» chargers read M18; «Bosch Professional G.. 18V» in a title reads the Professional 18V system.
+  «18 V» alone stays unknown. Bosch «Power for ALL» stays not read (open question).
+- Not done: loose reducing rings have no role (1 product in all shops; its verdict needs the blade's bore, which the buyer does not give).

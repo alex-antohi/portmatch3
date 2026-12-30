@@ -138,3 +138,19 @@ A test on invented rows for each in `tests/packs/test_irrigation_pack.py` (`test
 | a PE or drip fitting with no thread on its page; a zone controller | no thread part | unchanged (N4: it joins by the pipe; a zone controller has no thread). Exempt in `tests/packs/test_unknown_twins.py`; every role that always joins by a thread gives «nu știm» on a missing thread |
 
 Left as it is (lead 2026-12-12, in `known_gaps.json`): solenoid coils and «Robinet de grădină» keep `irrigation_valve`; with no thread read they are «nu știm» on the thread.
+
+## 2026-12-31: error classes from an independent test
+
+| what | why | basis |
+|---|---|---|
+| `hose_size`: title sizes and the sizes after «furtun» in the text with nothing in common (`hose_text`) = «nu știm» | a title 3/4" with a text 1/2" gave «se potrivește» | identity: two sources of one page disagree |
+| `thread_multi`: a tap adaptor that lists several sizes in its title (`thread_sizes`) fits a listed size; an unlisted size is «nu știm», never a block | the list was a value conflict | standard (ISO 228-1 sizes) |
+| `thread_gender`: a title with FE/FI (`thread_ends`) takes either gender of the buyer; `pipe_diameter` does not ask a pipe of such a part with no pipe read | two genders were a conflict, so the thread was never answered | physical |
+| `thread_gender`: a tap timer's female inlet is read from the sentence about the tap (`inlet_fi`) | the outlet thread is in the same text, so only the tap sentence is read | physical + standard; an NPT buyer is «nu știm» |
+| 3/8" added to `thread_size` | a part with 3/8" had no size | standard |
+| «Conector apă», «Conector cu filet», «Robinet FE/FI» are `threaded_fitting`; a title «Adaptor…» or «Racord…» is no sprinkler | they had no role | pack words |
+| a title «Solenoid…» / «Bobină…» gets no water pressure and no thread rule | a coil is chosen by voltage | identity |
+| `pond_pump` is in the market with its maximum head only (`pump_head`, `pump_unread`) | pond pumps state Hmax and had no rule | list (the page quote) |
+| `pressure_max`: for a garden hose «presiune de lucru N bar» is the stated maximum | layflat hoses state only the working pressure | list; `pressure_max` only warns above |
+
+Not done: a maximum suction or head written as «label: | value» in one description cell is split by the generic sentence splitter (`text/mention_scope.py`), so the pack cannot read it. Lay-flat start connectors get no role (no lay-flat port).

@@ -23,6 +23,7 @@
  ],
  "host": [
   "irrigation.irrigation_controller",
-  "irrigation.garden_pump"
+  "irrigation.garden_pump",
+  "irrigation.pond_pump"
  ]
 }

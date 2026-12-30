@@ -66,7 +66,8 @@
   "fit_mode": "ge",
   "types": {
    "powertools.abrasive_disc": "offer",
-   "powertools.diamond_disc": "offer"
+   "powertools.diamond_disc": "offer",
+   "powertools.core_bit": "offer"
   }
  },
  {
@@ -88,7 +89,8 @@
   "fit_mode": "eq",
   "types": {
    "powertools.abrasive_disc": "offer",
-   "powertools.diamond_disc": "offer"
+   "powertools.diamond_disc": "offer",
+   "powertools.core_bit": "offer"
   }
  },
  {
@@ -113,6 +115,31 @@
   "fit_mode": "eq",
   "types": {
    "powertools.circular_saw_blade": "offer"
+  }
+ },
+ {
+  "key": "blade_rings",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "inelele de reducție incluse (mm)",
+  "label_product_ro": "inelele de reducție incluse (mm)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.circular_saw_blade": "offer"
+  }
+ },
+ {
+  "key": "rings_note",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "inele de reducție pomenite pe pagină",
+  "label_product_ro": "inele de reducție pomenite pe pagină",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "powertools.circular_saw_blade": "offer",
+   "powertools.diamond_disc": "offer"
   }
  },
  {

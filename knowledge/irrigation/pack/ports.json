@@ -174,7 +174,8 @@
   "side": "product",
   "fit_mode": "ge",
   "types": {
-   "irrigation.garden_pump": "offer"
+   "irrigation.garden_pump": "offer",
+   "irrigation.pond_pump": "offer"
   }
  },
  {
@@ -221,5 +222,63 @@
   "label_product_ro": null,
   "side": "buyer",
   "fit_mode": null
+ },
+ {
+  "key": "hose_text",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimea furtunului scrisă în textul paginii",
+  "label_product_ro": "mărimea furtunului scrisă în textul paginii",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.hose_connector": "offer",
+   "irrigation.garden_hose": "offer"
+  }
+ },
+ {
+  "key": "thread_sizes",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mărimile de filet ale piesei",
+  "label_product_ro": "mărimile de filet ale piesei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.tap_connector": "offer"
+  }
+ },
+ {
+  "key": "thread_ends",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "capetele filetate ale piesei",
+  "label_product_ro": "capetele filetate ale piesei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.threaded_fitting": "offer",
+   "irrigation.pe_fitting": "offer",
+   "irrigation.drip_fitting": "offer",
+   "irrigation.tap_connector": "offer",
+   "irrigation.irrigation_valve": "offer",
+   "irrigation.irrigation_filter": "offer",
+   "irrigation.pressure_reducer": "offer",
+   "irrigation.garden_pump": "offer",
+   "irrigation.irrigation_controller": "offer",
+   "irrigation.sprinkler": "offer"
+  }
+ },
+ {
+  "key": "inlet_fi",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filetul interior de la intrarea programatorului",
+  "label_product_ro": "filetul interior de la intrarea programatorului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "irrigation.irrigation_controller": "offer"
+  }
  }
 ]

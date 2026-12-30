@@ -22,7 +22,8 @@
   "powertools.sanding_disc",
   "powertools.circular_saw_blade",
   "powertools.jigsaw_blade",
-  "powertools.oscillating_blade"
+  "powertools.oscillating_blade",
+  "powertools.core_bit"
  ],
  "component": [
   "powertools.tool_battery",

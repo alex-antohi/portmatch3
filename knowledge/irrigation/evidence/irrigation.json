@@ -9,7 +9,8 @@
    "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
    "rules": [
     "thread_size",
-    "thread_standard"
+    "thread_standard",
+    "thread_multi"
    ],
    "read": "2026-12-11",
    "note": "ISO 228-1:2000 «Pipe threads where pressure-tight joints are not made on the threads», abstract: the G thread is designated by a size number (1/2, 3/4, 1 ...); two sizes do not screw together."
@@ -30,7 +31,8 @@
    "quote": "Specified the designation and lays down the dimensions and tolerances of pipe threads.",
    "rules": [
     "thread_size",
-    "thread_standard"
+    "thread_standard",
+    "thread_multi"
    ],
    "read": "2026-12-11",
    "note": "ISO 7-1:1994 «Pipe threads where pressure-tight joints are made on the threads», abstract: R / Rp / Rc threads, sizes 1/16 to 6 inch; the same size numbers and the same 55° form as ISO 228."
@@ -82,7 +84,8 @@
    "rules": [
     "pipe_diameter",
     "thread_size",
-    "thread_gender"
+    "thread_gender",
+    "thread_multi"
    ],
    "read": "2026-12-11",
    "note": "Gardena (maker) Sprinklersystem connector: one end for the 25 mm pipe, the other a 3/4\" female thread («Thread 3/4\" female thread»). The pipe size, the thread size and the gender are each named."
@@ -92,7 +95,8 @@
    "url": "https://www.kaercher.com/int/home-garden/pumps/booster-pumps/bp-6-000-garden-16457200.html",
    "quote": "Connection thread G1",
    "rules": [
-    "thread_size"
+    "thread_size",
+    "thread_multi"
    ],
    "read": "2026-12-11",
    "note": "Kärcher (maker) garden pump BP 6.000, technical data: the pump connection is the ISO 228 thread G 1 (1 inch)."

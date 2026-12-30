@@ -14,7 +14,9 @@
    "sds_plus": "SDS-plus",
    "sds_max": "SDS-max",
    "hex_1_4": "hexagonală 1/4\"",
-   "round": "rotundă (cilindrică)"
+   "round": "rotundă (cilindrică)",
+   "hex": "hexagonală",
+   "hex_large": "hexagonală mare (17–30 mm)"
   },
   "tool_holder": {
    "sds_plus": "SDS-plus",
@@ -49,6 +51,12 @@
    "starlock_plus": "StarlockPlus",
    "starlock_max": "StarlockMax",
    "ois": "OIS"
+  },
+  "disc_mount": {
+   "b22": "clasică (gaură 22,23 mm, flanșă și piuliță M14)",
+   "x_lock": "X-LOCK",
+   "b25_4": "gaură de 25,4 mm",
+   "m14": "filet M14"
   }
  },
  "sets": {},
@@ -132,6 +140,70 @@
      },
      "lvl": "fits",
      "msg": "Se potrivește: coada {sp.shank|lab:shank} intră în prinderea {h.tool_holder|lab:tool_holder} a sculei tale."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "in": [
+         "hex",
+         "hex_large"
+        ]
+       },
+       {
+        "p": "h.tool_holder",
+        "in": [
+         "sds_plus",
+         "sds_max"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: prinderea {h.tool_holder|lab:tool_holder} ține doar cozi {h.tool_holder|lab:tool_holder}; coada {sp.shank|lab:shank} nu intră în ea."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "in": [
+         "hex_large"
+        ]
+       },
+       {
+        "p": "h.tool_holder",
+        "in": [
+         "hex_1_4",
+         "jaw_chuck"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: coada {sp.shank|lab:shank} e prea groasă pentru {h.tool_holder|lab:tool_holder}; e pentru ciocane demolatoare cu prindere hexagonală."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.shank",
+        "in": [
+         "hex"
+        ]
+       },
+       {
+        "p": "h.tool_holder",
+        "in": [
+         "hex_1_4",
+         "jaw_chuck"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: coada e hexagonală, dar pagina nu scrie mărimea ei; verifică dacă intră în prinderea sculei tale."
     },
     {
      "when": {
@@ -292,6 +364,40 @@
    ],
    "evidence_url": "https://bosch-pt.com/help/en/bohrhammer/technik-info/werkzeuge.htm",
    "evidence_quote": "To drill with BOSCH Rotary Hammers, you need special drill bits with SDS-plus shanks."
+  },
+  {
+   "id": "chisel_action",
+   "slot": "action",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "sds_chisel"
+   ],
+   "applies": {
+    "p": "h.tool_holder",
+    "eq": "jaw_chuck"
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: dalta lucrează doar prin percuție; mandrina cu bacuri nu o bate și nu o ține în siguranță."
+    }
+   ],
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200639180/en-GB/759223053912659840267.html",
+    "quote": "For hammer drilling and chiselling, you will need SDS plus tools",
+    "text": "a chisel needs the hammer action and the lock of a hammer tool holder; a drill bit with an SDS shank stays a warning"
+   },
+   "evidence_id": "bosch_sds_chisel",
+   "evidence_ids": [
+    "bosch_sds_chisel",
+    "ruko_sds_chisel"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200639180/en-GB/759223053912659840267.html",
+   "evidence_quote": "For hammer drilling and chiselling, you will need SDS plus tools"
   },
   {
    "id": "bit_shank_unknown",
@@ -593,7 +699,46 @@
       "empty": true
      },
      "lvl": "unknown",
-     "msg": "Nu știm: discul are prinderea {sp.grinder_mount|lab:grinder_mount}; spune dacă polizorul tău are X-LOCK sau prindere clasică (piuliță, 22,23 mm)."
+     "msg": "Nu știm: discul are prinderea {sp.grinder_mount|lab:disc_mount}; spune dacă polizorul tău are X-LOCK sau prindere clasică (piuliță, 22,23 mm)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "b25_4"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "b22"
+       },
+       {
+        "p": "sp.rings_note",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: discul are gaură de 25,4 mm, iar axul polizorului are 22,23 mm; pagina pomenește un inel de reducție, verifică mărimea lui."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "b25_4"
+       },
+       {
+        "p": "h.grinder_mount",
+        "in": [
+         "b22",
+         "x_lock"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: discul are gaură de 25,4 mm, iar polizorul tău are {h.grinder_mount|lab:grinder_mount}; fără piesa potrivită discul nu se centrează."
     },
     {
      "when": {
@@ -625,7 +770,7 @@
       ]
      },
      "lvl": "fits",
-     "msg": "Se potrivește: discul are prinderea {sp.grinder_mount|lab:grinder_mount}, ca polizorul tău."
+     "msg": "Se potrivește: discul are prinderea {sp.grinder_mount|lab:disc_mount}, ca polizorul tău."
     },
     {
      "when": {
@@ -693,6 +838,195 @@
    "evidence_quote": "This is not possible because the accessories require a corresponding X-LOCK interface."
   },
   {
+   "id": "core_mount",
+   "slot": "mount",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "core_bit"
+   ],
+   "cases": [
+    {
+     "when": {
+      "p": "sp.grinder_mount",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie prinderea carotei (filet M14 pentru polizor sau coadă pentru mașina de găurit)."
+    },
+    {
+     "when": {
+      "p": "h.grinder_mount",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: carota are {sp.grinder_mount|lab:disc_mount}; spune dacă polizorul tău are X-LOCK sau prindere clasică (ax M14)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "m14"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "b22"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: carota are filet M14 și se înșurubează pe axul polizorului tău clasic."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "m14"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "x_lock"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: polizorul tău are X-LOCK și ia doar accesorii X-LOCK; carota are filet M14."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.grinder_mount",
+        "eq": "x_lock"
+       },
+       {
+        "p": "h.grinder_mount",
+        "eq": "x_lock"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: carota are prinderea X-LOCK, ca polizorul tău."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: verifică pe pagina produsului pe ce polizor se prinde carota."
+    }
+   ],
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://metabo.com/uk/en/accessories/cutting-grinding/diamond-drill-bits/diamond-drill-bit-for-tiles-dry-6-mm-m14-628300000.html",
+    "quote": "M14 Thread for use on angle grinders",
+    "text": "an M14 core bit goes on the grinder spindle; an X-LOCK grinder takes only X-LOCK accessories"
+   },
+   "evidence_id": "metabo_m14_core",
+   "evidence_ids": [
+    "metabo_m14_core",
+    "bosch_xlock_no_conv",
+    "makita_xlock_only",
+    "nsw_fit"
+   ],
+   "evidence_url": "https://metabo.com/uk/en/accessories/cutting-grinding/diamond-drill-bits/diamond-drill-bit-for-tiles-dry-6-mm-m14-628300000.html",
+   "evidence_quote": "M14 Thread for use on angle grinders"
+  },
+  {
+   "id": "core_speed",
+   "slot": "disc_rpm",
+   "kind": "range_fit",
+   "basis": "safety",
+   "roles": [
+    "core_bit"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.grinder_mount",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.disc_max_rpm",
+       "empty": true
+      }
+     }
+    ]
+   },
+   "x": "h.grinder_rpm",
+   "range": {
+    "max": "sp.disc_max_rpm"
+   },
+   "unit": "rot/min",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The rated speed of the accessory must be at least equal to",
+    "text": "new: the maximum speed marked on the disc (EN 12413 bonded abrasives, EN 13236 diamond) is at least the tool no-load speed"
+   },
+   "msgs": {
+    "ok": "Se potrivește: carota suportă {sp.disc_max_rpm|fmt} rot/min, cel puțin turația polizorului tău ({x} rot/min).",
+    "above": "Nu se potrivește: carota suportă cel mult {sp.disc_max_rpm|fmt} rot/min, iar polizorul tău merge la {x} rot/min; carota se poate rupe.",
+    "missing_host": "Nu știm: carota suportă cel mult {sp.disc_max_rpm|fmt} rot/min; spune turația maximă a polizorului tău (scrisă pe sculă)."
+   },
+   "evidence_id": "bosch_rated_speed",
+   "evidence_ids": [
+    "bosch_rated_speed",
+    "nsw_speed",
+    "weiler_rpm"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The rated speed of the accessory must be at least equal to"
+  },
+  {
+   "slot": "disc_rpm",
+   "kind": "table",
+   "basis": "safety",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+    "quote": "The rated speed of the accessory must be at least equal to",
+    "text": "new: the maximum speed marked on the disc (EN 12413 bonded abrasives, EN 13236 diamond) is at least the tool no-load speed"
+   },
+   "evidence_id": "bosch_rated_speed",
+   "evidence_ids": [
+    "bosch_rated_speed"
+   ],
+   "evidence_url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200635842/en-GB/6521215371.html",
+   "evidence_quote": "The rated speed of the accessory must be at least equal to",
+   "id": "core_speed_missing",
+   "roles": [
+    "core_bit"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.grinder_mount",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.disc_max_rpm",
+      "empty": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie turația maximă a carotei; verifică pe produs că este cel puțin turația polizorului tău."
+    }
+   ]
+  },
+  {
    "id": "blade_bore",
    "slot": "bore",
    "kind": "enum_fit",
@@ -725,7 +1059,117 @@
     "missing_host": "Nu știm: spune alezajul (diametrul axului) fierăstrăului tău (ex. 20 sau 30 mm).",
     "out_of_enum": "Nu știm: pagina scrie un alezaj pe care nu îl știm compara."
    },
-   "note": "blade_bore is a list: «30 mm cu inel de 20 mm» gives [20, 30]",
+   "note": "blade_bore is a list: «30 mm cu inel de 20 mm» gives [20, 30]; rings the page lists (blade_rings) are judged by blade_ring",
+   "evidence_id": "bosch_saw_arbour",
+   "evidence_ids": [
+    "bosch_saw_arbour",
+    "nsw_fit"
+   ],
+   "evidence_url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+   "evidence_quote": "Always use blades with correct size and shape (diamond versus round) of arbour holes.",
+   "applies": {
+    "not": {
+     "any": [
+      {
+       "p": "sp.blade_rings",
+       "includes": {
+        "path": "h.blade_bore"
+       }
+      },
+      {
+       "all": [
+        {
+         "p": "sp.rings_note",
+         "empty": false
+        },
+        {
+         "p": "sp.blade_rings",
+         "empty": true
+        },
+        {
+         "p": "h.blade_bore",
+         "empty": false
+        },
+        {
+         "not": {
+          "p": "sp.blade_bore",
+          "includes": {
+           "path": "h.blade_bore"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "blade_ring",
+   "slot": "bore",
+   "kind": "table",
+   "basis": "physical",
+   "roles": [
+    "circular_saw_blade"
+   ],
+   "applies": {
+    "any": [
+     {
+      "p": "sp.blade_rings",
+      "includes": {
+       "path": "h.blade_bore"
+      }
+     },
+     {
+      "all": [
+       {
+        "p": "sp.rings_note",
+        "empty": false
+       },
+       {
+        "p": "sp.blade_rings",
+        "empty": true
+       },
+       {
+        "p": "h.blade_bore",
+        "empty": false
+       },
+       {
+        "not": {
+         "p": "sp.blade_bore",
+         "includes": {
+          "path": "h.blade_bore"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.blade_rings",
+      "includes": {
+       "path": "h.blade_bore"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pânza vine cu inel de reducție pentru axul de {h.blade_bore|lab:blade_bore}."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina pomenește inele de reducție, dar nu scrie mărimile lor; verifică dacă e unul pentru axul tău."
+    }
+   ],
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
+    "quote": "Always use blades with correct size and shape (diamond versus round) of arbour holes.",
+    "text": "a reducing ring that comes with the blade is one more accepted bore"
+   },
    "evidence_id": "bosch_saw_arbour",
    "evidence_ids": [
     "bosch_saw_arbour",

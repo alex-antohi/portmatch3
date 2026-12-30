@@ -4,7 +4,7 @@
   {
    "re": "\\bpompe\\s+(?:de|pentru)\\s+iaz\\w*",
    "role": "pond_pump",
-   "note": "review round 2 (2026-12-11): a pond or fountain pump is a catalogue role outside this market (no irrigation port)"
+   "note": "2026-12-31: a pond or fountain pump is read for its maximum head only"
   },
   {
    "re": "^pompe\\b.*\\b(?:circula\\w*|recircula\\w*|incalzire|industrial\\w*|chimic\\w*)\\b",
@@ -83,7 +83,7 @@
   {
    "re": "\\baspersor\\w*\\b|\\baripa\\s+de\\s+ploaie\\b",
    "role": "sprinkler",
-   "unless": "\\b(?:prelungitor|suport|piesa|cheie)\\b"
+   "unless": "\\b(?:prelungitor|suport|piesa|cheie)\\b|^(?:adaptor|racord)\\w*\\b"
   },
   {
    "re": "\\b(?:adaptor|racord|conector|cupla)\\w*\\s+(?:\\w+\\s+){0,2}robinet\\w*\\b",
@@ -116,6 +116,10 @@
   },
   {
    "re": "^(?:cot|teu|mufa|dop|reductie|niplu|nipel|racord|cruce|olandez|prelungitor|adaptor)\\w*\\b.*(?:\\b[135]/[248]\\b|[½¾]|\\b[12](?:[.,]5)?\\s?(?:\"|”|″|’’|\\'\\')|\\((?:f|m)\\)|\\bfe\\b|\\bfi\\b|\\bfilet\\w*)",
+   "role": "threaded_fitting"
+  },
+  {
+   "re": "^(?:conector\\w*\\s+cu\\s+filet\\b|(?:conector\\w*\\s+apa|stut\\w*\\s+pentru\\s+conector)\\b.*\\b(?:fe|fi|filet\\w*)\\b)|^robinet\\w*\\b(?!.*\\b(?:gaz|picurare)\\b).*\\b(?:fe|fi)\\s?[/\\-]\\s?(?:fe|fi)\\b",
    "role": "threaded_fitting"
   }
  ],

@@ -8,7 +8,9 @@
    "prindere",
    "sistem prindere",
    "tija",
-   "shank"
+   "shank",
+   "tip de suport pentru scule",
+   "suport pentru scule"
   ],
   "roles": [
    "drill_bit",
@@ -25,14 +27,38 @@
    "hex_1_4": [
     "(?:hex\\w*|hexagonal\\w*)\\s*(?:de\\s*)?1\\s?/\\s?4",
     "1\\s?/\\s?4\\s?(?:\"|”|\\'\\'|inch|inci|toli)?\\s*(?:hex\\b|hexagonal\\w*)",
-    "\\b(?:prindere|coada|tija)\\s+(?:hexagonala\\s+)?(?:de\\s+)?1\\s?/\\s?4"
+    "\\b(?:prindere|coada|tija)\\s+(?:hexagonala\\s+)?(?:de\\s+)?1\\s?/\\s?4",
+    "\\b(?:coada|tija|prindere)\\s*:?\\s*hexagon\\w*\\s*(?:de\\s+)?6[.,](?:3|35)\\s?mm"
    ],
    "round": [
     "\\b(?:coada|tija|prindere)\\s+(?:rotunda|cilindric\\w*)\\b",
     "\\bround\\s+shank\\b",
     "\\bcyl\\b",
-    "^(?:set\\s+(?:\\d+\\s+)?)?burghi\\w*\\b[^|]*\\bcilindric\\b"
+    "^(?:set\\s+(?:\\d+\\s+)?)?burghi\\w*\\b[^|]*\\bcilindric\\b",
+    "\\b(?:coada|tija|prindere)\\s*:?\\s*(?:de\\s+tip\\s+)?(?:redusa\\s+)?(?:rotunda|cilindric\\w*)\\b",
+    "^\\s*(?:in forma de )?cilindric\\w*\\s*$",
+    "\\bdin\\s?338\\b"
+   ],
+   "hex_large": [
+    "\\b(?:coada|tija|prindere)\\s*:?\\s*(?:de\\s+tip\\s+)?hex(?:agon\\w*)?\\s*(?:de\\s*)?(?:17|19|21|22|28|30)(?!\\d)(?!\\s?[.,]\\d)"
+   ],
+   "hex": [
+    "\\b(?:coada|tija|prindere)\\s*:?\\s*(?:de\\s+tip\\s+)?hexagon\\w*",
+    "\\bhex(?:agonal\\w*)?\\s+shank\\b",
+    "^\\s*(?:in forma de )?hexagon\\w*\\s*$"
    ]
+  },
+  "refine": {
+   "hex_1_4": "hex",
+   "hex_large": "hex"
+  },
+  "enum_by_role": {
+   "sds_chisel": {
+    "hex_large": [
+     "\\bhex(?:agon\\w*)?\\s*(?:de\\s*)?(?:17|19|21|22|28|30)(?!\\d)(?!\\s?[.,]\\d)(?!\\s?(?:buc|piese))",
+     "(?<![\\d.,])(?:17|19|21|22|28|30)\\s?mm\\s+hex(?:agon\\w*)?\\b"
+    ]
+   }
   }
  },
  "shank_mm": {
@@ -87,7 +113,8 @@
   ],
   "roles": [
    "abrasive_disc",
-   "diamond_disc"
+   "diamond_disc",
+   "core_bit"
   ],
   "to": "rpm",
   "no_bare_number": true,
@@ -130,10 +157,12 @@
   ],
   "roles": [
    "abrasive_disc",
-   "diamond_disc"
+   "diamond_disc",
+   "core_bit"
   ],
   "refine": {
-   "x_lock": "b22"
+   "x_lock": "b22",
+   "b22": "b25_4"
   },
   "enum": {
    "x_lock": [
@@ -142,7 +171,20 @@
    "b22": [
     "(?<![\\d.,])22[.,]2(?:3)?(?![\\d.,])",
     "(?<![\\d/])7\\s?/\\s?8\\s?(?:\"|”|\\'\\'|inch|inci|toli)"
+   ],
+   "b25_4": [
+    "(?<![\\d.,])\\d{3}\\s?(?:mm)?\\s?[x×/]\\s?(?:\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×]\\s?)?25[.,]4(?![\\d.,])",
+    "\\b(?:alezaj\\w*|orificiu\\w*|gaura|bore)\\s*:?\\s*(?:de\\s*)?25[.,]4(?![\\d.,])",
+    "^\\s*25[.,]4\\s*(?:mm)?\\s*$"
    ]
+  },
+  "enum_by_role": {
+   "core_bit": {
+    "m14": [
+     "\\b(?:filet|prinder\\w+|conexiun\\w+|montar\\w+|polizo\\w+)\\b[^|]{0,30}?\\bm\\s?14\\b",
+     "\\bm\\s?14\\b"
+    ]
+   }
   }
  },
  "blade_mm": {
@@ -279,7 +321,8 @@
    "sistem acumulator",
    "sistem baterie",
    "platforma acumulator",
-   "sistem"
+   "sistem",
+   "tip acumulator"
   ],
   "roles": [
    "tool_battery",
@@ -297,7 +340,8 @@
     "\\bampshare\\b",
     "\\bprofessional\\s+18\\s?v\\b",
     "\\bgba\\s?18\\s?v",
-    "\\bprocore\\s?18\\s?v"
+    "\\bprocore\\s?18\\s?v",
+    "\\bbosch\\s+professional\\b[^|.,]{0,40}?\\bg[a-z]{1,3}\\s?18v(?![a-z])"
    ],
    "bosch_pro_12v": [
     "\\bprofessional\\s+12\\s?v\\b",
@@ -313,12 +357,16 @@
     "\\b(?:milwaukee|redlithium|fuel)\\b.{0,60}\\bm18\\b",
     "\\bm18\\s?b\\d",
     "\\bm18™",
-    "\\bm18\\s?[a-z]{2,8}\\d{0,3}[a-z]{0,4}-\\w+"
+    "\\bm18\\s?[a-z]{2,8}\\d{0,3}[a-z]{0,4}-\\w+",
+    "\\bm1418\\b",
+    "\\bm14\\W{0,6}(?:si|-|\\+|/|&)\\W{0,4}m18(?![a-z0-9])",
+    "\\bacumulator\\w*\\s+m18(?![a-z0-9])"
    ],
    "milwaukee_m12": [
     "\\bm12\\b(?=.{0,60}\\b(?:milwaukee|redlithium|fuel)\\b)",
     "\\b(?:milwaukee|redlithium|fuel)\\b.{0,60}\\bm12\\b",
-    "\\bm12\\s?b\\d"
+    "\\bm12\\s?b\\d",
+    "\\bacumulator\\w*\\s+m12(?![a-z0-9])"
    ],
    "metabo_cas_18v": [
     "\\bcas\\b.{0,25}\\b18\\s?v\\b",
@@ -447,5 +495,77 @@
    ]
   },
   "note": "round 3 (review 2026-12-11): is the tool corded or cordless? only the condition of port_applies battery_platform (a corded tool is not «missing» a battery platform) and of tool_platform (a corded page never fits a platform). cordless: «acumulator», «fără fir / cablu», «Li-ion», a tool battery voltage (10,8-54 V); corded: a watt rating (3-4 digits), 220-400 V, «pneumatic», «cablu de alimentare», «cu fir», «alimentare la rețea». Both on one page = unknown (a conflict). An optional port (port_optional): never published, never asked."
+ },
+ "blade_rings": {
+  "type": "enum",
+  "multi": true,
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "list_cue": "(?=\\binel\\w*)",
+  "keys": [
+   "inel de reductie",
+   "inele de reductie",
+   "inel reductie",
+   "inele reductie"
+  ],
+  "roles": [
+   "circular_saw_blade"
+  ],
+  "enum": {
+   "10": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?:(?!\\bnu\\b|separat)(?:[^.|;]|\\.(?=\\d))){0,70}?(?<![\\d.,x×])10(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?(?:\\d\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[/,]\\s?)*10(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "^\\s*(?:\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?\\s*[/,;]\\s*)*10(?:[.,]0+)?\\s*(?:mm)?(?:\\s*[/,;]\\s*\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?)*\\s*$"
+   ],
+   "16": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?:(?!\\bnu\\b|separat)(?:[^.|;]|\\.(?=\\d))){0,70}?(?<![\\d.,x×])16(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?(?:\\d\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[/,]\\s?)*16(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "^\\s*(?:\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?\\s*[/,;]\\s*)*16(?:[.,]0+)?\\s*(?:mm)?(?:\\s*[/,;]\\s*\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?)*\\s*$"
+   ],
+   "20": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?:(?!\\bnu\\b|separat)(?:[^.|;]|\\.(?=\\d))){0,70}?(?<![\\d.,x×])20(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?(?:\\d\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[/,]\\s?)*20(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "^\\s*(?:\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?\\s*[/,;]\\s*)*20(?:[.,]0+)?\\s*(?:mm)?(?:\\s*[/,;]\\s*\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?)*\\s*$"
+   ],
+   "22.23": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?:(?!\\bnu\\b|separat)(?:[^.|;]|\\.(?=\\d))){0,70}?(?<![\\d.,x×])22[.,]2(?:3)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?(?:\\d\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[/,]\\s?)*22[.,]2(?:3)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "^\\s*(?:\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?\\s*[/,;]\\s*)*22[.,]2(?:3)?\\s*(?:mm)?(?:\\s*[/,;]\\s*\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?)*\\s*$"
+   ],
+   "25.4": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?:(?!\\bnu\\b|separat)(?:[^.|;]|\\.(?=\\d))){0,70}?(?<![\\d.,x×])25[.,]4(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?(?:\\d\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[/,]\\s?)*25[.,]4(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "^\\s*(?:\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?\\s*[/,;]\\s*)*25[.,]4\\s*(?:mm)?(?:\\s*[/,;]\\s*\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?)*\\s*$"
+   ],
+   "30": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?:(?!\\bnu\\b|separat)(?:[^.|;]|\\.(?=\\d))){0,70}?(?<![\\d.,x×])30(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?(?:\\d\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[/,]\\s?)*30(?:[.,]0+)?(?![\\d.,]*\\d)(?!\\s?(?:buc|x\\b))(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "^\\s*(?:\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?\\s*[/,;]\\s*)*30(?:[.,]0+)?\\s*(?:mm)?(?:\\s*[/,;]\\s*\\d\\d(?:[.,]\\d+)?\\s*(?:mm)?)*\\s*$"
+   ]
+  }
+ },
+ "rings_note": {
+  "type": "enum",
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "list_cue": "(?=\\binel\\w*)",
+  "keys": [
+   "inel de reductie",
+   "inele de reductie"
+  ],
+  "roles": [
+   "circular_saw_blade",
+   "diamond_disc"
+  ],
+  "enum": {
+   "mentioned": [
+    "\\binel\\w*\\s+(?:(?:de|adaptoare|adaptor)\\s+)*(?:reduc|adapt)\\w*(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))",
+    "\\bcu\\s+inel\\w*\\s+(?:de\\s+)?\\d(?![^.|]{0,60}(?:\\bseparat|\\bnu sunt|\\boptional))"
+   ]
+  }
  }
 }

@@ -9,7 +9,9 @@
    "quote": "The rated speed of the accessory must be at least equal to",
    "rules": [
     "disc_speed",
-    "disc_speed_missing"
+    "disc_speed_missing",
+    "core_speed",
+    "core_speed_missing"
    ],
    "read": "2026-12-11",
    "note": "Bosch (tool maker), online manual «Safety warnings for angle grinder» (the EN 62841-2-3 warning text): «... to the maximum speed marked on the power tool. Accessories running faster than their rated speed can break and fly apart.»"
@@ -42,7 +44,9 @@
    "url": "https://www.safework.nsw.gov.au/resource-library/manufacturing/abrasive-wheels-fact-sheet",
    "quote": "maximum operating speed marked on the wheel must be greater than the spindle speed",
    "rules": [
-    "disc_speed"
+    "disc_speed",
+    "core_speed",
+    "core_speed_missing"
    ],
    "read": "2026-12-11",
    "note": "SafeWork NSW (Australian work safety regulator), «Abrasive wheels» fact sheet: second, independent domain for the speed rule of abrasive and diamond wheels (the marking EN 12413 / EN 13236 ask for)."
@@ -53,7 +57,9 @@
    "quote": "The wheel should fit freely but not loosely on the spindle",
    "rules": [
     "blade_bore",
-    "grinder_mount"
+    "grinder_mount",
+    "core_mount",
+    "blade_ring"
    ],
    "read": "2026-12-11",
    "note": "SafeWork NSW, same fact sheet, installation: a rotating disc must sit on its spindle without play. Second, independent domain for the bore rules (a bore that does not match the spindle runs off-centre)."
@@ -64,7 +70,9 @@
    "quote": "Make sure the accessory’s rpm rating meets or exceeds the recommended rpm rating",
    "rules": [
     "disc_speed",
-    "blade_speed"
+    "blade_speed",
+    "core_speed",
+    "core_speed_missing"
    ],
    "read": "2026-12-11",
    "note": "Weiler Abrasives (maker of wheels and brushes), «Improve safety when using power tools and accessories»: «... of the tool. A tool turning at a higher rpm than the accessory rating can result in accessory failure»."
@@ -96,7 +104,8 @@
    "url": "https://www.bosch-professional.com/gb/en/x-lock/",
    "quote": "This is not possible because the accessories require a corresponding X-LOCK interface.",
    "rules": [
-    "grinder_mount"
+    "grinder_mount",
+    "core_mount"
    ],
    "read": "2026-12-11",
    "note": "Bosch Professional X-LOCK FAQ, answer to «Can I use my conventional accessories for my X-LOCK angle grinder?». A 22,23 mm disc does not fit an X-LOCK grinder."
@@ -116,7 +125,8 @@
    "url": "https://makitatools.com/products/xlock",
    "quote": "X-LOCK grinders are only compatible with X-LOCK accessories.",
    "rules": [
-    "grinder_mount"
+    "grinder_mount",
+    "core_mount"
    ],
    "read": "2026-12-11",
    "note": "Makita USA X-LOCK page: second, independent maker domain. The same page: «Most X-LOCK accessories also work with standard angle grinders with 7/8\" arbor.»"
@@ -136,7 +146,8 @@
    "url": "https://www.bosch-pt.com.au/manuals/professional/au/en/online-manual/200555476/en-GB/3914654859.html",
    "quote": "Always use blades with correct size and shape (diamond versus round) of arbour holes.",
    "rules": [
-    "blade_bore"
+    "blade_bore",
+    "blade_ring"
    ],
    "read": "2026-12-11",
    "note": "Bosch online manual «Safety instructions for circular saws» (EN 62841-2-5 text): «Blades that do not match the mounting hardware of the saw will run off-centre, causing loss of control.»"
@@ -360,6 +371,36 @@
    ],
    "read": "2026-12-11",
    "note": "Milwaukee (tool maker), M18 system page: «fully compatible with the M18™ family - if it's M18™ it fits». A product named with the M18™ mark or an M18 model code (M18BLH-502X, M18 FPD2-0X, M18NRG-503) is platform milwaukee_m18. Read only on battery, charger and cordless tool roles; «M18 x 1,5» (a thread) is not a model code."
+  },
+  {
+   "id": "bosch_sds_chisel",
+   "url": "https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200639180/en-GB/759223053912659840267.html",
+   "quote": "For hammer drilling and chiselling, you will need SDS plus tools",
+   "rules": [
+    "chisel_action"
+   ],
+   "read": "2026-12-31",
+   "note": "Bosch hammer manual. The same page: the keyed chuck is only for drilling without impact. A jaw chuck gives a chisel no hammer action."
+  },
+  {
+   "id": "ruko_sds_chisel",
+   "url": "https://ruko.de/en/knowledge/know-how/what-types-of-shanks-are-available-for-drills/",
+   "quote": "The SDS-Plus is a special shank for drilling and chiseling work with hammer drills",
+   "rules": [
+    "chisel_action"
+   ],
+   "read": "2026-12-31",
+   "note": "RUKO shank guide: second, independent domain."
+  },
+  {
+   "id": "metabo_m14_core",
+   "url": "https://metabo.com/uk/en/accessories/cutting-grinding/diamond-drill-bits/diamond-drill-bit-for-tiles-dry-6-mm-m14-628300000.html",
+   "quote": "M14 Thread for use on angle grinders",
+   "rules": [
+    "core_mount"
+   ],
+   "read": "2026-12-31",
+   "note": "Metabo product page: an M14 diamond drill bit goes on the angle grinder spindle."
   }
  ]
 }
