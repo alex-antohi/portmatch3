@@ -252,6 +252,13 @@
    "(?<![a-z\\d.,/])(?<!totala\\s)(?<!total\\s)(?<!totala:\\s)(\\d{1,3}(?:[.,]\\d{1,2})?)\\s?(?:w|watt|wati)\\b(?!\\s?/\\s?\\d{1,3}(?:[.,]\\d{1,2})?\\s?w)(?!\\s*(?:/|pe|per)\\s*(?:set|pereche|kit|2\\s*buc)\\b)(?!\\s*(?:total|in\\s+total)\\b)"
   ],
   "to": "W",
+  "veto": [
+   {
+    "name": "set_total_watts",
+    "re": "^(?=.*\\b(?:set(?:ul)?|kit|pereche)\\s+(?:de\\s+)?(?:2|doua|doi)\\b).*(?<![\\d.,])[1-9]\\d\\d\\s?w\\b",
+    "basis": "a «set of two» title with 100 W or more: the watts of the set or a marketing number, not of one bulb: unknown (new bulb shop of 2026-12-31)"
+   }
+  ],
   "not_keys": [
    "lumen",
    "flux",

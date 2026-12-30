@@ -468,6 +468,17 @@ def test_round2_power_set_total_not_read(pack, title):
     assert 'power_w' not in _read(title, role='led_car_bulb', pack=pack)
 
 
+@pytest.mark.parametrize('title,role,want', [
+    ('Set Doua Becuri LED H7 380W', 'led_car_bulb', None),     # the total of the set, or a marketing number
+    ('Set 2 becuri LED H4 200 W 6000K', 'led_car_bulb', None),
+    ('Set doua becuri H7 12V 55W', 'car_bulb', 55),            # the watts of one bulb: kept
+    ('Bec LED H7 110W', 'led_car_bulb', 110),                  # one bulb: kept
+])
+def test_set_of_two_three_digit_watts_unknown(pack, title, role, want):
+    """New bulb shop of 2026-12-31: «set of two» titles carry the watts of the whole set."""
+    assert _read(title, role=role, pack=pack).get('power_w') == want
+
+
 @pytest.mark.parametrize('text', [
     'Bec LED W5W fara eroare de bec ars', 'Bec LED W5W fără erori', 'Bec LED W5W fara eroare in bord', 'Bec LED W5W fare eroare',
 ])
