@@ -222,7 +222,8 @@ def parse_google_xml(body, origin=None):
 
 def parse_csv(body, origin=None):
     """CSV (or TSV, ';') with Google field names in the first line -> raw rows"""
-    text = body_text(body).lstrip('﻿')
+    text = body_text(body).lstrip('﻿').replace('\r\n', '\n')
+    text = text.replace('\r', ' ' if '\n' in text else '\n')     # a lone CR inside a field stops the csv module; a file with CR only is an old Mac file
     head = text.split('\n', 1)[0]
     delim = max((',', '\t', ';', '|'), key=head.count)
     rd = csv.reader(io.StringIO(text), delimiter=delim)

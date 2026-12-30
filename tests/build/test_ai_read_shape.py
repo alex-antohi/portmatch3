@@ -79,3 +79,15 @@ def test_old_range_reading_is_missing_and_a_range_reading_reaches_lo_hi(build_ro
     _w(d / 'data' / 'ai_reads.json', st)
     b = next(p for p in E.build(d, write=False)['products']['products'] if p['id'].endswith('b'))['ports']
     assert b[rng]['source'] == 'ai_read' and b[rng]['value']['lo'] == 22.0 and b[rng]['value']['hi'] == 24.0
+
+
+def test_an_ai_reading_never_fills_a_port_the_page_contradicts(build_root):
+    """Bug (3dprint, 2026-12-31): the title said one value and the sheet another; an old AI reading then filled the port as if it were known.
+    A port in conflict stays missing: only the shop owner decides."""
+    d = make_shop(build_root)
+    cf = {'mount_width_in': {'values': {'title': '10', 'desc': '19'}, 'quotes': {}}}
+    _w(d / 'mapped.json', {'2': {'sp': {}, 'prov': {}, 'conflicts': cf}})
+    out = E.build(d, write=False)
+    b = next(p['ports'] for p in out['products']['products'] if p['id'].endswith('b'))
+    assert b['mount_width_in'] == {'value': None, 'source': 'missing'}
+    assert b['height_u']['source'] == 'ai_read'                                            # the other ports keep their reading

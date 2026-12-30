@@ -228,3 +228,13 @@ def test_listed_feed_tries_are_bounded():
     net = Net({ORIGIN + '/sitemap.xml': sm, **{u: b'<html>item</html>' for u in pages}}, robots=robots)
     assert FD.read_feed({}, net.fetcher()) is None
     assert sum('/catalog/' in u for u in net.calls) == FD.MAX_LISTED_TRIES
+
+
+def test_csv_with_bare_carriage_returns():
+    """Bug (irrigation, 2026-12-31): one lone CR inside a field made the csv module raise «new-line character seen in unquoted field»"""
+    head = 'id,title,link,price\n'
+    body = head + '1,Racord\r 1/2,https://x.example.test/1,10 RON\n2,Teu 3/4,https://x.example.test/2,12 RON\n'
+    rows = FD.parse_csv(body.encode(), 'https://x.example.test')
+    assert [r['title'] for r in rows] == ['Racord 1/2', 'Teu 3/4']
+    assert len(FD.parse_csv(body.replace('\r', '').replace('\n', '\r').encode(), 'https://x.example.test')) == 2   # an old Mac file: CR ends each line
+    assert len(FD.parse_csv(body.replace('\r', '').replace('\n', '\r\n').encode(), 'https://x.example.test')) == 2

@@ -120,7 +120,7 @@ def build(site_dir, write=True, ai_backends=('api', 'agent')):   # final tests: 
     inferred = {key(P[i].get('u')): v for i, v in filled.items()}
     products = []
     for i, p in enumerate(P):
-        k = key(p.get('u')); row = rowof(p) or {}; prov = (mapped.get(str(row.get('id'))) or {}).get('prov') or {}
+        k = key(p.get('u')); row = rowof(p) or {}; mrow = mapped.get(str(row.get('id'))) or {}; prov = mrow.get('prov') or {}; cf = mrow.get('conflicts') or {}
         ov = owner_vals.get(k, {}); pv = {}
         for a in by_role.get(p.get('r'), []):
             if a in ov: pv[a] = {'value': ov[a][0], 'source': 'owner', 'item': ov[a][1]}
@@ -130,6 +130,7 @@ def build(site_dir, write=True, ai_backends=('api', 'agent')):   # final tests: 
             elif any(known((x.get('sp') or {}).get(a)) for x in p.get('var') or []):   # v20.17 (L140): the value differs per variant: the list of offered values, a verdict per variant
                 vs = [x['sp'][a] for x in p['var'] if known((x.get('sp') or {}).get(a))]
                 pv[a] = {'value': [v for i_, v in enumerate(vs) if v not in vs[:i_]], 'source': 'page', 'where': 'variants: ' + ', '.join(x['l'] for x in p['var'])[:120], 'varies': True}
+            elif a in cf: pv[a] = {'value': None, 'source': 'missing'}   # the page contradicts itself: only the owner decides, never an AI reading or the family
             elif a in ai.get(k, {}) and (aiv := ai_value(syn.get(a) or {}, ai[k][a]['value'], ai[k][a]['quote'][:200])) is not None: x = ai[k][a]; pv[a] = {'value': aiv, 'source': 'ai_read', 'quote': x['quote'][:200], 'check': x['check'], 'model': x.get('model') or '', 'backend': x['backend']}
             elif a in filled.get(i, {}): f = filled[i][a]; pv[a] = {'value': f['value'], 'source': 'inferred', 'rule': f['rule'], 'agree': f['agree'], 'from': (f.get('from') or '')[:120]}
             else: pv[a] = {'value': None, 'source': 'missing'}
