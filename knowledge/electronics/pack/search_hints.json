@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:ryzen|core i[3579]|core ultra|b650|b760|z790|z890|b550)\\b",
+  "msg": "Aici alegi după soclu și tipul de memorie: completează în stânga soclul (de exemplu AM5 sau LGA1700) și DDR4 sau DDR5."
+ }
+]

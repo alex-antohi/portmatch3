@@ -1,0 +1,167 @@
+{
+ "drop": "^$",
+ "categories": [
+  {
+   "re": "alimentatoare laptop|surse server|componente laptop.*> *(?:procesoare|placi de baza|placi video|cooler\\w*|ventilator\\w*)|calculatoare (?:second hand|refurbished|noi)\\b.*sisteme|> *sisteme desktop",
+   "role": "drop"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:calculator|calculatoare|sistem|unitate|pc\\b|desktop\\b|workstation|statie|barebone|mini[ -]?pc|all[ -]in[ -]one|server\\b|solutie|pachet (?:complet|birou|office|gaming)|laptop(?!\\s+(?:memory|ram|ddr|ssd))|notebook(?!\\s+(?:memory|ram|ddr|ssd)))",
+   "role": "drop"
+  },
+  {
+   "re": "^(?!(?:procesor|memorie|placa)\\b).*\\b(?:calculator|calculatoare|workstation|server) (?:refurbished|recondition\\w*|second hand|sh\\b)|\\brefurbished (?:dell|hp|lenovo|fujitsu)\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\bmini[ -]?pc\\b|\\bbarebone\\b|\\ball[- ]?in[- ]?one (?:pc|desktop|computer)|\\baio\\s\\d\\d(?:[.,]\\d)?\\s?(?:\"|inch)",
+   "role": "drop"
+  },
+  {
+   "re": "\\b(?:w1[01]p\\b|win(?:dows)? ?1[01]\\b|free ?dos\\b|uma dos\\b)",
+   "role": "drop"
+  },
+  {
+   "re": "^(?!(?:procesor|cpu\\b|amd cpu|intel cpu|processor|placa|mb\\b|memorie|sursa|cooler|racire|racitor|ventilator|carcasa|ssd|video|vga)).*(?:\\bi[3579][- ]?\\d{4,5}[a-z]{0,2}\\b|\\bryzen\\s?[3579]\\s(?:pro\\s)?\\d{4}|\\bryzen\\s?ai\\b|\\bcore (?:ultra )?[3579][- ]\\d{3}[a-z]{0,2}\\b|\\bultra [579][- ]\\d{3}|\\bx[3579]-\\d{3}[a-z]{0,2}\\b).*(?:\\b\\d+\\s?gb\\b|\\b[1248]\\s?tb\\b|\\bssd\\b)",
+   "role": "drop"
+  },
+  {
+   "re": "^(?:carcasa|server) server\\b|\\bserver chassis\\b|\\bsasiu server\\b",
+   "role": "drop"
+  },
+  {
+   "re": "^carcasa (?:de protectie|ssd|hdd)\\b|\\bcase fan ring\\b|\\boutdoor case\\b",
+   "role": "drop"
+  },
+  {
+   "re": "^(?:kit|pachet|bundle|combo)\\b(?!.*\\b(?:ddr[2345]|memori\\w*|dimm)\\b)|\\+\\s*(?:procesor|cpu|placa de baza)\\b|\\bkit (?:placa de baza|procesor|upgrade)\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\bprocesor (?:de )?laptop\\b|\\blaptop (?:cpu|processor)\\b|\\b(?:placa de baza|placa video|display|ecran|baterie|acumulator|tastatura|balama|ventilator|cooler|racitor|carcasa|husa|geanta) (?:[a-z]+ )?(?:(?:pentru|de) )?(?:laptop|notebook)\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\bi[3579][- ]?\\d{4,5}(?:[muh]|hq|mq|hk)\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\bcooling pad\\b|\\bcooler (?:pad|stand)\\b|\\b(?:suport|stand) (?:de )?(?:racire|laptop|notebook)\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\bincarcator\\b|\\bcharger\\b|\\balimentator\\b|\\bneintreruptibil\\w*|\\bups\\b|\\bacumulator\\b|\\bbaterie\\b|\\bpoe\\b|\\bbanda led\\b|\\bsursa (?:in )?comutatie\\b",
+   "role": "drop"
+  },
+  {
+   "re": "^(?:hdd|hard)\\b|^(?!(?:carcasa|placa|sursa|ssd\\b)).*\\b(?:hdd|hard ?disk|hard drive)\\b",
+   "role": "drop"
+  },
+  {
+   "re": "^(?!(?:cooler|racire|racitor|cpu|air)\\b).*\\b(?:pasta (?:termo\\w*|termica)|thermal (?:paste|pad|grease|compound)|pad termic)\\b|^(?!(?:carcasa|case|pc case)\\b).*\\briser\\b|\\b(?:suport|holder|bracket)\\b.*\\b(?:placa video|gpu|vga)\\b|^(?:cablu|cable|adaptor|adapter|docking|suport|husa|geanta)\\b|\\bplaca de (?:retea|sunet|captura)\\b|\\bnetwork adapter\\b|^modul\\b|\\bcard (?:de )?memorie\\b|\\bmemorie (?:usb|flash)\\b|\\bmicro ?sd\\b|\\bflash drive\\b|\\bstick (?:de )?memorie\\b|\\busb stick\\b|\\bstick usb\\b|\\bcititor\\b|2\\.5\\S{0,5} to 3\\.5\\S{0,5} brackets?\\b",
+   "role": "drop"
+  },
+  {
+   "re": "^ventilator(?!.*\\b(?:procesor|cpu)\\b)|^ventilatoare\\b|^(?:asus )?fan\\b|^case fan\\b|\\bcooler (?:de )?carcasa\\b|\\bventilator (?:de )?carcasa\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\bhdd\\d|\\bethernet\\b|\\bmicrosd\\w*|\\busb [23]\\.\\d \\d+ ?gb\\b|\\bsound card\\b|\\bexternal\\b.*\\bdrive\\b|\\blight strips?\\b|\\bretention kit\\b|\\bheat ?sink kit\\b|\\bfan kit\\b|\\bcbl kit\\b|\\blcd screen module\\b|\\bimac\\b|\\bjetson\\b|\\b(?:dos|w11p?)$",
+   "role": "drop"
+  },
+  {
+   "re": "\\behdd\\b|\\b(?:5400|5900|7200|10k|15k) ?rpm\\b(?!.*(?:\\bfan|ventil|cooler))(?=.*(?:\\bsata\\b|\\bsas\\b))|^seagate exos\\b|\\b1big\\b|\\b2big\\b|^ventilat\\w*\\b|^set \\d+ ventilatoare\\b",
+   "role": "drop"
+  },
+  {
+   "re": "\\biphone\\b|\\bsmartphone\\b|\\bdual ?sim\\b|\\bgalaxy (?:s|a|z|tab|note)\\b|\\btablet[a]?\\b",
+   "role": "drop"
+  },
+  {
+   "re": "^(?:carcasa|carcase|case|pc case|cr case)\\b|\\bpc case\\b|\\bcarcasa (?:pc\\b|pentru (?:computer|calculator)|de calculator)|\\b(?:mid|midi|mini|full|big)[- ]?tower\\b|\\btower case\\b|^carcas\\b|^caracasa\\b|\\bcarcasa (?:acrilica )?(?:pentru )?calculator|\\bcorsair case\\b|\\bairflow case\\b|\\bcase (?:argb|white)\\b|\\bwhite case\\b",
+   "role": "pc_case"
+  },
+  {
+   "re": "(?:\\b(?:cooler|racire|racitor|cool)\\b|^lc\\b).*(?:\\b(?:lichid|apa|liquid|water|aio|lc)\\b|\\b(?:120|240|280|360|420)\\b(?!\\s?mm ventilator)(?=.*\\b(?:argb|rgb|lcd|white|black)\\b))|\\bwater ?cool\\w*|\\bliquid (?:cooler|freezer|cooling)\\b|\\b(?:cooler|racire) (?:cu )?(?:lichid\\w*|apa)\\b|\\bcoreliquid\\b|\\baio\\b|^lc \\d{3}\\b|\\bh(?:100|115|150|170)[ix]\\b|^(?:cooler|air cooler|cpu cooler|cpu cool|racitor|racire)\\b.*(?:\\b|(?<=[a-z]))(?:240|280|360|420)(?:[a-z]|\\s?mm)?\\b|\\bcelsius\\+? s\\d\\d|\\bwaterchill\\b|\\bnautilus\\b|\\bdeepcool l[pst]\\d{3}",
+   "role": "aio_cooler"
+  },
+  {
+   "re": "^(?:cooler(?! ?master)|air cooler|cpu cooler|cpu cool|racitor|ventilator (?:de )?(?:procesor|cpu)|racire (?:procesor|cpu))\\b|\\bcooler (?:aer|cpu|procesor|de procesor|pentru procesor)\\b|\\b(?:cpu|air) cooler\\b|\\bcooler ?master (?:hyper|masterair)\\b|\\bnh-[dudlp]\\d+|\\bair cooling\\b|\\bcorefrozr\\b|\\bforza\\s?\\d{2,3}\\b|\\bcpu cooling fan\\b|\\blaminar rm1\\b|^cougar forza",
+   "role": "cpu_cooler"
+  },
+  {
+   "re": "^(?:procesor|cpu|processor)\\b|\\b(?:amd|intel) cpu\\b|\\bcpu (?:desktop|server)\\b|^(?:amd )?ryzen\\b|^(?:intel )?(?:core (?:i[3579]|ultra)\\b|pentium|celeron|xeon)|\\btray cpu\\b|\\bsp[35] tray\\b|\\bfclga\\w*\\b.*\\bcpu\\b",
+   "role": "cpu"
+  },
+  {
+   "re": "\\bplac[ai] de baza\\b|\\bmain ?board\\b|\\bmotherboard\\b|^mb\\b|\\bmb (?:asus|msi|gigabyte|asrock|biostar)\\b|^(?:(?:asus|msi|gigabyte|asrock|biostar)\\b).*\\b(?:a320|a520|a620a?|b350|b450|b550|b650e?|b840|b850|x370|x470|x570|x670e?|x870e?|h310|b360|b365|z370|h370|z390|h410|b460|h470|z490|h510|b560|h570|z590|h610|b660|h670|z690|b760|h770|z790|h810|b860|z890|w680|w790|w880|trx50|wrx80|wrx90)(?:m|i)?\\b",
+   "role": "motherboard"
+  },
+  {
+   "re": "\\bplaca (?:video|grafica)\\b|\\bvideo card\\b|\\bgraphics card\\b|^vga\\b|\\b(?:rtx|gtx)\\s?\\d{4}|\\brx\\s?\\d{4}|\\bgeforce\\b|\\bquadro\\b|\\bradeon (?:pro|rx|r\\d)\\b|\\brtx[- ]?a?\\d{3,4}\\b|\\brtx pro\\b|\\bintel arc\\b|\\bnvidia (?:a\\d{3}|\\d{4} ada)\\b",
+   "role": "gpu"
+  },
+  {
+   "re": "^(?:cr )?(?:sursa|surse|psu)\\b|\\bpower supply\\b|\\bpsu\\b|\\bsursa (?:pc|atx|sfx|de alimentare|alimentare)\\b|\\bpower suppl\\w*|\\bstrix-?\\d{3,4}[pg]\\b",
+   "role": "psu"
+  },
+  {
+   "re": "\\bssd\\b|\\bssdnow\\b|\\bsolid.?state\\b|\\bpcie\\b.*\\bm\\.2\\b|\\bm\\.2 nvme\\b|\\b(?:pm9\\w{2,}|d[37]-[sp]\\d{4})\\b",
+   "role": "ssd"
+  },
+  {
+   "re": "\\b(?:memorie|memory)\\b|\\b(?:so-?|u-?|r-?|lr-?)?dimm\\b|^ks ddr|\\bddr[2345]l?\\b.*\\b\\d+\\s?gb|\\b\\d+\\s?gb\\b.*\\bddr[2345]l?\\b|\\bram\\b",
+   "role": "ram"
+  }
+ ],
+ "veto": [
+  {
+   "role": "ssd",
+   "re": "\\bextern\\w*|\\bexternal\\b|\\bportab\\w*|\\busb\\b|\\benclosure\\b|\\bcarcasa\\b|\\brack\\b|\\bcaddy\\b|\\badapt[oe]r\\b|\\bradiator\\b|\\bheatsink (?:for|pentru)|\\bcooler\\b|\\bexpansion card\\b|\\bmy passport\\b|\\bsuport\\b",
+   "to": "drop"
+  },
+  {
+   "role": "ram",
+   "re": "\\busb\\b|\\bcard\\b|\\bflash\\b|\\bcooler\\b|\\bheatsink (?:for|pentru)|\\bradiator (?:pentru|for)\\b|\\bvideo\\b|\\bcamera\\b",
+   "to": "drop"
+  },
+  {
+   "role": "gpu",
+   "re": "\\briser\\b|\\bholder\\b|\\bsuport\\b|\\bbracket\\b|\\bcablu\\b|\\bwater ?block\\b|\\blaptop\\b|\\bnotebook\\b|\\bmonitor\\b",
+   "to": "drop"
+  },
+  {
+   "role": "psu",
+   "re": "^cablu\\b|\\bindustrial\\w*|\\b\\d+ ?v dc\\b|\\bdin\\b|\\bserver\\b|\\bpoweredge\\b|\\bproliant\\b|\\bthinksystem\\b|\\bredundan\\w*|\\bhot[- ]?(?:plug|swap)\\b|\\blaptop\\b|\\bnotebook\\b|\\badapt[oe]r\\b|\\btester\\b",
+   "to": "drop"
+  },
+  {
+   "role": "motherboard",
+   "re": "\\blaptop\\b|\\bnotebook\\b|\\ball[- ]in[- ]one\\b|\\bbaterie\\b|\\bcablu\\b",
+   "to": "drop"
+  },
+  {
+   "role": "cpu",
+   "re": "\\blaptop\\b|\\bnotebook\\b|\\bkit\\b|\\+\\s*placa\\b",
+   "to": "drop"
+  },
+  {
+   "role": "pc_case",
+   "re": "\\bcarcasa server\\b|\\brack\\b|\\bhdd\\b|\\bssd (?:extern|enclosure)\\b|\\bextern\\w*|\\btelefon\\b|\\blaptop\\b|\\btableta\\b|^cablu\\b|\\bgeanta\\b|\\bhusa\\b|\\b(?:pf|sp|af|ql|ll)1[24]0\\b|\\bfan (?:pack|120|140)\\b",
+   "to": "drop"
+  },
+  {
+   "role": "cpu_cooler",
+   "re": "\\bssd\\b|\\bm\\.?2\\b|\\bplaca video\\b|\\bgpu\\b|\\bhdd\\b|\\blaptop\\b|\\bnotebook\\b|\\bchipset\\b|\\bcarcasa\\b|\\bcase fan\\b|^pasta\\b|\\bbracket\\b|\\bmounting kit\\b|\\bkit (?:de )?montare\\b",
+   "to": "drop"
+  },
+  {
+   "role": "aio_cooler",
+   "re": "\\bplaca video\\b|\\bgpu\\b|\\blaptop\\b|\\bnotebook\\b|\\bcarcasa\\b|^pasta\\b|\\bbracket\\b|\\bmounting kit\\b|\\bkit (?:de )?montare\\b|\\bfluid\\b|\\bcoolant\\b",
+   "to": "drop"
+  }
+ ],
+ "suspect": []
+}

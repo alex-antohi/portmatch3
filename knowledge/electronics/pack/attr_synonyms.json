@@ -1,0 +1,751 @@
+{
+ "ram_type": {
+  "type": "enum",
+  "keys": [
+   "tip memorie",
+   "tipul de memorie",
+   "tip de memorie",
+   "memory type",
+   "tip ram",
+   "standard memorie",
+   "tehnologie memorie",
+   "memorie ram",
+   "memorie",
+   "standard"
+  ],
+  "roles": [
+   "ram",
+   "motherboard"
+  ],
+  "enum": {
+   "DDR2": [
+    "(?:\\b|(?<=\\dx))ddr\\s?2(?![\\d])",
+    "\\bpc2-\\d"
+   ],
+   "DDR3": [
+    "(?:\\b|(?<=\\dx))ddr\\s?3l?(?![\\d])",
+    "\\bpc3l?-\\d"
+   ],
+   "DDR4": [
+    "(?:\\b|(?<=\\dx))ddr\\s?4(?![\\d])",
+    "\\bpc4-\\d"
+   ],
+   "DDR5": [
+    "(?:\\b|(?<=\\dx))ddr\\s?5(?![\\d])",
+    "\\bpc5-\\d"
+   ]
+  },
+  "enum_by_role": {
+   "motherboard": {
+    "DDR4": [
+     "(?<![a-z0-9-])d4\\b"
+    ],
+    "DDR5": [
+     "(?<![a-z0-9-])d5\\b"
+    ]
+   }
+  }
+ },
+ "ram_form": {
+  "type": "enum",
+  "keys": [
+   "form factor",
+   "factor de forma",
+   "format",
+   "tip modul",
+   "tipul modulului",
+   "dimm type",
+   "tip",
+   "factorul de forma"
+  ],
+  "roles": [
+   "ram"
+  ],
+  "enum": {
+   "dimm": [
+    "(?<!so)(?<!so-)(?<!so )(?:\\b[ul]?r?-?|\\b)dimm\\b",
+    "\\b(?:288|240)[- ]?pin",
+    "\\bmemori[ea] (?:ram )?(?:desktop|pc)\\b|\\bdesktop (?:memory|ram|pc)\\b"
+   ],
+   "sodimm": [
+    "\\bso[- ]?dimm\\b|\\bsodimm",
+    "\\b26[02][- ]?pin",
+    "\\b(?:notebook|laptop)\\b"
+   ],
+   "camm2": [
+    "\\b(?:lp)?camm2\\b"
+   ]
+  }
+ },
+ "ram_buffer": {
+  "type": "enum",
+  "keys": [
+   "ecc",
+   "buffer",
+   "registered",
+   "tip",
+   "caracteristici"
+  ],
+  "roles": [
+   "ram"
+  ],
+  "enum": {
+   "registered": [
+    "\\bl?r-?dimm\\b",
+    "\\bregistered\\b(?!\\s?(?:trade|mark))",
+    "\\becc[- ]?(?:r|reg)\\b",
+    "\\becc[- ]?f\\b",
+    "\\bfb-?dimm\\b|\\bfully buffered\\b|\\bload reduced\\b",
+    "\\bpc\\d\\w?-\\d{4,5}\\w?-?r\\b",
+    "\\b(?:m393[ab]|m386a|m321r)\\w+",
+    "\\bct\\d+g\\d[rl]f[dsq]\\w*",
+    "\\bmta\\w{4,8}p[dsz]z\\w*"
+   ],
+   "ecc_udimm": [
+    "\\becc[- ]?(?:e|u)\\b",
+    "\\becc (?:udimm|unbuffered)\\b",
+    "\\b(?:udimm|unbuffered) ecc\\b",
+    "\\bpc\\d\\w?-\\d{4,5}\\w?-?e\\b",
+    "\\bct\\d+g\\d[w]f[dsq]\\w*"
+   ],
+   "unbuffered": [
+    "(?<!ecc )\\bunbuffered\\b(?!,? ecc)",
+    "\\bnon[- ]?ecc\\b|\\bfara ecc\\b",
+    "\\bpc\\d\\w?-\\d{4,5}\\w?-?u\\b"
+   ],
+   "server": [
+    "^(?!.*(?:unbuffered|non[- ]?ecc|registered|\\bl?r-?dimm|ecc[- ]?(?:e|f|u|r|reg)\\b|\\bpc\\d\\w?-\\d{4,5}\\w?-?[eur]\\b)).*?(?<!erorilor: )(?<!pc/)(?:server\\w*|poweredge|proliant|thinksystem|(?<!die )(?<!die-)\\becc\\b(?!\\s?:?\\s?(?:nu|no)\\b))"
+   ]
+  },
+  "refine": {
+   "registered": "server",
+   "ecc_udimm": "server",
+   "unbuffered": "server"
+  }
+ },
+ "cpu_socket": {
+  "type": "enum",
+  "keys": [
+   "socket",
+   "soclu",
+   "soclu procesor",
+   "socket procesor",
+   "tip socket",
+   "cpu socket",
+   "socket cpu"
+  ],
+  "roles": [
+   "cpu",
+   "motherboard"
+  ],
+  "enum": {
+   "AM5": [
+    "\\bam5\\b",
+    "\\blga\\s?1718\\b"
+   ],
+   "AM4": [
+    "\\bam4\\b",
+    "\\bpga\\s?1331\\b"
+   ],
+   "AM3+": [
+    "\\bam3\\+"
+   ],
+   "AM3": [
+    "\\bam3(?![+\\d])"
+   ],
+   "AM2": [
+    "\\bam2\\+?(?![\\d])"
+   ],
+   "FM2": [
+    "\\bfm2\\+?(?![\\d])"
+   ],
+   "FM1": [
+    "\\bfm1\\b"
+   ],
+   "sTR5": [
+    "\\bs?tr5\\b"
+   ],
+   "sTRX4": [
+    "\\bs?trx4\\b"
+   ],
+   "TR4": [
+    "\\bs?tr4\\b"
+   ],
+   "sWRX8": [
+    "\\bs?wrx8\\b"
+   ],
+   "SP3": [
+    "\\bsp3\\b"
+   ],
+   "SP5": [
+    "\\bsp5\\b"
+   ],
+   "LGA1851": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1851(?![\\d])"
+   ],
+   "LGA1700": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1700(?![\\d])"
+   ],
+   "LGA1200": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1200(?![\\d])"
+   ],
+   "LGA1151": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1151(?![\\d])"
+   ],
+   "LGA1150": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1150(?![\\d])"
+   ],
+   "LGA1155": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1155(?![\\d])"
+   ],
+   "LGA1156": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1156(?![\\d])"
+   ],
+   "LGA2066": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))2066(?![\\d])"
+   ],
+   "LGA2011-3": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))2011(?:\\s?-\\s?3|\\s?-?v3)(?![\\d])"
+   ],
+   "LGA2011": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))2011(?!\\s?-?\\s?v?\\d)(?![\\d])"
+   ],
+   "LGA775": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))775(?![\\d])"
+   ],
+   "LGA1366": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))1366(?![\\d])"
+   ],
+   "LGA3647": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))3647(?![\\d])"
+   ],
+   "LGA4189": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))4189(?![\\d])"
+   ],
+   "LGA4677": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))4677(?![\\d])"
+   ]
+  }
+ },
+ "cooler_sockets": {
+  "type": "enum",
+  "keys": [
+   "socket",
+   "sockets",
+   "soclu",
+   "socluri",
+   "compatibilitate",
+   "compatibilitate intel",
+   "compatibilitate amd",
+   "compatibilitate cpu",
+   "compatibilitate procesor",
+   "socket compatibil",
+   "cpu socket"
+  ],
+  "roles": [
+   "cpu_cooler",
+   "aio_cooler"
+  ],
+  "enum": {
+   "AM5": [
+    "\\bam5\\b",
+    "\\blga\\s?1718\\b"
+   ],
+   "AM4": [
+    "\\bam4\\b",
+    "\\bpga\\s?1331\\b"
+   ],
+   "AM3+": [
+    "\\bam3\\+"
+   ],
+   "AM3": [
+    "\\bam3(?![+\\d])"
+   ],
+   "AM2": [
+    "\\bam2\\+?(?![\\d])"
+   ],
+   "FM2": [
+    "\\bfm2\\+?(?![\\d])"
+   ],
+   "FM1": [
+    "\\bfm1\\b"
+   ],
+   "sTR5": [
+    "\\bs?tr5\\b"
+   ],
+   "sTRX4": [
+    "\\bs?trx4\\b"
+   ],
+   "TR4": [
+    "\\bs?tr4\\b"
+   ],
+   "sWRX8": [
+    "\\bs?wrx8\\b"
+   ],
+   "SP3": [
+    "\\bsp3\\b"
+   ],
+   "SP5": [
+    "\\bsp5\\b"
+   ],
+   "LGA1851": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1851)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1851)(?![\\d])"
+   ],
+   "LGA1700": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1700|17xx)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1700|17xx)(?![\\d])"
+   ],
+   "LGA1200": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1200)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1200)(?![\\d])"
+   ],
+   "LGA1151": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1151|115x)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1151|115x)(?![\\d])"
+   ],
+   "LGA1150": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1150|115x)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1150|115x)(?![\\d])"
+   ],
+   "LGA1155": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1155|115x)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1155|115x)(?![\\d])"
+   ],
+   "LGA1156": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1156|115x)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1156|115x)(?![\\d])"
+   ],
+   "LGA2066": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:2066)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:2066)(?![\\d])"
+   ],
+   "LGA2011-3": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:2011(?:\\s?-\\s?3|\\s?-?v3))(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:2011(?:\\s?-\\s?3|\\s?-?v3))(?![\\d])"
+   ],
+   "LGA2011": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:2011(?!\\s?-?\\s?v?\\d))(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:2011(?!\\s?-?\\s?v?\\d))(?![\\d])"
+   ],
+   "LGA775": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:775)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:775)(?![\\d])"
+   ],
+   "LGA1366": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:1366)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:1366)(?![\\d])"
+   ],
+   "LGA3647": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:3647)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:3647)(?![\\d])"
+   ],
+   "LGA4189": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:4189)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:4189)(?![\\d])"
+   ],
+   "LGA4677": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri)?|\\bsocluri|\\bsoclu(?:l)?|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:4677)(?![\\d])",
+    "\\b(?:lga|fclga)\\s?-?\\s?(?:4677)(?![\\d])"
+   ]
+  },
+  "multi": true,
+  "veto": [
+   {
+    "name": "socket_negated",
+    "re": "(?:nu (?:este |e )?(?:compatibil\\w*|suporta)|incompatibil\\w*|not compatible|cu exceptia|except)[^|.]{0,40}(?:am[2-5]|lga\\s?\\d{3,4})"
+   }
+  ]
+ },
+ "ssd_form": {
+  "type": "enum",
+  "keys": [
+   "format",
+   "form factor",
+   "factor de forma",
+   "factorul de forma",
+   "interfata",
+   "tip",
+   "dimensiune",
+   "dimensiuni"
+  ],
+  "roles": [
+   "ssd"
+  ],
+  "enum": {
+   "m2": [
+    "\\bm\\.2(?![\\d])",
+    "\\bm2\\b",
+    "\\bngff\\b",
+    "(?<![\\d.,])22\\s?x?\\s?(?:30|42|60|80|110)(?![\\d]|\\s?(?:mhz|mb|mt))"
+   ],
+   "2.5": [
+    "(?<![\\d.,])2[.,]5\\s?(?:\"|\\'\\'|”|″|-?\\s?inch|in\\b|inci|toli|-inch|\\s?x\\s?7)",
+    "(?<![\\d.,])2[.,]5\\s?sata|\\bsata ?2[.,]5\\b|form factor:? 2[.,]5\\b|format:? 2[.,]5\\b"
+   ],
+   "msata": [
+    "\\bm-?sata\\b"
+   ],
+   "other": [
+    "\\bu\\.?[23]\\b",
+    "\\be[13]\\.[sl]\\b",
+    "\\badd[- ]?in[- ]?card\\b|\\bhhhl\\b|\\baic\\b",
+    "\\bsas\\b"
+   ]
+  },
+  "refine": {
+   "other": "2.5"
+  }
+ },
+ "ssd_interface": {
+  "type": "enum",
+  "keys": [
+   "interfata",
+   "interface",
+   "protocol",
+   "conexiune",
+   "tip"
+  ],
+  "roles": [
+   "ssd"
+  ],
+  "enum": {
+   "nvme": [
+    "\\bnvme\\b",
+    "\\bpci[ -]?e(?:xpress)?(?![a-z])",
+    "\\bpci express\\b"
+   ],
+   "sata": [
+    "(?<![a-z])m?-?sata(?![a-z])",
+    "\\bs-ata\\b",
+    "\\bsata ?(?:iii|ii|3|6)"
+   ]
+  },
+  "veto": [
+   {
+    "name": "sas",
+    "re": "\\bsas\\b(?!\\s?/\\s?sata)"
+   }
+  ]
+ },
+ "m2_length_mm": {
+  "type": "number",
+  "keys": [
+   "format",
+   "form factor",
+   "factor de forma",
+   "dimensiune m.2",
+   "dimensiuni"
+  ],
+  "roles": [
+   "ssd"
+  ],
+  "to": "mm",
+  "re": [
+   "(?<![\\d.,])22\\s?(?:x|×)?\\s?(110|80|60|42|30)(?![\\d]|\\s?(?:mhz|mb|mt|gb|tb))"
+  ],
+  "no_bare_number": true
+ },
+ "board_form": {
+  "type": "enum",
+  "keys": [
+   "format",
+   "form factor",
+   "factor de forma",
+   "factorul de forma",
+   "format placa"
+  ],
+  "roles": [
+   "motherboard"
+  ],
+  "enum": {
+   "atx": [
+    "(?<!micro )(?<!micro-)(?<!micro)(?<!e-)(?<!e )(?<!mini )(?<!mini-)(?<!m-)(?<!u)(?<!pin )(?<!pini )(?<!flex )(?<!extended )\\batx\\b(?!\\s?(?:12|24|3\\.|2\\.|power|connector|conector|de alimentare|psu|nu\\b))"
+   ],
+   "matx": [
+    "\\b(?:m(?:icro)?[- ]?atx|u-?atx|µatx)\\b(?!\\s?nu\\b)"
+   ],
+   "itx": [
+    "\\b(?:mini[- ]?)?itx\\b(?!\\s?nu\\b)",
+    "\\bmitx\\b(?!\\s?nu\\b)"
+   ],
+   "eatx": [
+    "\\b(?:e[- ]?atx|extended atx)\\b(?!\\s?nu\\b)"
+   ]
+  }
+ },
+ "case_boards": {
+  "type": "enum",
+  "keys": [
+   "placa de baza standard",
+   "standard placa de baza",
+   "placi de baza compatibile",
+   "compatibilitate placa de baza",
+   "placa de baza",
+   "placi de baza",
+   "format placa de baza",
+   "form factor placa de baza",
+   "mainboard",
+   "motherboard",
+   "supported mainboard form factor",
+   "motherboard support"
+  ],
+  "roles": [
+   "pc_case"
+  ],
+  "enum": {
+   "atx": [
+    "(?<!micro )(?<!micro-)(?<!micro)(?<!e-)(?<!e )(?<!mini )(?<!mini-)(?<!m-)(?<!u)(?<!pin )(?<!pini )(?<!flex )(?<!extended )\\batx\\b(?!\\s?(?:12|24|3\\.|2\\.|power|connector|conector|de alimentare|psu|nu\\b))"
+   ],
+   "matx": [
+    "\\b(?:m(?:icro)?[- ]?atx|u-?atx|µatx)\\b(?!\\s?nu\\b)"
+   ],
+   "itx": [
+    "\\b(?:mini[- ]?)?itx\\b(?!\\s?nu\\b)",
+    "\\bmitx\\b(?!\\s?nu\\b)"
+   ],
+   "eatx": [
+    "\\b(?:e[- ]?atx|extended atx)\\b(?!\\s?nu\\b)"
+   ]
+  },
+  "multi": true,
+  "keep_quote": true,
+  "sources": [
+   "spec",
+   "desc"
+  ],
+  "compose": [
+   [
+    "ATX"
+   ],
+   [
+    "ATX",
+    "zz-none"
+   ],
+   [
+    "ATX",
+    "zz-none",
+    "zz-none"
+   ],
+   [
+    "mATX"
+   ],
+   [
+    "mITX"
+   ],
+   [
+    "E-ATX"
+   ]
+  ],
+  "list_cue": "(?:plac[ai](?:le)? de baza|mainboard|motherboard)(?:\\s+(?:compatibil\\w*|suportat\\w*|acceptat\\w*|admis\\w*|standard|support\\w*|form[- ]?factors?|format\\w*|de tip|tip|de dimensiuni|suporta))*\\s*[:\\-]?\\s*"
+ },
+ "case_psu_form": {
+  "type": "enum",
+  "keys": [
+   "sursa de alimentare standard",
+   "alimentare standard",
+   "standard sursa de alimentare",
+   "format sursa",
+   "tip sursa",
+   "sursa compatibila",
+   "psu",
+   "power supply"
+  ],
+  "roles": [
+   "pc_case"
+  ],
+  "enum": {
+   "sfx-l": [
+    "\\bsfx[- ]?l\\b"
+   ],
+   "sfx": [
+    "\\bsfx\\b(?![- ]?l\\b)"
+   ],
+   "tfx": [
+    "\\btfx\\b"
+   ],
+   "flex": [
+    "\\bflex[- ]?atx\\b",
+    "\\bflex\\b"
+   ],
+   "atx": [
+    "(?<!flex )(?<!flex-)(?<!micro )(?<!micro-)(?<!mini )(?<!mini-)(?<!m-)(?<!e-)(?<!e )(?<!pin )(?<!pini )(?<!conector )(?<!connector )(?<!to )\\batx\\b(?![- ]?(?:v\\s?)?[23](?:\\.\\d+)?(?![\\d])|\\s?12\\s?v|\\s?24|\\s?power|\\s?connector|\\s?conector|\\s?\\d?\\s?pin|\\s?mb\\b|\\s?motherboard)"
+   ]
+  },
+  "multi": true,
+  "sources": [
+   "spec",
+   "desc"
+  ],
+  "list_cue": "(?:sursa(?: de alimentare)?|psu|power supply)\\s*(?:standard|compatibil\\w*|suportat\\w*|support\\w*|form[- ]?factor|format|tip)\\s*[:\\-]\\s*"
+ },
+ "psu_form": {
+  "type": "enum",
+  "keys": [
+   "format",
+   "form factor",
+   "factor de forma",
+   "tip",
+   "tip sursa",
+   "standard",
+   "format sursa"
+  ],
+  "roles": [
+   "psu"
+  ],
+  "enum": {
+   "sfx-l": [
+    "\\bsfx[- ]?l\\b"
+   ],
+   "sfx": [
+    "\\bsfx\\b(?![- ]?l\\b)"
+   ],
+   "tfx": [
+    "\\btfx\\b"
+   ],
+   "flex": [
+    "\\bflex[- ]?atx\\b",
+    "\\bflex\\b"
+   ],
+   "atx": [
+    "(?<!flex )(?<!flex-)(?<!micro )(?<!micro-)(?<!mini )(?<!mini-)(?<!m-)(?<!e-)(?<!e )(?<!pin )(?<!pini )(?<!conector )(?<!connector )(?<!to )\\batx\\b(?![- ]?(?:v\\s?)?[23](?:\\.\\d+)?(?![\\d])|\\s?12\\s?v|\\s?24|\\s?power|\\s?connector|\\s?conector|\\s?\\d?\\s?pin|\\s?mb\\b|\\s?motherboard)"
+   ]
+  },
+  "refine": {
+   "flex": "atx"
+  },
+  "not_keys": [
+   "carcasa",
+   "memorie",
+   "ssd",
+   "conector",
+   "pin"
+  ]
+ },
+ "cooler_height_mm": {
+  "type": "number",
+  "keys": [
+   "inaltime",
+   "inaltime cooler",
+   "inaltime cooler cpu",
+   "height",
+   "inaltime totala"
+  ],
+  "roles": [
+   "cpu_cooler"
+  ],
+  "to": "mm",
+  "re": [
+   "(?:[îi]n[ăa]l[țt]ime(?:a)?(?:\\s+(?:total[ăa]|cooler\\w*|r[ăa]citor\\w*|cu ventilator\\w*))?|(?:cooler |total )?height)\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?(?:doar\\s+|de\\s+doar\\s+)?[:\\-=]?\\s*(1\\d\\d(?:[.,]\\d+)?|[3-9]\\d(?:[.,]\\d+)?)(?=\\s?mm)",
+   "[îi]n[ăa]l[țt]ime\\s*\\(mm\\)\\s*:\\s*(1\\d\\d|[3-9]\\d)\\b"
+  ],
+  "no_bare_number": true,
+  "spec_re": [
+   "^\\s*(?:max(?:imum|im[aă])?\\.?\\s*|p[aâ]n[aă] la\\s*|up to\\s*|<=?\\s*|≤\\s*)?(1\\d\\d(?:[.,]\\d+)?|[3-9]\\d(?:[.,]\\d+)?)(?:[.,]0+)?\\s?(?=$|mm\\s*(?:\\(max\\.?\\))?\\s*$|\\(max\\.?\\)\\s*$)"
+  ],
+  "veto": [
+   {
+    "name": "without_fan",
+    "re": "fara ventilator|without fan|inaltime(?:a)? (?:radiator|ventilator)|heatsink height|fan height|cpu block|water ?block|pompa|pump height"
+   }
+  ]
+ },
+ "case_cooler_max_mm": {
+  "type": "number",
+  "keys": [
+   "inaltime cooler cpu",
+   "inaltimea maxima a racitorului cpu",
+   "inaltimea maxima de racire a procesorului",
+   "inaltime maxima a coolerului cpu",
+   "inaltime maxima cooler",
+   "inaltime cooler procesor",
+   "cpu cooler height",
+   "cpu cooler maximum height"
+  ],
+  "roles": [
+   "pc_case"
+  ],
+  "to": "mm",
+  "re": [
+   "[îi]n[ăa]l[țt]im\\w*(?:\\s+maxim\\w*)?(?:\\s+(?:a|de|al))*\\s+(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir[ei]\\w*|heatsink)(?!\\s+(?:lichid|cu ap))(?:\\s+(?:de|pentru|al|a))*(?:\\s+(?:cpu|procesor\\w*))?(?:\\s+(?:maxim\\w*|suportat\\w*|compatibil\\w*|admis\\w*))?(?:\\s*\\[mm\\])?\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?[:\\-=]?\\s*(?:max(?:im)?\\w*\\.?\\s*(?:de\\s+)?|p[âa]n[ăa] la\\s+|up to\\s+|<=?\\s*|≤\\s*)?(1\\d\\d|[4-9]\\d)(?=\\s?mm)",
+   "(?:cpu|air)\\s+cooler(?:\\s+(?:maximum|max\\.?))?(?:\\s+(?:height|clearance))(?:\\s+(?:limit|support))?\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?[:\\-=]?\\s*(?:max(?:im)?\\w*\\.?\\s*(?:de\\s+)?|p[âa]n[ăa] la\\s+|up to\\s+|<=?\\s*|≤\\s*)?(1\\d\\d|[4-9]\\d)(?=\\s?mm)",
+   "\\bcpu (?:height|clearance)\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?[:\\-=]?\\s*(?:max(?:im)?\\w*\\.?\\s*(?:de\\s+)?|p[âa]n[ăa] la\\s+|up to\\s+|<=?\\s*|≤\\s*)?(1\\d\\d|[4-9]\\d)(?=\\s?mm)",
+   "(?:cooler\\w*|r[ăa]citor\\w*)\\s+(?:de\\s+)?(?:cpu|procesor\\w*)\\s+(?:cu\\s+[îi]n[ăa]l[țt]imea?\\s+)?(?:de\\s+)?(?:p[âa]n[ăa] la|max\\.?)\\s*(1\\d\\d|[4-9]\\d)(?=\\s?mm)"
+  ],
+  "no_bare_number": true,
+  "spec_re": [
+   "^\\s*(?:max(?:imum|im[aă])?\\.?\\s*|p[aâ]n[aă] la\\s*|up to\\s*|<=?\\s*|≤\\s*)?(1\\d\\d(?:[.,]\\d+)?|[4-9]\\d(?:[.,]\\d+)?)(?:[.,]0+)?\\s?(?=$|mm\\s*(?:\\(max\\.?\\))?\\s*$|\\(max\\.?\\)\\s*$)"
+  ],
+  "veto": [
+   {
+    "name": "two_limits",
+    "re": "(?:cooler|racitor)[^|]{0,60}\\b\\d{2,3}\\s?mm\\s*\\([^)|]*(?:radiator|ventilator|fan\\b|bracket|suport|hdd|drive cage)"
+   }
+  ]
+ },
+ "gpu_length_mm": {
+  "type": "number",
+  "keys": [
+   "lungime",
+   "lungime placa",
+   "lungime placa video",
+   "lungimea placii",
+   "dimensiuni",
+   "dimensiune",
+   "card size",
+   "card dimension",
+   "dimensiuni placa"
+  ],
+  "roles": [
+   "gpu"
+  ],
+  "to": "mm",
+  "re": [
+   "(?:lungime(?:a)?(?:\\s+(?:pl[aă]c\\w*|cardului)(?:\\s+(?:video|grafic\\w*))?)?|card length|graphics card length|gpu length|\\blength)(?:\\s*\\([^)|]{0,20}\\))?\\s*[:\\-=]?\\s*(?:l\\s*=\\s*)?((?:[23]\\d\\d|1[7-9]\\d)(?:[.,]\\d+)?)(?=\\s?mm\\b(?!\\s?\\())",
+   "(?:card (?:size|dimensions?)|dimensiun\\w*(?:\\s+(?:card\\w*|pl[aă]c\\w*)(?:\\s+(?:video|grafic\\w*))?)?|dimensions?)(?:\\s*\\([^)|]{0,20}\\))?\\s*[:\\-=]?\\s*(?:l\\s*=\\s*)?((?:[23]\\d\\d|1[7-9]\\d)(?:[.,]\\d+)?)(?=\\s?(?:mm)?\\s?[x×*]\\s?\\d{2,3})",
+   "\\bL\\s?=\\s?((?:[23]\\d\\d|1[7-9]\\d)(?:[.,]\\d+)?)(?=\\s?mm)",
+   "ad[âa]ncime(?:/lungime)?\\s*(?:\\(mm\\))?\\s*:\\s*((?:[23]\\d\\d|1[7-9]\\d)(?:[.,]\\d+)?)(?=\\s?mm)"
+  ],
+  "no_bare_number": true,
+  "spec_re": [
+   "^\\s*(?:max(?:imum|im[aă])?\\.?\\s*|p[aâ]n[aă] la\\s*|up to\\s*|<=?\\s*|≤\\s*)?((?:[23]\\d\\d|1[4-9]\\d)(?:[.,]\\d+)?)(?:[.,]0+)?\\s?(?=$|mm\\s*(?:\\(max\\.?\\))?\\s*$|\\(max\\.?\\)\\s*$)",
+   "^\\s*((?:[23]\\d\\d|1[7-9]\\d)(?:[.,]\\d+)?)\\s?(?:mm)?\\s?[x×*]\\s?\\d{2,3}(?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?\\d{2}(?:[.,]\\d+)?\\s?mm"
+  ]
+ },
+ "case_gpu_max_mm": {
+  "type": "number",
+  "keys": [
+   "lungime video gpu",
+   "lungimea maxima a placii grafice",
+   "lungime maxima placa grafica",
+   "lungimea maxima a placii video",
+   "lungime maxima placa video",
+   "lungime placa video",
+   "lungime gpu",
+   "card max length",
+   "gpu length"
+  ],
+  "roles": [
+   "pc_case"
+  ],
+  "to": "mm",
+  "re": [
+   "lungime\\w*(?:\\s+maxim\\w*)?(?:\\s+(?:a|de|al))*\\s+(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)(?:\\s+(?:maxim\\w*|suportat\\w*|compatibil\\w*|admis\\w*))?(?:\\s*\\[mm\\])?\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?[:\\-=]?\\s*(?:max(?:im)?\\w*\\.?\\s*(?:de\\s+)?|p[âa]n[ăa] la\\s+|up to\\s+|<=?\\s*|≤\\s*)?([2-6]\\d\\d|1[5-9]\\d)(?=\\s?mm)",
+   "(?:maximum\\s+|max\\.?\\s+)?(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)(?:\\s+(?:maximum|max\\.?))?\\s+(?:length|clearance)(?:\\s+(?:limit|support))?\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?[:\\-=]?\\s*(?:max(?:im)?\\w*\\.?\\s*(?:de\\s+)?|p[âa]n[ăa] la\\s+|up to\\s+|<=?\\s*|≤\\s*)?([2-6]\\d\\d|1[5-9]\\d)(?=\\s?mm)",
+   "\\bcard max length\\s*(?:de\\s+|este\\s+(?:de\\s+)?)?[:\\-=]?\\s*(?:max(?:im)?\\w*\\.?\\s*(?:de\\s+)?|p[âa]n[ăa] la\\s+|up to\\s+|<=?\\s*|≤\\s*)?([2-6]\\d\\d|1[5-9]\\d)(?=\\s?mm)",
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)\\s+(?:(?:cu\\s+)?(?:o\\s+)?lungime\\w*\\s+)?(?:de\\s+)?(?:p[âa]n[ăa] la|max\\.?|maxim|up to)\\s*(?:de\\s+)?([2-6]\\d\\d|1[5-9]\\d)(?=\\s?mm)",
+   "\\b([2-6]\\d\\d)\\s?mm\\s+(?:clearance\\s+)?(?:pentru\\s+)?(?:gpu|pl[aă]c\\w*\\s+(?:video|grafic\\w*))"
+  ],
+  "no_bare_number": true,
+  "spec_re": [
+   "^\\s*(?:max(?:imum|im[aă])?\\.?\\s*|p[aâ]n[aă] la\\s*|up to\\s*|<=?\\s*|≤\\s*)?((?:[2-6]\\d\\d|1[5-9]\\d)(?:[.,]\\d+)?)(?:[.,]0+)?\\s?(?=$|mm\\s*(?:\\(max\\.?\\))?\\s*$|\\(max\\.?\\)\\s*$)",
+   "([2-6]\\d\\d)\\s?mm\\s*\\(\\s?(?:cu|with)\\b"
+  ],
+  "veto": [
+   {
+    "name": "two_limits",
+    "re": "(?:gpu|placa (?:video|grafica)|placi(?:i|le)? (?:video|grafice)|vga|card)[^|]{0,60}\\b\\d{3}\\s?mm\\s*\\([^)|]*(?:radiator|ventilator|fan\\b|bracket|suport|hdd|drive cage)|(?:gpu|placa video|placi(?:i|le)? video|vga|card)[^|]{0,60}(?:\\b(?:with|without|cu|fara)\\b)[^|]{0,30}(?:radiator|ventilator|fan\\b|bracket|suport|hdd|drive cage)[^|]{0,30}\\d{3}\\s?mm|\\d{3}\\s?mm\\s*/\\s*\\d{3}\\s?mm"
+   }
+  ]
+ }
+}

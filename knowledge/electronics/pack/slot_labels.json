@@ -1,0 +1,13 @@
+{
+ "ram_type": "tipul de memorie al plăcii tale (DDR3, DDR4, DDR5)",
+ "ram_form": "forma modulului de memorie (DIMM sau SO-DIMM)",
+ "cpu_socket": "soclul procesorului sau al plăcii tale",
+ "board_form": "formatul plăcii tale de bază",
+ "cooler_height_mm": "înălțimea coolerului tău de procesor (mm)",
+ "gpu_length_mm": "lungimea plăcii tale video (mm)",
+ "psu_form": "formatul sursei pe care o primește carcasa ta (ATX, SFX)",
+ "ssd_slot": "locul liber pentru SSD din calculatorul tău",
+ "m2_max_len_mm": "cel mai lung modul M.2 primit de slot (mm)",
+ "cooler_max_mm": "înălțimea maximă de cooler primită de carcasa ta (mm)",
+ "gpu_max_mm": "lungimea maximă de placă video primită de carcasa ta (mm)"
+}

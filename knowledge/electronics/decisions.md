@@ -1,0 +1,31 @@
+# Market principles (PC parts)
+
+These are rules for the WHOLE market (every shop of `electronics`). Market created on 2026-12-31 from the round-1 design and public
+maker pages. Nothing below is decided by Alex yet: the prudent verdict is used until he decides. Sources are in
+`evidence/electronics.json` (quote ids in the last column). A missing value is unknown, never «nu se potrivește».
+
+## Principles
+| id | principle | rule ids | basis | quotes |
+|---|---|---|---|---|
+| P1 | DDR generations have different notches and do not fit each other | `ram_type`, `board_ram_type` | standard (block) | corsair_ddr_notch, corsair_ddr5_board, wiki_ddr4_compat |
+| P2 | Desktop (DIMM) and laptop (SO-DIMM) modules have different sizes | `ram_form` | standard (block) | corsair_sodimm_size, compcompat_sodimm |
+| P3 | Registered memory is for server boards: a warning, never a fit. Server or ECC memory with no more words is unknown | `ram_buffer` | standard | wiki_rdimm_mech |
+| P4 | Another socket does not fit. The SAME socket is only a warning (chipset and BIOS) | `cpu_socket`, `board_socket` | physical (block / warn) | intel_sockets, msi_sockets, msi_socket_not_enough, intel_bios, intel_chipset |
+| P5 | A cooler fits a listed socket. A socket that is not listed is unknown (mounting kits exist): never a block | `cooler_socket` | standard | noctua_kits, intel_1700_1851 |
+| P6 | An M.2 module longer than the slot does not fit | `m2_length` | physical (block) | asus_m2_size, techoverwrite_m2_long, corsair_m2_2280 |
+| P7 | A 2.5 inch drive and an M.2 slot are different connectors. A 2.5 inch drive fits only when the page says SATA | `ssd_form` | physical (block) | corsair_m2_slot, pcworld_25_cables |
+| P8 | M.2 SATA in an NVMe-only slot (and the other way) is a warning | `ssd_interface` | practice (warn) | asus_m2_sata_port, corsair_sata_only |
+| P9 | A case list of boards: a fit needs the board in the list; a block only when the list holds only smaller boards. A list with a larger board but not yours is unknown | `case_board_form` | list (block with the page quote) | msi_case_board, nzxt_case_board |
+| P10 | A cooler taller than the case maximum does not fit, by any amount | `cooler_height`, `case_cooler_height` | physical (block) | noctua_clearance, nzxt_cooler |
+| P11 | A graphics card longer than the case maximum does not fit, by any amount | `gpu_length`, `case_gpu_length` | physical (block) | nzxt_gpu, howtogeek_gpu |
+| P12 | An ATX supply does not fit an SFX bay; an SFX supply in an ATX bay needs a bracket (warning) | `psu_form` | physical (block / warn) | nzxt_h1_no_atx, fractal_terra_sfx, corsair_sfx_bracket |
+
+## Read decisions
+- Two different values on one page (spec and title) are a conflict: the value is unknown.
+- A case maximum with two limits («with front fan», «with radiator») takes the smaller value or stays unknown.
+- Video memory words (GDDR6, GDDR7, LPDDR5) are never `ram_type`.
+- Whole machines, laptops, mini PCs, servers, bundles, laptop parts, HDD, external SSD, coolers for laptops and chargers get no role.
+
+## Differences from the design
+- `case_board_form` blocks less than the design: a list with a larger board only gives unknown, not a block.
+- No rule reads `case_psu_form`: the design has no buyer slot for it.

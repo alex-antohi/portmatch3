@@ -1,0 +1,27 @@
+[
+ {
+  "kind": "missing_rule",
+  "intent": "electronics.new_build",
+  "detail": "the board CPU support list (chipset, BIOS) is not read: the same socket gives only a warning"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "electronics.new_build",
+  "detail": "the buyer power supply form against a new case (case_psu_form) has no rule: the design has no buyer slot for it"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "electronics.ram_upgrade",
+  "detail": "memory speed, voltage, capacity per slot and the maximum of the board are not checked"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "electronics.new_build",
+  "detail": "radiator space of a case against a liquid cooler, supply wattage and supply depth are out of round 1"
+ },
+ {
+  "kind": "missing_value",
+  "intent": "electronics.new_build",
+  "detail": "a case spec that lists boards as separate flag keys is read only for the keys named in the pack"
+ }
+]

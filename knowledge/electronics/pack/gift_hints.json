@@ -1,0 +1,18 @@
+{
+ "note": "a PC part fits only one build; no safe gift",
+ "host_roles": [
+  "ram",
+  "ssd",
+  "cpu",
+  "motherboard",
+  "cpu_cooler",
+  "aio_cooler",
+  "pc_case",
+  "psu",
+  "gpu"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": null,
+ "none_ro": "O piesă de calculator depinde de calculatorul celui care o primește."
+}

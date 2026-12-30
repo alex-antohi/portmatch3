@@ -1,0 +1,108 @@
+[
+ {
+  "id": "electronics.ram_upgrade",
+  "goal_ro": "Memorie potrivită calculatorului tău (tip DDR și formă)",
+  "phrases_ro": [
+   "memorie ram",
+   "ram ddr4",
+   "ram ddr5",
+   "memorie laptop",
+   "upgrade ram"
+  ],
+  "slots": [
+   {
+    "role": "ram",
+    "node_ids": [
+     "electronics.ram"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "kit de memorie"
+   }
+  ]
+ },
+ {
+  "id": "electronics.new_build",
+  "goal_ro": "Piese pentru un calculator nou",
+  "phrases_ro": [
+   "calculator nou",
+   "configuratie pc",
+   "asamblare pc",
+   "build pc"
+  ],
+  "slots": [
+   {
+    "role": "cpu",
+    "node_ids": [
+     "electronics.cpu"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "motherboard",
+    "node_ids": [
+     "electronics.motherboard"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "ram",
+    "node_ids": [
+     "electronics.ram"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "ssd",
+    "node_ids": [
+     "electronics.ssd"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "cpu_cooler",
+    "node_ids": [
+     "electronics.cpu_cooler"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "pc_case",
+    "node_ids": [
+     "electronics.pc_case"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "psu",
+    "node_ids": [
+     "electronics.psu"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "gpu",
+    "node_ids": [
+     "electronics.gpu"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

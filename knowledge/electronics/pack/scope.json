@@ -1,0 +1,13 @@
+{
+ "in_scope": [
+  "aio_cooler",
+  "cpu",
+  "cpu_cooler",
+  "gpu",
+  "motherboard",
+  "pc_case",
+  "psu",
+  "ram",
+  "ssd"
+ ]
+}

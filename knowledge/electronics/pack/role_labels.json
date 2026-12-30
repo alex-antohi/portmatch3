@@ -1,0 +1,11 @@
+{
+ "ram": "Memorie RAM",
+ "ssd": "SSD intern",
+ "cpu": "Procesor",
+ "motherboard": "Placă de bază",
+ "cpu_cooler": "Cooler de procesor (aer)",
+ "aio_cooler": "Cooler de procesor cu lichid",
+ "pc_case": "Carcasă de calculator",
+ "psu": "Sursă de calculator",
+ "gpu": "Placă video"
+}

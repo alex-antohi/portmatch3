@@ -1,0 +1,18 @@
+{
+ "units": [
+  "mm",
+  "mhz",
+  "gb",
+  "w"
+ ],
+ "cues": [
+  "\\bddr[2345]l?\\b|\\bso-?dimm\\b|\\bdimm\\b|\\becc\\b|\\bregistered\\b|\\bunbuffered\\b",
+  "\\blga\\s?\\d{3,4}\\b|\\bam[2-5]\\b|\\bs?trx?[45]\\b|\\bsocket\\w*|\\bsoclu\\w*",
+  "\\bnvme\\b|\\bsata\\b|\\bm\\.2\\b|\\b22(?:30|42|60|80|110)\\b|2[.,]5",
+  "\\b(?:e-?atx|m-?atx|micro[- ]atx|mini[- ]itx|atx|sfx(?:-l)?|tfx)\\b",
+  "\\b(?:cooler|racitor|gpu|placa video|lungime|inaltime|clearance)\\b"
+ ],
+ "context": [],
+ "connectors": [],
+ "note": "cells with a memory type, a socket, a drive format, a board or supply format, or a length / height limit"
+}

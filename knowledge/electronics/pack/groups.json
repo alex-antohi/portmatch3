@@ -1,0 +1,36 @@
+[
+ [
+  "Procesoare și plăci de bază",
+  [
+   "cpu",
+   "motherboard"
+  ]
+ ],
+ [
+  "Memorie și stocare",
+  [
+   "ram",
+   "ssd"
+  ]
+ ],
+ [
+  "Răcire",
+  [
+   "cpu_cooler",
+   "aio_cooler"
+  ]
+ ],
+ [
+  "Carcase și surse",
+  [
+   "pc_case",
+   "psu"
+  ]
+ ],
+ [
+  "Plăci video",
+  [
+   "gpu"
+  ]
+ ]
+]

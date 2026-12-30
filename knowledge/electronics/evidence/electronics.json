@@ -1,0 +1,309 @@
+{
+ "format": 1,
+ "market": "electronics",
+ "note": "One quote with its source URL for the basis of each engine rule of the electronics pack. Read with GET only on 2026-12-31; every quote was checked on the live page text. A block rule cites two independent domains, one of them a maker (Corsair, Intel, MSI, ASUS, NZXT, Noctua, Fractal Design). No retailer page is cited. Pages that refused automated reading (Kingston, Dell, SilverStone: HTTP 403; Crucial: request rejected; Noctua: HTTP 429 after several reads) are not cited from that attempt. No standards-body text is cited.",
+ "quotes": [
+  {
+   "id": "corsair_ddr_notch",
+   "url": "https://www.corsair.com/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/",
+   "quote": "ensure that you can’t plug a DDR5 DIMM into a DDR4 slot",
+   "rules": [
+    "ram_type",
+    "board_ram_type"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair (memory maker): DDR4 and DDR5 DIMMs both have 288 pins, the notch is in a different place."
+  },
+  {
+   "id": "corsair_ddr5_board",
+   "url": "https://www.corsair.com/explorer/diy-builder/memory/is-ddr5-backwards-compatible/",
+   "quote": "DDR5 has a different pin layout than DDR4 motherboard",
+   "rules": [
+    "board_ram_type",
+    "ram_type"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair: answer to «Is DDR5 backwards compatible with DDR4?» is no."
+  },
+  {
+   "id": "wiki_ddr4_compat",
+   "url": "https://en.wikipedia.org/wiki/DDR4_SDRAM",
+   "quote": "DDR4 is not compatible with any earlier type of random-access memory",
+   "rules": [
+    "ram_type",
+    "board_ram_type"
+   ],
+   "read": "2026-12-31",
+   "note": "Wikipedia, DDR4 SDRAM: different voltage and physical interface. Second domain."
+  },
+  {
+   "id": "corsair_sodimm_size",
+   "url": "https://www.corsair.com/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/",
+   "quote": "SO-DIMMs are roughly half the width of DIMMs",
+   "rules": [
+    "ram_form"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair: SO-DIMM is for laptops and small form-factor machines."
+  },
+  {
+   "id": "compcompat_sodimm",
+   "url": "https://computercompatibility.com/laptop-vs-desktop-memory-dimm-sodimm/",
+   "quote": "You cannot swap a laptop memory module into a desktop, and vice versa.",
+   "rules": [
+    "ram_form"
+   ],
+   "read": "2026-12-31",
+   "note": "Independent compatibility guide: DIMM and SO-DIMM do not interchange. Second domain."
+  },
+  {
+   "id": "wiki_rdimm_mech",
+   "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+   "quote": "DDR5 UDIMMs and (L)RDIMMs are not mechanically compatible.",
+   "rules": [
+    "ram_buffer"
+   ],
+   "read": "2026-12-31",
+   "note": "Wikipedia, DDR5 SDRAM: keyed differently to stop wrong insertion. DDR5 only. For DDR3/DDR4 the module can fit the slot and the board still does not support it. No maker quote could be read (Kingston 403, Crucial rejected the request)."
+  },
+  {
+   "id": "intel_sockets",
+   "url": "https://www.intel.com/content/www/us/en/support/articles/000005670/boards-and-kits.html",
+   "quote": "Sockets are not interchangeable and must be matched to motherboards for compatibility.",
+   "rules": [
+    "cpu_socket",
+    "board_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "Intel support: the next sentence says BIOS support is also required."
+  },
+  {
+   "id": "msi_sockets",
+   "url": "https://www.msi.com/blog/can-you-put-a-new-cpu-in-an-old-motherboard-a-cpu-compatibility-guide",
+   "quote": "You can't put an Intel CPU into an AMD motherboard",
+   "rules": [
+    "cpu_socket",
+    "board_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "MSI (board maker): same passage says sockets are locked by brand and pin layout. Second domain."
+  },
+  {
+   "id": "msi_socket_not_enough",
+   "url": "https://www.msi.com/blog/can-you-put-a-new-cpu-in-an-old-motherboard-a-cpu-compatibility-guide",
+   "quote": "A matching socket alone does not guarantee compatibility.",
+   "rules": [
+    "cpu_socket",
+    "board_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "MSI: the CPU must also be on the board's support list with the listed BIOS. Basis of the warning on a socket match."
+  },
+  {
+   "id": "intel_bios",
+   "url": "https://www.intel.com/content/www/us/en/support/articles/000005670/boards-and-kits.html",
+   "quote": "Motherboard BIOS support for processors is also required for compatibility.",
+   "rules": [
+    "cpu_socket",
+    "board_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "Intel support: basis of the warning on a socket match."
+  },
+  {
+   "id": "intel_chipset",
+   "url": "https://www.intel.com/content/www/us/en/support/articles/000056574/processors.html",
+   "quote": "11th Generation Intel® Desktop Processors are not compatible with motherboards based",
+   "rules": [
+    "cpu_socket",
+    "board_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "Intel support: the sentence ends «on B460 and H410 Chipsets». Same socket LGA1200."
+  },
+  {
+   "id": "noctua_kits",
+   "url": "https://www.noctua.at/en/support/faqs/i-changed-my-cpu-and-need-a-new-mounting-kit-where-can-i-order-one",
+   "quote": "we will send you a new mounting kit at no additional cost",
+   "rules": [
+    "cooler_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "Noctua FAQ: kits for new sockets. A socket absent from an old cooler's list is unknown, not a block. Offset bars for AM5 and LGA1851 are paid."
+  },
+  {
+   "id": "intel_1700_1851",
+   "url": "https://www.intel.com/content/www/us/en/support/articles/000099700/processors.html",
+   "quote": "existing thermal solutions designed for LGA1700 can fit on LGA1851 without modification",
+   "rules": [
+    "cooler_socket"
+   ],
+   "read": "2026-12-31",
+   "note": "Intel support: mounting holes are in the same places."
+  },
+  {
+   "id": "asus_m2_size",
+   "url": "https://rog.asus.com/articles/guides/buying-an-m-2-ssd-how-to-tell-which-is-which/",
+   "quote": "some motherboards only accept up to certain sized devices",
+   "rules": [
+    "m2_length"
+   ],
+   "read": "2026-12-31",
+   "note": "ASUS ROG guide on M.2 lengths (2242, 2280 and others)."
+  },
+  {
+   "id": "techoverwrite_m2_long",
+   "url": "https://www.techoverwrite.com/m2-fitting-bigger-or-smaller-slots/",
+   "quote": "The 2280 motherboard slot will not be long enough to accommodate",
+   "rules": [
+    "m2_length"
+   ],
+   "read": "2026-12-31",
+   "note": "Independent guide: a 22110 drive does not go in a 2280 slot. Second domain."
+  },
+  {
+   "id": "corsair_m2_2280",
+   "url": "https://www.corsair.com/explorer/diy-builder/storage/whats-the-difference-between-m2-pcie-sata-and-nvme-for-ssds/",
+   "quote": "an SSD that is 22mm wide and 80mm long",
+   "rules": [
+    "m2_length"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair: meaning of 2280."
+  },
+  {
+   "id": "corsair_m2_slot",
+   "url": "https://www.corsair.com/se/en/explorer/diy-builder/storage/ssd-form-factors-explained/",
+   "quote": "installed directly onto the motherboard via an M.2 slot, eliminating the need for cables",
+   "rules": [
+    "ssd_form"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair (SSD maker): M.2 drives go in the slot, unlike 2.5-inch drives."
+  },
+  {
+   "id": "pcworld_25_cables",
+   "url": "https://www.pcworld.com/article/394138/how-to-install-an-ssd-in-a-desktop-pc.html",
+   "quote": "you will always need two things: a SATA data cable",
+   "rules": [
+    "ssd_form"
+   ],
+   "read": "2026-12-31",
+   "note": "PCWorld, 2.5-inch SATA SSD install: data cable and SATA power cable. Second domain."
+  },
+  {
+   "id": "asus_m2_sata_port",
+   "url": "https://www.asus.com/support/faq/1044083/",
+   "quote": "M.2_2 port can only support PCIE mode and can't support SATA mode.",
+   "rules": [
+    "ssd_interface"
+   ],
+   "read": "2026-12-31",
+   "note": "ASUS support FAQ: a SATA-mode M.2 SSD in that slot is not recognised."
+  },
+  {
+   "id": "corsair_sata_only",
+   "url": "https://www.corsair.com/explorer/diy-builder/storage/whats-the-difference-between-m2-pcie-sata-and-nvme-for-ssds/",
+   "quote": "you won’t be able to use a M.2 PCIe NVMe drive in that slot",
+   "rules": [
+    "ssd_interface"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair: a laptop slot that supports only M.2 SATA."
+  },
+  {
+   "id": "msi_case_board",
+   "url": "https://www.msi.com/blog/atx-vs-micro-atx-vs-mini-itx-which-motherboard-size-should-you-choose",
+   "quote": "preventing a tall ATX board from fitting inside a shorter Micro-ATX",
+   "rules": [
+    "case_board_form"
+   ],
+   "read": "2026-12-31",
+   "note": "MSI: smaller boards go in larger cases, not the reverse."
+  },
+  {
+   "id": "nzxt_case_board",
+   "url": "https://nzxt.com/blogs/news/what-size-pc-case-do-i-need",
+   "quote": "An ATX motherboard needs an ATX-compatible case",
+   "rules": [
+    "case_board_form"
+   ],
+   "read": "2026-12-31",
+   "note": "NZXT (case maker). Second domain."
+  },
+  {
+   "id": "noctua_clearance",
+   "url": "https://www.noctua.at/en/expertise/blog/cpu-cooler-clearance-why-our-data-sometimes-deviates-from-the-case-manufacturers-specs",
+   "quote": "a cooler that may end up pressing against the side panel or not fitting",
+   "rules": [
+    "cooler_height",
+    "case_cooler_height"
+   ],
+   "read": "2026-12-31",
+   "note": "Noctua: cooler height against case clearance. Same post: some case specs are below the measured clearance, so a stated maximum can be conservative."
+  },
+  {
+   "id": "nzxt_cooler",
+   "url": "https://nzxt.com/blogs/news/what-size-pc-case-do-i-need",
+   "quote": "compare the cooler's height with the case's CPU cooler height clearance",
+   "rules": [
+    "cooler_height",
+    "case_cooler_height"
+   ],
+   "read": "2026-12-31",
+   "note": "NZXT (case maker). Second domain."
+  },
+  {
+   "id": "nzxt_gpu",
+   "url": "https://nzxt.com/blogs/news/what-size-pc-case-do-i-need",
+   "quote": "Compare your GPU's length, from the card maker's spec sheet",
+   "rules": [
+    "gpu_length",
+    "case_gpu_length"
+   ],
+   "read": "2026-12-31",
+   "note": "NZXT: compare with the case's listed GPU clearance for the planned fan or radiator setup."
+  },
+  {
+   "id": "howtogeek_gpu",
+   "url": "https://www.howtogeek.com/before-i-build-a-pc-i-triple-check-these-measurements/",
+   "quote": "you physically won't be able to fit the card in",
+   "rules": [
+    "gpu_length",
+    "case_gpu_length"
+   ],
+   "read": "2026-12-31",
+   "note": "How-To Geek: card too long for the case. Second domain."
+  },
+  {
+   "id": "nzxt_h1_no_atx",
+   "url": "https://support.nzxt.com/hc/en-us/articles/360053782914-NZXT-H1-2019-Series-FAQ",
+   "quote": "The H1 (2019) is not compatible with standard ATX Power Supplies.",
+   "rules": [
+    "psu_form"
+   ],
+   "read": "2026-12-31",
+   "note": "NZXT support FAQ: an SFX-L bay does not take ATX."
+  },
+  {
+   "id": "fractal_terra_sfx",
+   "url": "https://support.fractal-design.com/support/solutions/articles/4000194859-terra",
+   "quote": "The case supports SFX and SFX-L power supplies with a maximum length",
+   "rules": [
+    "psu_form"
+   ],
+   "read": "2026-12-31",
+   "note": "Fractal Design support: a case with an SFX bay only (up to 130 mm). Second domain."
+  },
+  {
+   "id": "corsair_sfx_bracket",
+   "url": "https://www.corsair.com/explorer/diy-builder/power-supply-units/can-you-use-an-sfx-psu-in-a-regular-atx-case/",
+   "quote": "they won’t line up with the mounting holes in a regular case",
+   "rules": [
+    "psu_form"
+   ],
+   "read": "2026-12-31",
+   "note": "Corsair: an SFX unit in an ATX case needs an adapter bracket. Basis of the warning."
+  }
+ ]
+}

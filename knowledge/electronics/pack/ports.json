@@ -1,0 +1,237 @@
+[
+ {
+  "key": "ram_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul de memorie al plăcii tale (DDR3, DDR4, DDR5)",
+  "label_product_ro": "tipul de memorie",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.ram": "offer",
+   "electronics.motherboard": "offer"
+  }
+ },
+ {
+  "key": "ram_form",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "forma modulului de memorie (DIMM sau SO-DIMM)",
+  "label_product_ro": "forma modulului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.ram": "offer"
+  }
+ },
+ {
+  "key": "ram_buffer",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "memorie registered sau unbuffered",
+  "label_product_ro": "tipul de control al memoriei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.ram": "offer"
+  }
+ },
+ {
+  "key": "cpu_socket",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "soclul procesorului sau al plăcii tale",
+  "label_product_ro": "soclul",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.cpu": "offer",
+   "electronics.motherboard": "offer"
+  }
+ },
+ {
+  "key": "cooler_sockets",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "soclurile listate de cooler",
+  "label_product_ro": "socluri compatibile",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.cpu_cooler": "offer",
+   "electronics.aio_cooler": "offer"
+  }
+ },
+ {
+  "key": "ssd_form",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "formatul SSD",
+  "label_product_ro": "formatul SSD",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.ssd": "offer"
+  }
+ },
+ {
+  "key": "ssd_interface",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "interfața SSD",
+  "label_product_ro": "interfața (NVMe sau SATA)",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.ssd": "offer"
+  }
+ },
+ {
+  "key": "m2_length_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea modulului M.2",
+  "label_product_ro": "lungimea modulului M.2",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.ssd": "offer"
+  }
+ },
+ {
+  "key": "board_form",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "formatul plăcii tale de bază",
+  "label_product_ro": "formatul plăcii",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.motherboard": "offer"
+  }
+ },
+ {
+  "key": "case_boards",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "plăci de bază primite de carcasă",
+  "label_product_ro": "plăci de bază compatibile",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.pc_case": "offer"
+  }
+ },
+ {
+  "key": "cooler_height_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "înălțimea coolerului tău de procesor (mm)",
+  "label_product_ro": "înălțimea coolerului",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.cpu_cooler": "offer"
+  }
+ },
+ {
+  "key": "case_cooler_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "înălțimea maximă a coolerului primit de carcasă",
+  "label_product_ro": "înălțime maximă cooler",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.pc_case": "offer"
+  }
+ },
+ {
+  "key": "gpu_length_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea plăcii tale video (mm)",
+  "label_product_ro": "lungimea plăcii video",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.gpu": "offer"
+  }
+ },
+ {
+  "key": "case_gpu_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea maximă a plăcii video primite de carcasă",
+  "label_product_ro": "lungime maximă placă video",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.pc_case": "offer"
+  }
+ },
+ {
+  "key": "psu_form",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "formatul sursei pe care o primește carcasa ta (ATX, SFX)",
+  "label_product_ro": "formatul sursei",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.psu": "offer"
+  }
+ },
+ {
+  "key": "case_psu_form",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "formatul sursei primit de carcasă",
+  "label_product_ro": "formatul sursei primit",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "electronics.pc_case": "offer"
+  }
+ },
+ {
+  "key": "ssd_slot",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "locul liber pentru SSD din calculatorul tău",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": "eq",
+  "types": {}
+ },
+ {
+  "key": "m2_max_len_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "cel mai lung modul M.2 primit de slot (mm)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": "lte",
+  "types": {}
+ },
+ {
+  "key": "cooler_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "înălțimea maximă de cooler primită de carcasa ta (mm)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": "lte",
+  "types": {}
+ },
+ {
+  "key": "gpu_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea maximă de placă video primită de carcasa ta (mm)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": "lte",
+  "types": {}
+ }
+]

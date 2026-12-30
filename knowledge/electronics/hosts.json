@@ -1,0 +1,77 @@
+{
+ "market": "electronics",
+ "note": "invented typical buyers for the tests; the sources back the values of each set-up",
+ "slots_of_the_market": [
+  "board_form",
+  "cooler_height_mm",
+  "cooler_max_mm",
+  "cpu_socket",
+  "gpu_length_mm",
+  "gpu_max_mm",
+  "m2_max_len_mm",
+  "psu_form",
+  "ram_form",
+  "ram_type",
+  "ssd_slot"
+ ],
+ "hosts": {
+  "Calculator AM5 cu DDR5, carcasă ATX": {
+   "ram_type": "DDR5",
+   "ram_form": "dimm",
+   "cpu_socket": "AM5",
+   "ssd_slot": "m2_both",
+   "m2_max_len_mm": 80,
+   "board_form": "atx",
+   "cooler_max_mm": 160,
+   "gpu_max_mm": 330,
+   "cooler_height_mm": 155,
+   "gpu_length_mm": 300,
+   "psu_form": "atx"
+  },
+  "Calculator LGA1700 cu DDR4, Micro-ATX": {
+   "ram_type": "DDR4",
+   "ram_form": "dimm",
+   "cpu_socket": "LGA1700",
+   "ssd_slot": "m2_nvme",
+   "m2_max_len_mm": 80,
+   "board_form": "matx",
+   "cooler_max_mm": 165,
+   "gpu_max_mm": 360,
+   "cooler_height_mm": 148,
+   "gpu_length_mm": 250,
+   "psu_form": "atx"
+  },
+  "Laptop cu SO-DIMM DDR4": {
+   "ram_type": "DDR4",
+   "ram_form": "sodimm",
+   "ssd_slot": "sata_25"
+  },
+  "Carcasă mică cu sursă SFX": {
+   "ram_type": "DDR5",
+   "ram_form": "dimm",
+   "cpu_socket": "AM5",
+   "board_form": "itx",
+   "cooler_max_mm": 70,
+   "gpu_max_mm": 320,
+   "psu_form": "sfx"
+  }
+ },
+ "host_sources": {
+  "Calculator AM5 cu DDR5, carcasă ATX": [
+   "https://www.corsair.com/explorer/diy-builder/memory/is-ddr5-backwards-compatible/",
+   "https://www.msi.com/blog/can-you-put-a-new-cpu-in-an-old-motherboard-a-cpu-compatibility-guide"
+  ],
+  "Calculator LGA1700 cu DDR4, Micro-ATX": [
+   "https://en.wikipedia.org/wiki/DDR4_SDRAM",
+   "https://www.intel.com/content/www/us/en/support/articles/000005670/boards-and-kits.html"
+  ],
+  "Laptop cu SO-DIMM DDR4": [
+   "https://www.corsair.com/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/",
+   "https://computercompatibility.com/laptop-vs-desktop-memory-dimm-sodimm/"
+  ],
+  "Carcasă mică cu sursă SFX": [
+   "https://support.fractal-design.com/support/solutions/articles/4000194859-terra",
+   "https://support.nzxt.com/hc/en-us/articles/360053782914-NZXT-H1-2019-Series-FAQ"
+  ]
+ }
+}

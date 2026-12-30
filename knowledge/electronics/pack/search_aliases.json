@@ -1,0 +1,34 @@
+{
+ "memorie": [
+  "ram",
+  "dimm",
+  "sodimm"
+ ],
+ "procesor": [
+  "cpu"
+ ],
+ "placa de baza": [
+  "motherboard",
+  "mainboard",
+  "mb"
+ ],
+ "placa video": [
+  "gpu",
+  "vga",
+  "grafica"
+ ],
+ "sursa": [
+  "psu"
+ ],
+ "carcasa": [
+  "case"
+ ],
+ "cooler": [
+  "racire",
+  "racitor"
+ ],
+ "ssd": [
+  "nvme",
+  "m.2"
+ ]
+}

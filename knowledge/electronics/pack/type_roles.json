@@ -1,0 +1,11 @@
+{
+ "ram": "ram",
+ "ssd": "ssd",
+ "cpu": "cpu",
+ "motherboard": "motherboard",
+ "cpu_cooler": "cpu_cooler",
+ "aio_cooler": "aio_cooler",
+ "pc_case": "pc_case",
+ "psu": "psu",
+ "gpu": "gpu"
+}

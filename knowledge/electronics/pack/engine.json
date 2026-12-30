@@ -1,0 +1,1279 @@
+{
+ "version": 2,
+ "main_slots": [
+  "board_form",
+  "cooler_height",
+  "gpu_length",
+  "m2_length",
+  "psu_form",
+  "ram_buffer",
+  "ram_form",
+  "ram_type",
+  "socket",
+  "ssd_form",
+  "ssd_interface"
+ ],
+ "labels": {
+  "ram_type": {
+   "DDR2": "DDR2",
+   "DDR3": "DDR3",
+   "DDR4": "DDR4",
+   "DDR5": "DDR5"
+  },
+  "ram_form": {
+   "dimm": "DIMM (calculator desktop)",
+   "sodimm": "SO-DIMM (laptop, mini PC)",
+   "camm2": "CAMM2"
+  },
+  "ram_buffer": {
+   "registered": "registered",
+   "ecc_udimm": "ECC unbuffered",
+   "unbuffered": "unbuffered",
+   "server": "de server"
+  },
+  "cpu_socket": {
+   "AM5": "AM5",
+   "AM4": "AM4",
+   "AM3+": "AM3+",
+   "AM3": "AM3",
+   "AM2": "AM2",
+   "FM2": "FM2",
+   "FM1": "FM1",
+   "sTR5": "sTR5",
+   "sTRX4": "sTRX4",
+   "TR4": "TR4",
+   "sWRX8": "sWRX8",
+   "SP3": "SP3",
+   "SP5": "SP5",
+   "LGA1851": "LGA1851",
+   "LGA1700": "LGA1700",
+   "LGA1200": "LGA1200",
+   "LGA1151": "LGA1151",
+   "LGA1150": "LGA1150",
+   "LGA1155": "LGA1155",
+   "LGA1156": "LGA1156",
+   "LGA2066": "LGA2066",
+   "LGA2011-3": "LGA2011-3",
+   "LGA2011": "LGA2011",
+   "LGA775": "LGA775",
+   "LGA1366": "LGA1366",
+   "LGA3647": "LGA3647",
+   "LGA4189": "LGA4189",
+   "LGA4677": "LGA4677"
+  },
+  "ssd_slot": {
+   "m2_nvme": "slot M.2 numai NVMe",
+   "m2_sata": "slot M.2 numai SATA",
+   "m2_both": "slot M.2 pentru NVMe și SATA",
+   "sata_25": "loc de 2,5 inch cu cablu SATA"
+  },
+  "ssd_form": {
+   "m2": "M.2",
+   "2.5": "2,5 inch",
+   "msata": "mSATA",
+   "other": "alt format"
+  },
+  "ssd_interface": {
+   "nvme": "NVMe (PCIe)",
+   "sata": "SATA"
+  },
+  "board_form": {
+   "atx": "ATX",
+   "matx": "Micro-ATX",
+   "itx": "Mini-ITX",
+   "eatx": "E-ATX"
+  },
+  "psu_form": {
+   "atx": "ATX",
+   "sfx": "SFX",
+   "sfx-l": "SFX-L",
+   "tfx": "TFX",
+   "flex": "Flex ATX"
+  }
+ },
+ "msgs": {
+  "empty_host": "Completează în stânga ce ai (placă de bază, procesor, carcasă) ca să vezi ce se potrivește.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se leagă de acest produs."
+ },
+ "rules": [
+  {
+   "id": "ram_type",
+   "kind": "enum_fit",
+   "slot": "ram_type",
+   "roles": [
+    "ram"
+   ],
+   "basis": "standard",
+   "src": {
+    "text": "tipul DDR are crestătura în alt loc: modulul nu intră în slot"
+   },
+   "evidence_id": "corsair_ddr_notch",
+   "evidence_ids": [
+    "corsair_ddr_notch",
+    "corsair_ddr5_board",
+    "wiki_ddr4_compat"
+   ],
+   "evidence_url": "https://www.corsair.com/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/",
+   "evidence_quote": "ensure that you can’t plug a DDR5 DIMM into a DDR4 slot",
+   "host": "h.ram_type",
+   "prod": "sp.ram_type",
+   "labels": "ram_type",
+   "msgs": {
+    "fits": "Se potrivește: memorie {prod_lab}, ca sloturile tale.",
+    "block": "Nu se potrivește: memoria e {prod_lab}, iar sloturile tale sunt {host_lab}. Crestătura e în alt loc.",
+    "missing_prod": "Nu știm: pagina nu scrie clar tipul DDR al memoriei. Verifică pe pagina produsului sau întreabă magazinul.",
+    "missing_host": "Nu știm: alege tipul de memorie al plăcii tale (DDR3, DDR4, DDR5)."
+   }
+  },
+  {
+   "id": "board_ram_type",
+   "kind": "table",
+   "slot": "ram_type",
+   "roles": [
+    "motherboard"
+   ],
+   "basis": "standard",
+   "src": {
+    "text": "o placă primește un singur tip DDR"
+   },
+   "evidence_id": "corsair_ddr_notch",
+   "evidence_ids": [
+    "corsair_ddr_notch",
+    "corsair_ddr5_board",
+    "wiki_ddr4_compat"
+   ],
+   "evidence_url": "https://www.corsair.com/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/",
+   "evidence_quote": "ensure that you can’t plug a DDR5 DIMM into a DDR4 slot",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ram_type",
+        "empty": false
+       },
+       {
+        "p": "sp.ram_type",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie clar ce tip de memorie primește placa. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ram_type",
+        "empty": false
+       },
+       {
+        "p": "sp.ram_type",
+        "ne": {
+         "path": "h.ram_type"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: placa primește {sp.ram_type}, iar memoria ta este {h.ram_type}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ram_type",
+        "empty": false
+       },
+       {
+        "p": "h.ram_form",
+        "eq": "dimm"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: placa primește memorie {sp.ram_type}, ca a ta."
+    },
+    {
+     "when": {
+      "p": "h.ram_type",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: placa primește {sp.ram_type}, dar verifică forma modulelor (DIMM sau SO-DIMM) pe care le primește placa."
+    }
+   ]
+  },
+  {
+   "id": "ram_form",
+   "kind": "enum_fit",
+   "slot": "ram_form",
+   "roles": [
+    "ram"
+   ],
+   "basis": "standard",
+   "src": {
+    "text": "DIMM și SO-DIMM au alte dimensiuni și alți pini"
+   },
+   "evidence_id": "corsair_sodimm_size",
+   "evidence_ids": [
+    "corsair_sodimm_size",
+    "compcompat_sodimm"
+   ],
+   "evidence_url": "https://www.corsair.com/explorer/diy-builder/memory/dimm-vs-udimm-vs-rdimm-vs-sodimm-vs-cudimm-whats-the-difference/",
+   "evidence_quote": "SO-DIMMs are roughly half the width of DIMMs",
+   "host": "h.ram_form",
+   "prod": "sp.ram_form",
+   "labels": "ram_form",
+   "msgs": {
+    "fits": "Se potrivește: modul {prod_lab}.",
+    "block": "Nu se potrivește: modulul e {prod_lab}, iar tu ai nevoie de {host_lab}.",
+    "missing_prod": "Nu știm: pagina nu scrie dacă memoria e DIMM (desktop) sau SO-DIMM (laptop). Verifică pe pagina produsului sau întreabă magazinul.",
+    "missing_host": "Nu știm: alege forma modulului: DIMM (desktop) sau SO-DIMM (laptop, mini PC)."
+   }
+  },
+  {
+   "id": "ram_buffer",
+   "kind": "table",
+   "slot": "ram_buffer",
+   "roles": [
+    "ram"
+   ],
+   "basis": "standard",
+   "src": {
+    "text": "memoria registered este pentru servere și stații de lucru"
+   },
+   "evidence_id": "wiki_rdimm_mech",
+   "evidence_ids": [
+    "wiki_rdimm_mech"
+   ],
+   "evidence_url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+   "evidence_quote": "DDR5 UDIMMs and (L)RDIMMs are not mechanically compatible.",
+   "cases": [
+    {
+     "when": {
+      "p": "p.cf",
+      "includes": "ram_buffer"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie și registered, și unbuffered. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.ram_buffer",
+        "eq": "registered"
+       },
+       {
+        "p": "h.cpu_socket",
+        "ne": "sTR5"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: memorie registered (de server). O placă obișnuită de calculator nu pornește cu ea."
+    },
+    {
+     "when": {
+      "p": "sp.ram_buffer",
+      "eq": "server"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: memorie de server sau cu ECC, iar pagina nu scrie dacă e registered sau unbuffered. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "p": "sp.ram_buffer",
+      "eq": "ecc_udimm"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: memorie ECC unbuffered; verifică în manualul plăcii dacă o primește."
+    }
+   ]
+  },
+  {
+   "id": "cpu_socket",
+   "kind": "enum_fit",
+   "slot": "socket",
+   "roles": [
+    "cpu"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "un procesor intră numai în soclul lui; același soclu nu garantează suportul"
+   },
+   "evidence_id": "intel_sockets",
+   "evidence_ids": [
+    "intel_sockets",
+    "msi_sockets",
+    "msi_socket_not_enough",
+    "intel_bios",
+    "intel_chipset"
+   ],
+   "evidence_url": "https://www.intel.com/content/www/us/en/support/articles/000005670/boards-and-kits.html",
+   "evidence_quote": "Sockets are not interchangeable and must be matched to motherboards for compatibility.",
+   "host": "h.cpu_socket",
+   "prod": "sp.cpu_socket",
+   "labels": "cpu_socket",
+   "match_lvl": {
+    "*": "warn"
+   },
+   "msgs": {
+    "match_warn": "Atenție: soclul {prod_lab} e același, dar verifică lista de procesoare a plăcii (chipset și versiunea de BIOS).",
+    "block": "Nu se potrivește: procesorul e pentru {prod_lab}, iar placa ta are {host_lab}.",
+    "missing_prod": "Nu știm: pagina nu scrie clar soclul procesorului. Verifică pe pagina produsului sau întreabă magazinul.",
+    "missing_host": "Nu știm: alege soclul plăcii tale de bază."
+   }
+  },
+  {
+   "id": "board_socket",
+   "kind": "enum_fit",
+   "slot": "socket",
+   "roles": [
+    "motherboard"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "un procesor intră numai în soclul lui; același soclu nu garantează suportul"
+   },
+   "evidence_id": "intel_sockets",
+   "evidence_ids": [
+    "intel_sockets",
+    "msi_sockets",
+    "msi_socket_not_enough",
+    "intel_bios",
+    "intel_chipset"
+   ],
+   "evidence_url": "https://www.intel.com/content/www/us/en/support/articles/000005670/boards-and-kits.html",
+   "evidence_quote": "Sockets are not interchangeable and must be matched to motherboards for compatibility.",
+   "host": "h.cpu_socket",
+   "prod": "sp.cpu_socket",
+   "labels": "cpu_socket",
+   "match_lvl": {
+    "*": "warn"
+   },
+   "msgs": {
+    "match_warn": "Atenție: soclul {prod_lab} e același, dar verifică lista de procesoare a plăcii (chipset și versiunea de BIOS).",
+    "block": "Nu se potrivește: placa are soclu {prod_lab}, iar procesorul tău este pentru {host_lab}.",
+    "missing_prod": "Nu știm: pagina nu scrie clar soclul plăcii. Verifică pe pagina produsului sau întreabă magazinul.",
+    "missing_host": "Nu știm: alege soclul procesorului tău."
+   }
+  },
+  {
+   "id": "cooler_socket",
+   "kind": "table",
+   "slot": "socket",
+   "roles": [
+    "cpu_cooler",
+    "aio_cooler"
+   ],
+   "basis": "standard",
+   "src": {
+    "text": "producătorii trimit și kituri de prindere după lansare: un soclu nelistat nu e un blocaj"
+   },
+   "evidence_id": "noctua_kits",
+   "evidence_ids": [
+    "noctua_kits",
+    "intel_1700_1851"
+   ],
+   "evidence_url": "https://www.noctua.at/en/support/faqs/i-changed-my-cpu-and-need-a-new-mounting-kit-where-can-i-order-one",
+   "evidence_quote": "we will send you a new mounting kit at no additional cost",
+   "cases": [
+    {
+     "when": {
+      "p": "h.cpu_socket",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: alege soclul procesorului tău."
+    },
+    {
+     "when": {
+      "p": "sp.cooler_sockets",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie clar socluri compatibile. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "p": "sp.cooler_sockets",
+      "includes": {
+       "path": "h.cpu_socket"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pagina listează soclul {h.cpu_socket|lab:cpu_socket}."
+    },
+    {
+     "when": {
+      "p": "h.cpu_socket",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: soclul {h.cpu_socket|lab:cpu_socket} nu apare în lista paginii; poate exista un kit de prindere. Întreabă producătorul."
+    }
+   ]
+  },
+  {
+   "id": "m2_length",
+   "kind": "table",
+   "slot": "m2_length",
+   "roles": [
+    "ssd"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "un modul M.2 mai lung decât slotul nu se poate prinde"
+   },
+   "evidence_id": "asus_m2_size",
+   "evidence_ids": [
+    "asus_m2_size",
+    "techoverwrite_m2_long",
+    "corsair_m2_2280"
+   ],
+   "evidence_url": "https://rog.asus.com/articles/guides/buying-an-m-2-ssd-how-to-tell-which-is-which/",
+   "evidence_quote": "some motherboards only accept up to certain sized devices",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.m2_max_len_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.ssd_form",
+        "nin": [
+         "2.5",
+         "msata",
+         "other"
+        ]
+       },
+       {
+        "p": "sp.m2_length_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie lungimea modulului M.2 (de exemplu 2280). Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.m2_max_len_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.ssd_form",
+        "nin": [
+         "2.5",
+         "msata",
+         "other"
+        ]
+       },
+       {
+        "p": "sp.m2_length_mm",
+        "gt": {
+         "path": "h.m2_max_len_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: modulul are {sp.m2_length_mm} mm, iar slotul tău primește cel mult {h.m2_max_len_mm} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.m2_max_len_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.ssd_form",
+        "nin": [
+         "2.5",
+         "msata",
+         "other"
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: modul M.2 de {sp.m2_length_mm} mm, slotul primește {h.m2_max_len_mm} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.m2_max_len_mm",
+        "empty": true
+       },
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "m2_nvme",
+         "m2_sata",
+         "m2_both"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "nin": [
+         "2.5",
+         "msata",
+         "other"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează cel mai lung modul M.2 primit de slotul tău (de obicei 80 mm)."
+    }
+   ]
+  },
+  {
+   "id": "ssd_form",
+   "kind": "table",
+   "slot": "ssd_form",
+   "roles": [
+    "ssd"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "un disc de 2,5 inch nu intră într-un slot M.2 și invers"
+   },
+   "evidence_id": "corsair_m2_slot",
+   "evidence_ids": [
+    "corsair_m2_slot",
+    "pcworld_25_cables"
+   ],
+   "evidence_url": "https://www.corsair.com/se/en/explorer/diy-builder/storage/ssd-form-factors-explained/",
+   "evidence_quote": "installed directly onto the motherboard via an M.2 slot, eliminating the need for cables",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "empty": false
+       },
+       {
+        "p": "sp.ssd_form",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă SSD-ul e M.2 sau de 2,5 inch. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "m2_nvme",
+         "m2_sata",
+         "m2_both"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "eq": "2.5"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: SSD de 2,5 inch, iar tu ai slot M.2."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "sata_25"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "eq": "m2"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: SSD M.2, iar tu ai loc de 2,5 inch cu cablu SATA."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "m2_nvme",
+         "m2_sata",
+         "m2_both"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "eq": "m2"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: SSD în format M.2."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "sata_25"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "eq": "2.5"
+       },
+       {
+        "p": "sp.ssd_interface",
+        "eq": "sata"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: SSD SATA de 2,5 inch."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "empty": false
+       },
+       {
+        "p": "sp.ssd_form",
+        "eq": "2.5"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: SSD de 2,5 inch, dar pagina nu spune că e SATA (există și U.2). Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "p": "h.ssd_slot",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: format de SSD diferit (mSATA, U.2 sau placă PCIe); verifică manualul."
+    }
+   ]
+  },
+  {
+   "id": "ssd_interface",
+   "kind": "table",
+   "slot": "ssd_interface",
+   "roles": [
+    "ssd"
+   ],
+   "basis": "practice",
+   "src": {
+    "text": "un slot M.2 poate primi numai NVMe, numai SATA sau ambele"
+   },
+   "evidence_id": "asus_m2_sata_port",
+   "evidence_ids": [
+    "asus_m2_sata_port",
+    "corsair_sata_only"
+   ],
+   "evidence_url": "https://www.asus.com/support/faq/1044083/",
+   "evidence_quote": "M.2_2 port can only support PCIE mode and can't support SATA mode.",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "m2_nvme"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "ne": "2.5"
+       },
+       {
+        "p": "sp.ssd_interface",
+        "eq": "sata"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: SSD M.2 SATA, iar slotul tău e doar NVMe. Nu va fi văzut."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "m2_sata"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "ne": "2.5"
+       },
+       {
+        "p": "sp.ssd_interface",
+        "eq": "nvme"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: SSD NVMe, iar slotul tău e doar SATA. Nu va fi văzut."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.ssd_slot",
+        "in": [
+         "m2_nvme",
+         "m2_sata",
+         "m2_both"
+        ]
+       },
+       {
+        "p": "sp.ssd_form",
+        "ne": "2.5"
+       },
+       {
+        "p": "sp.ssd_interface",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă SSD-ul M.2 e NVMe sau SATA. Verifică pe pagina produsului sau întreabă magazinul."
+    }
+   ]
+  },
+  {
+   "id": "case_board_form",
+   "kind": "table",
+   "slot": "board_form",
+   "roles": [
+    "pc_case"
+   ],
+   "basis": "list",
+   "src": {
+    "text": "lista de plăci scrisă pe pagina carcasei"
+   },
+   "evidence_id": "msi_case_board",
+   "evidence_ids": [
+    "msi_case_board",
+    "nzxt_case_board"
+   ],
+   "evidence_url": "https://www.msi.com/blog/atx-vs-micro-atx-vs-mini-itx-which-motherboard-size-should-you-choose",
+   "evidence_quote": "preventing a tall ATX board from fitting inside a shorter Micro-ATX",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "empty": false
+       },
+       {
+        "p": "sp.case_boards",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu listează ce plăci de bază primește carcasa. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "empty": false
+       },
+       {
+        "p": "sp.case_boards",
+        "includes": {
+         "path": "h.board_form"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pagina listează plăci {h.board_form|lab:board_form}.",
+     "quote": "sp.case_boards_q"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "in": [
+         "atx",
+         "matx",
+         "itx"
+        ]
+       },
+       {
+        "p": "sp.case_boards",
+        "includes": "eatx"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina listează E-ATX, dar nu și placa ta; o placă mai mică intră de obicei, verifică."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "in": [
+         "matx",
+         "itx"
+        ]
+       },
+       {
+        "p": "sp.case_boards",
+        "includes": "atx"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina listează ATX, dar nu și placa ta; o placă mai mică intră de obicei, verifică."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "in": [
+         "itx"
+        ]
+       },
+       {
+        "p": "sp.case_boards",
+        "includes": "matx"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina listează Micro-ATX, dar nu și Mini-ITX; verifică pe pagina producătorului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "empty": false
+       },
+       {
+        "p": "sp.case_boards",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: placa {h.board_form|lab:board_form} nu apare în lista de plăci a carcasei.",
+     "quote": "sp.case_boards_q"
+    }
+   ]
+  },
+  {
+   "id": "cooler_height",
+   "kind": "table",
+   "slot": "cooler_height",
+   "roles": [
+    "cpu_cooler"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "un cooler mai înalt decât maximul carcasei nu lasă capacul să se închidă"
+   },
+   "evidence_id": "noctua_clearance",
+   "evidence_ids": [
+    "noctua_clearance",
+    "nzxt_cooler"
+   ],
+   "evidence_url": "https://www.noctua.at/en/expertise/blog/cpu-cooler-clearance-why-our-data-sometimes-deviates-from-the-case-manufacturers-specs",
+   "evidence_quote": "a cooler that may end up pressing against the side panel or not fitting",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_max_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.cooler_height_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie înălțimea coolerului. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_max_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.cooler_height_mm",
+        "gt": {
+         "path": "h.cooler_max_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: coolerul are {sp.cooler_height_mm} mm, iar carcasa ta primește cel mult {h.cooler_max_mm} mm."
+    },
+    {
+     "when": {
+      "p": "h.cooler_max_mm",
+      "empty": false
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: coolerul are {sp.cooler_height_mm} mm, sub maximul de {h.cooler_max_mm} mm al carcasei."
+    }
+   ]
+  },
+  {
+   "id": "case_cooler_height",
+   "kind": "table",
+   "slot": "cooler_height",
+   "roles": [
+    "pc_case"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "un cooler mai înalt decât maximul carcasei nu lasă capacul să se închidă"
+   },
+   "evidence_id": "noctua_clearance",
+   "evidence_ids": [
+    "noctua_clearance",
+    "nzxt_cooler"
+   ],
+   "evidence_url": "https://www.noctua.at/en/expertise/blog/cpu-cooler-clearance-why-our-data-sometimes-deviates-from-the-case-manufacturers-specs",
+   "evidence_quote": "a cooler that may end up pressing against the side panel or not fitting",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_height_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_cooler_max_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie înălțimea maximă a coolerului de procesor. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_height_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_cooler_max_mm",
+        "lt": {
+         "path": "h.cooler_height_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: carcasa primește coolere de cel mult {sp.case_cooler_max_mm} mm, iar al tău are {h.cooler_height_mm} mm."
+    },
+    {
+     "when": {
+      "p": "h.cooler_height_mm",
+      "empty": false
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: coolerul tău de {h.cooler_height_mm} mm intră; maximul carcasei e {sp.case_cooler_max_mm} mm."
+    }
+   ]
+  },
+  {
+   "id": "gpu_length",
+   "kind": "table",
+   "slot": "gpu_length",
+   "roles": [
+    "gpu"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "o placă video mai lungă decât maximul carcasei nu intră"
+   },
+   "evidence_id": "nzxt_gpu",
+   "evidence_ids": [
+    "nzxt_gpu",
+    "howtogeek_gpu"
+   ],
+   "evidence_url": "https://nzxt.com/blogs/news/what-size-pc-case-do-i-need",
+   "evidence_quote": "Compare your GPU's length, from the card maker's spec sheet",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_max_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.gpu_length_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie lungimea plăcii video. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_max_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.gpu_length_mm",
+        "gt": {
+         "path": "h.gpu_max_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: placa video are {sp.gpu_length_mm} mm, iar carcasa ta primește cel mult {h.gpu_max_mm} mm."
+    },
+    {
+     "when": {
+      "p": "h.gpu_max_mm",
+      "empty": false
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: placa video are {sp.gpu_length_mm} mm, sub maximul de {h.gpu_max_mm} mm al carcasei."
+    }
+   ]
+  },
+  {
+   "id": "case_gpu_length",
+   "kind": "table",
+   "slot": "gpu_length",
+   "roles": [
+    "pc_case"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "o placă video mai lungă decât maximul carcasei nu intră"
+   },
+   "evidence_id": "nzxt_gpu",
+   "evidence_ids": [
+    "nzxt_gpu",
+    "howtogeek_gpu"
+   ],
+   "evidence_url": "https://nzxt.com/blogs/news/what-size-pc-case-do-i-need",
+   "evidence_quote": "Compare your GPU's length, from the card maker's spec sheet",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_length_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_max_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie lungimea maximă a plăcii video. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_length_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_max_mm",
+        "lt": {
+         "path": "h.gpu_length_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: carcasa primește plăci video de cel mult {sp.case_gpu_max_mm} mm, iar a ta are {h.gpu_length_mm} mm."
+    },
+    {
+     "when": {
+      "p": "h.gpu_length_mm",
+      "empty": false
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: placa ta video de {h.gpu_length_mm} mm intră; maximul carcasei e {sp.case_gpu_max_mm} mm."
+    }
+   ]
+  },
+  {
+   "id": "psu_form",
+   "kind": "table",
+   "slot": "psu_form",
+   "roles": [
+    "psu"
+   ],
+   "basis": "physical",
+   "src": {
+    "text": "formatul sursei trebuie să încapă în locașul carcasei"
+   },
+   "evidence_id": "nzxt_h1_no_atx",
+   "evidence_ids": [
+    "nzxt_h1_no_atx",
+    "fractal_terra_sfx",
+    "corsair_sfx_bracket"
+   ],
+   "evidence_url": "https://support.nzxt.com/hc/en-us/articles/360053782914-NZXT-H1-2019-Series-FAQ",
+   "evidence_quote": "The H1 (2019) is not compatible with standard ATX Power Supplies.",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.psu_form",
+        "empty": false
+       },
+       {
+        "p": "sp.psu_form",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie formatul sursei (ATX, SFX). Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.psu_form",
+        "empty": false
+       },
+       {
+        "p": "sp.psu_form",
+        "eq": "atx"
+       },
+       {
+        "p": "h.psu_form",
+        "in": [
+         "sfx",
+         "sfx-l"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: sursă ATX, iar carcasa ta primește {h.psu_form|lab:psu_form}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.psu_form",
+        "empty": false
+       },
+       {
+        "p": "sp.psu_form",
+        "eq": {
+         "path": "h.psu_form"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: sursă {sp.psu_form|lab:psu_form}, ca locașul carcasei."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.psu_form",
+        "in": [
+         "atx"
+        ]
+       },
+       {
+        "p": "sp.psu_form",
+        "in": [
+         "sfx",
+         "sfx-l"
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: sursă {sp.psu_form|lab:psu_form} într-un locaș ATX: ai nevoie de un suport adaptor."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.psu_form",
+        "in": [
+         "sfx-l"
+        ]
+       },
+       {
+        "p": "sp.psu_form",
+        "eq": "sfx"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: sursă SFX într-un locaș SFX-L: poate fi nevoie de distanțiere."
+    },
+    {
+     "when": {
+      "p": "h.psu_form",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: sursă {sp.psu_form|lab:psu_form} într-un locaș {h.psu_form|lab:psu_form}; verifică manualul carcasei."
+    }
+   ]
+  }
+ ]
+}

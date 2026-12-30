@@ -1364,6 +1364,51 @@
    "id": "bag_hardware",
    "label_ro": "Accesorii pentru genți și brelocuri (carabine, catarame, rame, inele de breloc)",
    "family": "sewing"
+  },
+  {
+   "id": "ram",
+   "label_ro": "Memorie RAM",
+   "family": "electronics"
+  },
+  {
+   "id": "ssd",
+   "label_ro": "SSD",
+   "family": "electronics"
+  },
+  {
+   "id": "cpu",
+   "label_ro": "Procesoare",
+   "family": "electronics"
+  },
+  {
+   "id": "motherboard",
+   "label_ro": "Plăci de bază",
+   "family": "electronics"
+  },
+  {
+   "id": "cpu_cooler",
+   "label_ro": "Coolere de procesor cu aer",
+   "family": "electronics"
+  },
+  {
+   "id": "aio_cooler",
+   "label_ro": "Coolere de procesor cu lichid",
+   "family": "electronics"
+  },
+  {
+   "id": "pc_case",
+   "label_ro": "Carcase de calculator",
+   "family": "electronics"
+  },
+  {
+   "id": "psu",
+   "label_ro": "Surse de calculator",
+   "family": "electronics"
+  },
+  {
+   "id": "gpu",
+   "label_ro": "Plăci video",
+   "family": "electronics"
   }
  ]
 }

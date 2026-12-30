@@ -1,0 +1,16 @@
+{
+ "consumable": [],
+ "host": [],
+ "component": [
+  "electronics.ram",
+  "electronics.ssd",
+  "electronics.cpu",
+  "electronics.motherboard",
+  "electronics.cpu_cooler",
+  "electronics.aio_cooler",
+  "electronics.pc_case",
+  "electronics.psu",
+  "electronics.gpu"
+ ],
+ "tool": []
+}

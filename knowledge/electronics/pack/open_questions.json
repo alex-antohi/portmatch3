@@ -1,0 +1,22 @@
+[
+ {
+  "rule": "ram_buffer",
+  "text": "ECC unbuffered memory in a consumer board: warn, unknown or nothing?",
+  "why": "the design names only registered; the pack answers unknown"
+ },
+ {
+  "rule": "board_ram_type",
+  "text": "does a desktop board need a ram_form port (SO-DIMM mini-ITX boards)?",
+  "why": "the pack reads no module form for boards, so a board fits only for a buyer with DIMM memory"
+ },
+ {
+  "rule": "case_board_form",
+  "text": "a page that names one large board size only",
+  "why": "the pack answers unknown for smaller boards instead of a block"
+ },
+ {
+  "rule": "ssd_form",
+  "text": "may a 2.5 inch drive with no interface word count as SATA?",
+  "why": "U.2 drives are also 2.5 inch; the pack answers unknown"
+ }
+]

@@ -1,0 +1,147 @@
+[
+ {
+  "id": "electronics.ram",
+  "name_ro": "Memorie RAM",
+  "role": "component",
+  "aliases_ro": [
+   "memorie ram",
+   "memorie",
+   "ddr4",
+   "ddr5",
+   "sodimm"
+  ],
+  "ports": [
+   "ram_type",
+   "ram_form",
+   "ram_buffer"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.ssd",
+  "name_ro": "SSD intern",
+  "role": "component",
+  "aliases_ro": [
+   "ssd",
+   "ssd nvme",
+   "ssd m.2",
+   "ssd sata"
+  ],
+  "ports": [
+   "ssd_form",
+   "ssd_interface",
+   "m2_length_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.cpu",
+  "name_ro": "Procesor",
+  "role": "component",
+  "aliases_ro": [
+   "procesor",
+   "cpu"
+  ],
+  "ports": [
+   "cpu_socket"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.motherboard",
+  "name_ro": "Placă de bază",
+  "role": "component",
+  "aliases_ro": [
+   "placa de baza",
+   "placi de baza",
+   "mainboard"
+  ],
+  "ports": [
+   "ram_type",
+   "cpu_socket",
+   "board_form"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.cpu_cooler",
+  "name_ro": "Cooler de procesor (aer)",
+  "role": "component",
+  "aliases_ro": [
+   "cooler procesor",
+   "cooler cpu",
+   "cooler aer"
+  ],
+  "ports": [
+   "cooler_sockets",
+   "cooler_height_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.aio_cooler",
+  "name_ro": "Cooler de procesor cu lichid",
+  "role": "component",
+  "aliases_ro": [
+   "cooler lichid",
+   "racire cu apa",
+   "aio"
+  ],
+  "ports": [
+   "cooler_sockets"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.pc_case",
+  "name_ro": "Carcasă de calculator",
+  "role": "component",
+  "aliases_ro": [
+   "carcasa",
+   "carcasa pc"
+  ],
+  "ports": [
+   "case_boards",
+   "case_cooler_max_mm",
+   "case_gpu_max_mm",
+   "case_psu_form"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.psu",
+  "name_ro": "Sursă de calculator",
+  "role": "component",
+  "aliases_ro": [
+   "sursa",
+   "sursa pc",
+   "psu"
+  ],
+  "ports": [
+   "psu_form"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "electronics.gpu",
+  "name_ro": "Placă video",
+  "role": "component",
+  "aliases_ro": [
+   "placa video",
+   "placa grafica"
+  ],
+  "ports": [
+   "gpu_length_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

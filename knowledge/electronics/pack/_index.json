@@ -1,0 +1,123 @@
+{
+ "mode": "dict",
+ "keys": [
+  "domain",
+  "name_ro",
+  "generated",
+  "roles",
+  "types",
+  "ports",
+  "intents",
+  "blocked_sites",
+  "readable_sites",
+  "engine",
+  "type_roles",
+  "role_rules",
+  "attr_synonyms",
+  "search_aliases",
+  "gift_hints",
+  "open_questions",
+  "known_gaps",
+  "role_labels",
+  "slot_labels",
+  "groups",
+  "port_optional",
+  "infer_family_suffix",
+  "other_nouns",
+  "scope",
+  "attr_labels",
+  "port_pairs",
+  "infer",
+  "port_applies",
+  "search_hints"
+ ],
+ "entries": {
+  "domain": {
+   "mode": "file"
+  },
+  "name_ro": {
+   "mode": "file"
+  },
+  "generated": {
+   "mode": "file"
+  },
+  "roles": {
+   "mode": "file"
+  },
+  "types": {
+   "mode": "file"
+  },
+  "ports": {
+   "mode": "file"
+  },
+  "intents": {
+   "mode": "file"
+  },
+  "blocked_sites": {
+   "mode": "file"
+  },
+  "readable_sites": {
+   "mode": "file"
+  },
+  "engine": {
+   "mode": "file"
+  },
+  "type_roles": {
+   "mode": "file"
+  },
+  "role_rules": {
+   "mode": "file"
+  },
+  "attr_synonyms": {
+   "mode": "file"
+  },
+  "search_aliases": {
+   "mode": "file"
+  },
+  "gift_hints": {
+   "mode": "file"
+  },
+  "open_questions": {
+   "mode": "file"
+  },
+  "known_gaps": {
+   "mode": "file"
+  },
+  "role_labels": {
+   "mode": "file"
+  },
+  "slot_labels": {
+   "mode": "file"
+  },
+  "groups": {
+   "mode": "file"
+  },
+  "port_optional": {
+   "mode": "file"
+  },
+  "infer_family_suffix": {
+   "mode": "file"
+  },
+  "other_nouns": {
+   "mode": "file"
+  },
+  "scope": {
+   "mode": "file"
+  },
+  "attr_labels": {
+   "mode": "file"
+  },
+  "port_pairs": {
+   "mode": "file"
+  },
+  "infer": {
+   "mode": "file"
+  },
+  "port_applies": {
+   "mode": "file"
+  },
+  "search_hints": {
+   "mode": "file"
+  }
+ }
+}
