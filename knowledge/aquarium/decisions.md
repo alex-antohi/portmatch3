@@ -115,3 +115,13 @@ Graph rules of v1 (outside the engine): 1 filter_ext flow (refuted, as `flow`), 
 | X2 | an AI read of the maximum filled the conflict, so the volume still fitted | `rated_tank_rec_l` (optional) keeps the recommendation line; `rated_volume_two_maxima` (table, list, unknown only) writes «nu știm» when it differs from the maximum, and `rated_volume_upto` is skipped | `engine.json`, `ports.json` |
 | X3 | «Marin» / «Reef» in a brand or product line name (Tropic Marin, Fauna Marin, Sera Marin, EcoTech Marine, Blue Marine, Reef Factory, Marina filters) was read as the water type | masked in title and spec values (identity: a name is no statement); a marine salt that says «sea salt» stays marine | `attr_synonyms.json` `water_type` |
 | X4 | review: «filtru … cascadă» taken for pond gear | checked: it is a filter already; the missing row was a barcode duplicate. A test keeps it | tests |
+
+## Review round 6 (2026-12-31; independent test)
+| id | what | decision | why / basis |
+|---|---|---|---|
+| X1 | a lamp far outside its page range of tank length only warned | no change: `light_tank_length` stays a warning. A block needs a limit from a maker; a 20 cm margin was tried and removed the same day, because an assumed margin never blocks (goal file) | practice |
+| X2 | «Tip apă: dulce» on a filter or pump only warned against a sea tank | no change: it stays a warning (`water_type_gear`). A block was tried and removed the same day: most pages recommend fresh water («ideal pentru», «recomandat»), they do not limit the filter to it | practice |
+| X3 | taps, pipes, couplings, prefilters, inlet guards of canister filters asked for the tank volume | with a hose pair in the title they are `aquarium_hose` (`hose_size`); a part named for a brand or model stays unknown (`hose_part_model`); without a pair a filter part | P2, P9 |
+| X4 | UV sterilizers had no rule (changes R2-6) | in scope: the volume rules as for filters; `hose_size_device` when the page gives a hose pair (also inline heaters and diffusers). Bulbs and glass tubes are filter parts | P2; page volume (list) |
+| X5 | circulation pumps with no volume on the page | unchanged: «nu știm» | the flow alone does not say the tank; `rated_volume_missing` |
+

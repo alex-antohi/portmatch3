@@ -14,5 +14,7 @@
  "hotend_max_c": "temperatura maximă a duzei (°C)",
  "bed_max_c": "temperatura maximă a patului (°C)",
  "enclosed": "imprimanta are incintă",
- "nozzle_material": "materialul duzei"
+ "nozzle_material": "materialul duzei",
+ "min_nozzle_req_mm": "diametrul minim cerut al duzei (mm)",
+ "enclosure_required": "pagina cere incintă"
 }

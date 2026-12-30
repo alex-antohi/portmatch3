@@ -103,7 +103,8 @@
    "rated_tank_rec_l",
    "rated_tank_min_l",
    "heater_w",
-   "water_type"
+   "water_type",
+   "hose_mm"
   ],
   "pack_size": null,
   "seen_on": []
@@ -182,7 +183,8 @@
    "rated_tank_l",
    "rated_tank_max_l",
    "rated_tank_rec_l",
-   "rated_tank_min_l"
+   "rated_tank_min_l",
+   "hose_mm"
   ],
   "pack_size": null,
   "seen_on": []
@@ -351,6 +353,24 @@
    "membrana ro"
   ],
   "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "aquarium.uv_sterilizer",
+  "name_ro": "Sterilizatoare UV pentru acvariu",
+  "role": "component",
+  "aliases_ro": [
+   "sterilizator uv",
+   "lampa uvc"
+  ],
+  "ports": [
+   "rated_tank_l",
+   "rated_tank_max_l",
+   "rated_tank_rec_l",
+   "rated_tank_min_l",
+   "hose_mm"
+  ],
   "pack_size": null,
   "seen_on": []
  }

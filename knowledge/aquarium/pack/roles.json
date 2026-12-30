@@ -16,7 +16,8 @@
   "aquarium.circulation_pump",
   "aquarium.aquarium_cooler",
   "aquarium.aquarium_thermometer",
-  "aquarium.ro_unit"
+  "aquarium.ro_unit",
+  "aquarium.uv_sterilizer"
  ],
  "consumable": [
   "aquarium.co2_cylinder",

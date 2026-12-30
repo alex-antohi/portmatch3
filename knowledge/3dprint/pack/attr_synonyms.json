@@ -227,7 +227,8 @@
   ],
   "to": "°C",
   "re": [
-   "(?:duz\\w*|printare|imprimare|se\\s+imprim\\w*|tip.rire|extrudare|nozzle|hotend|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying|suport\\w*)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
+   "(?:duz\\w*|printare|imprimare|se\\s+imprim\\w*|tip.rire|extrud\\w*|nozzle|hotend|temperatur\\w*\\s+(?:de\\s+)?print\\b|print(?:ing)?\\s+temp\\w*)(?![^|\\d]{0,25}\\b(?:pat\\w*|bed|uscare|drying|suport\\w*)\\b)[^|\\d]{0,25}?(\\d{3})\\s*(?:(?:℃|[°⁰º˚]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{3})\\s*(?:℃|[°⁰º˚]?\\s*c\\b|grade\\b)",
+   "^\\s*±\\s*(1[7-9]\\d|[234]\\d\\d)\\s*(?:°\\s*c\\s*)?[-–~]\\s*([234]\\d\\d)\\s*°\\s*c\\s*\\*?\\s*$"
   ],
   "shape": {
    "lo": "$lo",
@@ -237,7 +238,8 @@
   "ai_single": "none",
   "spec_re": [
    "^\\s*[±~]?\\s*(\\d{3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$"
-  ]
+  ],
+  "note": "review round 4 (2026-12-31): «extruder», «temperatura print», «grade» and «˚C» are read; a label-less cell is read only with the sign «±» and a lower bound of 170 °C or more (a bed or a drying temperature is below that)"
  },
  "bed_temp_c": {
   "type": "range",
@@ -256,8 +258,8 @@
   ],
   "to": "°C",
   "re": [
-   "(?:\\bpat\\w*|\\bbed\\b|\\btemperatur\\w*\\s+(?:a\\s+)?suport\\w*|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)",
-   "(?:\\btemperatur\\w*\\s+(?:(?:a|de)\\s+)?(?:pat|suport|mes|plac)\\w*|\\bbed\\s+temperature\\b)(?:(?!p[aâ]n[aă]\\s+la|\\bmax|\\bsub\\b|<|≤)[^|\\d]){0,25}?(?=(\\d{2,3}))(\\d{2,3})\\s*(?:℃|[°⁰º]\\s*c\\b)(?!\\s*(?:[-–~/±]|\\+/-|(?:[sșş]i|sau|and|la)\\s)\\s*\\d)"
+   "(?:\\bpat\\w*|\\bbed\\b|\\btemperatur\\w*\\s+(?:a\\s+)?suport\\w*|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º˚]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º˚]?\\s*c\\b)",
+   "(?:\\btemperatur\\w*\\s+(?:(?:a|de)\\s+)?(?:pat|suport|mes|plac)\\w*|\\bbed\\s+temperature\\b)(?:(?!p[aâ]n[aă]\\s+la|\\bmax|\\bsub\\b|<|≤)[^|\\d]){0,25}?(?=(\\d{2,3}))(\\d{2,3})\\s*(?:℃|[°⁰º˚]\\s*c\\b)(?!\\s*(?:[-–~/±]|\\+/-|(?:[sșş]i|sau|and|la)\\s)\\s*\\d)"
   ],
   "shape": {
    "lo": "$lo",
@@ -308,7 +310,8 @@
    "nozzle type"
   ],
   "roles": [
-   "print_nozzle"
+   "print_nozzle",
+   "hotend"
   ],
   "enum": {
    "e3d_v6": [
@@ -378,6 +381,11 @@
    "both": [
     "(?<!\\d)(?:3[0-7]\\d|38[0-5])\\s?(?:nm\\s?)?(?:[-–/~]|\\bsi\\b|\\band\\b|\\bto\\b|\\bpana\\s+la\\b)\\s?(?:40[5-9]|41\\d|420)\\s?nm"
    ]
+  },
+  "list_cue": "(?:(?:lumin\\w*|uv|msla|lcd|dlp|interval\\w*|lungim\\w*\\s+de\\s+und\\w*|wavelength|rasin\\w*|resin\\w*|imprimant\\w*)(?:(?!(?<!\\d)\\d{3})[^|.]){0,60}?|(?:^|\\|)\\s*)(?=(?<!\\d)\\d{3}\\s?(?:nm\\b|(?:[-–/~]|si\\b|and\\b|pana\\s+la\\b)\\s?\\d{3}\\s?nm))",
+  "note": "review round 4 (2026-12-31): the description is read after a light / wavelength / printer word (list_cue): «destinată imprimantelor ... lumină UV de 405 nm» was «ambiguous» for the sentence scope reader and never compared; a range that covers 405 wins over the single printer value beside it (refine)",
+  "refine": {
+   "both": "405"
   }
  },
  "spool_g": {
@@ -401,5 +409,60 @@
   "re": [
    "(?<![\\d.,])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?=(?:kg|g)\\b)"
   ]
+ },
+ "min_nozzle_req_mm": {
+  "type": "number",
+  "keys": [
+   "diametru minim duza",
+   "duza minima",
+   "duza minim",
+   "minimum nozzle"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "to": "mm",
+  "no_bare_number": true,
+  "re": [
+   "^(?!.*(?:recomand|recommend|ideal|preferab|suger|sugest|sfat|optim|dac[aă])).*?(?:duz\\w*|nozzle)[^.|\\d]{0,30}?(?:minim\\w*|min\\.|cel\\s+pu[tț]in|at\\s+least|>=|≥)\\s*:?\\s*(\\d[.,]\\d{1,2})\\s*mm"
+  ],
+  "spec_re": [
+   "^\\s*(?:minim\\w*\\s*|>=\\s*|≥\\s*)?(\\d[.,]\\d{1,2})\\s*mm\\s*$"
+  ],
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "note": "review round 4 (2026-12-31): only a STATED minimum (a minimum key, «minim», «≥») in a sentence with no recommending word; the soft forms stay in min_nozzle_mm (warning)"
+ },
+ "enclosure_required": {
+  "type": "enum",
+  "keys": [
+   "carcasa inchisa",
+   "incinta",
+   "enclosure",
+   "carcasa"
+  ],
+  "roles": [
+   "filament"
+  ],
+  "sources": [
+   "spec",
+   "title",
+   "desc"
+  ],
+  "shape": {
+   "k": "$v",
+   "q": "$q"
+  },
+  "enum": {
+   "yes": [
+    "^(?![^|]*\\?)(?!.*(?:recomand|ideal|preferab|piese\\s+mari|obiecte\\s+mari|piesele\\s+mari|daca|uneori|poate)).*?(?:carcas\\w*|incint\\w*|enclosure)[^|:]{0,40}:\\s*(?:da\\b|obligatori\\w*|yes\\b|required\\b|mandatory\\b)",
+    "^(?![^|]*\\?)(?!.*(?:recomand|ideal|preferab|piese\\s+mari|obiecte\\s+mari|piesele\\s+mari|daca|uneori|poate)).*?(?<!nu )(?<!fara a )(?<!nu se )(?<!nu va )\\bnecesit(?:a|and)?\\b\\s+(?:doar\\s+)?(?:o\\s+|un\\s+)?(?:imprimant\\w+\\s+)?(?:cu\\s+)?(?:o\\s+)?(?:carcas|incint)\\w*(?![^|]{0,40}:\\s*nu\\b)",
+    "^(?![^|]*\\?)(?!.*(?:recomand|ideal|preferab|piese\\s+mari|obiecte\\s+mari|piesele\\s+mari|daca|uneori|poate)).*?(?:carcas\\w*|incint\\w*|enclosure)[^|.:]{0,20}\\s(?<!nu )(?:este\\s+|e\\s+)?(?<!nu este )obligatori\\w*",
+    "^\\s*(?:da|obligatori\\w*)\\s*$"
+   ]
+  },
+  "note": "review round 4 (2026-12-31): only a demand («obligatorie», «necesită incintă», «: Da»); «recomandat», «pentru piese mari», «nu necesită» are not read and stay under enclosure_material (warning); a question («necesită incintă?») states nothing"
  }
 }

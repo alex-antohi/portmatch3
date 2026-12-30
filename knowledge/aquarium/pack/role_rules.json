@@ -65,6 +65,11 @@
  ],
  "title": [
   {
+   "re": "^\\s*(?:(?:conector|cupla|robinet)\\b(?=.*\\b(?:filtr\\w*|sunsun|eheim|jbl|oase|fluval|aquael|hw))|protec\\w*(?=.*\\bfiltr\\w*))(?=.*(?<![\\d.,/])(?:9\\s?/\\s?12|12\\s?/\\s?16|16\\s?/\\s?22|19\\s?/\\s?27|20\\s?/\\s?26|25\\s?/\\s?34)(?![\\d.,/]))",
+   "role": "aquarium_hose",
+   "note": "review round 6 (2026-12-31): a filter coupling or inlet guard with a hose pair in the title is chosen by the hose"
+  },
+  {
    "re": "\\b(?:stand\\w*|dulap\\w*|mobilier\\w*|cabinet\\w*)\\b(?:\\s+\\w+){0,2}?\\s+(?:pentru\\s+)?acvari\\w*|\\bsuport\\w*\\s+(?:pentru\\s+)?acvari\\w*\\s*$|\\bsuport\\w*\\s+(?:pentru\\s+)?acvari\\w*\\s+\\d",
    "role": "aquarium_stand",
    "unless": "\\b(?:lamp\\w*|led\\w*|lumin\\w*|iluminat\\w*|co2|furtun\\w*|termometr\\w*)\\b",
@@ -457,6 +462,30 @@
    "re": "^(?!.*\\b(?:acvari\\w*|aquarium\\w*)\\b).*\\b(?:dezinfectant\\w*|bactericid\\w*|levuricid\\w*|virucid\\w*|fungicid\\w*|suprafete)\\b",
    "to": "drop",
    "note": "review round 3 (2026-12-12): surface disinfectants are no aquarium gear (a general DIY shop): out of the market (not built, not counted)"
+  },
+  {
+   "role": "canister_filter",
+   "re": "^\\s*(?:robinet\\w*|tubulatur\\w*|teav\\w*|țeav\\w*|conector\\w*|cupla|cuple|prefiltru\\w*|sorb\\w*|crepin\\w*|protec\\w*)\\b(?=.*(?<![\\d.,/])(?:(?:9\\s?/\\s?12|12\\s?/\\s?16|16\\s?/\\s?22|19\\s?/\\s?27|20\\s?/\\s?26|25\\s?/\\s?34)(?![\\d.,/])|12\\s+16\\s?mm))",
+   "to": "aquarium_hose",
+   "note": "review round 6 (2026-12-31): a tap, pipe, coupling or prefilter of a canister filter is chosen by its hose pair, it is no canister filter"
+  },
+  {
+   "role": "canister_filter",
+   "re": "^\\s*(?:robinet\\w*|tubulatur\\w*|teav\\w*|țeav\\w*|conector\\w*|cupla|cuple)\\b",
+   "to": "filter_media",
+   "note": "review round 6 (2026-12-31): a filter part without a hose pair in the title: made for certain filter models"
+  },
+  {
+   "role": "filter_media",
+   "re": "^\\s*protec\\w*(?=.*(?<![\\d.,/])(?:9\\s?/\\s?12|12\\s?/\\s?16|16\\s?/\\s?22|19\\s?/\\s?27|20\\s?/\\s?26|25\\s?/\\s?34)(?![\\d.,/]))",
+   "to": "aquarium_hose",
+   "note": "review round 6 (2026-12-31): an inlet guard with a hose pair in the title goes on that pipe"
+  },
+  {
+   "role": "uv_sterilizer",
+   "re": "^\\s*(?:tub\\s+(?:de\\s+)?(?:sticla|cuart)|bec\\b|lampa\\s+bec\\b|becuri\\b|rezerva\\b)",
+   "to": "filter_media",
+   "note": "review round 6 (2026-12-31): a bulb or glass tube of a UV unit is a part for certain models, not a sterilizer"
   }
  ],
  "suspect": [

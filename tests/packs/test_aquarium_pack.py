@@ -505,7 +505,7 @@ ROLE_ROWS = [   # (title, categories, role); the new roles are outside the scope
     ('Skimmer de proteine pentru acvarii marine 300 l', [], 'protein_skimmer'),
     ('Sterilizator UV-C pentru acvariu 3W', [], 'uv_sterilizer'),
     ('Lampa UVC 11W pentru acvariu sau iaz', ['Filtre externe'], 'uv_sterilizer'),
-    ('Tub sticla lampa UV HW-402B', [], 'uv_sterilizer'),
+    ('Tub sticla lampa UV HW-402B', [], 'filter_media'),
     ('Filtru extern cu UV 9W', [], 'canister_filter'),
     ('Pompa de dozare 4 canale pentru acvariu', [], 'dosing_pump'),
     ('Dozator lichide 2 capete', [], 'dosing_pump'),
@@ -543,7 +543,7 @@ ROLE_ROWS = [   # (title, categories, role); the new roles are outside the scope
     ('Bacterii starter pentru acvariu', [], 'water_conditioner'),
     ('Hrană Starter pentru câini 2 kg', [], 'drop'),
 ]
-NEW_ROLES = ['protein_skimmer', 'uv_sterilizer', 'dosing_pump', 'auto_top_off', 'auto_feeder', 'air_stone', 'pond_pump', 'pond_filter',
+NEW_ROLES = ['protein_skimmer', 'dosing_pump', 'auto_top_off', 'auto_feeder', 'air_stone', 'pond_pump', 'pond_filter',
              'aquarium_stand', 'aquarium_decor']
 
 
@@ -691,7 +691,7 @@ POND_ROWS = [   # (title, categories, role): written from the review cases (q sh
     ('Dispozitiv anti-inghet – pinguin decorativ cu covor de incalzire integrat si pompa de aerare', ['Incalzitoare iaz'], 'uncertain'),
     ('Disc Anti ICE Velda', ['Incalzitoare iaz'], 'uncertain'),
     ('Protecție Plastic Pentru Încălzitoare 200-300 W', ['Incalzitoare profesionale'], 'uncertain'),
-    ('Protectie Creveti Filtru Extern Neo Inlet M 12/16 mm', ['Accesorii și piese filtre externe'], 'filter_media'),
+    ('Protectie Creveti Filtru Extern Neo Inlet M 12/16 mm', ['Accesorii și piese filtre externe'], 'aquarium_hose'),
     ('Filtru bio sub presiune-CPF-250 UVC 11W până la 10000l', ['Filtre sub presiune'], 'drop'),
     ('Filtru sub presiune Osaga OPF 8000', ['Filtre sub presiune'], 'drop'),
     ('Pompa Pontec PondoCompact 3000', ['Power Head/Pompe apa'], 'drop'),
@@ -1060,3 +1060,47 @@ def test_review4_two_maxima_stay_unknown_with_a_filled_value(pack):
         p.write_text(js, encoding='utf-8')
         res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': HOSTS[h]} for rid, h, _ in cases])
     assert [r['lvl'] for r in res] == [c[2] for c in cases], res
+
+
+# ---------------------------------------------------------------- review round 6 (2026-12-31): independent test, invented rows
+R6_ROWS = [   # (id, title, role before the pack sees it is None, spec, desc)
+    (900, 'Lampă LED pentru acvarii de 90-110 cm', {}, ''),
+    (901, 'Lampă LED suspendată pentru acvarii de 90-110 cm', {}, ''),
+    (902, 'Filtru extern pentru acvarii de 100-200 litri', {'Tip apa': 'dulce'}, ''),
+    (903, 'Robinet filtru extern 12/16 mm', {}, ''),
+    (904, 'Sterilizator UV pentru acvariu', {'Volum acvariu': 'până la 200 l'}, 'Racord furtun 16/22 mm.'),
+    (905, 'Tubulatura filtru extern Termix HW-900 16/22 mm', {}, ''),
+    (906, 'Protecție creveți pentru filtru, intrare 12/16 mm', {}, ''),
+    (907, 'Filtru extern cu prefiltru pentru acvarii de 100-200 litri', {}, ''),
+]
+
+
+def test_review6_roles(pack):
+    rows = [R(i, t, [], sp, d) for i, t, sp, d in R6_ROWS]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [roles[r['id']] for r in rows] == ['aquarium_light', 'aquarium_light', 'canister_filter', 'aquarium_hose',
+                                              'uv_sterilizer', 'aquarium_hose', 'aquarium_hose', 'canister_filter']
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review6_verdicts(pack):
+    from portmatch.engine import bundle, run
+    rows = [R(i, t, [], sp, d) for i, t, sp, d in R6_ROWS]
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    fr = {'tank_l': 150, 'tank_len_cm': 100, 'water_type': 'fresh', 'hose_mm': '12/16'}
+    cases = [(900, dict(fr, tank_len_cm=60), 'warn'), (900, dict(fr, tank_len_cm=150), 'warn'), (900, dict(fr, tank_len_cm=80), 'warn'),
+             (900, fr, 'fits'), (901, dict(fr, tank_len_cm=60), 'warn'),
+             (902, dict(fr, water_type='marine'), 'warn'), (902, fr, 'fits'),
+             (903, fr, 'fits'), (903, dict(fr, hose_mm='16/22'), 'block'),
+             (904, dict(fr, hose_mm='16/22'), 'fits'), (904, fr, 'block'), (904, dict(fr, hose_mm='16/22', tank_l=400), 'block'),
+             (905, dict(fr, hose_mm='16/22'), 'unknown'), (905, fr, 'block'), (906, dict(fr, hose_mm='16/22'), 'block')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': rows[i - 900]['url'][len(shop['url_base']):], 'host': h} for i, h, _ in cases])
+    got = [(i, r['lvl']) for (i, _, _), r in zip(cases, res)]
+    assert got == [(i, want) for i, _, want in cases], [r['msg'] for r in res]

@@ -41,6 +41,10 @@ TEXT_KEYS = {'msgs', 'msg', 'quote', 'note', 'src', 'evidence', 'evidence_id', '
 
 # (market, rule id): why a missing product value means «not needed» (the rule then may stay silent)
 EXEMPT = {
+    ('3dprint', 'min_nozzle_stated'): 'the page\'s own demand for a minimum nozzle (list, with its quote): a page that says nothing demands nothing',
+    ('3dprint', 'enclosure_required'): 'the page\'s own demand for an enclosure (list, with its quote): a page that says nothing demands nothing; '
+                                       'the material rule enclosure_material warns for the others',
+    ('aquarium', 'hose_size_device'): 'a UV unit, heater or diffuser with no hose pair on its page needs no hose check: most are put in the tank',
     ('coffee', 'pf_range'): 'the page range (basis list) reads only pf_range_mm; a product with no range AND no diameter gets «nu știm» '
                             'from pf_size_unread on slot pf (tested in test_coffee_pack.py); a product with a diameter and no range is '
                             'decided by pf_tool_size / pf_class, so a twin on pf_range would hold back every right size fit',

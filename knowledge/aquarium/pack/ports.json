@@ -38,7 +38,8 @@
    "aquarium.co2_diffuser": "offer",
    "aquarium.air_pump": "offer",
    "aquarium.circulation_pump": "offer",
-   "aquarium.aquarium_cooler": "offer"
+   "aquarium.aquarium_cooler": "offer",
+   "aquarium.uv_sterilizer": "offer"
   }
  },
  {
@@ -56,7 +57,8 @@
    "aquarium.co2_diffuser": "offer",
    "aquarium.air_pump": "offer",
    "aquarium.circulation_pump": "offer",
-   "aquarium.aquarium_cooler": "offer"
+   "aquarium.aquarium_cooler": "offer",
+   "aquarium.uv_sterilizer": "offer"
   }
  },
  {
@@ -74,7 +76,8 @@
    "aquarium.co2_diffuser": "offer",
    "aquarium.air_pump": "offer",
    "aquarium.circulation_pump": "offer",
-   "aquarium.aquarium_cooler": "offer"
+   "aquarium.aquarium_cooler": "offer",
+   "aquarium.uv_sterilizer": "offer"
   }
  },
  {
@@ -92,7 +95,8 @@
    "aquarium.co2_diffuser": "offer",
    "aquarium.air_pump": "offer",
    "aquarium.circulation_pump": "offer",
-   "aquarium.aquarium_cooler": "offer"
+   "aquarium.aquarium_cooler": "offer",
+   "aquarium.uv_sterilizer": "offer"
   }
  },
  {
@@ -144,7 +148,10 @@
   "fit_mode": "eq",
   "types": {
    "aquarium.aquarium_hose": "offer",
-   "aquarium.canister_filter": "offer"
+   "aquarium.canister_filter": "offer",
+   "aquarium.uv_sterilizer": "offer",
+   "aquarium.aquarium_heater": "offer",
+   "aquarium.co2_diffuser": "offer"
   }
  },
  {

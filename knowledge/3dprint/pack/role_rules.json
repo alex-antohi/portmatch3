@@ -200,6 +200,12 @@
    "re": "^suprafat\\w*\\s+(?:de\\s+)?printare",
    "to": "build_plate",
    "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
+  },
+  {
+   "role": "print_nozzle",
+   "re": "\\bcamera\\b",
+   "to": "uncertain",
+   "note": "review round 4 (2026-12-31): a nozzle camera is no nozzle"
   }
  ],
  "suspect": [

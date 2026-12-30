@@ -24,7 +24,7 @@ BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'prem
 V1_RULES = ['tech', 'model', 'thr', 'fil', 'excl_page', 'nozd_excl', 'kit_model', 'nozmat', 'nozd', 'encl', 'mstd_nozzle', 'req_nozzle',
             'req_bed', 'req_chamber', 'encl_parts', 'size_plate', 'size_volume']   # the 17 engine rules of the v1 pack
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
-MAKERS_OR_STANDARDS = {'help.prusa3d.com', 'ultimaker.com', 'store.creality.com', 'siraya.tech', 'iso.org', 'www.iso.org'}
+MAKERS_OR_STANDARDS = {'help.prusa3d.com', 'ultimaker.com', 'store.creality.com', 'e3d-online.com', 'siraya.tech', 'iso.org', 'www.iso.org'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'en.wikipedia.org'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
@@ -339,7 +339,7 @@ def test_shop_rows_values(built):
     assert sp['4']['abrasive'] == 'yes' and sp['4']['hardened_required']['k'] == 'yes' and sp['4']['material'] == 'PETG'
     assert sp['5']['resin_nm'] == '405'
     assert sp['6'] == {'nozzle_family': 'e3d_v6', 'nozzle_mm': 0.4} and sp['7']['nozzle_family'] == 'mk8'
-    assert sp['8'] == {} and sp['9'] == {}
+    assert sp['8'] == {'nozzle_family': 'revo'} and sp['9'] == {}   # round 4: a hotend has a mount too
     assert sp['13']['abrasive'] == 'yes' and 'hardened_required' not in sp['13']   # glow wears brass; the page did not say «obligatoriu»
     assert sp['14']['min_nozzle_mm'] == 0.6
     assert sp['15']['material'] == 'PA'
@@ -707,7 +707,7 @@ def test_review2_high_temperature_material_without_temperature_is_unknown(pack):
 def test_review2_bare_temperature_line_is_not_the_print_temperature():
     """fix 2: a shop whose pages drop the spec labels: a bare «210–230 °C» cell is not read as the print temperature"""
     rows = [R(1200, 'Filament Termix PPSU', [], {}, 'Rezistă până la 220°C pe termen scurt | 210–230 °C | 50–70 °C | ≥ 0,4 mm | 40–80 mm/s'),
-            R(1201, 'Filament Termix PPSU', [], {}, '± 360 – 400° C'),
+            R(1201, 'Filament Termix PPSU', [], {}, '360 – 400° C'),   # without a sign; round 4 reads a signed cell of 170 °C or more
             R(1202, 'Filament Termix PETG', [], {'Temperatura duzei': '210–230 °C'}),
             R(1203, 'Filament Termix PETG', [], {}, 'Temperatura de printare: 210–230 °C')]
     sp = _map(rows)
@@ -857,3 +857,81 @@ def test_review3_electronics_are_not_printer_parts(pack):
     rows = [R(2200 + i, t, ['Senzori'], {}) for i, t in enumerate(out + keep)]
     roles, _, _, _ = classify_role.classify_all(rows, pack)
     assert [(r['title'], roles[r['id']] == 'printer_part') for r in rows] == [(t, False) for t in out] + [(t, True) for t in keep]
+
+
+# ---------------------------------------------------------------- review round 4 (2026-12-31): signed temperatures, stated limits, mount
+def test_review4_signed_and_worded_nozzle_temperatures():
+    cases = [('± 370 – 420° C', (370, 420)), ('± 270 – 310°C', (270, 310)), ('± 195 – 225 °C *', (195, 225)),
+             ('Extruder: 210-240°C | pat: 23-60°C', (210, 240)), ('Temperatura de imprimare: 210-220 grade', (210, 220)),
+             ('Temperatura print: 190-220 C', (190, 220)), ('Temperatura de printare: 205 - 235 ˚C', (205, 235)),
+             ('Temperatura recomandată a extruderului este de 185 – 220 °C.', (185, 220)),
+             ('± 100 – 130°C', None),   # a label-less low range may be the bed or drying
+             ('210 – 240 °C', None),    # a label-less range without the sign stays unread
+             ('Uscare: ± 70 – 80 °C', None)]
+    rows = [R(3000 + i, 'Filament PETG 1.75mm', [], {}, d) for i, (d, _) in enumerate(cases)]
+    sp = _map(rows)
+    got = [sp[r['id']].get('print_temp_c') for r in rows]
+    assert [(g['lo'], g['hi']) if g else None for g in got] == [c[1] for c in cases]
+
+
+def test_review4_stated_minimum_nozzle_and_required_enclosure_values():
+    cases = [('Diametru minim al duzei: ≥ 0,6 mm', 0.6, None), ('Diametru duză: ≥ 0,6 mm, oțel întărit', 0.6, None),
+             ('Se recomandă duza de minim 0,6 mm.', None, None), ('Recomandăm o duză de cel puțin 0,5 mm.', None, None),
+             ('Carcasă închisă (Enclosure): Obligatorie', None, 'yes'), ('Necesită imprimante cu incintă (enclosure)', None, 'yes'),
+             ('Carcasă închisă necesară: Da', None, 'yes'), ('Nu necesită incintă închisă.', None, None),
+             ('Carcasă închisă (Enclosure): Nu este necesară', None, None), ('Necesită incinta inchisa : Nu', None, None),
+             ('Carcasă închisă: recomandată', None, None), ('Pentru piese mari necesită incintă.', None, None),
+             ('Se imprimă fără a necesita carcasă închisă.', None, None)]
+    rows = [R(3100 + i, 'Filament ASA 1.75mm', [], {}, d) for i, (d, _, _) in enumerate(cases)]
+    sp = _map(rows)
+    for r, (d, nz, enc) in zip(rows, cases):
+        v = sp[r['id']]
+        assert v.get('min_nozzle_req_mm') == nz, (d, v)
+        assert (v.get('enclosure_required') or {}).get('k') == enc if isinstance(v.get('enclosure_required'), dict) else v.get('enclosure_required') is None and enc is None, (d, v)
+
+
+def test_review4_resin_wavelength_in_a_sentence_about_printers():
+    cases = [('Formula este foarte reactivă la lumina UV de 405 nm.', '405'),
+             ('Rășina este destinată imprimantelor 3D cu rășină LCD/DLP care folosesc lumină UV de 405 nm.', '405'),
+             ('Compatibilă cu imprimantele cu lumină UV între 365 și 405 nm.', 'both'),
+             ('Pentru imprimante LCD/DLP 395–405 nm.', '405')]
+    rows = [R(3200 + i, 'Rășină Termix 1kg', ['Rasini'], {}, d) for i, (d, _) in enumerate(cases)]
+    sp = _map(rows, 'print_resin')
+    assert [sp[r['id']].get('resin_nm') for r in rows] == [c[1] for c in cases]
+
+
+V6 = {'print_tech': 'fdm', 'filament_dia_mm': '1.75', 'nozzle_family': 'e3d_v6', 'nozzle_material': 'brass', 'nozzle_mm': 0.4, 'enclosed': 'no'}
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review4_verdicts(pack):
+    rows = [R(3300, 'Filament Termix PLA-CF 1.75 mm', [], {}, 'Diametru minim al duzei: ≥ 0,6 mm'),
+            R(3301, 'Filament Termix ASA 1.75 mm', [], {}, 'Carcasă închisă (Enclosure): Obligatorie'),
+            R(3302, 'Duză Termix Revo 0.4 mm alamă', [], {}),
+            R(3303, 'Duză Termix Nextruder 0.4 mm alamă', [], {}),
+            R(3304, 'Duză Termix V6 0.4 mm alamă', [], {}),
+            R(3305, 'Hotend Bambu Lab Termix 1.75 mm', [], {})]
+    roles = {'3300': 'filament', '3301': 'filament', '3302': 'print_nozzle', '3303': 'print_nozzle', '3304': 'print_nozzle', '3305': 'hotend'}
+    revo = dict(V6, nozzle_family='revo')
+    res = _verdicts(pack, rows, roles, [
+        ('3300', V6), ('3300', dict(V6, nozzle_mm=0.6)), ('3301', V6), ('3301', dict(V6, enclosed='yes')),
+        ('3302', revo), ('3302', dict(revo, filament_dia_mm='2.85')), ('3303', dict(V6, nozzle_family='nextruder')),
+        ('3304', V6), ('3302', V6), ('3305', dict(V6, nozzle_family='nextruder'))])
+    part = lambda r, slot: [x['lvl'] for x in r['parts'] if x['slot'] == slot]
+    assert res[0]['lvl'] == 'block' and part(res[0], 'nozzle_size') == ['block']
+    assert res[1]['lvl'] != 'block'
+    assert res[2]['lvl'] == 'block' and 'block' in part(res[2], 'enclosure')
+    assert res[3]['lvl'] != 'block'
+    assert res[4]['lvl'] == 'fits' and part(res[4], 'filament') == ['fits']
+    assert res[5]['lvl'] == 'warn'
+    assert res[6]['lvl'] == 'fits'
+    assert part(res[7], 'filament') == ['unknown']   # a V6 nozzle exists for both diameters
+    assert part(res[8], 'nozzle') == ['warn']
+    assert part(res[9], 'nozzle') == ['warn']
+
+
+def test_review4_a_range_and_a_printer_value_agree_and_a_question_demands_nothing(pack):
+    """A resin of 365–405 nm «for printers with 405 nm light» stays readable; «necesită incintă?» states nothing."""
+    res = _map([R(3320, 'Rășină Termix 1kg', ['Rasini'], {}, 'Lungime de undă 365–405 nm | Rășina este destinată imprimantelor care folosesc lumină UV de 405 nm.')], 'print_resin')
+    fil = _map([R(3321, 'Set filamente PLA Termix 1.75mm', ['Filamente'], {}, 'Întrebări: | 4. Necesită incintă închisă? | Nu.')], 'filament')
+    assert res['3320']['resin_nm'] == 'both' and 'enclosure_required' not in fil['3321']

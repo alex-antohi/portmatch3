@@ -84,7 +84,83 @@
     "ultimaker_diameter"
    ],
    "evidence_url": "https://help.prusa3d.com/glossary/175-mm_134813",
-   "evidence_quote": "3D printers mainly use two different diameters (thickness) of filament"
+   "evidence_quote": "3D printers mainly use two different diameters (thickness) of filament",
+   "applies": {
+    "not": {
+     "all": [
+      {
+       "p": "p.r",
+       "eq": "print_nozzle"
+      },
+      {
+       "p": "sp.nozzle_family",
+       "in": [
+        "revo",
+        "nextruder"
+       ]
+      },
+      {
+       "p": "sp.filament_dia_mm",
+       "empty": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "filament_by_mount",
+   "slot": "filament",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "print_nozzle"
+   ],
+   "applies": {
+    "all": [
+     {
+      "p": "sp.nozzle_family",
+      "in": [
+       "revo",
+       "nextruder"
+      ]
+     },
+     {
+      "p": "sp.filament_dia_mm",
+      "empty": true
+     }
+    ]
+   },
+   "note": "review round 4 (2026-12-31): Revo and Nextruder are made for 1,75 mm only (maker pages): the mount answers when the page gives no diameter; Bambu Lab, V6, MK8 and Volcano exist for 2,85 mm too and stay «nu știm»",
+   "cases": [
+    {
+     "when": {
+      "p": "h.filament_dia_mm",
+      "eq": "1.75"
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: duzele Revo și Nextruder sunt făcute pentru filament de 1,75 mm, cât folosește imprimanta ta."
+    },
+    {
+     "when": {
+      "p": "h.filament_dia_mm",
+      "eq": "2.85"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: duzele Revo și Nextruder sunt făcute pentru filament de 1,75 mm, iar imprimanta ta folosește 2,85 mm."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: duza este pentru filament de 1,75 mm; spune ce diametru folosește imprimanta ta."
+    }
+   ],
+   "evidence_id": "e3d_revo_175",
+   "evidence_ids": [
+    "e3d_revo_175",
+    "prusa_configured"
+   ],
+   "evidence_url": "https://e3d-online.com/blogs/news/revo-heatercore-features",
+   "evidence_quote": "All Revo products are compatible with 1.75mm filament"
   },
   {
    "id": "print_technology",
@@ -207,7 +283,8 @@
    "kind": "enum_fit",
    "basis": "practice",
    "roles": [
-    "print_nozzle"
+    "print_nozzle",
+    "hotend"
    ],
    "host": "h.nozzle_family",
    "prod": "sp.nozzle_family",
@@ -224,9 +301,9 @@
    "labels": "nozzle_family",
    "note": "v1 rule thr (thread_family, basis standard): a warning until a second, independent maker source (E3D, Bambu Lab) is read; see open_questions; round 2: creality_k2_plus from the Creality store page (one more maker domain, still practice = warn); MK10, MK7, Flashforge Creator 3 and UltiMaker 2+ have no family yet (known_gaps)",
    "msgs": {
-    "fits": "Se potrivește: duza este din familia {prod_lab}, ca a imprimantei tale.",
-    "block": "Atenție: duza este din familia {prod_lab}, iar imprimanta ta folosește {host_lab}; familiile au prindere sau lungime diferite (uneori un adaptor face puntea).",
-    "missing_prod": "Nu știm: pagina nu scrie familia duzei (V6, MK8, Nextruder, Revo ...); verifică pe pagina produsului.",
+    "fits": "Se potrivește: produsul este din familia {prod_lab}, ca imprimanta ta.",
+    "block": "Atenție: produsul este din familia {prod_lab}, iar imprimanta ta folosește {host_lab}; familiile au prindere sau lungime diferite (uneori un adaptor face puntea).",
+    "missing_prod": "Nu știm: pagina nu scrie familia de duză sau hotend (V6, MK8, Nextruder, Revo ...); verifică pe pagina produsului.",
     "out_of_enum": "Nu știm: pagina scrie o familie de duză pe care nu o știm compara.",
     "missing_host": "Nu știm: spune ce familie de duză folosește imprimanta ta (V6, MK8, Volcano, Nextruder, Revo ...)."
    },
@@ -403,10 +480,18 @@
     "filament"
    ],
    "applies": {
-    "not": {
-     "p": "sp.min_nozzle_mm",
-     "empty": true
-    }
+    "all": [
+     {
+      "not": {
+       "p": "sp.min_nozzle_mm",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.min_nozzle_req_mm",
+      "empty": true
+     }
+    ]
    },
    "x": "h.nozzle_mm",
    "range": {
@@ -418,6 +503,38 @@
    "msgs": {
     "ok": "Se potrivește: duza ta de {x} mm respectă minimul cerut pentru filament («{q}»).",
     "below": "Atenție: filamentul cere «{q}», iar duza ta are doar {x} mm; filamentul o poate înfunda."
+   },
+   "evidence_id": "prusa_composite_nozzle_d",
+   "evidence_ids": [
+    "prusa_composite_nozzle_d"
+   ],
+   "evidence_url": "https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387",
+   "evidence_quote": "The lowest optimal values are 0.4mm nozzle diameter"
+  },
+  {
+   "id": "min_nozzle_stated",
+   "slot": "nozzle_size",
+   "kind": "range_fit",
+   "basis": "list",
+   "roles": [
+    "filament"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.min_nozzle_req_mm",
+     "empty": true
+    }
+   },
+   "x": "h.nozzle_mm",
+   "range": {
+    "min": "sp.min_nozzle_req_mm"
+   },
+   "unit": "mm",
+   "quote": "sp.min_nozzle_req_mm.q",
+   "note": "review round 4 (2026-12-31): a minimum the page states is the maker limit: block with the page quote; a recommendation stays in min_nozzle_diameter (warning)",
+   "msgs": {
+    "ok": "Se potrivește: duza ta de {x} mm respectă minimul cerut («{q}»).",
+    "below": "Nu se potrivește: filamentul cere «{q}», iar duza ta are doar {x} mm."
    },
    "evidence_id": "prusa_composite_nozzle_d",
    "evidence_ids": [
@@ -469,6 +586,75 @@
     "wiki_fff_chamber",
     "prusa_ppsu_enclosure",
     "prusa_pei_chamber"
+   ],
+   "evidence_url": "https://help.prusa3d.com/article/abs_2058",
+   "evidence_quote": "the printer should be inside an enclosure with a higher ambient temperature"
+  },
+  {
+   "id": "enclosure_required",
+   "slot": "enclosure",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "filament"
+   ],
+   "note": "review round 4 (2026-12-31): the page itself demands an enclosure: block with its quote",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.enclosure_required.k",
+        "eq": "yes"
+       },
+       {
+        "p": "h.enclosed",
+        "eq": "no"
+       }
+      ]
+     },
+     "lvl": "block",
+     "quote": "sp.enclosure_required.q",
+     "msg": "Nu se potrivește: pagina scrie «{sp.enclosure_required.q|cut:80}», iar imprimanta ta nu are incintă."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.enclosure_required.k",
+        "eq": "yes"
+       },
+       {
+        "p": "h.enclosed",
+        "eq": "yes"
+       }
+      ]
+     },
+     "lvl": "fits",
+     "quote": "sp.enclosure_required.q",
+     "msg": "Se potrivește: pagina scrie «{sp.enclosure_required.q|cut:80}», iar imprimanta ta are incintă."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.enclosure_required.k",
+        "eq": "yes"
+       },
+       {
+        "p": "h.enclosed",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "quote": "sp.enclosure_required.q",
+     "msg": "Nu știm: pagina scrie «{sp.enclosure_required.q|cut:80}»; spune dacă imprimanta ta are incintă."
+    }
+   ],
+   "evidence_id": "prusa_abs_enclosure",
+   "evidence_ids": [
+    "prusa_abs_enclosure"
    ],
    "evidence_url": "https://help.prusa3d.com/article/abs_2058",
    "evidence_quote": "the printer should be inside an enclosure with a higher ambient temperature"

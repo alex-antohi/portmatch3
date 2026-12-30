@@ -23,6 +23,9 @@ prefix (`3dprint.filament`); role ids (`filament`, `print_nozzle` ...) start wit
 | P9 | An abrasive filament (carbon or glass fibre, glow) wears a brass nozzle: a warning; the print still runs | Prusa composites page, Wikipedia FFF | `abrasive_nozzle` | practice (warn) | prusa_composite_hardened, wiki_fff_hardened |
 | P10 | A page that SAYS the hardened nozzle is required («obligatorie», «necesită»): a brass nozzle does not fit | the page quote | `hardened_required` | list (block with the page quote) | prusa_composite_hardened, wiki_fff_hardened |
 | P11 | A nozzle with no family on the page, a hotend, a plate, a part or an enclosure is made for some printer models: unknown, read the page list | maker lists (Prusa sheets, V6 page) | `model_part` | list (unknown, never a block) | prusa_sheet_interchange, prusa_v6_fit |
+| P12 | Revo and Nextruder nozzles are made for 1,75 mm only: the mount answers when the page gives no diameter. V6, MK8, Volcano and Bambu Lab exist for 2,85 mm too | E3D Revo page, Prusa 1,75 mm page | `filament_by_mount` | practice (never a block) | e3d_revo_175, prusa_configured |
+| P13 | A smallest nozzle the page STATES («minim», «≥», a minimum key): a smaller nozzle does not fit; a recommendation only warns | the page quote | `min_nozzle_stated` | list (block with the page quote) | prusa_composite_nozzle_d |
+| P14 | A page that DEMANDS an enclosure («Obligatorie», «necesită incintă»): an open printer does not fit; «recomandată» only warns | the page quote | `enclosure_required` | list (block with the page quote) | prusa_abs_enclosure |
 
 Block rules: `filament_diameter` (standard) and `print_technology` (physical) cite two independent domains, at least one a printer or
 filament maker (Prusa Research, UltiMaker). `nozzle_temperature`, `bed_temperature`, `min_nozzle_diameter` and `hardened_required` are list
@@ -117,3 +120,15 @@ and series tables (no `model_list` kind: not ported). Nothing was refuted: `INFI
 | B2 | sanding text («hârtie abrazivă», «burete abraziv») read as abrasive = yes | those phrases are no filament property | a finishing tool is not the filament |
 | B3 | sensors, toy motors, engine kits and audio cables were `printer_part` | a narrow veto moves them to uncertain | identity |
 | B4 | should PA, PC, PAHT with no print temperature say «nu știm» like the other high-temperature materials? | no change to `high_temp_material` | Prusa asks 275 °C for PC (help.prusa3d.com/article/pc-and-pc-cf_165812) and 285 °C for polyamide (help.prusa3d.com/article/polyamide-nylon_167188); Prusament PC Blend at 275 ± 10 °C: «No special hot-end required» (prusament.com/materials/prusament-pc-blend/). No maker page found that asks for more than a standard hotend. Not checked: maker pages for PAHT, and PTFE-lined hotends; a buyer who gives a nozzle maximum already gets «nu știm» (T2) |
+
+## Review round 4 (2026-12-31; independent test)
+| id | what | decision | why / basis |
+|---|---|---|---|
+| C1 | nozzle temperatures written «± 370 – 420° C», «Extruder: 210-240°C», «210-220 grade», «˚C» were not read | read; a label-less cell only with «±» and a lower bound of 170 °C or more. This changes H2 for that one form; a bare range without the sign stays unread | a bed or drying temperature is below 170 °C |
+| C2 | label-less bed cells («± 100 – 130°C», «90–110 °C») | not read | a label-less low range may be drying or heat resistance; the cell before it is out of reach of a sentence pattern (generic code) |
+| C3 | a stated minimum nozzle and a demanded enclosure only warned | P13, P14: block with the page quote; soft wording still warns | a page limit (list) |
+| C4 | Revo / Nextruder nozzles asked for the filament diameter; hotends had no mount | P12; `nozzle_family` also covers hotends (warn) | maker pages |
+| C5 | V6 ↔ Revo and Bambu hotend on Nextruder: block asked by the review | not done: stays warn (N1). E3D says Revo nozzles do not fit V6 heater blocks, but that is one maker domain; no maker page was found about a Bambu hotend on a Nextruder | a physical block needs two independent domains |
+| C6 | «reactivă la lumina UV de 405 nm», «destinată imprimantelor ... 405 nm» were not compared | the description is read after a light / wavelength / printer word | the sentence scope reader called them «ambiguous»; a range that covers 405 wins beside it (refine) |
+| C7 | filament in variants 1,75 / 2,85: «depinde de variantă» | not changed (generic engine) | engine, not the pack |
+

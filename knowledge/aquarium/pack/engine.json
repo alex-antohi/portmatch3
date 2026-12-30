@@ -145,13 +145,63 @@
     "text": "v1 rule hose (derived pair, physical): a hose seals only on the connector of its own pair (inside / outside mm); EHEIM and JBL state one pair per filter"
    },
    "msgs": {
-    "fits": "Se potrivește: furtunul are {prod_lab}, ca racordul filtrului tău.",
+    "fits": "Se potrivește: produsul e pentru furtun de {prod_lab}, ca al filtrului tău.",
     "block": "Nu se potrivește: produsul are {prod_lab}, iar filtrul tău folosește furtun de {host_lab}; nu se îmbină etanș.",
     "missing_prod": "Nu știm: pagina nu scrie diametrul furtunului (interior / exterior, ex. 12/16 mm).",
     "missing_host": "Nu știm: spune ce furtun folosește filtrul tău (interior / exterior, ex. 12/16 mm).",
     "out_of_enum": "Nu știm: pagina scrie un diametru de furtun pe care nu îl știm compara."
    },
    "note": "v1 tolerance ±0,5 mm on each number (source «standard», not read): not kept; the pairs are the maker pairs, an equal pair or nothing",
+   "evidence_id": "eheim_c250_hose",
+   "evidence_ids": [
+    "eheim_c250_hose",
+    "jbl_e902_hoses"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "evidence_quote": "Hose Ø Suction side: 12.0/16.0 mm"
+  },
+  {
+   "id": "hose_size_device",
+   "slot": "hose",
+   "kind": "enum_fit",
+   "basis": "physical",
+   "roles": [
+    "uv_sterilizer",
+    "aquarium_heater",
+    "co2_diffuser"
+   ],
+   "applies": {
+    "not": {
+     "p": "sp.hose_mm",
+     "empty": true
+    }
+   },
+   "host": "h.hose_mm",
+   "prod": "sp.hose_mm",
+   "enum": [
+    "4/6",
+    "9/12",
+    "12/16",
+    "16/22",
+    "19/27",
+    "25/34"
+   ],
+   "labels": "hose_mm",
+   "src": {
+    "kind": "maker_sheet",
+    "verified": true,
+    "url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+    "quote": "Hose Ø Suction side: 12.0/16.0 mm",
+    "text": "v1 rule hose (derived pair, physical): a hose seals only on the connector of its own pair (inside / outside mm); EHEIM and JBL state one pair per filter"
+   },
+   "msgs": {
+    "fits": "Se potrivește: produsul e pentru furtun de {prod_lab}, ca al filtrului tău.",
+    "block": "Nu se potrivește: produsul e pentru furtun de {prod_lab}, iar filtrul tău folosește furtun de {host_lab}; nu se îmbină etanș.",
+    "missing_prod": "Nu știm: pagina nu scrie diametrul furtunului (interior / exterior, ex. 12/16 mm).",
+    "missing_host": "Nu știm: spune ce furtun folosește filtrul tău (interior / exterior, ex. 12/16 mm).",
+    "out_of_enum": "Nu știm: pagina scrie un diametru de furtun pe care nu îl știm compara."
+   },
+   "note": "review round 6 (2026-12-31): a UV unit, an inline heater or an inline diffuser with a hose pair on its page goes only into that hose; no pair on the page: no check",
    "evidence_id": "eheim_c250_hose",
    "evidence_ids": [
     "eheim_c250_hose",
@@ -236,7 +286,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "all": [
@@ -294,7 +345,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "all": [
@@ -367,7 +419,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "all": [
@@ -419,7 +472,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "all": [
@@ -470,7 +524,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "all": [
@@ -548,7 +603,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "not": {
@@ -587,7 +643,8 @@
     "co2_diffuser",
     "air_pump",
     "circulation_pump",
-    "aquarium_cooler"
+    "aquarium_cooler",
+    "uv_sterilizer"
    ],
    "applies": {
     "all": [
@@ -903,6 +960,34 @@
    ],
    "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
    "evidence_quote": "Cover f. classic 250"
+  },
+  {
+   "id": "hose_part_model",
+   "slot": "model",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "aquarium_hose"
+   ],
+   "note": "review round 6: a part named for a filter brand or model: the hose pair can block, but the fit on the filter itself stays unknown",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "quote": "p.t",
+     "msg": "Nu știm: piesa sau materialul filtrant e făcut pentru anumite modele de filtru («{p.t|cut:70}»); verifică lista de pe pagină (Tidal 75 și Tidal 110 sunt modele diferite)."
+    }
+   ],
+   "evidence_id": "eheim_c250_spares",
+   "evidence_ids": [
+    "eheim_c250_spares"
+   ],
+   "evidence_url": "https://eheim.com/en_GB/aquatics/technology/external-filters/classic/classic-250",
+   "evidence_quote": "Cover f. classic 250",
+   "applies": {
+    "p": "p.t",
+    "re": "\\b(?:hw|cuv|jf)[\\s-]?\\d{3,4}|(?:conector|cupla|robinet|tubulatura|prefiltru).*\\b(?:sunsun|eheim|jbl|oase|fluval|tetra|aquael|hw)\\b"
+   }
   }
  ]
 }

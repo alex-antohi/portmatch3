@@ -18,6 +18,8 @@
    "print_temp_c",
    "bed_temp_c",
    "min_nozzle_mm",
+   "min_nozzle_req_mm",
+   "enclosure_required",
    "spool_g"
   ],
   "pack_size": null,
@@ -77,7 +79,8 @@
    "cap de printare"
   ],
   "ports": [
-   "filament_dia_mm"
+   "filament_dia_mm",
+   "nozzle_family"
   ],
   "pack_size": null,
   "seen_on": []

@@ -18,7 +18,8 @@
    "url": "https://help.prusa3d.com/glossary/175-mm_134813",
    "quote": "All of our Original Prusa FFF-printers are configured for 1.75mm filament.",
    "rules": [
-    "filament_diameter"
+    "filament_diameter",
+    "filament_by_mount"
    ],
    "read": "2026-12-11",
    "note": "Prusa, same page: the extruder and the hotend of a printer are made for one diameter."
@@ -133,7 +134,8 @@
    "url": "https://help.prusa3d.com/article/abs_2058",
    "quote": "the printer should be inside an enclosure with a higher ambient temperature",
    "rules": [
-    "enclosure_material"
+    "enclosure_material",
+    "enclosure_required"
    ],
    "read": "2026-12-11",
    "note": "Prusa material guide «ABS», cons: «Requires printer enclosure»; «significant warping». Practice: it warns, it never blocks."
@@ -175,7 +177,8 @@
    "url": "https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387",
    "quote": "The lowest optimal values are 0.4mm nozzle diameter",
    "rules": [
-    "min_nozzle_diameter"
+    "min_nozzle_diameter",
+    "min_nozzle_stated"
    ],
    "read": "2026-12-11",
    "note": "Prusa composites page: a filament with fibres states the smallest nozzle; a page that states a minimum is the basis of the rule (basis list, with the page quote)."
@@ -269,6 +272,16 @@
    ],
    "read": "2026-12-12",
    "note": "Prusa material guide «PEI (Ultem)»: a heated chamber, so PEI joins the enclosure set."
+  },
+  {
+   "id": "e3d_revo_175",
+   "url": "https://e3d-online.com/blogs/news/revo-heatercore-features",
+   "quote": "All Revo products are compatible with 1.75mm filament",
+   "rules": [
+    "filament_by_mount"
+   ],
+   "read": "2026-12-31",
+   "note": "E3D (hotend and nozzle maker), blog about the Revo system, plain GET."
   }
  ]
 }

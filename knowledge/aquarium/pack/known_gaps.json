@@ -52,6 +52,6 @@
  {
   "kind": "missing_rule",
   "intent": "aquarium.filter_and_hose",
-  "detail": "round 2: new roles outside the scope, no fit rule: protein_skimmer, uv_sterilizer, dosing_pump, auto_top_off, auto_feeder, air_stone, pond_pump, pond_filter, aquarium_stand, aquarium_decor (only a role, so they stop falling into filter, pump, light or water care roles)"
+  "detail": "round 2: new roles outside the scope, no fit rule: protein_skimmer, dosing_pump, auto_top_off, auto_feeder, air_stone, pond_pump, pond_filter, aquarium_stand, aquarium_decor (only a role, so they stop falling into filter, pump, light or water care roles)"
  }
 ]

@@ -87,6 +87,30 @@
   }
  },
  {
+  "key": "min_nozzle_req_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul minim al duzei cerut de pagină",
+  "label_product_ro": "diametrul minim cerut al duzei (mm)",
+  "side": "product",
+  "fit_mode": "ge",
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
+  "key": "enclosure_required",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "pagina cere imprimantă cu incintă",
+  "label_product_ro": "pagina cere imprimantă cu incintă",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "3dprint.filament": "offer"
+  }
+ },
+ {
   "key": "nozzle_family",
   "kind": "enum",
   "unit": null,
@@ -95,7 +119,8 @@
   "side": "product",
   "fit_mode": "eq",
   "types": {
-   "3dprint.print_nozzle": "offer"
+   "3dprint.print_nozzle": "offer",
+   "3dprint.hotend": "offer"
   }
  },
  {
