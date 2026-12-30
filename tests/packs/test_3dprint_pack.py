@@ -916,7 +916,7 @@ def test_review4_verdicts(pack):
     res = _verdicts(pack, rows, roles, [
         ('3300', V6), ('3300', dict(V6, nozzle_mm=0.6)), ('3301', V6), ('3301', dict(V6, enclosed='yes')),
         ('3302', revo), ('3302', dict(revo, filament_dia_mm='2.85')), ('3303', dict(V6, nozzle_family='nextruder')),
-        ('3304', V6), ('3302', V6), ('3305', dict(V6, nozzle_family='nextruder'))])
+        ('3304', V6), ('3302', V6), ('3305', dict(V6, nozzle_family='nextruder')), ('3305', dict(V6, nozzle_family='bambu'))])
     part = lambda r, slot: [x['lvl'] for x in r['parts'] if x['slot'] == slot]
     assert res[0]['lvl'] == 'block' and part(res[0], 'nozzle_size') == ['block']
     assert res[1]['lvl'] != 'block'
@@ -928,6 +928,7 @@ def test_review4_verdicts(pack):
     assert part(res[7], 'filament') == ['unknown']   # a V6 nozzle exists for both diameters
     assert part(res[8], 'nozzle') == ['warn']
     assert part(res[9], 'nozzle') == ['warn']
+    assert part(res[10], 'nozzle') == ['unknown'] and res[10]['lvl'] == 'unknown'   # an A1 hotend and an X1 hotend are both «Bambu Lab»: never a green fit
 
 
 def test_review4_a_range_and_a_printer_value_agree_and_a_question_demands_nothing(pack):

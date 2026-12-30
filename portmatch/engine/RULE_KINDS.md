@@ -115,6 +115,7 @@ A standard-defined value of the host against the product's: BSP/NPT, USB-C/Light
 | `norm` | `fold` (default) or `key` (`CompatList.keyOf`, for model tokens) |
 | `host_list` | v16: the buyer's value may be a LIST (OEM tyre sizes of a vehicle, rotors a caliper takes, `XT60 + XT30`, the cuts a pipe takes): fits when ANY product value is in the list, block (basis caps it; `list` needs the page `quote`) when none is, an empty list = `missing_host`; every list entry must be in `enum` when `enum` is given. `{host}` / `{host_lab}` print the entries joined. A typed slot becomes a list with `parse: "list"` in the site config (comma, semicolon or plus), or the list comes from the host table (`derive.copy_from_host`) |
 | `labels` | key in `engine.labels` for `{host_lab}` / `{prod_lab}` |
+| `match_lvl` | the same value is not enough for a fit: `{value: "warn" or "unknown"}`, `"*"` = every value (a CPU socket: the board also needs a CPU list; one maker name for several mounts). The text is `msgs.match_warn` / `msgs.match_unknown`. A different value still blocks |
 | `quote` | path of the page quote |
 | `msgs` | `fits`, `block`, `missing_prod`, `missing_host` (optional: unknown), `out_of_enum`, `fits_wild`, `fits_nohost` / `block_nohost` (used when no host identity `H` is chosen) |
 ```json

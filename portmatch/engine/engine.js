@@ -158,7 +158,10 @@ function enumAdd(r, ctx, add, hv, pvRaw, q) {
   else {
     const same = (a, b) => mode === 'num' ? Math.abs(+a - +b) <= tol + 1e-9 : mode === 'pair' ? (() => { const x = String(a).replace(/,/g, '.').split('/').map(Number), y = String(b).replace(/,/g, '.').split('/').map(Number); return x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) <= tol + 1e-9); })() : a === b;
     if ((mode === 'num' && (nhs.some(h => isNaN(+h)) || np.some(x => isNaN(+x)))) || (mode === 'pair' && !nhs.concat(np).every(v => /^\d+(?:[.,]\d+)?\/\d+(?:[.,]\d+)?$/.test(v)))) { lvl = 'unknown'; key = 'missing_prod'; }
-    else if (np.some(x => nhs.some(h => same(h, x)))) { lvl = 'fits'; key = 'fits'; } else { lvl = 'block'; key = 'block'; }
+    else {
+      const hit = np.find(x => nhs.some(h => same(h, x))), ml = r.match_lvl || {};   // match_lvl: the same value is not enough for a fit (a socket whose board also needs a CPU list)
+      if (hit === undefined) { lvl = 'block'; key = 'block'; } else { lvl = ml[hit] || ml['*'] || 'fits'; key = lvl === 'fits' ? 'fits' : 'match_' + lvl; }
+    }
   }
   add(r.slot, lvl, T(key), q, r.basis);
 }

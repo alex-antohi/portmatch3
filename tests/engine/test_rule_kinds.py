@@ -67,6 +67,16 @@ want('requires', 'abr_brass', 'block', 'oțel călit'); want('requires', 'abr_ha
 want('requires', 'abs_no', 'warn', 'incintă'); want('requires', 'abs_yes', 'fits'); want('requires', 'abs_unk', 'unknown'); want('requires', 'list_q', 'block'); want('requires', 'list_noq', 'unknown')   # practice -> warn; list basis blocks only with a quote
 want('requires', 'indep', 'warn')
 
+# enum_fit match_lvl: the same value is not enough for a fit (a socket family, a maker's name for several mounts)
+ML = {'main_slots': ['sock'], 'rules': [{'id': 'sock', 'slot': 'sock', 'kind': 'enum_fit', 'roles': ['chip'], 'basis': 'standard', 'host': 'h.sock', 'prod': 'sp.sock', 'match_lvl': {'a1': 'warn', 'b2': 'unknown'},
+     'msgs': {'fits': 'Soclu {prod_lab}, ca al tău.', 'match_warn': 'Atenție: soclul {prod_lab} e același; verifică lista plăcii.', 'match_unknown': 'Nu știm: {prod_lab} are mai multe prinderi.', 'block': 'Nu se potrivește: alt soclu.', 'missing_prod': 'Nu știm: pagina nu scrie soclul.'}},
+    {'id': 'all', 'slot': 'sock', 'kind': 'enum_fit', 'roles': ['board'], 'basis': 'standard', 'host': 'h.sock', 'prod': 'sp.sock', 'match_lvl': {'*': 'warn'},
+     'msgs': {'fits': 'Soclu {prod_lab}, ca al tău.', 'match_warn': 'Atenție: soclul {prod_lab} e același; verifică lista plăcii.', 'block': 'Nu se potrivește: alt soclu.', 'missing_prod': 'Nu știm: pagina nu scrie soclul.'}}]}
+group('mlvl', ML, [P('chip', {'sock': 'a1'}), P('chip', {'sock': 'b2'}), P('chip', {'sock': 'c3'}), P('board', {'sock': 'c3'}), P('chip', {})],
+      [('w', 0, {'sock': 'a1'}), ('u', 1, {'sock': 'b2'}), ('f', 2, {'sock': 'c3'}), ('star', 3, {'sock': 'c3'}), ('b', 0, {'sock': 'c3'}), ('bs', 3, {'sock': 'a1'}), ('m', 4, {'sock': 'a1'})])
+want('mlvl', 'w', 'warn', 'verifică lista'); want('mlvl', 'u', 'unknown', 'mai multe'); want('mlvl', 'f', 'fits'); want('mlvl', 'star', 'warn', 'verifică lista')
+want('mlvl', 'b', 'block'); want('mlvl', 'bs', 'block'); want('mlvl', 'm', 'unknown')
+
 # ============ enum_fit
 EN = {'main_slots': ['conn', 'nm', 'hose', 'std'], 'labels': {'conn': {'usbc': 'USB-C', 'lightning': 'Lightning', 'micro': 'micro-USB'}}, 'rules': [
     {'id': 'conn', 'slot': 'conn', 'kind': 'enum_fit', 'roles': ['cable'], 'basis': 'standard', 'host': 'h.conn', 'prod': 'sp.conn', 'enum': ['usbc', 'lightning', 'micro'], 'aliases': {'type-c': 'usbc', 'type c': 'usbc', 'usb-c': 'usbc'}, 'wildcard': ['both'], 'labels': 'conn', 'quote': 'sp.cq',

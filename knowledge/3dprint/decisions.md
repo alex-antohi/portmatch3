@@ -129,6 +129,7 @@ and series tables (no `model_list` kind: not ported). Nothing was refuted: `INFI
 | C3 | a stated minimum nozzle and a demanded enclosure only warned | P13, P14: block with the page quote; soft wording still warns | a page limit (list) |
 | C4 | Revo / Nextruder nozzles asked for the filament diameter; hotends had no mount | P12; `nozzle_family` also covers hotends (warn) | maker pages |
 | C5 | V6 ↔ Revo and Bambu hotend on Nextruder: block asked by the review | not done: stays warn (N1). E3D says Revo nozzles do not fit V6 heater blocks, but that is one maker domain; no maker page was found about a Bambu hotend on a Nextruder | a physical block needs two independent domains |
+| C6 | `nozzle_family` = Bambu Lab on both sides: fit? | «nu știm» (`match_lvl`), 2026-12-31 | the series (A1, X1 / P1, H2) have other hotends and the pack has one value for all of them |
 | C6 | «reactivă la lumina UV de 405 nm», «destinată imprimantelor ... 405 nm» were not compared | the description is read after a light / wavelength / printer word | the sentence scope reader called them «ambiguous»; a range that covers 405 wins beside it (refine) |
 | C7 | filament in variants 1,75 / 2,85: «depinde de variantă» | not changed (generic engine) | engine, not the pack |
 
