@@ -89,7 +89,16 @@
     "xenon_bulb"
    ],
    "host": "h.bulb_category",
-   "prod": "sp.bulb_category",
+   "prod": {
+    "path": "sp.bulb_category",
+    "map": {
+     "H8/H11": [
+      "H8",
+      "H11"
+     ]
+    },
+    "keep": true
+   },
    "enum": [
     "H1",
     "H3",
@@ -153,11 +162,11 @@
    "msgs": {
     "fits": "Se potrivește: becul e {prod_lab}, la fel ca becul mașinii tale ({host_lab}).",
     "block": "Nu se potrivește: becul e {prod_lab}, iar mașina ta are nevoie de {host_lab}; alt tip de bec are alt soclu și nu intră în far.",
-    "missing_prod": "Nu știm: nu am găsit pe pagină tipul becului (ex. H7, W5W).",
+    "missing_prod": "Nu știm: pagina nu scrie clar tipul becului (ex. H7, W5W).",
     "missing_host": "Nu știm: spune tipul becului mașinii tale (ex. H7, scris pe becul vechi sau în cartea mașinii).",
     "out_of_enum": "Nu știm: pagina scrie un tip de bec pe care nu îl știm compara."
    },
-   "note": "one value per page; a page that names two categories (a kit «H4 / H7») is a conflict = unknown",
+   "note": "one value per page; a page that names two categories (a kit «H4 / H7») is a conflict = unknown; an LED page that says «H8 / H11» (one bulb for both holders) fits both",
    "evidence_id": "hella_category",
    "evidence_ids": [
     "hella_category",
@@ -340,7 +349,8 @@
        "HS1",
        "PSX24W",
        "PSX26W",
-       "PY24W"
+       "PY24W",
+       "H8/H11"
       ]
      },
      "lvl": "warn",

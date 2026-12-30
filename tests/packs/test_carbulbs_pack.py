@@ -722,3 +722,82 @@ def test_review1_engine_verdicts(pack):
             if slot:
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
             assert not any(x['slot'] == 'voltage' and x['lvl'] == 'block' for x in r['parts']), (rid, h, r)
+
+
+# ---------------------------------------------------------------- lost answers (2026-12-31): one bulb named in several ways, shared-base pairs, text about other bulbs
+@pytest.mark.parametrize('title,desc,want', [
+    ('Bec LED PY21W / BAU15S / 1156 portocaliu', '', 'PY21W'),     # «1156» is sold for P21W and PY21W: it decides nothing
+    ('Bec LED P21W 1156 alb', '', 'P21W'),
+    ('Bec LED 1156 BA15S alb', '', 'P21W'),
+    ('Bec LED P21/5W 1157 BAY15D', '', 'P21/5W'),
+    ('Set 2 becuri LED H8 / H11', '', 'H8/H11'),
+    ('Set 2 becuri LED H11/H8', '', 'H8/H11'),
+    ('Bec LED H7 6000K', 'becuri halogen h4 cu lumina alba', 'H7'),   # a line about another bulb does not beat the title
+    ('Bec auto W1.2W 12V', 'w5w led 24v - set de 2 becuri led', None),   # free prose never names the bulb
+    ('Bec auto soclu mic', 'Tip soclu: W5W', 'W5W'),              # a labelled line of the description is read
+    ('Bec LED H7', 'Tip soclu: H4', None),                        # a labelled line that disagrees = unknown
+])
+def test_lost_answers_category(pack, title, desc, want):
+    assert _read(title, desc=desc, pack=pack).get('bulb_category') == want
+
+
+@pytest.mark.parametrize('title', [
+    'Bec LED 1156 alb',                  # P21W or PY21W
+    'Set LED H8/H9/H11',
+    'Set LED H4 H8 H11',
+    'Bec LED R5W / R10W',
+    'Bec LED C5W / C10W sofit 41mm',
+    'Bec LED PY21W / P21W',
+    'Set LED D2S/R',                     # short forms name two categories
+    'Set LED HB3/4',
+    'Set LED H8/9/11',
+    'Set LED H9/11',
+])
+def test_lost_answers_stay_unknown(pack, title):
+    assert 'bulb_category' not in _read(title, pack=pack)
+
+
+def test_halogen_pair_is_not_read(pack):
+    assert 'bulb_category' not in _read('Bec halogen H8/H11', role='car_bulb', pack=pack)
+
+
+@pytest.mark.parametrize('text,want', [('12V 24V', 'both'), ('12V, 24V', 'both'), ('12v sau 24v', 'both'), ('12 V 24 V', 'both')])
+def test_lost_answers_voltage(pack, text, want):
+    assert _read('Bec LED H7 ' + text, pack=pack).get('voltage_v') == want
+
+
+def test_current_line_is_not_a_voltage(pack):
+    assert _read('Bec LED H7', {'Tensiune': '9-32V'}, 'curent la 24v: 1.10a', pack=pack).get('voltage_v') == 'both'
+
+
+PAIRS = [
+    R(21, 'Set 2 becuri LED H8 / H11 12V', ['Becuri LED'], {}),
+    R(22, 'Bec PY21W BAU15S 1156 12V', ['Becuri auto'], {}),
+    R(23, 'Bec C5W sofit 12V', ['Becuri auto'], {}),
+]
+PAIR_EXPECT = [
+    ('21', {'bulb_category': 'H8'}, 'warn', 'approval'), ('21', {'bulb_category': 'H11'}, 'warn', 'approval'),
+    ('21', {'bulb_category': 'H7'}, 'block', 'category'), ('21', {}, 'unknown', 'category'),
+    ('22', {'bulb_category': 'PY21W', 'voltage_v': '12'}, 'fits', None),
+    ('22', {'bulb_category': 'P21/5W', 'voltage_v': '12'}, 'block', 'category'),
+    ('23', {'bulb_category': 'W5W', 'voltage_v': '12'}, 'block', 'category'),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts_on_pair_rows(pack):
+    from portmatch.engine import bundle, run
+    roles, why, _, _ = classify_role.classify_all(PAIRS, pack)
+    mapped, _ = map_attrs.map_all(PAIRS, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(PAIRS, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    url = {r['id']: r['url'][len(shop['url_base']):] for r in PAIRS}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': url[rid], 'host': h} for rid, h, _, _ in PAIR_EXPECT])
+        for (rid, h, lvl, slot), r in zip(PAIR_EXPECT, res):
+            assert r['lvl'] == lvl, (rid, h, r)
+            if slot:
+                assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
