@@ -45,7 +45,8 @@
  },
  "rotor_mount": {
   "six_bolt": "6 șuruburi",
-  "centerlock": "Center Lock"
+  "centerlock": "Center Lock",
+  "threaded": "flanșă filetată"
  },
  "bb_shell": {
   "bsa": "BSA (filet englezesc)",
@@ -76,5 +77,13 @@
   "28.6": "1 1/8\" (28,6 mm)",
   "31.8": "1 1/4\" (31,8 mm)",
   "38.1": "1,5\" (38,1 mm)"
+ },
+ "stem_type": {
+  "quill": "cu tijă (furcă cu filet)",
+  "threadless": "A-Head (furcă fără filet)"
+ },
+ "fork_type": {
+  "threaded": "cu filet",
+  "threadless": "A-Head, fără filet"
  }
 }

@@ -338,7 +338,10 @@
     "\\b(?:cu\\s+)?exceptia\\s+(?:plitei?\\s+|plitelor\\s+)?(?:cu\\s+)?inductie\\b",
     "\\bnot\\s+(?:suitable|compatible)\\s+(?:for|with)\\s+induction\\b",
     "^\\s*nu\\s*$",
-    "\\bnu\\s+(?:se\\s+)?(?:poate\\s+)?(?:folosi|utiliza|incalzi)\\w*\\s+(?:pe|cu|pentru)\\s+(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b"
+    "\\bnu\\s+(?:se\\s+)?(?:poate\\s+)?(?:folosi|utiliza|incalzi)\\w*\\s+(?:pe|cu|pentru)\\s+(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b",
+    "(?:\\butilizare\\s*:\\s*)?\\b(?:numai|doar|exclusiv)\\s+(?:pe\\s+|pentru\\s+)?(?:plit\\w*\\s+(?:pe\\s+|cu\\s+)?)?gaz\\s+(?:sau|si|și)\\s+(?:plit\\w*\\s+)?electric\\w*",
+    "\\bexceptia\\s+celor\\s+(?:cu\\s+)?inductie\\b",
+    "\\bnu\\s+(?:este\\s+|e\\s+)?potrivit\\w*\\s+pentru\\s+utilizarea\\s+pe\\s+(?:plit\\w*\\s+(?:cu\\s+)?)?inductie\\b"
    ]
   }
  },
@@ -390,7 +393,7 @@
     "\\b(?:no\\.?|nr\\.?|marime)\\s?[1-6]\\b|\\b1\\s?x\\s?[2-6]\\b|\\bmoccamaster\\b"
    ],
    "other": [
-    "\\b(?:origami|varia|pulsar|clever|toddy|cold\\s+brew|ice\\s+dripper|tiamo|timemore)\\b"
+    "\\b(?:origami|varia|pulsar|clever|toddy|cold\\s+brew|ice\\s+dripper|tiamo)\\b|^(?!.*\\bv60\\b).*\\btimemore\\b"
    ]
   },
   "note": "written 2026-12-11 (coffee round 2): the brewer a paper filter is for, from the title or a spec line only; it says which size port applies (port_applies), never a fit by itself"

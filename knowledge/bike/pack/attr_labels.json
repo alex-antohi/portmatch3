@@ -14,5 +14,8 @@
  "seatpost_mm": "diametrul tijei de șa (mm)",
  "seat_tube_mm": "diametrul țevii de șa (mm)",
  "bar_clamp_mm": "diametrul de prindere a ghidonului (mm)",
- "steerer_mm": "diametrul furcii (pipă)"
+ "steerer_mm": "diametrul furcii (pipă)",
+ "tube_width_in": "plaja de lățimi a camerei (inch)",
+ "no_centerlock": "excluderea Center Lock",
+ "stem_type": "tipul pipei"
 }

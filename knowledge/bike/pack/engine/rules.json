@@ -86,16 +86,19 @@
    "ok": "Se potrivește: anvelopa are {v.t} mm lățime, ca anvelopa ta ({v.w} mm).",
    "below": "Nu știm: anvelopa are {v.t} mm lățime, iar a ta {v.w} mm; altă lățime cere o jantă potrivită (lățimea interioară); verifică janta.",
    "above": "Nu știm: anvelopa are {v.t} mm lățime, iar a ta {v.w} mm; o anvelopă mai lată cere o jantă potrivită și loc în cadru și furcă; verifică.",
-   "missing_host": "Nu știm: spune lățimea anvelopei tale (primul număr din 47-622); lățimea trebuie să se potrivească jantei și cadrului."
+   "missing_host": "Nu știm: spune lățimea anvelopei tale (primul număr din 47-622); lățimea trebuie să se potrivească jantei și cadrului.",
+   "tol_lo": "Atenție: anvelopa are {v.t} mm lățime, puțin mai îngustă decât a ta ({v.w} mm); verifică lățimea jantei.",
+   "tol_hi": "Atenție: anvelopa are {v.t} mm lățime, puțin mai lată decât a ta ({v.w} mm); verifică lățimea jantei și locul în cadru și furcă."
   },
-  "note": "round 3: the buyer gives the width of the tyre he rides; the same width (Schwalbe: a tyre is +/- 1 mm wide on another rim) fits; another width depends on the rim inner width and the frame clearance, which the buyer does not give: «nu știm»",
+  "note": "round 3: the buyer gives the width of the tyre he rides; the same width (Schwalbe: a tyre is +/- 1 mm wide on another rim) fits; another width depends on the rim inner width and the frame clearance, which the buyer does not give: «nu știm»; fix round 2026-12-31: 2-3 mm of difference warns (the limit is our decision); more stays «nu știm» (tyre_rim_width warns when far)",
   "evidence_id": "schwalbe_width_1mm",
   "evidence_ids": [
    "schwalbe_width_1mm",
    "schwalbe_width_rim"
   ],
   "evidence_url": "https://www.schwalbe.com/en/special-pages/road-bike-technology/",
-  "evidence_quote": "The tire width may vary by +/- 1 mm depending on the rim"
+  "evidence_quote": "The tire width may vary by +/- 1 mm depending on the rim",
+  "tol": 2
  },
  {
   "id": "tyre_width_missing",
@@ -605,11 +608,12 @@
    },
    {
     "when": true,
-    "lvl": "unknown",
-    "msg": "Nu știm: camera este pentru diametrul ETRTO {sp.bsd} mm, iar janta ta are {h.bsd} mm; o cameră merge doar cu anvelopele scrise pe eticheta ei; verifică."
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: camera este scrisă pentru diametrul ETRTO {sp.bsd} mm, iar janta ta are {h.bsd} mm; folosește o cameră care are diametrul tău pe etichetă."
    }
   ],
-  "note": "round 3 (review fix 5): same BSD fits; 630 / 622 is the near pair Park Tool names (a warning); a BSD 100 mm or more away (305 on 622) blocks: the tube must match the tyre diameter closely and only the labelled sizes are approved; any other difference is «nu știm» (tubes for 27,5 / 29 exist, no source gives a span)",
+  "note": "round 3 (review fix 5): same BSD fits; 630 / 622 is the near pair Park Tool names (a warning); a BSD 100 mm or more away (305 on 622) blocks: the tube must match the tyre diameter closely and only the labelled sizes are approved; any other difference is «nu știm» (tubes for 27,5 / 29 exist, no source gives a span); fix round 2026-12-31: another diameter under 100 mm away warns (was «nu știm»): the tube label names the approved sizes (Schwalbe), only close diameters may share (Park Tool)",
   "src": {
    "kind": "maker_sheet",
    "verified": true,
@@ -667,6 +671,188 @@
   "evidence_quote": "If the inner tube is too narrow for the tire width"
  },
  {
+  "id": "tube_width_far",
+  "slot": "tube_width",
+  "kind": "table",
+  "basis": "physical",
+  "roles": [
+   "bike_tube"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.tube_width_mm",
+    "empty": true
+   }
+  },
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+   "quote": "If the inner tube is too narrow for the tire width",
+   "text": "a tube far too narrow for the tyre is stretched very thin and fails (Park Tool); a wider tyre needs another product (Schwalbe); the limit of about 1.5 times the tube maximum is our decision, no source gives a number"
+  },
+  "cases": [
+   {
+    "when": {
+     "any": [
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 25
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 38
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 28
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 42
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 32
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 48
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 35
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 53
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 40
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 60
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 47
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 71
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 50
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 75
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "p": "sp.tube_width_mm.hi",
+         "lte": 57
+        },
+        {
+         "p": "h.tyre_width_mm",
+         "gte": 86
+        }
+       ]
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: camera este pentru anvelope de cel mult {sp.tube_width_mm.hi} mm, iar a ta are {h.tyre_width_mm} mm; camera s-ar întinde prea subțire și cedează."
+   }
+  ],
+  "evidence_ids": [
+   "park_tube_narrow",
+   "schwalbe_tube_wider"
+  ],
+  "evidence_id": "park_tube_narrow",
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+  "evidence_quote": "If the inner tube is too narrow for the tire width"
+ },
+ {
+  "id": "tube_width_in",
+  "slot": "tube_width",
+  "kind": "range_fit",
+  "basis": "practice",
+  "roles": [
+   "bike_tube"
+  ],
+  "applies": {
+   "all": [
+    {
+     "p": "sp.tube_width_mm",
+     "empty": true
+    },
+    {
+     "not": {
+      "p": "sp.tube_width_in",
+      "empty": true
+     }
+    }
+   ]
+  },
+  "x": {
+   "expr": "w / 25.4",
+   "vars": {
+    "w": "h.tyre_width_mm"
+   }
+  },
+  "range": {
+   "min": "sp.tube_width_in.lo",
+   "max": "sp.tube_width_in.hi"
+  },
+  "quote": "sp.tube_width_in.q",
+  "msgs": {
+   "ok": "Se potrivește: anvelopa ta de {v.w} mm intră în plaja camerei ({min}-{max} inch, calculat aproximativ).",
+   "below": "Atenție: anvelopa ta de {v.w} mm pare sub plaja camerei ({min}-{max} inch); verifică eticheta camerei.",
+   "above": "Atenție: anvelopa ta de {v.w} mm pare peste plaja camerei ({min}-{max} inch); verifică eticheta camerei.",
+   "missing_host": "Nu știm: camera este pentru anvelope de {min}-{max} inch; spune lățimea anvelopei tale (primul număr din 47-622)."
+  },
+  "note": "fix round 2026-12-31: inch widths from the title; 1 inch = 25.4 mm, but inch tyre names are nominal, so the rule only warns",
+  "evidence_ids": [
+   "park_tube_narrow"
+  ],
+  "evidence_id": "park_tube_narrow",
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards",
+  "evidence_quote": "If the inner tube is too narrow for the tire width"
+ },
+ {
   "id": "tube_width_missing",
   "slot": "tube_width",
   "kind": "table",
@@ -685,6 +871,10 @@
       {
        "p": "h.tyre_width_mm",
        "empty": false
+      },
+      {
+       "p": "sp.tube_width_in",
+       "empty": true
       }
      ]
     },
@@ -2099,6 +2289,14 @@
   "cases": [
    {
     "when": {
+     "p": "sp.rotor_mount",
+     "eq": "threaded"
+    },
+    "lvl": "unknown",
+    "msg": "Nu știm: discul vine cu flanșă filetată, pentru un butuc cu filet; verifică prinderea butucului tău."
+   },
+   {
+    "when": {
      "all": [
       {
        "p": "h.rotor_mount",
@@ -2204,6 +2402,46 @@
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
   "evidence_quote": "it is not possible to adapt a center lock to 6-bolt."
+ },
+ {
+  "id": "rotor_no_cl",
+  "slot": "rotor_mount",
+  "kind": "table",
+  "basis": "list",
+  "roles": [
+   "bike_brake_rotor"
+  ],
+  "applies": {
+   "not": {
+    "p": "sp.no_centerlock",
+    "empty": true
+   }
+  },
+  "cases": [
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.rotor_mount",
+       "eq": "six_bolt"
+      },
+      {
+       "p": "h.rotor_mount",
+       "eq": "centerlock"
+      },{"not":{"p":"sp.no_centerlock.q","empty":true}}]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: pagina scrie că discul nu este pentru butuc Center Lock, iar butucul tău este Center Lock.",
+    "quote": "sp.no_centerlock.q"
+   }
+  ],
+  "note": "fix round 2026-12-31: the page itself excludes Center Lock",
+  "evidence_ids": [
+   "park_rotor_adapter"
+  ],
+  "evidence_id": "park_rotor_adapter",
+  "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
+  "evidence_quote": "6-bolt rotor can be installed on a center-lock hub by using an adapter"
  },
  {
   "id": "rotor_size",
@@ -2471,11 +2709,21 @@
    },
    {
     "when": {
-     "p": "sp.spindle",
-     "in": [
-      "square",
-      "octalink",
-      "isis"
+     "all": [
+      {
+       "p": "sp.spindle",
+       "in": [
+        "square",
+        "octalink",
+        "isis"
+       ]
+      },
+      {
+       "p": "sp.spindle",
+       "eq": {
+        "path": "h.spindle"
+       }
+      }
      ]
     },
     "lvl": "unknown",
@@ -2977,5 +3225,74 @@
   ],
   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
   "evidence_quote": "Common steertube diameters are 1″, 1 ⅛”, 1 ¼” and 1 ½”."
+ },
+ {
+  "id": "stem_fork",
+  "slot": "fork_type",
+  "kind": "table",
+  "basis": "standard",
+  "roles": [
+   "bike_stem"
+  ],
+  "src": {
+   "kind": "maker_sheet",
+   "verified": true,
+   "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+   "quote": "clamps around the outside of the steerer tube",
+   "text": "a quill stem sits inside a threaded steerer (Sheldon Brown); a threadless stem clamps outside a threadless steerer (Park Tool)"
+  },
+  "cases": [
+    {"when": {"all": [{"p": "sp.stem_type", "empty": true}, {"p": "sp.steerer_mm", "empty": true}, {"not": {"p": "h.fork_type", "empty": true}}]}, "lvl": "unknown", "msg": "Nu știm: pagina nu scrie ce fel de pipă este (A-Head sau cu tijă pentru furcă cu filet); verifică înainte de comandă."},
+   {
+    "when": {"all": [{"p": "h.fork_type", "empty": true}, {"not": {"p": "sp.stem_type", "empty": true}}]},
+    "lvl": "unknown",
+    "msg": "Nu știm: pipa este de tip {sp.stem_type|lab:stem_type}; spune ce furcă ai (cu filet sau A-Head)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.stem_type",
+       "eq": "quill"
+      },
+      {
+       "p": "h.fork_type",
+       "eq": "threadless"
+      }
+     ]
+    },
+    "lvl": "block",
+    "msg": "Nu se potrivește: pipa cu tijă intră în interiorul unei furci cu filet, iar furca ta este A-Head (fără filet)."
+   },
+   {
+    "when": {
+     "all": [
+      {
+       "p": "sp.stem_type",
+       "eq": "threadless"
+      },
+      {
+       "p": "h.fork_type",
+       "eq": "threaded"
+      }
+     ]
+    },
+    "lvl": "warn",
+    "basis": "practice",
+    "msg": "Atenție: pipa A-Head se prinde în exteriorul unei furci fără filet; pe furca ta cu filet ai nevoie de un adaptor."
+   },
+   {
+    "when": {"not": {"p": "sp.stem_type", "empty": true}},
+    "lvl": "fits",
+    "msg": "Se potrivește: pipa este de tip {sp.stem_type|lab:stem_type}, ca furca ta."
+   }
+  ],
+  "evidence_ids": [
+   "sheldon_quill",
+   "park_threadless_clamp"
+  ],
+  "evidence_id": "sheldon_quill",
+  "evidence_url": "https://www.sheldonbrown.com/gloss_st-z.html",
+  "evidence_quote": "stems for most bicycles with threaded headsets fit inside the steerer"
  }
 ]

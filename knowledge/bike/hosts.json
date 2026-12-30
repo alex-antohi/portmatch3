@@ -6,6 +6,7 @@
   "bb_shell",
   "bb_width",
   "bsd",
+  "fork_type",
   "freehub",
   "rim_valve",
   "rotor_mm",
@@ -70,7 +71,8 @@
   },
   "Ghidon și pipă 31,8 mm, furcă 1 1/8\"": {
    "bar_clamp_mm": 31.8,
-   "steerer_mm": "28.6"
+   "steerer_mm": "28.6",
+   "fork_type": "threadless"
   }
  },
  "host_sources": {

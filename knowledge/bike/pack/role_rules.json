@@ -74,7 +74,7 @@
    "unless": "\\b(?:antifurt|lacat\\w*|ulei|lubrifiant\\w*|ceara|curat\\w*|cleste|scul\\w*|verificator\\w*|dispozitiv\\w*|missing\\s+link|quick\\s?link|drujb\\w*|fierastra\\w*|zapada|anti\\s?derapant\\w*|bijuteri\\w*|colier\\w*|chei\\w*|razor|cart)\\b|\\b(?:moto\\w*|scuter\\w*|trotinet\\w*|atv|autoturism\\w*|roaba|carucior\\w*|tractor\\w*|motocultor\\w*|handicap|kart\\w*)\\b|\\bscaun\\w*\\s+rulant\\b"
   },
   {
-   "re": "\\bmonobloc\\w*|\\bbottom\\s?bracket\\b|\\bbb[\\s-]?(?:mt|un|r|rs|es|ms)\\d{2,3}\\b|^butuc\\s+pedalier\\b",
+   "re": "\\bmonobloc\\w*|\\bbottom\\s?bracket\\b|\\bbb[\\s-]?(?:mt|un|r|rs|es|ms)\\d{2,3}\\b|^butuc\\s+pedalier\\b|^ax\\w*\\s+pedalier\\b(?=.*\\bcuve\\w*)",
    "role": "bike_bottom_bracket",
    "unless": "\\b(?:scul\\w*|cheie|chei|extractor\\w*|unealt\\w*|instrument\\w*|remover|presa|tool)\\b|\\b(?:adaptor\\w*|contrapiulit\\w*|coronit\\w*|cric)\\b|^(?:surub|rulment)\\w*"
   },
@@ -86,12 +86,12 @@
   {
    "re": "^tij\\w*\\s+(?:de\\s+)?s(?:a|ei)\\b|^tij\\w*\\s+telescopic\\w*|\\bseat\\s?post\\b",
    "role": "bike_seatpost",
-   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|surub\\w*|capac\\w*|cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|suport\\w*|geant\\w*)\\b"
+   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|(?<!\\d )surub\\w*|capac\\w*|cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|suport\\w*|geant\\w*)\\b"
   },
   {
    "re": "^(?:bbb|zoom|force|m-wave|sxt|xlc|promax|kalin|ritchey|truvativ|fsa|pro|deda|thomson|rockshox|bontrager|syncros|ergon|contec|rfr|acid|race\\s?face|nukeproof|deity|spank|renthal|easton)\\s+tij\\w*\\s+(?:de\\s+)?s(?:a|ei)\\b",
    "role": "bike_seatpost",
-   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|surub\\w*|capac\\w*|cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|suport\\w*|geant\\w*)\\b"
+   "unless": "\\b(?:colier\\w*|clem\\w*|adaptor\\w*|shim|reducti\\w*|(?<!\\d )surub\\w*|capac\\w*|cartus\\w*|cartridge|portbagaj\\w*|carrier|protecti\\w*|echilibru|suport\\w*|geant\\w*)\\b"
   },
   {
    "re": "^ghidon\\w*\\b",
@@ -192,7 +192,7 @@
   },
   {
    "role": "bike_stem",
-   "re": "\\b(?:filet\\w*|pan[aă]|quill|threaded|inaltime)\\b|\\bcu\\s+tij\\w*",
+   "re": "\\b(?:inaltime|threaded)\\b",
    "to": "uncertain"
   },
   {

@@ -95,9 +95,9 @@
    "unless": "^(?:espressor|aparat|tamper|cana|maner|sit[ae]|garnitur)\\w*|\\b(?:breloc\\w*|atasament\\w*|duza|duze)\\b"
   },
   {
-   "re": "^(?:set\\s+)?(?:frez\\w*|burrs?)\\b|\\bfreze\\s+(?:de\\s+)?(?:schimb|rezerva)\\b|^(?:set\\s+|kit\\s+)?(?:\\d+\\s+)?cutit\\w*\\s+(?:\\w+\\s+){0,2}?rasnit\\w*|^(?:\\w+\\s+)?(?:set\\s+)?cutit\\w*\\s+de\\s+macinare\\b|^pietre\\s+de\\s+macinare\\b",
+   "re": "^(?:set\\s+)?(?:frez\\w*|burrs?)\\b|\\bfreze\\s+(?:de\\s+)?(?:schimb|rezerva)\\b|^(?:set\\s+|kit\\s+)?(?:\\d+\\s+)?cutit\\w*\\s+(?:\\w+\\s+){0,2}?rasnit\\w*|^(?:\\w+\\s+)?(?:set\\s+)?cutit\\w*\\s+de\\s+macinare\\b|^pietre\\s+de\\s+macinare\\b|^(?!(?:[\\w&-]+\\s+){0,2}?(?:rasnit\\w*|masina|aparat)\\b)(?!.*\\bcu\\s+cutit)(?:[\\w&-]+\\s+){0,5}?cutit\\w*\\s+(?:plat\\w*|conic\\w*|ceramica|mignon)\\b",
    "role": "grinder_burr",
-   "unless": "^suport\\b"
+   "unless": "^suport\\b|\\b(?:tocat|feliator|blender|robot|bucatarie|tuns|thermomix|suport|port)\\b"
   },
   {
    "re": "\\brasnit\\w*\\b|\\bgrinder\\b|\\bmorisc\\w*\\b",

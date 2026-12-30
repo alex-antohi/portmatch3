@@ -249,3 +249,12 @@ The review of round 5 (docs/GOAL_STATUS.md «Review coffee (2026-12-12, round 3)
 - Checked and kept: «Sita 53mm ... (compatibil Breville / Sage)» blocks the 54 mm buyer on the page's own size (53 mm in the title).
 - Numbers (23 shops, cold rebuild): fits 147 -> 158, warn 428 -> 421, block 3,324 -> 3,210; headline 18.8% of 1,770 -> 18.4% of 1,760
   pairs; `ai.ai uncovered --market coffee --fresh`: 0. Every fit verdict was read: no false fit.
+
+## Fix round 2026-12-31 (independent test)
+
+- `pf_tool_size` / `pf_range`: a tamper or leveler 3 mm or more below the basket class blocks (physical: it leaves a wide untamped ring,
+  Decent basket page); smaller gaps still warn. The 3 mm limit is our decision.
+- A 58.4-58.55 mm tamper on a 58 mm class machine warns: a precision size, tight in some baskets (Decent does not recommend 58.5).
+  54.3 on a 54 mm machine stays «nu știm»: it is made for 54.3 mm baskets.
+- Read from the page: burr sets by a «cuțite plate/conice» title; more «not for induction» wordings; a Timemore paper filter
+  with «V60» in the title is V60 paper.

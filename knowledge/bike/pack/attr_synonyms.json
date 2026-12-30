@@ -159,7 +159,7 @@
   ],
   "enum": {
    "presta": [
-    "\\bpresta\\b",
+    "(?<!doar pentru ventil subtire )(?<!doar pentru ventil )\\bpresta\\b",
     "\\bl?fv(?:sep)?\\s?\\d{0,2}\\b",
     "\\bvalv\\w*\\s+(?:franceza|sclaverand)\\b",
     "\\bsclaverand\\b",
@@ -270,13 +270,19 @@
   ],
   "enum": {
    "centerlock": [
-    "\\bcent(?:er|re)\\s?-?\\s?lo(?:c|o)k\\b"
+    "(?<!nu )(?<!nu pentru )\\bcent(?:er|re)\\s?-?\\s?lo(?:c|o)k\\b"
    ],
    "six_bolt": [
     "\\b6\\s?-?\\s?(?:bolt\\w*|surub\\w*|gauri|holes?)\\b",
     "\\bsix[\\s-]?bolt\\b",
     "\\bis\\s?6\\b"
+   ],
+   "threaded": [
+    "\\bflansa\\s+(?:adaptoare\\s+)?filetat\\w*"
    ]
+  },
+  "refine": {
+   "threaded": "six_bolt"
   }
  },
  "rotor_mm": {
@@ -515,5 +521,68 @@
    ]
   },
   "note": "a 1\" (25.4 mm) steerer is not read: «25,4» on a stem page is usually the bar clamp"
+ },
+ "tube_width_in": {
+  "type": "range",
+  "keys": [],
+  "roles": [
+   "bike_tube"
+  ],
+  "sources": [
+   "title"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
+  },
+  "re": [
+   "\\b(?:12|14|16|18|20|24|26|27[.,]5|28|29)\\s?[x×]\\s?([1-4](?:[.,]\\d{1,3})?)\\s?[-/]\\s?([1-4][.,]\\d{1,3})(?![\\d/])"
+  ]
+ },
+ "no_centerlock": {
+  "type": "enum",
+  "keys": [],
+  "roles": [
+   "bike_brake_rotor"
+  ],
+  "shape": {
+   "v": "$v",
+   "q": "$q"
+  },
+  "list_cue": "(?=\\bnu\\s+(?:este\\s+|e\\s+)?(?:(?:compatibil\\w*|potrivit\\w*)\\s+)?(?:(?:cu|pentru)\\s+)?(?:butuc\\w*\\s+)?cent(?:er|re)\\s?-?\\s?lo(?:c|o)k\\b)",
+  "enum": {
+   "yes": [
+    "\\bnu\\s+(?:este\\s+|e\\s+)?(?:(?:compatibil\\w*|potrivit\\w*)\\s+)?(?:(?:cu|pentru)\\s+)?(?:butuc\\w*\\s+)?cent(?:er|re)\\s?-?\\s?lo(?:c|o)k\\b"
+   ]
+  }
+ },
+ "stem_type": {
+  "type": "enum",
+  "keys": [
+   "tip pipa",
+   "tip furca",
+   "furca"
+  ],
+  "roles": [
+   "bike_stem"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "enum": {
+   "quill": [
+    "\\bfurca\\s+(?:cu\\s+)?filet\\w*",
+    "\\bcu\\s+pana\\b|\\bsuport\\s+pana\\b",
+    "\\bquill\\b",
+    "\\bcu\\s+tija\\b"
+   ],
+   "threadless": [
+    "\\ba\\s?-?\\s?head\\b",
+    "\\bfara\\s+filet\\b",
+    "\\bthreadless\\b"
+   ]
+  }
  }
 }

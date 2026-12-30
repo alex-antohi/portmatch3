@@ -51,7 +51,9 @@
    "quote": "If the inner tube is too narrow for the tire width",
    "rules": [
     "tube_width",
-    "tube_width_missing"
+    "tube_width_missing",
+    "tube_width_far",
+    "tube_width_in"
    ],
    "read": "2026-12-11",
    "note": "Park Tool, same page: «... it will become very thin when inflated inside the tire body.» A tyre width outside the tube range is a warning."
@@ -302,7 +304,8 @@
    "url": "https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation",
    "quote": "6-bolt rotor can be installed on a center-lock hub by using an adapter",
    "rules": [
-    "rotor_mount"
+    "rotor_mount",
+    "rotor_no_cl"
    ],
    "read": "2026-12-11",
    "note": "Park Tool, same page: a 6-bolt rotor on a Center Lock hub: a warning (an adapter kit is needed)."
@@ -701,6 +704,36 @@
     "crank_shell"
    ],
    "read": "2026-12-11"
+  },
+  {
+   "id": "schwalbe_tube_wider",
+   "url": "https://www.schwalbe.com/en/technology-faq/tube/",
+   "quote": "For larger widths, a different product is required.",
+   "rules": [
+    "tube_width_far"
+   ],
+   "read": "2026-12-31",
+   "note": "Schwalbe tube FAQ: a tube has a maximum tyre width."
+  },
+  {
+   "id": "sheldon_quill",
+   "url": "https://www.sheldonbrown.com/gloss_st-z.html",
+   "quote": "stems for most bicycles with threaded headsets fit inside the steerer",
+   "rules": [
+    "stem_fork"
+   ],
+   "read": "2026-12-31",
+   "note": "Sheldon Brown glossary, Stem: a quill stem sits inside a threaded steerer."
+  },
+  {
+   "id": "park_threadless_clamp",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless",
+   "quote": "clamps around the outside of the steerer tube",
+   "rules": [
+    "stem_fork"
+   ],
+   "read": "2026-12-31",
+   "note": "Park Tool threadless stem page."
   }
  ]
 }
