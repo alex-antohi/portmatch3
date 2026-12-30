@@ -1,5 +1,7 @@
 {
  "no_through_hole": "fără gaură de trecere",
  "ring_wire_mm": "grosimea sârmei",
- "hole_slot": "gaură ovală (latura mică)"
+ "hole_slot": "gaură ovală (latura mică)",
+ "head_d": "mărimea capului",
+ "tube_mm": "gaura tubului"
 }

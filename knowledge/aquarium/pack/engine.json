@@ -307,6 +307,30 @@
      {
       "p": "sp.rated_tank_l",
       "empty": true
+     },
+     {
+      "not": {
+       "all": [
+        {
+         "not": {
+          "p": "sp.rated_tank_rec_l",
+          "empty": true
+         }
+        },
+        {
+         "not": {
+          "p": "sp.rated_tank_max_l",
+          "empty": true
+         }
+        },
+        {
+         "p": "sp.rated_tank_max_l.v",
+         "ne": {
+          "path": "sp.rated_tank_rec_l.v"
+         }
+        }
+       ]
+      }
      }
     ]
    },
@@ -373,6 +397,58 @@
      "when": true,
      "lvl": "unknown",
      "msg": "Nu știm: pagina scrie două volume diferite («{sp.rated_tank_l.q}» și «{sp.rated_tank_max_l.q}»); verifică pe pagina produsului sau întreabă magazinul."
+    }
+   ],
+   "evidence_id": "jbl_e902_range",
+   "evidence_ids": [
+    "jbl_e902_range",
+    "eheim_c250_upto"
+   ],
+   "evidence_url": "https://www.jbl.de/en-au/productsv2/detail/25193574",
+   "evidence_quote": "for aquariums from 90 to 300 litres (80 to 120 cm)"
+  },
+  {
+   "id": "rated_volume_two_maxima",
+   "slot": "volume",
+   "kind": "table",
+   "basis": "list",
+   "roles": [
+    "canister_filter",
+    "internal_filter",
+    "aquarium_heater",
+    "co2_diffuser",
+    "air_pump",
+    "circulation_pump",
+    "aquarium_cooler"
+   ],
+   "applies": {
+    "all": [
+     {
+      "not": {
+       "p": "sp.rated_tank_rec_l",
+       "empty": true
+      }
+     },
+     {
+      "not": {
+       "p": "sp.rated_tank_max_l",
+       "empty": true
+      }
+     },
+     {
+      "p": "sp.rated_tank_max_l.v",
+      "ne": {
+       "path": "sp.rated_tank_rec_l.v"
+      }
+     }
+    ]
+   },
+   "note": "review round 4 (2026-12-31): the page recommends another maximum than the one read («maximum 850 L» and «Recomandare: până la 240 de litri»): «nu știm»",
+   "cases": [
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie două volume maxime diferite («{sp.rated_tank_max_l.q}» și «{sp.rated_tank_rec_l.q}»); verifică pe pagina produsului sau întreabă magazinul."
     }
    ],
    "evidence_id": "jbl_e902_range",

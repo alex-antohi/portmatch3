@@ -74,7 +74,8 @@
     "rated_volume_max",
     "rated_volume_missing",
     "heater_volume_missing",
-    "rated_volume_conflict"
+    "rated_volume_conflict",
+    "rated_volume_two_maxima"
    ],
    "read": "2026-12-11",
    "note": "EHEIM «classic 250»: the maker states the largest tank («For aquariums of about.: 80l», «up to approx.: 250l»). A page that states it is the basis of the rule (basis list, the page quote)."
@@ -90,6 +91,7 @@
     "rated_volume_missing",
     "heater_volume_missing",
     "rated_volume_conflict",
+    "rated_volume_two_maxima",
     "rated_volume_min_spec"
    ],
    "read": "2026-12-11",

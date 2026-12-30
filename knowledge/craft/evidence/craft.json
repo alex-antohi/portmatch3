@@ -142,7 +142,8 @@
    "rules": [
     "cord_end_cord",
     "cord_end_gap",
-    "cord_end_thin"
+    "cord_end_thin",
+    "clasp_tube_thin"
    ],
    "read": "2026-12-11",
    "note": "Fire Mountain Gems and Beads chart «How Big Are Cord Cap Holes?»: «... for both crimp style and glue-in style cord caps.» A retailer chart; the maker side of cord_end_cord is the hole-and-cord relation of MIYUKI."
@@ -232,6 +233,16 @@
    ],
    "read": "2026-12-11",
    "note": "A bead retailer category «Half-Drilled»: «The item is usually ... for the length of a post to be inserted.» A half-drilled bead or pearl has no through hole; the rule not_strung blocks only on the page own words (basis list, quote)."
+  },
+  {
+   "id": "perles_head",
+   "url": "https://www.perlesandco.co.uk/resources/ft40420-choosing-the-right-pin-for-your-jewelry-project.html",
+   "quote": "If the hole is large and the head might slip through",
+   "rules": [
+    "headpin_head"
+   ],
+   "read": "2026-12-31",
+   "note": "Perles & Co (retailer guide), «Choosing the Right Pin»: the sentence goes on «first slide a spacer or a small bead beneath the bead». No maker page stating the head rule was found: warn only."
   }
  ]
 }

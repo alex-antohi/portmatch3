@@ -107,3 +107,11 @@ Graph rules of v1 (outside the engine): 1 filter_ext flow (refuted, as `flow`), 
 | W2 | «Volum acvariu recomandat: 60–120 l» with the ranges of other models in the text gave only the maximum, so a 25 l tank got «Se potrivește» | `rated_tank_min_l` keeps the lower end of the spec row; `rated_volume_min_spec` (practice) warns below it when `rated_tank_l` is empty | `attr_synonyms.json`, `engine.json` |
 | W3 | a page with «maxim 300L» and «max. 150 L» gave 300 l: the sentence splitter cut «max.» from its number, so the second maximum was not read | «max.» before a number never ends a sentence (generic code): two maxima are a conflict, so `rated_volume_missing` writes «nu știm» | `portmatch/text/mention_scope.py` |
 | W4 | a lily pipe titled «M - 13mm» with «16/22 mm» on the page blocked the 12/16 buyer | `hose_title_mm` reads the title size (13 mm = 12/16, 17 mm = 16/22); `hose_title_conflict` writes «nu știm» when the page pair is another size, and `hose_size` is skipped then | `attr_synonyms.json`, `engine.json` |
+
+## Review round 4 fixes (2026-12-31; 6 false fits from two maxima, 14 false blocks)
+| id | what | decision | where |
+|---|---|---|---|
+| X1 | «Recomandare: până la 240 de litri» and «conceput pentru acvariile de până la 250 de litri» were not read as maxima (the word «de») | «N de litri» is read; a «conceput / proiectat pentru» sentence is the product's own; two different maxima are a conflict = «nu știm» (basis list: the page's own text) | `attr_synonyms.json` `rated_tank_max_l` |
+| X2 | an AI read of the maximum filled the conflict, so the volume still fitted | `rated_tank_rec_l` (optional) keeps the recommendation line; `rated_volume_two_maxima` (table, list, unknown only) writes «nu știm» when it differs from the maximum, and `rated_volume_upto` is skipped | `engine.json`, `ports.json` |
+| X3 | «Marin» / «Reef» in a brand or product line name (Tropic Marin, Fauna Marin, Sera Marin, EcoTech Marine, Blue Marine, Reef Factory, Marina filters) was read as the water type | masked in title and spec values (identity: a name is no statement); a marine salt that says «sea salt» stays marine | `attr_synonyms.json` `water_type` |
+| X4 | review: «filtru … cascadă» taken for pond gear | checked: it is a filter already; the missing row was a barcode duplicate. A test keeps it | tests |

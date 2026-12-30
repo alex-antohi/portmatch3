@@ -166,6 +166,12 @@
    "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
   },
   {
+   "role": "printer_part",
+   "re": "\\bsenzor\\w*\\s+(?:(?:de|sparkfun)\\s+){0,2}(?:umidit\\w*|praf|amprenta|ploaie|picaturi|debit\\s+apa|orientare)\\b|\\bsolului\\b|\\blego\\b|\\bcu\\s+aburi\\b|\\bcablu\\w*\\s+audio\\b|\\btrs\\b|\\bmicro\\s+metal\\b|\\bmotor\\w*\\s+cu\\s+angrenaj\\b",
+   "to": "uncertain",
+   "note": "review round 3 (2026-12-31): sensors for soil, dust, rain, water or fingerprints, toy and gear motors, engine kits and audio cables are no printer parts"
+  },
+  {
    "role": "printer_3d",
    "re": "^(?:\\d+\\s*x\\s*)?filament\\w*\\b",
    "to": "filament",

@@ -154,7 +154,7 @@
     "\\bkevlar\\b",
     "\\bglow\\b",
     "\\bfosforescent\\w*",
-    "(?<!\\bnu\\s)(?<!\\bnu\\seste\\s)(?<!\\bnu\\se\\s)(?<!\\bdeloc\\s)(?<!\\bnon)(?<!\\bnon\\s)(?<!\\bnon-)(?<!\\bne-)\\babraziv\\w*",
+    "(?<!\\bnu\\s)(?<!\\bnu\\seste\\s)(?<!\\bnu\\se\\s)(?<!\\bdeloc\\s)(?<!\\bnon)(?<!\\bnon\\s)(?<!\\bnon-)(?<!\\bne-)(?<!\\bhartie\\s)(?<!\\bhartia\\s)(?<!\\bhirtie\\s)(?<!\\bburete\\s)(?<!\\bbureti\\s)(?<!\\bburetele\\s)(?<!\\bpanza\\s)(?<!\\bpasta\\s)(?<!\\bpaste\\s)(?<!\\bdisc\\s)(?<!\\bdiscuri\\s)(?<!\\bcu material\\s)(?<!\\bcu materiale\\s)\\babraziv\\w*",
     "^\\s*da\\s*$"
    ],
    "no": [
@@ -256,7 +256,8 @@
   ],
   "to": "°C",
   "re": [
-   "(?:\\bpat\\w*|\\bbed\\b|\\btemperatur\\w*\\s+(?:a\\s+)?suport\\w*|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)"
+   "(?:\\bpat\\w*|\\bbed\\b|\\btemperatur\\w*\\s+(?:a\\s+)?suport\\w*|\\bmes\\w*\\s+de\\s+printare|\\bplac\\w*\\s+de\\s+printare)[^|\\d]{0,25}?(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?(?:[-–~]|\\s(?:[sșş]i|and)\\s)\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c\\b)",
+   "(?:\\btemperatur\\w*\\s+(?:(?:a|de)\\s+)?(?:pat|suport|mes|plac)\\w*|\\bbed\\s+temperature\\b)(?:(?!p[aâ]n[aă]\\s+la|\\bmax|\\bsub\\b|<|≤)[^|\\d]){0,25}?(?=(\\d{2,3}))(\\d{2,3})\\s*(?:℃|[°⁰º]\\s*c\\b)(?!\\s*(?:[-–~/±]|\\+/-|(?:[sșş]i|sau|and|la)\\s)\\s*\\d)"
   ],
   "shape": {
    "lo": "$lo",
@@ -265,8 +266,10 @@
   },
   "ai_single": "none",
   "spec_re": [
-   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$"
-  ]
+   "^\\s*[±~]?\\s*(\\d{2,3})\\s*(?:(?:℃|[°⁰º]\\s*c)\\s*)?[-–~]\\s*(\\d{2,3})\\s*(?:℃|[°⁰º]?\\s*c?)\\s*$",
+   "^\\s*~?\\s*(?=(\\d{2,3}))(\\d{2,3})\\s*(?:℃|[°⁰º]\\s*c?)\\s*$"
+  ],
+  "note": "review round 3 (2026-12-31): one bed temperature («Temperatura patului 80 °C») is read as lo = hi; the bed rule stays practice (warn)"
  },
  "min_nozzle_mm": {
   "type": "number",

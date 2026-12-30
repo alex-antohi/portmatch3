@@ -822,3 +822,38 @@ def test_review2_temperature_texts_do_not_claim_the_page(pack):
         if r.get('quote') in ('sp.print_temp_c.q', 'sp.bed_temp_c.q') or r['id'] in ('nozzle_temperature', 'bed_temperature'):
             for k, m in (r.get('msgs') or {}).items():
                 assert 'pagina' not in m.lower(), (r['id'], k, m)
+
+
+# ---------------------------------------------------------------- review round 3 (2026-12-31)
+def test_review3_one_bed_temperature_is_read():
+    """«Temperatura patului 80 °C» is one value (lo = hi); a range stays a range; an upper limit is no minimum; a size is no temperature"""
+    cases = [({}, 'Temperatura patului 80 °C', (80, 80)), ({}, 'Temperatura pat: 90°C', (90, 90)), ({'Temperatura patului': '100 °C'}, '', (100, 100)),
+             ({}, 'Temperatura patului: 60-80 °C', (60, 80)), ({}, 'Temperatura patului 70 °C - 80 °C', (70, 80)), ({}, 'Temperatura patului 80 ± 10 °C', None),
+             ({}, 'Temperatura patului: până la 60 °C', None), ({}, 'Temperatura patului: max. 60 °C', None), ({}, 'Pat de printare 220 x 220 mm', None),
+             ({}, 'Temperatura patului 80 °C/90 °C', None),
+             ({}, 'Temperatura patului: 50-70 °C | Pentru a scoate piesa se recomandă încălzirea patului la 110 °C', (50, 70))]
+    rows = [R(2000 + i, 'Filament PETG 1.75mm', ['Filamente 3D'], s, d) for i, (s, d, _) in enumerate(cases)]
+    sp = _map(rows)
+    got = [sp[r['id']].get('bed_temp_c') for r in rows]
+    assert [(g['lo'], g['hi']) if g else None for g in got] == [c[2] for c in cases]
+
+
+def test_review3_sanding_text_is_not_abrasive():
+    for q in ('Post procesare ușoară cu hârtie abrazivă.', 'Puteți folosi hârtie abrazivă pentru finisare.', 'Folosiți hârtia abrazivă.',
+              'Se finisează cu burete abraziv.', 'Se șlefuiește cu material abraziv.'):
+        assert not _reads('abrasive', q), q
+    for q in ('Acest filament este abraziv.', 'Material foarte abraziv.', 'Fibrele de carbon sunt abrazive.'):
+        assert _reads('abrasive', q) == {'yes'}, q
+    rows = [R(2100, 'Filament ASA 1.75mm', ['Filamente 3D'], {}, 'Post procesare ușoară cu hârtie abrazivă.')]
+    assert _map(rows)['2100'].get('abrasive') is None
+
+
+def test_review3_electronics_are_not_printer_parts(pack):
+    out = ['Senzor de umiditatea solului cu Qwiic', 'Senzor de praf DSM501A PM2.5', 'Senzor amprenta, cablu cu 6 pini', 'Senzor debit apa G3/4',
+           'Motor electronic LEGO E-Motor 9670', 'Motor cu aburi Ugears', 'Cablu audio TRS - 1m', 'Motor electric micro metal 380:1 6V',
+           'Motor cu angrenaj metalic 37D cu encoder']
+    keep = ['Senzor de filament Nordaqua', 'Senzor autonivelare BLTouch', 'Senzor nivelare presiune Elegoo', 'Motor pas cu pas NEMA 17',
+            'Cablu motor Nema 1m', 'Senzor temperatura NTC 100K imprimanta 3D', 'Termistor NTC 100K', 'Cablu extruder']
+    rows = [R(2200 + i, t, ['Senzori'], {}) for i, t in enumerate(out + keep)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(r['title'], roles[r['id']] == 'printer_part') for r in rows] == [(t, False) for t in out] + [(t, True) for t in keep]

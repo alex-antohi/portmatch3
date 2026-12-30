@@ -22,7 +22,7 @@ KINDS = {'table', 'range_fit', 'requires', 'enum_fit'}
 BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 MAKERS_OR_STANDARDS = {'www.miyuki-beads.co.jp', 'softflexcompany.com', 'craftyarncouncil.com'}   # bead maker, beading wire maker, yarn standards body
-RETAILER_GUIDES = {'www.firemountaingems.com', 'www.gr8beads.com', 'artbeads.com'}
+RETAILER_GUIDES = {'www.perlesandco.co.uk', 'www.firemountaingems.com', 'www.gr8beads.com', 'artbeads.com'}
 V1_RULES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 364, 365, 366, 367, 368, 369, 392, 395, 401, 429, 436, 507, 508, 522, 523, 524,
             525, 526, 527]   # the 34 graph rules of the v1 pack (pack/rules.json)
 EYE_RULES = {'cord_clasp', 'clasp_cord', 'wire_clasp', 'elastic_clasp', 'jump_ring_wire', 'cord_end_cord'}   # kept physical: as warn they gave false allows
@@ -332,11 +332,14 @@ ROWS = [
     R(34, 'Zale sudate 6 mm, grosime 1 mm, 100 buc', cats=['Zale']),
     R(35, 'Ata cerata neagra, 1.5mm, cu inchizatoare, 45cm 1 buc', cats=['Snur']),
     R(36, 'Guta elastica 100M', desc='Dimensiune: 0,12mm ; 0,15mm ; 0,50 mm; 0,60 mm; 0,80 mm; 1 mm.', cats=['Elastic']),
+    R(37, 'Ace cu bumb, 30x0.6mm, bumb 1.8mm, 50 buc'),
+    R(38, 'Inchizatoare magnetica tub, gaura 5 mm, 1 buc', cats=['Inchizatori']),
 ]
 WANT_ROLES = ['bead', 'bead', 'bead', 'bead', 'bead', 'cord', 'cord', 'flat_cord', 'beading_wire', 'beading_wire', 'elastic_cord',
               'elastic_cord', 'headpin', 'headpin', 'jewelry_clasp', 'jewelry_clasp', 'jump_ring', 'jump_ring', 'crimp_end', 'crimp_end',
               'cord_end', 'cord_end', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'knitting_yarn', 'bead', 'seed_bead', 'pendant', 'jump_ring',
-              'finished_jewelry', 'cord_end', 'cord_end', 'closed_ring', 'finished_cord', 'elastic_cord']
+              'finished_jewelry', 'cord_end', 'cord_end', 'closed_ring', 'finished_cord', 'elastic_cord',
+              'headpin', 'jewelry_clasp']
 
 EXPECT = [   # (row id, buyer, level, rule that decides or None)
     ('5', {'cord_mm': 1.0}, 'block', 'not_strung'),
@@ -421,6 +424,10 @@ EXPECT = [   # (row id, buyer, level, rule that decides or None)
     ('25', {'hook_mm': 3.0}, 'fits', None),
     ('25', {'hook_mm': 6.0}, 'warn', 'hook_one'),
     ('26', {'hook_mm': 4.0}, 'unknown', 'hook_gap'),
+    ('37', {'hole_mm': 2.0}, 'warn', 'headpin_head'),                       # the head is not larger than the hole
+    ('37', {'hole_mm': 1.0}, 'fits', None),
+    ('38', {'cord_mm': 1.0}, 'warn', 'clasp_tube_thin'),                    # a thread far thinner than the magnetic tube
+    ('38', {'cord_mm': 3.0}, 'fits', None),
     ('1', {}, 'unknown', None),                                             # empty buyer: never a fit
 ]
 
@@ -451,6 +458,7 @@ def test_shop_rows_values(built):
     assert sp_['19'] == {'inner_diameter_mm': 1.3} and sp_['21'] == {'inner_diameter_mm': 2.0} and sp_['20'] == {} and sp_['22'] == {}
     assert sp_['31'] == {} and sp_['32'] == {'inner_diameter_mm': 3.0}
     assert sp_['33'] == {'inner_diameter_mm': 4.0} and sp_['34'] == {} and sp_['35'] == {} and sp_['36'] == {}
+    assert sp_['37'] == {'headpin_d': 0.6, 'head_d': 1.8} and sp_['38'] == {'attach_id_mm': 5.0, 'tube_mm': 5.0}
     assert sp_['24'] == {'rec_needle1': 3.5} and sp_['25'] == {'rec_hook1': 3.0} and sp_['26'] == {}
 
 
@@ -475,3 +483,86 @@ def test_engine_verdicts_on_shop_rows(pack, built):
         empty = run.evaluate(p, [{'u': url[r['id']], 'host': {}} for r in ROWS])
         assert not [x for x in empty if x['lvl'] == 'block']   # an empty buyer never blocks
     assert {r['id'] for r in rules_of(pack)} == {e[3] for e in EXPECT if e[3]}   # every rule has a case on these rows
+
+
+# ---------------------------------------------------------------- review craft round 4
+def test_a_cabochon_seat_is_not_a_hole():
+    assert 'hole_mm' not in sp('Link pt cabochon, interior d:10 mm, 10 buc', 'connector')
+    assert 'hole_mm' not in sp('Charm pt cabochon, interior d:8 mm', 'pendant')
+    assert 'hole_mm' not in sp('Baza pandantiv rotund 25 mm', 'pendant', desc='Patul are un diametru interior de 25 mm si adancimea de 1,8 mm.')
+    assert sp('Link pt cabochon, gaura 2 mm', 'connector')['hole_mm']['mm'] == 2.0
+    assert sp('Conectori din inox, interior 3.5 mm, 10 buc', 'connector')['hole_mm']['mm'] == 3.5
+
+
+def test_a_disc_diameter_is_not_a_hole():
+    assert 'hole_mm' not in sp('Link banut argint cu 2 gauri 16.50mm grosime 0.3mm', 'connector')
+    assert 'hole_mm' not in sp('Link argint banut cu doua gauri 21mm 0.5mm', 'connector')
+    assert sp('Link banut cu doua gauri de 2mm', 'connector')['hole_mm']['mm'] == 2.0
+    assert sp('Banut cu 2 gauri', 'connector', desc='Dimensiune gauri 1.2mm')['hole_mm']['mm'] == 1.2
+
+
+def test_a_bead_size_is_not_a_hole_and_disagreeing_holes_are_unknown():
+    for t in ('Margele naturale, gaura de 4 mm, 0,8 mm ~86 bucati', 'Margele ochi de tigru, gaura de 3mm, 1mm, 19cm',
+              'Bila de margele din silicon cu gaura de 20 mm, 2 mm, 2 pc.', 'Bila de lemn maro ~gaura 18mm ~5.5mm'):
+        assert 'hole_mm' not in sp(t, 'bead'), t
+    assert 'hole_mm' not in sp('Margele sticla 3mm gaura 1mm 1wt', 'bead', desc='Margele de sticla, gaura de 3 mm, greutate 1 mm.')
+    assert 'hole_mm' not in sp('Margele Shamballa 6mm ciclam', 'bead', desc='Margele Shamballa gaura 6mm ciclam 1mm 1buc')
+    assert sp('Margele din metal, gaura 1 mm, 10mm, 10 buc', 'bead')['hole_mm']['mm'] == 1.0
+
+
+def test_a_hole_spec_without_a_unit_above_30_is_unknown():
+    assert 'hole_mm' not in sp('Mix perle sticla 4-12 mm', 'bead', {'Orificii': '80'})
+    assert sp('Margele lemn', 'bead', {'Orificii': '8'})['hole_mm']['mm'] == 8.0
+    assert sp('Margele lemn', 'bead', {'Orificii': '35 mm'})['hole_mm']['mm'] == 35.0
+
+
+def test_head_pin_head_size_is_read_apart_from_the_wire():
+    head = lambda t: (sp(t, 'headpin').get('head_d') or {}).get('mm')
+    assert head('Ace cu bumb, 30x0.6mm, bumb 1.8mm') == 1.8
+    assert head('Ace cu bila, 40x0.5mm, bila: 1.6mm') == 1.6
+    assert head('Ace cu bila, grosime 0.4 mm, diametrul bila 1 mm') == 1.0
+    assert head('Ace cap cu model, grosime 0.8 mm, cap diametru 6 mm') == 6.0
+    assert head('Ace cu bila 25x0.55mm, diametru bila: 1.8') == 1.8
+    assert head('Ace cu cap 0.7 mm, 5 cm') is None and head('Ace cu cap, 0,7 x 50 mm') is None
+    assert sp('Ace cu bumb, 30x0.6mm, bumb 1.8mm', 'headpin')['headpin_d']['mm'] == 0.6
+
+
+def test_a_magnetic_tube_clasp_has_a_tube_size():
+    assert sp('Inchizatoare magnetica, gaura 8mm', 'jewelry_clasp')['tube_mm']['mm'] == 8.0
+    assert 'tube_mm' not in sp('Inchizatoare lobster, gaura 2 mm', 'jewelry_clasp')
+
+
+def test_round4_roles(pack):
+    rr = pack['role_rules']
+    role = lambda t, desc='', cats=None: classify_role.classify_row(R(1, t, desc=desc, cats=cats), rr)[0]
+    assert role('Snur pret-a-porter piele naturala, rosu, 1.8mm - x3') == 'finished_cord'
+    assert role('Carabine argintie 35x13mm, gaura 8.5mm, 5 bucati') == 'bag_hardware'
+    assert role('Carabina metalica stea 12 mm', desc='Latime orificiu de trecere: 12 mm.') == 'bag_hardware'
+    assert role('Carabina trifoi', desc='Latime orificiu de trecere: 8 mm.') == 'bag_hardware'
+    assert role('Inchizatoare carabina argint 9x6mm') == 'jewelry_clasp'
+    assert role('Inchizatoare toggle decorativa') == 'jewelry_clasp'
+    assert role('Inchizatoare decorativa') == 'bag_hardware'
+
+
+def test_not_strung_does_not_block_beads_that_have_a_hole():
+    nth = lambda t, role, desc='': 'no_through_hole' in sp(t, role, desc=desc)
+    assert not nth('Distantiere Rhinestone cu cristale 6 mm, 10 buc', 'jewelry_blank')
+    assert not nth('Margele cabochon rasina trandafir 23mm', 'jewelry_blank', 'gaura 2 mm')
+    assert not nth('Distantier otel SLIDE cu rhinestone', 'jewelry_blank')
+    assert not nth('Baza pandantiv argint pentru perla 8 mm cu un orificiu', 'jewelry_blank')
+    assert not nth('Nasturi cu picior', 'bead', 'Fata decorativa nu are gauri de coasere.')
+    assert nth('Cabochon rasina 23 mm', 'jewelry_blank') and nth('Perle Ideal cu un orificiu 8 mm', 'bead')
+    assert nth('Margele sticla', 'bead', 'Margelele nu au gauri.')
+
+
+def test_the_hole_of_a_companion_pearl_is_not_the_findings_hole():
+    assert 'hole_mm' not in sp('Tortite cercei argint 925, pentru perle cu o gaura de 4mm', 'earring_hook')
+    assert 'hole_mm' not in sp('Baza pandantiv pt perla cu un orificiu 8 mm', 'jewelry_blank')
+    assert sp('Tortite cercei argint 925, gaura 2 mm', 'earring_hook')['hole_mm']['mm'] == 2.0
+
+
+def test_a_setting_keeps_the_hole_its_spec_states():
+    got = sp('Conector / link cabochon, 20x13mm, interior: 10mm', 'connector', {'Orificii': '2 mm'})
+    assert got['hole_mm']['mm'] == 2.0
+    assert sp('Baza cabochon, pandantiv 31x27mm, interior 25mm', 'jewelry_blank', {'Orificii': '3 mm'})['hole_mm']['mm'] == 3.0
+

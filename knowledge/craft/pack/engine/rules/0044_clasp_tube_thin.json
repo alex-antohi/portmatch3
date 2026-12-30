@@ -1,0 +1,44 @@
+{
+ "id": "clasp_tube_thin",
+ "slot": "cord",
+ "kind": "range_fit",
+ "roles": [
+  "jewelry_clasp"
+ ],
+ "applies": {
+  "p": "sp.tube_mm.mm",
+  "truthy": true
+ },
+ "basis": "practice",
+ "unit": "mm",
+ "quote": "sp.tube_mm.q",
+ "x": {
+  "expr": "v / d",
+  "vars": {
+   "v": "h.cord_mm",
+   "d": "sp.tube_mm.mm"
+  }
+ },
+ "range": {
+  "min": 0.3334
+ },
+ "out_lvl": "warn",
+ "tolerance": {
+  "minus": null,
+  "plus": null,
+  "source": "assumed"
+ },
+ "note": "review craft round 4: the thin-cord warning of cord_end_thin for magnetic tube clasps. The factor 3 is assumed. Practice: warn only.",
+ "msgs": {
+  "ok": "Se potrivește: șnurul tău de {v.v|fmt} mm nu este mult mai subțire decât tubul de {v.d|fmt} mm al închizătorii.",
+  "below": "Atenție: șnurul tău de {v.v|fmt} mm este mult mai subțire decât tubul de {v.d|fmt} mm al închizătorii (cel mult o treime); nu va fi prins: se lipește sau se pune dublu."
+ },
+ "evidence": "quote",
+ "evidence_id": "fmg_cordcap",
+ "evidence_ids": [
+  "fmg_cordcap"
+ ],
+ "evidence_url": "https://www.firemountaingems.com/learn/categories/essential-resources/charts/CORDCAPHOLES-charts.html",
+ "evidence_quote": "Hole diameters and cord size recommendations",
+ "verified": true
+}

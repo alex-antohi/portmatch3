@@ -1,0 +1,57 @@
+{
+ "id": "headpin_head",
+ "slot": "hole",
+ "kind": "table",
+ "roles": [
+  "headpin"
+ ],
+ "basis": "physical",
+ "evidence": "quote",
+ "applies": {
+  "all": [
+   {
+    "p": "sp.head_d.mm",
+    "truthy": true
+   },
+   {
+    "p": "h.hole_mm",
+    "truthy": true
+   }
+  ]
+ },
+ "note": "review craft round 4: a head not larger than the bead hole lets the bead over it. One retailer source, no maker or standard body: warn, never block",
+ "cases": [
+  {
+   "when": {
+    "p": "h.hole_mm",
+    "gte": {
+     "path": "sp.head_d.mm"
+    }
+   },
+   "lvl": "warn",
+   "quote": "sp.head_d.q",
+   "msg": "Atenție: capul acului, de {sp.head_d.mm|fmt} mm, nu este mai mare decât gaura ta de {h.hole_mm|fmt} mm; mărgeaua poate trece peste cap (pune întâi un distanțier sau o mărgea mică)."
+  },
+  {
+   "when": true,
+   "lvl": "fits",
+   "quote": "sp.head_d.q",
+   "msg": "Se potrivește: capul acului, de {sp.head_d.mm|fmt} mm, este mai mare decât gaura ta de {h.hole_mm|fmt} mm."
+  }
+ ],
+ "out_lvl": "warn",
+ "evidence_id": "perles_head",
+ "evidence_ids": [
+  "perles_head"
+ ],
+ "evidence_url": "https://www.perlesandco.co.uk/resources/ft40420-choosing-the-right-pin-for-your-jewelry-project.html",
+ "evidence_quote": "If the hole is large and the head might slip through",
+ "src": {
+  "kind": "retailer_guide",
+  "verified": true,
+  "url": "https://www.perlesandco.co.uk/resources/ft40420-choosing-the-right-pin-for-your-jewelry-project.html",
+  "quote": "If the hole is large and the head might slip through",
+  "text": "a bead stays on a head pin only when the head is larger than the hole (Perles & Co: else add a spacer first). One retailer guide, no maker: warn only"
+ },
+ "verified": true
+}

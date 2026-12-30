@@ -96,5 +96,14 @@ of `bead_cord` (blanks, findings, earring hooks too); `crimp_gap_prod` moved to 
 | 2026-11-29 | G8m | The catch-all role `other` (no verdict, no shelf of its own) | It counts as «no role», like `uncertain`, everywhere | v2: `portmatch/measure/round_score.py` `roles_pct`, audit `no_role_pct`. v1 history: `teste/gate.py` `role_coverage`, `teste/test_gate_roles.py`, `tools/test_round_score.py` case 1b. Wheel shops: 0% `other`, nothing moves |
 | 2026-11-29 | G18m | «Nu știm» for a value the shop NEVER writes (shop-d.example.test: no hole on 0 of 2.177 beads, pendants, connectors; shop-b.example.test writes it on 78%) | The threshold «nu știm» ≤ 25% reads only the cases where the page gives the value; the shop gaps are reported apart (they go to the shop admin). We measure the tools, not the shop | REPLACED on 2026-11-29 by G19 of main («nu știm» split by cause for every market; the threshold reads ours only). v1 history (files not in v2). Was: `rounds_beads.json` `unknown_excludes_shop_gaps: true` (beads only); `tools/round_score.py` `shop_gaps`, `unknown_pct_page`, the line «shop gaps» in every round; test `tools/test_round_score.py` cases 9-11. The wheels market keeps the old count (its verdicts do not move; the line is shown as information) |
 
+## Review round 4 (2026-12-31)
+| id | what | why | basis |
+|---|---|---|---|
+| R4a | `headpin_head`: warn when the stated head is not larger than the buyer's bead hole | A head no larger than the hole passes through the bead. Only one retailer guide says so (quote `perles_head`), no maker or standard body, so it warns, never blocks. No stated head: the wire verdict stays; the `headpin_hole` ok message asks for a head larger than the hole | physical |
+| R4b | `clasp_tube_thin`: a thread at most a third of a magnetic tube warns | Same case as `cord_end_thin` (quote `fmg_cordcap`): the clasp is glued on the cord like a cord end | practice |
+| R4c | No hole is read from a cabochon seat, a link disc diameter, a bead size, or a figure without unit above 30; title and text holes that differ give «nu știm» | These gave false fits | identity |
+| R4d | Finished «pret-a-porter» cords, locking accessories, and long bag carabiners leave the stringing cord and jewelry clasp roles; «toggle decorativa» stays a jewelry clasp | These gave false fits | identity |
+| R4e | `not_strung` ignores sentences about half-drilled companion pearls and about sewing holes; spacers and beads in blank categories keep their hole | These gave false blocks | page quote |
+
 ## Open principles (Alex decides; until then the prudent verdict stays)
 None. M6 was closed on 2026-12-11 (see the table). Questions for Alex are in `pack/open_questions.json`.

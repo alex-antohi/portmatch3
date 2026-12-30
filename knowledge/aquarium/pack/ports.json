@@ -78,6 +78,24 @@
   }
  },
  {
+  "key": "rated_tank_rec_l",
+  "kind": "numeric",
+  "unit": "l",
+  "label_ro": "volumul de acvariu din recomandarea paginii",
+  "label_product_ro": "volumul de acvariu din recomandare (l)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "aquarium.canister_filter": "offer",
+   "aquarium.internal_filter": "offer",
+   "aquarium.aquarium_heater": "offer",
+   "aquarium.co2_diffuser": "offer",
+   "aquarium.air_pump": "offer",
+   "aquarium.circulation_pump": "offer",
+   "aquarium.aquarium_cooler": "offer"
+  }
+ },
+ {
   "key": "flow_lph",
   "kind": "numeric",
   "unit": "l/h",

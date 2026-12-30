@@ -995,3 +995,68 @@ def test_review3_engine_verdicts(pack):
         assert r['lvl'] == lvl, (rid, h, r)
         if slot:
             assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+# ---------------------------------------------------------------- review round 4 (2026-12-31)
+def test_review4_recommendation_and_designed_for_are_maxima(pack):
+    """«Recomandare: până la N de litri» and «conceput pentru acvariile de până la N de litri» are maxima: two different maxima = «nu știm»"""
+    rows = [R(1900, 'Filtru extern Nordaqua 850 Thermo', ['Filtre Externe'], {},
+              'Potrivit pentru acvarii de până la maximum 850 L | Recomandare: până la 240 de litri | Debit maxim: 1550 litri/oră'),
+            R(1901, 'Filtru extern Nordaqua Thermo 2 250', ['Filtre Externe'], {},
+              'Filtrul cu încălzitor este conceput pentru acvariile de până la 250 de litri. | Recomandat pentru acvarii de până la 100 litri'),
+            R(1903, 'Filtru extern Nordaqua 500', ['Filtre Externe'], {}, 'Filtrul este proiectat pentru acvarii de până la 500 de litri.'),
+            R(1902, 'Filtru extern Nordaqua 120', ['Filtre Externe'], {}, 'Ideal pentru acvarii de până la 120 de litri.')]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    for rid in ('1900', '1901'):
+        assert 'rated_tank_max_l' not in mapped[rid]['sp'] and 'rated_tank_max_l' in mapped[rid]['conflicts'], mapped[rid]
+    assert _val(mapped['1902']['sp']['rated_tank_max_l']) == 120 and _val(mapped['1903']['sp']['rated_tank_max_l']) == 500
+    # a marine salt that says «sea salt» states the water, the brand in front of it does not
+    salt = [R(1950, 'Tropic Marin sea salt 10 kg', [], {}), R(1951, 'Sare Tropic Marin 10 kg', [], {})]
+    sp = _sp(salt, 'marine_salt')
+    assert [(sp[r['id']].get('water_type') or {}).get('k') for r in salt] == ['marine', None]
+
+
+def test_review4_brand_names_are_no_water_type(pack):
+    """«Marin» / «Reef» inside a brand or product line name says nothing about the water; a real water statement still counts"""
+    cases = [('Carbon activ Tropic Marin 400 g', {}, None), ('Test PO4 Tropic Marin', {}, None), ('Sera Marin Silicate Clear', {}, None),
+             ('Solutie Fauna Marin 100 ml', {}, None), ('Accesoriu EcoTech Marine', {}, None), ('Aditiv Reef Factory 1 l', {}, None),
+             ('Aditiv Blue Marine', {}, None),
+             ('Sare Tropic Marin pentru recif', {}, 'marine'), ('Test apa marina Tropic Marin', {}, 'marine'),
+             ('Carbon Tropic Marin', {'Utilizare': 'apă dulce și apă marină'}, 'both'),
+             ('Carbon Tropic Marin pentru apă dulce', {}, 'fresh'), ('Sera Aqua Test Box Marin', {}, 'marine'),
+             ('Aditiv marin 1 l', {}, 'marine'), ('Marina Jet JF75 filtru intern', {}, None), ('Filtru Marina i110', {}, None),
+             ('Sare marina 7 kg', {}, 'marine'), ('Apa marina 20 l', {}, 'marine')]
+    rows = [R(1910 + i, t, [], s) for i, (t, s, _) in enumerate(cases)]
+    sp = _sp(rows, 'water_conditioner')
+    assert [(r['title'], (sp[r['id']].get('water_type') or {}).get('k')) for r in rows] == [(t, k) for t, _, k in cases]
+
+
+def test_review4_cascade_filter_is_aquarium_gear(pack):
+    """«filtru … cascadă» is an aquarium filter, never pond gear, also without «acvariu» in the title"""
+    cases = [('Filtru extern Nordaqua 2 cascada', 'canister_filter'), ('Filtru cascada Nordaqua Mini', 'internal_filter'),
+             ('Pompa cascada iaz Nordaqua', 'drop')]
+    rows = [R(1930 + i, t, [], {}) for i, (t, _) in enumerate(cases)]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    assert [(r['title'], roles[r['id']]) for r in rows] == cases
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review4_two_maxima_stay_unknown_with_a_filled_value(pack):
+    """the export may fill the maximum from an AI read although the page gives two maxima: the recommendation keeps the verdict «nu știm»"""
+    from portmatch.engine import bundle, run
+    rows = [R(1960, 'Filtru extern Nordaqua 850', ['Filtre Externe'], {}, 'Potrivit pentru acvarii de până la maximum 850 L | Recomandare: până la 240 de litri'),
+            R(1961, 'Filtru extern Nordaqua 90', ['Filtre Externe'], {}, 'Recomandat pentru acvarii de până la 90 litri')]
+    roles, why, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    assert _val(mapped['1960']['sp']['rated_tank_rec_l']) == 240 and 'rated_tank_max_l' in mapped['1960']['conflicts']
+    mapped['1960']['sp']['rated_tank_max_l'] = {'v': 850.0, 'q': 'Potrivit pentru acvarii de până la maximum 850 L'}
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, why)
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    cases = [('1960', FR60, 'unknown'), ('1960', FR400, 'unknown'), ('1961', FR60, 'fits'), ('1961', FR240, 'block')]
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': 'produs/p%s/' % rid, 'host': HOSTS[h]} for rid, h, _ in cases])
+    assert [r['lvl'] for r in res] == [c[2] for c in cases], res

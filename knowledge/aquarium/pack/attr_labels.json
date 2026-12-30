@@ -3,6 +3,7 @@
  "tank_len_cm": "lungimea acvariului (cm)",
  "rated_tank_l": "volumul de acvariu recomandat (l)",
  "rated_tank_max_l": "volumul maxim de acvariu (l)",
+ "rated_tank_rec_l": "volumul de acvariu din recomandare (l)",
  "flow_lph": "debitul (l/h)",
  "heater_w": "puterea încălzitorului (W)",
  "light_tank_cm": "lungimea de acvariu a lămpii (cm)",

@@ -30,7 +30,7 @@
   "min": "sp.headpin_d.mm"
  },
  "msgs": {
-  "ok": "Se potrivește: acul de {min} mm trece prin gaura ta de {v.v|fmt} mm (cu joc).",
+  "ok": "Se potrivește: sârma acului, de {min} mm, trece prin gaura ta de {v.v|fmt} mm (cu joc). Capul trebuie să fie mai mare decât gaura.",
   "tol_lo": "Atenție: acul de {min} mm trece prin gaura ta de {v.v|fmt} mm, dar aproape fără joc (sub 0,1 mm); se poate bloca.",
   "below": "Nu se potrivește: acul de {min} mm este mai gros decât gaura ta de {v.v|fmt} mm."
  },

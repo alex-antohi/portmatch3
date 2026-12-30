@@ -695,40 +695,46 @@
   },
   {
    "role": "cord",
-   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*|\\bpret[\\s.-]?a[\\s.-]?porter|\\baccesorii de inchidere\\b",
    "to": "finished_cord",
    "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
   },
   {
    "role": "beading_wire",
-   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*|\\bpret[\\s.-]?a[\\s.-]?porter|\\baccesorii de inchidere\\b",
    "to": "finished_cord",
    "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
   },
   {
    "role": "elastic_cord",
-   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*|\\bpret[\\s.-]?a[\\s.-]?porter|\\baccesorii de inchidere\\b",
    "to": "finished_cord",
    "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
   },
   {
    "role": "flat_cord",
-   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*",
+   "re": "\\bcu\\s+(?:inchizat\\w*|incuietoa\\w*)|\\bcoliere\\s+cu\\s+inchizat\\w*|\\bpret[\\s.-]?a[\\s.-]?porter|\\baccesorii de inchidere\\b",
    "to": "finished_cord",
    "note": "review craft round 3 (2026-12-12): a finished cord or necklace with a clasp («Ață cerată 1.5mm, cu închizătoare, 45cm», «Fir siliconat pentru coliere cu închizătoare»): its ends and clasp do not pass a bead hole or a clasp eye; not a stringing cord"
   },
   {
    "role": "jewelry_clasp",
-   "re": "\\bcataram\\w*|\\binel\\w*\\s+carabin\\w*|\\bgeant\\w*|\\bgenti\\b|\\bposet\\w*|\\bportofel\\w*|\\bbreloc\\w*|\\bvartej\\b|\\brotativ\\w*|^caps[ae]\\b|\\bdecorativ\\w*|\\bclick[\\s-]?clack\\b",
+   "re": "\\bcataram\\w*|\\binel\\w*\\s+carabin\\w*|\\bgeant\\w*|\\bgenti\\b|\\bposet\\w*|\\bportofel\\w*|\\bbreloc\\w*|\\bvartej\\b|\\brotativ\\w*|^caps[ae]\\b|(?<!toggle )\\bdecorativ\\w*|\\bclick[\\s-]?clack\\b",
    "to": "bag_hardware",
    "note": "review craft round 3 (2026-12-12): bag and key-fob hardware (buckles, carabiner rings, swivels, bag closures, purse frames) is not a jewelry clasp"
   },
   {
    "role": "jewelry_clasp",
    "re": "^carabin\\w*",
-   "page_re": "\\b(?:genti|posete?|geant\\w*|breloc\\w*|chei)\\b",
+   "page_re": "\\b(?:genti|posete?|geant\\w*|breloc\\w*|chei|latime\\s+orificiu(?:lui)?\\s+de\\s+trecere)\\b",
    "to": "bag_hardware",
    "note": "review craft round 3 (2026-12-12): a carabiner whose page names bags, purses or key fobs"
+  },
+  {
+   "role": "jewelry_clasp",
+   "re": "^carabin\\w*[^|]{0,30}?(?<![\\d.,x])[3-9]\\d(?:[.,]\\d+)?\\s*(?:mm\\s*)?x\\s*\\d",
+   "to": "bag_hardware",
+   "note": "review craft round 4: a carabiner 30 mm long or more («35x13mm») is bag or key-fob hardware, not a jewelry clasp"
   },
   {
    "role": "jewelry_clasp",

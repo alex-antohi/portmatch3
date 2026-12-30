@@ -27,7 +27,7 @@
   ],
   "re": [
    "(?<![a-zăâîșț])(?:g[aă]ur\\w*|orifici\\w*|hole|perforati\\w*)\\s*(?:(?:mare|mic[aă]|larg[aă]|interioar[aă]|rotund[aă]|p[aă]trat[aă]|triunghiular[aă]|cristal\\w*|m[aă]rgele\\w*|m[aă]soar[aă]|este|are|prindere|bucl[aă] de prindere|(?:pentru\\s+)?zale\\w*)\\s*)?(?:de\\s*|:\\s*|=\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
-   "^(?![\\s\\S]*g[aă]ur)[\\s\\S]*?(?<![a-zăâîșț])(?:diametr\\w*\\s+interior\\w*|interior\\w*)\\s*(?:de\\s*|:\\s*|=\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
+   "^(?![\\s\\S]*g[aă]ur)(?![\\s\\S]*(?:cabo(?:ch|s)on|baz[aă]\\s+(?:de\\s+)?(?:pandantiv|medalion)|ad[aâ]ncime))[\\s\\S]*?(?<![a-zăâîșț])(?:diametr\\w*\\s+interior\\w*|interior\\w*)\\s*(?:de\\s*|:\\s*|=\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×\\d])",
    "(?<![a-zăâîșț0-9])g\\s*:\\s*(\\d+[.,]\\d+)(?:\\s*mm)?(?![.,]?\\d)(?!\\s*[x×])",
    "(?<![a-zăâîșț0-9])g\\s*:\\s*(\\d+)\\s*mm\\b(?!\\s*[x×\\d])",
    "(?<![a-zăâîșț])(?:g[aă]ur[aăi]?|g\\s*:)\\s*(?:de\\s*|:\\s*)?(\\d+(?:[.,]\\d+)?)\\s*m$"
@@ -38,18 +38,33 @@
   "veto": [
    {
     "name": "half_drilled",
-    "re": "\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bg[aă]urit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jum[aă]tate\\b|\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)",
+    "re": "\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bg[aă]urit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jum[aă]tate\\b|(?<!pentru )(?<!pt )(?<!pt\\. )\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)",
     "basis": "physical: a half-drilled bead (for glue-on pins) has no through hole; no cord or wire passes; «perle cu un orificiu» = the maker type 5816 / 5818 (half-drilled, class N23m)"
    },
    {
+    "name": "companion_bead_hole",
+    "re": "\\b(?:pentru|pt\\.?)\\s+(?:o\\s+)?(?:perl|margel|margea)\\w*[^.|]{0,40}?\\bcu\\s+(?:o|un|1)\\s+(?:singur[aă]?\\s+)?(?:g[aă]ur[aă]|orificiu)\\b",
+    "basis": "identity: «pentru perle cu o gaură de N mm» describes the bead that goes on the finding, not a hole of this product"
+   },
+   {
     "name": "no_hole",
-    "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
+    "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur|orifici)(?!\\w*\\s+(?:de|pentru)\\s+coas)\\w*|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
     "basis": "physical: the page says there is no hole"
    },
    {
     "name": "locket",
     "re": "\\bcutiut\\w*|\\blocket\\b|\\bmedalion\\w*\\s+(?:care\\s+)?se\\s+deschide\\b",
     "basis": "review craft round 3 (2026-12-12): a locket («Pandantiv cutiuță», a medallion that opens): its «diametru interior» is the box inside, not the hole a cord goes through"
+   },
+   {
+    "name": "disc_size",
+    "re": "(?:\\d|dou[aă]|trei)\\s+g[aă]uri\\s+(?:1\\d|[2-9]\\d)(?:[.,]\\d+)?\\s*mm",
+    "basis": "review craft round 4: «2 găuri 16,5 mm», «două găuri 21 mm» on a disc link: the figure after the count, with no «de», is the disc diameter"
+   },
+   {
+    "name": "size_and_hole",
+    "re": "(?:g[aă]ur\\w*|orifici\\w*)\\s*(?:de\\s*|:\\s*)?(?:[3-9](?:[.,]\\d+)?|\\d{2}(?:[.,]\\d+)?)\\s*mm\\s*[,;~]?\\s*(?:(?!gros|diam|lung|l[aă]t|in[aă]l|pentru|pt\\b|de\\b)[a-zăâîșț]+\\s*,?\\s*){0,2}(?<![\\d.,])[0-2](?:[.,]\\d+)?\\s*mm\\b|g[aă]ur\\w*\\s*\\d{2}(?:[.,]\\d+)?\\s*mm\\s*~\\s*\\d(?:[.,]\\d+)?\\s*mm",
+    "basis": "review craft round 4: «gaură de 4 mm, 0,8 mm», «gaură 20 mm, 2 mm», «gaură 6mm ciclam 1mm»: two figures after «gaură», the larger is the bead size; which one is the hole is not stated, so unknown"
    }
   ],
   "re_by_role": {
@@ -65,7 +80,7 @@
   },
   "no_bare_number": true,
   "spec_re": [
-   "^\\s*(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*$"
+   "^\\s*(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(?:((?:[0-2]?\\d|30)(?:[.,]\\d+)?)|(\\d+(?:[.,]\\d+)?)\\s*mm)\\s*$"
   ]
  },
  "hole_range": {
@@ -135,12 +150,17 @@
   "veto": [
    {
     "name": "half_drilled",
-    "re": "\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bg[aă]urit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jum[aă]tate\\b|\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)",
+    "re": "\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bg[aă]urit\\w*\\s+(?:doar\\s+)?(?:pe\\s+)?jum[aă]tate\\b|(?<!pentru )(?<!pt )(?<!pt\\. )\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)",
     "basis": "physical: a half-drilled bead (for glue-on pins) has no through hole; no cord or wire passes; «perle cu un orificiu» = the maker type 5816 / 5818 (half-drilled, class N23m)"
    },
    {
+    "name": "companion_bead_hole",
+    "re": "\\b(?:pentru|pt\\.?)\\s+(?:o\\s+)?(?:perl|margel|margea)\\w*[^.|]{0,40}?\\bcu\\s+(?:o|un|1)\\s+(?:singur[aă]?\\s+)?(?:g[aă]ur[aă]|orificiu)\\b",
+    "basis": "identity: «pentru perle cu o gaură de N mm» describes the bead that goes on the finding, not a hole of this product"
+   },
+   {
     "name": "no_hole",
-    "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
+    "re": "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur|orifici)(?!\\w*\\s+(?:de|pentru)\\s+coas)\\w*|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*",
     "basis": "physical: the page says there is no hole"
    }
   ],
@@ -168,7 +188,7 @@
   ],
   "enum": {
    "da": [
-    "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur\\w*|orifici\\w*)|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*|\\bf[aă]r[aă] (?:g[aă]ur\\w*|orifici\\w*)\\b|\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)"
+    "\\bnu (?:are|au) (?:nicio |niciun )?(?:g[aă]ur|orifici)(?!\\w*\\s+(?:de|pentru)\\s+coas)\\w*|\\bnu (?:poate|pot) fi [iî]n[sș]ira\\w*|\\bf[aă]r[aă] (?:g[aă]ur\\w*|orifici\\w*)\\b|\\bsemi[\\s-]?g[aă]urit\\w*|\\bhalf[\\s-]?drilled\\b|(?<!pentru )(?<!pt )(?<!pt\\. )\\bperl\\w*\\b[^.|]{0,60}?\\bcu (?:un|1) (?:singur )?orificiu\\b(?!\\s*mare)"
    ]
   },
   "port": "no_through_hole",
@@ -176,7 +196,7 @@
   "enum_by_role": {
    "jewelry_blank": {
     "da": [
-     "^(?!.*\\b(?:baz[aăe]|pt|pentru|montur\\w*|link|pandantiv\\w*|tortit\\w*|cercei|inel)\\b).*\\b(?:hot[\\s-]?fix|rhinestone|cabo(?:ch|s)on\\w*|chaton\\w*|rivoli|flat[\\s-]?back)\\b"
+     "^(?!.*\\b(?:baz[aăe]|pt|pentru|montur\\w*|link|pandantiv\\w*|tortit\\w*|cercei|inel|distantier\\w*|margele|margea)\\b)(?!.*\\bgaur\\w*\\s*(?:de\\s*|:\\s*)?\\d).*\\b(?:hot[\\s-]?fix|rhinestone|cabo(?:ch|s)on\\w*|chaton\\w*|rivoli|flat[\\s-]?back)\\b"
     ]
    }
   }
@@ -543,5 +563,49 @@
   "to": "mm",
   "port": "ring_wire_mm",
   "note": "class R17m-4 (beads 17m, fresh crawl): the wire thickness of a jump ring («Zale 6 mm, 1 mm grosime», «grosime 0.8 mm»); only next to the word «grosime» and a one-digit figure («grosime 13 mm» on a 9 mm ring is a typo, not read)"
+ },
+ "head_d": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [
+   "diametru cap",
+   "diametru bila",
+   "cap",
+   "bila"
+  ],
+  "roles": [
+   "headpin"
+  ],
+  "re": [
+   "(?<![a-zăâîșț])(?:diametr\\w*\\s+)?(?:bumb\\w*|bil[aă]|bilei|bilu[tț][aăe]\\w*|bobi[tț][aăe]\\w*|cap(?:ului|ul)?)(?:\\s+diametr\\w*)?\\s*(?:de\\s*|:\\s*|=\\s*|-\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?([1-9](?:[.,]\\d+)?)\\s*mm\\b(?!\\s*(?:[x×]|grosime))",
+   "diametr\\w*\\s+(?:bil\\w*|cap\\w*|bumb\\w*)\\s*:\\s*([1-9](?:[.,]\\d+)?)(?![\\d.,])(?!\\s*(?:cm|mm))"
+  ],
+  "spec_re": [
+   "^\\s*([1-9](?:[.,]\\d+)?)\\s*(?:mm)?\\s*$"
+  ],
+  "no_bare_number": true,
+  "to": "mm",
+  "port": "head_mm",
+  "note": "review craft round 4: the head of a head pin («bumb 1.8mm», «bila: 1.6mm», «diametru cap: 3mm»), apart from the wire figure (headpin_d)"
+ },
+ "tube_mm": {
+  "type": "number",
+  "shape": {
+   "mm": "$v",
+   "q": "$q"
+  },
+  "keys": [],
+  "roles": [
+   "jewelry_clasp"
+  ],
+  "re": [
+   "^(?=[\\s\\S]*magneti)[\\s\\S]*?(?<![a-zăâîșț])(?:g[aă]ur\\w*|interior\\w*)\\s*(?:de\\s*|:\\s*)?(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(\\d+(?:[.,]\\d+)?)\\s*mm\\b(?!\\s*[x×])"
+  ],
+  "to": "mm",
+  "port": "tube_mm",
+  "note": "review craft round 4: the hole of a magnetic clasp is the tube the thread is glued in (the thin-thread warning clasp_tube_thin)"
  }
 }
