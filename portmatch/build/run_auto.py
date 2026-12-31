@@ -41,9 +41,18 @@ def stage_ai_answers(shop_id, out):
     return done
 
 
+def _map_at(p):
+    """the time of the newest answer in a category_map.json / key_map.json ('' = none)"""
+    try: by = json.loads(p.read_text(encoding='utf-8')).get('by') or {}
+    except (ValueError, AttributeError): return ''
+    return max((b.get('at') or '' for b in by.values()), default='')
+
+
 def _stage_file(f, t):
     """copy a stored AI file into the build; answers.jsonl lines and ai_reads.json reads already in the build are kept
-    (merged by key, the build wins): a session agent may have answered there after the last save to shops/<id>/ai"""
+    (merged by key, the build wins): a session agent may have answered there after the last save to shops/<id>/ai.
+    For the same reason a category_map.json / key_map.json of the build stays when its answer is newer than the stored one"""
+    if t.exists() and f.name in ('category_map.json', 'key_map.json') and _map_at(t) > _map_at(f): return
     if not t.exists() or f.name not in ('answers.jsonl', 'ai_reads.json'):
         shutil.copyfile(f, t); return
     if f.name == 'ai_reads.json':
