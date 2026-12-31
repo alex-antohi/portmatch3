@@ -27,6 +27,8 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 - Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`, lighting `g`, bearings `r`.
 - Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/`. Reason for most: the bare domain redirects to its own `www` address, and the fetcher treats another host as a stop. Alex decides.
 
+- Market `fasteners` (bolts, nuts, anchors) was tried and parked before any pack: 34 candidates gave 3 feeds, and only 1 of them is a specialist. The specialists have no public feed; a page crawl of them is the only way on. Lists: `scan/candidates_fasteners*_2026-12-31.csv` in the data folder.
+
 ### How a new shop goes in
 1. `shops/<id>/shop.json` and `crawl.json`, then a dry run with 5 pages, then the full read. A dry run with 0 rows and "cap reached" can mean that sitemap discovery used the whole cap: read `pages.jsonl` before you drop the shop.
 2. `python -m portmatch.flow.cli next <id>` builds and exports the AI questions; session mode: an agent answers them, code checks each answer; `next` again.
@@ -46,7 +48,7 @@ Scan (feeds first) -> evidence with quotes -> role and port design (one advisor)
 ### Generic engine work that would help every market (not done)
 - A title and a text that contradict each other must give unknown. Today the title wins.
 - The attribute reader uses only the first match in a sentence.
-- The fetcher has no overall time limit for one request (one shop hung a scan).
+- The fetcher has no overall time limit for one request (one shop hung a scan). Since da4529b a scan that is cut off keeps its finished shops and goes on from there.
 - A verdict for a product with several variants on one page.
 - A pack-level check of an AI answer against the title.
 - `next` does not import a second answer to a value or category question.

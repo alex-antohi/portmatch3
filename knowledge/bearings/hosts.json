@@ -2,11 +2,15 @@
  "market": "bearings",
  "note": "Typical buyers for tests; values are written or measured on the old part.",
  "slots_of_the_market": [
+  "brg_c3",
+  "brg_c4",
   "brg_code",
+  "brg_extra",
   "brg_id",
   "brg_od",
   "brg_prefix",
   "brg_seal",
+  "brg_sfx",
   "brg_w",
   "or_cs",
   "or_id",
@@ -86,6 +90,18 @@
    "tb_form": "htd",
    "tb_len": 1000,
    "tb_width": 20
+  },
+  "Rulment 6206 2RS NR C3": {
+   "brg_code": 6206,
+   "brg_seal": "2rs",
+   "brg_sfx": "nr",
+   "brg_extra": "yes",
+   "brg_c3": "yes"
+  },
+  "Rulment 6310 ZZ C4": {
+   "brg_code": 6310,
+   "brg_seal": "zz",
+   "brg_c4": "yes"
   }
  },
  "host_sources": {
@@ -136,6 +152,14 @@
   "Curea HTD 8M 1000 x 20": [
    "https://uk.misumi-ec.com/en/techblog/product-usage/selecting-replacing-timing-synchronous-pulleys-rollers",
    "https://www.gates.com/content/dam/documents-library/catalogs/light-power-and-precision-manual.pdf"
+  ],
+  "Rulment 6206 2RS NR C3": [
+   "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf"
+  ],
+  "Rulment 6310 ZZ C4": [
+   "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf"
   ]
  }
 }

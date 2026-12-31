@@ -25,3 +25,12 @@ Roles: bearing, v_belt, oil_seal, o_ring, timing_belt. Chains and circlips are n
 - Round 2: the line «Coduri echivalente» gives the V-belt profile only.
 - Round 2: three O-ring numbers are inside x outside x section only when outside = inside + 2 x section (0.1 mm). The check of an AI answer reads the same way (`sum_re`, generic, in map_attrs).
 - Round 2: clutch bearings, «fără rulment», seat rings and linear-metre belts have no role.
+
+## Review 1 fixes
+- The buyer has N, NR or other letters, C3 or C4, and the page does not state them: warn. No block, because we have no source.
+- `brg_sfx` names the letters (N, NR, K, E, EC, M, J, TN9, W33). `brg_c4` is new. `brg_extra` and `brg_c3` keep their meaning.
+- A code glued to 2RS is read only when the rest is a known code form (`62092RS` = 6209 and 2RS).
+- KC and «fără arc» give the type `kc`. VB and VC keep their own code. Buyer type known and page type unknown: warn.
+- V-belt: the cues 10/Z, 13/A, 17/B, 22/C, 32/D, 40/E give the profile (title or shop category). D and E block the other profiles, as each profile group does.
+- Same base number and another printed size: unknown (one page size is wrong), not block.
+- «Cămașă» and «bucșe» without a bearing number have no role.

@@ -48,11 +48,35 @@
   }
  },
  {
+  "key": "brg_sfx",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "literele din codul tău",
+  "label_product_ro": "literele din cod",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
   "key": "brg_c3",
   "kind": "enum",
   "unit": null,
   "label_ro": "joc intern C3",
   "label_product_ro": "jocul intern C3",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_c4",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "joc intern C4",
+  "label_product_ro": "jocul intern C4",
   "side": "buyer",
   "fit_mode": null,
   "types": {

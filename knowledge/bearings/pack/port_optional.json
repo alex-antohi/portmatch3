@@ -1,6 +1,8 @@
 [
  "brg_prefix",
  "brg_extra",
+ "brg_sfx",
+ "brg_c4",
  "brg_c3",
  "brg_seal",
  "vb_width",

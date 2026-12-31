@@ -267,12 +267,11 @@ EXPECT = [
 ]
 
 
-@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
-def test_engine_verdicts(pack):
+def verdicts(pack, table, expect):
     from portmatch.engine import bundle, run
-    names = list(ROWS)
-    rows = [R(i, ROWS[n][1]) for i, n in enumerate(names)]
-    roles = {str(i): ROWS[n][0] for i, n in enumerate(names)}
+    names = list(table)
+    rows = [R(i, table[n][1]) for i, n in enumerate(names)]
+    roles = {str(i): table[n][0] for i, n in enumerate(names)}
     mapped, _ = map_attrs.map_all(rows, pack, roles)
     shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
     data, _ = make_data.build_data(rows, roles, mapped, pack, shop, {r['id']: 'title' for r in rows})
@@ -281,7 +280,13 @@ def test_engine_verdicts(pack):
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'engine.js'
         p.write_text(js, encoding='utf-8')
-        res = run.evaluate(p, [{'u': rows[names.index(n)]['url'][len(shop['url_base']):], 'host': h} for n, h, _ in EXPECT])
+        res = run.evaluate(p, [{'u': rows[names.index(n)]['url'][len(shop['url_base']):], 'host': h} for n, h, _ in expect])
+    return res
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts(pack):
+    res = verdicts(pack, ROWS, EXPECT)
     wrong = [(n, h, lvl, r.get('lvl'), r.get('msg'), r.get('err')) for (n, h, lvl), r in zip(EXPECT, res) if r.get('lvl') != lvl]
     assert not wrong, '\n'.join(map(str, wrong))
 
@@ -300,7 +305,7 @@ def test_research_files(pack):
 
 
 @pytest.mark.parametrize('line,profile', [('Coduri echivalente: B', 'b'), ('Coduri echivalente: B 98', 'b'), ('Coduri echivalente: SPA', 'spa'), ('Coduri echivalente:A', 'a'),
-                                          ('Coduri echivalente: 32/D', None), ('Coduri echivalente: 25', None)])
+                                          ('Coduri echivalente: 32/D', 'd'), ('Coduri echivalente: 25', None)])
 def test_v_belt_profile_from_the_equivalent_code_line(line, profile):
     row = dict(R(1, 'Curea transmisie 2500 mm'), facts=[['Material: cauciuc'], [line], ['La = Li + 51 mm']])
     del row['desc']
@@ -345,3 +350,72 @@ def test_o_ring_with_three_numbers_is_id_od_section(text, d, cs):
         assert [v for vals, _ in map_attrs.find_numbers(syn[key], text) for v in vals] == ([] if want is None else [want]), key
     sp = one(text if text.startswith('O-ring') else 'O-ring ' + text, 'o_ring')
     assert (sp.get('or_id'), sp.get('or_cs')) == (d, cs)
+
+
+@pytest.mark.parametrize('title,code,seal', [
+    ('Rulment 62092RS', 6209, '2rs'), ('Rulment UTB62072RS', 6207, '2rs'), ('Rulment 622042RS', 62204, '2rs'), ('Rulment 6082RS', 608, '2rs'),
+    ('Rulment 6202RS', 6202, '2rs'), ('Rulment 6210 ZZNR SKF', 6210, 'zz'), ('Rulment 6206 2RSNR', 6206, '2rs'),
+])
+def test_glued_suffixes(title, code, seal):
+    sp = one(title, 'bearing')
+    assert (sp.get('brg_code'), sp.get('brg_seal')) == (code, seal), sp
+
+
+@pytest.mark.parametrize('title,sfx', [('Rulment 6210 ZZNR SKF', 'nr'), ('Rulment 6311 NRC3 SKF', 'nr'), ('Rulment 6206 2RS NR SKF', 'nr'), ('Rulment 6206 2RSNR', 'nr'), ('Rulment 6314N', 'n')])
+def test_snap_ring_letters(title, sfx):
+    sp = one(title, 'bearing')
+    assert (sp.get('brg_sfx'), sp.get('brg_extra')) == (sfx, 'yes'), sp
+
+
+def test_c3_glued_to_nr_and_c4():
+    assert one('Rulment 6311 NRC3 SKF', 'bearing').get('brg_c3') == 'yes'
+    assert one('Rulment 6310 ZZ/C4', 'bearing').get('brg_c4') == 'yes'
+
+
+@pytest.mark.parametrize('title', ['Simering 45x52x4 KC', 'Simering fara arc 45x52x4'])
+def test_seal_without_spring(title):
+    assert one(title, 'oil_seal').get('seal_type') == 'kc'
+
+
+@pytest.mark.parametrize('cue,profile', [('10x/Z', 'z'), ('13x/A', 'a'), ('17x/B', 'b'), ('22x/C', 'c'), ('32x/D', 'd'), ('40x/E', 'e'), ('32/D', 'd'), ('40/E', 'e')])
+def test_v_belt_profile_cue_in_title_and_category(cue, profile):
+    assert one('Curea %s 2500 Li' % cue, 'v_belt').get('vb_profile') == profile
+    row = dict(R(1, 'Curea 2500 Li'), categories=['Curele trapezoidale %s' % cue])
+    assert map_attrs.map_all([row], load_pack(MARKET), {'1': 'v_belt'})[0]['1']['sp'].get('vb_profile') == profile
+
+
+@pytest.mark.parametrize('title', ['CAMASA RULMENT', 'Bucse L3408', 'Camasa rulment ax spate'])
+def test_bush_and_sleeve_have_no_role(title):
+    assert role_of(title) in ('drop', 'uncertain')
+
+
+ROWS2 = {
+    'plain': ('bearing', 'Rulment 6206 2RS SKF'), 'c3': ('bearing', 'Rulment 6206 2RS C3'), 'nr': ('bearing', 'Rulment 6206 2RS NR'),
+    'bad': ('bearing', 'Rulment 6013 2RS 65x100x18'), 'badw': ('bearing', 'Rulment 6002 2RS 15x32x8'),
+    'kc': ('oil_seal', 'Simering 45x52x4 KC'), 'notype': ('oil_seal', 'Simering 45x52x4'),
+}
+S6 = {'brg_code': 6206, 'brg_seal': '2rs'}
+KS = {'seal_id': 45, 'seal_od': 52, 'seal_w': 4}
+EXPECT2 = [
+    ('plain', S6, 'fits'), ('plain', dict(S6, brg_sfx='nr', brg_extra='yes'), 'warn'), ('plain', dict(S6, brg_extra='yes'), 'warn'),
+    ('plain', dict(S6, brg_c3='yes'), 'warn'), ('plain', dict(S6, brg_c4='yes'), 'warn'), ('c3', dict(S6, brg_c3='yes'), 'fits'), ('c3', dict(S6, brg_c4='yes'), 'warn'),
+    ('nr', S6, 'warn'),
+    ('bad', {'brg_code': 6013, 'brg_id': 65, 'brg_od': 100, 'brg_w': 18}, 'fits'),
+    ('bad', {'brg_code': 6013, 'brg_id': 65, 'brg_od': 60, 'brg_w': 18}, 'unknown'),
+    ('badw', {'brg_code': 6002, 'brg_id': 15, 'brg_od': 32, 'brg_w': 9}, 'unknown'),
+    ('bad', {'brg_id': 65, 'brg_od': 60}, 'block'), ('bad', {'brg_code': 6014, 'brg_id': 70, 'brg_od': 110}, 'block'),
+    ('kc', dict(KS, seal_type='tc'), 'warn'), ('notype', dict(KS, seal_type='tc'), 'warn'), ('notype', KS, 'fits'),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts_review_1(pack):
+    res = verdicts(pack, ROWS2, EXPECT2)
+    wrong = [(n, h, lvl, r.get('lvl'), r.get('msg'), r.get('err')) for (n, h, lvl), r in zip(EXPECT2, res) if r.get('lvl') != lvl]
+    assert not wrong, '\n'.join(map(str, wrong))
+    assert 'NR' in res[1]['msg'] and 'C3' in res[3]['msg']
+
+
+@pytest.mark.parametrize('code', ['VB', 'VC'])
+def test_springless_type_code_stays(code):
+    assert one('Simering fara arc 45x52x4 %s' % code, 'oil_seal').get('seal_type') == code.lower()
