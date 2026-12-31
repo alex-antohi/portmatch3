@@ -1,8 +1,8 @@
 [
  {
   "rule": "head_thread",
-  "text": "Does a maker say that a head with another thread size, pitch, direction or nut/bolt must not be used?",
-  "why": "Two searches found no such text: the rule only warns."
+  "text": "Does a maker say that a head with another thread direction, or a nut in place of a bolt, must not be used?",
+  "why": "One source names the direction and none names nut or bolt: these two cases only warn. Another diameter or pitch blocks."
  },
  {
   "rule": "chain_gauge",

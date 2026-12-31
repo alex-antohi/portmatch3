@@ -1314,8 +1314,8 @@
        "path": "h.head_thread"
       }
      },
-     "lvl": "warn",
-     "msg": "Atenție: filetul capului este {sp.head_thread|lab:head_thread}, axul tău are {h.head_thread|lab:head_thread}."
+     "lvl": "block",
+     "msg": "Nu se potrivește: filetul capului este {sp.head_thread|lab:head_thread}, axul tău are {h.head_thread|lab:head_thread}."
     },
     {
      "when": {
@@ -1399,14 +1399,20 @@
      "msg": "Se potrivește: {sp.head_thread|lab:head_thread}, {sp.head_dir|lab:head_dir}, {sp.head_gender|lab:head_gender}."
     }
    ],
-   "evidence_id": "echo_thread",
+   "evidence_id": "parktool_thread_match",
    "evidence_ids": [
+    "parktool_thread_match",
+    "trojan_thread_match",
+    "nist_h28_thread",
     "echo_thread",
     "husq_shaft_m12",
     "husq_adapters"
    ],
-   "evidence_url": "https://www.echo-latinamerica.com/getattachment/cf0a77ff-e3e6-4c83-a349-7e2ceb5a4a2d/filev2_",
-   "evidence_quote": "Thread Left-handed M10 x 1.25"
+   "evidence_url": "https://www.parktool.com/en-us/blog/repair-help/basic-thread-concepts",
+   "evidence_quote": "For threads to interchange and match, both the diameter and pitch must match.",
+   "src": {
+    "text": "Un filet se înșurubează doar pe un ax cu același diametru și același pas."
+   }
   }
  ]
 }

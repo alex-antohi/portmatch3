@@ -25,7 +25,9 @@ CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 ROLES = {'saw_chain', 'guide_bar', 'chain_file', 'trimmer_line', 'trimmer_head', 'brush_disc'}
 MAKERS = {'ssc.stihl.com', 'www.stihl.co.uk', 'www.husqvarna.com', 'www-static-nw.husqvarna.com', 'oregonproducts.com',
           'www.oregonproducts.com', 'www.echo-usa.com', 'www.echo-latinamerica.com',
-          'www.stihlusa.com', 'cdn.makitatools.com', 'www.greenworkstools.com'}
+          'www.stihlusa.com', 'cdn.makitatools.com', 'www.greenworkstools.com',
+          # thread standards and fastener makers (head_thread)
+          'www.parktool.com', 'www.trojansf.co.uk', 'nvlpubs.nist.gov'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
 
@@ -106,9 +108,10 @@ def _can_block(r):
 
 def test_only_the_design_blocks(pack):
     """pitch, a chain thicker than the groove, a hole smaller than the shaft; after the first blind set also 2+ drive links,
-    a line thicker than the head's maximum, a disc above the machine's maximum and a metal disc on a machine that takes none"""
+    a line thicker than the head's maximum, a disc above the machine's maximum, a metal disc on a machine that takes none and a head with another
+    thread diameter or pitch"""
     assert {r['id'] for r in rules_of(pack) if _can_block(r)} == {'chain_pitch', 'bar_pitch', 'chain_gauge', 'bar_gauge', 'disc_bore',
-                                                                  'chain_links', 'line_max', 'disc_max', 'metal_disc'}
+                                                                  'chain_links', 'line_max', 'disc_max', 'metal_disc', 'head_thread'}
 
 
 def test_every_rule_has_evidence(pack):
@@ -470,7 +473,7 @@ EXPECT = [   # (row, host, level, deciding slot or None)
     ('d_plastic', dict(CUT, takes_metal_disc='no'), 'warn', 'metal'),
     ('d_ok', {'cutter_bore_mm': '25.4'}, 'unknown', 'disc'),
     ('h_ok', THR, 'fits', None),
-    ('h_right', THR, 'warn', 'thread'), ('h_m8', THR, 'warn', 'thread'),   # false fit 9
+    ('h_right', THR, 'warn', 'thread'), ('h_m8', THR, 'block', 'thread'),   # false fit 9
     ('h_uni', THR, 'unknown', 'thread'), ('h_nodir', THR, 'unknown', 'thread'), ('h_nothread', THR, 'unknown', 'thread'),
     ('h_ok', {'head_thread': 'M10x1.25'}, 'unknown', 'thread'),
 ]

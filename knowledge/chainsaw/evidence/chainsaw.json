@@ -507,6 +507,36 @@
    "source_kind": "maker",
    "read": "2026-12-31",
    "note": "Makita XRU11 trimmer manual: a machine that takes no metal blade."
+  },
+  {
+   "id": "parktool_thread_match",
+   "url": "https://www.parktool.com/en-us/blog/repair-help/basic-thread-concepts",
+   "quote": "For threads to interchange and match, both the diameter and pitch must match.",
+   "rules": [
+    "head_thread"
+   ],
+   "read": "2026-12-31",
+   "note": "Park Tool (tool maker): diameter and pitch."
+  },
+  {
+   "id": "trojan_thread_match",
+   "url": "https://www.trojansf.co.uk/technical/metric-threads",
+   "quote": "both components must be the same nominal diameter and the same pitch",
+   "rules": [
+    "head_thread"
+   ],
+   "read": "2026-12-31",
+   "note": "Trojan Special Fasteners (fastener maker): «The rule is absolute»."
+  },
+  {
+   "id": "nist_h28_thread",
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook28-1969p1.pdf",
+   "quote": "mechanically interchangeable with American National threads of the same diameter and pitch",
+   "rules": [
+    "head_thread"
+   ],
+   "read": "2026-12-31",
+   "note": "NBS Handbook H28 (standard): said of Unified threads; it supports the rule, it does not state it for metric threads."
   }
  ]
 }

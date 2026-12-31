@@ -16,7 +16,7 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 | P6 | The disc hole goes on the shoulder of the cutter shaft: a smaller hole does not go on; a larger one needs a reducer | `disc_bore` | physical | block when smaller, warn with a stated reducer | husq_bore, stihl_bore, oregon_reducer |
 | P7 | A disc above the machine's largest approved diameter must not be mounted | `disc_max` | safety | block above the maximum | makita_disc_surpass, stihl_disc_max |
 | P8 | A machine that takes no metal blade must not get one | `metal_disc` | safety | block when the page says the disc is metal, else warn | echo_no_metal_blade, makita_no_metal_blade, husq_disc_approved |
-| P9 | A head screws on one shaft thread: diameter, pitch, direction, nut or bolt | `head_thread` | physical | warn when different | echo_thread, husq_shaft_m12, husq_adapters |
+| P9 | A head screws on one shaft thread: diameter, pitch, direction, nut or bolt | `head_thread` | physical | block for another diameter or pitch; warn for another direction or nut/bolt | parktool_thread_match, trojan_thread_match, nist_h28_thread, echo_thread, husq_shaft_m12, husq_adapters |
 
 ## Research rules: kept, changed, refuted, dropped
 | rule | what happened | why |
@@ -32,7 +32,7 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 | `disc_bore` | kept | 25 against 25,4 is unknown; chain and flail discs are never a fit |
 | `disc_max` | changed | round 1 warned (one maker); a second maker forbids a larger blade: block |
 | `metal_disc` | changed | round 1 warned; two makers forbid a metal blade on a machine that takes none: block when the page says metal |
-| `head_thread` | changed | block became warn; a universal head with adapters is never a fit |
+| `head_thread` | changed | another diameter or pitch blocks (three thread sources); direction and nut/bolt only warn; a universal head with adapters is never a fit |
 | `sprocket_pitch` | dropped | the role sprocket was dropped: too few products and no publishable port |
 | `mower_len` | dropped | the role mower blade was dropped: no sourced length tolerance |
 
