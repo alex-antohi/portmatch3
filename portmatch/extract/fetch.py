@@ -33,7 +33,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -165,28 +164,69 @@ def safe_url(url: str) -> str:
     return urllib.parse.quote(url, safe=":/?&=%#+,;@!$'()*[]~-._")
 
 
+def robots_groups(robots: str) -> list[tuple[list[str], list[tuple[str, str]]]]:
+    """The groups of a robots.txt: [(agents, [(rule, value)])]; rule = 'allow', 'disallow' or 'crawl-delay'."""
+    groups: list[tuple[list[str], list[tuple[str, str]]]] = []
+    for line in robots.splitlines():
+        line = line.split('#', 1)[0].strip().lstrip('\ufeff')
+        m = re.match(r'(?i)(user-agent|disallow|allow|crawl-delay)\s*:\s*(.*)$', line)
+        if not m:
+            continue
+        k, v = m.group(1).lower(), m.group(2).strip()
+        if k == 'user-agent':
+            if groups and not groups[-1][1]:
+                groups[-1][0].append(v)
+            else:
+                groups.append(([v], []))
+        elif groups:
+            groups[-1][1].append((k, v))
+    return groups
+
+
+class Robots:
+    """The per-path rules of a robots.txt, read as RFC 9309 says (the parser of the standard library reads only the first
+    `*` group and takes `*` and `$` in a path as plain characters).
+    All groups that name our agent count as one group; with none, all `*` groups count as one. The longest matching
+    rule wins; on a tie Allow wins. Crawl-delay: the largest of the group."""
+
+    def __init__(self, text: str):
+        self._groups = robots_groups(text)
+
+    def _rules(self, agent: str) -> list[tuple[str, str]]:
+        ua = agent.lower()
+        own = [r for names, rules in self._groups if any(n and n != '*' and n.lower() in ua for n in names) for r in rules]
+        named = any(n and n != '*' and n.lower() in ua for names, _ in self._groups for n in names)
+        return own if named else [r for names, rules in self._groups if '*' in names for r in rules]
+
+    def can_fetch(self, agent: str, url: str) -> bool:
+        u = urllib.parse.urlsplit(url)
+        path = urllib.parse.unquote((u.path or '/') + ('?' + u.query if u.query else ''))
+        best, ok = -1, True
+        for k, v in self._rules(agent):
+            if k == 'crawl-delay' or not v:
+                continue
+            end = v.endswith('$')
+            rx = '.*'.join(re.escape(x) for x in urllib.parse.unquote(v[:-1] if end else v).split('*')) + (r'\Z' if end else '')
+            if len(v) >= best and re.match(rx, path, re.S):
+                ok = k == 'allow' or (ok and len(v) == best)
+                best = len(v)
+        return ok
+
+    def crawl_delay(self, agent: str) -> float | None:
+        out = []
+        for k, v in self._rules(agent):
+            if k == 'crawl-delay' and re.fullmatch(r'\d+(?:\.\d+)?', v):
+                out.append(float(v))
+        return max(out) if out else None
+
+
 def robots_stop(robots: str) -> str | None:
     """Why robots.txt forbids the crawl as a whole, or None (port of v1 `robots_stop`, whole-site reading only).
 
     Prudent reading: a group with `Disallow: /` for "*", or for a named AI agent, stops. A `Content-Signal`
     line with `ai-input=no` stops. Per-path rules are not read here; `Fetcher.allowed` does that.
     """
-    groups: list[tuple[list[str], list[tuple[str, str]]]] = []
-    for line in robots.splitlines():
-        line = line.split('#', 1)[0].strip()
-        m = re.match(r'(?i)(user-agent|disallow|allow)\s*:\s*(.*)$', line)
-        if not m:
-            continue
-        k, v = m.group(1).lower(), m.group(2).strip()
-        if k == 'user-agent':
-            if groups and groups[-1][1]:
-                groups.append(([v], []))
-            elif groups:
-                groups[-1][0].append(v)
-            else:
-                groups.append(([v], []))
-        elif groups:
-            groups[-1][1].append((k, v))
+    groups = robots_groups(robots)
     for agents, rules in groups:
         whole = any(k == 'disallow' and v == '/' for k, v in rules)
         if whole and any(a == '*' for a in agents):
@@ -294,7 +334,7 @@ class Fetcher:
         self.requests_sent = 0
         self.max_requests = max_requests
         self._last: float | None = None
-        self._rp: urllib.robotparser.RobotFileParser | None = None
+        self._rp: Robots | None = None
         self.robots_text: str | None = None
         self.robots_sha256: str | None = None
         self.robots_status: int | None = None
@@ -320,12 +360,8 @@ class Fetcher:
         why = robots_stop(text)
         if why:
             raise CrawlStop(why, url)
-        rp = urllib.robotparser.RobotFileParser()
-        rp.parse(text.splitlines())
-        rp.modified()  # without it can_fetch() answers False for everything
-        self._rp = rp
-        cd = rp.crawl_delay(self.user_agent)
-        self.crawl_delay = float(cd) if cd is not None else None
+        self._rp = Robots(text)
+        self.crawl_delay = self._rp.crawl_delay(self.user_agent)
 
     @property
     def min_interval(self) -> float:

@@ -234,8 +234,7 @@ def test_default_opener_cut_body_is_a_fetch_error(monkeypatch):
         def __exit__(self, *a): return False
     monkeypatch.setattr(urllib.request, 'urlopen', lambda req, timeout=None: Resp())
     fx = Fetcher(ORIGIN, opener=FX.default_opener, sleep=lambda s: None)
-    fx._rp, fx.robots_status = __import__('urllib.robotparser').robotparser.RobotFileParser(), 200
-    fx._rp.parse([]); fx._rp.modified()
+    fx._rp, fx.robots_status = FX.Robots(''), 200
     with pytest.raises(FetchError):
         fx.fetch('/a')
 
@@ -334,6 +333,33 @@ def test_own_agent_group_disallow_path():
     with pytest.raises(UrlRefused):
         fx.fetch('/x/1')
     assert ORIGIN + '/x/1' not in f.urls()
+
+
+def test_robots_two_star_groups_count_as_one():
+    """a shop repeats `User-agent: *` further down with a delay and more rules: both groups count (RFC 9309, 2.2.1)"""
+    txt = b'User-agent: *\nDisallow: /a/\n\nUser-agent: OtherBot\nAllow: /\nCrawl-delay: 1\n\nUser-agent: *\nDisallow: /b/\nCrawl-delay: 10\n'
+    fx, f = make({}, robots=txt, delay=1.0)
+    assert not fx.allowed('/a/x') and not fx.allowed('/b/x') and fx.allowed('/c')
+    assert fx.min_interval == 10
+
+
+@pytest.mark.parametrize('path, ok', [
+    ('/x?filter_color=1', False), ('/x?a=1&filter_size=2', False), ('/x?page=2', True),     # `*` is any text
+    ('/doc/a.pdf', False), ('/doc/a.pdf?v=1', True),                                        # `$` is the end
+    ('/shop/open/x', True), ('/shop/x', False),                                             # the longest rule wins, in any order
+    ('/same', True),                                                                        # a tie: allow wins
+    ('/p%C4%83/x', False), ('/pă/x', False),                                                # the two spellings are one path
+])
+def test_robots_wildcards_and_the_longest_rule(path, ok):
+    txt = ('User-agent: *\nDisallow: /*?filter_\nDisallow: /*&filter_\nDisallow: /*.pdf$\nDisallow: /shop/\nAllow: /shop/open/\n'
+           'Disallow: /same\nAllow: /same\nDisallow: /pă/\nDisallow:\n').encode()
+    fx, _ = make({}, robots=txt)
+    assert fx.allowed(path) is ok
+
+
+def test_robots_a_group_for_our_name_replaces_the_star_group():
+    fx, _ = make({}, robots=b'User-agent: *\nDisallow: /a/\nCrawl-delay: 9\n\nUser-agent: portmatch-research\nDisallow: /b/\n', delay=1.0)
+    assert fx.allowed('/a/x') and not fx.allowed('/b/x') and fx.min_interval == 1.0
 
 
 def test_robots_fetch_uses_same_opener_and_agent():
