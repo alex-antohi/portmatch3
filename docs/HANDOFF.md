@@ -23,8 +23,8 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 
 ## State on 2026-12-31 (read this first)
 - Markets, shops, products, missing share, held-out results and open points: `docs/GOAL_STATUS.md` (the table at the top is the current truth). The rules a market must pass: `docs/GOAL_10_MARKETS.md`.
-- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks` (chosen by the lead, not yet confirmed by Alex).
-- Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`.
+- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks`, `lighting` (chosen by the lead, not yet confirmed by Alex).
+- Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`, lighting `g`.
 - Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/`. Reason for most: the bare domain redirects to its own `www` address, and the fetcher treats another host as a stop. Alex decides.
 
 ### How a new shop goes in
@@ -36,6 +36,12 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 
 ### How a new market goes in
 Scan (feeds first) -> evidence with quotes -> role and port design (one advisor) -> pack -> AI answers -> held-out set by an agent that never saw the pack -> check -> independent review -> fix -> publish. At most 2 pack rounds and 3 review rounds. Stop lines are in the goal file.
+
+### The reader fault of 2026-12-31 (fixed in 9771880)
+- The page reader took the text from JSON-LD and skipped the visible description and specification blocks. JSON-LD often holds only a short text. `page_blocks` in `portmatch/extract/rows.py` now merges both.
+- Only the shops added on 2026-12-31 that were still being set up were read again. Older page-crawled shops still have the short text. Feed shops are not affected.
+- Size of the effect, measured on a sample of saved pages: the rules find about 41 of about 739 missing port values in the new text (5 to 6 %; 3dprint 18 of 180). For four pet shops the AI answers on the new text added about 30 values and moved the missing share by 0.3 points.
+- Cost of reading old shops again: AI answers are keyed by the text, so new text opens new questions (sample: from 511 to 1,071). Alex decides.
 
 ### Generic engine work that would help every market (not done)
 - A title and a text that contradict each other must give unknown. Today the title wins.

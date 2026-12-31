@@ -395,7 +395,7 @@ DRAINS = [
     ('Teava PP canalizare 50 x 1.8 mm', ['50']), ('Teava PVC SN4 110 x 3.2 mm', ['110']), ('Cot PP 40 x 90*', ['40']),
     ('Cot 110, 15 grade PP', ['110']), ('Mufa 50 PP', ['50']), ('Reductie PP 110/50', ['110', '50']), ('Cot HT 50 45 grade', ['50']),
     ('Teu PVC 110/50/45°', ['110', '50']), ('Teava PP 50x250', ['50']), ('Geberit Silent-PP 110/0.5 teava PP', ['110']),
-    ('Cot PVC 90 grade', None), ('Teava PVC 315 x 7.7 mm', None),
+    ('Cot PVC 90 grade', None), ('Teava PVC 315 x 7.7 mm', ['315']),
 ]
 
 
@@ -696,3 +696,15 @@ def test_a_union_size_in_a_description_is_not_the_pump_thread(pack):
         assert any(re.search(v['re'], t, re.I) for v in final), t
     for t in ('Pompa de circulatie cu filet G 1 1/2', 'diametru racord aspiratie / refulare: 2"', 'diametru racorduri aspiratie / refulare: G1"'):
         assert not any(re.search(v['re'], t, re.I) for v in final), t
+
+
+# ---------------------------------------------------------------- faults of review round 2
+@pytest.mark.parametrize('title,want', [
+    ('Cot pp 40-90 easykit', ['40']), ('COT PVC 250-90 portocaliu', ['250']), ('Cot PP 110/90', ['110']), ('Cot PP 90/110', ['110']),
+    ('Cot PP 90-90', ['90']), ('Cot redus PP 90/50', ['50', '90']), ('Ramificatie PP 110/90', ['90', '110']),
+    ('Reductie 200-160 PVC', ['160', '200']), ('Reductie 250-160 PVC', ['160', '250']), ('Reductie PVC 200-110', ['110', '200']),
+    ('Reductie canal PVC d500x400', ['400', '500']), ('Reductie canal PVC d250x200', ['200', '250']), ('Reductie PVC 400 - 315', ['315', '400']),
+    ('Reductie PVC 160x200', ['160', '200']), ('Teava PVC D. 200 x 4.9mm', ['200']), ('Mufa KGM 315', ['315']),
+    ('Teava PVC 110 x 250', ['110']), ('Teava PVC 160 x 500 mm', ['160']), ('Reductie PP 110/50 L=250 mm', ['50', '110'])])
+def test_large_drain_sizes_and_elbow_angles(title, want):
+    assert sorted(one(title, 'drain_part').get('drain_mm') or [], key=int) == want
