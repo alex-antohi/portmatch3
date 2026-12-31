@@ -49,4 +49,11 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 | «picolo» is 3/8 LP; a disc is metal only when the title or table says so | shop words |
 | Bicycle, earthing and animal chains and carburettor nozzle files get no role | another market |
 | Two different values on one page (title, table, text) are unknown | no guess |
+| A title «sina lant …» is a guide bar; a title «lant drujba … se ascute cu pila …» is a saw chain | «sina lant» is the bar; the file size there is advice |
+| A drum titled «tambur fir» with 10 m or more is trimmer line; a drum for electric-fence wire and a sharpening kit get no role | another product |
+| A head for a named electric tool, or a head «fără filet», has no thread ports; «motocoasă electrică» without a model stays counted | the page must say it |
+| A reel («rola», 100 ft, 200 or more links) has no link count from any reading | a reel is cut to length |
+| A «72Z» code is not read as drive links | the pages that write it say «dinți»; no page shows that it counts links |
+| A disc size is read from a bare «255 mm» only in the title and in spec values; in the text only a labelled or dimension form | the text names other discs of the family |
+| A title «255 mm» with a text «254 x …» stays unknown | 254 and 255 may be nominal and real size of one blade, but we have no source for it; we set no tolerance |
 | Bar length is not a buyer slot | the same length has different link counts and no rule uses it |

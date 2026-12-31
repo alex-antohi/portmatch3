@@ -574,3 +574,95 @@ def test_a_metal_file_is_not_a_chain_file(pack):
 def test_a_title_count_against_another_count_in_the_text_is_unknown():
     assert 'saw_links' not in one('Lant drujba .325 6"37E', 'saw_chain', desc='Lant cu 28 pinteni, pas .325, grosime 1.3 mm')
     assert one('Lant drujba .325 1.3mm 56E', 'saw_chain', desc='Lant cu 56 zale, pas .325, grosime 1.3 mm')['saw_links'] == 56
+
+
+# ---------------------------------------------------------------- review findings (invented rows, titles seen as a class)
+def role_of(title, desc=''):
+    return classify_role.classify_row(R(1, title, desc=desc), load_pack(MARKET)['role_rules'])[0]
+
+
+def test_a_title_that_starts_with_sina_lant_is_a_guide_bar():
+    for t in ('sina lant 08S 3/8 40cm 1.3mm 55x  al Alpina 210-335', 'SINA LANT AL-KO 13 1,5.325  A095.33CM', 'sina lant 03S 3/8  20cm 1.3mm  33x'):
+        assert role_of(t) == 'guide_bar', t
+    assert role_of('Sina Oregon Kit 158PXBK095 + 2 Lanturi 21BPX064E') in ('drop', 'uncertain')
+
+
+def test_a_chain_that_names_the_file_for_it_is_a_chain():
+    t = 'lant drujba pas .325 latime 1.5mm 72 pinteni 36 dinti, la sina 45cm, se ascute cu pila 4.5mm'
+    assert role_of(t) == 'saw_chain'
+    assert one(t, 'saw_chain')['saw_pitch'] == '.325'
+    assert role_of('Pila ascutit lant drujba 4.5mm') == 'chain_file'
+
+
+D255 = 'Diametru: 255 mm/25.4 mm'
+
+
+@pytest.mark.parametrize('other', ['Pentru 230 mm: alt disc.', 'Varianta de 255 mm este mai mare.', 'Acelasi tip de disc, de 180 mm.',
+                                   'Cuțitul cu 2 dinți de 255 mm.', 'Prin ce diferă de discul cu lanț de drujbă de 235 mm?', '230 mm sau 255 mm?',
+                                   'Discul cu 3 lame de 260 mm.'])
+def test_another_disc_of_the_text_does_not_kill_the_title_size(other):
+    assert one('Disc motocoasa vidia 40 dinti, 305 mm', 'brush_disc', spec={'Diametru disc': '305 mm'}, desc=other).get('disc_mm') == 305
+
+
+def test_a_real_disc_contradiction_stays_unknown():
+    assert 'disc_mm' not in one('Disc Nakamura Vidia, 255 x 25,4 mm x 40T', 'brush_disc', spec={'Diametru disc': '230 mm'}, desc=D255)
+    assert 'disc_mm' not in one('Disc motocoasa 3 laturi 255 x 25.4mm', 'brush_disc', desc='Dimensiuni 254mm x 25.4mm x 1.4mm')
+    assert 'disc_mm' not in one('Disc motocoasa 230 x 25.4mm', 'brush_disc', desc='Diametru: 255 mm')
+    assert one('Disc motocoasa vidia', 'brush_disc', desc=D255).get('disc_mm') == 255
+    assert one('Disc motocoasa vidia 255 mm', 'brush_disc').get('disc_mm') == 255
+
+
+def test_a_reel_of_chain_takes_no_link_count_from_any_reading():
+    syn = load_pack(MARKET)['attr_synonyms']['saw_links']
+    for t, d in (('Lant la rola 30,5 m cu 1848 eclise', ''), ('Rola lant Oregon 20LPX-100R', ''), ('rola lant 3/8 1.3mm 100feet-1640zale', ''),
+                 ('Lant Oregon 21BPX', '1637 DL')):
+        assert map_attrs.final_veto(syn, R(1, t, desc=d)), t
+    assert not map_attrs.final_veto(syn, R(1, 'Lant drujba 3/8 LP 1.3 mm 50 zale', desc='Lant taiat din rola.'))
+
+
+def test_a_line_reel_is_line_not_a_head():
+    for t in ('Tambur fir motocoasa RURIS, 3 mm, 100 m', 'Tambur fir 2.4mm rotund 100m', 'Tambur fir 2.4 mm (patrat) 225m', 'Tambur fir 3.0mm (aluminiu) 105m'):
+        assert role_of(t) == 'trimmer_line', t
+    for t in ('Cap damil motocoasa M10x1.25 d2.4mm-5m', 'Tambur cu fir motocoasa 2.4mm x 15 m', 'tambur fir nylon trimer 2x4m/1.6mm motocoasa'):
+        assert role_of(t) == 'trimmer_head', t
+
+
+def test_a_drum_for_electric_fence_wire_has_no_role():
+    assert role_of('Tambur pentru fir, cu maner', 'Folosit pentru a stoca firul de gard electric.') in ('drop', 'uncertain')
+    assert role_of('Tambur pentru fir motocoasa', 'Nu se foloseste langa un gard electric.') == 'trimmer_head'
+
+
+def test_a_sharpening_kit_is_not_a_file():
+    for t in ("Kit Oregon pentru ascutire 325'' - pila 4,8 mm", 'set ascutire lant 3/8 (pila rotunda 5.6mm,maner lemn,sablon)'):
+        assert role_of(t) in ('drop', 'uncertain'), t
+    assert role_of('Set 3 pile ascutit lant drujba, diametru 4 mm') == 'chain_file'
+    assert role_of('Set 3 Pile Ascutire Lant Drujba, 3.5mm') == 'chain_file'
+
+
+def test_a_head_for_a_named_electric_tool_has_no_thread_port(pack):
+    for t, d in (('Mosor trimmer electric 6mm', 'Mosor trimmer electric NAC, N1E, SPK-500, TE50-SP gaura 6 mm.'),
+                 ('CAP CU FIR 1,6MM UR3000', 'Compatibilitate: trimmer electric Makita UR3000'), ('Cap de trimmer A15B - pentru modelul 110iL', '')):
+        assert one(t, 'trimmer_head', desc=d).get('head_no_thread') == 'yes', t
+    for t, d in (('Cap fir trimmy motocoasa electrica MODEL 1', ''), ('Tambur cu fir motocoasa electrica interior 8mm', ''),
+                 ('Cap motocoasa cu fir', 'Pentru motocoasa pe benzina FS 55.')):
+        assert 'head_no_thread' not in one(t, 'trimmer_head', desc=d), t
+    for port in ('head_thread', 'head_dir', 'head_gender'):
+        assert pack['port_applies'][port] == {'trimmer_head': {'head_no_thread': 'no'}}
+
+
+@pytest.mark.parametrize('desc,want', [('perie sarma pentru motocoasa de umar 150mm (6), model X.', 150), ('motocositoare cu videa, dublu sens, 230mm.', 230),
+                                       ('Ø gaurii centrale (ax) = 1” = 25,4 mm / Ø exterior = 9 “ = 225 mm / Dinți = 8', 225)])
+def test_a_disc_size_of_the_text_is_still_read_when_the_title_has_none(desc, want):
+    assert one('Disc circular cu vidia pentru motocoasa', 'brush_disc', desc=desc).get('disc_mm') == want
+
+
+def test_a_long_saw_chain_is_not_a_reel(pack):
+    syn = pack['attr_synonyms']['saw_links']
+    final = dict(syn, veto=[v for v in syn['veto'] if v.get('final')])
+    for n in (104, 110):
+        assert not map_attrs.final_veto(final, R(1, 'Lant drujba %d dinti 3/8' % n, desc='zale: %d | se monteaza cu %d zale' % (n, n)))
+
+
+def test_the_head_without_thread_is_a_port_of_the_heads(pack):
+    from portmatch.build.ports import market_ports, port_attrs
+    assert 'head_no_thread' in port_attrs(market_ports(pack), 'trimmer_head')

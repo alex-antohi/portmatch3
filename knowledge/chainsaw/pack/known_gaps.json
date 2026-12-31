@@ -18,5 +18,10 @@
   "kind": "no_role",
   "intent": "chainsaw.new_chain",
   "detail": "Chain and bar kits get no role: the pack has no kit role."
+ },
+ {
+  "kind": "no_data",
+  "intent": "chainsaw.new_chain",
+  "detail": "Some chain and bar pages write a plain «3/8» in the title and «LP» or «Picco» only in the text: the pitch stays unknown."
  }
 ]

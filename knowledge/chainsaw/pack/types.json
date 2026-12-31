@@ -74,7 +74,8 @@
    "head_thread",
    "head_dir",
    "head_gender",
-   "head_universal"
+   "head_universal",
+   "head_no_thread"
   ],
   "pack_size": null,
   "seen_on": []

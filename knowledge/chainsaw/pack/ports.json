@@ -183,6 +183,18 @@
   }
  },
  {
+  "key": "head_no_thread",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "cap fără filet sau pentru o unealtă electrică anume",
+  "label_product_ro": "fără filet sau pentru o unealtă electrică anume",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.trimmer_head": "offer"
+  }
+ },
+ {
   "key": "head_line_max_mm",
   "kind": "numeric",
   "unit": "mm",

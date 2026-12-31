@@ -1,1 +1,17 @@
-{}
+{
+ "head_thread": {
+  "trimmer_head": {
+   "head_no_thread": "no"
+  }
+ },
+ "head_dir": {
+  "trimmer_head": {
+   "head_no_thread": "no"
+  }
+ },
+ "head_gender": {
+  "trimmer_head": {
+   "head_no_thread": "no"
+  }
+ }
+}

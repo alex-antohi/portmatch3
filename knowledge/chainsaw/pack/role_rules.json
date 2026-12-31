@@ -33,6 +33,33 @@
    "unless": "tuns|cosit|gazon|motocoas|trimmer|rindea|pendular|circular|sabie|solar|panou|\\busa\\b|perdea|\\bled\\b|cutit|teaca|protectie|capac|husa|surub|piulita|intinzator|pinion|(?:\\+|\\bsi\\b|\\bcu\\b)\\s*(?:\\d+\\s*)?lant|lant\\w*\\s*\\+|\\bset\\b[^|]*lant|\\bkit\\b|sina\\s+de\\s+montaj|sina\\s+din|cale\\s+ferata|culisa|prindere\\s+panou"
   }
  ],
- "veto": [],
+ "veto": [
+  {
+   "role": "saw_chain",
+   "re": "^(?:set\\s+)?sina\\s+lant",
+   "to": "guide_bar"
+  },
+  {
+   "role": "chain_file",
+   "re": "^(?:set\\s+)?lant(?:ul|uri)?\\s+drujb\\w*\\b.*\\bse\\s+ascute\\b",
+   "to": "saw_chain"
+  },
+  {
+   "role": "chain_file",
+   "re": "\\bkit\\b.*\\bascuti|\\b(?:set|trusa)\\s+(?:de\\s+)?ascutire\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "trimmer_head",
+   "re": "^(?:set\\s+)?(?:tambur|mosor|bobina)\\s+(?:de\\s+)?fir\\b.*(?<![\\d.,x×])\\d{2,4}\\s*m\\b(?!m)",
+   "to": "trimmer_line"
+  },
+  {
+   "role": "trimmer_head",
+   "re": "^(?!.*(?:motocoas|trimm|cosit))",
+   "page_re": "\\bgard(?:ul)?\\s+electric",
+   "to": "drop"
+  }
+ ],
  "suspect": []
 }

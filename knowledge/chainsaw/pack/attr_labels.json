@@ -13,6 +13,7 @@
  "head_dir": "sensul filetului",
  "head_gender": "piuliță sau șurub",
  "head_universal": "universal sau cu adaptoare",
+ "head_no_thread": "fără filet sau pentru o unealtă electrică anume",
  "head_line_max_mm": "firul maxim al capului (mm)",
  "cutter_bore_mm": "prinderea discului la motocoasă (mm)",
  "cutter_disc_max_mm": "discul maxim admis (mm)",

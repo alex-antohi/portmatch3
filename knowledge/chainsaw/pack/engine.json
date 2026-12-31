@@ -1301,6 +1301,22 @@
     },
     {
      "when": {
+      "all": [
+       {
+        "p": "sp.head_thread",
+        "empty": true
+       },
+       {
+        "p": "sp.head_no_thread",
+        "eq": "yes"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: capul este fără filet sau pentru o unealtă electrică anume; verifică modelul tău în pagină."
+    },
+    {
+     "when": {
       "p": "sp.head_thread",
       "empty": true
      },

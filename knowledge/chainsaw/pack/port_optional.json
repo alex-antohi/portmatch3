@@ -3,5 +3,6 @@
  "disc_reducer",
  "chain_disc",
  "head_universal",
- "disc_metal"
+ "disc_metal",
+ "head_no_thread"
 ]
