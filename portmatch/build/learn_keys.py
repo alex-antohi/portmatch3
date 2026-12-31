@@ -31,8 +31,11 @@ def parse(entry, text):
 
 
 def plain(v):
-    """the value without its quote: an exported value may be {'v': value, 'q': quote}"""
-    return v['v'] if isinstance(v, dict) and 'v' in v else v
+    """the value without its quote: an export writes {'v'|'k'|'mm': value, 'q': quote}. A range ({'lo', 'hi'}) has no single value and stays as it is."""
+    if isinstance(v, dict):
+        for k in ('v', 'k', 'mm'):
+            if k in v: return v[k]
+    return v
 
 
 def same(a, b):

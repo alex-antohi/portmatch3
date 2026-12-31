@@ -6,7 +6,7 @@ from portmatch.build import learn_keys as LK
 
 
 def test_same_reads_a_value_with_its_quote():
-    assert LK.same(22.0, {'v': 22.0, 'q': 'Rack 22U'}) and LK.same({'v': 'x', 'q': 'x'}, 'x')
+    assert LK.same(22.0, {'v': 22.0, 'q': 'Rack 22U'}) and LK.same('19', {'k': '19', 'q': '19 inch'}) and LK.same(0.8, {'mm': 0.8, 'q': '0.8 mm'}) and LK.same({'v': 'x', 'q': 'x'}, 'x')
     assert not LK.same(22.0, {'v': 24.0, 'q': 'Rack 24U'})
 
 
