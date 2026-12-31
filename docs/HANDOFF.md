@@ -23,9 +23,9 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 
 ## State on 2026-12-31 (read this first)
 - Markets, shops, products, missing share, held-out results and open points: `docs/GOAL_STATUS.md` (the table at the top is the current truth). The rules a market must pass: `docs/GOAL_10_MARKETS.md`.
-- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks`, `lighting`, `bearings` (chosen by the lead, not yet confirmed by Alex).
+- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks`, `lighting`, `bearings` (chosen by the lead, accepted by Alex on 2026-12-31).
 - Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`, lighting `g`, bearings `r`.
-- Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/`. Reason for most: the bare domain redirects to its own `www` address, and the fetcher treats another host as a stop. Alex decides.
+- Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/` (c37, e04, n27, r10, r14, s02, w33). `w33` has the same catalogue as `w09` (97% of the titles): do not add it. Six shops were held because the bare domain redirects to its own `www` address. Alex allowed those six on 2026-12-31: b19, b20, b21, b28 and t23 are built and published, w33 stays held as the duplicate. The fetcher still treats another host as a stop: a new shop of this kind needs a yes from Alex.
 
 - Market `fasteners` (bolts, nuts, anchors) was tried and parked before any pack: 34 candidates gave 3 feeds, and only 1 of them is a specialist. The specialists have no public feed; a page crawl of them is the only way on. Lists: `scan/candidates_fasteners*_2026-12-31.csv` in the data folder.
 
