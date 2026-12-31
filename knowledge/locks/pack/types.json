@@ -77,7 +77,8 @@
    "maner sertar"
   ],
   "ports": [
-   "pull_cc_mm"
+   "pull_cc_mm",
+   "pull_recessed"
   ],
   "pack_size": null,
   "seen_on": []

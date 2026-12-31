@@ -1,7 +1,7 @@
 {
  "format": 1,
  "market": "locks",
- "note": "Evidence for the locks market rules. Read with GET only on 2026-12-31; every quote was checked by script on the fetched page or PDF text (white space collapsed). Level = the level this quote helps to support; a block needs two domains, one a maker or a standards body.",
+ "note": "Evidence for the locks market rules. Read with GET only on 2026-12-31; every quote was checked by script on the fetched page or PDF text (white space collapsed), except where the entry note says otherwise. Level = the level this quote helps to support; a block needs two domains, one a maker or a standards body.",
  "quotes": [
   {
    "id": "abus-measure",
@@ -499,6 +499,45 @@
    "source_kind": "other",
    "read": "2026-12-31",
    "note": ""
+  },
+  {
+   "id": "aa-half",
+   "url": "https://dach.assaabloy.com/at/en/produktkatalog/ikon-t162810-profile-half-cylinder",
+   "domain": "dach.assaabloy.com",
+   "quote": "frequently used where doors and gates are only locked on one side",
+   "rules": [
+    "cyl_kind"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "round 2; read with a web reader, the script fetch got no text"
+  },
+  {
+   "id": "wiki-half",
+   "url": "https://de.wikipedia.org/wiki/Schlie%C3%9Fzylinder",
+   "domain": "de.wikipedia.org",
+   "quote": "Halbzylinder sind nur von einer Seite schließbar, Doppelzylinder von beiden",
+   "rules": [
+    "cyl_kind"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "round 2; checked by script"
+  },
+  {
+   "id": "lw-half",
+   "url": "https://lockshop-warehouse.co.uk/acatalog/EVVA-ICS-Euro-half-Cylinder.html",
+   "domain": "lockshop-warehouse.co.uk",
+   "quote": "Half-cylinder format designed for applications requiring locking from one side only",
+   "rules": [
+    "cyl_kind"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "round 2; checked by script"
   }
  ]
 }

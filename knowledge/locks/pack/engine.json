@@ -23,6 +23,9 @@
    "bb": "cheie obișnuită",
    "wc": "WC / baie",
    "blind": "fără orificiu"
+  },
+  "pull_recessed": {
+   "yes": "îngropat"
   }
  },
  "sets": {},
@@ -121,6 +124,98 @@
      },
      "lvl": "fits",
      "msg": "Se potrivește: {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm, ambele laturi ca la cilindrul tău."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_kind",
+        "eq": "half"
+       },
+       {
+        "p": "h.cyl_kind",
+        "eq": "half"
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "p": "sp.cyl_a_mm",
+            "eq": {
+             "path": "h.cyl_out_mm"
+            }
+           },
+           {
+            "p": "sp.cyl_b_mm",
+            "eq": {
+             "path": "h.cyl_in_mm"
+            }
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "sp.cyl_a_mm",
+            "eq": {
+             "path": "h.cyl_in_mm"
+            }
+           },
+           {
+            "p": "sp.cyl_b_mm",
+            "eq": {
+             "path": "h.cyl_out_mm"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: semicilindru de {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm, ca al tău. Latura scurtă este partea oarbă."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_kind",
+        "eq": "half"
+       },
+       {
+        "p": "h.cyl_kind",
+        "ne": "half"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: acesta este un semicilindru (o singură parte), {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm. Tu ai completat un cilindru de {h.cyl_out_mm|fmt}/{h.cyl_in_mm|fmt} mm. Verifică din câte părți se încuie ușa ta."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cyl_kind",
+        "eq": "half"
+       },
+       {
+        "p": "sp.cyl_kind",
+        "ne": "half"
+       },
+       {
+        "p": "sp.cyl_a_mm",
+        "gte": 26
+       },
+       {
+        "p": "sp.cyl_b_mm",
+        "gte": 26
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: acesta are două părți, {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm. Al tău este un semicilindru (o singură parte). Nu este aceeași piesă."
     },
     {
      "when": {
@@ -298,16 +393,8 @@
    ],
    "basis": "physical",
    "applies": {
-    "all": [
-     {
-      "p": "h.cyl_kind",
-      "truthy": true
-     },
-     {
-      "p": "sp.cyl_kind",
-      "truthy": true
-     }
-    ]
+    "p": "h.cyl_kind",
+    "truthy": true
    },
    "cases": [
     {
@@ -321,20 +408,71 @@
      "msg": "Se potrivește: {h.cyl_kind|lab:cyl_kind}, ca al tău."
     },
     {
-     "when": true,
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_kind",
+        "eq": "half"
+       },
+       {
+        "p": "h.cyl_kind",
+        "in": [
+         "key_key",
+         "key_knob"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: acesta este un semicilindru, se încuie dintr-o singură parte. Tu ai nevoie de cilindru {h.cyl_kind|lab:cyl_kind}."
+    },
+    {
+     "when": {
+      "p": "sp.cyl_kind",
+      "truthy": true
+     },
      "lvl": "warn",
      "msg": "Atenție: este alt tip de cilindru ({sp.cyl_kind|lab:cyl_kind}) decât al tău ({h.cyl_kind|lab:cyl_kind})."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_kind",
+        "empty": true
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.cyl_a_mm",
+           "gte": 26
+          },
+          {
+           "p": "sp.cyl_b_mm",
+           "gte": 26
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune dacă este semicilindru sau cilindru cu două părți."
     }
    ],
    "evidence_id": "canton-knob",
    "evidence_ids": [
     "canton-knob",
-    "tonitec-k"
+    "tonitec-k",
+    "aa-half",
+    "wiki-half",
+    "lw-half"
    ],
    "evidence_url": "https://cantonlock.com/de/news/euro-cylinder-with-thumbturn-which-side-length-split/",
    "evidence_quote": "Beim Knaufzylinder sitzt der Knauf immer innen, auf der gesicherten Seite.",
    "src": {
-    "text": "Butonul stă pe latura interioară."
+    "text": "Butonul stă pe latura interioară. Semicilindrul se încuie dintr-o singură parte."
    }
   },
   {
@@ -793,6 +931,24 @@
      },
      "lvl": "unknown",
      "msg": "Nu știm: pagina nu spune clar distanța dintre găuri."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.pull_cc_mm",
+        "eq": {
+         "path": "h.pull_cc_mm"
+        }
+       },
+       {
+        "p": "sp.pull_recessed",
+        "eq": "yes"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: distanța dintre găuri este {sp.pull_cc_mm|fmt} mm, ca la tine, dar este un mâner îngropat: cere un decupaj frezat în front."
     },
     {
      "when": {

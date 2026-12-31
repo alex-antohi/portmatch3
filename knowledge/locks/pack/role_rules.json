@@ -51,7 +51,12 @@
   {
    "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?maner\\w*\\b.*(?:\\bmobil\\w*|\\bsertar\\w*|\\bdulap\\w*|\\bbucatari\\w*)",
    "role": "furniture_pull",
-   "unless": "\\bbuton\\b|\\bsild|rozet|\\busa\\b|\\busi\\b|fereastr|geam|frigider|cuptor|cada|valiza|unealt|ingropat"
+   "unless": "\\bbuton\\b|\\bsild|rozet|\\busa\\b|\\busi\\b|fereastr|geam|frigider|cuptor|cada|valiza|unealt"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?maner\\w*\\s+(?:(?:de\\s+)?mobil\\w*\\s+)?(?:ingropat|incastrat)",
+   "role": "furniture_pull",
+   "unless": "\\bsild|rozet|\\busa\\b|\\busi\\b|culisant|glisant|fereastr|ferestr|geam|frigider|cuptor|\\bcada\\b|valiza|unealt|poart|garaj|remorc|barc"
   }
  ],
  "veto": [
@@ -62,8 +67,14 @@
   },
   {
    "role": "furniture_pull",
-   "re": "\\bbuton\\w*\\b(?!.*\\bmaner)|^buton|maner\\s+buton|\\busa\\b|\\busi\\b|\\bsild|rozet|fereastr|ferestr|frigider|cuptor|\\bcada\\b|unealt|\\bcant\\b|\\bprofil|ingropat|\\bcuier|agatat",
+   "re": "\\bbuton\\w*\\b(?!.*\\bmaner)|^buton|maner\\s+buton|\\busa\\b|\\busi\\b|\\bsild|rozet|fereastr|ferestr|frigider|cuptor|\\bcada\\b|unealt|\\bcant\\b|\\bprofil|\\bcuier|agatat",
    "to": "uncertain"
+  },
+  {
+   "role": "mortise_lock",
+   "re": ".",
+   "page_re": "tip broasca: aplicat",
+   "to": "drop"
   },
   {
    "role": "drawer_slide",

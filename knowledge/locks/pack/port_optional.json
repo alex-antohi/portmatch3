@@ -4,5 +4,6 @@
  "cyl_knob_mm",
  "cyl_sided",
  "spindle_mm",
- "slide_mount"
+ "slide_mount",
+ "pull_recessed"
 ]

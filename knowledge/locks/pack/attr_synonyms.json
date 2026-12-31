@@ -140,15 +140,18 @@
    "tip cilindru",
    "tip",
    "tip actionare",
-   "actionare"
+   "actionare",
+   "buton"
   ],
   "enum": {
    "half": [
     "semi\\s?-?cilindru",
     "jumatate\\s+de\\s+cilindru",
-    "\\bsemibutuc"
+    "\\bsemibutuc",
+    "half\\s?-?cylinder"
    ],
    "key_knob": [
+    "^da$",
     "\\bbuton\\b",
     "\\bknob\\b",
     "thumb\\s?turn",
@@ -233,6 +236,13 @@
    }
   ],
   "re_by_role": {
+   "plate_handle": [
+    "(?:interax\\w*|entrax)\\s*(?:de\\s+|\\(?pz\\)?\\s*)?[:=\\-]?\\s*(\\d{2,3})(?![\\d])",
+    "(?<![\\d.,])(\\d{2,3})\\s?mm\\s+interax",
+    "\\b(?:pz|bb|wc)\\s?[-:]?\\s?((?:70|72|78|85|88|90|92))(?![\\d]|[.,]\\d|x)",
+    "(?<![\\d.,x])((?:70|72|78|85|88|90|92))\\s?mm\\s?\\(?(?:pz|bb|wc)\\b",
+    "(?<![\\d.,x/])((?:70|72|78|85|88|90|92))\\s?/\\s?30(?![\\d.,]|\\s?(?:mm)?\\s?[x/])"
+   ],
    "mortise_lock": [
     "(?:interax\\w*|entrax)\\s*(?:de\\s+)?[:=\\-]?\\s*(\\d{2,3})(?![\\d])",
     "(?<![\\d.,])(\\d{2,3})\\s?mm\\s+interax",
@@ -250,13 +260,14 @@
   "keys": [
    "backset",
    "dornmas",
+   "dormas",
    "axa",
    "ax broasca",
    "distanta ax",
    "adancime ax"
   ],
   "re": [
-   "(?:\\bax[a]?\\b(?!\\s+p[aă]trat)|\\bdorn\\w*|\\bbackset\\b)\\s*(?:de\\s+)?[:=\\-]?\\s*((?:25|28|30|35|40|45|50|55|60|65))(?![\\d]|[.,]\\d|x)(?!\\s?x)",
+   "(?:\\bax[a]?\\b(?!\\s+p[aă]trat)|\\bdorn\\w*|\\bdormas\\b|\\bbackset\\b)\\s*(?:de\\s+)?[:=\\-]?\\s*((?:25|28|30|35|40|45|50|55|60|65))(?![\\d]|[.,]\\d|x)(?!\\s?x)",
    "(?<![\\d.,x/])((?:25|28|30|35|40|45|50|55|60|65))\\s?[/x]\\s?(?:70|72|78|85|88|90|92)(?!\\d|[.,]\\d)"
   ],
   "sources": [
@@ -273,6 +284,9 @@
   ],
   "keys": [
    "tip cheie",
+   "tipul de cheie",
+   "functie",
+   "keyhole",
    "tip inchidere",
    "orificiu",
    "tip orificiu",
@@ -282,9 +296,10 @@
    "pz": [
     "\\bpz\\b",
     "\\bcilindru\\b",
-    "\\byal[aă]\\b"
+    "^butuc$"
    ],
    "bb": [
+    "^cheie(?:\\s+(?:usa\\s+)?(?:de\\s+)?interior)?(?:\\s?[/|,]\\s?clasic\\w*)?$",
     "\\bbb\\b",
     "cheie\\s+(?:obisnuita|simpla|clasica|normala)",
     "\\bbuntbart\\b"
@@ -302,6 +317,13 @@
   "sources": [
    "spec",
    "title"
+  ],
+  "veto": [
+   {
+    "name": "butterfly",
+    "re": "cheie\\s+(?:tip\\s+)?fluture",
+    "final": true
+   }
   ]
  },
  "spindle_mm": {
@@ -326,6 +348,23 @@
    "desc"
   ]
  },
+ "pull_recessed": {
+  "type": "enum",
+  "roles": [
+   "furniture_pull"
+  ],
+  "keys": [],
+  "enum": {
+   "yes": [
+    "\\bingropat",
+    "\\bincastrat"
+   ]
+  },
+  "sources": [
+   "title"
+  ],
+  "no_ai": true
+ },
  "pull_cc_mm": {
   "type": "number",
   "roles": [
@@ -341,8 +380,8 @@
    "distanta intre centre"
   ],
   "re": [
-   "(?:interax\\w*|distan[tțţ][aăa]\\s+(?:d?[iî]ntre\\s+(?:centrele\\s+)?)?(?:g[aă]uri\\w*|[sșş]uruburi\\w*|prindere|fixare)|[iî]ntre\\s+g[aă]uri|(?<![a-z])c\\.?\\s?c\\.?(?![a-z])|dist\\.?\\s+g[aă]uri)\\s*(?:de\\s+)?[:=\\-]?\\s*(\\d{2,4})(?!\\d|[.,]\\d)(?!\\s?cm)",
-   "(?<![\\d.,])(\\d{2,4})\\s?mm\\s+(?:interax|[iî]ntre\\s+g[aă]uri|c\\.?c\\.?(?![a-z]))"
+   "(?:interax\\w*|distan[tțţ][aăa]\\s+(?:d?[iî]ntre\\s+(?:centrele\\s+)?)?(?:g[aă]uri\\w*|[sșş]uruburi\\w*|prindere|fixare)(?:\\s+de\\s+(?:montaj|prindere|fixare))?(?:\\s+este)?|distan[tțţ][aăa]\\s+[iî]ntre\\s+centrele\\s+de\\s+(?:montaj|prindere|fixare)|[iî]ntre\\s+g[aă]uri|(?<![a-z])c\\.?\\s?c\\.?(?![a-z])|dist\\.?\\s+g[aă]uri)\\s*(?:de\\s+)?[:=\\-]?\\s*(\\d{2,4})(?!\\d|[.,]\\d)(?!\\s?cm)",
+   "(?<![\\d.,])(\\d{2,4})\\s?mm\\s+(?:interax|distan[tțţ][aăa]\\s+[iî]ntre\\s+centrele\\s+de\\s+(?:montaj|prindere|fixare)|[iî]ntre\\s+g[aă]uri|c\\.?c\\.?(?![a-z]))"
   ],
   "sources": [
    "spec",

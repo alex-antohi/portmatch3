@@ -172,6 +172,18 @@
   }
  },
  {
+  "key": "pull_recessed",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "mâner îngropat",
+  "label_product_ro": "montajul mânerului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.furniture_pull": "offer"
+  }
+ },
+ {
   "key": "slide_len_mm",
   "kind": "numeric",
   "unit": "mm",

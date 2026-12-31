@@ -20,10 +20,10 @@ MARKET = 'locks'
 KDIR = paths.KNOWLEDGE / MARKET
 BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
 ROLES = {'cylinder', 'mortise_lock', 'plate_handle', 'rosette_handle', 'furniture_pull', 'drawer_slide'}
-MAKERS = {'abus.com', 'www.abus.com', 'www.winkhaus.com', 'yalehome.co.uk', 'my.dormakaba.com', 'mpc.assaabloy.com', 'shop.hettich.com',
+MAKERS = {'abus.com', 'www.abus.com', 'www.winkhaus.com', 'yalehome.co.uk', 'my.dormakaba.com', 'mpc.assaabloy.com', 'dach.assaabloy.com', 'shop.hettich.com',
           'www.libertyhardware.com', 's3.amazonaws.com', 'www.grass.eu', 'www.fuhr.de', 'cantonlock.com'}
-OTHER_SOURCES = {'locksandhardware.co.uk', 'www.lockandkey.co.uk', 'www.handlesandhinges.co.uk', 'www.antwort.net', 'www.lockshop-warehouse.co.uk',
-                 'www.wayfair.com', 'en.wikipedia.org', 'www.tonitec.com', 'www.baunetzwissen.de', 'www.emdesignhandel.de'}
+OTHER_SOURCES = {'locksandhardware.co.uk', 'www.lockandkey.co.uk', 'www.handlesandhinges.co.uk', 'www.antwort.net', 'www.lockshop-warehouse.co.uk', 'lockshop-warehouse.co.uk',
+                 'www.wayfair.com', 'en.wikipedia.org', 'de.wikipedia.org', 'www.tonitec.com', 'www.baunetzwissen.de', 'www.emdesignhandel.de'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
 
@@ -92,7 +92,7 @@ def _can_block(r):
 
 
 def test_only_the_design_blocks(pack):
-    assert {r['id'] for r in rules_of(pack) if _can_block(r)} == {'interax', 'key_hole', 'pull_cc'}
+    assert {r['id'] for r in rules_of(pack) if _can_block(r)} == {'cyl_kind', 'interax', 'key_hole', 'pull_cc'}
 
 
 def test_every_rule_has_evidence(pack):
@@ -173,8 +173,8 @@ def test_roles_are_in_the_catalogue_and_the_scope(pack):
     assert {r for _, rs in pack['groups'] for r in rs} == ROLES
 
 
-def role_of(title):
-    return classify_role.classify_row({'id': '1', 'title': title, 'categories': []}, load_pack(MARKET)['role_rules'])[0]
+def role_of(title, spec=None, desc=''):
+    return classify_role.classify_row({'id': '1', 'title': title, 'categories': [], 'spec': spec or {}, 'desc': desc}, load_pack(MARKET)['role_rules'])[0]
 
 
 ROLE_TITLES = [
@@ -456,3 +456,102 @@ def test_dimple_keys_are_not_a_fingerprint_lock_and_a_slide_with_couplings_is_a_
     assert role_of('Yala cu amprenta digitala') == 'drop'
     assert role_of('GLISIERA EXT.TOTALA CU PUSH OPEN +CUPLAJE L400') == 'drawer_slide'
     assert role_of('CUPLAJ GLISIERA DREAPTA') in ('drop', 'uncertain')
+
+
+# ---------------------------------------------------------------- round 2 (invented rows)
+def judge(pack, role, title, host, spec=None, desc=''):
+    """(overall level, {slot: level}) of one invented product for one buyer"""
+    from portmatch.engine import bundle, run
+    rows, roles = [R(1, title, spec, desc)], {'1': role}
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, {'1': 'title'})
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(bundle.bundle(data, pack, make_config.build_config(data, pack, shop)), encoding='utf-8')
+        r = run.evaluate(p, [{'u': rows[0]['url'][len(shop['url_base']):], 'host': host}])[0]
+    return r.get('lvl'), {x['slot']: x['lvl'] for x in r.get('parts') or []}
+
+
+HALF = {'cyl_out_mm': 30, 'cyl_in_mm': 10, 'cyl_kind': 'half'}
+FULL = {'cyl_out_mm': 30, 'cyl_in_mm': 40, 'cyl_kind': 'key_key'}
+
+
+@pytest.mark.parametrize('title', ['Semicilindru 10x30 mm', 'Jumatate de cilindru 10x30 mm', 'Half cylinder 10x30 mm'])
+def test_a_half_cylinder_word_names_the_kind_and_the_blind_side_gives_no_open_order(pack, title):
+    assert one(title, 'cylinder')['cyl_kind'] == 'half'
+    lvl, parts = judge(pack, 'cylinder', title, HALF)
+    assert (lvl, parts['size']) == ('fits', 'fits')
+
+
+def test_a_half_cylinder_never_replaces_a_full_one(pack):
+    assert judge(pack, 'cylinder', 'Semicilindru 10x30 mm', FULL)[0] == 'block'
+    assert judge(pack, 'cylinder', 'Semicilindru 10x30 mm', {'cyl_out_mm': 30, 'cyl_in_mm': 40})[0] == 'warn'
+
+
+@pytest.mark.parametrize('title', ['Cilindru 30/30 mm', 'Cilindru cu buton 30/40 mm'])
+def test_a_cylinder_with_two_real_sides_is_not_offered_as_a_half_one(pack, title):
+    assert judge(pack, 'cylinder', title, HALF) == ('warn', {'size': 'warn', **({'kind': 'warn'} if 'buton' in title else {})})
+
+
+@pytest.mark.parametrize('title,spec,want', [
+    ('Broasca (yala) ingropata', None, None),
+    ('Broasca Yale cu rola', None, None),
+    ('Broasca (yala) ingropata, cheie', {'Tipul de cheie': 'Cheie'}, 'bb'),
+    ('Broasca (yala) ingropata', {'Funcție': 'Cheie'}, 'bb'),
+    ('Broasca (yala) ingropata', {'Funcție': 'Cilindru'}, 'pz'),
+    ('Broasca (yala) ingropata', {'Funcție': 'Baie (WC)'}, 'wc'),
+    ('Broasca (yala) ingropata', {'Tipul de cheie': 'Butuc'}, 'pz'),
+    ('Broasca (yala) ingropata', {'Tipul de cheie': 'Cheie tip seif'}, None),
+    ('Broasca ingropata', {'Keyhole': 'cheie'}, 'bb'),
+    ('Broasca ingropata', {'Keyhole': 'cilindru'}, 'pz'),
+    ('Broasca ingropata', {'Keyhole': 'baie'}, 'wc'),
+])
+def test_the_keyhole_comes_from_the_sheet_never_from_the_word_yala(title, spec, want):
+    assert one(title, 'mortise_lock', spec=spec).get('key_hole') == want
+
+
+def test_the_dormas_sheet_key_is_the_backset():
+    assert one('Broasca ingropata', 'mortise_lock', spec={'Dormas (distanta)': '40 mm'})['backset_mm'] == 40
+
+
+def test_the_warded_key_rule_is_reached(pack):
+    host = {'key_hole': 'pz'}
+    assert judge(pack, 'mortise_lock', 'Broasca ingropata', host, spec={'Keyhole': 'cheie'})[1]['key_hole'] == 'block'
+    assert judge(pack, 'mortise_lock', 'Broasca ingropata', {'key_hole': 'bb'}, spec={'Keyhole': 'cilindru'})[1]['key_hole'] == 'warn'
+    assert judge(pack, 'plate_handle', 'Maner cu sild cilindru', {'key_hole': 'wc'})[1]['key_hole'] == 'warn'
+
+
+def test_a_surface_lock_said_by_the_sheet_gets_no_role():
+    assert role_of('Broasca usa sticla', spec={'Tip broască': 'Aplicată'}) == 'drop'
+
+
+@pytest.mark.parametrize('desc', ['Distanța dintre găurile de prindere: 128 mm.', 'Cu o distanță între găurile de montaj de 128 mm.', 'Distanța între găuri este de 128 mm.', 'O distanță între centrele de montaj de 128 mm.'])
+def test_more_ways_to_state_the_hole_distance(desc):
+    assert one('MANER ALFA', 'furniture_pull', desc=desc)['pull_cc_mm'] == 128
+
+
+def test_a_recessed_pull_is_never_better_than_warn_and_blocks_on_another_distance(pack):
+    desc = 'Distanta intre gauri 128 mm.'
+    assert role_of('Maner ingropat mobila', desc=desc) == 'furniture_pull'
+    assert judge(pack, 'furniture_pull', 'Maner ingropat mobila', {'pull_cc_mm': 128}, desc=desc)[0] == 'warn'
+    assert judge(pack, 'furniture_pull', 'Maner ingropat mobila', {'pull_cc_mm': 96}, desc=desc)[0] == 'block'
+    assert role_of('Maner ingropat usa culisanta', desc=desc) != 'furniture_pull'
+
+
+def test_a_sheet_saying_there_is_a_knob_names_the_kind():
+    assert one('Cilindru 31x41', 'cylinder', spec={'Buton': 'Da'})['cyl_kind'] == 'key_knob'
+
+
+def test_a_butterfly_key_is_not_a_warded_key():
+    assert one('Broasca suplimentara, cheie fluture', 'mortise_lock', spec={'Funcție': 'Cheie'}).get('key_hole') is None
+
+
+@pytest.mark.parametrize('title,sheet,want', [('Maner usa Toulon 90/30 sild cilindru', '92 mm', None),
+                                              ('Maner usa Lima 92/30 sild cilindru', '92 mm', 92)])
+def test_an_interax_slash_plate_width_title_that_fights_the_sheet_gives_unknown(title, sheet, want):
+    assert one(title, 'plate_handle', spec={'Interax': sheet}).get('interax_mm') == want
+
+
+def test_a_full_30_30_cylinder_without_a_kind_word_still_fits_a_full_buyer(pack):
+    assert judge(pack, 'cylinder', 'Cilindru 30/30 mm', {'cyl_out_mm': 30, 'cyl_in_mm': 30, 'cyl_kind': 'key_key'}) == ('fits', {'size': 'fits'})

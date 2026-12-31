@@ -28,3 +28,13 @@ last column). No EN or DIN standard text was opened. The buyer measures the old 
 Door closer, padlock, window handle, hinge, rim lock, furniture lock and cylinder, letterbox lock, multipoint strip, smart lock, electric
 strike, key blank, furniture knob, car lock, hydraulic or compactor cylinder, oval or round cylinder, rosette or key cover alone, handle
 spindle alone, cam lock, tools, wood glue, gate opener.
+
+## Round 2
+
+- Half cylinder: the word in the title or the sheet (semicilindru, jumătate de cilindru, half cylinder) gives `cyl_kind = half`. The 10 side is the blind side, so 30/10 and 10x30 are the same part.
+- `cyl_kind` blocks in one case only: the buyer has a full cylinder (key_key or key_knob) and the page is a half cylinder. A half cylinder works from one side only (`aa-half` maker, `wiki-half`, `lw-half`). The other direction (half buyer, full page) stays `warn`: the quotes do not say that a full one cannot be used.
+- Pack rule: a page with both sides of 26 mm or more and no half word is treated as a full cylinder, only to word the `warn` for a half-cylinder buyer. It never blocks.
+- Keyhole: the word «yală» gives nothing (it names the lock). The sheet keys `Funcție`, `Tipul de cheie` and `Keyhole` read it. A butterfly key («cheie fluture») gives no keyhole.
+- A surface lock that the sheet names (`Tip broască: Aplicată`) gets no role.
+- Recessed pull (title «îngropat», «încastrat»): never better than `warn`; another hole distance still blocks.
+- Handle title «N/30»: N is the interax and 30 is the plate width. A title that disagrees with the sheet gives unknown.
