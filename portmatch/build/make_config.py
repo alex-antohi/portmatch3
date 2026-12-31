@@ -35,6 +35,11 @@ def port_map(pack):
     return {p['key']: p for p in pl if isinstance(p, dict) and 'key' in p} if isinstance(pl, list) else {}
 
 
+def say_label(label: str) -> str:
+    """The label inside a sentence: «Tip SSD M.2» -> «tip SSD M.2». Only a word written like «Tip» goes to lower case; a code (SSD, M.2, LGA1700) stays."""
+    return re.sub(r'(?<![\w.])[^\W\d_][^\W\d_]*(?![\w])(?!\.\w)', lambda m: m[0].lower() if m[0][1:].islower() else m[0], label)
+
+
 def infer_slots(pack, roles_present=None):
     """v20 (L121): only the rules of the roles the SITE has give slots (a car-wheel shop never asks for the bicycle chain standard of a mixed pack)"""
     eng = pack.get('engine') or {}
@@ -60,15 +65,15 @@ def infer_slots(pack, roles_present=None):
         label = label[:1].upper() + label[1:]
         labs = (eng.get('labels') or {}).get(n)
         if labs:
-            slots[n] = {'type': 'select', 'label': label, 'options': [['', 'nu știu']] + [[k, v] for k, v in labs.items()], 'say': label.lower() + ' {v|lab:%s}' % n}
+            slots[n] = {'type': 'select', 'label': label, 'options': [['', 'nu știu']] + [[k, v] for k, v in labs.items()], 'say': say_label(label) + ' {v|lab:%s}' % n}
         elif eq_vals.get(n) and eq_vals[n] <= {'yes', 'no', 'da', 'nu', 'true', 'false'}:
-            slots[n] = {'type': 'radio', 'label': label + '?', 'options': YN, 'say': {'yes': label.lower(), 'no': 'fără ' + label.lower()}}
+            slots[n] = {'type': 'radio', 'label': label + '?', 'options': YN, 'say': {'yes': say_label(label), 'no': 'fără ' + say_label(label)}}
         elif eq_vals.get(n) and n not in numeric:
             vals = sorted(eq_vals[n])
-            slots[n] = {'type': 'select', 'label': label, 'options': [['', 'nu știu']] + [[v, v] for v in vals], 'say': label.lower() + ' {v}'}
+            slots[n] = {'type': 'select', 'label': label, 'options': [['', 'nu știu']] + [[v, v] for v in vals], 'say': say_label(label) + ' {v}'}
         else:
             unit = p.get('unit') or (re.search(r'_([a-z]+)$', n).group(1) if re.search(r'_(mm|cm|kg|g|w|l|lph|bar|m)$', n) else '')
-            slots[n] = {'type': 'number', 'label': label + (' (%s)' % unit if unit else ''), 'placeholder': 'ex: 10', 'strip': ('\\s*%s\\s*$' % re.escape(unit)) if unit else '', 'err_label': label, 'min': 0, 'max': 1000000, 'unit': unit, 'say': '%s {v|fmt}%s' % (label.lower(), ' ' + unit if unit else '')}
+            slots[n] = {'type': 'number', 'label': label + (' (%s)' % unit if unit else ''), 'placeholder': 'ex: 10', 'strip': ('\\s*%s\\s*$' % re.escape(unit)) if unit else '', 'err_label': label, 'min': 0, 'max': 1000000, 'unit': unit, 'say': '%s {v|fmt}%s' % (say_label(label), ' ' + unit if unit else '')}
     return slots
 
 
