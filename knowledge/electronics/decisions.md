@@ -44,3 +44,10 @@ maker pages. Nothing below is decided by Alex yet: the prudent verdict is used u
 - `case_gpu_length`: two limits («230 mm cu HDD / 330 mm fără HDD»): fits up to the small one, warning between, block above the large one.
 - `cpu_socket`: «Xeon 6» with a four-digit P or E model and a socket other than LGA4710 or LGA7529 is unknown (a family rule for reading, not a fit rule).
 - `ssd_form`: no maker or standard sentence says that a 2.5-inch drive does not go into an M.2 slot (or the reverse). The two quotes only show that the connectors and cables differ.
+
+## Fixes after review round 2 (2026-12-31)
+
+- Two GPU limits: `case_gpu_limits_mm` reads pairs in both orders, also over the cells «Lungime video GPU» + «Detalii Lungime GPU». `case_gpu_cond_mm` holds one limit with a condition («300 (with water pump)», «cu radiator») from any cell of a GPU length key or from the text; a longer card gets a warning.
+- Two cooler maxima: `case_cooler_limits_mm`, the same verdicts as for the GPU.
+- Not held: a pair written larger first in the page text is read only when the text reader calls the sentence the product's own. When it does not, the maximum is vetoed (unknown, never a plain fit).
+- «UDIMM 262 PIN»: the two words disagree, so `ram_form` is unknown (already so; a test now holds it).

@@ -836,3 +836,68 @@ def test_v7_a_select_slot_keeps_no_lowercased_acronym_list(pack):
 def test_v7_interface_warnings_claim_no_more_than_the_source(pack):
     text = json.dumps(rules_of(pack), ensure_ascii=False)
     assert 'Nu va fi văzut' not in text
+
+
+# ---------------------------------------------------------------- review round 2 fixes
+def cooler_hosts(*mm):
+    return [{'cooler_height_mm': n} for n in mm]
+
+
+@pytest.mark.parametrize('spec,desc,lo,hi', [
+    # the limit and its condition in two cells
+    ({'Lungime video GPU': '440 mm (Max)', 'Detalii Lungime GPU': '300(with Water Pump)'}, '', 300, 440),
+    ({'Lungime video GPU': '360 mm (Max)', 'Detalii Lungime GPU': '330mm (with front fan)'}, '', 330, 360),
+    # the larger limit written first
+    ({'Lungimea maximă a plăcii grafice': 'Montare orizontală: 410 mm; montare verticală: 390 mm;'}, '', 390, 410),
+    ({'Lungime video GPU': '390 mm (Max)', 'Detalii Lungime GPU': '390mm (fara radiator) sau 360mm (cu radiator)'}, '', 360, 390),
+])
+def test_w1_a_second_gpu_limit_in_any_place_warns_between(pack, spec, desc, lo, hi):
+    row = R(1, 'Carcasa PC Nume ZX460', spec, desc)
+    assert lvls(pack, row, *gpu_hosts(lo, lo + 4, hi, hi + 1)) == ['fits', 'warn', 'warn', 'block']
+
+
+@pytest.mark.parametrize('desc,lo', [
+    ('GPU maxim 320 mm (cu radiator).', 320),
+    ('Carcasa Nume ZX460 primește plăci video de maxim 345 mm (cu ventilatoare frontale).', 345),
+])
+def test_w1_a_conditional_limit_in_the_text_holds_back_a_longer_card(pack, desc, lo):
+    row = R(1, 'Carcasa PC Nume ZX460', {'Lungime video GPU': '420 mm (Max)'}, desc)
+    got = lvls(pack, row, *gpu_hosts(lo, lo + 4, 420))
+    assert got[0] != 'block' and got[1:] == ['warn', 'warn'], got
+
+
+def test_w1_the_larger_limit_first_in_the_text_never_passes_a_longer_card(pack):
+    # the second sentence names two things, so the text reader drops it: no warning is possible, but no plain fit either
+    desc = ('Carcasa Nume ZX460 găzduiește o placă grafică cu o lungime de până la 400 mm. | Carcasa Nume ZX460 vă permite să instalați '
+            'o placă grafică de până la 400 mm pe orizontală sau până la 385 mm pe verticală.')
+    got = lvls(pack, R(1, 'Carcasa PC Nume ZX460', {}, desc), *gpu_hosts(389, 399))
+    assert 'fits' not in got and 'block' not in got, got
+
+
+def test_w2_a_conditional_limit_alone_never_passes_a_longer_card(pack):
+    row = R(1, 'Carcasa PC test', {'Detalii Lungime GPU': '300(with Water Pump)'})
+    assert lvls(pack, row, *gpu_hosts(304))[0] != 'fits'
+
+
+@pytest.mark.parametrize('spec,desc', [
+    ({'Inaltime cooler CPU': '170 mm (cu ventilator lateral: 150 mm)'}, 'Înălțimea maximă a coolerului: 150 mm (cu radiator) sau 170 mm (fără radiator).'),
+    ({'Inaltime cooler CPU': '170 mm (fără radiator) sau 150 mm (cu radiator)'}, ''),
+])
+def test_w3_two_cooler_maxima_warn_between(pack, spec, desc):
+    row = R(1, 'Carcasa PC Nume ZX460', spec, desc)
+    assert lvls(pack, row, *cooler_hosts(150, 160, 170, 171)) == ['fits', 'warn', 'warn', 'block']
+
+
+def test_w3_two_cooler_maxima_larger_first_in_the_text_never_fit_between(pack):
+    row = R(1, 'Carcasa PC Nume ZX460', {}, 'Înălțime cooler CPU 170 mm sau 150 mm (cu ventilator lateral).')
+    assert lvls(pack, row, *cooler_hosts(160))[0] != 'fits'
+
+
+def test_w4_the_case_takes_boards_not_the_page(pack):
+    msgs = [c['msg'] for r in rules_of(pack) for c in r.get('cases') or []]
+    assert not [m for m in msgs if 'pagina primește' in m]
+
+
+def test_w5_udimm_with_262_pins_has_an_unknown_form(pack):
+    _, sp = _one(pack, 'Memorie Lexar 16GB DDR5 5600MHz UDIMM 262 PIN')
+    assert not sp.get('ram_form'), sp

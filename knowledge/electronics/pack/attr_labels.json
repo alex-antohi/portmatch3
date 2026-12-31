@@ -19,5 +19,7 @@
  "m2_max_len_mm": "cel mai lung modul M.2 primit de slot",
  "cooler_max_mm": "înălțimea maximă de cooler primită de carcasa ta",
  "gpu_max_mm": "lungimea maximă de placă video primită de carcasa ta",
- "case_gpu_limits_mm": "limitele de lungime a plăcii video"
+ "case_gpu_limits_mm": "limitele de lungime a plăcii video",
+ "case_gpu_cond_mm": "limita de placă video cu o condiție",
+ "case_cooler_limits_mm": "cele două limite de înălțime a coolerului"
 }

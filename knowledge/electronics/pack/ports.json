@@ -171,11 +171,35 @@
   }
  },
  {
+  "key": "case_gpu_cond_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "limita mai mică de placă video a carcasei, cu o condiție",
+  "label_product_ro": "limită placă video cu o condiție",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.pc_case": "offer"
+  }
+ },
+ {
   "key": "case_gpu_limits_mm",
   "kind": "range",
   "unit": "mm",
   "label_ro": "cele două limite de lungime a plăcii video ale carcasei",
   "label_product_ro": "limitele de lungime a plăcii video",
+  "side": "product",
+  "fit_mode": "lte",
+  "types": {
+   "electronics.pc_case": "offer"
+  }
+ },
+ {
+  "key": "case_cooler_limits_mm",
+  "kind": "range",
+  "unit": "mm",
+  "label_ro": "cele două limite de înălțime a coolerului ale carcasei",
+  "label_product_ro": "limitele de înălțime a coolerului",
   "side": "product",
   "fit_mode": "lte",
   "types": {

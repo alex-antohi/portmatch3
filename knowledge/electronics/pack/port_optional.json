@@ -1,4 +1,7 @@
 [
  "ram_buffer",
- "case_psu_form"
+ "case_psu_form",
+ "case_gpu_limits_mm",
+ "case_gpu_cond_mm",
+ "case_cooler_limits_mm"
 ]

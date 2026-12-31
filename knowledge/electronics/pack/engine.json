@@ -958,7 +958,7 @@
      },
      "lvl": "warn",
      "quote": "sp.case_boards_q",
-     "msg": "Atenție: pagina primește plăci E-ATX doar până la o anumită lățime. Compară lățimea plăcii tale cu limita din pagină."
+     "msg": "Atenție: carcasa primește plăci E-ATX doar până la o anumită lățime. Compară lățimea plăcii tale cu limita din pagină."
     },
     {
      "when": {
@@ -1169,6 +1169,67 @@
         "empty": false
        },
        {
+        "p": "sp.case_cooler_limits_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_cooler_limits_mm.hi",
+        "lt": {
+         "path": "h.cooler_height_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: carcasa primește coolere de cel mult {sp.case_cooler_limits_mm.hi} mm, iar al tău are {h.cooler_height_mm} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_height_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_cooler_limits_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_cooler_limits_mm.lo",
+        "lt": {
+         "path": "h.cooler_height_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "quote": "sp.case_cooler_limits_mm.q",
+     "msg": "Atenție: pagina scrie două limite, {sp.case_cooler_limits_mm.lo} mm și {sp.case_cooler_limits_mm.hi} mm. Coolerul tău de {h.cooler_height_mm} mm intră doar în configurația cu limita mai mare."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_height_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_cooler_limits_mm",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: coolerul tău de {h.cooler_height_mm} mm intră; cea mai mică limită a carcasei e {sp.case_cooler_limits_mm.lo} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cooler_height_mm",
+        "empty": false
+       },
+       {
         "p": "sp.case_cooler_max_mm",
         "empty": true
        }
@@ -1331,6 +1392,44 @@
      "lvl": "warn",
      "quote": "sp.case_gpu_limits_mm.q",
      "msg": "Atenție: pagina scrie două limite, {sp.case_gpu_limits_mm.lo} mm și {sp.case_gpu_limits_mm.hi} mm. Placa ta de {h.gpu_length_mm} mm intră doar în configurația cu limita mai mare."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_length_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_cond_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_cond_mm",
+        "lt": {
+         "path": "h.gpu_length_mm"
+        }
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.case_gpu_max_mm",
+           "empty": false
+          },
+          {
+           "p": "sp.case_gpu_max_mm",
+           "lt": {
+            "path": "h.gpu_length_mm"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie o limită de {sp.case_gpu_cond_mm} mm într-o anumită configurație, iar placa ta are {h.gpu_length_mm} mm. Verifică pe pagina produsului ce încape."
     },
     {
      "when": {
