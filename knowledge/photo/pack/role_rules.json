@@ -12,7 +12,7 @@
    "unless": "\\bincarcator\\b.*\\bpentru (?:acumulator|bateri)\\w*\\b(?!.*(?:\\+|\\bsi \\d))|^(?:\\w+ )?incarcator"
   },
   {
-   "re": "\\bincarcator\\w*|\\bcharger\\b|\\bkit alimentator\\b",
+   "re": "\\bincarcator\\w*|\\bcharger\\b|\\bkit alimentator\\b|\\bplaca de incarcare\\b",
    "role": "battery_charger",
    "unless": "\\bgan\\b|\\bwireless\\b|\\bauto\\b.*\\btelefon|\\bpriza usb|\\bperete usb|^(?!.*(?:(?:lp\\s?-?e\\d|np\\s?-?(?:fz|fw|fv|fh|fp|f\\s?\\d|bx|bn|bg|w|t|bd|bk|40|45|50|60|70|80|85|95|120|130|150)|en\\s?-?el|bp\\s?-?[0-9a-z]*\\d|nb\\s?-?\\d|dmw\\s?-?[a-z]{3}\\d|bl[nhxms]\\s?-?\\d|d\\s?-?li\\s?\\d|vw\\s?-?vb|bn\\s?-?v[fg]|slb\\s?-?\\d|li\\s?-?\\d{2}[bc]|cga\\s?-?s|db\\s?-?\\d{2,3}|klic)|acumulator|bateri)).*\\busb-?c? pd\\b|\\balimentator\\b(?!.*(?:lp\\s?-?e\\d|np\\s?-?(?:fz|fw|fv|fh|fp|f\\s?\\d|bx|bn|bg|w|t|bd|bk|40|45|50|60|70|80|85|95|120|130|150)|en\\s?-?el|bp\\s?-?[0-9a-z]*\\d|nb\\s?-?\\d|dmw\\s?-?[a-z]{3}\\d|bl[nhxms]\\s?-?\\d|d\\s?-?li\\s?\\d|vw\\s?-?vb|bn\\s?-?v[fg]|slb\\s?-?\\d|li\\s?-?\\d{2}[bc]|cga\\s?-?s|db\\s?-?\\d{2,3}|klic))"
   },
@@ -32,9 +32,9 @@
    "unless": "\\bblit\\w*|\\bgodox v1\\b|\\bv1 (?:flash|blit)|\\bpentru (?:godox )?v1\\b|\\bad\\d{3}|\\bwb\\d|\\bvb\\d|\\bplaca\\b|\\badaptor\\b|\\bcablu\\b|\\balimentare\\b|\\bmonitor"
   },
   {
-   "re": "\\bstep[\\s-]?(?:up|down)\\b|\\binel\\w* (?:de )?reductie|\\binel reductor",
+   "re": "\\bstep[\\s-]?(?:up|down)\\b|\\binel\\w* (?:de )?reductie|\\binel reductor|\\binel adaptor\\w*(?: filtru)?\\b[^|]{0,25}?(?<![\\d.])\\d{2}(?:[.,]5)?\\s?(?:mm)?\\s?-\\s?\\d{2}(?:[.,]5)?\\s?mm|\\b\\d{2}(?:[.,]5)?\\s?-\\s?\\d{2}(?:[.,]5)?\\s?mm inel adaptor\\b",
    "role": "step_ring",
-   "unless": "\\bfurtun|\\bbowens\\b"
+   "unless": "\\bfurtun|\\bbowens\\b|\\bricoh\\b"
   },
   {
    "re": "\\bparasolar\\b|\\blens hood\\b",
@@ -44,7 +44,7 @@
   {
    "re": "\\bcapac\\w*\\b.*\\b(?:obiectiv\\w*|frontal|fata|lentil\\w*)\\b|\\bcapac\\w*\\b.*\\b\\d{2,3}\\s?mm\\b|\\blcf-?\\s?\\d{2}\\b|\\blens cap\\b",
    "role": "lens_cap",
-   "unless": "\\bschimb\\b|\\bcob\\b|\\bbowens\\b|\\btij[ae]\\b|\\bmonitor"
+   "unless": "\\bschimb\\b|\\bcob\\b|\\bbowens\\b|\\btij[ae]\\b|\\bmonitor|^(?:kit|set)\\b[^|]*\\bfiltr"
   },
   {
    "re": "^(?:[\\w.-]+ ){0,3}reflector\\b(?!.*\\b(?:pliabil|trigrip|halocompact|5[\\s-]*in[\\s-]*1)\\b)",
@@ -54,7 +54,7 @@
   {
    "re": "\\b(?:softbox|octobox|octabox|soft box|beauty[\\s-]?dish|snoot|speed[\\s-]?ring|lantern softbox|stripbox)\\b|\\bgrid\\b.*\\b(?:beauty|reflector|softbox|bowens)\\b|\\breflector\\b.*\\b(?:bowens|profoto|elinchrom|montura|\\d(?:[.,]\\d)? ?inch)\\b|\\b(?:inel adaptor|adaptor ring)\\b.*\\b(?:elinchrom|profoto|bowens|balcar|broncolor)\\s*\\d{2,3}\\b",
    "role": "light_modifier",
-   "unless": "\\b(?:kit (?:de )?lumini|kit (?:de )?studio|lampa led cu|bliturilor?)\\b|\\bblenda\\b|^(?:kit )?(?:lampa|blit)|^(?!.*\\bsoftbox).*\\bkit\\b.*\\b(?:lampa|blit)"
+   "unless": "\\b(?:kit (?:de )?lumini|kit (?:de )?studio|lampa led cu|bliturilor?)\\b|\\bblenda\\b|^(?:kit )?(?:lampa|blit)|^(?!.*\\bsoftbox).*\\bkit\\b.*\\b(?:lampa|blit)|^(?:kit|set)\\b.*\\b\\d{3,4}\\s?ws\\b"
   },
   {
    "re": "\\bcard\\w*(?: de)? memorie\\b|\\bmemory card\\b|\\b(?:micro\\s?)?sd[hx]c\\b|\\bcfexpress\\b|\\bcfast\\b|\\bxqd\\b|\\bcompact ?flash\\b|\\bmicrosd\\b",
@@ -62,24 +62,24 @@
    "unless": "^(?:\\w+ )?adaptor\\b|reader\\b|\\benclosure\\b|\\bssd\\b|\\bsuport\\b|\\baparat|\\bcamera\\b(?!.*card)"
   },
   {
-   "re": "^(?:(?!obiectiv\\b)\\w+[ .-]){0,6}?(?:filtru|filtre|set (?:de )?filtre|kit (?:de )?filtre)\\b|\\bfiltr[ue]\\b.*(?:\\b\\d{2,3}(?:[.,]5)?\\s?mm\\b|\\bcpl\\b|\\bnd\\s?\\d|\\buv\\b|polariz)|\\b(?:uv|cpl|nd\\d*) filter\\b",
+   "re": "^(?:(?!obiectiv\\b)[\\w&+]+[ .-]){0,6}?(?:filtru|filtre|set (?:de )?filtre|kit (?:de )?filtre)\\b|\\bfiltr[ue]\\b.*(?:\\b\\d{2,3}(?:[.,]5)?\\s?mm\\b|\\bcpl\\b|\\bnd\\s?\\d|\\buv\\b|polariz)|\\b(?:uv|cpl|nd\\d*) filter\\b|^(?:(?!obiectiv|inel|adaptor|capac)[\\w&.+/-]+,? ){0,8}\\d{2,3}(?:[.,]5)?\\s?mm\\b[^|]{0,40}\\bfiltr[ue]\\b",
    "role": "lens_filter",
-   "unless": "\\bplaca\\b"
+   "unless": "\\bplaca\\b|^obiectiv\\w*\\b.*\\d\\s?mm\\b"
   },
   {
    "re": "\\bfilter\\b.*\\b\\d{2,3}(?:[.,]5)?\\s?mm\\b|\\b\\d{2,3}(?:[.,]5)?\\s?mm\\b.*\\bfilter\\b",
    "role": "lens_filter",
-   "unless": "\\bmatte ?box|\\btray\\b|\\bholder\\b|\\brod\\b|\\binsert\\b|\\bsystem\\b|\\bmirage\\b|\\bwrench\\b|\\bcase\\b|\\bpouch\\b"
+   "unless": "\\bmatte ?box|\\btray\\b|\\bholder\\b|\\brod\\b|\\binsert\\b|\\bsystem\\b|\\bmirage\\b|\\bwrench\\b|\\bcase\\b|\\bpouch\\b|^obiectiv\\w*\\b.*\\d\\s?mm\\b"
   },
   {
-   "re": "\\bmount adapter\\b.*\\b(?:ef|efs|rf|nex|sony e|nikon z|m42|fx|mft)\\b|\\b(?:sony e|canon ef|nikon [fz]|leica m|m42|pentax k)\\b.*\\bto\\b.*\\b(?:sony e|nikon z|canon rf|l[- ]mount|fuji\\w*|m4/3)\\b.*\\badapter\\b",
+   "re": "\\bmount adapter\\b.*\\b(?:ef|efs|rf|nex|sony e|nikon z|m42|fx|mft)\\b|\\b(?:sony e|canon ef|nikon [fz]|leica m|m42|pentax k)\\b.*\\bto\\b.*\\b(?:sony e|nikon z|canon rf|l[- ]mount|fuji\\w*|m4/3)\\b.*\\badapter\\b|\\b(?:ef|efs|ef-s|rf|nikon f|m42|pl)\\b[^|]*\\bto\\b[^|]*\\bmount adapter\\b",
    "role": "mount_adapter",
    "unless": "\\bshoe\\b|\\bpatina\\b|\\bbowens\\b|\\bbatter|\\bplate\\b|\\bfilter\\b"
   },
   {
    "re": "\\badaptor\\w*\\b.*\\b(?:montura|obiectiv\\w*|lens|mount|baioneta)\\b|\\binel adaptor\\b.*\\b(?:canon|nikon|sony|leica|fuji\\w*|m42|pentax|olympus|micro ?4/3|mft)\\b|\\b(?:ftz|mc-21|mc-11|la-ea\\d|ef-eos r|eos[\\s-]?r\\b.*adaptor)\\b|\\badaptor\\b.*\\b(?:ef|efs|ef-s|nikon f|m42|pl)\\b.*\\b(?:la|to|pentru|-)\\b.*\\b(?:e[\\s-]?mount|sony e|nex|rf|nikon z|fx|fuji|m4/3|mft|micro|l[\\s-]?mount)",
    "role": "mount_adapter",
-   "unless": "\\banamorfic\\w*|^(?!.*adaptor montura).*\\bfocalizare manuala\\b|\\bbowens\\b|\\bprofoto\\b|\\bpatina\\b|\\bspigot\\b|\\bxlr\\b|\\bblit|\\bstativ|\\bfiltr|\\btelescop|\\btrepied|\\bbaterie|\\bacumulator"
+   "unless": "\\banamorfic\\w*|^(?!.*adaptor montura).*\\bfocalizare manuala\\b|\\bbowens\\b|\\bprofoto\\b|\\bpatina\\b|\\bspigot\\b|\\bxlr\\b|\\bblit|\\bstativ|\\bfiltr|\\btelescop|^(?!.*adaptor montura\\b).*\\btrepied|\\bbaterie|\\bacumulator"
   },
   {
    "re": "\\bcap (?:de )?monopied",
@@ -88,7 +88,7 @@
   {
    "re": "\\b(?:cap|head)\\b\\s*(?:de\\s+)?(?:(?:foto|video|fluid\\w*|hidraulic|panoramic|gimbal|2d|3d|mini)\\s+){0,3}(?:cu |tip )?(?:bila|trepied|video|fluid|panoramic|3 directii|3d|ball)\\b|\\bcap (?:de )?trepied|\\bcap (?:cu (?:bila|angrenaje)|foto|micrometric)\\b|\\bball ?head\\b|\\bfluid head\\b",
    "role": "tripod_head",
-   "unless": "\\btrepied\\b.*\\bcu cap|^(?!cap).*\\b(?:mini[\\s-]?)?(?:trepied|monopied)\\w*\\b.*\\bcap\\b|\\bsurub\\b|\\bmaner\\b|\\bsuport\\b|\\bbrat\\b|\\bclema\\b|\\bclamp\\b"
+   "unless": "\\btrepied\\b.*\\bcu cap|^(?!cap).*\\b(?:mini[\\s-]?)?(?:trepied|monopied)\\w*\\b.*\\bcap\\b|\\bsurub\\b|\\bmaner\\b|\\bsuport\\b|\\bbrat\\b|\\bclema\\b|\\bclamp\\b|\\btripod\\b.*\\b(?:with|and)\\b.*\\bhead\\b"
   },
   {
    "re": "\\b(?:mini[\\s-]?)?(?:trepied\\w*|trepiede|monopied\\w*|monopod|tripod|gorillapod|handypod)\\b",
@@ -98,7 +98,7 @@
   {
    "re": "\\bf/?\\d(?:[.,]\\d+)?\\b.*\\bobiectiv\\b|^(?:\\w+[ .-]){0,3}obiectiv\\b|\\bobiectiv(?:ul)? (?:foto|cinema|manual|autofocus)\\b|\\bobiectiv\\b.*\\bf/?\\d|\\bteleobiectiv\\b|\\b(?:nikkor|laowa|samyang|viltrox|sirui|ttartisans?|7artisans|sigma|tamron|voigtlander|meike|yongnuo|irix)\\b(?=.*\\b\\d{1,4}\\s?mm\\b)(?=.*\\b[ft]\\s?/?\\d)",
    "role": "camera_lens",
-   "unless": "\\bbody\\b|\\bpachet\\b|\\bcu obiectiv|\\bkit obiectiv|\\baparat\\b|^camera\\b|\\bcapac|\\bparasolar|\\bfiltr|\\badaptor|\\binel\\b|\\btelefon|\\bhusa\\b|\\bsuport\\b"
+   "unless": "\\bbody\\b|\\bpachet\\b|\\bcu obiectiv|\\bkit obiectiv|\\baparat\\b|^camera\\b|\\bcapac|\\bparasolar|^(?!obiectiv).*\\bfiltr|\\badaptor|\\binel\\b|\\btelefon|\\bhusa\\b|^(?!obiectiv).*\\bsuport\\b"
   }
  ],
  "veto": [
@@ -197,5 +197,5 @@
   }
  ],
  "suspect": [],
- "drop": "\\b(?:playstation|ps[45]|dualshock|xbox|controll?er)\\b|\\b(?:4lr44|2cr5|cr-?p2)\\b|\\bbushing\\b|\\bcapac\\w* (?:de )?montura|\\bmount cap\\b|\\bcapac dublu|\\b(?:etui|case)\\b.*\\bfiltr|\\bfiltr\\w*\\b.*\\b(?:etui|case)\\b|\\bquick release plate\\b|\\bqr plate\\b|\\bmemory card case\\b|\\bcard case\\b|\\breparati\\w*|\\bmanopera\\b|\\bservicii\\b|\\bservice\\b(?!.*\\bpack)|\\binclude incarcator|\\b(?:a\\d{4}|zv-\\w+) kit\\b|\\bplacuta interschimbabila|\\bincarcator\\b.*\\bplacuta\\b|\\b(?:dremel|festool|stihl|worx|greenworks|werkzeuge|arlo|rockwell)\\b|\\bplac[ae]\\w* acumulator|\\bspeedlite\\b.*\\bacumulator|\\bacumulator\\b.*\\bspeedlite\\b|\\b(?:binoclu\\w*|luneta|lunete|telescop\\w*|microscop|ocular\\w*|digiscop\\w*)\\b|\\bmicrofon(?!.*\\b(?:trepied|monopied)\\w* (?:foto|video))|\\bxlr\\b|\\bboya\\b|\\brode\\b|\\bfiltru pop\\b|\\bfiltru acustic|\\bdrona\\b|\\bdrone\\b|\\bdji (?:mini|air|mavic|avata|neo|flip)\\b|\\bfpv\\b|\\b(?:filtr\\w+)\\b.*\\b(?:aer|aspirator\\w*|hepa|purificator\\w*|apa|carbon activ|ventilatie)\\b|\\bpurificator|\\baspirator|\\bfiltru hepa|\\b(?:r6|r03|aa|aaa|9v|9 volti|6f22|lr14|lr20|18650|21700|cr123\\w*|cr2032)\\b(?!.*\\b(?:lp-e|np-|en-el))|\\bv[\\s-]?(?:mount|lock)\\b|\\bgold[\\s-]?mount\\b|\\blifepo4\\b|\\bpower\\s?bank|\\bacumulator (?:extern|portabil)|\\bbaterie externa|\\b(?:gardena|hitachi|black\\s*&\\s*decker|makita|dewalt|bosch|metabo|milwaukee|einhell|irobot|roomba|dreame|dyson|karcher|parkside|eneloop|varta|aspirator\\w*)\\b|\\bacumulator\\w* (?:xiaomi|lg|aeg|electrolux|philips)\\b|\\bbattery adapter|\\badapter plate|\\bplaca adaptoare|\\bcap\\b.*\\bpatina\\b|\\bdopuri\\b|\\bdop picior|\\bwallet\\b|\\bbarn\\s?doors?\\b|\\bvoleti\\b|\\bsnur\\b|\\badaptor\\w*\\b.*\\b(?:bowens|profoto|elinchrom|mini)\\b.*\\bla (?:montura )?(?:bowens|profoto|elinchrom)|\\bdummy\\b|\\bfictiv\\w*|\\bbaterie falsa|\\bacumulator fals|\\bcuplaj|\\bd-?tap\\b|\\bcoupler\\b|\\bgrip\\b(?!.*\\btrepied)(?!.*\\bcap\\b)|\\bgriptight\\b(?!.*(?:trepied|tripod))|\\bteleconv\\w+|\\binel\\w* macro\\b|\\btub\\w* (?:de )?extensie|\\btuburi macro|\\binversor|\\bmacro reverse|\\breverse ring|\\btata\\s*-?\\s*tata\\b.*\\binel|\\binel\\w*\\b.*\\btata\\s*-?\\s*tata\\b|\\bcolier\\b.*\\b(?:obiectiv|trepied)|\\bpicior de obiectiv|\\binel de trepied|\\blaser\\b|\\bnivela\\b|\\btelefon\\w*(?!.*\\b(?:aparat|camera|dslr|mirrorless)\\b)|\\bsmartphone\\b|\\biphone\\b|\\bstativ\\w*(?!.*\\b(?:trepied|monopied))|\\bstand\\b|\\bbum\\b|\\bboom\\b|\\bfundal\\w*|\\bgeanta\\b|\\brucsac\\b|\\bhusa\\b(?!.*\\bfiltr)|\\btoc\\b|\\bcurea\\b|\\bportofel\\b|\\bcutie\\b|\\bcarcasa\\b|\\bkit (?:de )?curatare|\\bcuratare\\b|\\bcititor\\b|\\bcard reader\\b|\\bgimbal\\b|\\bstabilizator\\b|\\bcage\\b|\\bcusca\\b|\\bl[\\s-]bracket\\b|\\bplaca (?:in )?l\\b|\\bcctv\\b|\\bc[\\s/-]?cs[\\s-]?mount\\b|\\bsupraveghere\\b|\\bsuport\\b.*\\bfiltr|\\bfiltr\\w+\\b.*\\b(?:holder)\\b|\\b(?:holder|suport(?:uri)?) (?:de )?filtr|\\bdrop[\\s-]?in\\b|\\bclip[\\s-]?(?:in|on)\\b|\\bmagnetic\\w*|\\bjetmag\\b|\\bswiftwind\\b|\\b1[05]0\\s?x\\s?1[05]0\\b|\\b100\\s?x\\s?100\\b|\\b150\\s?x\\s?\\d{3}\\b|\\bpatrat\\w*(?=.*\\bfiltr)|\\bfiltr\\w+\\b.*\\bpatrat|\\bfiltr\\w+\\b.*\\b(?:gel|gelatina|blit\\w*|color\\w* pentru blit|multigrade|cafea|praf)\\b|\\bgel(?:uri)? (?:colorat\\w* )?pentru blit|\\bfiltr\\w+ color\\w*(?!.*\\b\\d{2}\\s*mm)|\\bcapac\\w*\\b.*\\b(?:body|spate|ocular|patina|cog|tank|cob)\\b|\\b(?:rear|body) cap\\b|\\bcapac protectie blit|\\btepi\\b|\\bventuza\\b|\\bcarlig\\b|\\bsac (?:de )?contragreutate|\\bcontragreutate|\\bpiesa de schimb|\\bpicioruse\\b|\\bdolly\\b|\\bdistantier|\\bpurificator|\\bpurifier|\\bumidificator\\w*|\\bfiltr\\w+\\b.*\\b(?:aeg|speedpro|breathe\\d*|breeze|airtok|philips|xiaomi)\\b|\\bfiltr\\w+\\b.*\\b(?:gopro|dji|osmo|insta360|hero ?\\d{1,2})\\b|\\b(?:dispozitiv de?blocare|sertar\\w*)\\b.*\\bfiltr|\\bdispozitiv deblocare|\\b(?:huse|capace)\\b.*\\bpentru filtre|\\b4\\s?x\\s?(?:4|5[.,]65)\\b|\\blumimuse\\b|\\bfiltr\\w+ circulare pentru suport|\\bpuakf\\b|\\bfiltru\\b.*\\bbora\\b"
+ "drop": "\\b(?:playstation|ps[45]|dualshock|xbox|controll?er)\\b|\\b(?:4lr44|2cr5|cr-?p2)\\b|\\bbushing\\b|\\bcapac\\w* (?:de )?montura|\\bmount cap\\b|\\bcapac dublu|\\b(?:etui|case)\\b.*\\bfiltr|\\bfiltr\\w*\\b.*\\b(?:etui|case)\\b|^(?!.*\\btripod\\b).*\\bquick release plate\\b|\\bqr plate\\b|\\bmemory card case\\b|\\bcard case\\b|\\breparati\\w*|\\bmanopera\\b|\\bservicii\\b|\\bservice\\b(?!.*\\bpack)|\\binclude incarcator|\\b(?:a\\d{4}|zv-\\w+) kit\\b|\\bplacuta interschimbabila|\\bincarcator\\b.*\\bplacuta\\b|\\b(?:dremel|festool|stihl|worx|greenworks|werkzeuge|arlo|rockwell)\\b|\\bplac[ae]\\w* acumulator|\\bspeedlite\\b.*\\bacumulator|\\bacumulator\\b.*\\bspeedlite\\b|\\b(?:binoclu\\w*|luneta|lunete|telescop\\w*|microscop|ocular\\w*|digiscop\\w*)\\b|\\bmicrofon(?!.*\\b(?:trepied|monopied)\\w* (?:foto|video))|\\bxlr\\b|\\bboya\\b|\\brode\\b|\\bfiltru pop\\b|\\bfiltru acustic|\\bdrona\\b|\\bdrone\\b|\\bdji (?:mini|air|mavic|avata|neo|flip)\\b|\\bfpv\\b|\\b(?:filtr\\w+)\\b.*\\b(?:aer|aspirator\\w*|hepa|purificator\\w*|(?<!rezistent la )(?<!rezistenta la )apa|carbon activ|ventilatie)\\b|\\bpurificator|\\baspirator|\\bfiltru hepa|^(?!.*\\b(?:lp\\s?-?e|np-|en-?\\s?el)\\w*).*\\b(?:aa|aaa|9v|9 volti|6f22|lr14|lr20|18650|21700|cr123\\w*|cr2032)\\b|\\bv[\\s-]?(?:mount|lock)\\b|\\bgold[\\s-]?mount\\b|\\blifepo4\\b|\\bpower\\s?bank|\\bacumulator (?:extern|portabil)|\\bbaterie externa|\\b(?:gardena|hitachi|black\\s*&\\s*decker|makita|dewalt|bosch|metabo|milwaukee|einhell|irobot|roomba|dreame|dyson|karcher|parkside|eneloop|varta|aspirator\\w*)\\b|\\bacumulator\\w* (?:xiaomi|lg|aeg|electrolux|philips)\\b|\\bbattery adapter|\\badapter plate|\\bplaca adaptoare|\\bcap\\b.*\\bpatina\\b|\\bdopuri\\b|\\bdop picior|\\bwallet\\b|\\bbarn\\s?doors?\\b|\\bvoleti\\b|^(?!.*\\bcapac\\w*\\b.*\\bsnur\\b).*\\bsnur\\b|\\badaptor\\w*\\b.*\\b(?:bowens|profoto|elinchrom|mini)\\b.*\\bla (?:montura )?(?:bowens|profoto|elinchrom)|\\bdummy\\b|\\bfictiv\\w*|\\bbaterie falsa|\\bacumulator fals|\\bcuplaj|\\b(?:adaptor\\w*|adapter|cablu|cable)\\b.*\\bd-?tap\\b|\\bd-?tap\\b.*\\b(?:adaptor\\w*|adapter|cablu|cable)\\b|\\bcoupler\\b|^(?!(?:[\\w.-]+ ){0,4}?(?:acumulator\\w*|incarcator\\w*)\\b).*\\bgrip\\b(?!.*\\btrepied)(?!.*\\bcap\\b)|\\bgriptight\\b(?!.*(?:trepied|tripod))|\\bteleconv\\w+|\\binel\\w* macro\\b|\\btub\\w* (?:de )?extensie|\\btuburi macro|\\binversor|\\bmacro reverse|\\breverse ring|\\btata\\s*-?\\s*tata\\b.*\\binel|\\binel\\w*\\b.*\\btata\\s*-?\\s*tata\\b|\\bcolier\\b.*\\b(?:obiectiv|trepied)|\\bpicior de obiectiv|\\binel de trepied|\\blaser\\b|\\bnivela\\b|\\btelefon\\w*(?!.*\\b(?:aparat|camera|dslr|mirrorless)\\b)|\\bsmartphone\\b|\\biphone\\b|\\bstativ\\w*(?!.*\\b(?:trepied|monopied))|\\bstand\\b|\\bbum\\b|\\bboom\\b|\\bfundal\\w*|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,6}?(?:set (?:\\d+ )?)?(?:filtr\\w*|filter|inel\\w*|kit filtre|acumulator\\w*|incarcator\\w*|obiectiv|trepied|capac (?:frontal|obiectiv)|softbox)\\b).*\\bgeanta\\b|\\brucsac\\b|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,6}?(?:set (?:\\d+ )?)?(?:filtr\\w*|filter|inel\\w*|kit filtre|acumulator\\w*|incarcator\\w*|obiectiv|trepied|capac (?:frontal|obiectiv)|softbox)\\b).*\\bhusa\\b(?!.*\\bfiltr)|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,6}?(?:set (?:\\d+ )?)?(?:filtr\\w*|filter|inel\\w*|kit filtre|acumulator\\w*|incarcator\\w*|obiectiv|trepied|capac (?:frontal|obiectiv)|softbox)\\b).*\\btoc\\b|\\bcurea\\b|\\bportofel\\b|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,6}?(?:set (?:\\d+ )?)?(?:filtr\\w*|filter|inel\\w*|kit filtre|acumulator\\w*|incarcator\\w*|obiectiv|trepied|capac (?:frontal|obiectiv)|softbox)\\b).*\\bcutie\\b(?!\\s+alba)|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,6}?(?:set (?:\\d+ )?)?(?:filtr\\w*|filter|inel\\w*|kit filtre|acumulator\\w*|incarcator\\w*|obiectiv|trepied|capac (?:frontal|obiectiv)|softbox)\\b).*\\bcarcasa\\b|\\bkit (?:de )?curatare|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,6}?(?:set (?:\\d+ )?)?(?:filtr\\w*|filter|inel\\w*|kit filtre|acumulator\\w*|incarcator\\w*|obiectiv|trepied|capac (?:frontal|obiectiv)|softbox)\\b).*\\bcuratare\\b|\\bcititor\\b|\\bcard reader\\b|\\bgimbal\\b|\\bstabilizator\\b|\\bcage\\b|\\bcusca\\b|\\bl[\\s-]bracket\\b|\\bplaca (?:in )?l\\b|\\bcctv\\b|\\bc[\\s/-]?cs[\\s-]?mount\\b|\\bsupraveghere\\b|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,3}?obiectiv\\b).*\\bsuport\\b.*\\bfiltr|\\bfiltr\\w+\\b.*\\b(?:holder)\\b|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,3}?obiectiv\\b).*\\b(?:holder|suport(?:uri)?) (?:de )?filtr|\\bdrop[\\s-]?in\\b|\\bclip[\\s-]?(?:in|on)\\b|^(?!(?:(?!(?:husa|huse|geanta|toc|cutie|carcasa|curatare|snur|suport|laveta|lavete|portofel)\\b)[\\w.&/+-]+ ){0,3}?obiectiv\\b).*\\bmagnetic\\w*|\\bjetmag\\b|\\bswiftwind\\b|\\b1[05]0\\s?x\\s?1[05]0\\b|\\b100\\s?x\\s?100\\b|\\b150\\s?x\\s?\\d{3}\\b|\\bpatrat\\w*(?=.*\\bfiltr)|\\bfiltr\\w+\\b.*\\bpatrat|\\bfiltr\\w+\\b.*\\b(?:gel|gelatina|blit\\w*|color\\w* pentru blit|multigrade|cafea|praf)\\b|\\bgel(?:uri)? (?:colorat\\w* )?pentru blit|\\bfiltr\\w+ color\\w*(?!.*\\b\\d{2}\\s*mm)|\\bcapac\\w*\\b.*\\b(?:body|spate|ocular|patina|cog|tank|cob)\\b|\\b(?:rear|body) cap\\b|\\bcapac protectie blit|\\btepi\\b|\\bventuza\\b|\\bcarlig\\b|\\bsac (?:de )?contragreutate|\\bcontragreutate|\\bpiesa de schimb|\\bpicioruse\\b|\\bdolly\\b|\\bdistantier|\\bpurificator|\\bpurifier|\\bumidificator\\w*|\\bfiltr\\w+\\b.*\\b(?:aeg|speedpro|breathe\\d*|breeze|airtok|philips|xiaomi)\\b|\\bfiltr\\w+\\b.*\\b(?:gopro|dji|osmo|insta360|hero ?\\d{1,2})\\b|\\b(?:dispozitiv de?blocare|sertar\\w*)\\b.*\\bfiltr|\\bdispozitiv deblocare|\\b(?:huse|capace)\\b.*\\bpentru filtre|\\b4\\s?x\\s?(?:4|5[.,]65)\\b|\\blumimuse\\b|\\bfiltr\\w+ circulare pentru suport|\\bpuakf\\b|\\bfiltru\\b.*\\bbora\\b|\\bpx\\s?625\\w*|\\bmotor cu baterie\\b|^adaptor (?:rotativ |pentru )[^|]{0,20}\\b(?:acumulator|baterie)\\w*\\b(?![^|]*\\bincarcator)|\\bplaca pentru acumulatori\\b|\\badaptor baterie\\b"
 }

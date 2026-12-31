@@ -80,3 +80,9 @@ def test_cli_short_summary_and_details_file(tmp_path, monkeypatch, capsys):
     jsonschema.Draft202012Validator(json.loads((paths.SCHEMA / 'ai_uncovered.schema.json').read_text(encoding='utf-8'))).validate(r)
     x = {s['shop']: s for s in r['shops']}
     assert x['shopx']['counts'] == {'category_map': 1, 'key_map': 1, 'value_map': 0, 'page_read': 3} and 'error' in x['nobuild']
+
+
+def test_a_run_that_checks_no_shop_is_not_an_all_clear(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(paths, 'SHOPS', tmp_path)
+    assert ai.main(['uncovered', 'nobuild', '--out', str(tmp_path / 'u.json')]) == 2
+    assert 'not checked' in capsys.readouterr().out

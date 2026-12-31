@@ -97,7 +97,7 @@ def main(argv=None):
         r = U.run(ids=a.sites, market=a.market, fresh=a.fresh); out = Path(a.out or paths.STORE / 'ai_uncovered.json')
         out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
         L = U.summary(r); L[-1] += '; details in %s' % out; print('\n'.join(L))
-        return 0
+        return 0 if any('counts' in x for x in r['shops']) else 2   # no shop was checked: «0 questions» would be a false all-clear
     if a.command == 'status':
         r = {'mode': AI.mode(), 'model': AI.model(), 'api_key_set': AI.has_key(), 'max_usd_per_run': AI.max_usd()}
     elif a.command == 'pending': r = AI.pending()

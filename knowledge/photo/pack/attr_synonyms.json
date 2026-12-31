@@ -89,7 +89,6 @@
    "spec",
    "title"
   ],
-  "port": "ring_ends",
   "veto": [
    {
     "name": "ring_set",
@@ -122,7 +121,6 @@
    "spec",
    "title"
   ],
-  "port": "ring_ends",
   "veto": [
    {
     "name": "ring_set",
@@ -150,8 +148,7 @@
    "down": [
     "step[- ]?down"
    ]
-  },
-  "port": "ring_ends"
+  }
  },
  "lens_mount": {
   "type": "enum",
@@ -183,7 +180,8 @@
    ],
    "canon_efm": [
     "\\bef\\s?-\\s?m\\b",
-    "\\befm\\b"
+    "\\befm\\b",
+    "\\beos[- ]?m\\d*\\b"
    ],
    "nikon_z": [
     "\\bnikon\\s+(?:nikkor\\s+)?z\\b",
@@ -232,13 +230,14 @@
     "\\bmontura\\s+l\\b"
    ],
    "leica_m": [
-    "\\bleica\\s+m\\b(?![-\\d])",
-    "\\bm[- ]mount\\b",
-    "\\bmontura\\s+(?:leica\\s+)?m\\b"
+    "\\bleica\\s+m\\b(?!-?\\d)",
+    "\\bvm\\b",
+    "\\bzm\\b"
    ],
    "pentax_k": [
     "\\bpentax\\s+k\\b(?![-\\d])",
-    "\\bk[- ]mount\\b"
+    "\\bk[- ]mount\\b",
+    "\\bpentax\\s+(?:smc\\s+|hd\\s+)*(?:d[\\s-]?)?(?:da|fa)\\b(?![^|]{0,4}645)"
    ],
    "m42": [
     "\\bm\\s?42\\b"
@@ -269,6 +268,14 @@
    "samsung_nx": [
     "\\bsamsung\\s+nx\\b",
     "\\bnx[- ]mount\\b"
+   ],
+   "hasselblad": [
+    "\\bhasselblad\\b"
+   ],
+   "pl": [
+    "\\barri\\s+pl\\b",
+    "\\bpl[- ]mount\\b",
+    "\\bmontur[aă]\\s+pl\\b"
    ]
   },
   "veto": [
@@ -318,125 +325,195 @@
    "mount_adapter"
   ],
   "sources": [
-   "title"
+   "spec",
+   "title",
+   "desc"
   ],
-  "keys": [],
+  "keys": [
+   "montura obiectiv",
+   "montura obiectivului"
+  ],
   "enum": {
    "canon_rf": [
     "(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)"
    ],
    "canon_efs": [
     "(?:\\bef\\s?-\\s?s\\b|\\befs\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bef\\s?-\\s?s\\b|\\befs\\b)",
     "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)",
     "\\bef\\s*/\\s*(?:ef-?)?s(?:[- ]mount)?\\s*\\)?\\s*(?:\\bla\\b|\\bto\\b|->|→)",
-    "obiectiv\\w*\\s+(?:canon\\s+)?\\(?\\s*ef\\s*/\\s*ef-?s"
+    "obiectiv\\w*\\s+(?:canon\\s+)?\\(?\\s*ef\\s*/\\s*ef-?s",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)"
    ],
    "canon_ef": [
-    "(?:\\bef\\b(?!\\s*-\\s*[sm]\\b))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bef\\b(?!\\s*-\\s*[sm]\\b))",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b))",
-    "\\bef\\s*/\\s*(?:ef-?)?s(?:[- ]mount)?\\s*\\)?\\s*(?:\\bla\\b|\\bto\\b|->|→)"
+    "(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))",
+    "\\bef\\s*/\\s*(?:ef-?)?s(?:[- ]mount)?\\s*\\)?\\s*(?:\\bla\\b|\\bto\\b|->|→)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))"
    ],
    "canon_efm": [
-    "(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b)"
+    "(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)"
    ],
    "nikon_z": [
-    "(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b)"
+    "(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))"
    ],
    "nikon_f": [
-    "(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b)"
+    "(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "\\bde\\s+la\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}ai(?=-)"
    ],
    "sony_e": [
     "(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)"
    ],
    "sony_a": [
-    "(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d))",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d))"
+    "(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)"
    ],
    "fuji_x": [
     "(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)"
    ],
    "fuji_g": [
-    "(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b)"
+    "(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)"
    ],
    "mft": [
-    "(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b)"
+    "(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)"
    ],
    "l_mount": [
     "(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))"
    ],
    "leica_m": [
-    "(?:\\bleica\\s+m\\b(?![-\\d])|\\bm[- ]mount\\b|\\b(?:leica\\s+)?m\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bleica\\s+m\\b(?![-\\d])|\\bm[- ]mount\\b|\\b(?:leica\\s+)?m\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bleica\\s+m\\b(?![-\\d])|\\bm[- ]mount\\b|\\b(?:leica\\s+)?m\\b)"
+    "(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)"
    ],
    "pentax_k": [
     "(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)"
    ],
    "m42": [
     "(?:\\bm\\s?42\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bm\\s?42\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bm\\s?42\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bm\\s?42\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm\\s?42\\b)"
    ],
    "canon_fd": [
     "(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)"
    ],
    "m39": [
     "(?:\\bm39\\b|\\bltm\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bm39\\b|\\bltm\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bm39\\b|\\bltm\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bm39\\b|\\bltm\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm39\\b|\\bltm\\b)"
    ],
    "minolta_md": [
     "(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)"
    ],
    "olympus_om": [
     "(?:\\bolympus\\s+om\\b(?![-\\d]))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bolympus\\s+om\\b(?![-\\d]))",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bolympus\\s+om\\b(?![-\\d]))"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bolympus\\s+om\\b(?![-\\d]))",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bolympus\\s+om\\b(?![-\\d]))"
    ],
    "contax_yashica": [
-    "(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
-    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica)"
+    "(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)"
    ],
    "t2": [
     "(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
+    "\\badaptor\\s+(?:de\\s+)?(?:montura\\s+)?t-?2\\s+-\\s"
    ],
    "samsung_nx": [
     "(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
     "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)",
-    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)"
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)"
+   ],
+   "leica_r": [
+    "(?:\\bleica\\s+r\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bleica\\s+r\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bleica\\s+r\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+r\\b)"
+   ],
+   "hasselblad": [
+    "(?:\\bhasselblad\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bhasselblad\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bhasselblad\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bhasselblad\\b)"
+   ],
+   "pentax_q": [
+    "(?:\\bpentax\\s+q\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bpentax\\s+q\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpentax\\s+q\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+q\\b)"
+   ],
+   "nikon_1": [
+    "(?:\\bnikon\\s?1\\b(?![.,]\\d))(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bnikon\\s?1\\b(?![.,]\\d))",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s?1\\b(?![.,]\\d))",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s?1\\b(?![.,]\\d))"
+   ],
+   "c_mount": [
+    "(?:\\bc[- ]mount\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bc[- ]mount\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bc[- ]mount\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc[- ]mount\\b)"
+   ],
+   "contax_g": [
+    "(?:\\bcontax\\s+g\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bcontax\\s+g\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bcontax\\s+g\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcontax\\s+g\\b)"
+   ],
+   "konica_ar": [
+    "(?:\\bkonica\\s+ar\\b)(?:[- ]?mount)?\\s*(?:\\)\\s*)?(?:\\bla\\b|\\bto\\b|->|→)\\s",
+    "obiectiv\\w*\\s+(?:de\\s+)?(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}\\(?\\s*(?:\\bkonica\\s+ar\\b)",
+    "\\bde\\s+la\\s+(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bkonica\\s+ar\\b)",
+    "montur\\w*\\s+obiectiv\\w*\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bkonica\\s+ar\\b)"
    ]
   },
-  "port": "adapter_ends",
   "veto": [
    {
     "name": "to_pl",
@@ -446,9 +523,18 @@
    {
     "name": "canon_m_mount",
     "joined": true,
-    "re": "\\beos-?\\s?m\\b[^|]*\\bm-mount\\b"
+    "re": "\\beos-?\\s?m\\b[^|]*(?<!eos )(?<!eos)\\bm-mount\\b"
    }
-  ]
+  ],
+  "compose": [
+   [
+    "montura obiectiv"
+   ],
+   [
+    "montura obiectivului"
+   ]
+  ],
+  "list_cue": "(?=montur\\w*\\s+obiectiv\\w*\\s*:)"
  },
  "adapt_camera": {
   "type": "enum",
@@ -457,100 +543,256 @@
    "mount_adapter"
   ],
   "sources": [
-   "title"
+   "spec",
+   "title",
+   "desc"
   ],
-  "keys": [],
+  "keys": [
+   "montura aparat",
+   "montura aparatului",
+   "montura camera",
+   "montura camerei",
+   "montura body"
+  ],
   "enum": {
    "canon_rf": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\brf(?:-s)?\\b|\\brf\\s?-?s?\\s?\\d|\\bcanon\\s+r\\b|\\beos[- ]?r\\b)"
    ],
    "canon_efs": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bef\\s?-\\s?s\\b|\\befs\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bef\\s?-\\s?s\\b|\\befs\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?s\\b|\\befs\\b)"
    ],
    "canon_ef": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b))",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bef\\b(?!\\s*-\\s*[sm]\\b))"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\b(?!\\s*-\\s*[sm]\\b)|\\beos\\b(?![- ]?(?:[mr]\\d*\\b|rp\\b)))"
    ],
    "canon_efm": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)",
+    "\\bde\\s+la\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}[\\w()]{1,8}\\s?-\\s?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bef\\s?-\\s?m\\b|\\befm\\b|\\beos\\s+m\\b|\\beos[- ]?m\\d*\\b)"
    ],
    "nikon_z": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+(?:nikkor\\s+)?z\\b|\\bnikkor\\s+z\\b|\\bz[- ]mount\\b|\\bz\\b|\\bz\\b|\\bnikon[\\s-]*z\\s?(?:[5-9](?!\\d)|f\\b|fc\\b|30\\b|50\\b))"
    ],
    "nikon_f": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s+f\\b(?!\\s*/)|\\bf[- ]mount\\b|\\b(?:nikon\\s+)?f\\b(?!\\s*/)|\\b(?:af-s|af-p)\\s+(?:dx\\s+)?(?:micro[- ])?nikkor|\\bnikon\\s+af(?:-[sp])?\\b|\\bnikon\\s*\\(\\s*g\\s*\\)|\\bnik(?:on)?\\s*\\(\\s*g\\s*\\)|\\bnikon\\s+(?:ai(?:-s)?|g)\\b|\\b(?<=de la )ai\\b)"
    ],
    "sony_e": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)",
+    "\\bde\\s+la\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}[\\w()]{1,8}\\s?-\\s?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsony\\s+(?:fe|e)\\b(?!-?\\s?\\d{3})|\\bfe\\s+(?:pz\\s+)?\\d|\\be[- ]mount\\b|\\b(?:sony\\s+)?f?e\\b|\\(\\s*fe\\s*\\)|\\bnex\\b|\\bsony\\s+e\\b)"
    ],
    "sony_a": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d))",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d))"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\ba[- ]mount\\b|\\b(?:sony\\s+)?a\\b(?!\\s*\\d)|\\bminolta\\s+(?:af|a)\\b)"
    ],
    "fuji_x": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)",
+    "\\bde\\s+la\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}[\\w()]{1,8}\\s?-\\s?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:x|xf|xc)\\b(?!\\d)|\\bx[- ]mount\\b|\\bx[fc]\\s?\\d{1,3}(?:-\\d{1,3})?\\s?mm|\\b(?:fuji(?:film)?\\s+)?x\\b|\\bfuji(?:film)?\\s+fx\\b)"
    ],
    "fuji_g": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bfuji(?:film|non)?\\s+(?:g|gf)\\b(?!\\d)|\\bgf\\s?\\d{2,3}(?:-\\d{2,3})?\\s?mm|\\bg[- ]mount\\b|\\bfuji(?:film)?\\s+gfx\\b|\\bgfx[- ]mount\\b)"
    ],
    "mft": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "\\bde\\s+la\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}[\\w()]{1,8}\\s?-\\s?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bmft\\b|\\bm\\s?4/3\\b|micro[- ]?(?:four[- ]?thirds|4/3)|\\bm\\.\\s?zuiko\\b|\\bm43\\b)",
+    "\\bde\\s+la\\s+[^|-]{1,30}-\\s?micro\\s?4/3"
    ],
    "l_mount": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpanasonic\\s+l\\b|\\bl[- ]mount\\b|\\bl\\b|\\bl\\b(?=\\s*(?:$|\\)|,)))"
    ],
    "leica_m": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bleica\\s+m\\b(?![-\\d])|\\bm[- ]mount\\b|\\b(?:leica\\s+)?m\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bleica\\s+m\\b(?![-\\d])|\\bm[- ]mount\\b|\\b(?:leica\\s+)?m\\b)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+m\\b(?!-?\\d)|\\bvm\\b|\\bzm\\b)"
    ],
    "pentax_k": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+k\\b(?![-\\d])|\\bk[- ]mount\\b)"
    ],
    "m42": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bm\\s?42\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bm\\s?42\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bm\\s?42\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm\\s?42\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm\\s?42\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm\\s?42\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm\\s?42\\b)"
    ],
    "canon_fd": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcanon\\s+fd\\b|\\bfd[- ]mount\\b)"
    ],
    "m39": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bm39\\b|\\bltm\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bm39\\b|\\bltm\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bm39\\b|\\bltm\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm39\\b|\\bltm\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm39\\b|\\bltm\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm39\\b|\\bltm\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bm39\\b|\\bltm\\b)"
    ],
    "minolta_md": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bminolta\\s+(?:md|mc)\\b|\\bmd[- ]mount\\b)"
    ],
    "olympus_om": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bolympus\\s+om\\b(?![-\\d]))",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bolympus\\s+om\\b(?![-\\d]))"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bolympus\\s+om\\b(?![-\\d]))",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bolympus\\s+om\\b(?![-\\d]))",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bolympus\\s+om\\b(?![-\\d]))",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bolympus\\s+om\\b(?![-\\d]))(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bolympus\\s+om\\b(?![-\\d]))"
    ],
    "contax_yashica": [
-    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica)"
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc/y\\b|contax\\s*[/-]\\s*yashica|contax\\s+yashica)"
    ],
    "t2": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bt-?2\\b(?![.,]\\d)|\\bt-?2[- ]mount\\b|\\bt-?2\\b(?![.,]\\d))"
    ],
    "samsung_nx": [
     "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)",
-    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)"
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bsamsung\\s+nx\\b|\\bnx[- ]mount\\b)"
+   ],
+   "leica_r": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bleica\\s+r\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bleica\\s+r\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+r\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+r\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+r\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bleica\\s+r\\b)"
+   ],
+   "hasselblad": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bhasselblad\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bhasselblad\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bhasselblad\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bhasselblad\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bhasselblad\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bhasselblad\\b)"
+   ],
+   "pentax_q": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bpentax\\s+q\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bpentax\\s+q\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+q\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+q\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+q\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bpentax\\s+q\\b)"
+   ],
+   "nikon_1": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bnikon\\s?1\\b(?![.,]\\d))",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bnikon\\s?1\\b(?![.,]\\d))",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s?1\\b(?![.,]\\d))",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s?1\\b(?![.,]\\d))",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s?1\\b(?![.,]\\d))(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bnikon\\s?1\\b(?![.,]\\d))"
+   ],
+   "c_mount": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bc[- ]mount\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bc[- ]mount\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc[- ]mount\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc[- ]mount\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc[- ]mount\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bc[- ]mount\\b)"
+   ],
+   "contax_g": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bcontax\\s+g\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bcontax\\s+g\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcontax\\s+g\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcontax\\s+g\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcontax\\s+g\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bcontax\\s+g\\b)"
+   ],
+   "konica_ar": [
+    "(?:(?<!de )\\bla\\b|\\bto\\b|->|→)\\s*(?:(?:camer\\w*|aparat\\w*|body|corp|foto|mirrorless|montura|de|olympus|panasonic)\\s*/?\\s*){0,5}(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|montura|monturi?|obiectiv\\w*)\\s+){0,2}(?:\\bkonica\\s+ar\\b)",
+    "pentru\\s+(?:(?:body|aparat\\w*|camera\\w*|corp)\\s+(?:foto\\s+)?(?:de\\s+)?)?(?:(?:canon|nikon|sony|panasonic|fuji(?:film)?)\\s+)?(?:\\bkonica\\s+ar\\b)",
+    "montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:?\\s*(?:(?:[^|:]{0,30}?(?:\\bsau\\b|\\bsi\\b|/|,))?\\s*)(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bkonica\\s+ar\\b)",
+    "\\bpe\\s+(?:aparat\\w*|camer\\w*|body)\\s+(?:foto\\s+)?(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bkonica\\s+ar\\b)",
+    "\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bkonica\\s+ar\\b)(?=[^|]{0,60}=>)",
+    "\\bt2\\b[^|]{0,20}\\bbaionet\\w*\\s+(?:(?:(?:canon|nikon|sony|panasonic|leica|sigma|fuji(?:film)?|olympus|pentax|zeiss|arri)\\b)\\s*/?\\s*){0,3}(?:\\bkonica\\s+ar\\b)"
    ]
   },
-  "port": "adapter_ends",
   "veto": [
    {
     "name": "to_pl",
@@ -560,9 +802,27 @@
    {
     "name": "canon_m_mount",
     "joined": true,
-    "re": "\\beos-?\\s?m\\b[^|]*\\bm-mount\\b"
+    "re": "\\beos-?\\s?m\\b[^|]*(?<!eos )(?<!eos)\\bm-mount\\b"
    }
-  ]
+  ],
+  "compose": [
+   [
+    "montura aparat"
+   ],
+   [
+    "montura aparatului"
+   ],
+   [
+    "montura camera"
+   ],
+   [
+    "montura camerei"
+   ],
+   [
+    "montura body"
+   ]
+  ],
+  "list_cue": "(?=montur\\w*\\s+(?:aparat\\w*|camer\\w*|body)\\s*:)"
  },
  "battery_code": {
   "type": "enum",
@@ -585,7 +845,7 @@
    "tip baterie",
    "cod acumulator"
   ],
-  "list_cue": "(?:compatibil\\w*\\s+cu\\s+(?:acumulator\\w*|bateri\\w*)|inlocui\\w*(?:\\s+(?:acumulator\\w*|bateri\\w*))?|echivalent\\w*\\s+cu)",
+  "list_cue": "(?:compatibil\\w*\\s+cu\\s+(?:acumulator\\w*|bateri\\w*)|inlocui\\w*(?:\\s+(?:acumulator\\w*|bateri\\w*))?|echivalent\\w*\\s+cu|compatibilitat\\w*(?:\\s+(?:bateri\\w*|acumulator\\w*))?\\s*:|(?:^|\\|)\\s*(?:(?:sony|canon|nikon|fujifilm|fuji|panasonic)\\s+)?(?=(?:np|lp|en|dmw)-?[\\w-]+\\s*/))",
   "enum": {
    "lp-e4": [
     "(?<![a-z0-9])lp[- ]?e4(?![a-z0-9])"
@@ -735,16 +995,20 @@
     "(?<![a-z0-9])en[- ]?el[- ]?25a(?![a-z0-9])"
    ],
    "np-fz100": [
-    "(?<![a-z0-9])np[- ]?fz100(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?fz100(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])fz100(?![\\w-])"
    ],
    "np-fw50": [
-    "(?<![a-z0-9])np[- ]?fw50(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?fw50(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])fw50(?![\\w-])"
    ],
    "np-fm50": [
-    "(?<![a-z0-9])np[- ]?fm50(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?fm50(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])fm50(?![\\w-])"
    ],
    "np-fm500h": [
-    "(?<![a-z0-9])np[- ]?fm500h(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?fm500h(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])fm500h(?![\\w-])"
    ],
    "np-bx1": [
     "(?<![a-z0-9])np[- ]?bx1(?![a-z0-9])"
@@ -771,22 +1035,28 @@
     "(?<![a-z0-9])np[- ]?fp50(?![a-z0-9])"
    ],
    "np-f550": [
-    "(?<![a-z0-9])np[- ]?f550(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f550(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f550(?![\\w-])"
    ],
    "np-f570": [
-    "(?<![a-z0-9])np[- ]?f570(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f570(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f570(?![\\w-])"
    ],
    "np-f750": [
-    "(?<![a-z0-9])np[- ]?f750(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f750(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f750(?![\\w-])"
    ],
    "np-f770": [
-    "(?<![a-z0-9])np[- ]?f770(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f770(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f770(?![\\w-])"
    ],
    "np-f960": [
-    "(?<![a-z0-9])np[- ]?f960(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f960(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f960(?![\\w-])"
    ],
    "np-f970": [
-    "(?<![a-z0-9])np[- ]?f970(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f970(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f970(?![\\w-])"
    ],
    "np-w126": [
     "(?<![a-z0-9])np[- ]?w126(?![a-z0-9])"
@@ -907,10 +1177,12 @@
     "(?<![a-z0-9])np[- ]?bk1(?![a-z0-9])"
    ],
    "np-f950": [
-    "(?<![a-z0-9])np[- ]?f950(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f950(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f950(?![\\w-])"
    ],
    "np-f990": [
-    "(?<![a-z0-9])np[- ]?f990(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?f990(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])f990(?![\\w-])"
    ],
    "bp-808": [
     "(?<![a-z0-9])bp[- ]?808(?![a-z0-9])"
@@ -1004,9 +1276,6 @@
    ],
    "bn-vc296g": [
     "(?<![a-z0-9])bn[- ]?vc296g(?![a-z0-9])"
-   ],
-   "dmw-btc15": [
-    "(?<![a-z0-9])(?:dmw[- ]?)?btc15(?:pp|e)?(?![a-z0-9])"
    ],
    "d-li96": [
     "(?<![a-z0-9])d-?li[- ]?96(?![a-z0-9])"
@@ -1195,10 +1464,12 @@
     "(?<![a-z0-9])np[- ]?f980(?![a-z0-9])"
    ],
    "np-fm55h": [
-    "(?<![a-z0-9])np[- ]?fm55h(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?fm55h(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])fm55h(?![\\w-])"
    ],
    "np-fm30": [
-    "(?<![a-z0-9])np[- ]?fm30(?![a-z0-9])"
+    "(?<![a-z0-9])np[- ]?fm30(?![a-z0-9])",
+    "\\bsony\\b[^|]{0,60}(?<![\\w-])fm30(?![\\w-])"
    ],
    "db-100": [
     "(?<![a-z0-9])db[- ]?100(?![a-z0-9])"
@@ -1285,33 +1556,50 @@
    "sarcina suportata",
    "sarcina",
    "payload",
-   "capacitate de sustinere"
+   "capacitate de sustinere",
+   "sarcina cap"
   ],
   "not_keys": [
    "greutate trepied",
    "greutate produs"
   ],
   "re": [
-   "(?:sarcin[aă]|capacitate(?:a)?\\s+(?:maxim[aă]\\s+)?(?:de\\s+)?(?:[iî]nc[aă]rcare|sus[tț]inere|suport)\\w*|greutate(?:a)?\\s+(?:maxim[aă]\\s+)?(?:suportat|admis|sus[tț]inut)\\w*|sus[tț]ine\\b|suport[aă]\\b|payload|load\\s*capacity|[iî]nc[aă]rcare(?:a)?\\s+maxim\\w*)(?:\\s+(?:maxim\\w*|util\\w*|suportat\\w*|sigur\\w*|admis\\w*|sus[tț]inut\\w*|de\\s+lucru))*(?:\\s*[:=\\-–]\\s*|\\s+(?:de|este|e)\\s+|\\s+)(?:(?:o\\s+)?greutate\\s+(?:maxim\\w*\\s+)?(?:de\\s+)?)?(?:de\\s+)?(?:p[aă]n[aă]\\s+la\\s+|max(?:im)?\\.?\\s+)?(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\s*\\(\\s*(?:recomandat|recommended))",
+   "^(?:(?!monopi|monopo)[^|])*?(?:(?:sarcin[aă]|capacitate(?:a)?\\s+(?:maxim[aă]\\s+)?(?:de\\s+)?(?:[iî]nc[aă]rcare|sus[tț]inere|suport)\\w*|greutate(?:a)?\\s+(?:maxim[aă]\\s+)?(?:suportat|admis|sus[tț]inut)\\w*|sus[tț]ine\\b|suport[aă]\\b|payload|load\\s*capacity|[iî]nc[aă]rcare(?:a)?\\s+maxim\\w*)(?:\\s+(?:maxim\\w*|util\\w*|suportat\\w*|sigur\\w*|admis\\w*|sus[tț]inut\\w*|de\\s+lucru))*(?:\\s*[:=\\-–]\\s*|\\s+(?:de|este|e)\\s+|\\s+)(?:(?:o\\s+)?greutate\\s+(?:maxim\\w*\\s+)?(?:de\\s+)?)?(?:de\\s+)?(?:p[aă]n[aă]\\s+la\\s+|max(?:im)?\\.?\\s+)?(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\s*\\(\\s*(?:recomandat|recommended)))(?!\\s*\\(\\s*cap)",
    "\\(\\s*(?:recomandat|recommended)\\w*\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)\\s*kg"
   ],
   "spec_re": [
-   "^\\s*(?:max\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\s*\\(\\s*(?:recomandat|recommended))",
+   "^\\s*(?:max\\.?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\s*\\(\\s*(?:recomandat|recommended))(?!\\s*\\(\\s*cap)",
    "\\(\\s*(?:recomandat|recommended)\\w*\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)\\s*kg"
   ],
   "no_bare_number": true,
   "veto": [
    {
+    "name": "head_load",
+    "roles": [
+     "tripod"
+    ],
+    "joined": true,
+    "final": true,
+    "re": "\\b(?:sarcina|capacitat)[^|.:;\\d]{0,40}\\bcap(?:ul|ului)?\\b[^|.;\\d]{0,25}\\d+(?:[.,]\\d+)?\\s*kg|\\bcap(?:ul|ului)?\\b(?:\\s+[\\w-]+){0,4}\\s*(?::|sustine|suporta|duce|,|-)?\\s*(?:pana la\\s*)?\\d+(?:[.,]\\d+)?\\s*kg"
+   },
+   {
     "name": "two_loads",
     "joined": true,
-    "re": "(?:sarcina|capacitate|sustine|suporta|payload)[^|.;\\d]{0,30}(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\d|[.,]\\d)(?!\\s*\\(\\s*recomandat).*?(?:sarcina|capacitate|sustine|suporta|payload)[^|.;\\d]{0,30}(?!\\1\\s*kg)\\d+(?:[.,]\\d+)?\\s*kg(?!\\s*\\(\\s*recomandat)"
+    "re": "^(?!(?=.*\\b(?:sarcina|capacitate)[^|.:]{0,30}\\b(?:trepied|picioare)\\w*\\s*:)(?=.*\\b(?:sarcina|capacitate)[^|.:]{0,30}\\bcap(?:ul|ului)?\\b[^|.:]{0,20}:))(?!.*\\b(?:sarcina|capacitatea?)(?:\\s+(?:maxima|utila|de\\s+incarcare|a|trepied\\w*|picioare\\w*))*\\s*(?::|trepied\\w*\\s*:?|picioare\\w*\\s*:?)\\s*(?:de\\s+)?\\d+(?:[.,]\\d+)?\\s*kg[^|]{0,60}?(?:\\(\\s*cap\\b|\\|\\s*(?:sarcina|capacitate)[^|]{0,30}\\bcap))(?!.*\\bmonopi).*?(?:sarcina|capacitate|sustine|suporta|payload)[^|.;\\d]{0,30}(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\d|[.,]\\d)(?!\\s*\\(\\s*recomandat).*?(?:sarcina|capacitate|sustine|suporta|payload)[^|.;\\d]{0,30}(?!\\1\\s*kg)\\d+(?:[.,]\\d+)?\\s*kg(?!\\s*\\(\\s*recomandat)"
    },
    {
     "name": "in_ground",
     "joined": true,
     "re": "\\b[iî]nfipt\\b"
    }
-  ]
+  ],
+  "re_by_role": {
+   "tripod": [
+    "^(?:(?!monopi|monopo)[^|])*?(?:(?:sarcin[aă]|capacitate(?:a)?\\s+(?:maxim[aă]\\s+)?(?:de\\s+)?(?:[iî]nc[aă]rcare|sus[tț]inere|suport)\\w*|greutate(?:a)?\\s+(?:maxim[aă]\\s+)?(?:suportat|admis|sus[tț]inut)\\w*|sus[tț]ine\\b|suport[aă]\\b|payload|load\\s*capacity|[iî]nc[aă]rcare(?:a)?\\s+maxim\\w*)(?:\\s+(?:maxim\\w*|util\\w*|suportat\\w*|sigur\\w*|admis\\w*|sus[tț]inut\\w*|de\\s+lucru))*(?:\\s*[:=\\-–]\\s*|\\s+(?:de|este|e)\\s+|\\s+)(?:(?:o\\s+)?greutate\\s+(?:maxim\\w*\\s+)?(?:de\\s+)?)?(?:de\\s+)?(?:p[aă]n[aă]\\s+la\\s+|max(?:im)?\\.?\\s+)?(\\d+(?:[.,]\\d+)?)\\s*kg(?!\\s*\\(\\s*(?:recomandat|recommended)))(?!\\s*\\(\\s*cap)",
+    "\\(\\s*(?:recomandat|recommended)\\w*\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)\\s*kg",
+    "(?:sarcin[aă]|capacitate(?:a)?(?:\\s+(?:maxim[aă]\\s+)?(?:de\\s+)?(?:[iî]nc[aă]rcare|sus[tț]inere))?)(?:\\s+(?:maxim\\w*|util\\w*))*(?:\\s+a)?\\s+(?:trepied\\w*|picioare\\w*)\\s*[:=]?\\s*(\\d+(?:[.,]\\d+)?)\\s*kg"
+   ]
+  }
  },
  "card_type": {
   "type": "enum",
@@ -1378,7 +1666,8 @@
   ],
   "sources": [
    "spec",
-   "title"
+   "title",
+   "desc"
   ],
   "keys": [
    "montura blitz",
@@ -1389,7 +1678,7 @@
   ],
   "enum": {
    "bowens": [
-    "\\bbowens\\b",
+    "(?<!mini )(?<!mini-)\\bbowens\\b",
     "\\bs[- ]type\\b"
    ],
    "profoto": [
@@ -1414,8 +1703,20 @@
    ],
    "godox_mini": [
     "\\bgodox\\s+mini\\b",
-    "\\bmontura\\s+mini\\b"
+    "\\bmontura\\s+mini\\b(?![\\s-]*bowens)"
+   ],
+   "multiblitz_v": [
+    "\\b(?:montura|prindere)\\s+v\\b(?![- ]?(?:mount|lock|flash))",
+    "^\\s*v(?:-mount)?\\s*$"
+   ],
+   "godox": [
+    "\\bmontura\\s*:?\\s*(?:white\\s+)?godox\\b(?![^|,;]{0,12}\\b(?:mini|bowens)\\b)",
+    "^\\s*(?:white\\s+)?godox\\s+ad\\s?(?:300|400)"
+   ],
+   "mini_bowens": [
+    "\\bmini[- ]bowens\\b"
    ]
-  }
+  },
+  "list_cue": "(?=\\bmontur[aă]\\s*:)"
  }
 }

@@ -151,19 +151,20 @@ def variant_text(row):
     return ' | '.join('%s: %s' % (k, ' ; '.join(str(x) for x in vals)) for k, vals in v.items()) if isinstance(v, dict) else ''
 
 
-def veto_match(vt, row, title, desc):
+def veto_match(vt, row, title, desc, role=None):
+    if vt.get('roles') and role not in vt['roles']: return None   # `roles`: the veto holds only for these roles (the head load of a tripod kit)
     if vt.get('joined'): texts = ('%s | %s' % (title or '', desc or ''),)   # `joined`: one pattern over the title and the text («37E» in the title, «28 zale» in the text)
     else: texts = (variant_text(row),) if vt.get('variants') else (title, desc)
     return next((m for x in texts for m in [re.search(vt['re'], fold(x or ''), re.I)] if m), None)
 
 
-def final_veto(entry, row):
+def final_veto(entry, row, role=None):
     """a `veto` marked `final` says that no single value holds for this page: nothing else (AI reading, family) may fill the port"""
     title = row.get('title') or ''
     final = [vt for vt in entry.get('veto') or [] if vt.get('final')]
     if not final: return False
     desc = PC.own_text(row_desc(row), title)
-    return any(veto_match(vt, row, title, desc) for vt in final)
+    return any(veto_match(vt, row, title, desc, role) for vt in final)
 
 
 def title_join(join, title, text):
@@ -257,7 +258,7 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
         for q in dict.fromkeys(amb): notes.append(('ambiguous_number', q))
         per_variant = False
         for vt in entry.get('veto') or []:   # class N11m (beads 19m): a pack word that says the value does not apply as written («semigaurite»: the hole does not go through) -> unknown + a review item
-            vm = veto_match(vt, row, title, desc)
+            vm = veto_match(vt, row, title, desc, role)
             if vm: notes.append((vt['name'], vm.group(0)[:100])); cands = []; per_variant = bool(vt.get('variants')); break
         if typ == 'range' and entry.get('title_join') and not per_variant:
             joins = entry['title_join'] if isinstance(entry['title_join'], list) else [entry['title_join']]

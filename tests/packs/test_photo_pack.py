@@ -417,6 +417,10 @@ EXPECT = [   # (row, host, level)
 
 @pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
 def test_engine_verdicts(pack):
+    check_verdicts(pack, ROWS, EXPECT)
+
+
+def check_verdicts(pack, ROWS, EXPECT):
     from portmatch.engine import bundle, run
     rows = [{'id': str(i), 'title': t, 'categories': [], 'spec': sp or {}, 'desc': '', 'url': 'https://shop.example.test/produs/p%d/' % i}
             for i, (_, _, t, sp) in enumerate(ROWS)]
@@ -433,6 +437,7 @@ def test_engine_verdicts(pack):
         res = run.evaluate(p, [{'u': url[n], 'host': h} for n, h, _ in EXPECT])
     wrong = [(n, h, lvl, r.get('lvl'), r.get('parts'), r.get('err')) for (n, h, lvl), r in zip(EXPECT, res) if r.get('lvl') != lvl]
     assert not wrong, '\n'.join(map(str, wrong))
+    return res
 
 
 # the two ends of an adapter: «de la X la Y» = X is the lens side, Y the camera side (a real false fit of round 1)
@@ -462,3 +467,258 @@ def test_a_set_of_step_rings_gives_no_ends():
                                         ('Card CFexpress Type B cu cititor USB Type A', 'cfexpress_b')])
 def test_cfexpress_type_after_size_words(title, want):
     assert one(title, 'memory_card').get('card_type') == want
+
+
+# ---------------------------------------------------------------- round 2
+# C: a real part is not dropped as out of market because its title also names something that is
+KEPT = [
+    ('Capac obiectiv 67mm cu prindere centrala si snur, din plastic ABS', 'lens_cap'), ('Capac frontal obiectiv cu șnur, 43mm', 'lens_cap'),
+    ('Incarcator dublu pentru Canon LP-E6/E8/E17 + AA si USB', 'battery_charger'),
+    ('Canon LP-E6NH Acumulator Original pentru EOS R5, R6', 'camera_battery'),
+    ('Filtru Polarizator Circular CPL 49mm, Rama Ultra-Subtire, Rezistent la Apa', 'lens_filter'),
+    ('Set Filtre Foto 62mm, UV, CPL, ND8 + Husa si Laveta Cadou', 'lens_filter'),
+    ('Kit Filtre 52mm MCUV+CPL, Capace Metalice, Geanta Depozitare', 'lens_filter'),
+    ('Inel Adaptor Filtru Step-Up 58-82mm, 3 Carpe de Curatare Incluse', 'step_ring'),
+    ('Softbox 90 cm, Montura Bowens, Include Geanta', 'light_modifier'),
+    ('Trepied foto din aluminiu cu geanta', 'tripod'), ('Metal Tabletop Tripod with Quick Release Plate and Ball Head', 'tripod'),
+    ('Obiectiv foto 85mm f 1.8 montura L (cutie alba)', 'camera_lens'),
+    ('Obiectiv Manual 14mm f/4 + Suport filtru magnetic 100mm', 'camera_lens'),
+    ('Acumulator tip FUJI NP-W126S XPro 1 XT2 Grip VPB-XT2', 'camera_battery'),
+    ('Acumulator Sony NP-F990 13850mAh cu carcasa rezistenta la caldura', 'camera_battery'),
+    ('Acumulator replace Canon BP-A65 pentru EOS C200 D-Tap USB-Output', 'camera_battery'),
+]
+
+
+@pytest.mark.parametrize('title,role', KEPT)
+def test_a_real_part_is_not_dropped(pack, title, role):
+    assert role_of(pack, title) == role
+
+
+@pytest.mark.parametrize('title', ['Snur prindere capac obiectiv', 'Husa pentru obiectiv', 'Toc obiectiv Lens Case', 'Kit de curatare obiectiv',
+                                   'Set 4 Acumulatori AA 2450mAh + Cutie', 'Adaptor D-TAP Sony NP-FZ100', 'Filtru de apa pentru purificator',
+                                   'Grip baterie pentru Canon EOS 90D LP-E6', 'Cutie protectie acumulatori Sony NP-F970'])
+def test_accessories_stay_out(pack, title):
+    assert role_of(pack, title) in ('drop', 'uncertain'), role_of(pack, title)
+
+
+MORE_ROLES = [
+    ('Heliopan 62mm ND 0.9 (8x, –3EV) – Filtru ND profesional slim', 'lens_filter'), ('B+W Filtru foto 702 MRC ND Gradual 25%', 'lens_filter'),
+    ('NiSi IRND64 Pro Nano Huc 77mm, Filtru ND, 6 Stopuri', 'lens_filter'), ('K&F Concept 82mm Filtru MCUV, Rama Ultra-Fina', 'lens_filter'),
+    ('K&F Concept inel adaptor 49-52mm', 'step_ring'), ('K&F 52-67mm Inel Adaptor Filtru din Alama', 'step_ring'),
+    ('Adaptor montura K&F Concept OM-P/Q de la Olympus OM la Pentax Q-Mount cu adaptor pentru trepied', 'mount_adapter'),
+    ('Commlite EF/EFS lens to M4/3 Camera Mount Adapter', 'mount_adapter'),
+]
+
+
+@pytest.mark.parametrize('title,role', MORE_ROLES)
+def test_more_role_titles(pack, title, role):
+    assert role_of(pack, title) == role
+
+
+# round 2, D: a real code of another group is compared; only a proven pair blocks
+def test_round2_code_verdicts(pack):
+    rows = [('f960', 'camera_battery', 'Acumulator Sony NP-F960', None), ('g100', 'camera_battery', 'Acumulator Panasonic DMW-BLG10', None),
+            ('blh', 'camera_battery', 'Acumulator Olympus BLH-1', None)]
+    expect = [('f960', {'battery_code': 'np-f960'}, 'fits'), ('f960', {'battery_code': 'np-f970'}, 'warn'), ('f960', {'battery_code': 'lp-e6nh'}, 'block'),
+              ('g100', {'battery_code': 'lp-e6nh'}, 'block'), ('g100', {'battery_code': 'dmw-blc12'}, 'unknown'),
+              ('blh', {'battery_code': 'lp-e17'}, 'block'), ('blh', {'battery_code': 'dmw-blj31'}, 'block')]
+    check_verdicts(pack, rows, expect)
+
+
+# round 2, E: a charger names its codes in a fact line or without the «NP-» prefix
+@pytest.mark.parametrize('title,desc,want', [
+    ('Hahnel Pro Cube 2 Incarcator Dublu pentru Sony', 'Sony NP-BX1/NP-FW50/NP-FZ100 + AA si USB 2.4A', ['np-bx1', 'np-fw50', 'np-fz100']),
+    ('ProCube 3 Twin Charger Fujifilm', 'Compatibilitate baterii: Fujifilm NP-W126 si NP-W235 | Numar porturi: 2', ['np-w126', 'np-w235']),
+    ('Incarcator Twin Sony F550 F750 F970 FM50 FM500H Patona', '', ['np-f550', 'np-f750', 'np-f970', 'np-fm50', 'np-fm500h']),
+])
+def test_round2_charger_list(title, desc, want):
+    assert sorted(one(title, 'battery_charger', desc=desc).get('battery_code') or []) == want, title
+
+
+def test_round2_finepix_model_is_no_sony_battery():
+    assert 'battery_code' not in one('Incarcator pentru Fujifilm FinePix F550', 'battery_charger')
+
+
+# round 2, A: the two ends of an adapter (or a ring) live side by side; one read end never hides the other
+def test_round2_two_ends_are_two_ports(pack):
+    from portmatch.build import export_data
+    pv = {a: {'value': None, 'source': 'missing'} for a in ('adapt_lens', 'adapt_camera', 'ring_lens_mm', 'ring_filter_mm')}
+    pv['adapt_camera'] = {'value': ['sony_e'], 'source': 'ai_read'}
+    pv['ring_lens_mm'] = {'value': 58, 'source': 'ai_read'}
+    export_data.port_values_one_port(pv, pack)
+    assert pv['adapt_lens']['source'] == 'missing' and pv['ring_filter_mm']['source'] == 'missing', pv
+
+
+# round 2, A: the generic build drops every list value before the engine sees it (portmatch/build/views.py final_value).
+def test_round2_ai_list_value_reaches_the_engine():
+    from portmatch.build import views
+    assert views.final_value({'value': ['sony_e'], 'source': 'ai_read'}) == ['sony_e']
+
+
+# round 2, B: labelled lines, «baioneta X => obiectiv Y», «pentru obiective X pe aparate Y», «X - Y» titles
+@pytest.mark.parametrize('title,desc,spec,camera,lens', [
+    ('Adaptor de montura Voigtlander', 'Montură obiectiv: Nikon F | Montură aparat: Micro 4/3', None, ['mft'], ['nikon_f']),
+    ('Adaptor de montura', '', {'Montură Obiectiv': 'Canon EF sau EF-S', 'Montură Cameră': 'Nikon Z'}, ['nikon_z'], ['canon_ef', 'canon_efs']),
+    ('Adaptor montura 7Artisans', 'Compatibilitate montură obiectiv: Canon EF sau EF-S | Compatibilitate montură cameră: Nikon Z', None, ['nikon_z'], ['canon_ef', 'canon_efs']),
+    ('Phottix Adaptor baioneta Sony E (NEX) => obiectiv Olympus OM', '', None, ['sony_e'], ['olympus_om']),
+    ('FHS - Adaptor baioneta micro 4/3 (Olympus / Panasonic , MFT) => obiectiv Sony Minolta AF', '', None, ['mft'], ['sony_a']),
+    ('Voigtlander F - adaptor pentru obiective Nikon F pe aparate Micro 4/3 (MFT)', '', None, ['mft'], ['nikon_f']),
+    ('Adaptor pentru obiective Canon EF pe camere Panasonic Micro 4/3', '', None, ['mft'], ['canon_ef']),
+    ('K&F Concept Adaptor montura de la Nikon AI la Canon EOS R', '', None, ['canon_rf'], ['nikon_f']),
+    ('K&F Concept Adaptor montura de la Nikon AI-M4/3 KF06.078', '', None, ['mft'], ['nikon_f']),
+])
+def test_round2_adapter_ends(title, desc, spec, camera, lens):
+    got = one(title, 'mount_adapter', spec=spec, desc=desc)
+    assert (sorted(got.get('adapt_camera') or []), sorted(got.get('adapt_lens') or [])) == (camera, lens), (title, got)
+
+
+# round 2, K: «M mount» alone is ambiguous (EF-M next to Canon, Leica M next to Leica/Voigtlander/Zeiss ZM)
+@pytest.mark.parametrize('title,want', [
+    ('Obiectiv 35mm M mount', None), ('Obiectiv 35mm montura M', None),
+    ('Obiectiv Voigtlander 35mm VM', ['leica_m']), ('Obiectiv Zeiss Biogon 35mm ZM', ['leica_m']), ('Obiectiv 50mm Leica M', ['leica_m']),
+    ('Obiectiv Canon EF-M 22mm', ['canon_efm']), ('Obiectiv 22mm pentru Canon EOS M', ['canon_efm']),
+])
+def test_round2_m_mount(title, want):
+    assert one(title, 'camera_lens').get('lens_mount') == want, title
+
+
+def test_round2_m_mount_adapter_end():
+    assert 'adapt_camera' not in one('Adaptor obiectiv M42 la M mount', 'mount_adapter')
+
+
+# round 2, F: a written mount that is not Bowens is read
+@pytest.mark.parametrize('title,spec,want', [
+    ('Multiblitz Reflector 33cm ingust - montura V', None, ['multiblitz_v']),
+    ('Softbox Parabolic 65cm', {'Montura': 'White Godox AD400 PRO/AD300PRO'}, ['godox']),
+    ('Softbox cu montura Godox 65cm', None, ['godox']),
+    ('Softbox 60x90 montura Godox Bowens', None, ['bowens']),
+    ('Softbox Godox 60x90 montura Bowens', None, ['bowens']),
+])
+def test_round2_light_mount(title, spec, want):
+    assert one(title, 'light_modifier', spec=spec).get('light_mount') == want, title
+
+
+def test_round2_light_brand_is_no_mount():
+    assert 'light_mount' not in one('Godox Softbox 60x90cm', 'light_modifier')
+
+
+# round 2, G: a kit carries what its weaker part carries; a page that names a load of the head too gives no single load
+@pytest.mark.parametrize('desc,want', [
+    ('Pe scurt Sarcină maximă: 25 kg (cap T5S Mark II: 30 kg) | Se desface intr-unul: trepied si monopied de 186 cm, sarcina 15 kg. | Sarcina de 25 kg acopera corpuri full-frame', None),
+    ('Capacitate de încărcare a trepiedului: 12,0 kg | Capacitate de încărcare a capului: 5,0 kg', None),
+    ('Sarcina cap: 1 kg | Sarcina trepied: 3 kg', None),
+    ('Sarcina maxima: 8 kg | Sarcina maxima: 5 kg', None),
+    ('Sarcina 8 kg. | Sarcina 5 kg.', None),
+])
+def test_round2_tripod_load(desc, want):
+    assert one('Trepied video carbon', 'tripod', desc=desc).get('load_kg') == want, desc
+
+
+# round 2, H: a message never shows a raw key of a list value
+def test_round2_messages_use_labels(pack):
+    import re
+    rows = [('nz', 'camera_lens', 'Obiectiv Nikon Z 40mm f/2', None), ('efx', 'camera_lens', 'Obiectiv Canon EF / EF-S 50mm', None),
+            ('ad', 'mount_adapter', 'Adaptor obiective Canon EF pentru body Sony E', None), ('soft', 'light_modifier', 'Softbox montura Bowens', None),
+            ('bat', 'camera_battery', 'Acumulator Sony NP-FZ100', None)]
+    expect = [('nz', {'camera_mount': 'sony_e'}, 'block'), ('efx', {'camera_mount': 'mft'}, 'block'), ('ad', {'camera_mount': 'canon_rf'}, 'block'),
+              ('ad', {'lens_mount': 'nikon_f'}, 'block'), ('soft', {'light_mount': 'profoto'}, 'warn'), ('bat', {'battery_code': 'lp-e6'}, 'block')]
+    res = check_verdicts(pack, rows, expect)
+    for r in res:
+        assert not re.search(r'\b[a-z0-9]+_[a-z]+\b|\bmft\b|np-fz|\bbowens\b', r['msg']), r['msg']
+
+
+# round 2, I: a plate, a button cell, an old motor drive and a battery adapter are no camera battery
+@pytest.mark.parametrize('title,want', [
+    ('Hähnel ProCube Placă de Încărcare pentru Acumulatori', 'battery_charger'),
+    ('Camelion PX625A - baterie 1.5V', None), ('Zeiss Ikon Contarex motor cu baterie (S.H.)', None),
+    ('SmallRig 4806 Placă pentru Acumulatori NP-F pentru RC 100B / RC 100C', None),
+    ('Adaptor Rotativ BD3 pentru Acumulator Negru', None), ('Adaptor pentru Acumulator BD1 cu 2 Fete Comutabila DC 7-16.8V', None),
+    ('Dedolight DLOBML-BS - Adaptor baterie Sony NP-F', None),
+])
+def test_round2_no_camera_battery(pack, title, want):
+    got = role_of(pack, title)
+    assert got == want if want else got != 'camera_battery' and got != 'battery_charger', (title, got)
+
+
+def test_filter_kit_with_a_cap_is_a_filter(pack):
+    assert role_of(pack, 'Kit Filtre 72mm, UV, CPL, Capac Obiectiv, 3 Lavete Curatare') == 'lens_filter'
+
+
+def test_a_charger_model_is_no_battery_code(pack):
+    v = one('Incarcator DMW-BTC15 pentru acumulator DMW-BLK22', 'battery_charger')
+    assert v.get('battery_code') == ['dmw-blk22']
+
+
+def test_mini_bowens_is_not_bowens(pack):
+    v = one('Mini Softbox 60 cm, Montura Mini Bowens', 'light_modifier', {'Tip montura': 'Mini Bowens'})
+    assert v.get('light_mount') == ['mini_bowens']
+    v = one('Softbox 60 cm, montura Bowens', 'light_modifier')
+    assert v.get('light_mount') == ['bowens']
+
+
+@pytest.mark.parametrize('title,lens,camera', [
+    ('Adaptor montura de la Contax Yashica la Sony E-Mount (NEX)', ['contax_yashica'], ['sony_e']),
+    ('Adaptor montura de la Pentax K la Nikon Z6 Z7', ['pentax_k'], ['nikon_z']),
+    ('Adaptor montura de la Pentax K la Fuji GFX', ['pentax_k'], ['fuji_g']),
+    ('Adaptor montura M42 la M43 MFT', ['m42'], ['mft']),
+    ('Adaptor montura de la Leica R la Leica M-Mount', ['leica_r'], ['leica_m']),
+    ('Adaptor montura de la C Mount la Pentax Q', ['c_mount'], ['pentax_q']),
+    ('Adaptor montura de la Hasselblad la Nikon1', ['hasselblad'], ['nikon_1']),
+    ('Adaptor montura de la Contax G la Micro 4/3', ['contax_g'], ['mft']),
+    ('Adaptor montura de la Konica AR la L-mount', ['konica_ar'], ['l_mount']),
+])
+def test_adapter_ends_of_de_la_titles(title, lens, camera):
+    v = one(title, 'mount_adapter')
+    assert (v.get('adapt_lens'), v.get('adapt_camera')) == (lens, camera)
+
+
+@pytest.mark.parametrize('title,lens,camera', [
+    ('Adaptor montura C-EOS M de la C Mount la EOS M-Mount', ['c_mount'], ['canon_efm']),
+    ('Adaptor M39-M4/3 de la M39 Mount-Micro 4/3 (MFT)', ['m39'], ['mft']),
+    ('Adaptor FD-M4/3 de la Canon FD FL-Micro 4/3 (MFT)', ['canon_fd'], ['mft']),
+])
+def test_adapter_ends_with_a_dash_before_micro_four_thirds(title, lens, camera):
+    v = one(title, 'mount_adapter')
+    assert (v.get('adapt_lens'), v.get('adapt_camera')) == (lens, camera)
+
+
+def test_t2_is_the_lens_side():
+    assert one('Adaptor Montura T2 - Pentax PK, K', 'mount_adapter').get('adapt_lens') == ['t2']
+
+
+def test_a_labelled_mount_line_in_the_description_is_read():
+    v = one('Softbox parabolic 65cm', 'light_modifier', desc='Forma: Parabolic | Montura: White Godox AD400 PRO/AD300PRO | Husa inclusa')
+    assert v.get('light_mount') == ['godox']
+    v = one('Softbox 65cm', 'light_modifier', desc='Merge si cu lampi Bowens | Husa inclusa')
+    assert not v.get('light_mount')
+
+
+@pytest.mark.parametrize('desc', ['Picioare 15 kg, cap 8 kg', 'picioare din carbon | picioarele duc 15 kg, capul 6 kg.'])
+def test_legs_load_of_a_kit_with_a_weaker_head_is_not_the_load(desc):
+    assert one('Trepied foto 200 cm cu cap', 'tripod', desc=desc).get('load_kg') is None
+
+
+@pytest.mark.parametrize('title,mount', [
+    ('Pentax HD DA 35mm f/2.8 Macro Limited Obiectiv Foto APS-C', ['pentax_k']),
+    ('Pentax smc FA 50mm f/1.4 Classic Obiectiv Foto Full Frame', ['pentax_k']),
+    ('Obiectiv Laowa 15mm f/4.5R Zero-D Shift - Hasselblad XCD', ['hasselblad']),
+    ('Obiectiv Cinematic 7Artisans 57mm T2.9 Arri PL', ['pl']),
+])
+def test_more_lens_mounts(title, mount):
+    assert one(title, 'camera_lens').get('lens_mount') == mount
+
+
+def test_pentax_645_is_not_k_mount():
+    assert not one('Obiectiv Pentax smc FA 645 75mm f/2.8', 'camera_lens').get('lens_mount')
+
+
+@pytest.mark.parametrize('spec', [{'Sarcină': 'Trepied: 10 kg; cap: 3 kg'}, {'Sarcina cap': '1 kg', 'Sarcina trepied': '3 kg'}])
+def test_a_kit_with_a_weaker_head_never_shows_the_leg_load(spec):
+    assert one('Trepied foto cu cap', 'tripod', spec).get('load_kg') not in (10.0, 3.0 if 'Sarcina trepied' in spec else 10.0)
+
+
+def test_a_page_that_names_a_head_load_gives_no_single_load():
+    assert 'load_kg' not in one('Trepied foto cu cap', 'tripod', {'Sarcină maximă': '25 kg (cap foto: 8 kg)'})
+    assert 'load_kg' not in one('Trepied foto', 'tripod', {'Sarcina maxima': '3 kg'}, 'Capul bila sustine 1 kg.')
+    assert one('Trepied foto', 'tripod', {'Sarcina maxima': '3 kg'}, 'Cap bila inclus. Inaltime 150 cm.')['load_kg'] == 3
+    assert one('Cap foto bila', 'tripod_head', desc='Sarcina maxima: 8 kg. Cap de 8 kg.')['load_kg'] == 8

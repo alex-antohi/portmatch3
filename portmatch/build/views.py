@@ -24,11 +24,12 @@ SOURCES = ('page', 'ai_read', 'inferred', 'owner')   # the sources whose value t
 
 
 def final_value(port):
-    """the usable value of a port, or None: a trusted source, not None, not a list of variants"""
+    """the usable value of a port, or None: a trusted source, not None, not a list of variants (`varies`). A list of names (a multi enum port: two mounts) is a value, a list of numbers is not"""
     if not isinstance(port, dict) or port.get('source') not in SOURCES or port.get('varies'):
         return None
     v = port.get('value')
-    return None if v is None or isinstance(v, (list, bool)) else v
+    if isinstance(v, list): return v if v and all(isinstance(x, str) for x in v) else None
+    return None if v is None or isinstance(v, bool) else v
 
 
 def engine_set(pr):

@@ -90,7 +90,19 @@
    "blx-1": "BLX-1",
    "bln-1": "BLN-1",
    "bls-5": "BLS-5",
-   "bls-50": "BLS-50"
+   "bls-50": "BLS-50",
+   "np-f1000": "NP-F1000",
+   "np-f330": "NP-F330",
+   "np-f530": "NP-F530",
+   "np-f770": "NP-F770",
+   "np-f780": "NP-F780",
+   "np-f930": "NP-F930",
+   "np-f950": "NP-F950",
+   "np-f960": "NP-F960",
+   "np-f980": "NP-F980",
+   "np-f990": "NP-F990",
+   "blh-1": "BLH-1",
+   "bls-1": "BLS-1"
   },
   "light_mount": {
    "bowens": "Bowens",
@@ -100,7 +112,10 @@
    "broncolor": "Broncolor",
    "fm": "FM",
    "zy": "ZY",
-   "godox_mini": "Godox Mini"
+   "godox_mini": "Godox Mini",
+   "godox": "Godox (montura proprie, AD300 / AD400)",
+   "multiblitz_v": "Multiblitz V",
+   "mini_bowens": "Mini Bowens"
   },
   "card_slot": {
    "sd": "SD (SD, SDHC, SDXC)",
@@ -136,7 +151,13 @@
    "olympus_om": "Olympus OM",
    "contax_yashica": "Contax/Yashica",
    "t2": "T2",
-   "samsung_nx": "Samsung NX"
+   "samsung_nx": "Samsung NX",
+   "leica_r": "Leica R",
+   "hasselblad": "Hasselblad",
+   "c_mount": "C-mount",
+   "contax_g": "Contax G",
+   "konica_ar": "Konica AR",
+   "pl": "PL"
   },
   "light_prod": {
    "bowens": "Bowens",
@@ -146,7 +167,10 @@
    "broncolor": "Broncolor",
    "fm": "FM",
    "zy": "ZY",
-   "godox_mini": "Godox Mini"
+   "godox_mini": "Godox Mini",
+   "godox": "Godox (montura proprie, AD300 / AD400)",
+   "multiblitz_v": "Multiblitz V",
+   "mini_bowens": "Mini Bowens"
   },
   "card_prod": {
    "sd": "SD (SD, SDHC, SDXC)",
@@ -300,7 +324,6 @@
    "bp-508": "BP-508",
    "bp-975": "BP-975",
    "bn-vc296g": "BN-VC296G",
-   "dmw-btc15": "DMW-BTC15",
    "d-li96": "D-LI96",
    "d-li92": "D-LI92",
    "dmw-bcj13": "DMW-BCJ13",
@@ -1169,6 +1192,238 @@
      "msg": "Atenție: obiectiv cu montură T2; ai nevoie de un inel T2 pentru aparatul tău."
     },
     {
+     "when": {
+      "all": [
+       {
+        "p": "sp.lens_mount",
+        "includes": "canon_ef"
+       },
+       {
+        "p": "sp.lens_mount",
+        "includes": "canon_efs"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Canon EF și EF-S, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "canon_ef"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Canon EF, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "canon_efs"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Canon EF-S, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "canon_rf"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Canon RF, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "canon_efm"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Canon EF-M, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "nikon_f"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Nikon F, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "nikon_z"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Nikon Z, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "sony_e"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Sony E / FE, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "sony_a"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Sony A, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "fuji_x"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Fujifilm X, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "fuji_g"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Fujifilm G (GFX), aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "mft"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Micro 4/3, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "l_mount"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură L-Mount, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "leica_m"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Leica M, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "pentax_k"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Pentax K, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "pl"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Hasselblad, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "hasselblad"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Hasselblad, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "m42"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură M42, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "canon_fd"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Canon FD, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "four_thirds"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Four Thirds, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "m39"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură M39, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "nikon_1"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Nikon 1, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "pentax_q"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Pentax Q, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "minolta_md"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Minolta MD, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "olympus_om"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Olympus OM, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "contax_yashica"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Contax/Yashica, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "t2"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură T2, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "samsung_nx"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Samsung NX, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
      "when": true,
      "lvl": "block",
      "msg": "Nu se potrivește: obiectivul are montură {sp.lens_mount|join}, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
@@ -1293,6 +1548,278 @@
      "msg": "Se potrivește: partea spre aparat este EF, ca pe aparatul tău; autofocusul nu este garantat."
     },
     {
+     "when": {
+      "all": [
+       {
+        "p": "sp.adapt_camera",
+        "includes": "canon_ef"
+       },
+       {
+        "p": "sp.adapt_camera",
+        "includes": "canon_efs"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Canon EF și EF-S, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "canon_ef"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Canon EF, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "canon_efs"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Canon EF-S, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "canon_rf"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Canon RF, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "canon_efm"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Canon EF-M, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "nikon_f"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Nikon F, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "nikon_z"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Nikon Z, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "sony_e"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Sony E / FE, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "sony_a"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Sony A, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "fuji_x"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Fujifilm X, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "fuji_g"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Fujifilm G (GFX), tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "mft"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Micro 4/3, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "l_mount"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru L-Mount, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "leica_m"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Leica M, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "pentax_k"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Pentax K, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "konica_ar"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Konica AR, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "contax_g"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Contax G, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "c_mount"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru C-mount, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "nikon_1"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Nikon 1, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "pentax_q"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Pentax Q, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "hasselblad"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Hasselblad, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "leica_r"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Leica R, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "m42"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru M42, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "canon_fd"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Canon FD, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "four_thirds"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Four Thirds, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "m39"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru M39, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "nikon_1"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Nikon 1, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "pentax_q"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Pentax Q, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "minolta_md"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Minolta MD, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "olympus_om"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Olympus OM, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "contax_yashica"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Contax/Yashica, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "t2"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru T2, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "samsung_nx"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Samsung NX, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
      "when": true,
      "lvl": "block",
      "msg": "Nu se potrivește: partea spre aparat este pentru {sp.adapt_camera|join}, tu ai {h.camera_mount|lab:camera_mount}."
@@ -1372,6 +1899,278 @@
      },
      "lvl": "warn",
      "msg": "Atenție: pagina scrie obiective EF, nu și EF-S."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.adapt_lens",
+        "includes": "canon_ef"
+       },
+       {
+        "p": "sp.adapt_lens",
+        "includes": "canon_efs"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Canon EF și EF-S, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "canon_ef"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Canon EF, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "canon_efs"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Canon EF-S, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "canon_rf"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Canon RF, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "canon_efm"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Canon EF-M, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "nikon_f"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Nikon F, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "nikon_z"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Nikon Z, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "sony_e"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Sony E / FE, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "sony_a"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Sony A, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "fuji_x"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Fujifilm X, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "fuji_g"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Fujifilm G (GFX), tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "mft"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Micro 4/3, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "l_mount"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru L-Mount, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "leica_m"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Leica M, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "pentax_k"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Pentax K, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "konica_ar"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Konica AR, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "contax_g"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Contax G, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "c_mount"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru C-mount, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "nikon_1"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Nikon 1, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "pentax_q"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Pentax Q, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "hasselblad"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Hasselblad, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "leica_r"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Leica R, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "m42"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru M42, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "canon_fd"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Canon FD, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "four_thirds"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Four Thirds, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "m39"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru M39, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "nikon_1"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Nikon 1, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "pentax_q"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Pentax Q, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "minolta_md"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Minolta MD, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "olympus_om"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Olympus OM, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "contax_yashica"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Contax/Yashica, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "t2"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru T2, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "samsung_nx"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Samsung NX, tu ai {h.lens_mount|lab:lens_mount}."
     },
     {
      "when": true,
@@ -1732,10 +2531,22 @@
       "all": [
        {
         "p": "h.battery_code",
-        "eq": "np-f550"
+        "eq": "np-f1000"
        },
        {
         "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
          {
           "p": "sp.battery_code",
           "includes": "np-f570"
@@ -1746,7 +2557,239 @@
          },
          {
           "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f330"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f530"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f550"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
          }
         ]
        }
@@ -1766,6 +2809,18 @@
         "any": [
          {
           "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f550"
          },
          {
@@ -1774,7 +2829,35 @@
          },
          {
           "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
          }
         ]
        }
@@ -1794,6 +2877,18 @@
         "any": [
          {
           "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f550"
          },
          {
@@ -1802,7 +2897,375 @@
          },
          {
           "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f770"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f780"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f930"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f950"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f960"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
          }
         ]
        }
@@ -1822,6 +3285,18 @@
         "any": [
          {
           "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f550"
          },
          {
@@ -1831,6 +3306,170 @@
          {
           "p": "sp.battery_code",
           "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f980"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f990"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
          }
         ]
        }
@@ -1924,6 +3563,70 @@
       "all": [
        {
         "p": "h.battery_code",
+        "eq": "bls-50"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "bls-1"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: nu avem o sursă care să spună dacă acest cod înlocuiește {h.battery_code|lab:battery_code}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "bls-5"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "bls-1"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: nu avem o sursă care să spună dacă acest cod înlocuiește {h.battery_code|lab:battery_code}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "bls-1"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "bls-5"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bls-50"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: nu avem o sursă care să spună dacă acest cod înlocuiește {h.battery_code|lab:battery_code}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
         "eq": "bls-5"
        },
        {
@@ -1961,750 +3664,718 @@
     },
     {
      "when": {
-      "any": [
-       {
-        "p": "sp.battery_code",
-        "includes": "lp-e4"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "lp-e4n"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "lp-e5"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "lp-e8"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "lp-e19"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-2lh"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-4l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-5l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-6l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-6lh"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-7l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-8l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-10l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-11l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-12l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-13l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-511"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-a30"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-a60"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-718"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-727"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-828"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el3e"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el5"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el9"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el12"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el18"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el19"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el20"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el22"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el23"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el24"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-bn1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-bg1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fv50"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fv70"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fv100"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fh50"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fp50"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f770"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f960"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-t125"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-45a"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-45s"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-blg10"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-ble9"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bmb9"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bcm13"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-blh7"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bcg10"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbt190"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbk180"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "blh-1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "li-50b"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "li-90b"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "li-92b"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li90"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li109"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "db-110"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "db-65"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "db-120"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-scl4"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-scl6"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-dc12"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el10"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "li-40b"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "li-42b"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-bk1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f950"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f990"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-808"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-819"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-820"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bla13"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-40"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbt380"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-u60"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbd58"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-827"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fp90"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bls-1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-512"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fh100"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbd78"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el18d"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "blm-1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "blm-5"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el3"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-by1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-u100"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-809"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-955"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbg6"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-du21"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "slb-0737"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "slb-0837"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-s004"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li8"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-508"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-975"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bn-vc296g"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-btc15"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li96"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li92"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bcj13"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fg1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-911"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-915"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "lp-e6nj"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li50"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-1900"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bcf10"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-u30"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-u90"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-990"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f930"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f530"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el4a"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-2l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-45"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li63"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-80"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-s007"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el4"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fv30"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-925"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-970g"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-522"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-535"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-120"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fd1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-bd1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f1000"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbd29"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbg260"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbk360"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-qm51"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-9l"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbn260"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "klic-7004"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "klic-7006"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "klic-5001"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-50"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-e3"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-s006"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-s008"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-s002"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "dmw-bm7"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-140"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "nb-1lh"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-900"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "cga-s005"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-dc4"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-70"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "db-60"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "d-li106"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-sa100"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-scl1"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-scl5"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-scl7"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-70a"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-u95"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f330"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f980"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "db-100"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "en-el9a"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-514"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-511a"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-a650"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fp70"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fh40"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fh60"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fv90"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-914"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-924"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-927"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-930"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-941"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "bp-945"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-f780"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-fh70"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-85"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "vw-vbd2"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-qm71"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-qm91"
-       },
-       {
-        "p": "sp.battery_code",
-        "includes": "np-40n"
+      "all": [
+       {
+        "not": {
+         "p": "h.battery_code",
+         "in": [
+          "lp-e6",
+          "lp-e6n",
+          "lp-e6nh",
+          "lp-e6p",
+          "lp-e10",
+          "lp-e12",
+          "lp-e17",
+          "np-bx1",
+          "dmw-blk22"
+         ]
+        }
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "lp-e4"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "lp-e4n"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "lp-e5"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "lp-e8"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "lp-e19"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-2lh"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-4l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-5l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-6l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-6lh"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-7l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-8l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-10l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-11l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-12l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-13l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-511"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-a30"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-a60"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-718"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-727"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-828"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el3e"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el5"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el9"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el12"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el18"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el19"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el20"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el22"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el23"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el24"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-bn1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-bg1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fv50"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fv70"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fv100"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fh50"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fp50"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-t125"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-45a"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-45s"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-blg10"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-ble9"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bmb9"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bcm13"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-blh7"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bcg10"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbt190"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbk180"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "li-50b"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "li-90b"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "li-92b"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li90"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li109"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "db-110"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "db-65"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "db-120"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-scl4"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-scl6"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-dc12"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el10"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "li-40b"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "li-42b"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-bk1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-808"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-819"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-820"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bla13"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-40"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbt380"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-u60"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbd58"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-827"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fp90"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-512"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fh100"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbd78"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el18d"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "blm-1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "blm-5"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el3"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-by1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-u100"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-809"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-955"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbg6"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-du21"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "slb-0737"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "slb-0837"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-s004"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li8"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-508"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-975"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bn-vc296g"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li96"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li92"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bcj13"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fg1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-911"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-915"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "lp-e6nj"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li50"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-1900"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bcf10"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-u30"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-u90"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-990"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el4a"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-2l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-45"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li63"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-80"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-s007"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el4"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fv30"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-925"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-970g"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-522"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-535"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-120"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fd1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-bd1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbd29"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbg260"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbk360"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-qm51"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-9l"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbn260"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "klic-7004"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "klic-7006"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "klic-5001"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-50"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-e3"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-s006"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-s008"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-s002"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "dmw-bm7"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-140"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "nb-1lh"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-900"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "cga-s005"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-dc4"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-70"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "db-60"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "d-li106"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-sa100"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-scl1"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-scl5"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-scl7"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-70a"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-u95"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "db-100"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "en-el9a"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-514"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-511a"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-a650"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fp70"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fh40"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fh60"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fv90"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-914"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-924"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-927"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-941"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "bp-945"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-fh70"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-85"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "vw-vbd2"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-qm71"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-qm91"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-40n"
+         }
+        ]
        }
       ]
      },
@@ -2714,7 +4385,7 @@
     {
      "when": true,
      "lvl": "block",
-     "msg": "Nu se potrivește: acumulatorul are codul {sp.battery_code|join}, aparatul tău cere {h.battery_code|lab:battery_code}."
+     "msg": "Nu se potrivește: acumulatorul are codul {sp.battery_code|join|up}, aparatul tău cere {h.battery_code|lab:battery_code}."
     }
    ],
    "src": {
@@ -3088,10 +4759,22 @@
       "all": [
        {
         "p": "h.battery_code",
-        "eq": "np-f550"
+        "eq": "np-f1000"
        },
        {
         "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
          {
           "p": "sp.battery_code",
           "includes": "np-f570"
@@ -3102,7 +4785,239 @@
          },
          {
           "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f330"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f530"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f550"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
          }
         ]
        }
@@ -3122,6 +5037,18 @@
         "any": [
          {
           "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f550"
          },
          {
@@ -3130,7 +5057,35 @@
          },
          {
           "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
          }
         ]
        }
@@ -3150,6 +5105,18 @@
         "any": [
          {
           "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f550"
          },
          {
@@ -3158,7 +5125,375 @@
          },
          {
           "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f770"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f780"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f930"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f950"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f960"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
          }
         ]
        }
@@ -3178,6 +5513,18 @@
         "any": [
          {
           "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
           "includes": "np-f550"
          },
          {
@@ -3187,6 +5534,170 @@
          {
           "p": "sp.battery_code",
           "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f980"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f990"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un cod din aceeași familie cu {h.battery_code|lab:battery_code}, nu chiar pe al tău; verifică în manualul aparatului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.battery_code",
+        "eq": "np-f990"
+       },
+       {
+        "any": [
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f1000"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f330"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f530"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f550"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f570"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f750"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f770"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f780"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f930"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f950"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f960"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f970"
+         },
+         {
+          "p": "sp.battery_code",
+          "includes": "np-f980"
          }
         ]
        }
@@ -3332,6 +5843,94 @@
      },
      "lvl": "fits",
      "msg": "Se potrivește: montura {h.light_mount|lab:light_mount}, ca lampa ta."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "bowens"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Bowens, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "profoto"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Profoto, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "elinchrom"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Elinchrom, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "balcar"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Balcar, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "broncolor"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Broncolor, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "fm"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura FM, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "zy"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura ZY, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "mini_bowens"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Mini Bowens, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "godox_mini"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Godox Mini, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "godox"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Godox (montura proprie, AD300 / AD400), lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
+    },
+    {
+     "when": {
+      "p": "sp.light_mount",
+      "includes": "multiblitz_v"
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie montura Multiblitz V, lampa ta are {h.light_mount|lab:light_mount}; poate fi nevoie de un adaptor sau de alt inel."
     },
     {
      "when": true,

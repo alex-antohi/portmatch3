@@ -78,3 +78,9 @@ def test_cli_short_and_out_file(tmp_path):
         assert 1 <= len(r.stdout.strip().splitlines()) <= 10
         raw = out.read_bytes()
         assert b'\r\n' not in raw and json.loads(raw.decode('utf-8'))['site'] == 'shopx'
+
+
+def test_the_list_of_a_multi_port_is_a_value_and_a_list_of_variants_is_not():
+    assert views.final_value({'value': ['a', 'b'], 'source': 'ai_read'}) == ['a', 'b']
+    assert views.final_value({'value': ['a', 'b'], 'source': 'page', 'varies': True}) is None and views.final_value({'value': [1, 2], 'source': 'page'}) is None
+    assert views.final_value({'value': [], 'source': 'page'}) is None and views.final_value({'value': True, 'source': 'page'}) is None
