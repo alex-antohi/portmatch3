@@ -901,3 +901,24 @@ def test_w4_the_case_takes_boards_not_the_page(pack):
 def test_w5_udimm_with_262_pins_has_an_unknown_form(pack):
     _, sp = _one(pack, 'Memorie Lexar 16GB DDR5 5600MHz UDIMM 262 PIN')
     assert not sp.get('ram_form'), sp
+
+
+def test_x1_a_case_of_another_thing_is_not_a_pc_case(pack):
+    """shops write «carcasă» for a display, a camera, an earphone or a detector housing, «procesor» for a sound or a TV chip"""
+    other = ['Carcasa LCD de Interior, 43", max.25 kg, alb', 'Carcasa de exterior de perete M5, diagonala 46', 'Carcasa Totem de Interior, 55", negru',
+             'Carcasa transponder pentru montajul aparent', 'Carcasă suspendată pentru display 49″', 'Carcasa AirPods Pro 3, Fibra de Aramida',
+             'Carcasa Point-and-Shoot GoPro', 'Carcasa Scufundari, Waterproof', 'Carcasa protectie anti-ploaie pentru camera Dome', 'Carcasa Aplicabila Pentru Panou LED 60x60cm',
+             'Carcasă LaserPecker Class 1 Safety', 'Procesor TV STV2216', 'Procesor Audio HDMI2.0 4K@60Hz', 'Placa video Gigabyte Z890 D PLUS']
+    keep = {'Carcasa Deepcool CC560 Mesh V2, LCD, Negru': 'pc_case', 'Carcasa Middle Tower cu ecran LCD, geam lateral': 'pc_case', 'Procesor AMD Ryzen 5 9600X': 'cpu',
+            'Placa video ACER Nitro INTEL B570 10G OC': 'gpu', 'Placa video ASUS PRIME RX9070': 'gpu'}
+    roles, _, _, _ = classify_role.classify_all([R(i, t) for i, t in enumerate(other + list(keep))], pack)
+    got = {t: roles[str(i)] for i, t in enumerate(other + list(keep))}
+    assert {t: got[t] for t in other if got[t] not in ('uncertain', 'drop')} == {}
+    assert {t: got[t] for t in keep if got[t] != keep[t]} == {}
+
+
+def test_x2_compatible_boards_key_without_de(pack):
+    rows = [R(1, 'Carcasa Middle Tower Alfa', {'Placi baza compatibile': 'ATX, mATX, mITX'})]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    assert sorted(_val(mapped['1']['sp']['case_boards'])) == ['atx', 'itx', 'matx']

@@ -170,6 +170,21 @@
    "role": "aio_cooler",
    "re": "^(?!.*\\b(?:lichid\\w*|apa|liquid|water|aio)\\b).*\\blow[- ]?profile\\b",
    "to": "cpu_cooler"
+  },
+  {
+   "role": "pc_case",
+   "re": "\\blcd de (?:interior|exterior)\\b|\\bde (?:exterior|perete)\\b|\\btotem\\b|\\bvesa\\b|\\btransponder\\b|\\b(?:pentru|la) (?:display|camer[ae]|monitor|panou)\\b|\\bairpods\\b|\\bgopro\\b|\\bscufundari\\b|\\blaserpecker\\b|\\bsuspendat\\w*",
+   "to": "uncertain"
+  },
+  {
+   "role": "cpu",
+   "re": "\\bprocesor (?:tv|audio|video|de sunet|semnal)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "gpu",
+   "re": "\\bz[6-9]90\\w*\\b(?!.*\\b(?:rtx|gtx|rx|geforce|radeon)\\b)",
+   "to": "uncertain"
   }
  ],
  "suspect": []

@@ -579,7 +579,8 @@
    "mainboard",
    "motherboard",
    "supported mainboard form factor",
-   "motherboard support"
+   "motherboard support",
+   "placi baza compatibile"
   ],
   "roles": [
    "pc_case"
