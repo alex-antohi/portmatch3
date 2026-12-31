@@ -12,6 +12,7 @@
   "user_agent": {"type": ["string", "null"], "description": "an honest bot name; null = the fetcher default"},
   "sitemap": {"type": "string", "description": "path of the sitemap or sitemap index"},
   "feed_url": {"type": ["string", "null"], "description": "optional: URL of the shop's product feed (Google Shopping XML, Facebook catalogue, CSV); portmatch.extract.feed tries it first"},
+  "feed_url_regex": {"type": "string", "description": "optional: keep only the feed rows whose product URL matches (a general shop, one market)"},
   "product_test": {"enum": ["jsonld_product", null], "description": "jsonld_product: after the fetch, a page with a JSON-LD Product is a product, else other"},
   "product_priority": {"type": ["array", "null"], "items": {"type": "string"}, "description": "sitemap <priority> values of product candidates; with listing_priority it makes every other loc skipped"},
   "listing_priority": {"type": ["array", "null"], "items": {"type": "string"}, "description": "sitemap <priority> values of listing pages (checked by hand)"},

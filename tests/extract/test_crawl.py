@@ -717,6 +717,21 @@ def test_sample_smaller_than_the_held_out_set_still_keeps_all_of_them(env):
     assert {'p3', 'p4', 'p5'} <= set(jl_lr(env)['products'])
 
 
+def test_feed_url_regex_keeps_only_the_matching_feed_rows(env, monkeypatch):
+    """a general shop: the rows of other goods are left out BEFORE the sample is drawn; the notes say how many"""
+    monkeypatch.setattr(C, '_read_feed', lambda cfg, fetcher: [_feed_row(i) for i in range(1, 21)])
+    s, shop = run(env, cfg_all(feed_url_regex=r'/p1\d$'), {}, sample=5, full=False)
+    d = env.crawl / 's1' / '2026-12-02'
+    rows = jl(d / 'facts.jsonl')
+    assert len(rows) == 5 and all(re.search(r'/p1\d$', r['url']) for r in rows)
+    assert 'feed_url_regex kept 10 of 20 feed rows' in (d / 'crawl_notes.json').read_text(encoding='utf-8')
+
+
+def test_a_bad_feed_url_regex_is_a_config_error(env):
+    with pytest.raises(ValueError, match='bad regex in feed_url_regex'):
+        run(env, cfg_all(feed_url_regex='('), {})
+
+
 def test_sample_cuts_a_feed_but_keeps_the_held_out_rows(env, monkeypatch):
     env(cfg_regex())
     _golden(env, ORIGIN + '/p9', 'p15')

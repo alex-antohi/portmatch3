@@ -111,7 +111,7 @@ def load_config(shop, shops_root=None):
     errors = sorted(Draft202012Validator(schema).iter_errors(cfg), key=lambda e: list(e.path))
     if errors:
         raise ValueError('crawl.json of %s: %s (at %s)' % (shop, errors[0].message, '/'.join(str(p) for p in errors[0].path) or '.'))
-    for k in ('product_url_regex', 'listing_url_regex', 'menu_link_regex', 'product_link_regex', 'next_page_regex'):
+    for k in ('product_url_regex', 'listing_url_regex', 'menu_link_regex', 'product_link_regex', 'next_page_regex', 'feed_url_regex'):
         if cfg.get(k):
             try:
                 re.compile(cfg[k])
@@ -359,6 +359,7 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
     limited = False
     sampled = False
     feed_used = False
+    feed_kept = None
     since_save = 0
     resumed = len(snap)
     seen_skipped = 0
@@ -387,6 +388,10 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
                 rows = _read_feed(dict(cfg, shop=shop, origin=origin, pack=market), fetcher)
                 if rows is not None:
                     feed_used = True
+                    if cfg.get('feed_url_regex'):   # a general shop: only the rows of our market, before the sample is drawn
+                        rx, all_rows = re.compile(cfg['feed_url_regex']), len(rows)
+                        rows = [r for r in rows if rx.search(r.get('url') or '')]
+                        feed_kept = 'feed_url_regex kept %d of %d feed rows' % (len(rows), all_rows)
                     if sample_n and len({r.get('url') for r in rows}) > cut_above:
                         by_url = {}
                         for r in sorted(rows, key=lambda r: r.get('url') or ''):
@@ -480,6 +485,8 @@ def crawl(shop, crawl_id=None, limit=0, opener=None, now=None, shops_root=None, 
         by_status = Counter(str(ln['status']) for ln in lines)
         notes = ['limit %d product pages' % limit if limit else 'limit none']
         notes.append('facts only: no page body kept')
+        if feed_kept:
+            notes.append(feed_kept)
         if feed_used:
             notes.append('feed used: %d rows%s' % (reader.rows, ' (sample %d)' % sample_n if sampled else ''))
         elif sampled:
