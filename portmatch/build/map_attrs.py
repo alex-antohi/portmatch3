@@ -13,6 +13,8 @@ Rules (never invent a value; unknown stays absent):
     `same_list` (sheet and text must give the same list, else a conflict), `keep_quote` (sp[key + '_q'] = the page quote, for a `list` rule); `unread_lists` reports lists no port holds
   * a NUMBER entry: `sources` without 'desc' = the description is not read; `no_bare_number` = a matching spec key whose value the `re` does not
     match gives no value (no fallback to its first bare number: «600 × 2000 × 800» is not a depth of 600)
+  * `sum_re` [{re, take, tol}] on a number entry: three groups a, b, c read only when b = a + 2c (inside `tol`): inside size, outside size, section;
+    `take` = which of the three is this attribute. The same reading checks an AI answer
   * `re_by_role` {role: [regex]} on a number entry: for that role these regexes are read INSTEAD of `re` (like `enum_by_role` for an enum)
   * `spec_re` [regex] on a number or range entry: read ONLY in the value of a spec key that matches `keys` (never the title or the description):
     a bare value («0,6 mm», «60-80 °C») means the port only under its own key; a bare description line «1.75 mm» is another value
@@ -115,6 +117,10 @@ def find_numbers(entry, text, line_keys=False, amb=None):
                 if tail.startswith(fold(u)):
                     mult = f
             out.append(([x * mult for x in g], quote_around(text, m)))
+    for t in entry.get('sum_re') or []:
+        for m in re.finditer(t['re'], text, re.I):
+            a, b, c = (fnum(x) for x in m.groups())
+            if abs(a + 2 * c - b) <= t['tol']: out.append(([(a, b, c)[t['take']]], quote_around(text, m)))
     return out
 
 

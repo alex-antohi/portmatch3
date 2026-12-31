@@ -967,6 +967,1621 @@
    }
   },
   {
+   "id": "bearing_bore",
+   "kind": "table",
+   "slot": "size",
+   "roles": [
+    "bearing"
+   ],
+   "basis": "standard",
+   "applies": {
+    "p": "h.brg_code",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 1000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 1096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 1000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 1096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 1200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 1296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 1200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 1296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 1300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 1396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 1300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 1396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 2200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 2296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 2200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 2296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 2300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 2396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 2300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 2396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 3200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 3296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 3200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 3296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 3300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 3396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 3300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 3396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 4200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 4296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 4200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 4296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 4300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 4396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 4300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 4396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 5200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 5296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 5200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 5296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 5300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 5396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 5300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 5396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6400
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6496
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6400
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6496
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6700
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6796
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6700
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6796
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6800
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6896
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6800
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6896
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 6900
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 6996
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 6900
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 6996
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 7000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 7096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 7000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 7096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 7200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 7296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 7200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 7296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 7300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 7396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 7300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 7396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 7400
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 7496
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 7400
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 7496
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 16000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 16096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 16000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 16096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 22200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 22296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 22200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 22296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 22300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 22396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 22300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 22396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 23000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 23096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 23000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 23096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 23100
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 23196
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 23100
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 23196
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 23200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 23296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 23200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 23296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 24000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 24096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 24000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 24096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 24100
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 24196
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 24100
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 24196
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 30200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 30296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 30200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 30296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 30300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 30396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 30300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 30396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 31300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 31396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 31300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 31396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 32000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 32096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 32000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 32096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 32200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 32296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 32200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 32296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 32300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 32396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 32300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 32396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 32900
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 32996
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 32900
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 32996
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 33000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 33096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 33000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 33096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 33100
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 33196
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 33100
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 33196
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 33200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 33296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 33200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 33296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 51100
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 51196
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 51100
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 51196
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 51200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 51296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 51200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 51296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 51300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 51396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 51300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 51396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 51400
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 51496
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 51400
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 51496
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 52200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 52296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 52200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 52296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 52300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 52396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 52300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 52396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 53200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 53296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 53200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 53296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 53300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 53396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 53300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 53396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 61800
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 61896
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 61800
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 61896
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 61900
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 61996
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 61900
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 61996
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 62200
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 62296
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 62200
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 62296
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 62300
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 62396
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 62300
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 62396
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "gte": 63000
+       },
+       {
+        "p": "sp.brg_code",
+        "lte": 63096
+       },
+       {
+        "p": "h.brg_code",
+        "gte": 63000
+       },
+       {
+        "p": "h.brg_code",
+        "lte": 63096
+       },
+       {
+        "p": "sp.brg_code",
+        "ne": {
+         "path": "h.brg_code"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul este {sp.brg_code}, al tău este {h.brg_code}. Aceeași serie, alte ultime două cifre, deci alt diametru interior."
+    }
+   ],
+   "evidence_id": "koyo-bore",
+   "evidence_ids": [
+    "koyo-bore",
+    "pgn-bore"
+   ],
+   "evidence_url": "https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/6-3000.html",
+   "evidence_quote": "04 to 96 can be obtained by multiplying their bore diameter number by five.",
+   "src": {
+    "text": "Ultimele două cifre din număr dau diametrul interior."
+   }
+  },
+  {
    "id": "vbelt_profile",
    "kind": "table",
    "slot": "profile",
@@ -1640,6 +3255,26 @@
      },
      "lvl": "unknown",
      "msg": "Nu știm: completează toate cele trei dimensiuni ale simeringului tău."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.seal_id",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_od",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_w",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: diametrele sunt ca ale tale, dar pagina nu spune clar lățimea. Măsoară locașul și întreabă magazinul."
     },
     {
      "when": {

@@ -20,8 +20,8 @@ MARKET = 'bearings'
 KDIR = paths.KNOWLEDGE / MARKET
 BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
 ROLES = {'bearing', 'v_belt', 'oil_seal', 'o_ring', 'timing_belt'}
-MAKERS = {'cdn.standards.iteh.ai', 'ntnamericas.com', 'garlock.com', 'www.timken.com', 'a.storyblok.com', 'www.rubena.eu', 'www.gates.com', 'uk.misumi-ec.com', 'www.parker.com'}
-OTHER_SOURCES = {'o-ring.info'}
+MAKERS = {'cdn.standards.iteh.ai', 'ntnamericas.com', 'garlock.com', 'www.timken.com', 'a.storyblok.com', 'www.rubena.eu', 'www.gates.com', 'uk.misumi-ec.com', 'www.parker.com', 'www.jtekt.co.jp'}
+OTHER_SOURCES = {'o-ring.info', 'blog.pgnbearings.com'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-zA-Z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-zA-Z0-9_]*)')
 
@@ -76,7 +76,7 @@ def test_only_reference_sources_or_test_domains():
 def test_rules_and_evidence(pack):
     ev = evidence()
     ids = {r['id'] for r in rules_of(pack)}
-    assert len(ids) == len(rules_of(pack)) == 7
+    assert len(ids) == len(rules_of(pack)) == 8
     for r in rules_of(pack):
         assert r['kind'] == 'table' and r['basis'] in BASES and set(r['roles']) <= type_roles(pack), r['id']
         e = ev[r['evidence_id']]
@@ -91,7 +91,7 @@ def test_rules_and_evidence(pack):
 def test_only_the_quoted_blocks(pack):
     ev = evidence()
     blocking = [r for r in rules_of(pack) if any(c['lvl'] == 'block' for c in r['cases'])]
-    assert {r['id'] for r in blocking} == {'bearing_dims', 'seal_dims', 'vbelt_profile', 'tbelt_pitch'}
+    assert {r['id'] for r in blocking} == {'bearing_dims', 'bearing_bore', 'seal_dims', 'vbelt_profile', 'tbelt_pitch'}
     for r in blocking:
         hosts = {urlparse(ev[i]['url']).netloc for i in r['evidence_ids']}
         assert len(hosts) >= 2 and hosts & MAKERS, (r['id'], hosts)
@@ -241,6 +241,7 @@ ROWS = {
     'b6204bare': ('bearing', 'Rulment 6204'), 'b62204': ('bearing', 'Rulment 62204 2RS'), 'bnj': ('bearing', 'Rulment NJ 204'), 'b204': ('bearing', 'Rulment 7204 20x47x14'),
     'b6205': ('bearing', 'Rulment 6205 25x52x15'), 'bbad': ('bearing', 'Rulment 6407 100x35x25'), 'b30205': ('bearing', 'Rulment 30205 25x52x16.25'),
     's35': ('oil_seal', 'Simering 35x52x7 TC'), 's35w': ('oil_seal', 'Simering 35x52x10'), 's40': ('oil_seal', 'Simering 40x62x10'),
+    's2w': ('oil_seal', 'Simering 35x52x7/8 mm'),
     'spa': ('v_belt', 'Curea SPA 1250 Ld'), 'spa_li': ('v_belt', 'Curea SPA 1250 Li'), 'spa_x': ('v_belt', 'Curea SPA 1250'), 'spa_o': ('v_belt', 'Curea SPA 1300 Ld'),
     'a_belt': ('v_belt', 'Curea A 1250 Ld'), 'spb': ('v_belt', 'Curea SPB 1250 Ld'), 'w': ('v_belt', 'Curea 13x1250 La'),
     'o20': ('o_ring', 'O-ring 20x3 mm'), 'o20cs': ('o_ring', 'O-ring 20x4 mm'), 'o_none': ('o_ring', 'ORING'),
@@ -255,6 +256,9 @@ SH = {'brg_id': 20, 'brg_od': 47, 'brg_w': 14}
 EXPECT = [
     ('b6204', B, 'fits'), ('b6204c3', B, 'fits'), ('b6204zz', B, 'warn'), ('b6204n', B, 'warn'), ('b6204bare', B, 'unknown'), ('b62204', B, 'unknown'),
     ('bnj', {'brg_code': 204}, 'unknown'), ('b204', B, 'unknown'), ('b204', SH, 'warn'), ('b6205', SH, 'block'), ('bbad', SH, 'unknown'), ('b6204', SH, 'unknown'),
+    ('b6205', {'brg_code': 6204}, 'block'), ('b6204bare', {'brg_code': 6205}, 'block'), ('b30205', {'brg_code': 30204}, 'block'), ('bnj', {'brg_code': 205}, 'unknown'),
+    ('b204', {'brg_code': 6204}, 'unknown'), ('b62204', {'brg_code': 6205}, 'unknown'),
+    ('s2w', SEAL, 'warn'), ('s2w', dict(SEAL, seal_id=36), 'block'), ('s2w', dict(SEAL, seal_od=55), 'block'),
     ('b30205', {'brg_id': 25, 'brg_od': 52, 'brg_w': 15}, 'warn'),
     ('s35', SEAL, 'fits'), ('s35w', SEAL, 'warn'), ('s40', SEAL, 'block'), ('s35', dict(SEAL, seal_mat='fkm'), 'unknown'),
     ('spa', SPA, 'fits'), ('spa_li', SPA, 'warn'), ('spa_x', SPA, 'warn'), ('spa_o', SPA, 'warn'), ('a_belt', SPA, 'warn'), ('spb', SPA, 'block'), ('w', SPA, 'unknown'),
@@ -293,3 +297,51 @@ def test_research_files(pack):
     assert jl(KDIR / 'rounds.json')['thresholds']['max_false_allows'] == 0
     terms = (KDIR / 'terms.md').read_text(encoding='utf-8')
     assert len([ln for ln in terms.splitlines() if ln.startswith('| ') and not ln.startswith('| term')]) >= 40
+
+
+@pytest.mark.parametrize('line,profile', [('Coduri echivalente: B', 'b'), ('Coduri echivalente: B 98', 'b'), ('Coduri echivalente: SPA', 'spa'), ('Coduri echivalente:A', 'a'),
+                                          ('Coduri echivalente: 32/D', None), ('Coduri echivalente: 25', None)])
+def test_v_belt_profile_from_the_equivalent_code_line(line, profile):
+    row = dict(R(1, 'Curea transmisie 2500 mm'), facts=[['Material: cauciuc'], [line], ['La = Li + 51 mm']])
+    del row['desc']
+    sp = map_attrs.map_all([row], load_pack(MARKET), {'1': 'v_belt'})[0]['1']['sp']
+    assert sp.get('vb_profile') == profile
+    assert not [k for k in sp if k.startswith('vb_len')], sp
+
+
+@pytest.mark.parametrize('title,d,D', [
+    ('SIMERING BUTUC ROATA FATA JOHN DEERE 5310 / 150x180x14.5/16 / 2-08-122-03', 150, 180),
+    ('SIMERING MERLO 12016896, 041695 190 mm x 215 x 15.5/17 mm', 190, 215),
+    ('SIMERING ARBORE 122.7×146.2×13/19 RE17352, AR264', 122.7, 146.2),
+    ('Simering auto 170x200x13,6/17,4 mm', 170, 200),
+    ('Simering 150 mm x 180 mm x 14.5/16 mm', 150, 180),
+])
+def test_seal_with_two_widths_keeps_shaft_and_bore(title, d, D):
+    sp = one(title, 'oil_seal')
+    assert (sp.get('seal_id'), sp.get('seal_od'), sp.get('seal_w')) == (d, D, None)
+
+
+@pytest.mark.parametrize('title', ['Oring John Deere R26375 279x3,4', 'Inel O 279 X 3.4 mm R26375, AL12345'])
+def test_o_ring_with_oem_numbers(title):
+    sp = one(title, 'o_ring')
+    assert (sp.get('or_id'), sp.get('or_cs')) == (279, 3.4)
+
+
+def test_htd_with_the_width_glued_to_the_pitch():
+    sp = one('Curea Masa rapita claas HTD6355M15, 110265819, HTD635-5M15 5m635', 'timing_belt')
+    assert (sp.get('tb_pitch'), sp.get('tb_form'), sp.get('tb_len'), sp.get('tb_width')) == ('p5', 'htd', 635, 15)
+
+
+@pytest.mark.parametrize('title', ['Rulment ambreiaj 50x90x22 case 87345759', 'RULMENT AMBREIAJ 67X38 MM KUBOTA', 'Lagar 6204 fara rulment',
+                                   'Inel scaun rulment 6204', 'Curea CT HTD 5M-12 mm, 8 metrii liniarii'])
+def test_no_role_round_2(title):
+    assert role_of(title) in ('drop', 'uncertain')
+
+
+@pytest.mark.parametrize('text,d,cs', [('278.99 mm x 285.80 mm x 3.4 mm', 278.99, 3.4), ('O-ring 20 x 26 x 3', 20, 3), ('O-ring 20 x 30 x 3', None, None), ('278.99x285.80x3.4', 278.99, 3.4)])
+def test_o_ring_with_three_numbers_is_id_od_section(text, d, cs):
+    syn = load_pack(MARKET)['attr_synonyms']
+    for key, want in (('or_id', d), ('or_cs', cs)):   # the same reading checks an AI answer (claude_read.verify)
+        assert [v for vals, _ in map_attrs.find_numbers(syn[key], text) for v in vals] == ([] if want is None else [want]), key
+    sp = one(text if text.startswith('O-ring') else 'O-ring ' + text, 'o_ring')
+    assert (sp.get('or_id'), sp.get('or_cs')) == (d, cs)

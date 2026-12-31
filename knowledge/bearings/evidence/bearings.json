@@ -249,6 +249,32 @@
    "source_kind": "maker",
    "read": "2026-12-31",
    "note": "Groove design depends on the cross-section."
+  },
+  {
+   "id": "koyo-bore",
+   "url": "https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/6-3000.html",
+   "domain": "www.jtekt.co.jp",
+   "quote": "04 to 96 can be obtained by multiplying their bore diameter number by five.",
+   "rules": [
+    "bearing_bore"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Table on the same page: 00 = 10, 01 = 12, 02 = 15, 03 = 17 mm."
+  },
+  {
+   "id": "pgn-bore",
+   "url": "https://blog.pgnbearings.com/understanding-common-ball-bearing-number-designations/",
+   "domain": "blog.pgnbearings.com",
+   "quote": "For digits 04 and above, multiply the last two digits by 5",
+   "rules": [
+    "bearing_bore"
+   ],
+   "level": "block",
+   "source_kind": "dealer",
+   "read": "2026-12-31",
+   "note": ""
   }
  ]
 }
