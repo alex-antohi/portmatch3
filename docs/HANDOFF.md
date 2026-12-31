@@ -23,8 +23,8 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 
 ## State on 2026-12-31 (read this first)
 - Markets, shops, products, missing share, held-out results and open points: `docs/GOAL_STATUS.md` (the table at the top is the current truth). The rules a market must pass: `docs/GOAL_10_MARKETS.md`.
-- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks`, `lighting` (chosen by the lead, not yet confirmed by Alex).
-- Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`, lighting `g`.
+- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks`, `lighting`, `bearings` (chosen by the lead, not yet confirmed by Alex).
+- Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`, lighting `g`, bearings `r`.
 - Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/`. Reason for most: the bare domain redirects to its own `www` address, and the fetcher treats another host as a stop. Alex decides.
 
 ### How a new shop goes in
