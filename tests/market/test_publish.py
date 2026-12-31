@@ -25,3 +25,13 @@ def test_readiness_uses_only_crawls_with_fact_rows(tmp_path):
     (tmp_path / 'dry' / 'dry-2026-12-11').mkdir(parents=True)             # a dry run only: not a dated crawl
     (tmp_path / 'dry' / 'dry-2026-12-11' / 'facts.jsonl').write_text('{}\n', encoding='utf-8')
     assert publish.readiness_shops(['old', 'new', 'dry', 'none'], Path(tmp_path)) == ['new']
+
+
+def test_a_file_that_is_no_longer_publishable_is_removed(tmp_path, monkeypatch):
+    monkeypatch.setattr(publish.paths, 'public_dir', lambda market: tmp_path / market)
+    (tmp_path / 'm').mkdir()
+    old = tmp_path / 'm' / 'feed_readiness.json'
+    old.write_text('{"publishable": true, "pages_with_markup": 0}', encoding='utf-8')
+    assert publish._put('m', 'feed_readiness', {'publishable': False, 'reason': 'a crawl is too small'}) == 'not publishable: a crawl is too small'
+    assert not old.exists()
+    assert publish._put('m', 'feed_readiness', None, 'no rows') == 'not publishable: no rows'      # nothing there: no error

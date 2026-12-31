@@ -4,7 +4,8 @@
 
 Builds live in the build cache (store/cache/build/<shop>/<key>/<shop>), not in store/shops/. This tool builds or reuses each shop
 of the market (build.cache.cached_build), copies the builds into one folder, then writes market_gap, fit_funnel, value_sources, feed_readiness
-(shops whose newest crawl has a facts.jsonl) and index into public/<market>/. A file that is not publishable is not written.
+(shops whose newest crawl has a facts.jsonl) and index into public/<market>/. A file that is not publishable is not written,
+and an older copy of it is removed: a public folder never shows a number that the current code refuses.
 """
 from __future__ import annotations
 
@@ -40,6 +41,14 @@ def readiness_shops(shops, crawl_root=None):
     return out
 
 
+def _put(market, name, doc, reason=''):
+    """write a publishable doc; else remove the old file and say why"""
+    if doc and doc['publishable']:
+        return str(common.write_public(market, name, doc))
+    (paths.public_dir(market) / (name + '.json')).unlink(missing_ok=True)
+    return 'not publishable: %s' % (doc['reason'] if doc else reason)
+
+
 def publish(market, work=None):
     """write the public files of `market`; returns {name: path or 'not publishable: <reason>'}"""
     shops = gap.market_shops(market)
@@ -48,11 +57,10 @@ def publish(market, work=None):
         out = {}
         for name, doc in (('market_gap', gap.market_gap(market, build_root=root)), ('fit_funnel', funnel.fit_funnel(market, build_root=root)),
                           ('value_sources', sources.value_sources(market, build_root=root))):
-            out[name] = str(common.write_public(market, name, doc)) if doc['publishable'] else 'not publishable: %s' % doc['reason']
+            out[name] = _put(market, name, doc)
     rs = readiness_shops(shops)
     doc = readiness.feed_readiness(market, shops=rs) if rs else None
-    out['feed_readiness'] = (str(common.write_public(market, 'feed_readiness', doc)) if doc and doc['publishable']
-                             else 'not publishable: %s' % (doc['reason'] if doc else 'no shop has fact rows in its crawl'))
+    out['feed_readiness'] = _put(market, 'feed_readiness', doc, 'no shop has fact rows in its crawl')
     d = paths.public_dir(market)
     out['index'] = str(common.write_public(market, 'public_index', index.market_index(market, d), out=d / 'index.json'))
     out['shops'] = len(shops)
