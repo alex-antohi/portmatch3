@@ -1,0 +1,17 @@
+[
+ {
+  "rule": "collar_neck",
+  "text": "the 2 cm warning band around a tagged range",
+  "why": "assumed; no maker page read that gives a tolerance. It only warns."
+ },
+ {
+  "rule": "collar_neck_untagged",
+  "text": "a range inside an untagged collar range is shown as a fit",
+  "why": "design decision; a collar has one girth, but the page does not say it"
+ },
+ {
+  "rule": "clothes_back",
+  "text": "the 3 cm back length margin",
+  "why": "practice; one maker page"
+ }
+]

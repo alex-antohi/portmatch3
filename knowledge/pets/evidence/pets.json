@@ -1,0 +1,193 @@
+{
+ "format": 1,
+ "market": "pets",
+ "note": "Quotes for the basis of the engine rules of the pets design table. Read with GET only on 2026-12-31; every quote was checked by script on the live page or PDF text. All cited pages are maker pages; no shop with other makers' goods is cited. Quotes are short and verbatim.",
+ "quotes": [
+  {
+   "id": "coastal_collar_range",
+   "url": "https://www.coastalpet.com/sizing-guide/",
+   "quote": "compare your dog's neck measurement to the collar's sizing range",
+   "rules": [
+    "collar_neck",
+    "collar_neck_untagged"
+   ],
+   "read": "2026-12-31",
+   "note": "Coastal Pet (collar maker), sizing guide: the dog's neck is compared with the collar's range."
+  },
+  {
+   "id": "ruffwear_neck_sizes",
+   "url": "https://ruffwear.com/products/top-rope-dog-collar",
+   "quote": "Measurement is around the neck. In between sizes? Choose the larger size.",
+   "rules": [
+    "collar_neck",
+    "collar_neck_untagged"
+   ],
+   "read": "2026-12-31",
+   "note": "Ruffwear (maker), Top Rope collar. Other Ruffwear collars say «size down»: the between-sizes advice is per product."
+  },
+  {
+   "id": "coastal_collar_is_range",
+   "url": "https://www.coastalpet.com/sizing-guide/",
+   "quote": "collar size refers to the adjustment range of the collar",
+   "rules": [
+    "collar_single_len",
+    "collar_neck_untagged"
+   ],
+   "read": "2026-12-31",
+   "note": "Coastal Pet: neck size is the dog's measure, collar size is the adjustment range. One number on a collar is not a neck range."
+  },
+  {
+   "id": "julius_chest_range",
+   "url": "https://julius-k9.co.uk/idcr-powerharness.html",
+   "quote": "choose the size whose range includes that measurement",
+   "rules": [
+    "harness_chest"
+   ],
+   "read": "2026-12-31",
+   "note": "Julius-K9 UK (brand site, not checked whether run by the maker or a distributor), IDC Powerharness: chest girth just behind the front legs; weight is secondary."
+  },
+  {
+   "id": "ferplast_label_minmax",
+   "url": "https://blog.ferplast.com/en/dog-and-chest-harness-how-to-take-measurements-correctly/",
+   "quote": "the label states the minimum and maximum dimensions",
+   "rules": [
+    "harness_chest",
+    "harness_neck"
+   ],
+   "read": "2026-12-31",
+   "note": "Ferplast (maker), chest harnesses: each model and size has min and max neck and chest dimensions."
+  },
+  {
+   "id": "hurtta_harness_chest",
+   "url": "https://hurtta.com/en/blogs/product-blogs/guide-for-perfect-size",
+   "quote": "For harnesses, the key measurement is the chest circumference.",
+   "rules": [
+    "harness_chest",
+    "harness_chest_untagged"
+   ],
+   "read": "2026-12-31",
+   "note": "Hurtta (maker), size guide."
+  },
+  {
+   "id": "ferplast_harness_neck",
+   "url": "https://blog.ferplast.com/en/how-to-measure-your-dog-for-a-harness/",
+   "quote": "wrapping the tape measure around the circumference of the neck",
+   "rules": [
+    "harness_neck"
+   ],
+   "read": "2026-12-31",
+   "note": "Ferplast (maker), how to measure for a harness: neck and chest are both compared."
+  },
+  {
+   "id": "flexi_weight_limit",
+   "url": "https://flexi.de/us/flexi-us/wp-content/uploads/2021/07/USA_bpz_cord_000719.pdf",
+   "quote": "exceed the weight limit listed on the leash",
+   "rules": [
+    "leash_kg"
+   ],
+   "read": "2026-12-31",
+   "note": "flexi (maker) use and care leaflet, PDF: the leash is only for a dog that does not exceed the listed limit."
+  },
+  {
+   "id": "ferplast_flippy_max",
+   "url": "https://www.ferplast.com/products/flippy-one-cord-s",
+   "quote": "suitable for small dogs up to a maximum of 8 kg",
+   "rules": [
+    "leash_kg"
+   ],
+   "read": "2026-12-31",
+   "note": "Ferplast (maker), Flippy One Cord: each size has a maximum dog weight."
+  },
+  {
+   "id": "julius_weight_secondary",
+   "url": "https://julius-k9.co.uk/idcr-powerharness.html",
+   "quote": "Use weight as a secondary check only.",
+   "rules": [
+    "harness_kg"
+   ],
+   "read": "2026-12-31",
+   "note": "Julius-K9 UK: the girth decides, the weight is a hint."
+  },
+  {
+   "id": "trixie_clothes_chest",
+   "url": "https://www.trixie.de/en/advice/dog/dog-clothing-the-right-choice-and-the-right-use",
+   "quote": "The chest circumference is measured at the lowest point of the rib cage.",
+   "rules": [
+    "clothes_chest"
+   ],
+   "read": "2026-12-31",
+   "note": "Trixie (maker), dog clothing advice."
+  },
+  {
+   "id": "hurtta_jacket_back",
+   "url": "https://hurtta.com/en/blogs/product-blogs/guide-for-perfect-size",
+   "quote": "For jackets and overalls, the back length is the most crucial measurement.",
+   "rules": [
+    "clothes_back"
+   ],
+   "read": "2026-12-31",
+   "note": "Hurtta: the same page says an adjustable jacket between sizes takes the larger one."
+  },
+  {
+   "id": "sturdi_carrier_weight",
+   "url": "https://sturdiproducts.com/pages/faq",
+   "quote": "Ensure your pet’s weight is under the weight limit listed",
+   "rules": [
+    "carrier_kg"
+   ],
+   "read": "2026-12-31",
+   "note": "Sturdi Products (carrier maker), FAQ."
+  },
+  {
+   "id": "sturdi_carrier_internal",
+   "url": "https://sturdiproducts.com/pages/faq",
+   "quote": "Compare your pet’s size to the carrier’s internal dimensions",
+   "rules": [
+    "carrier_dims"
+   ],
+   "read": "2026-12-31",
+   "note": "Sturdi: the inner size counts, so an outer size does not prove a fit."
+  },
+  {
+   "id": "ferplast_carrier_length",
+   "url": "https://blog.ferplast.com/en/how-to-choose-a-carrier-according-the-size-of-your-pet/",
+   "quote": "Add 50% to the length of the back",
+   "rules": [
+    "carrier_dims"
+   ],
+   "read": "2026-12-31",
+   "note": "Ferplast (maker), Atlas carriers: back length plus 50% gives the needed longest side."
+  },
+  {
+   "id": "coastal_cat_collar",
+   "url": "https://www.coastalpet.com/cat-sizing-guide/",
+   "quote": "Cat collars are not designed for restraint or leash walking.",
+   "rules": [
+    "species"
+   ],
+   "read": "2026-12-31",
+   "note": "Coastal Pet, cat sizing guide: a cat product and a dog use differ."
+  },
+  {
+   "id": "petmate_size_names",
+   "url": "https://www.petmate.com/blogs/petmate-academy/how-to-choose-the-right-dog-kennel-size-for-your-pet",
+   "quote": "Small, medium, and large can mean different things",
+   "rules": [
+    "size_word"
+   ],
+   "read": "2026-12-31",
+   "note": "Petmate (kennel maker): a size word is only a starting point."
+  },
+  {
+   "id": "nonstop_between",
+   "url": "https://www.nonstopdogwear.com/products/line-harness-5",
+   "quote": "we recommend choosing the larger size for small or medium dogs",
+   "rules": [
+    "size_word",
+    "harness_chest"
+   ],
+   "read": "2026-12-31",
+   "note": "Non-stop dogwear (maker), Line harness: for large dogs the same page advises the smaller size. No single between-sizes rule."
+  }
+ ]
+}

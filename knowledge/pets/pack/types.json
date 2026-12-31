@@ -1,0 +1,176 @@
+[
+ {
+  "id": "pets.dog_collar",
+  "name_ro": "Zgărzi pentru câini",
+  "role": "component",
+  "aliases_ro": [
+   "zgarda",
+   "zgarda caini"
+  ],
+  "ports": [
+   "neck_cm",
+   "girth_cm",
+   "single_len_cm",
+   "width_mm",
+   "species",
+   "size_word"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.cat_collar",
+  "name_ro": "Zgărzi pentru pisici",
+  "role": "component",
+  "aliases_ro": [
+   "zgarda pisici"
+  ],
+  "ports": [
+   "neck_cm",
+   "girth_cm",
+   "single_len_cm",
+   "width_mm",
+   "species",
+   "size_word"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.harness",
+  "name_ro": "Hamuri pentru câini și pisici",
+  "role": "component",
+  "aliases_ro": [
+   "ham",
+   "hamuri"
+  ],
+  "ports": [
+   "neck_cm",
+   "chest_cm",
+   "girth_cm",
+   "width_mm",
+   "dog_kg",
+   "species",
+   "size_word"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.retractable_leash",
+  "name_ro": "Lese retractabile",
+  "role": "component",
+  "aliases_ro": [
+   "lesa retractabila",
+   "flexi"
+  ],
+  "ports": [
+   "width_mm",
+   "max_dog_kg",
+   "species"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.leash",
+  "name_ro": "Lese",
+  "role": "component",
+  "aliases_ro": [
+   "lesa"
+  ],
+  "ports": [
+   "width_mm",
+   "species"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.pet_clothes",
+  "name_ro": "Haine pentru animale",
+  "role": "component",
+  "aliases_ro": [
+   "haina",
+   "pulover",
+   "pelerina"
+  ],
+  "ports": [
+   "chest_cm",
+   "back_cm",
+   "species",
+   "size_word"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.pet_carrier",
+  "name_ro": "Cuști și genți de transport",
+  "role": "component",
+  "aliases_ro": [
+   "cusca transport",
+   "geanta transport"
+  ],
+  "ports": [
+   "carrier_max_kg",
+   "carrier_l_cm",
+   "carrier_w_cm",
+   "carrier_h_cm",
+   "species"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.dog_crate",
+  "name_ro": "Cuști metalice",
+  "role": "component",
+  "aliases_ro": [
+   "cusca metalica",
+   "kennel"
+  ],
+  "ports": [
+   "carrier_l_cm",
+   "carrier_w_cm",
+   "carrier_h_cm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.muzzle",
+  "name_ro": "Botnițe",
+  "role": "component",
+  "aliases_ro": [
+   "botnita"
+  ],
+  "ports": [
+   "species"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.litter_box",
+  "name_ro": "Litiere",
+  "role": "component",
+  "aliases_ro": [
+   "litiera"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "pets.pet_door",
+  "name_ro": "Uși pentru animale",
+  "role": "component",
+  "aliases_ro": [
+   "usa pentru animale"
+  ],
+  "ports": [],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

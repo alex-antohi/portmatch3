@@ -1,0 +1,15 @@
+{
+ "component": [
+  "pets.dog_collar",
+  "pets.cat_collar",
+  "pets.harness",
+  "pets.retractable_leash",
+  "pets.leash",
+  "pets.pet_clothes",
+  "pets.pet_carrier",
+  "pets.dog_crate",
+  "pets.muzzle",
+  "pets.litter_box",
+  "pets.pet_door"
+ ]
+}

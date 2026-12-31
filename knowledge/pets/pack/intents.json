@@ -1,0 +1,97 @@
+[
+ {
+  "id": "pets.collar_for_dog",
+  "goal_ro": "Zgardă pe măsura gâtului",
+  "phrases_ro": [
+   "zgarda caine",
+   "zgarda reglabila"
+  ],
+  "slots": [
+   {
+    "role": "dog_collar",
+    "node_ids": [
+     "pets.dog_collar"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 bucată"
+   }
+  ]
+ },
+ {
+  "id": "pets.harness_for_dog",
+  "goal_ro": "Ham pe măsura pieptului",
+  "phrases_ro": [
+   "ham caine",
+   "ham pentru caini"
+  ],
+  "slots": [
+   {
+    "role": "harness",
+    "node_ids": [
+     "pets.harness"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 bucată"
+   }
+  ]
+ },
+ {
+  "id": "pets.retractable_leash",
+  "goal_ro": "Lesă retractabilă după greutate",
+  "phrases_ro": [
+   "lesa retractabila",
+   "lesa flexi"
+  ],
+  "slots": [
+   {
+    "role": "retractable_leash",
+    "node_ids": [
+     "pets.retractable_leash"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 bucată"
+   }
+  ]
+ },
+ {
+  "id": "pets.clothes",
+  "goal_ro": "Haină după piept și spate",
+  "phrases_ro": [
+   "haina caine",
+   "pulover caine"
+  ],
+  "slots": [
+   {
+    "role": "pet_clothes",
+    "node_ids": [
+     "pets.pet_clothes"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 bucată"
+   }
+  ]
+ },
+ {
+  "id": "pets.carrier",
+  "goal_ro": "Cușcă sau geantă de transport",
+  "phrases_ro": [
+   "cusca transport",
+   "geanta transport pisica"
+  ],
+  "slots": [
+   {
+    "role": "pet_carrier",
+    "node_ids": [
+     "pets.pet_carrier"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": "1 bucată"
+   }
+  ]
+ }
+]

@@ -1,0 +1,882 @@
+{
+ "version": 2,
+ "main_slots": [
+  "neck",
+  "chest",
+  "leash"
+ ],
+ "labels": {
+  "species": {
+   "dog": "câine",
+   "cat": "pisică"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga datele animalului tău (gât, piept, spate, greutate); fiecare produs primește un verdict.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se leagă de acest produs; deschide pagina produsului."
+ },
+ "rules": [
+  {
+   "id": "collar_neck",
+   "slot": "neck",
+   "kind": "range_fit",
+   "basis": "physical",
+   "roles": [
+    "dog_collar",
+    "cat_collar"
+   ],
+   "x": "h.neck_cm",
+   "range": {
+    "min": "sp.neck_cm.lo",
+    "max": "sp.neck_cm.hi"
+   },
+   "tol": 2,
+   "unit": "cm",
+   "quote": "sp.neck_cm.q",
+   "src": {
+    "text": "Doi producători: zgarda se alege după circumferința gâtului, în intervalul mărimii."
+   },
+   "msgs": {
+    "ok": "Se potrivește: gâtul de {x} cm intră în intervalul scris ({range}).",
+    "below": "Nu se potrivește: gâtul de {x} cm e sub intervalul scris ({range}).",
+    "above": "Nu se potrivește: gâtul de {x} cm e peste intervalul scris ({range}).",
+    "tol_lo": "Atenție: gâtul de {x} cm e puțin sub intervalul scris ({range}); poate fi larg.",
+    "tol_hi": "Atenție: gâtul de {x} cm e puțin peste intervalul scris ({range}); poate fi strâmt.",
+    "missing_host": "Nu știm: scrie gâtul, în cm, ca să verificăm."
+   },
+   "evidence_id": "coastal_collar_range",
+   "evidence_ids": [
+    "coastal_collar_range",
+    "ruffwear_neck_sizes"
+   ],
+   "evidence_url": "https://www.coastalpet.com/sizing-guide/",
+   "evidence_quote": "compare your dog's neck measurement to the collar's sizing range"
+  },
+  {
+   "id": "collar_neck_untagged",
+   "slot": "neck",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "dog_collar",
+    "cat_collar"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: scrie circumferința gâtului, în cm, ca să verificăm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "lt": {
+         "path": "sp.girth_cm.lo"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie {sp.girth_cm.lo}-{sp.girth_cm.hi} cm (fără să spună «gât»), iar gâtul are {h.neck_cm} cm, mai puțin."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gt": {
+         "path": "sp.girth_cm.hi"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie {sp.girth_cm.lo}-{sp.girth_cm.hi} cm (fără să spună «gât»), iar gâtul are {h.neck_cm} cm, mai mult."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: gâtul de {h.neck_cm} cm intră în {sp.girth_cm.lo}-{sp.girth_cm.hi} cm scris pe pagină (zgarda are o singură circumferință)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.single_len_cm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie intervalul pentru gât; măsoară gâtul și compară pe pagina produsului."
+    }
+   ],
+   "evidence_id": "coastal_collar_is_range",
+   "evidence_ids": [
+    "coastal_collar_is_range",
+    "coastal_collar_range",
+    "ruffwear_neck_sizes"
+   ],
+   "evidence_url": "https://www.coastalpet.com/sizing-guide/",
+   "evidence_quote": "collar size refers to the adjustment range of the collar"
+  },
+  {
+   "id": "collar_single_len",
+   "slot": "neck",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "dog_collar",
+    "cat_collar"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.single_len_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gte": {
+         "path": "sp.single_len_cm"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie un singur număr, {sp.single_len_cm} cm, iar gâtul are {h.neck_cm} cm; zgarda poate fi scurtă."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.single_len_cm",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie un singur număr ({sp.single_len_cm} cm), nu intervalul pentru gât."
+    }
+   ],
+   "evidence_id": "coastal_collar_is_range",
+   "evidence_ids": [
+    "coastal_collar_is_range"
+   ],
+   "evidence_url": "https://www.coastalpet.com/sizing-guide/",
+   "evidence_quote": "collar size refers to the adjustment range of the collar"
+  },
+  {
+   "id": "harness_chest",
+   "slot": "chest",
+   "kind": "range_fit",
+   "basis": "physical",
+   "roles": [
+    "harness"
+   ],
+   "x": "h.chest_cm",
+   "range": {
+    "min": "sp.chest_cm.lo",
+    "max": "sp.chest_cm.hi"
+   },
+   "tol": 2,
+   "unit": "cm",
+   "quote": "sp.chest_cm.q",
+   "src": {
+    "text": "Trei producători: hamul se alege după circumferința pieptului."
+   },
+   "msgs": {
+    "ok": "Se potrivește: pieptul de {x} cm intră în intervalul scris ({range}).",
+    "below": "Nu se potrivește: pieptul de {x} cm e sub intervalul scris ({range}).",
+    "above": "Nu se potrivește: pieptul de {x} cm e peste intervalul scris ({range}).",
+    "tol_lo": "Atenție: pieptul de {x} cm e puțin sub intervalul scris ({range}); poate fi larg.",
+    "tol_hi": "Atenție: pieptul de {x} cm e puțin peste intervalul scris ({range}); poate fi strâmt.",
+    "missing_host": "Nu știm: scrie pieptul, în cm, ca să verificăm."
+   },
+   "evidence_id": "julius_chest_range",
+   "evidence_ids": [
+    "julius_chest_range",
+    "ferplast_label_minmax",
+    "hurtta_harness_chest"
+   ],
+   "evidence_url": "https://julius-k9.co.uk/idcr-powerharness.html",
+   "evidence_quote": "choose the size whose range includes that measurement"
+  },
+  {
+   "id": "harness_chest_untagged",
+   "slot": "chest",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "harness"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.chest_cm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: scrie circumferința pieptului, în cm, ca să verificăm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.chest_cm",
+        "lt": {
+         "path": "sp.girth_cm.lo"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie {sp.girth_cm.lo}-{sp.girth_cm.hi} cm (fără să spună «piept»), iar pieptul are {h.chest_cm} cm, mai puțin."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.chest_cm",
+        "gt": {
+         "path": "sp.girth_cm.hi"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie {sp.girth_cm.lo}-{sp.girth_cm.hi} cm (fără să spună «piept»), iar pieptul are {h.chest_cm} cm, mai mult."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pieptul de {h.chest_cm} cm intră în {sp.girth_cm.lo}-{sp.girth_cm.hi} cm, dar pagina nu spune că e măsura pieptului; verifică."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie circumferința pieptului; măsoară pieptul și compară pe pagina produsului."
+    }
+   ],
+   "evidence_id": "hurtta_harness_chest",
+   "evidence_ids": [
+    "hurtta_harness_chest"
+   ],
+   "evidence_url": "https://hurtta.com/en/blogs/product-blogs/guide-for-perfect-size",
+   "evidence_quote": "For harnesses, the key measurement is the chest circumference."
+  },
+  {
+   "id": "harness_neck",
+   "slot": "harness_neck",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "harness"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "lt": {
+         "path": "sp.neck_cm.lo"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: gâtul de {h.neck_cm} cm e sub intervalul scris pentru gât ({sp.neck_cm.lo}-{sp.neck_cm.hi} cm)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gt": {
+         "path": "sp.neck_cm.hi"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: gâtul de {h.neck_cm} cm e peste intervalul scris pentru gât ({sp.neck_cm.lo}-{sp.neck_cm.hi} cm)."
+    }
+   ],
+   "evidence_id": "ferplast_harness_neck",
+   "evidence_ids": [
+    "ferplast_harness_neck",
+    "ferplast_label_minmax"
+   ],
+   "evidence_url": "https://blog.ferplast.com/en/how-to-measure-your-dog-for-a-harness/",
+   "evidence_quote": "wrapping the tape measure around the circumference of the neck"
+  },
+  {
+   "id": "leash_kg",
+   "slot": "leash",
+   "kind": "table",
+   "basis": "safety",
+   "roles": [
+    "retractable_leash"
+   ],
+   "cases": [
+    {
+     "when": {
+      "p": "sp.max_dog_kg",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie greutatea maximă a câinelui pentru această lesă."
+    },
+    {
+     "when": {
+      "p": "h.weight_kg",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: scrie greutatea animalului, în kg, ca să verificăm."
+    },
+    {
+     "when": {
+      "p": "h.weight_kg",
+      "gt": {
+       "path": "sp.max_dog_kg"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: lesa e pentru cel mult {sp.max_dog_kg} kg, iar animalul are {h.weight_kg} kg."
+    },
+    {
+     "when": {
+      "p": "sp.max_dog_kg",
+      "empty": false
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {h.weight_kg} kg, lesa ține cel mult {sp.max_dog_kg} kg după producător."
+    }
+   ],
+   "evidence_id": "flexi_weight_limit",
+   "evidence_ids": [
+    "flexi_weight_limit",
+    "ferplast_flippy_max"
+   ],
+   "evidence_url": "https://flexi.de/us/flexi-us/wp-content/uploads/2021/07/USA_bpz_cord_000719.pdf",
+   "evidence_quote": "exceed the weight limit listed on the leash",
+   "src": {
+    "text": "Doi producători de lese retractabile scriu greutatea maximă a câinelui."
+   }
+  },
+  {
+   "id": "harness_kg",
+   "slot": "weight",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "harness"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.dog_kg",
+        "empty": false
+       },
+       {
+        "p": "h.weight_kg",
+        "empty": false
+       },
+       {
+        "any": [
+         {
+          "p": "h.weight_kg",
+          "lt": {
+           "path": "sp.dog_kg.lo"
+          }
+         },
+         {
+          "p": "h.weight_kg",
+          "gt": {
+           "path": "sp.dog_kg.hi"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie {sp.dog_kg.lo}-{sp.dog_kg.hi} kg, iar animalul are {h.weight_kg} kg; alege după piept, nu după greutate."
+    }
+   ],
+   "evidence_id": "julius_weight_secondary",
+   "evidence_ids": [
+    "julius_weight_secondary"
+   ],
+   "evidence_url": "https://julius-k9.co.uk/idcr-powerharness.html",
+   "evidence_quote": "Use weight as a secondary check only."
+  },
+  {
+   "id": "clothes_chest",
+   "slot": "chest",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "pet_clothes"
+   ],
+   "cases": [
+    {
+     "when": {
+      "p": "sp.chest_cm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie circumferința pieptului; măsoară pieptul și compară pe pagina produsului."
+    },
+    {
+     "when": {
+      "p": "h.chest_cm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: scrie circumferința pieptului, în cm, ca să verificăm."
+    },
+    {
+     "when": {
+      "p": "h.chest_cm",
+      "lt": {
+       "path": "sp.chest_cm.lo"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pieptul de {h.chest_cm} cm e sub intervalul scris ({sp.chest_cm.lo}-{sp.chest_cm.hi} cm)."
+    },
+    {
+     "when": {
+      "p": "h.chest_cm",
+      "gt": {
+       "path": "sp.chest_cm.hi"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pieptul de {h.chest_cm} cm e peste intervalul scris ({sp.chest_cm.lo}-{sp.chest_cm.hi} cm)."
+    },
+    {
+     "when": {
+      "p": "sp.chest_cm",
+      "empty": false
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pieptul de {h.chest_cm} cm intră în intervalul scris ({sp.chest_cm.lo}-{sp.chest_cm.hi} cm)."
+    }
+   ],
+   "evidence_id": "trixie_clothes_chest",
+   "evidence_ids": [
+    "trixie_clothes_chest"
+   ],
+   "evidence_url": "https://www.trixie.de/en/advice/dog/dog-clothing-the-right-choice-and-the-right-use",
+   "evidence_quote": "The chest circumference is measured at the lowest point of the rib cage."
+  },
+  {
+   "id": "clothes_back",
+   "slot": "back",
+   "kind": "range_fit",
+   "basis": "practice",
+   "roles": [
+    "pet_clothes"
+   ],
+   "x": {
+    "expr": "h - s",
+    "vars": {
+     "h": "h.back_cm",
+     "s": "sp.back_cm"
+    }
+   },
+   "range": {
+    "min": {
+     "const": -3
+    },
+    "max": {
+     "const": 3
+    }
+   },
+   "out_lvl": "warn",
+   "unit": "cm",
+   "msgs": {
+    "ok": "Se potrivește: spatele de {v.h} cm e aproape de lungimea scrisă ({v.s} cm).",
+    "below": "Atenție: haina are {v.s} cm pe spate, iar animalul {v.h} cm; poate fi lungă.",
+    "above": "Atenție: haina are {v.s} cm pe spate, iar animalul {v.h} cm; poate fi scurtă.",
+    "missing_host": "Nu știm: scrie lungimea spatelui, în cm, ca să verificăm."
+   },
+   "evidence_id": "hurtta_jacket_back",
+   "evidence_ids": [
+    "hurtta_jacket_back"
+   ],
+   "evidence_url": "https://hurtta.com/en/blogs/product-blogs/guide-for-perfect-size",
+   "evidence_quote": "For jackets and overalls, the back length is the most crucial measurement."
+  },
+  {
+   "id": "carrier_kg",
+   "slot": "weight",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "pet_carrier"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.carrier_max_kg",
+        "empty": false
+       },
+       {
+        "p": "h.weight_kg",
+        "empty": false
+       },
+       {
+        "p": "h.weight_kg",
+        "gt": {
+         "path": "sp.carrier_max_kg"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie cel mult {sp.carrier_max_kg} kg, iar animalul are {h.weight_kg} kg."
+    }
+   ],
+   "evidence_id": "sturdi_carrier_weight",
+   "evidence_ids": [
+    "sturdi_carrier_weight"
+   ],
+   "evidence_url": "https://sturdiproducts.com/pages/faq",
+   "evidence_quote": "Ensure your pet’s weight is under the weight limit listed"
+  },
+  {
+   "id": "carrier_dims",
+   "slot": "size",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "pet_carrier",
+    "dog_crate"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "all": [
+          {
+           "p": "sp.carrier_max_kg",
+           "empty": false
+          },
+          {
+           "p": "h.weight_kg",
+           "empty": false
+          },
+          {
+           "p": "h.weight_kg",
+           "gt": {
+            "path": "sp.carrier_max_kg"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "p": "sp.carrier_l_cm",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: dimensiunile scrise sunt de obicei exterioare; verifică spațiul din interior și măsoară animalul."
+    },
+    {
+     "when": {
+      "not": {
+       "all": [
+        {
+         "p": "sp.carrier_max_kg",
+         "empty": false
+        },
+        {
+         "p": "h.weight_kg",
+         "empty": false
+        },
+        {
+         "p": "h.weight_kg",
+         "gt": {
+          "path": "sp.carrier_max_kg"
+         }
+        }
+       ]
+      }
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dimensiunile din interior; măsoară animalul și compară pe pagina produsului."
+    }
+   ],
+   "evidence_id": "sturdi_carrier_internal",
+   "evidence_ids": [
+    "sturdi_carrier_internal",
+    "ferplast_carrier_length"
+   ],
+   "evidence_url": "https://sturdiproducts.com/pages/faq",
+   "evidence_quote": "Compare your pet’s size to the carrier’s internal dimensions"
+  },
+  {
+   "id": "species",
+   "slot": "species",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "dog_collar",
+    "cat_collar",
+    "harness",
+    "leash",
+    "retractable_leash",
+    "pet_clothes",
+    "pet_carrier",
+    "muzzle"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.species",
+        "eq": "cat"
+       },
+       {
+        "p": "h.species",
+        "eq": "dog"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie că produsul e pentru pisici, iar tu ai câine."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.species",
+        "eq": "dog"
+       },
+       {
+        "p": "h.species",
+        "eq": "cat"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie că produsul e pentru câini, iar tu ai pisică."
+    }
+   ],
+   "evidence_id": "coastal_cat_collar",
+   "evidence_ids": [
+    "coastal_cat_collar"
+   ],
+   "evidence_url": "https://www.coastalpet.com/cat-sizing-guide/",
+   "evidence_quote": "Cat collars are not designed for restraint or leash walking."
+  },
+  {
+   "id": "size_word",
+   "slot": "size_word",
+   "kind": "table",
+   "basis": "practice",
+   "roles": [
+    "dog_collar",
+    "cat_collar",
+    "harness",
+    "pet_clothes"
+   ],
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.size_word",
+        "eq": "yes"
+       },
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.back_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.single_len_cm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: mărimile cu litere diferă între mărci; măsoară și compară cu tabelul producătorului."
+    }
+   ],
+   "evidence_id": "petmate_size_names",
+   "evidence_ids": [
+    "petmate_size_names",
+    "nonstop_between"
+   ],
+   "evidence_url": "https://www.petmate.com/blogs/petmate-academy/how-to-choose-the-right-dog-kennel-size-for-your-pet",
+   "evidence_quote": "Small, medium, and large can mean different things"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "note": "a collar, harness, coat or carrier depends on the animal of the person who gets it; no safe gift",
+ "host_roles": [
+  "dog_collar",
+  "cat_collar",
+  "harness",
+  "retractable_leash",
+  "leash",
+  "pet_clothes",
+  "pet_carrier",
+  "dog_crate",
+  "muzzle",
+  "litter_box",
+  "pet_door"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": "preț necunoscut",
+ "none_ro": "Nu avem un cadou sigur aici: mărimea depinde de animal."
+}

@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b(?:labrador|beagle|bichon|teckel|ciobanesc|maltez|yorkshire|husky|bulldog)\\b",
+  "msg": "Aici alegi după măsuri, nu după rasă: completează în stânga circumferința gâtului sau a pieptului."
+ }
+]

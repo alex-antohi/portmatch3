@@ -1,0 +1,17 @@
+{
+ "neck_cm": "circumferința gâtului (cm)",
+ "chest_cm": "circumferința pieptului (cm)",
+ "girth_cm": "circumferința scrisă fără loc (cm)",
+ "single_len_cm": "lungimea scrisă (un singur număr, cm)",
+ "width_mm": "lățimea benzii (mm)",
+ "max_dog_kg": "greutatea maximă a câinelui (kg)",
+ "dog_kg": "greutatea animalului scrisă (kg)",
+ "carrier_max_kg": "greutatea maximă în cușcă (kg)",
+ "back_cm": "lungimea spatelui (cm)",
+ "carrier_l_cm": "lungimea exterioară (cm)",
+ "carrier_w_cm": "lățimea exterioară (cm)",
+ "carrier_h_cm": "înălțimea exterioară (cm)",
+ "species": "câine sau pisică",
+ "size_word": "mărime cu literă",
+ "weight_kg": "greutatea animalului (kg)"
+}

@@ -1,0 +1,51 @@
+{
+ "market": "pets",
+ "note": "Reference buyers: the animal as the measures the buyer types. These are profile animals, not measured ones; the sources show which measures a maker asks for, not the figures.",
+ "slots_of_the_market": [
+  "back_cm",
+  "chest_cm",
+  "neck_cm",
+  "species",
+  "weight_kg"
+ ],
+ "hosts": {
+  "Câine mic (gât 30 cm, piept 45 cm, 6 kg)": {
+   "species": "dog",
+   "neck_cm": 30,
+   "chest_cm": 45,
+   "back_cm": 30,
+   "weight_kg": 6
+  },
+  "Câine mediu (gât 45 cm, piept 70 cm, 25 kg)": {
+   "species": "dog",
+   "neck_cm": 45,
+   "chest_cm": 70,
+   "back_cm": 50,
+   "weight_kg": 25
+  },
+  "Pisică (gât 24 cm, piept 35 cm, 4 kg)": {
+   "species": "cat",
+   "neck_cm": 24,
+   "chest_cm": 35,
+   "back_cm": 30,
+   "weight_kg": 4
+  }
+ },
+ "host_sources": {
+  "Câine mic (gât 30 cm, piept 45 cm, 6 kg)": [
+   "https://www.coastalpet.com/sizing-guide/",
+   "https://julius-k9.co.uk/idcr-powerharness.html",
+   "https://flexi.de/us/flexi-us/wp-content/uploads/2021/07/USA_bpz_cord_000719.pdf"
+  ],
+  "Câine mediu (gât 45 cm, piept 70 cm, 25 kg)": [
+   "https://www.coastalpet.com/sizing-guide/",
+   "https://julius-k9.co.uk/idcr-powerharness.html",
+   "https://flexi.de/us/flexi-us/wp-content/uploads/2021/07/USA_bpz_cord_000719.pdf"
+  ],
+  "Pisică (gât 24 cm, piept 35 cm, 4 kg)": [
+   "https://www.coastalpet.com/sizing-guide/",
+   "https://julius-k9.co.uk/idcr-powerharness.html",
+   "https://flexi.de/us/flexi-us/wp-content/uploads/2021/07/USA_bpz_cord_000719.pdf"
+  ]
+ }
+}

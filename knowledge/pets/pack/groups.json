@@ -1,0 +1,33 @@
+[
+ [
+  "Zgărzi, hamuri și lese",
+  [
+   "dog_collar",
+   "cat_collar",
+   "harness",
+   "retractable_leash",
+   "leash",
+   "muzzle"
+  ]
+ ],
+ [
+  "Haine",
+  [
+   "pet_clothes"
+  ]
+ ],
+ [
+  "Transport și cuști",
+  [
+   "pet_carrier",
+   "dog_crate"
+  ]
+ ],
+ [
+  "Casă",
+  [
+   "litter_box",
+   "pet_door"
+  ]
+ ]
+]

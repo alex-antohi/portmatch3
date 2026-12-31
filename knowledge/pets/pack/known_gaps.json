@@ -1,0 +1,22 @@
+[
+ {
+  "kind": "missing_read",
+  "intent": "pets.harness_for_dog",
+  "detail": "a title that names one size and a page table with a row for it: the row is not read; the value stays unknown"
+ },
+ {
+  "kind": "missing_read",
+  "intent": "pets.collar_for_dog",
+  "detail": "a single tagged girth («cel mult 46 cm», «circumferință 34 cm») is not read; only ranges are"
+ },
+ {
+  "kind": "missing_read",
+  "intent": "pets.clothes",
+  "detail": "one tagged chest figure (not a range) is not read"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "pets.carrier",
+  "detail": "interior sizes of carriers and crates are not judged; the sizes written are kept for gap numbers"
+ }
+]

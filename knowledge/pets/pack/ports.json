@@ -1,0 +1,203 @@
+[
+ {
+  "key": "neck_cm",
+  "kind": "range",
+  "unit": "cm",
+  "label_ro": "circumferința gâtului animalului tău (cm)",
+  "label_product_ro": "circumferința gâtului (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer"
+  }
+ },
+ {
+  "key": "chest_cm",
+  "kind": "range",
+  "unit": "cm",
+  "label_ro": "circumferința pieptului animalului tău (cm)",
+  "label_product_ro": "circumferința pieptului (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.harness": "offer",
+   "pets.pet_clothes": "offer"
+  }
+ },
+ {
+  "key": "girth_cm",
+  "kind": "range",
+  "unit": "cm",
+  "label_ro": "circumferința scrisă fără loc (cm)",
+  "label_product_ro": "circumferința scrisă fără loc (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer"
+  }
+ },
+ {
+  "key": "single_len_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "lungimea scrisă (un singur număr, cm)",
+  "label_product_ro": "lungimea scrisă (un singur număr, cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer"
+  }
+ },
+ {
+  "key": "width_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea benzii (mm)",
+  "label_product_ro": "lățimea benzii (mm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer",
+   "pets.leash": "offer",
+   "pets.retractable_leash": "offer"
+  }
+ },
+ {
+  "key": "max_dog_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea maximă a câinelui (kg)",
+  "label_product_ro": "greutatea maximă a câinelui (kg)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.retractable_leash": "offer"
+  }
+ },
+ {
+  "key": "dog_kg",
+  "kind": "range",
+  "unit": "kg",
+  "label_ro": "greutatea animalului scrisă (kg)",
+  "label_product_ro": "greutatea animalului scrisă (kg)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.harness": "offer"
+  }
+ },
+ {
+  "key": "carrier_max_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea maximă în cușcă (kg)",
+  "label_product_ro": "greutatea maximă în cușcă (kg)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.pet_carrier": "offer"
+  }
+ },
+ {
+  "key": "back_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "lungimea spatelui animalului tău (cm)",
+  "label_product_ro": "lungimea spatelui (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.pet_clothes": "offer"
+  }
+ },
+ {
+  "key": "carrier_l_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "lungimea exterioară (cm)",
+  "label_product_ro": "lungimea exterioară (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.pet_carrier": "offer",
+   "pets.dog_crate": "offer"
+  }
+ },
+ {
+  "key": "carrier_w_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "lățimea exterioară (cm)",
+  "label_product_ro": "lățimea exterioară (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.pet_carrier": "offer",
+   "pets.dog_crate": "offer"
+  }
+ },
+ {
+  "key": "carrier_h_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "înălțimea exterioară (cm)",
+  "label_product_ro": "înălțimea exterioară (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.pet_carrier": "offer",
+   "pets.dog_crate": "offer"
+  }
+ },
+ {
+  "key": "species",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "ai câine sau pisică",
+  "label_product_ro": "câine sau pisică",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer",
+   "pets.leash": "offer",
+   "pets.retractable_leash": "offer",
+   "pets.pet_clothes": "offer",
+   "pets.pet_carrier": "offer",
+   "pets.muzzle": "offer"
+  }
+ },
+ {
+  "key": "size_word",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "mărime cu literă",
+  "label_product_ro": "mărime cu literă",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer",
+   "pets.pet_clothes": "offer"
+  }
+ },
+ {
+  "key": "weight_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea animalului tău (kg)",
+  "label_product_ro": "greutatea animalului (kg)",
+  "side": "buyer",
+  "fit_mode": "range",
+  "types": {}
+ }
+]

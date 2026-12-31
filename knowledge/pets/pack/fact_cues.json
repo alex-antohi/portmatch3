@@ -1,0 +1,31 @@
+{
+ "units": [
+  "cm",
+  "mm",
+  "kg"
+ ],
+ "cues": [
+  "circumferinta",
+  "gat",
+  "piept",
+  "torace",
+  "lungime",
+  "spate",
+  "greutate",
+  "latime",
+  "dimensiuni"
+ ],
+ "context": [
+  "caine",
+  "caini",
+  "pisica",
+  "pisici",
+  "marime"
+ ],
+ "connectors": [
+  "pana la",
+  "intre",
+  "maxim",
+  "minim"
+ ]
+}

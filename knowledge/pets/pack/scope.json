@@ -1,0 +1,15 @@
+{
+ "in_scope": [
+  "cat_collar",
+  "dog_collar",
+  "dog_crate",
+  "harness",
+  "leash",
+  "litter_box",
+  "muzzle",
+  "pet_carrier",
+  "pet_clothes",
+  "pet_door",
+  "retractable_leash"
+ ]
+}

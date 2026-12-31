@@ -1409,6 +1409,61 @@
    "id": "gpu",
    "label_ro": "Plăci video",
    "family": "electronics"
+  },
+  {
+   "id": "dog_collar",
+   "label_ro": "Zgărzi pentru câini",
+   "family": "pets"
+  },
+  {
+   "id": "cat_collar",
+   "label_ro": "Zgărzi pentru pisici",
+   "family": "pets"
+  },
+  {
+   "id": "harness",
+   "label_ro": "Hamuri pentru câini și pisici",
+   "family": "pets"
+  },
+  {
+   "id": "retractable_leash",
+   "label_ro": "Lese retractabile",
+   "family": "pets"
+  },
+  {
+   "id": "leash",
+   "label_ro": "Lese",
+   "family": "pets"
+  },
+  {
+   "id": "pet_clothes",
+   "label_ro": "Haine pentru animale",
+   "family": "pets"
+  },
+  {
+   "id": "pet_carrier",
+   "label_ro": "Cuști și genți de transport",
+   "family": "pets"
+  },
+  {
+   "id": "dog_crate",
+   "label_ro": "Cuști metalice",
+   "family": "pets"
+  },
+  {
+   "id": "muzzle",
+   "label_ro": "Botnițe",
+   "family": "pets"
+  },
+  {
+   "id": "litter_box",
+   "label_ro": "Litiere",
+   "family": "pets"
+  },
+  {
+   "id": "pet_door",
+   "label_ro": "Uși pentru animale",
+   "family": "pets"
   }
  ]
 }

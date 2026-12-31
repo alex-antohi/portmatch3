@@ -1,0 +1,61 @@
+{
+ "drop": "antiparazit\\w*|deparazit\\w*|repelent\\w*|insecticid\\w*|\\bpurici\\b|\\bpurice\\b|capus[ae]\\w*|flea|scalibor|seresto|foresto|calmant\\w*|calmare|anti ?stres\\w*|adaptil|dermatologic\\w*|\\batopi\\b|pipet[ae]\\w*|\\bgps\\b|dresaj|dresat|electric[ae]? (?:pentru|de)|anti[- ]?latrat|antilatrat|ultrasunete|airtag|localizator|^(?:medalion|adresier|placut[ae]|breloc|pandantiv|clopotel)\\w*|\\bnisip\\b|\\basternut\\w*|\\bsilicat\\b|odorizant|dezodoriz|neutralizator|^filtr\\w*|^covoras\\w*|^lopat\\w*|^pung\\w*|^sac(?:i|ulet\\w*)?\\b|^solutie|curatare|deodorant|\\bpilou\\b|\\bscafa\\b|culcus pentru|^set accesorii|\\bmultibox\\b|^amortizor|sistem de iluminare|\\bled pentru les|(?:pung[ai]|saculet\\w*|covoras\\w*|lopat\\w*|filtr\\w*)(?: \\S+){0,3}? (?:pentru |de )?litier|colivie|colivii|(?:hamster\\w*|rozatoare\\w*|iepur[ei]\\w{0,3}\\b|pasar(?:i|e|ile)\\b|papagal\\w*|chinchill?a|dihor\\w*|cobai|porcusor\\w*|criceti|cavia|sobolan\\w*|soarec\\w*|veveri\\w*|aricei?\\b)|(?:banda|snur|rola) de (?:schimb|rezerva)|^jucari\\w*|\\bjucarie\\b|^minge|^frisbee|^(?:pat|culcus|perna|saltea|patut)\\w*\\b|hrana|recompens\\w*|conserv[ae]|\\bsnack\\w*|biscui\\w*|\\bbaton\\w*|\\bham for\\b|\\bwith ham\\b|\\bsunca\\b|sampon|brit care|\\bdelicates\\w*|husa\\b.*(?:scaun|bancheta|portbagaj|auto\\b)|^centur[ai]\\w*|lesa (?:tip )?centura|scaun auto|inaltator|groom\\w*|^halat|show ?tech.*(?:sort|geanta)|opawz|frizerie|toaletaj|(?:hanorac|tricou|sacosa|sort|halat)\\b.*(?:barbat|dama|unisex|femei)|flasher|supliment\\w*|^(?:husa|curea|roti|set \\d* ?(?:de )?roti|accesori\\w*|tavita|spray|coltar\\w*|magnet|tarc|mobilier|casuta)\\b|cusca\\b.*(?:din lemn|de exterior|domus)|cotet|^(?:pantof\\w*|cizm\\w*|botos\\w*|sosete)\\b|(?:pantofi|cizme|botosei|sosete) pentru",
+ "categories": [],
+ "title": [
+  {
+   "re": "botnit\\w*",
+   "role": "muzzle"
+  },
+  {
+   "re": "^(?:usa|usita|clapeta)\\b|^[^,|]{0,30}?\\b(?:usa|usita) (?:magnetica|batanta|pentru (?:pisici|caini))",
+   "role": "pet_door"
+  },
+  {
+   "re": "^.{0,60}?(?:litier[ae]\\w*|toaleta (?:pentru )?pisic\\w*)",
+   "role": "litter_box"
+  },
+  {
+   "re": "(?:cusca|custi|kennel)\\b.*(?:metal\\w*|sarma|pliabil\\w*|galvaniz\\w*)|cusca kennel|\\bkennel\\b",
+   "role": "dog_crate",
+   "unless": "transport|geanta|lesa|zgarda"
+  },
+  {
+   "re": "(?:cusca|custi|boxa|box|geanta|rucsac)\\b.{0,40}(?:transport)|transportator|^(?:geanta|rucsac)\\b.*(?:caini|pisici|animale)|cusca (?:atlas|gulliver|skudo|clipper|capri)|(?:cusca|cutie)\\b.{0,40}(?:transport|plastic)|\\bcos (?:de )?transport",
+   "role": "pet_carrier"
+  },
+  {
+   "re": "^.{0,70}?\\b(?:haina|hainuta|pulover\\w*|pelerina|geaca|jacheta|vesta|tricou|hanorac|salopeta|costum\\w*|rochi\\w*|impermeabil\\w*|bluza|palton\\w*|pufoaic\\w*)\\b",
+   "role": "pet_clothes"
+  },
+  {
+   "re": "flexi\\b|lesa\\b.{0,60}retractabil|retractabil\\w*.{0,30}\\blesa\\b|^lesa retractabil",
+   "role": "retractable_leash",
+   "unless": "multi ?box|led ?light|lumina pentru|^ham\\b|^zgard"
+  },
+  {
+   "re": "^.{0,70}?\\b(?:ham|hamul|hamuri|harnasament)\\b",
+   "role": "harness",
+   "unless": "^(?:set )?(?:zgard|lesa)"
+  },
+  {
+   "re": "^.{0,70}?\\bzgard\\w*.*(?:pisic\\w*|\\bcat\\b)",
+   "role": "cat_collar",
+   "unless": "\\bcain"
+  },
+  {
+   "re": "^.{0,70}?\\b(?:zgard[ai]\\w*|zgardit\\w*)\\b",
+   "role": "dog_collar",
+   "unless": "^lesa"
+  },
+  {
+   "re": "^.{0,70}?\\b(?:lesa|lese)\\b",
+   "role": "leash"
+  },
+  {
+   "re": "^.{0,70}?\\bham\\b",
+   "role": "harness"
+  }
+ ],
+ "veto": [],
+ "suspect": []
+}

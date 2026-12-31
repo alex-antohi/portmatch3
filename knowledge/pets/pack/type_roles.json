@@ -1,0 +1,13 @@
+{
+ "dog_collar": "dog_collar",
+ "cat_collar": "cat_collar",
+ "harness": "harness",
+ "retractable_leash": "retractable_leash",
+ "leash": "leash",
+ "pet_clothes": "pet_clothes",
+ "pet_carrier": "pet_carrier",
+ "dog_crate": "dog_crate",
+ "muzzle": "muzzle",
+ "litter_box": "litter_box",
+ "pet_door": "pet_door"
+}
