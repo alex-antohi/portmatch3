@@ -417,3 +417,94 @@ def test_rounds_pair_slots_and_research_files(pack):
     dec = (KDIR / 'decisions.md').read_text(encoding='utf-8')
     for rid in [x['id'] for x in rules_of(pack)] + ['driver_ma']:
         assert '`%s`' % rid in dec, rid
+
+
+# ---------------------------------------------------------------- round 2: classes of misses
+@pytest.mark.parametrize('desc,want', [
+    ('1x bec LED E27 (max 40W)', 40), ('1x LED E27 max 15W', 15), ('Prevazuta cu doua socluri E27 (max. 25W fiecare, becuri neincluse)', 25),
+    ('Soclu E27- maxim 60W bec reflector', 60), ('Bec G9 230V max 40W sau LED', 40), ('Soclurile E27 suporta becuri de maximum 60W.', 60),
+    ('Sursa de lumina: E14 | Putere maxima: 7W', None), ('max. 60W/dulie E27', 60),
+    ('Sursa de lumina: 4 x GU10 | Putere maxima: 40W', None), ('Soclu E27, putere maxima totala 120W', None),
+    ('Soclu E27, LED integrat, maxim 30W', None), ('Soclu E27, echivalent maxim 100W', None), ('E27/15W', None),
+])
+def test_max_watts_forms(desc, want):
+    assert one('Plafoniera', 'socket_luminaire', desc=desc).get('lamp_max_w') == want, desc
+
+
+@pytest.mark.parametrize('desc,want', [
+    ('Dimensiunea de taiere: 150mm', 150), ('Gaura de montare: Ø100 [mm]', 100), ('Gaura montaj: 68mm', 68),
+    ('Diametru de montaj: 75 mm', 75), ('Gaura montaj: 175x90mm', None),
+])
+def test_cutout_words(desc, want):
+    assert one('Spot incastrat', 'recessed_spot', desc=desc).get('cutout_mm') == want, desc
+
+
+@pytest.mark.parametrize('desc,lo,hi', [
+    ('Dimensiune montare: Ø 50 - 110 [mm] (reglabila)', 50, 110), ('Diametru de taiere flexibil intre 70 mm si 180 mm', 70, 180),
+])
+def test_cutout_ranges(desc, lo, hi):
+    sp = one('Spot incastrat', 'recessed_spot', desc=desc)
+    assert 'cutout_mm' not in sp and (sp['cutout_range']['lo'], sp['cutout_range']['hi']) == (lo, hi), sp
+
+
+def test_a_spot_with_a_mounting_hole_line_is_recessed():
+    assert role_of('Spot LED patrat 18W alb', desc='Gaura de montaj: 200 mm') == 'recessed_spot'
+    assert role_of('Spot LED aparent patrat 18W', desc='Gaura de montaj: 20 mm') != 'recessed_spot'
+
+
+def test_an_included_bulb_does_not_remove_a_holder_lamp():
+    d = 'Tip bec: GU10 | Bec inclus: Da'
+    assert role_of('Veioza AYLES GU10-LED 1X3W', desc=d) == 'socket_luminaire'
+    assert role_of('Lampa suspendata RING LED 50W', desc='Putere: 50W | Bec inclus: Da') != 'socket_luminaire'
+
+
+def test_an_aluminium_track_is_a_track_part():
+    assert role_of('Sina magnetica aplicata din aluminiu, 2 metri') == 'track_part'
+
+
+def test_track_systems_of_42_and_48_volts():
+    assert one('Spot pentru sina magnetica, seria 5mm', 'track_spot').get('track_sys') == 'magnetic42'
+    assert one('Proiector sina magnetica 12W 42V', 'track_spot').get('track_sys') == 'magnetic42'
+    d = 'Proiector cu prindere magnetica. Culoare neagra. Material aluminiu. Voltaj: 48V'
+    assert one('Proiector liniar', 'track_spot', desc=d).get('track_sys') == 'magnetic48'
+    assert one('Conector T magnetic', 'track_part', desc='Culoare: alb mat | Voltaj: 48V | IP 20').get('track_sys') == 'magnetic48'
+    d = 'Sistem cu prindere magnetica, se monteaza doar pe sinele 48V GBIN40.'
+    assert 'track_sys' not in one('Proiector pe sina Eurostandard 30W', 'track_spot', desc=d)
+
+
+@pytest.mark.parametrize('title,desc', [
+    ('Sursa LED 100W', 'Tensiune de iesire: 24-30V DC | Reglaj tensiune: 11,4 ~ 13,2V'),
+    ('Sursa 5V/3A, 9V/3A, 12V/3A', ''),
+    ('Sursa LED 100W 12V', 'Tensiune de iesire reglabila: 12-24V'),
+])
+def test_two_output_voltages_are_unknown(title, desc):
+    assert 'drv_volt' not in one(title, 'led_driver', desc=desc), title
+
+
+def test_a_small_adjustment_range_keeps_the_voltage():
+    assert one('Sursa LED 12V 100W', 'led_driver', desc='Domeniul de reglare a tensiunii: 11,4 ~ 13,2V')['drv_volt'] == '12'
+    assert one('Sursa 5V 10A', 'led_driver')['drv_volt'] == '5'
+    assert one('Sursa 42V 200W', 'led_driver')['drv_volt'] == '42'
+
+
+def test_new_bases():
+    assert one('Bec LED G5,3 12V', 'bulb')['lamp_base'] == 'GU5.3'
+    assert one('Bec filament', 'bulb', desc='Fasung: E12')['lamp_base'] == 'E12'
+    assert 'lamp_base' not in one('Bec R7s 10W', 'bulb')
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_a_42_volt_part_never_fits_a_48_volt_track(pack):
+    from portmatch.engine import bundle, run
+    rows = [R(0, 'Spot pentru sina magnetica, seria 5mm'), R(1, 'Sursa 42V 200W')]
+    roles = {'0': 'track_spot', '1': 'led_driver'}
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, {r['id']: 'title' for r in rows})
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        url = [r['url'][len(shop['url_base']):] for r in rows]
+        res = run.evaluate(p, [{'u': url[0], 'host': {'track_sys': 'magnetic48'}}, {'u': url[1], 'host': {'dc_volt': '24', 'need_w': 72}}])
+    assert [x['lvl'] for x in res] == ['warn', 'block']

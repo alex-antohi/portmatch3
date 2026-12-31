@@ -13,6 +13,7 @@
   "lamp_base": {
    "E27": "E27",
    "E14": "E14",
+   "E12": "E12",
    "E40": "E40",
    "B22": "B22",
    "GU10": "GU10",
@@ -46,7 +47,8 @@
   "track_sys": {
    "1phase": "șină monofazată",
    "3phase": "șină trifazată",
-   "magnetic48": "șină magnetică de 48 V"
+   "magnetic48": "șină magnetică de 48 V",
+   "magnetic42": "șină magnetică de 42 V"
   }
  },
  "sets": {},
@@ -645,6 +647,10 @@
         "eq": "magnetic48"
        },
        {
+        "p": "sp.track_sys",
+        "eq": "magnetic42"
+       },
+       {
         "all": [
          {
           "p": "sp.track_sys",
@@ -653,6 +659,18 @@
          {
           "p": "h.track_sys",
           "eq": "magnetic48"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.track_sys",
+          "truthy": true
+         },
+         {
+          "p": "h.track_sys",
+          "eq": "magnetic42"
          }
         ]
        }

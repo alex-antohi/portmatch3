@@ -10,7 +10,7 @@
   {
    "re": "^(?:set )?(?:\\w+-)?(?:conector\\w*|sin[ae]|alimentator\\w*|adaptor|capat|imbinare|cot)\\b(?=.*(?:\\bsin[ae]\\b|\\btrack\\b|magneti))",
    "role": "track_part",
-   "unless": "\\b(?:din|psu|proiector\\w*|spot\\w*|band[ae]|profil)\\b"
+   "unless": "\\b(?:sin[ae] din|din[- ]rail|psu|proiector\\w*|cu (?:\\d+ )?spot\\w*|band[ae]|profil)\\b"
   },
   {
    "re": "^magnetic\\s?-?\\s?(?:sin[ae]|conector)\\b",
@@ -40,6 +40,12 @@
    "role": "recessed_spot"
   },
   {
+   "re": "^(?:set \\d* ?)?(?:spot\\w*|downlight\\w*|mini spot)\\b",
+   "role": "recessed_spot",
+   "page_re": "gaur[ai] (?:de )?(?:montaj|montare)|dimensiun\\w* (?:de )?taiere|decupaj|diametr\\w+ (?:de )?(?:montaj|montare|incastrare|gaura)",
+   "unless": "\\b(?:aparent\\w*|aplicat\\w*|sina|magneti\\w*|gradina|scara)\\b"
+  },
+  {
    "re": "^(?=.*(?:\\bduli[ei]\\b|\\bsoclu\\w*\\b|\\b\\d\\s?x\\s?(?:e14|e27|e40|gu10|g9|g4)\\b|\\bbec\\w*(?: nu (?:este|sunt))? (?:ne)?inclus|(?<![a-z0-9])(?:e27|e14|gu10|gu5[.,]3|mr16|gx53)(?![a-z0-9])))(?:^(?:set \\d* ?)?(?:corp\\w*|plafonier\\w*|lustr\\w*|candelabr\\w*|aplic\\w*|veioz\\w*|lamp\\w*|lampadar\\w*|pendul\\w*|suspensi\\w*|spot\\w*|proiector\\w*|felinar\\w*|stalp\\w*|bar[ae] spot)\\b)",
    "role": "socket_luminaire",
    "unless": "\\b(?:emergenta|solar)\\b"
@@ -55,7 +61,7 @@
   {
    "role": "socket_luminaire",
    "re": ".",
-   "page_re": "led-?uri\\w* integrat\\w*|sursa (?:de )?lumina\\s?:?\\s?(?:\\[?.?)?modul|modul\\w* led (?:fix|integrat)|led (?:fix|integrat)\\b|bec inclus\\s?[-–:]\\s?da\\b",
+   "page_re": "led-?uri\\w* integrat\\w*|sursa (?:de )?lumina\\s?:?\\s?(?:\\[?.?)?modul|modul\\w* led (?:fix|integrat)|led (?:fix|integrat)\\b|\\A(?![\\s\\S]*(?:tip bec|soclu|dulie)[^|\\n]{0,12}(?:gu10|e27|e14|g9|gu5))[\\s\\S]*?bec inclus\\s?[-–:]\\s?da\\b",
    "to": "uncertain"
   },
   {

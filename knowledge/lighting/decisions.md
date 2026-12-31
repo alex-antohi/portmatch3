@@ -48,3 +48,15 @@ Weak quotes left out: one retailer quote for `base` and one for `volt`, because 
 Constant current drivers, AC halogen transformers, controllers, dimmers, amplifiers, sensors, switches, strip connectors, caps, diffusers, cables,
 bare holders, LED modules, strip kits, complete track kits, sign modules, milling bits, garlands, solar lamps, torches, car lamps, plant lamps,
 emergency lamps, neon flex, and luminaires with a fixed LED module.
+
+## Round 2 (classes of misses)
+
+- `lamp_max_w` is read also after a base name («E27 (max 40W)», «G9 230V max 40W») and as «max W each». A total, an equivalent power or an integrated LED is not read.
+- The mounting hole is read also from «gaura montaj», «diametru de taiere» and «dimensiune de montare». A range fits a hole inside it.
+- A spot with a mounting hole line is a recessed spot, unless it is surface, track, garden or stair.
+- «Bec inclus: da» removes a holder luminaire only when the page names no base.
+- `magnetic42` is a new track value (42 V systems). It only warns. It never gives a fit.
+- A «Voltaj: 48V» line on a track part or track spot reads as `magnetic48`. The rule only warns for this value, so a wrong reading gives no fit and no block.
+- A Eurostandard title without a phase word has no track value (the page can carry the text of another product).
+- A supply with two output voltages is unknown. 5 V and 42 V are values, so they block a 12/24 V strip. An auxiliary 5 V output is not read.
+- E12 is a new base (at least 3 products).
