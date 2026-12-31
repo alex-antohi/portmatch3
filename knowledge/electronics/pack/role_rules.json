@@ -138,7 +138,7 @@
   },
   {
    "role": "psu",
-   "re": "^cablu\\b|\\bindustrial\\w*|\\b\\d+ ?v dc\\b|\\bdin\\b|\\bserver\\b|\\bpoweredge\\b|\\bproliant\\b|\\bthinksystem\\b|\\bredundan\\w*|\\bhot[- ]?(?:plug|swap)\\b|\\blaptop\\b|\\bnotebook\\b|\\badapt[oe]r\\b|\\btester\\b|\\balimentator\\b|\\bextern[aă]\\b|\\bexternal (?:power|psu|adapter)\\b|\\bpower brick\\b",
+   "re": "^cablu\\b|\\bindustrial\\w*|\\b\\d+ ?v dc\\b|\\bdin\\b|\\bserver\\b|\\bpoweredge\\b|\\bproliant\\b|\\bthinksystem\\b|\\bredundan\\w*|\\bhot[- ]?(?:plug|swap)\\b|\\blaptop\\b|\\bnotebook\\b|\\badapt[oe]r\\b|\\btester\\b|\\balimentator\\b|\\bextern[aă]\\b|\\bexternal (?:power|psu|adapter)\\b|\\bpower brick\\b|^sursa (?:de )?alimentare (?:\\d+\\s?v\\s?-\\s?)?\\d+(?:[.,]\\d+)?\\s?a\\b",
    "to": "drop"
   },
   {
@@ -191,6 +191,16 @@
    "re": "cooler|racitor",
    "page_re": "\\ball[- ]in[- ]one liquid cooler\\b|\\bpump motor speed\\b",
    "to": "aio_cooler"
+  },
+  {
+   "role": "aio_cooler",
+   "re": "^(?:set )?(?:tub|tuburi|conector\\w*|fiting\\w*|fitting\\w*|furtun\\w*)\\b",
+   "to": "drop"
+  },
+  {
+   "role": "cpu_cooler",
+   "re": "^(?:set )?(?:tub|tuburi|conector\\w*|fiting\\w*|fitting\\w*|furtun\\w*)\\b",
+   "to": "drop"
   }
  ],
  "suspect": []

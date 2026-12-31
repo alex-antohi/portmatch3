@@ -1,1 +1,7 @@
-{}
+{
+ "m2_length_mm": {
+  "ssd": {
+   "ssd_form": "m2"
+  }
+ }
+}

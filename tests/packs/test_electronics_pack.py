@@ -942,3 +942,58 @@ def test_x2_compatible_boards_key_without_de(pack):
     roles, _, _, _ = classify_role.classify_all(rows, pack)
     mapped, _ = map_attrs.map_all(rows, pack, roles)
     assert sorted(_val(mapped['1']['sp']['case_boards'])) == ['atx', 'itx', 'matx']
+
+
+# ---------------------------------------------------------------- review round 3 fixes
+def test_h2_a_drive_that_is_not_m2_has_no_missing_m2_length(pack, tmp_path):
+    """a 2.5 inch, mSATA or U.2 drive has no M.2 length: the port is not applicable; a drive of unknown form stays counted"""
+    from portmatch.build import export_data, run_auto
+    from portmatch.market import gap
+    titles = ['SSD 480GB SATA-III 2.5 inch', 'SSD 64GB mSATA', 'SSD 2TB PCIe U.2', 'SSD Nume 1TB', 'SSD 1TB M.2 NVMe']
+    raw = tmp_path / 'raw_in'
+    raw.mkdir()
+    (raw / 'products.jsonl').write_text(''.join(json.dumps(dict(R(i, t), price=100, img='https://shop.example.test/a.jpg')) + '\n'
+                                                for i, t in enumerate(titles)), encoding='utf-8', newline='\n')
+    run_auto.run(raw, tmp_path / 'out', MARKET, allow_missing_img=True)
+    out = export_data.build(tmp_path / 'out', write=False)
+    got = {p['title']: p['ports']['m2_length_mm']['source'] for p in out['products']['products']}
+    assert got == dict(zip(titles, ['not_applicable'] * 3 + ['missing'] * 2))
+    assert gap.shop_counts(out['products']['products'], fit_ports(pack))['m2_length_mm'] == [2, 2]
+
+
+@pytest.mark.parametrize('desc,lo,hi', [
+    ('Supports graphic card up to 350mm in length with one HDD mountedSupports graphic card up to 210mm in length with two/three HDD mounted', 210, 350),
+    ('Placa video: 350 mm (cu 1 HDD)210 mm (cu 2-3 HDD)', 210, 350),
+    ('lungime maxima placa video: 294mm (cu cusca hard disk montata) sau 406.5mm (fara cusca hard disk montata)', 294, 406.5),
+    ('lungime maxima placa video: 305mm (fara ventilator intern instalat) sau 280mm (cu ventilator intern instalat)', 280, 305),
+    ('lungime maxima placa video: 364mm (fara radiator intern instalat) sau 334mm (cu radiator intern instalat)', 334, 364),
+])
+def test_h3_h4_m2_two_gpu_limits_in_the_text(pack, desc, lo, hi):
+    row = R(1, 'Carcasa PC Nume ZX460', {}, desc)
+    assert lvls(pack, row, *gpu_hosts(lo, lo + 4, hi, hi + 1)) == ['fits', 'warn', 'warn', 'block']
+
+
+def test_m2_two_cooler_maxima_larger_first_in_the_text(pack):
+    row = R(1, 'Carcasa PC Nume ZX460', {}, 'inaltime maxima cooler procesor: 170mm (fara ventilator) sau 150mm (cu ventilator)')
+    assert lvls(pack, row, *cooler_hosts(150, 160, 171)) == ['fits', 'warn', 'block']
+
+
+@pytest.mark.parametrize('title', ['Tub rigid racire apa Nume 13mm', 'Conector racire lichida Nume 0R40', 'Fiting racire lichida Nume CL-W097',
+                                   'Fitting water cooling Nume G1/4', 'Furtun racire lichida Nume 10/16'])
+def test_m1_custom_loop_parts_are_no_cooler(pack, title):
+    assert _one(pack, title)[0] not in ('aio_cooler', 'cpu_cooler'), title
+
+
+def test_l2_a_supply_rated_in_amperes_is_no_pc_supply(pack):
+    for t in ('SURSA ALIMENTARE 5A CARCASA METAL', 'Sursa alimentare 12v - 5a'):
+        assert _one(pack, t)[0] != 'psu', t
+    assert _one(pack, 'Sursa alimentare 750W Nume ATX')[0] == 'psu'
+
+
+def test_l3_serial_ata_is_sata(pack):
+    assert _one(pack, 'SSD 2TB 2.5 inch', {'Interface': 'Serial ATA III'})[1].get('ssd_interface') == 'sata'
+
+
+def test_l3_nvme_answered_no_is_not_nvme(pack):
+    _, sp = _one(pack, 'SSD 4TB SATA III', {'Interface': 'Serial ATA III'}, 'Interfata SATA-III. Suport NVMe Nu. Capacitate 4 TB.')
+    assert sp.get('ssd_interface') == 'sata', sp

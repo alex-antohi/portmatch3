@@ -502,14 +502,15 @@
   ],
   "enum": {
    "nvme": [
-    "\\bnvme\\b",
+    "\\bnvme\\b(?!\\s*[:\\-]?\\s*(?:nu|no)\\b)",
     "\\bpci[ -]?e(?:xpress)?(?![a-z])",
     "\\bpci express\\b"
    ],
    "sata": [
     "(?<![a-z])m?-?sata(?![a-z])",
     "\\bs-ata\\b",
-    "\\bsata ?(?:iii|ii|3|6)"
+    "\\bsata ?(?:iii|ii|3|6)",
+    "\\bserial[ -]?ata\\b"
    ]
   },
   "veto": [
@@ -925,8 +926,12 @@
    "pc_case"
   ],
   "re": [
-   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?([2-6]\\d\\d)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d)\\s?mm",
-   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?(?=[2-6]\\d\\d\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d)\\s?mm)([2-6]\\d\\d)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)[2-6]\\d\\d\\s?mm"
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?(?=(?:[2-6]\\d\\d(?:[.,]\\d)?)\\s?mm(?:\\s+in\\s+length)?\\s+with\\s+(?:one|1)\\s+hdd[^.|;\\d]{0,70}?([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm(?:\\s+in\\s+length)?\\s+with\\s+(?:two|2)\\b)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm",
+   "(?=(?:[2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*cu\\s+1\\s+hdd\\s*\\)\\s*([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*cu\\s+2)(?<![\\d.,])([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm",
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?(?=(?:[2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:fara|fără|without)\\b[^)\\d]{0,50}\\)\\s*(?:sau|or|/|respectiv)\\s*([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:cu|with)\\b)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm",
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:cu|with)\\b[^)\\d]{0,50}\\)\\s*(?:sau|or|/|respectiv)\\s*([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:fara|fără|without)\\b[^)\\d]{0,50}\\)",
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm",
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?(?=[2-6]\\d\\d(?:[.,]\\d)?\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)[2-6]\\d\\d(?:[.,]\\d)?\\s?mm"
   ],
   "compose": [
    [
@@ -935,10 +940,10 @@
    ]
   ],
   "spec_re": [
-   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to|montare orizontal[aă]\\s*:)\\s*)?([2-6]\\d\\d)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d)\\s?mm",
-   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to|montare orizontal[aă]\\s*:)\\s*)?(?=[2-6]\\d\\d\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d)\\s?mm)([2-6]\\d\\d)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)[2-6]\\d\\d\\s?mm",
-   "lungime video gpu\\s+([2-6]\\d\\d)\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+([2-6]\\d\\d)(?=\\s?mm|\\s?\\()(?!(?:\\s?mm)?(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)\\d)",
-   "lungime video gpu\\s+(?=[2-6]\\d\\d\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+([2-6]\\d\\d)(?=\\s?mm|\\s?\\()(?!(?:\\s?mm)?(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)\\d))([2-6]\\d\\d)\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+[2-6]\\d\\d(?=\\s?mm|\\s?\\()(?!(?:\\s?mm)?(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)\\d)"
+   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to|montare orizontal[aă]\\s*:)\\s*)?([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm",
+   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to|montare orizontal[aă]\\s*:)\\s*)?(?=[2-6]\\d\\d(?:[.,]\\d)?\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm)([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)[2-6]\\d\\d(?:[.,]\\d)?\\s?mm",
+   "lungime video gpu\\s+([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+([2-6]\\d\\d(?:[.,]\\d)?)(?=\\s?mm|\\s?\\()(?!(?:\\s?mm)?(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)\\d)",
+   "lungime video gpu\\s+(?=[2-6]\\d\\d(?:[.,]\\d)?\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+([2-6]\\d\\d(?:[.,]\\d)?)(?=\\s?mm|\\s?\\()(?!(?:\\s?mm)?(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)\\d))([2-6]\\d\\d(?:[.,]\\d)?)\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+[2-6]\\d\\d(?:[.,]\\d)?(?=\\s?mm|\\s?\\()(?!(?:\\s?mm)?(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)\\d)"
   ],
   "shape": {
    "lo": "$lo",
@@ -1003,12 +1008,14 @@
    "pc_case"
   ],
   "re": [
-   "[îi]n[ăa]l[țt]im\\w*[^.|;\\d]{0,25}?(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir\\w*)[^.|;\\d]{0,40}?((?:1\\d\\d|[4-9]\\d))\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d))\\s?mm",
-   "[îi]n[ăa]l[țt]im\\w*[^.|;\\d]{0,25}?(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir\\w*)[^.|;\\d]{0,40}?(?=(?:1\\d\\d|[4-9]\\d)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d))\\s?mm)((?:1\\d\\d|[4-9]\\d))\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)(?:1\\d\\d|[4-9]\\d)\\s?mm"
+   "[îi]n[ăa]l[țt]im\\w*[^.|;\\d]{0,25}?(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir\\w*)[^.|;\\d]{0,40}?(?=(?:(?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:fara|fără|without)\\b[^)\\d]{0,50}\\)\\s*(?:sau|or|/|respectiv)\\s*((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:cu|with)\\b)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm",
+   "[îi]n[ăa]l[țt]im\\w*[^.|;\\d]{0,25}?(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir\\w*)[^.|;\\d]{0,40}?((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:cu|with)\\b[^)\\d]{0,50}\\)\\s*(?:sau|or|/|respectiv)\\s*((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm\\s*\\(\\s*(?:fara|fără|without)\\b[^)\\d]{0,50}\\)",
+   "[îi]n[ăa]l[țt]im\\w*[^.|;\\d]{0,25}?(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir\\w*)[^.|;\\d]{0,40}?((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm",
+   "[îi]n[ăa]l[țt]im\\w*[^.|;\\d]{0,25}?(?:cooler\\w*|r[ăa]citor\\w*|r[ăa]cir\\w*)[^.|;\\d]{0,40}?(?=(?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)(?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?\\s?mm"
   ],
   "spec_re": [
-   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to)\\s*)?((?:1\\d\\d|[4-9]\\d))\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d))\\s?mm",
-   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to)\\s*)?(?=(?:1\\d\\d|[4-9]\\d)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d))\\s?mm)((?:1\\d\\d|[4-9]\\d))\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)(?:1\\d\\d|[4-9]\\d)\\s?mm"
+   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to)\\s*)?((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm",
+   "^\\s*(?:(?:max\\.?|p[aâ]n[aă] la|up to)\\s*)?(?=(?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm)((?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?)\\s?mm(?:\\s*\\([^)\\d]{0,50}\\)|\\s+(?:pe\\s+)?(?:orizontal\\w*|vertical\\w*)(?:\\s*\\([^)\\d]{0,50}\\))?)?(?:\\s*\\(?\\s*(?:sau|or|/|respectiv)\\s*(?:p[âa]n[ăa] la\\s+)?|\\s*;\\s*(?:montare\\s+)?vertical[ăa]\\s*:\\s*)(?:1\\d\\d|[4-9]\\d)(?:[.,]\\d)?\\s?mm"
   ],
   "shape": {
    "lo": "$lo",
