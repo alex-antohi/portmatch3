@@ -264,6 +264,54 @@
    "role": "puck_screen",
    "re": "^magnet\\w*\\b",
    "to": "uncertain"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "\\bsare\\b|\\bturmeric\\b|\\bvanilie\\b|\\bardei\\b|\\btrufe\\b|\\balune\\b|\\bcarbuni\\b|\\bdispozitiv\\s+reglare\\b|\\bvend(?:ing|ors)\\b|\\bwittenborg\\b|^(?:pin|rotita|adaptor|spray)\\b",
+   "to": "uncertain",
+   "note": "a salt, spice or nut mill, a part of a grinder, a vending machine"
+  },
+  {
+   "role": "coffee_capsule",
+   "re": "^(?:ansamblu|boiler|grup)\\b",
+   "to": "uncertain",
+   "note": "a part of a capsule machine"
+  },
+  {
+   "role": "coffee_descaler",
+   "re": "^cartus\\w*\\b",
+   "to": "uncertain",
+   "note": "a water cartridge"
+  },
+  {
+   "role": "milk_jug",
+   "re": "\\bmixer\\w*\\b",
+   "to": "uncertain",
+   "note": "a jug of a bar blender"
+  },
+  {
+   "role": "coffee_distributor",
+   "re": "\\b(?:bauturi|prosoape|robinet)\\b",
+   "to": "uncertain",
+   "note": "a drink or towel dispenser"
+  },
+  {
+   "role": "filter_basket",
+   "re": "^sita\\s+(?:de\\s+bucatarie|cu\\s+plasa)\\b",
+   "to": "uncertain",
+   "note": "a kitchen sieve"
+  },
+  {
+   "role": "tamper",
+   "re": "\\bstorcator\\w*\\b",
+   "to": "uncertain",
+   "note": "the pusher of a juicer"
+  },
+  {
+   "role": "coffee_water_filter",
+   "re": "\\bde\\s+gheata\\b|\\bbarmatic\\b|\\bbissell\\b|\\bmop\\b|\\bkyk\\b|\\bon\\s+tap\\b",
+   "to": "uncertain",
+   "note": "a filter of an ice machine, a steam mop, a water ioniser or a tap"
   }
  ],
  "suspect": [

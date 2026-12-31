@@ -535,6 +535,25 @@ ROWS = [
     R(219, 'Expressor capsule Lavazza LB 2500 Plus (refurbish)', [], {}),
     R(220, 'Caseta reziduuri capsule uzate Lavazza LB 900', [], {}),                             # a used-capsule drawer
     R(221, 'Brewvia Blue kit garnituri grup cafea capsule RLA 63990', [], {}),                   # a gasket kit of a capsule group
+    # round 7: a shop that also sells kitchen, bar and vending goods
+    R(222, 'Râșniță pentru sare din lemn închis, Ø 57x215 mm', [], {}),
+    R(223, 'Sare roz de Himalaya în râșniță de sticlă, 60 g', [], {}),
+    R(224, 'Râșniță universală pentru alune, nuci, migdale și ciocolată', [], {}),
+    R(225, 'ROTITA RASNITA KORO NECTA', [], {}),
+    R(226, 'RASNITA PENTRU AUTOMAT CAFEA RHEA VENDORS', [], {}),
+    R(227, 'Rasnita Profesionala Manuala Eureka Drogheria MCD4 65 mm', [], {}),
+    R(228, 'GRUP INSERARE CAPSULE LAVAZZA', [], {}),
+    R(229, 'BOILER CAPSULAT R 1500W NECTA', [], {}),
+    R(230, 'Cartuș Filtrare Apă 3M P165BN – Soluție Profesională Anticalcar', [], {}),
+    R(231, 'Cana de spumare a laptelui pentru mixerele de bar HBH750', [], {}),
+    R(232, 'Distribuitor de băuturi termoizolant cu robinet, 18 L', [], {}),
+    R(233, 'Distribuitor de prosoape de hârtie, cu încuietoare', [], {}),
+    R(234, 'Distribuitor de Cafea Hendi 58 mm', [], {}),
+    R(235, 'Sită cu plasă dublă, mâner din lemn, 260x570 mm', [], {}),
+    R(236, 'Pachet presor din lemn cu garnitură, storcător', [], {}),
+    R(237, 'Filtru de apă pentru mașina de gheață 9.0', [], {}),
+    R(238, 'Filtru de apă pentru mop Bissell PowerFresh', [], {}),
+    R(239, 'Filtru de Apa Claris Krups F088', [], {}),
 ]
 WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puck_screen', 'espresso_portafilter', 'filter_basket', 'blind_basket',
               'dosing_funnel', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
@@ -572,7 +591,11 @@ WANT_ROLES = ['tamper', 'tamper', 'tamper', 'tamper', 'coffee_distributor', 'puc
               # round 6
               'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule', 'coffee_capsule',
               'espresso_machine', 'espresso_machine', 'espresso_machine', 'espresso_machine', 'coffee_water_filter',
-              'capsule_machine', 'capsule_machine', 'uncertain', 'uncertain']
+              'capsule_machine', 'capsule_machine', 'uncertain', 'uncertain',
+              # round 7
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'coffee_grinder',
+              'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'uncertain',
+              'coffee_distributor', 'uncertain', 'uncertain', 'uncertain', 'uncertain', 'coffee_water_filter']
 
 
 def _val(v):
