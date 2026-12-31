@@ -1665,6 +1665,12 @@
     "joined": true,
     "final": true,
     "re": "(?:sarcin|capacitat)\\w*[^|]{0,40}?\\d+(?:[.,]\\d+)?\\s*(?:kg\\s*)?(?:\\([^)|]{0,30}\\)\\s*)?/\\s*\\d+(?:[.,]\\d+)?\\s*kg"
+   },
+   {
+    "name": "two_models",
+    "joined": true,
+    "final": true,
+    "re": "^[^|]*\\b(?!m\\d)([a-z]{1,4})-?\\d{1,4}[a-z]?\\s?/\\s?\\1-?\\d{1,4}[a-z]?\\b"
    }
   ],
   "re_by_role": {

@@ -807,3 +807,24 @@ def test_review2_a_battery_grip_is_no_battery(pack, title):
                                         ('Acumulator tip FUJI NP-W126 S XPro 1 XT2 Grip VPB-XT2', 'camera_battery')])
 def test_review2_stays(pack, title, role):
     assert role_of(pack, title) == role, title
+
+
+def test_a_load_of_one_of_two_models_in_the_title_is_unknown():
+    """the title sells two heads and the page gives the load of one of them (review round 3)"""
+    text = 'S3 revine singur pana la 2,5 kg de echipament. S5 are frictiune reglabila, sarcina de 5 kg.'
+    assert 'load_kg' not in one('Sirui S3 / S5 Cap Video Fluid', 'tripod_head', desc=text)
+    assert one('Sirui S5 Cap Video Fluid', 'tripod_head', desc='Sarcina de 5 kg').get('load_kg') == 5
+    assert one('Cap video fluid cu filet 1/4 / 3/8', 'tripod_head', desc='Sarcina maxima 5 kg').get('load_kg') == 5
+
+
+def test_a_binocular_cap_is_no_lens_cap(pack):
+    r = {'id': '1', 'title': 'Capace pentru Obiective, 2 buc., 36-65 mm', 'categories': ['Accesoriu binoclu'], 'desc': 'Doua capace pentru lentilele frontale ale binoclului.'}
+    assert classify_role.classify_row(r, pack['role_rules'])[0] in ('drop', 'uncertain')
+    assert role_of(pack, 'Capac obiectiv binoclu 42 mm') in ('drop', 'uncertain')
+
+
+@pytest.mark.parametrize('title', ['Kit alimentator AC pentru Canon LP-E17', 'Canon Kit alimentator LP-E10 pentru 1100D, 1200D'])
+def test_a_mains_adapter_is_no_charger(pack, title):
+    assert role_of(pack, title) in ('drop', 'uncertain')
+    r = {'id': '1', 'title': title, 'categories': ['Accesorii aparate foto>Acumulatori si incarcatoare>Incarcatoare dedicate']}
+    assert classify_role.classify_row(r, pack['role_rules'])[0] in ('drop', 'uncertain')

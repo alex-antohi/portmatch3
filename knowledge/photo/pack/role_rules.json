@@ -12,7 +12,7 @@
    "unless": "\\bincarcator\\b.*\\bpentru (?:acumulator|bateri)\\w*\\b(?!.*(?:\\+|\\bsi \\d))|^(?:\\w+ )?incarcator"
   },
   {
-   "re": "\\bincarcator\\w*|\\bcharger\\b|\\bkit alimentator\\b|\\bplaca de incarcare\\b",
+   "re": "\\bincarcator\\w*|\\bcharger\\b|\\bplaca de incarcare\\b",
    "role": "battery_charger",
    "unless": "\\bgan\\b|\\bwireless\\b|\\bauto\\b.*\\btelefon|\\bpriza usb|\\bperete usb|^(?!.*(?:(?:lp\\s?-?e\\d|np\\s?-?(?:fz|fw|fv|fh|fp|f\\s?\\d|bx|bn|bg|w|t|bd|bk|40|45|50|60|70|80|85|95|120|130|150)|en\\s?-?el|bp\\s?-?[0-9a-z]*\\d|nb\\s?-?\\d|dmw\\s?-?[a-z]{3}\\d|bl[nhxms]\\s?-?\\d|d\\s?-?li\\s?\\d|vw\\s?-?vb|bn\\s?-?v[fg]|slb\\s?-?\\d|li\\s?-?\\d{2}[bc]|cga\\s?-?s|db\\s?-?\\d{2,3}|klic)|acumulator|bateri)).*\\busb-?c? pd\\b|\\balimentator\\b(?!.*(?:lp\\s?-?e\\d|np\\s?-?(?:fz|fw|fv|fh|fp|f\\s?\\d|bx|bn|bg|w|t|bd|bk|40|45|50|60|70|80|85|95|120|130|150)|en\\s?-?el|bp\\s?-?[0-9a-z]*\\d|nb\\s?-?\\d|dmw\\s?-?[a-z]{3}\\d|bl[nhxms]\\s?-?\\d|d\\s?-?li\\s?\\d|vw\\s?-?vb|bn\\s?-?v[fg]|slb\\s?-?\\d|li\\s?-?\\d{2}[bc]|cga\\s?-?s|db\\s?-?\\d{2,3}|klic))"
   },
@@ -102,6 +102,22 @@
   }
  ],
  "veto": [
+  {
+   "role": "lens_cap",
+   "re": "\\bbinocl\\w*|\\bocular\\w*",
+   "to": "drop"
+  },
+  {
+   "role": "lens_cap",
+   "re": ".",
+   "page_re": "\\bbinocl",
+   "to": "drop"
+  },
+  {
+   "role": "battery_charger",
+   "re": "\\bkit alimentator\\b",
+   "to": "drop"
+  },
   {
    "role": "camera_lens",
    "re": "\\b(?:eos\\s?r?\\d*\\w*|a[679]\\d{3}|a7\\w*|a9\\w*|z\\s?[5-9]\\w*|z\\s?f[c]?|z30|z50|d\\d{3,4}|x-?t\\d+|x-?s\\d+|x-?e\\d|zv-?\\w+|gh\\d|om-\\d)\\b.*(?:\\+|\\bcu\\b|\\bkit\\b)\\s*(?:\\+\\s*)?(?:ob(?:iectiv\\w*)?\\b)|\\b(?:eos\\s?r?\\d*\\w*|a[679]\\d{3}|a7\\w*|a9\\w*|z\\s?[5-9]\\w*|z\\s?f[c]?|z30|z50|d\\d{3,4}|x-?t\\d+|x-?s\\d+|x-?e\\d|zv-?\\w+|gh\\d|om-\\d)\\b.*\\s\\+\\s.*\\d\\s?mm|\\b(?:z\\s?[5-9]\\w*|z\\s?fc?|z30|z50|eos r\\d+\\w*|a7\\w* (?:iii|iv|v|ii)|d[3-8]\\d{2,3})\\b.*\\bkit\\b",

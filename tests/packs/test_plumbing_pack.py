@@ -356,7 +356,7 @@ def test_values_the_samples_got_wrong():
 
 SYSTEMS = [
     ('Teava PEX 16x2', ['pex']), ('Teava PE-X 16x2', ['pex']), ('Teava PE-RT 16x2', ['pe_rt']), ('Teava PEX-AL-PEX 20x2', ['multilayer']),
-    ('Teava multistrat PE-Xa 20x2', ['multilayer']), ('Teava PEX Multistrat 26x3', ['multilayer']), ('Cot PPR 20', ['ppr']),
+    ('Teava multistrat PE-Xa 20x2', None), ('Teava multistrat PE-Xc/Al/PE-RT 20x2', ['multilayer']), ('Teava PEX Multistrat 26x3', ['multilayer']), ('Cot PPR 20', ['ppr']),
     ('Teava cupru Ecu PEX 15x1', ['copper']), ('Cot PVC 50', None), ('Teava PE100 32', None),
 ]
 
@@ -708,3 +708,16 @@ def test_a_union_size_in_a_description_is_not_the_pump_thread(pack):
     ('Teava PVC 110 x 250', ['110']), ('Teava PVC 160 x 500 mm', ['160']), ('Reductie PP 110/50 L=250 mm', ['50', '110'])])
 def test_large_drain_sizes_and_elbow_angles(title, want):
     assert sorted(one(title, 'drain_part').get('drain_mm') or [], key=int) == want
+
+
+@pytest.mark.parametrize('title,od', [('COT 42-90 MF CUPRU', '42'), ('COT 28-90 FF CUPRU', '28'), ('Cot ppr 110 x 90', '110'), ('Cot ppr 63 x 90', '63'), ('Cot ppr 20 x 90', '20'),
+                                      ('Cot PPR 25x90 IE culoare alb', '25'), ('Cot compresiune 40/90', '40'), ('Cot ppr 90 x 90', '90'), ('Cot ppr 90 mm', '90')])
+def test_ninety_after_the_size_of_an_elbow_is_its_angle(title, od):
+    """an elbow «42-90» is 42 mm with an angle of 90 degrees, never a 90 mm end (review round 3)"""
+    assert [str(x) for x in one(title, 'pipe_fitting').get('pipe_od_mm') or []] in ([od], []), title
+
+
+def test_the_elbow_sizes_are_still_read():
+    assert [str(x) for x in one('COT 42-90 MF CUPRU', 'pipe_fitting')['pipe_od_mm']] == ['42']
+    assert [str(x) for x in one('Cot ppr 110 x 90', 'pipe_fitting')['pipe_od_mm']] == ['110']
+    assert sorted(str(x) for x in one('Reductie PPR 110 x 90', 'pipe_fitting')['pipe_od_mm']) == ['110', '90']
