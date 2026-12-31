@@ -197,6 +197,18 @@ def to_ask(store, jobs, backend):
     return out
 
 
+CM_TAIL = re.compile(r'(?:\s*(?:-|–|x|×|/|la|to)\s*\d+(?:[.,]\d+)?)*\s?cm\b', re.I)
+
+
+def written_numbers(entry, q):
+    """the numbers of a quote in the unit of the port: on a millimetre port «16.5 cm» is 165 and never 16.5 (also «2 - 3,5 cm»)"""
+    out = []
+    for m in re.finditer(r'\d+(?:[.,]\d+)?', q):
+        n = float(m.group(0).replace(',', '.'))
+        out.append(n * 10 if entry.get('to') == 'mm' and CM_TAIL.match(q, m.end()) else n)
+    return out
+
+
 def verify(answer, fields, text, pack):
     """-> (clean dict {attr: {value, quote, check}}, dropped [(attr, reason)])"""
     F = {f['attr']: f for f in fields}; syn = pack.get('attr_synonyms') or {}; ok, drop = {}, []
@@ -212,7 +224,7 @@ def verify(answer, fields, text, pack):
             e = syn.get(a) or {}
             reads = {v for vals, _ in find_numbers(e, q) for v in vals} if e.get('type') == 'number' and not e.get('re_by_role') else set()   # the pack's own pattern, with its units («1 kW» = 1000 W)
             if reads and not any(abs(r - n) < 1e-9 for r in reads): drop.append((a, 'the pack reads %s from the quote, not %s' % (sorted(reads), n))); continue
-            if not reads and not any(abs(float(m.replace(',', '.')) - n) < 1e-9 for m in re.findall(r'\d+(?:[.,]\d+)?', q)): drop.append((a, 'the number is not in the quote')); continue
+            if not reads and not any(abs(w - n) < 1e-6 for w in written_numbers(e, q)): drop.append((a, 'the number is not in the quote')); continue
             ok[a] = {'value': n, 'quote': q, 'check': 'checked' if reads else 'quoted'}
         elif f['kind'] == 'range':   # stored as [lo, hi], or [n] when the page states one number (the pack decides how one number is used: export_data.ai_value)
             r = parse_range(v)
@@ -221,8 +233,8 @@ def verify(answer, fields, text, pack):
             reads = [tuple(vals[:1] if len(vals) == 1 or abs(vals[0] - vals[1]) < 1e-9 else vals[:2]) for vals, _ in find_numbers(e, q)
                      if len(vals) == 1 or vals[0] <= vals[1]] if not e.get('re_by_role') else []   # «210-210» is the one number 210
             if reads and not any(_same(x, r) for x in reads): drop.append((a, 'the pack reads %s from the quote, not %s' % (sorted(set(reads)), r))); continue
-            written = [float(m.replace(',', '.')) for m in re.findall(r'\d+(?:[.,]\d+)?', q)]
-            if not reads and not all(any(abs(w - n) < 1e-9 for w in written) for n in r): drop.append((a, 'a number is not in the quote')); continue
+            written = written_numbers(e, q)
+            if not reads and not all(any(abs(w - n) < 1e-6 for w in written) for n in r): drop.append((a, 'a number is not in the quote')); continue
             ok[a] = {'value': r, 'quote': q, 'check': 'checked' if reads else 'quoted'}
         else:
             if v not in f.get('allowed', []): drop.append((a, 'not an allowed value: %s' % v)); continue

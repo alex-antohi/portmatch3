@@ -116,3 +116,12 @@ def test_job_key_changes_only_for_jobs_with_a_range_port():
     num = CR.port_fields(['size_cm'], PACK)
     assert CR.job_key('p1', 'text', num) == hashlib.sha1('p1|text|1'.encode('utf-8')).hexdigest()[:16]
     assert CR.job_key('p1', 'text', num + RFIELDS[:1]) != CR.job_key('p1', 'text', num)
+
+
+def test_a_centimetre_number_proves_a_millimetre_value_and_never_itself():
+    pack = {'attr_synonyms': {'depth_mm': {'type': 'number', 'to': 'mm', 're': [r'(?<![\d.,])(\d{2,3})\s?mm\b']}, 'span_mm': {'type': 'range', 'to': 'mm', 're': []}}}
+    fields = CR.port_fields(['depth_mm', 'span_mm'], pack); page = 'Spec: Adancime maxima: 16.5 cm | Deschidere: 2 - 3,5 cm'
+    v = lambda a, x, q: CR.verify({'ports': [{'attr': a, 'value': x, 'quote': q}]}, fields, page, pack)
+    assert v('depth_mm', 165, 'Adancime maxima: 16.5 cm')[0]['depth_mm']['value'] == 165
+    assert v('depth_mm', 16.5, 'Adancime maxima: 16.5 cm')[0] == {}   # 16.5 mm is not what the page says
+    assert v('span_mm', '20-35', 'Deschidere: 2 - 3,5 cm')[0]['span_mm']['value'] == [20, 35]

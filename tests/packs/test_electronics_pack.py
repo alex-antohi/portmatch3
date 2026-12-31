@@ -459,6 +459,21 @@ def test_fit6_radiator_wording_is_a_conflict_not_the_bigger_value(pack):
     assert sp.get('case_gpu_max_mm') != 390
 
 
+@pytest.mark.parametrize('key,text,want', [
+    ('Maximum CPU cooler height', '16.5 cm', 165), ('Înălțime Maximum CPU cooler', '17 cm', 170), ('Maximum CPU cooler height', '165 mm', 165),
+    ('Maximum graphics card length', '36 cm', 360), ('Maximum graphics card length', '33.5 cm', 335),
+])
+def test_case_maximum_in_centimetres(pack, key, text, want):
+    _, sp = _one(pack, 'Carcasa PC test', {key: text})
+    assert sp.get('case_gpu_max_mm' if 'graphics' in key else 'case_cooler_max_mm') == want
+
+
+@pytest.mark.parametrize('title', ['Memorie MICRO SDXC 64GB', 'Memorie microSD 128GB cu adaptor', 'Memorie SDHC 32GB clasa 10', 'Cooler Procesor CORSAIR XTM60'])
+def test_a_memory_card_or_a_thermal_paste_has_no_part_role(pack, title):
+    r, _ = _one(pack, title)
+    assert r not in ('ram', 'cpu_cooler', 'aio_cooler')
+
+
 def test_gpu_length_from_dimensions_is_not_the_height(pack):
     _, sp = _one(pack, 'Placa video RTX 4060 8GB', {'Dimensiuni': '126.3 x 242 x 40 mm'})
     assert sp.get('gpu_length_mm') != 126

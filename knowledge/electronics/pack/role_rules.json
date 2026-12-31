@@ -128,7 +128,7 @@
   },
   {
    "role": "ram",
-   "re": "\\busb\\b|\\bcard\\b|\\bflash\\b|\\bcooler\\b|\\bheatsink (?:for|pentru)|\\bradiator (?:pentru|for)\\b|\\bvideo\\b|\\bcamera\\b",
+   "re": "\\busb\\b|\\bcard\\b|\\bflash\\b|\\bcooler\\b|\\bheatsink (?:for|pentru)|\\bradiator (?:pentru|for)\\b|\\bvideo\\b|\\bcamera\\b|\\b(?:micro ?)?sd[hx]c\\b|\\bmicro ?sd\\b",
    "to": "drop"
   },
   {
@@ -158,7 +158,7 @@
   },
   {
    "role": "cpu_cooler",
-   "re": "\\bssd\\b|\\bm\\.?2\\b|\\bplaca video\\b|\\bgpu\\b|\\bhdd\\b|\\blaptop\\b|\\bnotebook\\b|\\bchipset\\b|\\bcarcasa\\b|\\bcase fan\\b|^pasta\\b|\\bbracket\\b|\\bmounting kit\\b|\\bkit (?:de )?montare\\b",
+   "re": "\\bssd\\b|\\bm\\.?2\\b|\\bplaca video\\b|\\bgpu\\b|\\bhdd\\b|\\blaptop\\b|\\bnotebook\\b|\\bchipset\\b|\\bcarcasa\\b|\\bcase fan\\b|^pasta\\b|\\bbracket\\b|\\bmounting kit\\b|\\bkit (?:de )?montare\\b|\\bcorsair xtm\\d+\\b",
    "to": "drop"
   },
   {

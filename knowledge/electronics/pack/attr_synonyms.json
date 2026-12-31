@@ -779,7 +779,10 @@
    "max. inaltimea de racire cpu",
    "inaltimea maxima a racitorului procesorului",
    "inaltimea maxima a sistemului de racire pentru procesor",
-   "inaltimea maxima de racire a procesorului [mm]"
+   "inaltimea maxima de racire a procesorului [mm]",
+   "maximum cpu cooler height",
+   "maximum cpu cooler",
+   "inaltime maximum cpu cooler"
   ],
   "roles": [
    "pc_case"
@@ -794,14 +797,19 @@
   ],
   "no_bare_number": true,
   "spec_re": [
-   "^\\s*(?:max(?:imum|im[aă])?\\.?\\s*|p[aâ]n[aă] la\\s*|up to\\s*|<=?\\s*|≤\\s*)?(1\\d\\d(?:[.,]\\d+)?|[4-9]\\d(?:[.,]\\d+)?)(?:[.,]0+)?\\s?(?=$|mm\\s*(?:\\(max\\.?\\))?\\s*$|\\(max\\.?\\)\\s*$)"
+   "^\\s*(?:max(?:imum|im[aă])?\\.?\\s*|p[aâ]n[aă] la\\s*|up to\\s*|<=?\\s*|≤\\s*)?(1\\d\\d(?:[.,]\\d+)?|[4-9]\\d(?:[.,]\\d+)?)(?:[.,]0+)?\\s?(?=$|mm\\s*(?:\\(max\\.?\\))?\\s*$|\\(max\\.?\\)\\s*$)",
+   "^\\s*((?:1\\d|[4-9])(?:[.,]\\d+)?)\\s?(?=cm\\s*$)"
   ],
   "veto": [
    {
     "name": "two_limits",
     "re": "(?:cooler|racitor)[^|]{0,60}\\b\\d{2,3}\\s?mm\\s*\\([^)|]*(?:radiator|ventilator|fan\\b|bracket|suport|hdd|drive cage)"
    }
-  ]
+  ],
+  "unit_in": {
+   " cm": 10,
+   "cm": 10
+  }
  },
  "gpu_length_mm": {
   "type": "number",
@@ -857,7 +865,10 @@
    "lungimea max. a placii grafice",
    "lungimea max a placii grafice",
    "placa vga",
-   "lungime maxima gpu"
+   "lungime maxima gpu",
+   "maximum graphics card length",
+   "lungime maximum graphics card",
+   "maximum graphics card"
   ],
   "roles": [
    "pc_case"
