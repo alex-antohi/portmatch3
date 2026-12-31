@@ -890,3 +890,20 @@ def test_fix_title_reading(pack):
     assert roles['912'] == roles['913'] == 'grinder_burr' and sp['912']['burr_mm'] == 55 and sp['913']['burr_mm'] == 63
     assert not {'914', '915', '919', '920'} & {k for k, r in roles.items() if r == 'grinder_burr'}
     assert [sp[i].get('induction') for i in ('916', '917', '918')] == ['no', 'no', 'no']
+
+
+def test_a_stand_or_a_machine_bundle_is_not_the_tool_it_names(pack):
+    """a holder, a stand or a mat takes many sizes; a machine sold with a grinder or a gift tamper is two products (2026-12-31)"""
+    def R(i, title):
+        return {'id': str(i), 'url': f'https://cafea.example.test/p/{i}', 'title': title, 'specs': [], 'description': '', 'categories': [],
+                'breadcrumb': [], 'images': [], 'price': 10, 'currency': 'RON', 'gtin': None, 'mpn': None, 'brand': None, 'availability': 'InStock'}
+    none = ['Espresso Puck Screen Stand Magnet', 'Wood Portafilter Holder 51-58mm universal', 'Moka Pot Heat insulation mat 105*105mm',
+            'Coffee Dripper Stand walnut', 'Stand tampare din inox', 'Gama ANNA PL41 + tamper cadou', 'Model Elizabeth PL92 + cadou tamper 58mm',
+            'Pachet: aparat Classic E24 + râșniță Fred PL043', 'Pachet: Espressor Classic GT + Rasnita MDF 55']
+    keep = {'Puck Screen 58.5mm': 'puck_screen', 'Bottomless Portafilter 58mm': 'espresso_portafilter', 'Moka Pot 3 cups': 'moka_pot',
+            'Coffee Dripper V60 02': 'coffee_dripper', 'Tamper 58mm': 'tamper', 'Tamper + distribuitor 58mm': 'tamper', 'Rasnita MDF 55': 'coffee_grinder'}
+    rows = [R(i, t) for i, t in enumerate(none + list(keep))]
+    roles, _, _, _ = classify_role.classify_all(rows, pack)
+    got = {r['title']: roles[r['id']] for r in rows}
+    assert {t: got[t] for t in none if got[t] != 'uncertain'} == {}
+    assert {t: got[t] for t in keep if got[t] != keep[t]} == {}

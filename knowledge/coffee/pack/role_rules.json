@@ -130,6 +130,36 @@
  ],
  "veto": [
   {
+   "role": "puck_screen",
+   "re": "\\b(?:stand|holder|mat)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "espresso_portafilter",
+   "re": "\\b(?:stand|holder|mat)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "moka_pot",
+   "re": "\\b(?:stand|holder|mat)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_dripper",
+   "re": "\\b(?:stand|holder|mat)\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "tamper",
+   "re": "\\bstand\\b|\\bholder\\b|\\+\\s*(?:cadou\\s+)?tamper|\\btamper\\w*(?:\\s+\\w+)?\\s+cadou\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "coffee_grinder",
+   "re": "^pachet\\b.*\\+\\s*rasnit",
+   "to": "uncertain"
+  },
+  {
    "role": "coffee_capsule",
    "re": "^(?:suport|recipient\\w*|capac\\w*|cutie|organizator|dozator|sertar|tava|stand|zahar|sirop|kit|palete|pahar\\w*|can[ai]|cest\\w*|ceasc\\w*)\\b|^cafea\\s+(?:boabe|macinata)\\b|^set\\s+\\d+\\s+(?:de\\s+)?(?:cesti|pahare)\\b|\\bsuport\\s+(?:\\w+\\s+)?capsul|\\brecipient\\w*\\s+(?:pentru\\s+)?capsul|\\bcapace\\b|\\b(?:detergent\\w*|rufe|spalari|fos[ae]\\w*|septic\\w*|hidrosolubil\\w*|wc)\\b|^caset\\w*\\b|\\bcapsul\\w*\\s+uzate\\b|\\breziduu\\w*|\\bgarnitur\\w*",
    "to": "uncertain"
