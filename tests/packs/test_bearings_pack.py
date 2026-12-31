@@ -492,3 +492,8 @@ def test_single_shield_and_other_codes(title, sfx, rest):
 @pytest.mark.parametrize('title', ['Rulment D30 D72 B19 6306 2RSC3', 'Rulment de presiune 6010ZZC3'])
 def test_c3_glued_to_the_seal_without_a_code_cue(title):
     assert one(title, 'bearing').get('brg_c3') == 'yes'
+
+
+@pytest.mark.parametrize('title', ['Rulment 6212 ZZ VA 208 SKF', 'Rulment 22315 EK/C3 (22315 EJA/VA405) SKF', 'Rulment 6208 2Z/VA208 SKF'])
+def test_a_special_version_code_is_an_undecoded_rest_wherever_it_stands(title):
+    assert one(title, 'bearing').get('brg_extra') == 'yes'
