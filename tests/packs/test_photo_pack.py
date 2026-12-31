@@ -663,7 +663,7 @@ def test_mini_bowens_is_not_bowens(pack):
     ('Adaptor montura M42 la M43 MFT', ['m42'], ['mft']),
     ('Adaptor montura de la Leica R la Leica M-Mount', ['leica_r'], ['leica_m']),
     ('Adaptor montura de la C Mount la Pentax Q', ['c_mount'], ['pentax_q']),
-    ('Adaptor montura de la Hasselblad la Nikon1', ['hasselblad'], ['nikon_1']),
+    ('Adaptor montura de la Hasselblad la Nikon1', None, ['nikon_1']),
     ('Adaptor montura de la Contax G la Micro 4/3', ['contax_g'], ['mft']),
     ('Adaptor montura de la Konica AR la L-mount', ['konica_ar'], ['l_mount']),
 ])
@@ -701,7 +701,7 @@ def test_legs_load_of_a_kit_with_a_weaker_head_is_not_the_load(desc):
 @pytest.mark.parametrize('title,mount', [
     ('Pentax HD DA 35mm f/2.8 Macro Limited Obiectiv Foto APS-C', ['pentax_k']),
     ('Pentax smc FA 50mm f/1.4 Classic Obiectiv Foto Full Frame', ['pentax_k']),
-    ('Obiectiv Laowa 15mm f/4.5R Zero-D Shift - Hasselblad XCD', ['hasselblad']),
+    ('Obiectiv Laowa 15mm f/4.5R Zero-D Shift - Hasselblad XCD', ['hasselblad_x']),
     ('Obiectiv Cinematic 7Artisans 57mm T2.9 Arri PL', ['pl']),
 ])
 def test_more_lens_mounts(title, mount):
@@ -722,3 +722,77 @@ def test_a_page_that_names_a_head_load_gives_no_single_load():
     assert 'load_kg' not in one('Trepied foto', 'tripod', {'Sarcina maxima': '3 kg'}, 'Capul bila sustine 1 kg.')
     assert one('Trepied foto', 'tripod', {'Sarcina maxima': '3 kg'}, 'Cap bila inclus. Inaltime 150 cm.')['load_kg'] == 3
     assert one('Cap foto bila', 'tripod_head', desc='Sarcina maxima: 8 kg. Cap de 8 kg.')['load_kg'] == 8
+
+
+# ---------------------------------------------------------------- after the independent review
+@pytest.mark.parametrize('title,role,desc', [
+    ('Monopied foto carbon cu cap cu bila', 'tripod', 'Structura sustine pana la 15 kg. | Sarcina maxima suportata: 15 kg (structura) / 5 kg (cap cu bila)'),
+    ('Trepied video cu picioare duble si cap fluid', 'tripod', '18 kg sarcina pe picioare. | Kit cu cap fluid (0 - 5 kg) sau contrabalans (0 - 10 kg).'),
+    ('Trepied video rapid cu cap fluid', 'tripod', 'Duce 25 kg. | Capul fluid are contrabalans in 7 trepte, 4 - 15 kg. | sarcina picioare 25 kg'),
+    ('Trepied video aluminiu sau carbon cu cap fluid', 'tripod', 'sarcina sigura 6,4 kg (aluminiu) / 8 kg (carbon).'),
+    ('Monopod with ball head', 'tripod_head', 'Sarcina (infipt in sol): 90 kg'),
+])
+def test_review_no_load_when_head_and_legs_or_variants(title, role, desc):
+    assert 'load_kg' not in one(title, role, {}, desc), title
+
+
+def test_review_load_in_ground_spec_is_never_read():
+    assert 'load_kg' not in one('Monopod with ball head', 'tripod_head', {'Sarcina (infipt in sol)': '90 kg'})
+    assert one('Cap cu bila', 'tripod_head', {}, 'Sarcina maxima: 8 kg')['load_kg'] == 8
+
+
+@pytest.mark.parametrize('title', [
+    'Filter Holder S6 Adapter pentru obiectiv 14-24mm, montura Sony E', 'Universal Threaded Filter Adapter 67mm', '100mm Handheld Trailing Filter',
+    'Filtru dreptunghiular GoldMorphic BaseCamp', 'Filtru 6.6x6.6 inci FSND 0.3', 'Filtru 4X5.650 polarizator', 'Cinema 4x5.65 Variable ND Filter',
+    'Explorer Reverse GND8 100x150mm Filtru Gradat', 'Swift System Black Mist 1/4 Filtru Foto Diametru 95mm', 'Filtru gradual albastru tip Cokin',
+    'Capac pentru filtre True Color VND', 'Organizator 6 Filtre', 'V5-Pro Filter Kit II 100mm'])
+def test_review_no_screw_filter_no_role(pack, title):
+    assert role_of(pack, title) == 'drop', title
+
+
+@pytest.mark.parametrize('title,role', [('Filtru UV 67mm', 'lens_filter'), ('Kit Filtru ND Variabil 67mm cu adaptor 58 si 52mm', 'lens_filter'),
+                                        ('Acumulator BP-A60 D-Tap USB', 'camera_battery'), ('Acumulator Sony BP-U cu 2x D-Tap', 'camera_battery'), ('Incarcator dual NP-F550 cu iesire D-Tap', 'battery_charger'),
+                                        ('Softbox 60x90cm montura Bowens pentru blit pe patina', 'light_modifier')])
+def test_review_stays(pack, title, role):
+    assert role_of(pack, title) == role, title
+
+
+@pytest.mark.parametrize('title', ['Acumulator V-Mount 98Wh', 'Acumulator V-lock BP-95W', 'Incarcator D-Tap', 'Baterie drona 4S', 'Acumulator 22650 3.7V',
+                                   'Incarcator power station', 'Bounce card pentru blit', 'Softbox pentru Speedlite 20x30cm', 'Softbox E27 50x70cm cu lampa'])
+def test_review_out_of_battery_and_light_roles(pack, title):
+    assert role_of(pack, title) in ('drop', 'uncertain'), title
+
+
+def test_review_hasselblad_v_and_x_are_two_codes():
+    assert one('Adaptor obiectiv de la Hasselblad V la Sony E', 'mount_adapter')['adapt_lens'] == ['hasselblad_v']
+    assert one('Adaptor obiectiv de la Leica M la Hasselblad XCD', 'mount_adapter')['adapt_camera'] == ['hasselblad_x']
+    assert 'adapt_lens' not in one('Adaptor obiectiv de la Hasselblad la Sony E', 'mount_adapter')
+
+
+@pytest.mark.parametrize('title,desc,lens,camera', [
+    ('Adaptor montura EF - Fuji FX cu AF', 'Foloseste obiective Canon EF/EF-S la camere Fujifilm X-mount', ['canon_ef', 'canon_efs'], ['fuji_x']),
+    ('Adaptor Montura M42 - Nikon Z', 'Obiective clasice M42 pe aparatele Nikon Z', ['m42'], ['nikon_z']),
+    ('Mount Adapter EF-EOS R', 'Foloseste obiective Canon EF si EF-S pe camere din seria EOS R', ['canon_ef'], ['canon_rf']),
+    ('Speed Booster de la Canon EF la Nikon-Z', '', ['canon_ef'], ['nikon_z'])])
+def test_review_adapter_ends_confirmed(title, desc, lens, camera):
+    sp = one(title, 'mount_adapter', {}, desc)
+    assert (sorted(sp.get('adapt_lens') or []), sp.get('adapt_camera')) == (lens, camera), title
+
+
+def test_review_dash_without_page_order_stays_unknown():
+    assert not {'adapt_lens', 'adapt_camera'} & set(one('Adaptor Montura M42 - Nikon Z', 'mount_adapter'))
+
+
+@pytest.mark.parametrize('title,want', [('Incarcator dublu LP-E6/E8/E17', ['lp-e17', 'lp-e6', 'lp-e8']),
+                                        ('Incarcator F550/750/970', ['np-f550', 'np-f750', 'np-f970'])])
+def test_review_slash_lists(title, want):
+    assert sorted(one(title, 'battery_charger')['battery_code']) == want
+
+
+@pytest.mark.parametrize('title,want', [('Card memorie SxS Pro+ 64GB', 'sxs'), ('Card memorie AxS 512GB', 'axs'), ('Card de memorie SR 1TB', 'sr_memory')])
+def test_review_cinema_cards(title, want):
+    assert one(title, 'memory_card')['card_type'] == want
+
+
+def test_review_a_head_alone_keeps_its_load():
+    assert one('Cap cu bila', 'tripod_head', {}, 'Capul duce 8 kg. | Duce 8 kg. | Sarcina maxima: 8 kg')['load_kg'] == 8

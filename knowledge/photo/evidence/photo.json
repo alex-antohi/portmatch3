@@ -328,7 +328,7 @@
   {
    "id": "canon-e6-only",
    "url": "https://cam.start.canon/en/C003/manual/html/UG-01_Preparations_0030.html",
-   "quote": "You cannot use batteries other than Battery Pack LP-E6P / LP-E6NH / LP-E6N",
+   "quote": "You cannot use batteries other than Battery Pack LP-E6P/LP-E6NH/LP-E6N/LP-E6",
    "read": "2026-12-31",
    "rules": [
     "battery_code"
@@ -758,6 +758,19 @@
    "level": "block",
    "source_kind": "other",
    "note": ""
+  },
+  {
+   "id": "nikon-ftz-body",
+   "url": "https://onlinemanual.nikonimglib.com/z7_z6/en-nsg/14_technical_notes_08.html",
+   "quote": "It cannot be mounted on F mount (Nikon digital SLR)",
+   "read": "2026-12-31",
+   "rules": [
+    "adapter_camera",
+    "adapter_lens"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "the camera end of an adapter fits its own mount only"
   }
  ]
 }

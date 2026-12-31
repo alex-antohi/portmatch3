@@ -124,7 +124,10 @@
    "cfast": "CFast",
    "xqd": "XQD",
    "cfexpress_a": "CFexpress tip A",
-   "cfexpress_b": "CFexpress tip B"
+   "cfexpress_b": "CFexpress tip B",
+   "sxs": "SxS",
+   "axs": "AxS",
+   "sr_memory": "SRMemory"
   },
   "mount_prod": {
    "canon_ef": "Canon EF",
@@ -153,11 +156,12 @@
    "t2": "T2",
    "samsung_nx": "Samsung NX",
    "leica_r": "Leica R",
-   "hasselblad": "Hasselblad",
    "c_mount": "C-mount",
    "contax_g": "Contax G",
    "konica_ar": "Konica AR",
-   "pl": "PL"
+   "pl": "PL",
+   "hasselblad_v": "Hasselblad V",
+   "hasselblad_x": "Hasselblad X (XCD)"
   },
   "light_prod": {
    "bowens": "Bowens",
@@ -179,7 +183,10 @@
    "cfast": "CFast",
    "xqd": "XQD",
    "cfexpress_a": "CFexpress tip A",
-   "cfexpress_b": "CFexpress tip B"
+   "cfexpress_b": "CFexpress tip B",
+   "sxs": "SxS",
+   "axs": "AxS",
+   "sr_memory": "SRMemory"
   },
   "sensor_prod": {
    "full_frame": "full frame",
@@ -1330,10 +1337,18 @@
     {
      "when": {
       "p": "sp.lens_mount",
-      "includes": "hasselblad"
+      "includes": "hasselblad_v"
      },
      "lvl": "block",
-     "msg": "Nu se potrivește: obiectivul are montură Hasselblad, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+     "msg": "Nu se potrivește: obiectivul are montură Hasselblad V, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
+    },
+    {
+     "when": {
+      "p": "sp.lens_mount",
+      "includes": "hasselblad_x"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: obiectivul are montură Hasselblad X, aparatul tău are {h.camera_mount|lab:camera_mount}; nu se montează direct."
     },
     {
      "when": {
@@ -1718,10 +1733,18 @@
     {
      "when": {
       "p": "sp.adapt_camera",
-      "includes": "hasselblad"
+      "includes": "hasselblad_v"
      },
      "lvl": "block",
-     "msg": "Nu se potrivește: partea spre aparat este pentru Hasselblad, tu ai {h.camera_mount|lab:camera_mount}."
+     "msg": "Nu se potrivește: partea spre aparat este pentru Hasselblad V V, tu ai {h.camera_mount|lab:camera_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_camera",
+      "includes": "hasselblad_x"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre aparat este pentru Hasselblad X X, tu ai {h.camera_mount|lab:camera_mount}."
     },
     {
      "when": {
@@ -1832,7 +1855,8 @@
    "evidence_ids": [
     "canon-adapter-efr",
     "sony-a-needs-adapter",
-    "nikon-ftz-limit"
+    "nikon-ftz-limit",
+    "nikon-ftz-body"
    ],
    "evidence_url": "https://www.canon-europe.com/lenses/compatibility/",
    "evidence_quote": "The standard Mount Adapter EF-EOS R allows EF, EF-S, TS-E and MP-E lenses"
@@ -2071,10 +2095,18 @@
     {
      "when": {
       "p": "sp.adapt_lens",
-      "includes": "hasselblad"
+      "includes": "hasselblad_v"
      },
      "lvl": "block",
-     "msg": "Nu se potrivește: partea spre obiectiv este pentru Hasselblad, tu ai {h.lens_mount|lab:lens_mount}."
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Hasselblad V V, tu ai {h.lens_mount|lab:lens_mount}."
+    },
+    {
+     "when": {
+      "p": "sp.adapt_lens",
+      "includes": "hasselblad_x"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: partea spre obiectiv este pentru Hasselblad X X, tu ai {h.lens_mount|lab:lens_mount}."
     },
     {
      "when": {
@@ -2186,7 +2218,8 @@
     "canon-adapter-efr",
     "sony-a-needs-adapter",
     "nikon-ftz-limit",
-    "nikon-ftz-damage"
+    "nikon-ftz-damage",
+    "nikon-ftz-body"
    ],
    "evidence_url": "https://www.canon-europe.com/lenses/compatibility/",
    "evidence_quote": "The standard Mount Adapter EF-EOS R allows EF, EF-S, TS-E and MP-E lenses"
@@ -4417,7 +4450,7 @@
     "pana-blf19"
    ],
    "evidence_url": "https://cam.start.canon/en/C003/manual/html/UG-01_Preparations_0030.html",
-   "evidence_quote": "You cannot use batteries other than Battery Pack LP-E6P / LP-E6NH / LP-E6N"
+   "evidence_quote": "You cannot use batteries other than Battery Pack LP-E6P/LP-E6NH/LP-E6N/LP-E6"
   },
   {
    "id": "charger_code",
