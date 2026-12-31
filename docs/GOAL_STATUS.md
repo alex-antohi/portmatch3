@@ -1592,3 +1592,20 @@ Written by independent subagents from the raw pages only (no rules read), 50 cas
 | b09 | bike | 31 | 2 |
 
 The 4 false allows are warnings where the set wants a block. The lead read the lost cases as error classes and gave the classes (not the cases) to the fix agents, so a later result on these sets is a weaker proof; a new independent set is needed for a clean one. p07 (3dprint) and q01 (aquarium) run after the fixes of those packs.
+
+## Reviews of the new markets (independent agents, 2026-12-31)
+Each review read real products and the verdicts of the engine. The first table of this file holds the current numbers.
+
+| market | round | result | what it found | what was done |
+|---|---|---|---|---|
+| electronics | 1 | FAIL | false fits | fixed, test first |
+| electronics | 2 | FAIL | one false fit (a case with two GPU limits read as one); the markup count in `feed_readiness` was false | fixed; the false file was removed later |
+| electronics | 3 (last) | the 10 lines pass | the missing count of `m2` held drives that are not M.2; a stale `feed_readiness` file | fixed in f1df170 and 5e7295e; no review after the fix |
+| pets | 1 | FAIL | 2 false fits, about 17 products with false or unsafe blocks | fixed, test first |
+| pets | 2 | FAIL | no false fit; `species` counted our own misses as shop gaps; two kinds of false block | fixed; `species` missing fell from 27.7 to 5.4 % |
+| pets | 3 (last) | FAIL on line 9 | held-out d04: 4 false allows, d06: 3 (all are warnings where the set wants a block) | open: a block there has no sourced limit |
+| chainsaw | 1 | the 10 lines pass | 18 wrong roles, two ports with wrong missing counts | fixed in 3a0ba2f |
+| chainsaw | 2 | PASS | 0 false fits in about 170 read; two single products with a false block; one wrong buyer text | fixed in 7f00faa |
+
+`electronics` and `pets` come from the reserve list of the goal file. `chainsaw` is the choice of the lead: Alex has not confirmed it.
+Only 11.6 % of the pet girth ranges on the pages say if the number is neck or chest. The port `circ_cm` counts that as missing.
