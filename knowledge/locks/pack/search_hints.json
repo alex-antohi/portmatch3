@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\bcilindru\\b.*\\b(?:yale|kale|abus|cisa|mottura)\\b",
+  "msg": "Cilindrul se alege după cele două laturi, măsurate de la șurubul din mijloc, nu după marcă."
+ }
+]

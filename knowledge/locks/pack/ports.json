@@ -1,0 +1,198 @@
+[
+ {
+  "key": "cyl_out_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "latura exterioară a cilindrului tău, de la șurub",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_in_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "latura interioară a cilindrului tău, de la șurub",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_size",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimile cilindrului tău",
+  "label_product_ro": "lungimile celor două laturi",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_a_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "prima latură a cilindrului",
+  "label_product_ro": "prima latură",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_b_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "a doua latură a cilindrului",
+  "label_product_ro": "a doua latură",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_knob_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "latura cu buton",
+  "label_product_ro": "latura cu buton",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_sided",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "latură protejată",
+  "label_product_ro": "o latură protejată",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_kind",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul cilindrului tău",
+  "label_product_ro": "tipul cilindrului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "cyl_cam",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "cama cilindrului tău",
+  "label_product_ro": "cama",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.cylinder": "offer"
+  }
+ },
+ {
+  "key": "interax_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "interaxul ușii tale (mâner - cilindru)",
+  "label_product_ro": "interaxul",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.plate_handle": "offer",
+   "locks.mortise_lock": "offer"
+  }
+ },
+ {
+  "key": "backset_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "axa broaștei tale (de la placa frontală)",
+  "label_product_ro": "axa broaștei",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.mortise_lock": "offer"
+  }
+ },
+ {
+  "key": "key_hole",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "orificiul de la ușa ta",
+  "label_product_ro": "tipul orificiului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.plate_handle": "offer",
+   "locks.mortise_lock": "offer"
+  }
+ },
+ {
+  "key": "spindle_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "axul pătrat al mânerului tău",
+  "label_product_ro": "axul pătrat",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.plate_handle": "offer",
+   "locks.mortise_lock": "offer",
+   "locks.rosette_handle": "offer"
+  }
+ },
+ {
+  "key": "pull_cc_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "distanța dintre șuruburile mânerului tău",
+  "label_product_ro": "distanța dintre găuri",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.furniture_pull": "offer"
+  }
+ },
+ {
+  "key": "slide_len_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea glisierei tale",
+  "label_product_ro": "lungimea glisierei",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.drawer_slide": "offer"
+  }
+ },
+ {
+  "key": "slide_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "felul de montaj",
+  "label_product_ro": "montaj",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.drawer_slide": "offer"
+  }
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "units": [
+  "mm",
+  "cm",
+  "kg"
+ ],
+ "cues": [
+  "\\binterax\\w*|\\bentrax\\b|\\bbackset\\b|\\bdornmas\\b|\\baxa?\\b|\\bpatrat\\w*",
+  "\\bpz\\b|\\bbb\\b|\\bwc\\b|\\bcilindr\\w*|\\bbuton\\b|\\bsemicilindru\\b",
+  "\\b\\d{2}\\s?[/x+]\\s?\\d{2,3}\\b|roata\\s+dintata|pinion",
+  "intre\\s+gauri|distanta\\s+\\w*\\s*gauri|sub\\s?sertar|\\bglisier\\w*"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-31 with the locks pack"
+}

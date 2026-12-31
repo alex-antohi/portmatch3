@@ -1,0 +1,75 @@
+{
+ "drop": "(?:amortizor|inchizator|brat)\\w*\\s+(?:(?:hidraulic|automat)\\s+)?(?:de\\s+|pentru\\s+)?(?:usa|usi)\\b|\\bamortizor\\w*\\s+hidraulic|\\blacat\\w*|\\b(?:maner|cremon)\\w*\\b.*\\b(?:fereastr\\w*|ferestr\\w*|geam\\w*|termopan\\w*\\s+fereastra)|\\bcremon\\w*|^(?:set\\s+)?(?:\\d+\\s+)?balama\\w*|^(?:set\\s+)?balamale|\\bbroas[ct]\\w*\\b.*\\baplicat\\w*|\\byal[ae]\\s+aplicat\\w*|\\b(?:broasc\\w*|cilindr\\w*|butuc\\w*|incuietoare\\w*|yal[ae])\\b.*\\b(?:mobil[ae]|mobilier|dulap\\w*|sertar\\w*|vitrin\\w*|birou|fiset\\w*)\\b|\\b(?:cutie|cutii)\\s+(?:de\\s+)?(?:posta\\w*|scrisori)|^(?:set\\s+)?(?:broasc\\w*\\s+)?multi\\s?punct\\w*|\\bbroasc\\w*\\s+(?:\\w+\\s+)?(?:in\\s+mai\\s+)?multipunct\\w*|\\bferonerie\\s+multipunct|\\bsmart\\b|\\bbiometric|\\bamprenta\\s+digital\\w*|\\b(?:yal[ae]|broasc\\w*|incuietoare\\w*)\\b.*\\bamprent\\w*|\\bcu\\s+cod\\b|\\byal[ae]\\s+(?:electronic|inteligent|digital)\\w*|\\byal[ae]\\s+electr\\w+|\\bcontraplac\\w*\\s+electric\\w*|\\bincuietoare\\w*\\s+electr\\w+|\\belectromagnet\\w*|\\bchei[ae]?\\s+(?:brut\\w*|semifabricat\\w*)|\\bsemifabricat\\w*\\s+chei|\\bbuton\\w*\\s+(?:de\\s+)?(?:mobil\\w*|sertar\\w*|dulap\\w*|mobilier)|\\b(?:auto|contact\\w*\\s+pornire|portiera)\\b|cilindr\\w*\\s+(?:hidraulic|compactor|pneumatic|de\\s+frana|receptor)|^(?:set\\s+)?(?:(?:\\d+\\s+)?rozet\\w*|capac\\w*)\\b(?!.*\\bmaner)|^(?:set\\s+)?sild\\w*\\s+(?:pentru\\s+)?cilindr\\w*|^(?:set\\s+)?(?:ax|tija)(?:ul)?\\s+(?:patrat\\w*|maner|clanta)|\\b(?:yal[ae]|incuietoare\\w*)\\s+cu\\s+came|\\bcam\\s?lock\\b|\\b(?:adeziv|aracet|clei)\\b|\\b(?:automatizare|motor|kit)\\b.*\\bpoart\\w*|\\bdeschizator\\w*\\s+(?:de\\s+)?poart\\w*|\\b(?:surubelnit|burghiu|freza|sablon|dispozitiv|extractor|trusa)\\w*|\\bcilindr\\w*\\s+(?:oval|rotund)\\w*|\\b(?:oval|rotund)\\w*\\s+cilindr|\\b(?:sigurant[ae]\\s+auto|cheder|opritor\\w*|vizor\\w*)\\b|\\bbroas\\w*\\s+cu\\s+cilindru\\s+(?:si\\s+)?cama\\b",
+ "categories": [
+  {
+   "re": "maner\\w* (?:si buton\\w* )?(?:de )?mobil|maner si buton|manere si butoni|^manere (?:albe|aluminiu|antichizate|aurii|cromate|inox|negre)\\b|^manere$",
+   "role": "furniture_pull"
+  },
+  {
+   "re": "\\bglisier",
+   "role": "drawer_slide"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:semi\\s?-?cilindr\\w*|cilindr\\w*|butuc\\w*|semibutuc\\w*)\\b|^(?:set\\s+)?yala\\s+cilindr",
+   "role": "cylinder",
+   "unless": "\\b(?:roata|biciclet\\w*|drujb\\w*|motor|compresor|gaz|butelie|frana|ambreiaj|mat[ae]|lumanar\\w*|beton|filtr\\w*)\\b"
+  },
+  {
+   "re": "^(?:set\\s+)?(?:broasca|broaste)\\b|^(?:set\\s+)?incuietoare\\s+(?:ingropat|ingropabil)",
+   "role": "mortise_lock",
+   "unless": "testoas|jucarie|decor|gradina|figurin"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:glisier\\w*|culis[ae]\\s+(?:de\\s+)?sertar)",
+   "role": "drawer_slide",
+   "unless": "\\busa\\b|\\busi\\b|poart|geam|auto|scaun|cnc|liniar"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:maner\\w*|clant\\w*|garnitur[ae]\\s+(?:de\\s+)?maner\\w*)\\b.*\\brozet\\w*",
+   "role": "rosette_handle",
+   "unless": "\\bmobil(?:a|ier)\\b|sertar|dulap|fereastr|ferestr|geam|\\bsild"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:maner\\w*|clant\\w*|garnitur[ae]\\s+(?:de\\s+)?maner\\w*)\\b.*\\b(?:sild\\w*|pz|bb|interax)\\b|^(?:set\\s+)?sild\\w*\\b.*(?:maner|clant|interax|\\bpz\\b|\\bbb\\b)",
+   "role": "plate_handle",
+   "unless": "\\bmobil(?:a|ier)\\b|sertar|dulap|bucatari|fereastr|ferestr|geam|rozet|glisant|frigider|cuptor|poarta\\s+garaj"
+  },
+  {
+   "re": "^(?:set\\s+)?(?:maner|clant)\\w*\\b",
+   "page_re": "tip(?: maner| montaj)?: (?:maner )?(?:cu |pe )?sild",
+   "role": "plate_handle",
+   "unless": "\\bmobil(?:a|ier)\\b|sertar|dulap|bucatari|fereastr|ferestr|rozet|glisant|spatial|tragator|scoica"
+  },
+  {
+   "re": "^(?:set\\s+)?maner\\w*\\s+(?:de\\s+)?usa\\s+(?:termopan|pvc)",
+   "page_re": "\\binterax\\b",
+   "role": "plate_handle",
+   "unless": "scoica|spatial|tragator|rozet|balcon"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?maner\\w*\\b.*(?:\\bmobil\\w*|\\bsertar\\w*|\\bdulap\\w*|\\bbucatari\\w*)",
+   "role": "furniture_pull",
+   "unless": "\\bbuton\\b|\\bsild|rozet|\\busa\\b|\\busi\\b|fereastr|geam|frigider|cuptor|cada|valiza|unealt|ingropat"
+  }
+ ],
+ "veto": [
+  {
+   "role": "cylinder",
+   "re": "\\bbroasc\\w*\\b.*\\b(?:cu|\\+)\\s+cilindr|^(?:set\\s+)?broasc",
+   "to": "mortise_lock"
+  },
+  {
+   "role": "furniture_pull",
+   "re": "\\bbuton\\w*\\b(?!.*\\bmaner)|^buton|maner\\s+buton|\\busa\\b|\\busi\\b|\\bsild|rozet|fereastr|ferestr|frigider|cuptor|\\bcada\\b|unealt|\\bcant\\b|\\bprofil|ingropat|\\bcuier|agatat",
+   "to": "uncertain"
+  },
+  {
+   "role": "drawer_slide",
+   "re": "^(?:cuplaj|organizator|suport|amortizor|opritor|distantier|adaptor|separator|clips|dispozitiv)|\\busa\\b|\\busi\\b|poart|geam|tastatur",
+   "to": "uncertain"
+  }
+ ],
+ "suspect": []
+}

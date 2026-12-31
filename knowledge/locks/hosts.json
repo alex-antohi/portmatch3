@@ -1,0 +1,137 @@
+{
+ "market": "locks",
+ "note": "Typical reference buyers for tests; values are measured on the old part, the sources say what such a slot means.",
+ "slots_of_the_market": [
+  "backset_mm",
+  "cyl_cam",
+  "cyl_in_mm",
+  "cyl_kind",
+  "cyl_out_mm",
+  "interax_mm",
+  "key_hole",
+  "pull_cc_mm",
+  "slide_len_mm",
+  "spindle_mm"
+ ],
+ "hosts": {
+  "Cilindru 30/40, cu cheie pe ambele părți": {
+   "cyl_out_mm": 30,
+   "cyl_in_mm": 40,
+   "cyl_kind": "key_key",
+   "cyl_cam": "standard"
+  },
+  "Cilindru 40/30, cu buton": {
+   "cyl_out_mm": 40,
+   "cyl_in_mm": 30,
+   "cyl_kind": "key_knob"
+  },
+  "Cilindru 35/35": {
+   "cyl_out_mm": 35,
+   "cyl_in_mm": 35
+  },
+  "Cilindru 45/60": {
+   "cyl_out_mm": 45,
+   "cyl_in_mm": 60
+  },
+  "Cilindru 30/30 cu roată dințată": {
+   "cyl_out_mm": 30,
+   "cyl_in_mm": 30,
+   "cyl_cam": "gear"
+  },
+  "Broască 45/85 cu cilindru": {
+   "backset_mm": 45,
+   "interax_mm": 85,
+   "key_hole": "pz"
+  },
+  "Broască 50/72 cheie obișnuită": {
+   "backset_mm": 50,
+   "interax_mm": 72,
+   "key_hole": "bb",
+   "spindle_mm": 8
+  },
+  "Broască 90 cheie obișnuită": {
+   "backset_mm": 50,
+   "interax_mm": 90,
+   "key_hole": "bb"
+  },
+  "Mâner pe șild 85 cu cilindru": {
+   "interax_mm": 85,
+   "key_hole": "pz",
+   "spindle_mm": 8
+  },
+  "Mâner pe șild 72 cheie obișnuită": {
+   "interax_mm": 72,
+   "key_hole": "bb"
+  },
+  "Mâner mobilă 96": {
+   "pull_cc_mm": 96
+  },
+  "Mâner mobilă 128": {
+   "pull_cc_mm": 128
+  },
+  "Mâner mobilă 160": {
+   "pull_cc_mm": 160
+  },
+  "Glisieră 450": {
+   "slide_len_mm": 450
+  }
+ },
+ "host_sources": {
+  "Cilindru 30/40, cu cheie pe ambele părți": [
+   "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus"
+  ],
+  "Cilindru 40/30, cu buton": [
+   "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus"
+  ],
+  "Cilindru 35/35": [
+   "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus"
+  ],
+  "Cilindru 45/60": [
+   "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus"
+  ],
+  "Cilindru 30/30 cu roată dințată": [
+   "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus"
+  ],
+  "Broască 45/85 cu cilindru": [
+   "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "https://www.baunetzwissen.de/glossar/e/entfernung-47443?thema=beschlaege"
+  ],
+  "Broască 50/72 cheie obișnuită": [
+   "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "https://www.baunetzwissen.de/glossar/e/entfernung-47443?thema=beschlaege"
+  ],
+  "Broască 90 cheie obișnuită": [
+   "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "https://www.baunetzwissen.de/glossar/e/entfernung-47443?thema=beschlaege"
+  ],
+  "Mâner pe șild 85 cu cilindru": [
+   "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "https://www.baunetzwissen.de/glossar/e/entfernung-47443?thema=beschlaege"
+  ],
+  "Mâner pe șild 72 cheie obișnuită": [
+   "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "https://www.baunetzwissen.de/glossar/e/entfernung-47443?thema=beschlaege"
+  ],
+  "Mâner mobilă 96": [
+   "https://www.libertyhardware.com/blogs/faqs/what-is-the-difference-between-overall-length-and-center-to-center-of-a-cabinet-pull-where-can-i-find-this-information",
+   "https://shop.hettich.com/us_EN/ProDecor-handle-collection/DELUXE-style-world/Handle-Intra,-drill-hole-spacing-192-mm,-L-204-mm,-W-25-mm,-H-26-mm,-gloss-chrome-plated-matt-chrome-plated/p/9113800"
+  ],
+  "Mâner mobilă 128": [
+   "https://www.libertyhardware.com/blogs/faqs/what-is-the-difference-between-overall-length-and-center-to-center-of-a-cabinet-pull-where-can-i-find-this-information",
+   "https://shop.hettich.com/us_EN/ProDecor-handle-collection/DELUXE-style-world/Handle-Intra,-drill-hole-spacing-192-mm,-L-204-mm,-W-25-mm,-H-26-mm,-gloss-chrome-plated-matt-chrome-plated/p/9113800"
+  ],
+  "Mâner mobilă 160": [
+   "https://www.libertyhardware.com/blogs/faqs/what-is-the-difference-between-overall-length-and-center-to-center-of-a-cabinet-pull-where-can-i-find-this-information",
+   "https://shop.hettich.com/us_EN/ProDecor-handle-collection/DELUXE-style-world/Handle-Intra,-drill-hole-spacing-192-mm,-L-204-mm,-W-25-mm,-H-26-mm,-gloss-chrome-plated-matt-chrome-plated/p/9113800"
+  ],
+  "Glisieră 450": [
+   "https://s3.amazonaws.com/s3-absupply-net/pdf/baersupply/blum-bpzrm000410.pdf",
+   "https://www.grass.eu/katalog/bewegungs-systeme-2021-22/391/"
+  ]
+ }
+}

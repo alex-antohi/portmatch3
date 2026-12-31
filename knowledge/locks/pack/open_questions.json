@@ -1,0 +1,22 @@
+[
+ {
+  "rule": "cyl_cam",
+  "text": "Does a maker say that a gear cam cylinder cannot work in a standard lock?",
+  "why": "No quote says it: the rule only warns."
+ },
+ {
+  "rule": "key_hole",
+  "text": "Is there a second strong source that a BB or blind plate takes no cylinder?",
+  "why": "The block rests on a maker page and a dealer article that assign the codes to lock types."
+ },
+ {
+  "rule": "backset",
+  "text": "Do two sources say that the handle and the key hole move with another backset?",
+  "why": "No source says both: the rule warns."
+ },
+ {
+  "rule": "cyl_size",
+  "text": "Which number of a split is outside?",
+  "why": "Makers differ: the order is free only for a key-key cylinder."
+ }
+]

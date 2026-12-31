@@ -1,0 +1,24 @@
+{
+ "note": "every part depends on the door or the furniture of the person who gets it",
+ "host_roles": [
+  "cylinder",
+  "drawer_slide",
+  "furniture_pull",
+  "mortise_lock",
+  "plate_handle",
+  "rosette_handle"
+ ],
+ "host_brands": [
+  "yale",
+  "kale",
+  "abus",
+  "cisa",
+  "mottura",
+  "hoppe",
+  "blum",
+  "hettich"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "O piesă de feronerie depinde de ușa sau mobila celui care o primește. Află întâi măsurile piesei vechi."
+}

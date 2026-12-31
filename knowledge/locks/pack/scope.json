@@ -1,0 +1,10 @@
+{
+ "in_scope": [
+  "cylinder",
+  "drawer_slide",
+  "furniture_pull",
+  "mortise_lock",
+  "plate_handle",
+  "rosette_handle"
+ ]
+}

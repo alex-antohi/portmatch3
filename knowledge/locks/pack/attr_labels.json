@@ -1,0 +1,16 @@
+{
+ "cyl_size": "lungimile celor două laturi",
+ "cyl_a_mm": "prima latură",
+ "cyl_b_mm": "a doua latură",
+ "cyl_knob_mm": "latura cu buton",
+ "cyl_sided": "o latură protejată",
+ "cyl_kind": "tipul cilindrului",
+ "cyl_cam": "cama",
+ "interax_mm": "interaxul",
+ "backset_mm": "axa broaștei",
+ "key_hole": "tipul orificiului",
+ "spindle_mm": "axul pătrat",
+ "pull_cc_mm": "distanța dintre găuri",
+ "slide_len_mm": "lungimea glisierei",
+ "slide_mount": "montaj"
+}

@@ -1,0 +1,13 @@
+{
+ "consumable": [],
+ "host": [],
+ "component": [
+  "locks.cylinder",
+  "locks.mortise_lock",
+  "locks.plate_handle",
+  "locks.rosette_handle",
+  "locks.furniture_pull",
+  "locks.drawer_slide"
+ ],
+ "tool": []
+}

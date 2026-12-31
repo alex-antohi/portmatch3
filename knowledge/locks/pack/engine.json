@@ -1,0 +1,888 @@
+{
+ "version": 2,
+ "main_slots": [
+  "size",
+  "interax",
+  "backset",
+  "key_hole",
+  "pull_cc",
+  "slide_len"
+ ],
+ "labels": {
+  "cyl_kind": {
+   "key_key": "cheie pe ambele părți",
+   "key_knob": "cu buton",
+   "half": "semicilindru (o singură parte)"
+  },
+  "cyl_cam": {
+   "standard": "camă standard",
+   "gear": "camă cu roată dințată"
+  },
+  "key_hole": {
+   "pz": "cilindru",
+   "bb": "cheie obișnuită",
+   "wc": "WC / baie",
+   "blind": "fără orificiu"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează măsurile piesei vechi: cilindrul, interaxul și axa broaștei, distanța dintre găuri sau lungimea glisierei.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se compară cu acest produs."
+ },
+ "rules": [
+  {
+   "id": "cyl_size",
+   "kind": "table",
+   "slot": "size",
+   "roles": [
+    "cylinder"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.cyl_out_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.cyl_in_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.cyl_kind",
+      "truthy": true
+     },
+     {
+      "p": "h.cyl_cam",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "any": [
+       {
+        "p": "h.cyl_out_mm",
+        "empty": true
+       },
+       {
+        "p": "h.cyl_in_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează ambele laturi ale cilindrului tău, măsurate de la șurubul din mijloc."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.cyl_a_mm",
+        "empty": true
+       },
+       {
+        "p": "sp.cyl_b_mm",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar lungimea fiecărei laturi a cilindrului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "sp.cyl_a_mm",
+          "eq": {
+           "path": "h.cyl_out_mm"
+          }
+         },
+         {
+          "p": "sp.cyl_b_mm",
+          "eq": {
+           "path": "h.cyl_in_mm"
+          }
+         }
+        ]
+       },
+       {
+        "p": "sp.cyl_a_mm",
+        "eq": {
+         "path": "sp.cyl_b_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm, ambele laturi ca la cilindrul tău."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_knob_mm",
+        "eq": {
+         "path": "h.cyl_in_mm"
+        }
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "p": "sp.cyl_a_mm",
+            "eq": {
+             "path": "h.cyl_out_mm"
+            }
+           },
+           {
+            "p": "sp.cyl_b_mm",
+            "eq": {
+             "path": "h.cyl_in_mm"
+            }
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "sp.cyl_a_mm",
+            "eq": {
+             "path": "h.cyl_in_mm"
+            }
+           },
+           {
+            "p": "sp.cyl_b_mm",
+            "eq": {
+             "path": "h.cyl_out_mm"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm, cu butonul pe latura interioară de {sp.cyl_knob_mm|fmt} mm, ca la cilindrul tău."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "p": "sp.cyl_a_mm",
+            "eq": {
+             "path": "h.cyl_out_mm"
+            }
+           },
+           {
+            "p": "sp.cyl_b_mm",
+            "eq": {
+             "path": "h.cyl_in_mm"
+            }
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "sp.cyl_a_mm",
+            "eq": {
+             "path": "h.cyl_in_mm"
+            }
+           },
+           {
+            "p": "sp.cyl_b_mm",
+            "eq": {
+             "path": "h.cyl_out_mm"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "sp.cyl_kind",
+        "eq": "key_key"
+       },
+       {
+        "p": "sp.cyl_sided",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm, cilindru cu cheie pe ambele părți; se poate monta în orice sens."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.cyl_a_mm",
+          "eq": {
+           "path": "h.cyl_out_mm"
+          }
+         },
+         {
+          "p": "sp.cyl_b_mm",
+          "eq": {
+           "path": "h.cyl_in_mm"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.cyl_a_mm",
+          "eq": {
+           "path": "h.cyl_in_mm"
+          }
+         },
+         {
+          "p": "sp.cyl_b_mm",
+          "eq": {
+           "path": "h.cyl_out_mm"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: dimensiunile {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm sunt ca la tine, dar pagina nu spune care latură este spre interior."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: cilindrul are {sp.cyl_a_mm|fmt}/{sp.cyl_b_mm|fmt} mm, al tău are {h.cyl_out_mm|fmt}/{h.cyl_in_mm|fmt} mm. Poate ieși în afară sau poate sta îngropat; producătorii cer să nu iasă cu mai mult de 3 mm. Măsoară de la șurubul din mijloc."
+    }
+   ],
+   "evidence_id": "abus-measure",
+   "evidence_ids": [
+    "abus-measure",
+    "abus-notation",
+    "abus-protrude",
+    "wink-protrude",
+    "wink-center",
+    "yale-protrude",
+    "yale-order",
+    "canton-knob",
+    "canton-dir",
+    "tonitec-k"
+   ],
+   "evidence_url": "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "evidence_quote": "measure the length of the cylinder from the centre of the screw",
+   "src": {
+    "text": "Fiecare latură se măsoară de la șurubul din mijloc."
+   }
+  },
+  {
+   "id": "cyl_kind",
+   "kind": "table",
+   "slot": "kind",
+   "roles": [
+    "cylinder"
+   ],
+   "basis": "physical",
+   "applies": {
+    "all": [
+     {
+      "p": "h.cyl_kind",
+      "truthy": true
+     },
+     {
+      "p": "sp.cyl_kind",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.cyl_kind",
+      "eq": {
+       "path": "h.cyl_kind"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {h.cyl_kind|lab:cyl_kind}, ca al tău."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: este alt tip de cilindru ({sp.cyl_kind|lab:cyl_kind}) decât al tău ({h.cyl_kind|lab:cyl_kind})."
+    }
+   ],
+   "evidence_id": "canton-knob",
+   "evidence_ids": [
+    "canton-knob",
+    "tonitec-k"
+   ],
+   "evidence_url": "https://cantonlock.com/de/news/euro-cylinder-with-thumbturn-which-side-length-split/",
+   "evidence_quote": "Beim Knaufzylinder sitzt der Knauf immer innen, auf der gesicherten Seite.",
+   "src": {
+    "text": "Butonul stă pe latura interioară."
+   }
+  },
+  {
+   "id": "cyl_cam",
+   "kind": "table",
+   "slot": "cam",
+   "roles": [
+    "cylinder"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.cyl_cam",
+      "truthy": true
+     },
+     {
+      "p": "sp.cyl_cam",
+      "eq": "gear"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cyl_cam",
+        "truthy": true
+       },
+       {
+        "p": "sp.cyl_cam",
+        "eq": {
+         "path": "h.cyl_cam"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {h.cyl_cam|lab:cyl_cam}, ca al tău."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cyl_cam",
+        "eq": "gear"
+       },
+       {
+        "p": "sp.cyl_cam",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune că cilindrul are camă cu roată dințată."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_cam",
+        "eq": "gear"
+       },
+       {
+        "p": "h.cyl_cam",
+        "eq": "standard"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: camul cu roată dințată este alt tip: verifică broasca."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_cam",
+        "eq": "standard"
+       },
+       {
+        "p": "h.cyl_cam",
+        "eq": "gear"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: camul cu roată dințată este alt tip: verifică broasca."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cyl_cam",
+        "eq": "gear"
+       },
+       {
+        "p": "h.cyl_cam",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: cilindrul are camă cu roată dințată; verifică dacă broasca ta o cere."
+    }
+   ],
+   "evidence_id": "dk-cog",
+   "evidence_ids": [
+    "dk-cog",
+    "dk-special",
+    "lh-stdfail",
+    "lh-like",
+    "lk-gear",
+    "fuhr-fzg"
+   ],
+   "evidence_url": "https://my.dormakaba.com/medias/dormakaba-special-function-serrated-keys-solution-brochure-en.pdf?context=bWFzdGVyfHJvb3R8MTAyMjY2NnxhcHBsaWNhdGlvbi9wZGZ8aDQ0L2hkZC85MDI2OTE5MjM1NjE0LnBkZnw5MmFlODA5OWM0OGZjNDE5MGIwYjNmYjgyMzc5NDhkODZkYjQyYWU2ZDRkNGNkZjJiZDU4Zjc5NGYzYmRjNjhj",
+   "evidence_quote": "With a cylinder with cogwheel cam, the cam is designed like a pinion",
+   "src": {
+    "text": "Cama cu roată dințată este pentru broaște speciale."
+   }
+  },
+  {
+   "id": "interax",
+   "kind": "table",
+   "slot": "interax",
+   "roles": [
+    "plate_handle",
+    "mortise_lock"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.interax_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.backset_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.key_hole",
+      "truthy": true
+     },
+     {
+      "p": "h.spindle_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.interax_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează distanța dintre centrul mânerului și centrul cilindrului sau al cheii (interax)."
+    },
+    {
+     "when": {
+      "p": "sp.interax_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar interaxul."
+    },
+    {
+     "when": {
+      "p": "sp.interax_mm",
+      "eq": {
+       "path": "h.interax_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: interax {sp.interax_mm|fmt} mm, ca la ușa ta."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: interaxul este {sp.interax_mm|fmt} mm, la ușa ta este {h.interax_mm|fmt} mm."
+    }
+   ],
+   "evidence_id": "yale-centres",
+   "evidence_ids": [
+    "yale-centres",
+    "hh-pz",
+    "aw-plate",
+    "bn-din18251",
+    "bn-entfernung"
+   ],
+   "evidence_url": "http://mpc.assaabloy.com/yalefile//Fetchfile.aspx?id=14396&dl=1",
+   "evidence_quote": "must be 92mm for Yale Doormaster™ Professional to fit the door.",
+   "src": {
+    "text": "Interaxul trebuie să fie același ca la piesa veche."
+   }
+  },
+  {
+   "id": "backset",
+   "kind": "table",
+   "slot": "backset",
+   "roles": [
+    "mortise_lock"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.interax_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.backset_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.key_hole",
+      "truthy": true
+     },
+     {
+      "p": "h.spindle_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.backset_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează distanța de la placa frontală la centrul cilindrului (axa broaștei)."
+    },
+    {
+     "when": {
+      "p": "sp.backset_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar axa (backset) broaștei."
+    },
+    {
+     "when": {
+      "p": "sp.backset_mm",
+      "eq": {
+       "path": "h.backset_mm"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: axa de {sp.backset_mm|fmt} mm este ca a ta; verifică și placa frontală și caseta broaștei."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: axa este {sp.backset_mm|fmt} mm, a broaștei tale este {h.backset_mm|fmt} mm: mânerul și cheia ar ajunge în alt loc."
+    }
+   ],
+   "evidence_id": "yale-backset",
+   "evidence_ids": [
+    "yale-backset",
+    "yale-backset-def",
+    "lw-backset",
+    "bn-din18251"
+   ],
+   "evidence_url": "http://mpc.assaabloy.com/yalefile//Fetchfile.aspx?id=14396&dl=1",
+   "evidence_quote": "so if your existing lock is either of those backsets just choose",
+   "src": {
+    "text": "Axa se măsoară de la placa frontală."
+   }
+  },
+  {
+   "id": "key_hole",
+   "kind": "table",
+   "slot": "key_hole",
+   "roles": [
+    "plate_handle",
+    "mortise_lock"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.interax_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.backset_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.key_hole",
+      "truthy": true
+     },
+     {
+      "p": "h.spindle_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.key_hole",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: alege ce orificiu are ușa ta: cilindru, cheie obișnuită sau WC."
+    },
+    {
+     "when": {
+      "p": "sp.key_hole",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar tipul orificiului (cilindru, cheie obișnuită, WC)."
+    },
+    {
+     "when": {
+      "p": "sp.key_hole",
+      "eq": {
+       "path": "h.key_hole"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: orificiu pentru {sp.key_hole|lab:key_hole}, ca la tine."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.key_hole",
+        "in": [
+         "bb",
+         "blind"
+        ]
+       },
+       {
+        "p": "h.key_hole",
+        "eq": "pz"
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: piesa este pentru {sp.key_hole|lab:key_hole}, iar tu ai nevoie de loc pentru cilindru."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: piesa este pentru {sp.key_hole|lab:key_hole}, iar tu ai ales {h.key_hole|lab:key_hole}."
+    }
+   ],
+   "evidence_id": "abus-bb",
+   "evidence_ids": [
+    "abus-bb",
+    "abus-pz",
+    "abus-wc",
+    "em-lochung"
+   ],
+   "evidence_url": "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "evidence_quote": "BB: für Einstemmschlösser mit Buntbartschlüssel",
+   "src": {
+    "text": "PZ este pentru cilindru, BB pentru cheie obișnuită."
+   }
+  },
+  {
+   "id": "spindle",
+   "kind": "table",
+   "slot": "spindle",
+   "roles": [
+    "plate_handle",
+    "mortise_lock",
+    "rosette_handle"
+   ],
+   "basis": "physical",
+   "applies": {
+    "all": [
+     {
+      "p": "h.spindle_mm",
+      "truthy": true
+     },
+     {
+      "p": "sp.spindle_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.spindle_mm",
+        "eq": {
+         "path": "h.spindle_mm"
+        }
+       },
+       {
+        "p": "p.r",
+        "eq": "rosette_handle"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: axul de {sp.spindle_mm|fmt} mm este ca al tău; verifică și tipul de cheie și rozetele."
+    },
+    {
+     "when": {
+      "p": "sp.spindle_mm",
+      "eq": {
+       "path": "h.spindle_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: ax pătrat de {sp.spindle_mm|fmt} mm, ca al tău."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: axul pătrat este de {sp.spindle_mm|fmt} mm, al tău este de {h.spindle_mm|fmt} mm; verifică dacă ai nevoie de un manșon."
+    }
+   ],
+   "evidence_id": "abus-sleeve",
+   "evidence_ids": [
+    "abus-sleeve",
+    "abus-spindle-sizes",
+    "hoppe-sleeve-7"
+   ],
+   "evidence_url": "https://abus.com/int/Consumer/Door-security/Mortice-locks/Reducing-sleeve",
+   "evidence_quote": "from 10 to 8 mm or from 10 to 9 mm.",
+   "src": {
+    "text": "Axul și nuca broaștei se potrivesc sau cer un manșon."
+   }
+  },
+  {
+   "id": "pull_cc",
+   "kind": "table",
+   "slot": "pull_cc",
+   "roles": [
+    "furniture_pull"
+   ],
+   "basis": "physical",
+   "cases": [
+    {
+     "when": {
+      "p": "h.pull_cc_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează distanța dintre centrele celor două șuruburi."
+    },
+    {
+     "when": {
+      "p": "sp.pull_cc_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar distanța dintre găuri."
+    },
+    {
+     "when": {
+      "p": "sp.pull_cc_mm",
+      "eq": {
+       "path": "h.pull_cc_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: distanța dintre găuri {sp.pull_cc_mm|fmt} mm, ca la mobila ta."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: distanța dintre găuri este {sp.pull_cc_mm|fmt} mm, la mobila ta este {h.pull_cc_mm|fmt} mm."
+    }
+   ],
+   "evidence_id": "liberty-fit",
+   "evidence_ids": [
+    "liberty-fit",
+    "wayfair-replace",
+    "liberty-cc",
+    "hettich-spacing",
+    "s32-grid"
+   ],
+   "evidence_url": "https://www.libertyhardware.com/blogs/diy-design/how-to-choose-kitchen-cabinet-hardware",
+   "evidence_quote": "select a new pull that fits without drilling new holes.",
+   "src": {
+    "text": "Mânerul intră fără găuri noi doar la aceeași distanță între șuruburi."
+   }
+  },
+  {
+   "id": "slide_len",
+   "kind": "table",
+   "slot": "slide_len",
+   "roles": [
+    "drawer_slide"
+   ],
+   "basis": "physical",
+   "cases": [
+    {
+     "when": {
+      "p": "sp.slide_mount",
+      "eq": "undermount"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: glisieră montată sub sertar; sertarul are cerințe proprii, verifică fișa producătorului."
+    },
+    {
+     "when": {
+      "p": "h.slide_len_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează lungimea glisierei tale."
+    },
+    {
+     "when": {
+      "p": "sp.slide_len_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar lungimea glisierei."
+    },
+    {
+     "when": {
+      "p": "sp.slide_len_mm",
+      "eq": {
+       "path": "h.slide_len_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: lungime {sp.slide_len_mm|fmt} mm, ca a ta. Corpul mobilei trebuie să fie mai adânc decât glisiera."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: glisiera are {sp.slide_len_mm|fmt} mm, a ta are {h.slide_len_mm|fmt} mm. Corpul mobilei trebuie să fie mai adânc decât glisiera."
+    }
+   ],
+   "evidence_id": "blum-depth",
+   "evidence_ids": [
+    "blum-depth",
+    "grass-depth"
+   ],
+   "evidence_url": "https://s3.amazonaws.com/s3-absupply-net/pdf/baersupply/blum-bpzrm000410.pdf",
+   "evidence_quote": "Nominal Length Min. inside cabinet depth Nominal length",
+   "src": {
+    "text": "Adâncimea corpului trebuie să fie mai mare decât lungimea glisierei."
+   }
+  }
+ ]
+}

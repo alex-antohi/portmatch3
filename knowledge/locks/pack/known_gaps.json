@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "no_rule",
+  "intent": "locks.new_lock",
+  "detail": "The face plate and the case size are not read: a lock case never gets «se potrivește»."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "locks.new_handle",
+  "detail": "A handle on rosettes has no interax check; a matching spindle only warns."
+ },
+ {
+  "kind": "no_data",
+  "intent": "locks.new_cylinder",
+  "detail": "Pages often do not say which side is inside: an asymmetric cylinder is often unknown."
+ },
+ {
+  "kind": "no_role",
+  "intent": "locks.new_handle",
+  "detail": "Window handles, hinges, padlocks, door closers, rim and furniture locks get no role."
+ },
+ {
+  "kind": "no_data",
+  "intent": "locks.new_slide",
+  "detail": "Undermount slides are always unknown; slide load is not a rule."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "locks.new_cylinder",
+  "detail": "A total length alone is not compared (no rule and no quote for it)."
+ },
+ {
+  "kind": "no_data",
+  "intent": "locks.new_handle",
+  "detail": "A furniture handle size written only as «Dimensiune» or as a bare millimetre figure is not read as the hole distance."
+ },
+ {
+  "kind": "no_data",
+  "intent": "locks.new_cylinder",
+  "detail": "Some cylinder pages give no size in title, sheet or description."
+ }
+]

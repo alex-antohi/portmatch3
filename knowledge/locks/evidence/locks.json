@@ -1,0 +1,504 @@
+{
+ "format": 1,
+ "market": "locks",
+ "note": "Evidence for the locks market rules. Read with GET only on 2026-12-31; every quote was checked by script on the fetched page or PDF text (white space collapsed). Level = the level this quote helps to support; a block needs two domains, one a maker or a standards body.",
+ "quotes": [
+  {
+   "id": "abus-measure",
+   "url": "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "domain": "abus.com",
+   "quote": "measure the length of the cylinder from the centre of the screw",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-notation",
+   "url": "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "domain": "abus.com",
+   "quote": "The cylinder length, for example, is specified like this: 35/40.",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-protrude",
+   "url": "https://abus.com/uk/Consumer/Highlights/The-world-of-door-cylinders/Replace-and-maintain-door-cylinder",
+   "domain": "abus.com",
+   "quote": "the door cylinder must not protrude by more than 3 mm",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "wink-protrude",
+   "url": "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus",
+   "domain": "winkhaus.com",
+   "quote": "a locking cylinder should not protrude more than 3 millimetres.",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "wink-center",
+   "url": "https://www.winkhaus.com/en/winkhaus-magazin/so-bauen-und-messen-sie-einen-schliesszylinder-aus",
+   "domain": "winkhaus.com",
+   "quote": "the distance between the cylinder edge and the centre of the hole",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "yale-protrude",
+   "url": "https://yalehome.co.uk/support/product-support/cylinders/",
+   "domain": "yalehome.co.uk",
+   "quote": "For security purposes, ideally no more than 3mm.",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "yale-order",
+   "url": "https://yalehome.co.uk/support/product-support/cylinders/",
+   "domain": "yalehome.co.uk",
+   "quote": "the internal size is always stated first in the produ",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Yale UK order: internal first. Other makers/shops write outside first: order is not fixed."
+  },
+  {
+   "id": "dk-cog",
+   "url": "https://my.dormakaba.com/medias/dormakaba-special-function-serrated-keys-solution-brochure-en.pdf?context=bWFzdGVyfHJvb3R8MTAyMjY2NnxhcHBsaWNhdGlvbi9wZGZ8aDQ0L2hkZC85MDI2OTE5MjM1NjE0LnBkZnw5MmFlODA5OWM0OGZjNDE5MGIwYjNmYjgyMzc5NDhkODZkYjQyYWU2ZDRkNGNkZjJiZDU4Zjc5NGYzYmRjNjhj",
+   "domain": "my.dormakaba.com",
+   "quote": "With a cylinder with cogwheel cam, the cam is designed like a pinion",
+   "rules": [
+    "cyl_cam"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Says what a gear cam is and that it is for special multipoint locks; does not say that another cam fails."
+  },
+  {
+   "id": "dk-special",
+   "url": "https://my.dormakaba.com/medias/dormakaba-special-function-serrated-keys-solution-brochure-en.pdf?context=bWFzdGVyfHJvb3R8MTAyMjY2NnxhcHBsaWNhdGlvbi9wZGZ8aDQ0L2hkZC85MDI2OTE5MjM1NjE0LnBkZnw5MmFlODA5OWM0OGZjNDE5MGIwYjNmYjgyMzc5NDhkODZkYjQyYWU2ZDRkNGNkZjJiZDU4Zjc5NGYzYmRjNjhj",
+   "domain": "my.dormakaba.com",
+   "quote": "locking and unlocking with special multipoint locks even more convenient.",
+   "rules": [
+    "cyl_cam"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "lh-stdfail",
+   "url": "https://locksandhardware.co.uk/security-ironmongery/cylinder-locks/cog-cam-euro-cylinders/",
+   "domain": "locksandhardware.co.uk",
+   "quote": "standard cams won’t properly activate the gearbox mechanism.",
+   "rules": [
+    "cyl_cam"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Retailer. Direction: standard cylinder in a gear lock."
+  },
+  {
+   "id": "lh-like",
+   "url": "https://locksandhardware.co.uk/security-ironmongery/cylinder-locks/cog-cam-euro-cylinders/",
+   "domain": "locksandhardware.co.uk",
+   "quote": "a standard smooth or offset cam cylinder may look similar",
+   "rules": [
+    "cyl_cam"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "lk-gear",
+   "url": "https://www.lockandkey.co.uk/product/evva-a5-kdz-cog-euro-key-and-turn-cylinder-10-tooth-kd",
+   "domain": "lockandkey.co.uk",
+   "quote": "multi-point locks or specialist mortice locks that operate via a gear ring",
+   "rules": [
+    "cyl_cam"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "yale-centres",
+   "url": "http://mpc.assaabloy.com/yalefile//Fetchfile.aspx?id=14396&dl=1",
+   "domain": "mpc.assaabloy.com",
+   "quote": "must be 92mm for Yale Doormaster™ Professional to fit the door.",
+   "rules": [
+    "interax"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Distance centre of cylinder to centre of handle; multipoint replacement lock."
+  },
+  {
+   "id": "yale-backset",
+   "url": "http://mpc.assaabloy.com/yalefile//Fetchfile.aspx?id=14396&dl=1",
+   "domain": "mpc.assaabloy.com",
+   "quote": "so if your existing lock is either of those backsets just choose",
+   "rules": [
+    "backset"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "yale-backset-def",
+   "url": "http://mpc.assaabloy.com/yalefile//Fetchfile.aspx?id=14396&dl=1",
+   "domain": "mpc.assaabloy.com",
+   "quote": "Measure the distance between the centre of the cylinder and the metal faceplate",
+   "rules": [
+    "backset"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "hh-pz",
+   "url": "https://www.handlesandhinges.co.uk/92mm-centres",
+   "domain": "handlesandhinges.co.uk",
+   "quote": "The 92mm PZ measurement must match your existing lock.",
+   "rules": [
+    "interax"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Retailer."
+  },
+  {
+   "id": "aw-plate",
+   "url": "https://www.antwort.net/a/antwort.net/was-gibt-das-sogenannte-entfernungsmass-bei-einer-tuergarnitur-an.html",
+   "domain": "antwort.net",
+   "quote": "Passt das Maß nicht, lässt sich der Beschlag nicht montieren.",
+   "rules": [
+    "interax"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Q&A site, weak. Plate sets only; rosette sets excluded."
+  },
+  {
+   "id": "lw-backset",
+   "url": "https://www.lockshop-warehouse.co.uk/info/installing-your-locks/installing-mortice-locks/",
+   "domain": "lockshop-warehouse.co.uk",
+   "quote": "you will not need to adjust the position of the key hole in",
+   "rules": [
+    "backset"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-bb",
+   "url": "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "domain": "abus.com",
+   "quote": "BB: für Einstemmschlösser mit Buntbartschlüssel",
+   "rules": [
+    "key_hole"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-pz",
+   "url": "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "domain": "abus.com",
+   "quote": "PZ: für Einstemmschlösser mit Profilzylinderlochung",
+   "rules": [
+    "key_hole"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-wc",
+   "url": "https://www.abus.com/at/Privat/Tuersicherheit/Schutzbeschlaege/Beschlag-1107",
+   "domain": "abus.com",
+   "quote": "WC: für WC-Einstemmschlösser",
+   "rules": [
+    "key_hole"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "hettich-spacing",
+   "url": "https://shop.hettich.com/us_EN/ProDecor-handle-collection/DELUXE-style-world/Handle-Intra,-drill-hole-spacing-192-mm,-L-204-mm,-W-25-mm,-H-26-mm,-gloss-chrome-plated-matt-chrome-plated/p/9113800",
+   "domain": "shop.hettich.com",
+   "quote": "Drill hole spacing [mm] 192",
+   "rules": [
+    "pull_cc"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Spec line: shows the term and that the length (204) differs. Not a fit statement."
+  },
+  {
+   "id": "wayfair-replace",
+   "url": "https://www.wayfair.com/sca/ideas-and-advice/renovation/how-to-measure-drawer-pulls-and-cabinet-pulls-T5263",
+   "domain": "wayfair.com",
+   "quote": "you can replacing pulls if you match the hole spacing.",
+   "rules": [
+    "pull_cc"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "s32-grid",
+   "url": "https://en.wikipedia.org/wiki/32_mm_cabinetmaking_system",
+   "domain": "en.wikipedia.org",
+   "quote": "Distances between hole rows are multiples of 32 millimetres",
+   "rules": [
+    "pull_cc"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Carcass grid, not a rule for pulls."
+  },
+  {
+   "id": "blum-depth",
+   "url": "https://s3.amazonaws.com/s3-absupply-net/pdf/baersupply/blum-bpzrm000410.pdf",
+   "domain": "s3.amazonaws.com",
+   "quote": "Nominal Length Min. inside cabinet depth Nominal length",
+   "rules": [
+    "slide_len"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Blum METABOX table (distributor copy): depth is larger than NL."
+  },
+  {
+   "id": "liberty-fit",
+   "url": "https://www.libertyhardware.com/blogs/diy-design/how-to-choose-kitchen-cabinet-hardware",
+   "domain": "libertyhardware.com",
+   "quote": "select a new pull that fits without drilling new holes.",
+   "rules": [
+    "pull_cc"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Condition: the same centre-to-centre distance as the existing holes."
+  },
+  {
+   "id": "liberty-cc",
+   "url": "https://www.libertyhardware.com/blogs/faqs/what-is-the-difference-between-overall-length-and-center-to-center-of-a-cabinet-pull-where-can-i-find-this-information",
+   "domain": "libertyhardware.com",
+   "quote": "Center-to-center is the distance between screw holes on the pull body.",
+   "rules": [
+    "pull_cc"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "canton-knob",
+   "url": "https://cantonlock.com/de/news/euro-cylinder-with-thumbturn-which-side-length-split/",
+   "domain": "cantonlock.com",
+   "quote": "Beim Knaufzylinder sitzt der Knauf immer innen, auf der gesicherten Seite.",
+   "rules": [
+    "cyl_size",
+    "cyl_kind"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "canton-dir",
+   "url": "https://cantonlock.com/de/news/euro-cylinder-with-thumbturn-which-side-length-split/",
+   "domain": "cantonlock.com",
+   "quote": "hat aber eine feste Richtung",
+   "rules": [
+    "cyl_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "tonitec-k",
+   "url": "https://www.tonitec.com/lexikon/zylinder-richtig-messen-so-geht-s/",
+   "domain": "tonitec.com",
+   "quote": "auf der sich der Knauf befinden soll, mit einem K markiert",
+   "rules": [
+    "cyl_size",
+    "cyl_kind"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-sleeve",
+   "url": "https://abus.com/int/Consumer/Door-security/Mortice-locks/Reducing-sleeve",
+   "domain": "abus.com",
+   "quote": "from 10 to 8 mm or from 10 to 9 mm.",
+   "rules": [
+    "spindle"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "abus-spindle-sizes",
+   "url": "https://abus.com/int/Consumer/Door-security/Mortice-locks/Reducing-sleeve",
+   "domain": "abus.com",
+   "quote": "10 mm for front doors, it is 8 mm for common flat doors",
+   "rules": [
+    "spindle"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "hoppe-sleeve-7",
+   "url": "https://www.lockandkey.co.uk/product/hoppe-metal-spindle-sleeve-adaptor-7mm-to-8mm",
+   "domain": "lockandkey.co.uk",
+   "quote": "increasing its external width to 8mm.",
+   "rules": [
+    "spindle"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Retailer page for a Hoppe part."
+  },
+  {
+   "id": "fuhr-fzg",
+   "url": "https://www.fuhr.de/pdfs/montage/Fuhr_down_Montage881_GB.pdf",
+   "domain": "fuhr.de",
+   "quote": "free- running cylinder for locks with gear mechanism",
+   "rules": [
+    "cyl_cam"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "FZG = freewheel cam, NOT the same thing as a toothed (gear) cam. A shop trap."
+  },
+  {
+   "id": "grass-depth",
+   "url": "https://www.grass.eu/katalog/bewegungs-systeme-2021-22/391/",
+   "domain": "grass.eu",
+   "quote": "MET = NL + 3",
+   "rules": [
+    "slide_len"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "MET = minimum installation depth, NL = nominal length (one system)."
+  },
+  {
+   "id": "bn-din18251",
+   "url": "https://www.baunetzwissen.de/beschlaege/fachwissen/tuerbeschlaege/einsteckschloesser-150224",
+   "domain": "baunetzwissen.de",
+   "quote": "Die Norm dient somit als Grundlage für die maßliche Austauschbarkeit",
+   "rules": [
+    "interax",
+    "backset"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "About DIN 18251 (lock dimensions)."
+  },
+  {
+   "id": "bn-entfernung",
+   "url": "https://www.baunetzwissen.de/glossar/e/entfernung-47443?thema=beschlaege",
+   "domain": "baunetzwissen.de",
+   "quote": "Mitte der Schlossnuss (Drehachse des Türdrückers) bis zur Mitte des Profilzylinders",
+   "rules": [
+    "interax"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Definition; page also names DIN 18257 with 72 mm."
+  },
+  {
+   "id": "em-lochung",
+   "url": "https://www.emdesignhandel.de/die-10-wichtigsten-fragen-zu-langschildern/",
+   "domain": "emdesignhandel.de",
+   "quote": "Meist PZ- oder BB-Lochung, je nach Schließsystem.",
+   "rules": [
+    "key_hole"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  }
+ ]
+}

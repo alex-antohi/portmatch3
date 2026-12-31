@@ -1,0 +1,97 @@
+[
+ {
+  "id": "locks.new_cylinder",
+  "goal_ro": "Cilindru nou pentru ușa ta",
+  "phrases_ro": [
+   "cilindru usa",
+   "butuc usa",
+   "schimb yala"
+  ],
+  "slots": [
+   {
+    "role": "cylinder",
+    "node_ids": [
+     "locks.cylinder"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "locks.new_lock",
+  "goal_ro": "Broască nouă pentru ușa ta",
+  "phrases_ro": [
+   "broasca usa"
+  ],
+  "slots": [
+   {
+    "role": "mortise_lock",
+    "node_ids": [
+     "locks.mortise_lock"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "locks.new_handle",
+  "goal_ro": "Mâner nou pentru ușa ta",
+  "phrases_ro": [
+   "maner usa",
+   "clanta usa"
+  ],
+  "slots": [
+   {
+    "role": "plate_handle",
+    "node_ids": [
+     "locks.plate_handle"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "locks.new_pull",
+  "goal_ro": "Mâner nou pentru mobilă",
+  "phrases_ro": [
+   "maner mobila",
+   "maner sertar"
+  ],
+  "slots": [
+   {
+    "role": "furniture_pull",
+    "node_ids": [
+     "locks.furniture_pull"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "locks.new_slide",
+  "goal_ro": "Glisieră nouă pentru sertar",
+  "phrases_ro": [
+   "glisiera sertar",
+   "glisiere"
+  ],
+  "slots": [
+   {
+    "role": "drawer_slide",
+    "node_ids": [
+     "locks.drawer_slide"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

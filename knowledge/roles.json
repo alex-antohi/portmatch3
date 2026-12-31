@@ -1594,6 +1594,36 @@
    "id": "drain_part",
    "label_ro": "Țevi și piese de canalizare",
    "family": "plumbing"
+  },
+  {
+   "id": "cylinder",
+   "label_ro": "Cilindri de siguranță (butuci)",
+   "family": "locks"
+  },
+  {
+   "id": "mortise_lock",
+   "label_ro": "Broaște îngropate pentru ușă",
+   "family": "locks"
+  },
+  {
+   "id": "plate_handle",
+   "label_ro": "Mânere de ușă pe șild lung",
+   "family": "locks"
+  },
+  {
+   "id": "rosette_handle",
+   "label_ro": "Mânere de ușă cu rozetă",
+   "family": "locks"
+  },
+  {
+   "id": "furniture_pull",
+   "label_ro": "Mânere de mobilă cu două șuruburi",
+   "family": "locks"
+  },
+  {
+   "id": "drawer_slide",
+   "label_ro": "Glisiere de sertar",
+   "family": "locks"
   }
  ]
 }

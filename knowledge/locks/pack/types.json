@@ -1,0 +1,100 @@
+[
+ {
+  "id": "locks.cylinder",
+  "name_ro": "Cilindri de siguranță (butuci)",
+  "role": "component",
+  "aliases_ro": [
+   "cilindru usa",
+   "butuc",
+   "cilindru de siguranta"
+  ],
+  "ports": [
+   "cyl_a_mm",
+   "cyl_b_mm",
+   "cyl_cam",
+   "cyl_in_mm",
+   "cyl_kind",
+   "cyl_knob_mm",
+   "cyl_out_mm",
+   "cyl_sided",
+   "cyl_size"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "locks.mortise_lock",
+  "name_ro": "Broaște îngropate pentru ușă",
+  "role": "component",
+  "aliases_ro": [
+   "broasca usa",
+   "broasca ingropata"
+  ],
+  "ports": [
+   "backset_mm",
+   "interax_mm",
+   "key_hole",
+   "spindle_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "locks.plate_handle",
+  "name_ro": "Mânere de ușă pe șild lung",
+  "role": "component",
+  "aliases_ro": [
+   "maner usa sild",
+   "sild usa"
+  ],
+  "ports": [
+   "interax_mm",
+   "key_hole",
+   "spindle_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "locks.rosette_handle",
+  "name_ro": "Mânere de ușă cu rozetă",
+  "role": "component",
+  "aliases_ro": [
+   "maner usa rozeta"
+  ],
+  "ports": [
+   "spindle_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "locks.furniture_pull",
+  "name_ro": "Mânere de mobilă cu două șuruburi",
+  "role": "component",
+  "aliases_ro": [
+   "maner mobila",
+   "maner sertar"
+  ],
+  "ports": [
+   "pull_cc_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "locks.drawer_slide",
+  "name_ro": "Glisiere de sertar",
+  "role": "component",
+  "aliases_ro": [
+   "glisiera sertar",
+   "glisiere"
+  ],
+  "ports": [
+   "slide_len_mm",
+   "slide_mount"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]
