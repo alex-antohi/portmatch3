@@ -33,5 +33,15 @@
   "kind": "missing_rule",
   "intent": "pets.muzzle",
   "detail": "a dog muzzle shown to a cat buyer is not stopped"
+ },
+ {
+  "kind": "missing_read",
+  "intent": "pets.clothes",
+  "detail": "one neck figure on clothes («circumferința gâtului: 40 cm»), with no range and no chest figure beside it, is not read: the row cannot be matched safely"
+ },
+ {
+  "kind": "missing_read",
+  "intent": "pets.harness_for_dog",
+  "detail": "a size-table row joins the title by dog weight only on an exact match; near or overlapping weights stay unjoined"
  }
 ]

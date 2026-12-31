@@ -115,10 +115,24 @@ def test_only_the_measured_rules_can_block(pack):
             assert r.get('out_lvl') in (None, 'warn') and all(c['lvl'] != 'block' or c.get('basis') in CAN_BLOCK for c in r.get('cases') or []), r['id']
 
 
+def test_block_rules_have_two_maker_domains(pack):
+    ev = evidence()
+    assert all(q.get('maker') is False for q in ev.values() if 'julius-k9.co.uk' in q['url'])
+    for r in rules_of(pack):
+        if _can_block(r):
+            assert len({urlparse(ev[i]['url']).netloc for i in r['evidence_ids'] if ev[i].get('maker') is not False}) >= 2, r['id']
+
+
+OWN_CHOICE = {'species'}
+
+
 def test_every_rule_has_evidence(pack):
     ev = evidence()
     ids = {r['id'] for r in rules_of(pack)}
     for r in rules_of(pack):
+        if r['id'] in OWN_CHOICE:   # no maker quote supports it: our own prudent choice, said as such, warning only
+            assert not _can_block(r) and 'evidence_quote' not in r and (r.get('src') or {}).get('text'), r['id']
+            continue
         assert r.get('evidence_id') in ev, r['id']
         assert r['evidence_id'] == r['evidence_ids'][0] and set(r['evidence_ids']) <= set(ev), r['id']
         e = ev[r['evidence_id']]
@@ -745,3 +759,90 @@ def test_an_animal_back_longer_than_the_carrier_blocks(pack):
         R(n, t + ' 40x28x30 cm') for n, t in ((2, 'Geanta transport pentru caini'), (3, 'Rucsac transport pentru caini'), (4, 'Geanta transport tip sling pentru caini'))]
     _verdicts(pack, rows, [('1', {'back_cm': 41}, 'block'), ('1', {'back_cm': 40}, 'unknown'), ('1', {'back_cm': 25}, 'unknown')]
               + [(n, {'back_cm': 41}, 'unknown') for n in '234'])
+
+
+# ------------------------------------------------------------------ fix round 3 (review 2); all rows invented
+def _cat_row(i, t, cats=(), url=None, spec=None):
+    r = R(i, t, spec, cats=cats)
+    if url:
+        r['url'] = url
+    return r
+
+
+def test_species_from_the_shop_category_and_the_url(pack):
+    u = 'https://pisici-si-caini.example.test/%s'
+    rows = [_cat_row(1, 'Zgarda din piele rosie', ['Zgarzi', 'Caini']),
+            _cat_row(2, 'Ham reglabil', url=u % 'hrana-accesorii-pisici/ham-p2'),
+            _cat_row(3, 'Ham reglabil', ['Accesorii Caini si Pisici']),
+            _cat_row(4, 'Ham reglabil', ['Caini'], url=u % 'cat/ham-p4'),
+            _cat_row(5, 'Ham pentru pisici', ['Caini']),
+            _cat_row(6, 'Ham reglabil', ['Cainta'], url=u % 'dogwear/ham-p6'),
+            _cat_row(7, 'Ham reglabil', ['Pisici'], spec={'Specie': 'Caini'}),
+            _cat_row(8, 'Ham reglabil', url=u % 'produs/ham-p8')]   # the domain names both: it is never read
+    _, _, _, sp = _build(rows, pack)
+    assert [sp[str(i)].get('species') for i in range(1, 9)] == ['dog', 'cat', None, None, 'cat', None, 'dog', None]
+
+
+@node
+def test_a_single_length_under_a_longer_page_range_does_not_block(pack):
+    rows = [R(1, 'Zgarda pentru caini din piele, 60 cm', {}, 'Lungime zgarda: 60 cm - 75 cm'),
+            R(2, 'Zgarda pentru caini din piele', {'Dimensiune': 'Latime de 4 cm, Lungime 80 cm'}, 'Lungime zgarda: 70 cm – 85 cm'),
+            _row(3, 'Zgarda pentru caini din piele, lungime 60 - 75 cm', 'Lungime zgarda: 60 cm - 75 cm', {'Lungime': ['60 cm', '65 cm']}),
+            R(4, 'Zgarda pentru caini din piele, 45 cm', {}, 'Lungime lesa: 200 cm')]
+    _verdicts(pack, rows[:2], [('1', {'neck_cm': 72}, 'unknown'), ('1', {'neck_cm': 75}, 'unknown'), ('1', {'neck_cm': 76}, 'block'),
+                               ('2', {'neck_cm': 82}, 'unknown'), ('2', {'neck_cm': 84}, 'unknown'), ('2', {'neck_cm': 86}, 'block')])
+    assert _run(pack, rows[2:3], [('3', {'neck_cm': 72})])[0]['lvl'] != 'block'
+    _verdicts(pack, rows[3:], [('4', {'neck_cm': 46}, 'block')])
+
+
+@node
+def test_a_page_table_that_contradicts_the_title_range(pack):
+    table = 'Circumferinta gatului intre 23 si 32 cm | Circumferinta gatului intre 28 si 42 cm'
+    rows = [R(1, 'Zgarda pentru caini, marime XS 23-29cm', {}, table),
+            R(2, 'Ham pentru caini, marime M 42-65cm', {}, 'Circumferinta pieptului intre 42 si 70 cm | Circumferinta pieptului intre 50 si 80 cm')]
+    _verdicts(pack, rows, [('1', {'neck_cm': 25}, 'fits'), ('1', {'neck_cm': 30}, 'warn'), ('1', {'neck_cm': 32}, 'warn'), ('1', {'neck_cm': 33}, 'block'),
+                           ('2', {'neck_cm': 68, 'chest_cm': 68}, 'warn'), ('2', {'neck_cm': 72, 'chest_cm': 72}, 'block')])
+
+
+def test_a_size_table_row_with_the_same_dog_weight_joins(pack):
+    table = 'Circumferinta piept: 40 – 53 cm | Greutate caine: 4 – 7 kg | Circumferinta piept: 58 – 76 cm | Greutate caine: 14 – 25 kg'
+    rows = [R(1, 'Ham pentru caini, marime 0, 14-25kg', {}, table), R(2, 'Ham pentru caini, marime 1, 23-30kg', {}, table)]
+    _, _, _, sp = _build(rows, pack)
+    assert _rng(sp['1'], 'chest_cm') == (58, 76) and 'chest_cm' not in sp['2']
+
+
+def test_narrow_low_patterns(pack):
+    rows = [R(1, 'Pulover pentru caini, dimensiune xs: 24 cm'), R(2, 'Lesa retractabila pentru caini Explore, 7.5m-50 Kg'),
+            R(3, 'Geanta transport pisici, 33x32x54 cm, 8 kg, Bej'), R(4, 'Geanta transport pisici, 33x32x54 cm, 2 kg'),
+            R(5, 'Cusca transport caini, 90x60x60 cm, 8 kg'), R(6, 'Geanta transport pisici', {}, '33x32x54 cm, 8 kg')]
+    _, _, _, sp = _build(rows, pack)
+    assert sp['1']['back_cm'] == 24 and sp['2']['max_dog_kg'] == 50 and sp['3']['carrier_max_kg'] == 8
+    for k in '456':
+        assert 'carrier_max_kg' not in sp[k], (k, sp[k])
+
+
+@node
+def test_a_value_equal_to_the_page_maximum_never_blocks(pack):
+    rows = [R(1, 'Zgarda pentru caini', {}, 'Circumferinta gat: 30-40 cm'), R(2, 'Zgarda pentru caini 30-40 cm'), R(3, 'Zgarda pentru caini 45 cm'),
+            R(4, 'Ham pentru caini', {}, 'Circumferinta piept: 40-50 cm'), R(5, 'Lesa retractabila pentru caini pana la 12 kg'),
+            R(6, 'Geanta transport pisici, maxim 5kg'), R(7, 'Cusca transport pentru caini 40x28x30 cm')]
+    cases = [('1', {'neck_cm': 40}), ('2', {'neck_cm': 40}), ('3', {'neck_cm': 45}), ('4', {'chest_cm': 50}), ('5', {'weight_kg': 12}),
+             ('6', {'weight_kg': 5}), ('7', {'back_cm': 40})]
+    assert 'block' not in [r['lvl'] for r in _run(pack, rows, cases)]
+
+
+@node
+def test_an_all_size_table_is_no_second_length(pack):
+    """the title picks the size: the rows of the other sizes on the page do not lift the block of this one"""
+    rows = [R(1, 'Zgarda pentru caini din piele, 45 cm', {}, 'Lungime maxima 37 cm / latime 12 mm | Lungime maxima 45 cm / latime 20 mm | Lungime maxima 74 cm / latime 30 mm'),
+            R(2, 'Zgarda lant pentru caini 46 cm / 3 mm', {}, 'lungimea 46 cm / 3 mm | lungime 59 / 4 mm | lungimea 72 cm / 4 mm')]
+    _verdicts(pack, rows, [('1', {'neck_cm': 47}, 'block'), ('2', {'neck_cm': 48}, 'block')])
+
+
+def test_an_optional_reader_never_hides_a_missing_port():
+    """two readers of one port, one optional: a page with no figure stays «missing» once, not «not_applicable»"""
+    from portmatch.build.export_data import port_values_one_port, port_values_optional
+    pack = {'attr_synonyms': {'top_cm': {'port': 'round'}, 'girth': {'port': 'round'}}, 'port_optional': ['top_cm']}
+    pv = {a: {'value': None, 'source': 'missing'} for a in ('top_cm', 'girth')}
+    out = port_values_one_port(port_values_optional(pv, pack), pack)
+    assert out['girth']['source'] == 'missing' and out['top_cm']['source'] == 'not_applicable'

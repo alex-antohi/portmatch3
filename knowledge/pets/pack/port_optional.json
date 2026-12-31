@@ -6,5 +6,7 @@
  "carrier_h_cm",
  "single_len_cm",
  "dog_kg",
- "leash_max_kg"
+ "leash_max_kg",
+ "girth_max_cm",
+ "len_max_cm"
 ]

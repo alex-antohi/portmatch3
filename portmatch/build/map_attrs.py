@@ -24,6 +24,12 @@ Rules (never invent a value; unknown stays absent):
   * `within` {attr, roles}: for these roles a page value is cut to its overlap with the range the TITLE gives for `attr` (the narrower part)
   * `combine` {value: [members]} on an enum: one source that names all members gives `value` («câini și pisici»), not a conflict
   * the pack's `other_nouns` (regex stems) name ANOTHER product in a description (mention_scope); none = only the use cues decide
+  * `fallback_enum` {value: [regex]} on an enum: when NO spec / title / description value exists, the words of the shop's own categories and of
+    the URL path give it (prov category / url). Exactly one value in all of them, else none
+  * `pick: "max"` on a number entry: a bound, not a value: the largest figure the `re` find in title, description and matching spec values.
+    `title_fill` (one group, on the title) puts its figure into `{lo}` of each `re`; no single figure in the title = no value
+  * `aux_of` <attr>: the value is kept only on a product that has <attr> (a bound of another value)
+  * `title_join` may be a list; the first join that finds one row wins
 Output mapped.json: {id: {sp, prov{key: spec|title|desc}, conflicts{key: {...}}}}, plus review items (ranked by products x (1 + rules affected))."""
 import argparse, functools, json, re, sys
 from collections import Counter, defaultdict
@@ -177,6 +183,34 @@ def title_join(join, title, text):
     return ([a, b], q) if a <= b else None
 
 
+def category_value(entry, row):
+    """`fallback_enum`: the one value the shop's categories and URL path name -> (value, prov, quote) | None (none, or two of them)"""
+    path = re.sub(r'^[a-z]+://[^/]+', '', str(row.get('url') or '')).split('?')[0]
+    hits = {}
+    for src, text in [('category', c) for c in row.get('categories') or []] + [('url', path)]:
+        f = fold(str(text)).replace('_', ' ')
+        for val, rxs in entry['fallback_enum'].items():
+            if any(re.search(rx, f, re.I) for rx in rxs):
+                hits.setdefault(val, (src, str(text)[:100]))
+    if len(hits) != 1:
+        return None
+    val, (src, q) = next(iter(hits.items()))
+    return val, src, q
+
+
+def page_max(entry, title, desc, spec_items):
+    """`pick: max` -> (largest figure, prov, quote) | None"""
+    rxs = entry['re']
+    if entry.get('title_fill'):
+        found = set(re.findall(entry['title_fill'], fold(title)))
+        if len(found) != 1: return None
+        lo = re.escape(found.pop())
+        rxs = [r.replace('{lo}', lo) for r in rxs]
+    texts = [('title', title), ('desc', desc)] + [('spec', v) for _, v in spec_items]
+    hits = [(v[-1], src, q) for src, t in texts for v, q in find_numbers(dict(entry, re=rxs), fold(str(t or '')))]
+    return max(hits, key=lambda h: h[0]) if hits else None
+
+
 # ------------------------------------------------------------------ per attribute
 def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
     """-> (value, prov, conflict|None, notes[]); value None = unknown. nouns = the pack's `other_nouns` (mention_scope)"""
@@ -189,6 +223,9 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
         parts = [(k, v) for g in grp for k, v in row['spec'].items() if keymatch(k, [g])]
         if len(parts) == len(grp): spec_items = spec_items + [(' + '.join(grp), ' '.join('%s %s' % (k, v) for k, v in parts))]
     spec_text = row.get('spec_text') or ''
+    if typ == 'number' and entry.get('pick') == 'max':
+        m = page_max(entry, title, desc, spec_items)
+        return (m[0], m[1], None, notes) if m else (None, None, None, notes)
     if typ in ('number', 'range'):
         pk = entry.get('pair_keys') or {}   # v20.17 (L138): a two-sided part writes «A/B» under one key (car side / wheel side); ONE value there = which side? not read
         for k, v in (row['spec'].items() if pk.get('keys') else []):
@@ -221,7 +258,8 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
             vm = veto_match(vt, row, title, desc)
             if vm: notes.append((vt['name'], vm.group(0)[:100])); cands = []; per_variant = bool(vt.get('variants')); break
         if typ == 'range' and entry.get('title_join') and not per_variant:
-            j = title_join(entry['title_join'], title, desc)
+            joins = entry['title_join'] if isinstance(entry['title_join'], list) else [entry['title_join']]
+            j = next((x for x in (title_join(t, title, desc) for t in joins) if x), None)
             if j: cands = [('desc', j[0], j[1])]
         norm = []
         for src, vals, q in cands:
@@ -255,6 +293,9 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
     elif typ == 'text':
         for _, v in spec_items:
             cands.append(('spec', v, v[:100]))
+    if not cands and entry.get('fallback_enum'):
+        c = category_value(entry, row)
+        if c: return shape_apply(entry, c[0], c[2]), c[1], None, notes
     if not cands:
         return None, None, None, notes
     for value, members in (entry.get('combine') or {}).items():
@@ -336,6 +377,8 @@ def map_row(row, role, syn, nouns=None):
             continue
         sp[key] = val
         prov[key] = src
+    for key, entry in syn.items():
+        if entry.get('aux_of') and entry['aux_of'] not in sp: sp.pop(key, None); prov.pop(key, None)
     for key, entry in syn.items():
         if sp.get(key): sp[key] = cut_within(entry, role, sp[key], sp, prov)
     conflict_bounds(sp, prov, conflicts, role, syn)
@@ -486,7 +529,7 @@ def template_keys(rows, roles, syn, first, nouns=None):
             c = conf.get(a)
             has_title = bool(c and 'title' in (c.get('values') or {})) or first[r['id']][1].get(a) == 'title'
             if not has_title:
-                t = dict(r, spec={})
+                t = dict(r, spec={}, categories=[], url='')
                 has_title = map_row(t, (roles or {}).get(r['id']), {a: e}, nouns)[0].get(a) is not None
             if not has_title: continue
             for k in ks:

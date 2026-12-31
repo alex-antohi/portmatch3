@@ -51,8 +51,9 @@ def port_values_one_port(pv, pack):
         groups.setdefault((syn.get(a) or {}).get('port') or a, []).append(a)
     for port, attrs in groups.items():
         if len(attrs) < 2: continue
-        have = [a for a in attrs if pv[a]['source'] != 'missing']
-        keep = have[0] if have else attrs[0]
+        have = [a for a in attrs if pv[a]['source'] not in ('missing', 'not_applicable')]
+        empty = [a for a in attrs if pv[a]['source'] == 'missing']   # an optional reader is already not_applicable: it must not hide the port
+        keep = (have or empty or attrs)[0]
         for a in attrs:
             if a != keep and pv[a]['source'] == 'missing':
                 pv[a] = {'value': None, 'source': 'not_applicable', 'why': 'the port %s is read as %s' % (port, keep)}

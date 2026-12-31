@@ -36,12 +36,13 @@ HAS_VALUE = ('page', 'ai_read', 'inferred', 'owner')
 SOURCE_FILE = 'data/products.json'
 
 MISSING_DEFINITION = ('A product is missing a port when, after the build and the export, it has no value for that port from any source '
-                      '(shop spec table, title, description, AI read, inference, owner answer). Unknown stays unknown: nothing is guessed.')
+                      '(shop spec table, title, description, the shop category or page address where the market pack reads them, AI read, inference, owner answer). '
+                      'Unknown stays unknown: nothing is guessed.')
 FIT_DEFINITION = ('A port matters for fit when an engine rule of the market pack reads it. A product should have the port when its role '
                   'is a role that carries the port in the pack. Attributes that read one value (for example hole mm and hole range) are one port. '
                   'Optional ports (a flag that exists only when the page writes it) are not counted.')
 MISSING_DEFINITION_RO = ('Unui produs îi lipsește o valoare de potrivire când, după ce citim pagina lui, nu găsim valoarea în nicio sursă: '
-                         'tabelul de specificații al magazinului, titlul, descrierea, citirea cu AI, deducția din alte valori sau răspunsul magazinului. '
+                         'tabelul de specificații al magazinului, titlul, descrierea, categoria magazinului sau adresa paginii (unde regulile pieței le citesc), citirea cu AI, deducția din alte valori sau răspunsul magazinului. '
                          'Ce nu știm rămâne necunoscut: nu ghicim nimic.')
 FIT_DEFINITION_RO = ('O valoare contează pentru potrivire când o regulă de potrivire a acestei piețe o folosește. '
                      'Un produs ar trebui să aibă valoarea când regulile pieței o cer pentru tipul lui de produs. '

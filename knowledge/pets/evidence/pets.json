@@ -1,7 +1,7 @@
 {
  "format": 1,
  "market": "pets",
- "note": "Quotes for the basis of the engine rules of the pets design table. Read with GET only on 2026-12-31; every quote was checked by script on the live page or PDF text. All cited pages are maker pages; no shop with other makers' goods is cited. Quotes are short and verbatim.",
+ "note": "Quotes for the basis of the engine rules of the pets design table. Read with GET only on 2026-12-31; every quote was checked by script on the live page or PDF text. The cited pages are maker pages, except a quote with \"maker\": false (the site is not verified as the maker's own; it does not count toward a block). No shop with other makers' goods is cited. Quotes are short and verbatim.",
  "quotes": [
   {
    "id": "coastal_collar_range",
@@ -46,7 +46,8 @@
     "harness_chest_untagged"
    ],
    "read": "2026-12-31",
-   "note": "Julius-K9 UK (brand site, not checked whether run by the maker or a distributor), IDC Powerharness: chest girth just behind the front legs; weight is secondary."
+   "note": "Julius-K9 UK (brand site, not checked whether run by the maker or a distributor), IDC Powerharness: chest girth just behind the front legs; weight is secondary.",
+   "maker": false
   },
   {
    "id": "ferplast_label_minmax",
@@ -111,7 +112,8 @@
     "harness_kg"
    ],
    "read": "2026-12-31",
-   "note": "Julius-K9 UK: the girth decides, the weight is a hint."
+   "note": "Julius-K9 UK: the girth decides, the weight is a hint.",
+   "maker": false
   },
   {
    "id": "trixie_clothes_chest",
@@ -172,16 +174,6 @@
    ],
    "read": "2026-12-31",
    "note": "Ferplast (maker), Atlas carriers: back length plus 50% gives the needed longest side. It does NOT show that shop sizes are outer sizes: that is our own prudent choice."
-  },
-  {
-   "id": "coastal_cat_collar",
-   "url": "https://www.coastalpet.com/cat-sizing-guide/",
-   "quote": "Cat collars are not designed for restraint or leash walking.",
-   "rules": [
-    "species"
-   ],
-   "read": "2026-12-31",
-   "note": "Coastal Pet, cat sizing guide: a cat collar is a different product from a dog collar. It does NOT prove the species rule: the warning is our own prudent choice."
   },
   {
    "id": "nonstop_between",

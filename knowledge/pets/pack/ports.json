@@ -56,11 +56,38 @@
   }
  },
  {
+  "key": "girth_max_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "circumferința maximă din tabelul paginii (cm)",
+  "label_product_ro": "circumferința maximă din tabelul paginii (cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer"
+  }
+ },
+ {
   "key": "single_len_cm",
   "kind": "numeric",
   "unit": "cm",
   "label_ro": "lungimea scrisă (un singur număr, cm)",
   "label_product_ro": "lungimea scrisă (un singur număr, cm)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer"
+  }
+ },
+ {
+  "key": "len_max_cm",
+  "kind": "numeric",
+  "unit": "cm",
+  "label_ro": "cea mai mare lungime scrisă (cm)",
+  "label_product_ro": "cea mai mare lungime scrisă (cm)",
   "side": "product",
   "fit_mode": "range",
   "types": {

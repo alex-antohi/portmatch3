@@ -121,12 +121,58 @@
         "gt": {
          "path": "sp.girth_cm.hi"
         }
+       },
+       {
+        "any": [
+         {
+          "p": "sp.girth_max_cm",
+          "empty": true
+         },
+         {
+          "p": "h.neck_cm",
+          "gt": {
+           "path": "sp.girth_max_cm"
+          }
+         }
+        ]
        }
       ]
      },
      "lvl": "block",
      "msg": "Nu se potrivește: zgarda are cel mult {sp.girth_cm.hi} cm, iar gâtul are {h.neck_cm} cm.",
      "basis": "physical"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gt": {
+         "path": "sp.girth_cm.hi"
+        }
+       },
+       {
+        "p": "sp.girth_max_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "lte": {
+         "path": "sp.girth_max_cm"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina se contrazice: aici scrie cel mult {sp.girth_cm.hi} cm, în altă parte {sp.girth_max_cm} cm; măsoară și verifică pe pagina produsului."
     },
     {
      "when": {
@@ -234,12 +280,107 @@
         "gt": {
          "path": "sp.single_len_cm"
         }
+       },
+       {
+        "any": [
+         {
+          "p": "sp.len_max_cm",
+          "empty": true
+         },
+         {
+          "p": "sp.len_max_cm",
+          "lte": {
+           "path": "sp.single_len_cm"
+          }
+         }
+        ]
        }
       ]
      },
      "lvl": "block",
      "msg": "Nu se potrivește: pagina scrie {sp.single_len_cm} cm, iar gâtul are {h.neck_cm} cm; zgarda nu se închide.",
      "basis": "physical"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.single_len_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gt": {
+         "path": "sp.single_len_cm"
+        }
+       },
+       {
+        "p": "sp.len_max_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gt": {
+         "path": "sp.len_max_cm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "basis": "physical",
+     "msg": "Nu se potrivește: pagina scrie cel mult {sp.len_max_cm} cm, iar gâtul are {h.neck_cm} cm; zgarda nu se închide."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.neck_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.single_len_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "empty": false
+       },
+       {
+        "p": "h.neck_cm",
+        "gt": {
+         "path": "sp.single_len_cm"
+        }
+       },
+       {
+        "p": "sp.len_max_cm",
+        "empty": false
+       },
+       {
+        "p": "sp.len_max_cm",
+        "gt": {
+         "path": "sp.single_len_cm"
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie {sp.single_len_cm} cm și, în alt loc, până la {sp.len_max_cm} cm; verifică lungimea pe pagina produsului."
     },
     {
      "when": {
@@ -412,12 +553,58 @@
         "gt": {
          "path": "sp.girth_cm.hi"
         }
+       },
+       {
+        "any": [
+         {
+          "p": "sp.girth_max_cm",
+          "empty": true
+         },
+         {
+          "p": "h.chest_cm",
+          "gt": {
+           "path": "sp.girth_max_cm"
+          }
+         }
+        ]
        }
       ]
      },
      "lvl": "block",
      "basis": "physical",
      "msg": "Nu se potrivește: pagina scrie cel mult {sp.girth_cm.hi} cm, iar și gâtul ({h.neck_cm} cm), și pieptul ({h.chest_cm} cm) trec de atât."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.chest_cm",
+        "empty": true
+       },
+       {
+        "p": "sp.girth_cm",
+        "empty": false
+       },
+       {
+        "p": "h.chest_cm",
+        "gt": {
+         "path": "sp.girth_cm.hi"
+        }
+       },
+       {
+        "p": "sp.girth_max_cm",
+        "empty": false
+       },
+       {
+        "p": "h.chest_cm",
+        "lte": {
+         "path": "sp.girth_max_cm"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina se contrazice: aici scrie cel mult {sp.girth_cm.hi} cm, în altă parte {sp.girth_max_cm} cm; măsoară și verifică pe pagina produsului."
     },
     {
      "when": {
@@ -1071,14 +1258,8 @@
      "msg": "Atenție: pagina scrie că produsul e pentru câini, iar tu ai pisică."
     }
    ],
-   "evidence_id": "coastal_cat_collar",
-   "evidence_ids": [
-    "coastal_cat_collar"
-   ],
-   "evidence_url": "https://www.coastalpet.com/cat-sizing-guide/",
-   "evidence_quote": "Cat collars are not designed for restraint or leash walking.",
    "src": {
-    "text": "Alegerea noastră prudentă: un produs scris pentru alt animal primește doar o avertizare."
+    "text": "Alegerea noastră prudentă, fără citat de producător: un produs scris pentru alt animal primește doar o avertizare."
    }
   },
   {

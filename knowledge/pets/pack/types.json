@@ -10,7 +10,9 @@
   "ports": [
    "neck_cm",
    "girth_cm",
+   "girth_max_cm",
    "single_len_cm",
+   "len_max_cm",
    "width_mm",
    "species",
    "size_word"
@@ -28,7 +30,9 @@
   "ports": [
    "neck_cm",
    "girth_cm",
+   "girth_max_cm",
    "single_len_cm",
+   "len_max_cm",
    "width_mm",
    "species",
    "size_word"
@@ -48,6 +52,7 @@
    "neck_cm",
    "chest_cm",
    "girth_cm",
+   "girth_max_cm",
    "width_mm",
    "dog_kg",
    "species",

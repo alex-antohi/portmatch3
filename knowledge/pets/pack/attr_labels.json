@@ -14,5 +14,7 @@
  "carrier_h_cm": "înălțimea exterioară (cm)",
  "species": "câine sau pisică",
  "size_word": "mărime cu literă",
- "weight_kg": "greutatea animalului (kg)"
+ "weight_kg": "greutatea animalului (kg)",
+ "girth_max_cm": "circumferința maximă din tabelul paginii (cm)",
+ "len_max_cm": "cea mai mare lungime scrisă (cm)"
 }
