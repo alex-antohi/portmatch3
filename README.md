@@ -1,6 +1,5 @@
 # portmatch v3
 
-[![tests](https://github.com/alex-antohi/portmatch3/actions/workflows/test.yml/badge.svg)](https://github.com/alex-antohi/portmatch3/actions/workflows/test.yml)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![tests passed](https://img.shields.io/badge/tests-864%20passed-brightgreen)
 ![license](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey)
@@ -109,7 +108,7 @@ PYTHONUTF8=1 .venv/bin/python -m portmatch demo
 
 On Linux or macOS, use `.venv/bin/python`. The fast suite uses invented shops, not real shop data. It has 864 tests plus 1 skipped. It took about 60 to 90 seconds on a Windows 10 laptop with `pytest-xdist`.
 
-The eval report shows precision and recall of the engine on the held-out cases of the invented shops. It runs offline, and CI writes it to the job summary:
+The eval report shows precision and recall of the engine on the held-out cases of the invented shops. It runs offline, and the `tests` workflow on GitHub (started by hand) writes it to the job summary:
 
 ```
 .venv/Scripts/python.exe -m portmatch.measure.eval_report
