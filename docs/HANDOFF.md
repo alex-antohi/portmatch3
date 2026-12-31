@@ -25,7 +25,7 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 - Markets, shops, products, missing share, held-out results and open points: `docs/GOAL_STATUS.md` (the table at the top is the current truth). The rules a market must pass: `docs/GOAL_10_MARKETS.md`.
 - Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks`, `lighting`, `bearings` (chosen by the lead, accepted by Alex on 2026-12-31).
 - Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`, lighting `g`, bearings `r`.
-- Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/` (c37, e04, n27, r10, r14, s02, w33). `w33` has the same catalogue as `w09` (97% of the titles): do not add it. Six shops were held because the bare domain redirects to its own `www` address. Alex allowed those six on 2026-12-31: b19, b20, b21, b28 and t23 are built and published, w33 stays held as the duplicate. The fetcher still treats another host as a stop: a new shop of this kind needs a yes from Alex.
+- Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/` (c37, e04, l09, n27, r10, r14, s02, w33). `w33` has the same catalogue as `w09` (97% of the titles): do not add it. Six shops were held because the bare domain redirects to its own `www` address. Alex allowed those six on 2026-12-31: b19, b20, b21, b28 and t23 are built and published, w33 stays held as the duplicate. The fetcher still treats another host as a stop: a new shop of this kind needs a yes from Alex.
 
 - Market `fasteners` (bolts, nuts, anchors) was tried and parked before any pack: 34 candidates gave 3 feeds, and only 1 of them is a specialist. The specialists have no public feed; a page crawl of them is the only way on. Lists: `scan/candidates_fasteners*_2026-12-31.csv` in the data folder.
 
@@ -42,7 +42,7 @@ Scan (feeds first) -> evidence with quotes -> role and port design (one advisor)
 ### Feeds read against robots.txt (found and replaced on 2026-12-31)
 - An older robots.txt reader allowed the product feed of six shops (c16, l02, l03, l09, p01, q03) although their robots.txt forbids it. The current reader stops there.
 - c16, l02, l03, p01 and q03 were read again from their allowed product pages, and the old feed crawls, their AI texts and cached builds were deleted. A check of all saved crawls finds no forbidden page in the new reads.
-- Open: l09. Its server answers HTTP 500 for the sitemap, so its old feed data is still in use. Try the sitemap again later; the other way is a page crawl from the category menu.
+- l09 was taken out (Alex, 2026-12-31) and its feed data deleted: its server answers HTTP 500 for the sitemap, and it sells no car bulb. Only its two setting files stay, in the held folder.
 - The breadcrumb fix of the same day (1c243da) is not applied to old shops. l25 has only the category "Magazin" on 642 of 721 products because of it.
 - An AI answer imported by `next` was lost when the shop already had older stored answers (the build copied the old map back). Fixed in 68b3386.
 
