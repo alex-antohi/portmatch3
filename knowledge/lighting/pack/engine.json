@@ -1,0 +1,745 @@
+{
+ "version": 2,
+ "main_slots": [
+  "lamp_base",
+  "lamp_w",
+  "dc_volt",
+  "need_w",
+  "hole_mm",
+  "track_sys",
+  "strip_w_mm"
+ ],
+ "labels": {
+  "lamp_base": {
+   "E27": "E27",
+   "E14": "E14",
+   "E40": "E40",
+   "B22": "B22",
+   "GU10": "GU10",
+   "G9": "G9",
+   "GX53": "GX53",
+   "GZ10": "GZ10",
+   "G53": "G53",
+   "G4": "G4",
+   "GU5.3": "GU5.3",
+   "R7s-78": "R7s-78",
+   "R7s-118": "R7s-118",
+   "G13-600": "G13-600",
+   "G13-1200": "G13-1200",
+   "G13-1500": "G13-1500",
+   "G5-288": "G5-288",
+   "G5-549": "G5-549",
+   "G5-849": "G5-849",
+   "G5-1149": "G5-1149"
+  },
+  "lamp_volt": {
+   "12": "12 V",
+   "24": "24 V",
+   "230": "230 V"
+  },
+  "dc_volt": {
+   "12": "12 V",
+   "24": "24 V",
+   "48": "48 V",
+   "230": "230 V"
+  },
+  "track_sys": {
+   "1phase": "șină monofazată",
+   "3phase": "șină trifazată",
+   "magnetic48": "șină magnetică de 48 V"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează ce ai: soclul becului, tensiunea, decupajul, tipul șinei sau lățimea benzii.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se compară cu acest produs."
+ },
+ "rules": [
+  {
+   "id": "base",
+   "kind": "table",
+   "slot": "lamp_base",
+   "roles": [
+    "bulb",
+    "socket_luminaire",
+    "recessed_spot"
+   ],
+   "basis": "standard",
+   "applies": {
+    "p": "h.lamp_base",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.lamp_base",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie clar soclul (la R7s, G13 și G5 trebuie și lungimea)."
+    },
+    {
+     "when": {
+      "p": "sp.lamp_base",
+      "eq": {
+       "path": "h.lamp_base"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: același soclu, {sp.lamp_base}. Verifică și dimensiunea becului."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "eq": "bulb"
+         },
+         {
+          "p": "sp.lamp_base",
+          "eq": "GU10"
+         },
+         {
+          "p": "h.lamp_base",
+          "eq": "GZ10"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "p.r",
+          "ne": "bulb"
+         },
+         {
+          "p": "sp.lamp_base",
+          "eq": "GZ10"
+         },
+         {
+          "p": "h.lamp_base",
+          "eq": "GU10"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: un bec GU10 intră într-o dulie GZ10. Invers nu."
+    },
+    {
+     "when": {
+      "p": "sp.lamp_base",
+      "truthy": true
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: aici soclul este {sp.lamp_base}, iar tu ai {h.lamp_base}."
+    }
+   ],
+   "evidence_ids": [
+    "iec61-title",
+    "hue-notsame",
+    "hue-gu53",
+    "paul-gz",
+    "slv-24w",
+    "paul-same-w"
+   ],
+   "evidence_id": "iec61-title",
+   "evidence_url": "https://webstore.iec.ch/publication/336",
+   "evidence_quote": "Lamp caps and holders together with gauges for the control of interchangeability",
+   "src": {
+    "text": "Lamp caps and holders together with gauges for the control of interchangeability (iec)",
+    "url": "https://webstore.iec.ch/publication/336"
+   }
+  },
+  {
+   "id": "lamp_volt",
+   "kind": "table",
+   "slot": "lamp_volt",
+   "roles": [
+    "bulb",
+    "socket_luminaire",
+    "recessed_spot"
+   ],
+   "basis": "safety",
+   "applies": {
+    "p": "h.lamp_volt",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.lamp_volt",
+        "empty": true
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "p": "h.lamp_volt",
+           "eq": "230"
+          },
+          {
+           "p": "sp.lamp_base",
+           "in": [
+            "E27",
+            "E14",
+            "GU10"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie tensiunea."
+    },
+    {
+     "when": {
+      "p": "sp.lamp_volt",
+      "eq": {
+       "path": "h.lamp_volt"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: aceeași tensiune, {sp.lamp_volt} V."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.lamp_volt",
+        "truthy": true
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "p": "sp.lamp_volt",
+            "eq": "12"
+           },
+           {
+            "p": "h.lamp_volt",
+            "eq": "230"
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "sp.lamp_volt",
+            "eq": "230"
+           },
+           {
+            "p": "h.lamp_volt",
+            "eq": "12"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: produsul este de {sp.lamp_volt} V, iar la tine sunt {h.lamp_volt} V."
+    },
+    {
+     "when": {
+      "p": "sp.lamp_volt",
+      "truthy": true
+     },
+     "lvl": "warn",
+     "msg": "Atenție: produsul este de {sp.lamp_volt} V, iar la tine sunt {h.lamp_volt} V."
+    }
+   ],
+   "evidence_ids": [
+    "paul-same-w"
+   ],
+   "evidence_id": "paul-same-w",
+   "evidence_url": "https://content.paulmann.com/media/ae/8b/b4/1697099201/48099_V01.pdf",
+   "evidence_quote": "be sure that the new lamp has the same design, wattage and voltage",
+   "src": {
+    "text": "be sure that the new lamp has the same design, wattage and voltage (paulmann)",
+    "url": "https://content.paulmann.com/media/ae/8b/b4/1697099201/48099_V01.pdf"
+   }
+  },
+  {
+   "id": "lamp_max_w",
+   "kind": "table",
+   "slot": "lamp_w",
+   "roles": [
+    "socket_luminaire"
+   ],
+   "basis": "safety",
+   "applies": {
+    "p": "h.lamp_w",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.lamp_max_w",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie puterea maximă pe dulie."
+    },
+    {
+     "when": {
+      "p": "h.lamp_w",
+      "lte": {
+       "path": "sp.lamp_max_w"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: becul de {h.lamp_w|fmt} W nu depășește maximul de {sp.lamp_max_w|fmt} W pe dulie."
+    },
+    {
+     "when": {
+      "p": "h.lamp_w",
+      "gt": {
+       "path": "sp.lamp_max_w"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: becul tău are {h.lamp_w|fmt} W, iar maximul pe dulie este {sp.lamp_max_w|fmt} W."
+    }
+   ],
+   "evidence_ids": [
+    "iec598-mark",
+    "iec598-multi",
+    "slv-24w",
+    "paul-same-w"
+   ],
+   "evidence_id": "iec598-mark",
+   "evidence_url": "https://cdn.standards.iteh.ai/samples/23131/d8134ca9840348608dd76d2dd2f71b58/IEC-60598-1-2014-AMD1-2017.pdf",
+   "evidence_quote": "shall be marked with the maximum rated wattage and number of lamps.",
+   "src": {
+    "text": "shall be marked with the maximum rated wattage and number of lamps. (iteh)",
+    "url": "https://cdn.standards.iteh.ai/samples/23131/d8134ca9840348608dd76d2dd2f71b58/IEC-60598-1-2014-AMD1-2017.pdf"
+   }
+  },
+  {
+   "id": "volt",
+   "kind": "table",
+   "slot": "dc_volt",
+   "roles": [
+    "led_strip",
+    "led_driver"
+   ],
+   "basis": "safety",
+   "applies": {
+    "p": "h.dc_volt",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.strip_volt",
+        "empty": true
+       },
+       {
+        "p": "sp.drv_volt",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie clar o singură tensiune."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.strip_volt",
+        "eq": {
+         "path": "h.dc_volt"
+        }
+       },
+       {
+        "p": "sp.drv_volt",
+        "eq": {
+         "path": "h.dc_volt"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: aceeași tensiune, {h.dc_volt} V."
+    },
+    {
+     "when": {
+      "p": "sp.strip_volt",
+      "truthy": true
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: banda este de {sp.strip_volt} V, iar tu ai ales {h.dc_volt} V."
+    },
+    {
+     "when": {
+      "p": "sp.drv_volt",
+      "truthy": true
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: sursa dă {sp.drv_volt} V, iar tu ai ales {h.dc_volt} V."
+    }
+   ],
+   "evidence_ids": [
+    "wave-24on12",
+    "popp-volt",
+    "elv-12dc",
+    "paul-ac",
+    "paul-dc",
+    "etc-wave"
+   ],
+   "evidence_id": "wave-24on12",
+   "evidence_url": "https://www.waveformlighting.com/home-residential/troubleshooting-led-strip-problems",
+   "evidence_quote": "your power supply is 12V DC, it will not work with a 24V",
+   "src": {
+    "text": "your power supply is 12V DC, it will not work with a 24V (waveformlighting)",
+    "url": "https://www.waveformlighting.com/home-residential/troubleshooting-led-strip-problems"
+   }
+  },
+  {
+   "id": "driver_power",
+   "kind": "range_fit",
+   "slot": "need_w",
+   "roles": [
+    "led_driver"
+   ],
+   "basis": "physical",
+   "applies": {
+    "all": [
+     {
+      "p": "h.need_w",
+      "truthy": true
+     },
+     {
+      "p": "sp.driver_w",
+      "truthy": true
+     }
+    ]
+   },
+   "x": {
+    "expr": "w / need",
+    "vars": {
+     "w": "sp.driver_w",
+     "need": "h.need_w"
+    }
+   },
+   "range": {
+    "min": 1.0
+   },
+   "edge": {
+    "lo": 1.2
+   },
+   "edge_lvl": "warn",
+   "msgs": {
+    "ok": "Se potrivește: sursa are cu cel puțin 20% peste consumul de {h.need_w|fmt} W.",
+    "edge_lo": "Atenție: sursa acoperă {h.need_w|fmt} W, dar fără rezerva de 20%.",
+    "below": "Nu se potrivește: puterea sursei este sub consumul de {h.need_w|fmt} W.",
+    "missing_host": "Nu știm: scrie consumul total al benzii, în W."
+   },
+   "evidence_ids": [
+    "lv-total",
+    "elv-range",
+    "paul-range",
+    "ledyi-20"
+   ],
+   "evidence_id": "lv-total",
+   "evidence_url": "https://www.ledvance.com/00_Free_To_Use/asset-13195065_led_strip_brochure_2024.pdf",
+   "evidence_quote": "the total output of the LED Strip must not exceed the maximum output",
+   "src": {
+    "text": "the total output of the LED Strip must not exceed the maximum output (ledvance)",
+    "url": "https://www.ledvance.com/00_Free_To_Use/asset-13195065_led_strip_brochure_2024.pdf"
+   }
+  },
+  {
+   "id": "driver_w_known",
+   "kind": "table",
+   "slot": "need_w",
+   "roles": [
+    "led_driver"
+   ],
+   "basis": "physical",
+   "applies": {
+    "p": "h.need_w",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.driver_w",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie puterea sursei."
+    }
+   ],
+   "evidence_ids": [
+    "lv-total",
+    "elv-range",
+    "paul-range",
+    "ledyi-20"
+   ],
+   "evidence_id": "lv-total",
+   "evidence_url": "https://www.ledvance.com/00_Free_To_Use/asset-13195065_led_strip_brochure_2024.pdf",
+   "evidence_quote": "the total output of the LED Strip must not exceed the maximum output",
+   "src": {
+    "text": "the total output of the LED Strip must not exceed the maximum output (ledvance)",
+    "url": "https://www.ledvance.com/00_Free_To_Use/asset-13195065_led_strip_brochure_2024.pdf"
+   }
+  },
+  {
+   "id": "cutout",
+   "kind": "table",
+   "slot": "hole_mm",
+   "roles": [
+    "recessed_spot"
+   ],
+   "basis": "physical",
+   "applies": {
+    "p": "h.hole_mm",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cutout_mm",
+        "empty": true
+       },
+       {
+        "p": "sp.cutout_range",
+        "empty": true
+       },
+       {
+        "p": "sp.cutout_a_mm",
+        "truthy": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: decupajul este dreptunghiular, nu rotund. Compară ambele laturi."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.cutout_mm",
+        "empty": true
+       },
+       {
+        "p": "sp.cutout_range",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie diametrul decupajului (dimensiunea exterioară nu ajunge)."
+    },
+    {
+     "when": {
+      "p": "sp.cutout_mm",
+      "eq": {
+       "path": "h.hole_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: decupaj de {sp.cutout_mm|fmt} mm, ca gaura ta."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.hole_mm",
+        "gte": {
+         "path": "sp.cutout_range.lo"
+        }
+       },
+       {
+        "p": "h.hole_mm",
+        "lte": {
+         "path": "sp.cutout_range.hi"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: gaura ta este în decupajul reglabil {sp.cutout_range.lo|fmt}-{sp.cutout_range.hi|fmt} mm."
+    },
+    {
+     "when": {
+      "p": "sp.cutout_mm",
+      "truthy": true
+     },
+     "lvl": "warn",
+     "msg": "Atenție: decupajul este de {sp.cutout_mm|fmt} mm, iar gaura ta are {h.hole_mm|fmt} mm. Măsoară gaura."
+    },
+    {
+     "when": {
+      "p": "sp.cutout_range",
+      "truthy": true
+     },
+     "lvl": "warn",
+     "msg": "Atenție: decupajul este {sp.cutout_range.lo|fmt}-{sp.cutout_range.hi|fmt} mm, iar gaura ta are {h.hole_mm|fmt} mm. Măsoară gaura."
+    }
+   ],
+   "evidence_ids": [
+    "hdl-cut",
+    "luc-over"
+   ],
+   "evidence_id": "hdl-cut",
+   "evidence_url": "https://lsicorp.com/lighting/wp-content/uploads/sites/2/HDL-Installation-Guide.pdf",
+   "evidence_quote": "If it is too big or too small, it can lead to the Luminaire",
+   "src": {
+    "text": "If it is too big or too small, it can lead to the Luminaire (lsicorp)",
+    "url": "https://lsicorp.com/lighting/wp-content/uploads/sites/2/HDL-Installation-Guide.pdf"
+   }
+  },
+  {
+   "id": "track",
+   "kind": "table",
+   "slot": "track_sys",
+   "roles": [
+    "track_spot",
+    "track_part"
+   ],
+   "basis": "physical",
+   "applies": {
+    "p": "h.track_sys",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.track_sys",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie clar sistemul de șină."
+    },
+    {
+     "when": {
+      "p": "sp.track_sys",
+      "eq": {
+       "path": "h.track_sys"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: același tip de șină ({sp.track_sys|lab:track_sys}). Verifică marca și lățimea șinei."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.track_sys",
+        "eq": "magnetic48"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.track_sys",
+          "truthy": true
+         },
+         {
+          "p": "h.track_sys",
+          "eq": "magnetic48"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: produsul este pentru {sp.track_sys|lab:track_sys}, iar tu ai {h.track_sys|lab:track_sys}. Compatibilitatea nu este garantată."
+    },
+    {
+     "when": {
+      "p": "sp.track_sys",
+      "truthy": true
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: produsul este pentru {sp.track_sys|lab:track_sys}, iar tu ai {h.track_sys|lab:track_sys}."
+    }
+   ],
+   "evidence_ids": [
+    "paul-urail1",
+    "paul-nocompat",
+    "eut-only3",
+    "slv-ad1",
+    "slv-ad3",
+    "eut-univ",
+    "sll-48"
+   ],
+   "evidence_id": "paul-urail1",
+   "evidence_url": "https://en.paulmann.com/indoor-lighting/track-lighting/urail-track-system/products/install-and-connect/",
+   "evidence_quote": "The URail system is a single-phase rail system.",
+   "src": {
+    "text": "The URail system is a single-phase rail system. (paulmann)",
+    "url": "https://en.paulmann.com/indoor-lighting/track-lighting/urail-track-system/products/install-and-connect/"
+   }
+  },
+  {
+   "id": "profile_width",
+   "kind": "table",
+   "slot": "strip_w_mm",
+   "roles": [
+    "strip_profile"
+   ],
+   "basis": "physical",
+   "applies": {
+    "p": "h.strip_w_mm",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.channel_w_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie lățimea maximă a benzii (dimensiunea exterioară nu ajunge)."
+    },
+    {
+     "when": {
+      "p": "h.strip_w_mm",
+      "lte": {
+       "path": "sp.channel_w_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: banda de {h.strip_w_mm|fmt} mm încape (maxim {sp.channel_w_mm|fmt} mm)."
+    },
+    {
+     "when": {
+      "p": "h.strip_w_mm",
+      "gt": {
+       "path": "sp.channel_w_mm"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: banda are {h.strip_w_mm|fmt} mm, iar profilul primește maxim {sp.channel_w_mm|fmt} mm."
+    }
+   ],
+   "evidence_ids": [
+    "airam-10",
+    "dublin-12"
+   ],
+   "evidence_id": "airam-10",
+   "evidence_url": "https://airam.fi/en/product/basic-aluminium-profiles-basic-alumiiniprofiilit/",
+   "evidence_quote": "profiles are suitable for LED strips up to 10 mm wide.",
+   "src": {
+    "text": "profiles are suitable for LED strips up to 10 mm wide. (airam)",
+    "url": "https://airam.fi/en/product/basic-aluminium-profiles-basic-alumiiniprofiilit/"
+   }
+  }
+ ]
+}

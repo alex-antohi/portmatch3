@@ -1,0 +1,391 @@
+{
+ "format": 1,
+ "market": "lighting",
+ "note": "Evidence for the lighting market rules. Read with GET only on 2026-12-31; every quote was checked by script on the fetched page or PDF text (white space collapsed). Level = the level this quote helps to support; a block needs two domains, one a maker or a standards body.",
+ "quotes": [
+  {
+   "id": "iec61-title",
+   "url": "https://webstore.iec.ch/publication/336",
+   "domain": "webstore.iec.ch",
+   "quote": "Lamp caps and holders together with gauges for the control of interchangeability",
+   "rules": [
+    "base"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "IEC 60061 title only; the full text is paid."
+  },
+  {
+   "id": "hue-notsame",
+   "url": "https://www.philips-hue.com/en-us/explore-hue/blog/mr16-bulb-vs-gu10-bulb",
+   "domain": "philips-hue.com",
+   "quote": "MR16 and GU10 are not the same.",
+   "rules": [
+    "base"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "hue-gu53",
+   "url": "https://www.philips-hue.com/en-us/explore-hue/blog/mr16-bulb-vs-gu10-bulb",
+   "domain": "philips-hue.com",
+   "quote": "uses a GU5.3 bi-pin push-in base",
+   "rules": [
+    "base"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "MR16 = 12 V, GU5.3."
+  },
+  {
+   "id": "paul-gz",
+   "url": "https://en.paulmann.com/service/frequently-asked-questions-faq/",
+   "domain": "en.paulmann.com",
+   "quote": "Yes for \"GU in GZ\", no for \"GZ in GU\".",
+   "rules": [
+    "base"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Exception: one-way pair GU/GZ."
+  },
+  {
+   "id": "iec598-mark",
+   "url": "https://cdn.standards.iteh.ai/samples/23131/d8134ca9840348608dd76d2dd2f71b58/IEC-60598-1-2014-AMD1-2017.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "shall be marked with the maximum rated wattage and number of lamps.",
+   "rules": [
+    "lamp_max_w"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "3.2.8.1: luminaires for tungsten filament lamps. Official sample PDF."
+  },
+  {
+   "id": "iec598-multi",
+   "url": "https://cdn.standards.iteh.ai/samples/23131/d8134ca9840348608dd76d2dd2f71b58/IEC-60598-1-2014-AMD1-2017.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "for tungsten filament lamps with more than one lampholder may be in the form",
+   "rules": [
+    "lamp_max_w"
+   ],
+   "level": "warn",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "Form \"n x MAX... W\": maximum is per holder."
+  },
+  {
+   "id": "slv-24w",
+   "url": "https://www.ottofischer.ch/pim/28247341-dcd5-474b-8c81-a43e08ac2f07/slv_227221_anl12.pdf",
+   "domain": "ottofischer.ch",
+   "quote": "Suitable light sources: E27, 24W max.",
+   "rules": [
+    "lamp_max_w",
+    "base"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "SLV manual, copy on a dealer host."
+  },
+  {
+   "id": "paul-same-w",
+   "url": "https://content.paulmann.com/media/ae/8b/b4/1697099201/48099_V01.pdf",
+   "domain": "content.paulmann.com",
+   "quote": "be sure that the new lamp has the same design, wattage and voltage",
+   "rules": [
+    "lamp_max_w",
+    "base",
+    "lamp_volt"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Paulmann 48099 manual."
+  },
+  {
+   "id": "wave-24on12",
+   "url": "https://www.waveformlighting.com/home-residential/troubleshooting-led-strip-problems",
+   "domain": "waveformlighting.com",
+   "quote": "your power supply is 12V DC, it will not work with a 24V",
+   "rules": [
+    "volt"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "\"... LED strip\". Strip maker. The reverse case: does not work."
+  },
+  {
+   "id": "popp-volt",
+   "url": "https://d.otto.de/files/171d4b28-4bb7-457d-8830-933400aa3530.pdf",
+   "domain": "d.otto.de",
+   "quote": "Selecting an unsuitable operating voltage may cause serious damage",
+   "rules": [
+    "volt"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Driver maker manual (Poppstar), hosted by otto.de."
+  },
+  {
+   "id": "elv-12dc",
+   "url": "https://media.elv.com/file/119809_um_v2.pdf",
+   "domain": "media.elv.com",
+   "quote": "die eine Gleichspannung (DC) von 12 V zum Betrieb",
+   "rules": [
+    "volt"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "ELV 12 V supply: only for 12 V DC loads."
+  },
+  {
+   "id": "paul-ac",
+   "url": "https://en.paulmann.com/service/frequently-asked-questions-faq/",
+   "domain": "en.paulmann.com",
+   "quote": "output an alternating current (AC) of 12 V.",
+   "rules": [
+    "volt"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Conventional metal-core \"LED transformer\"."
+  },
+  {
+   "id": "paul-dc",
+   "url": "https://en.paulmann.com/service/frequently-asked-questions-faq/",
+   "domain": "en.paulmann.com",
+   "quote": "These ballasts output 12 v of direct current (DC)",
+   "rules": [
+    "volt"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "etc-wave",
+   "url": "https://support.etcconnect.com/ETC/FAQ/Everything_You_Ever_Wanted_to_Know_About_Low-Voltage_Lighting",
+   "domain": "support.etcconnect.com",
+   "quote": "Some of them output a high-frequency chopped waveform which may cause damage",
+   "rules": [
+    "volt"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Halogen electronic transformers and LED lamps, not strips."
+  },
+  {
+   "id": "lv-total",
+   "url": "https://www.ledvance.com/00_Free_To_Use/asset-13195065_led_strip_brochure_2024.pdf",
+   "domain": "ledvance.com",
+   "quote": "the total output of the LED Strip must not exceed the maximum output",
+   "rules": [
+    "driver_power",
+    "driver_w_known"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "\"... of the driver\". Ledvance."
+  },
+  {
+   "id": "elv-range",
+   "url": "https://media.elv.com/file/119809_um_v2.pdf",
+   "domain": "media.elv.com",
+   "quote": "innerhalb des jeweils bezeichneten Leistungsbereiches.",
+   "rules": [
+    "driver_power",
+    "driver_w_known"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "LED strips only inside the stated power range."
+  },
+  {
+   "id": "paul-range",
+   "url": "https://en.paulmann.com/service/frequently-asked-questions-faq/",
+   "domain": "en.paulmann.com",
+   "quote": "lies within the power range of the transformer.",
+   "rules": [
+    "driver_power",
+    "driver_w_known"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Said for retrofit lamps, not strips."
+  },
+  {
+   "id": "ledyi-20",
+   "url": "https://ledyilighting.com/how-to-choose-the-right-led-power-supply",
+   "domain": "ledyilighting.com",
+   "quote": "giving yourself a 20% buffer of the total wattage",
+   "rules": [
+    "driver_power",
+    "driver_w_known"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Reserve."
+  },
+  {
+   "id": "hdl-cut",
+   "url": "https://lsicorp.com/lighting/wp-content/uploads/sites/2/HDL-Installation-Guide.pdf",
+   "domain": "lsicorp.com",
+   "quote": "If it is too big or too small, it can lead to the Luminaire",
+   "rules": [
+    "cutout"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "\"... dropping out or not fitting\"."
+  },
+  {
+   "id": "luc-over",
+   "url": "https://www.lightology.com/img/prod/pdf/Lucifer_Lighting_Atomos_Installation_Guide-8-29-22.pdf",
+   "domain": "lightology.com",
+   "quote": "Oversized hole cut-outs must be filled in with mud or plaster",
+   "rules": [
+    "cutout"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Trimless/mud-in: an oversize hole can be repaired."
+  },
+  {
+   "id": "paul-urail1",
+   "url": "https://en.paulmann.com/indoor-lighting/track-lighting/urail-track-system/products/install-and-connect/",
+   "domain": "en.paulmann.com",
+   "quote": "The URail system is a single-phase rail system.",
+   "rules": [
+    "track"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "paul-nocompat",
+   "url": "https://en.paulmann.com/indoor-lighting/track-lighting/urail-track-system/products/install-and-connect/",
+   "domain": "en.paulmann.com",
+   "quote": "URail and ProRail3 are not technically or mechanically compatible",
+   "rules": [
+    "track"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Single-phase URail against three-phase ProRail3."
+  },
+  {
+   "id": "eut-only3",
+   "url": "https://eutrac.de/wp-content/uploads/2022/04/MT-6.261-3.pdf",
+   "domain": "eutrac.de",
+   "quote": "This product is suitable for EUTRAC 3-circuit track systems only.",
+   "rules": [
+    "track"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "slv-ad1",
+   "url": "https://product-assets.slv.com/SLV_143170_datasheet_en_GB.pdf",
+   "domain": "product-assets.slv.com",
+   "quote": "Luminaire adapter for the 240V 1-phase track system.",
+   "rules": [
+    "track"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "slv-ad3",
+   "url": "https://product-assets.slv.com/SLV_145990_datasheet_en_GB.pdf",
+   "domain": "product-assets.slv.com",
+   "quote": "Luminaire adapter for the 240V 3-phase track system.",
+   "rules": [
+    "track"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "eut-univ",
+   "url": "https://eutrac.de/wp-content/uploads/wpallimport/files/Pdfs/EUTRAC_Catalogue_2020_EN.pdf",
+   "domain": "eutrac.de",
+   "quote": "the EUTRAC adapters will fit into other manufactured universal tracks.",
+   "rules": [
+    "track"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "A pair that DOES fit: universal 3-phase across brands."
+  },
+  {
+   "id": "sll-48",
+   "url": "https://www.superlightingled.com/lr506b-lz506b-6w-rgbcct-magnetic-track-spotlight-48v-24g-rf-and-zigbee-30-p-7280.html",
+   "domain": "superlightingled.com",
+   "quote": "Compatibility with other track types is not guaranteed.",
+   "rules": [
+    "track"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "48 V magnetic, \"26-style\" spot."
+  },
+  {
+   "id": "airam-10",
+   "url": "https://airam.fi/en/product/basic-aluminium-profiles-basic-alumiiniprofiilit/",
+   "domain": "airam.fi",
+   "quote": "profiles are suitable for LED strips up to 10 mm wide.",
+   "rules": [
+    "profile_width"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "dublin-12",
+   "url": "https://cdn.shopify.com/s/files/1/1087/0018/files/DUBLIN_XL_cutsheet.pdf",
+   "domain": "cdn.shopify.com",
+   "quote": "Suitable for led strips with a maximum width of 12mm",
+   "rules": [
+    "profile_width"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Profile maker cutsheet on a shop CDN."
+  }
+ ]
+}

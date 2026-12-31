@@ -1,0 +1,15 @@
+{
+ "consumable": [],
+ "host": [],
+ "component": [
+  "lighting.bulb",
+  "lighting.socket_luminaire",
+  "lighting.led_strip",
+  "lighting.led_driver",
+  "lighting.recessed_spot",
+  "lighting.track_spot",
+  "lighting.track_part",
+  "lighting.strip_profile"
+ ],
+ "tool": []
+}

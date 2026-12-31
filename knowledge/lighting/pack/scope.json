@@ -1,0 +1,12 @@
+{
+ "in_scope": [
+  "bulb",
+  "socket_luminaire",
+  "led_strip",
+  "led_driver",
+  "recessed_spot",
+  "track_spot",
+  "track_part",
+  "strip_profile"
+ ]
+}

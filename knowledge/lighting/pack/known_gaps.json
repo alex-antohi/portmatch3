@@ -1,0 +1,32 @@
+[
+ {
+  "kind": "no_rule",
+  "intent": "lighting.strip",
+  "detail": "Constant current drivers, controllers, dimmers and amplifiers have no role."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "lighting.strip",
+  "detail": "A roll total in watts is never turned into watts per metre."
+ },
+ {
+  "kind": "no_data",
+  "intent": "lighting.new_luminaire",
+  "detail": "Maximum watts per holder is written by few shops."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "lighting.spot_hole",
+  "detail": "Ceiling depth is not checked; a rectangular hole is never judged."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "lighting.new_bulb",
+  "detail": "IP class, beam angle, bulb size inside a shade and tube ballast type are not checked."
+ },
+ {
+  "kind": "no_data",
+  "intent": "lighting.track",
+  "detail": "Brands of magnetic track systems are not compared."
+ }
+]

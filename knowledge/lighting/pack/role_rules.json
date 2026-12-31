@@ -1,0 +1,69 @@
+{
+ "drop": "^(?:set |kit )?(?:de )?(?:controll?er\\w*|dimmer\\w*|variator\\w*|amplificator\\w*|telecomand\\w*|senzor\\w*|intrerupator\\w*|comutator\\w*|priza\\w*|prelungitor\\w*|ghirland\\w*|instalati\\w*|lantern\\w*|frontal[ae]|baterie|acumulator\\w*|conector\\w* (?:\\S+ ){0,10}band\\w*|mufa|capac\\w*|dispersor\\w*|dulie|duliile|fasung\\w*|cablu\\w*|conductor\\w*|furtun\\w*|modul\\w*|releu\\w*|sonerie|ventilator\\w*|suport\\w* (?:pentru )?(?:bec|lampa)\\w*|abajur\\w*|clem[ae]\\w*)\\b|\\bsolar[aei]?\\b|\\bbanda izolatoare|\\bneon ?flex\\b|\\bfurtun luminos|\\bbec\\w* auto\\b|\\bauto h[1-9]\\b|\\b(?:pentru|crestere\\w*) plante\\w*|\\bde urgenta\\b|\\bemergent\\w*|\\bcraciun\\w*|\\bliter[ae] luminoas\\w*|\\bsimbol\\w* luminos\\w*|\\bcifr[ae] luminoas\\w*|\\bfibra optica\\b|^(?:set|kit) (?:de )?sin[ae]\\b|^kit\\b.*\\b(?:sina|track)|\\bsin[ae]\\b.*\\bcu \\d+ (?:spot|proiector|reflector)\\w*|^(?:set|kit)\\b.*\\bband[ae] (?:\\w+ )?led\\b.*\\bcu (?:sursa|alimentator|transformator)\\b",
+ "categories": [],
+ "title": [
+  {
+   "re": "^(?:set )?profil\\w*\\b(?=.*(?:\\bled\\b|alumin|banda))",
+   "role": "strip_profile",
+   "unless": "\\b(?:furtun|neon|capac|plinta)\\b"
+  },
+  {
+   "re": "^(?:set )?(?:\\w+-)?(?:conector\\w*|sin[ae]|alimentator\\w*|adaptor|capat|imbinare|cot)\\b(?=.*(?:\\bsin[ae]\\b|\\btrack\\b|magneti))",
+   "role": "track_part",
+   "unless": "\\b(?:din|psu|proiector\\w*|spot\\w*|band[ae]|profil)\\b"
+  },
+  {
+   "re": "^magnetic\\s?-?\\s?(?:sin[ae]|conector)\\b",
+   "role": "track_part"
+  },
+  {
+   "re": "^(?:set )?(?:spot\\w*|proiector\\w*|lamp[ae]|corp\\w*|reflector\\w*|pendul)\\b.*(?:\\b(?:sin[ae]\\b|track\\b|sistem\\w* magnetic))",
+   "role": "track_spot"
+  },
+  {
+   "re": "^(?:set |rola )?(?:\\d+ ?m )?band[ae]\\b.*\\bled\\b|^(?:set |rola )?led strip\\b|^band[ae] (?:\\w+ )?led",
+   "role": "led_strip",
+   "unless": "\\b(?:izolatoare|conector\\w*|senzor\\w*|controll?er|profil|sursa|driver)\\b"
+  },
+  {
+   "re": "^(?:(?:\\w+-\\d+-\\d+\\w?|mini)\\s+)?(?:sursa|driver\\w*|alimentator|transformator)\\b|\\b(?:led driver|sursa (?:de )?alimentare)\\b",
+   "role": "led_driver",
+   "unless": "\\bcc\\b|\\d\\s?ma\\b|\\bsursa (?:de )?lumina|\\bsina\\b.*(?:230|alimentator)|\\bac ?12 ?v|halogen|transformator electronic|^(?:spot|corp|lamp|plafonier|proiector|kit|set)"
+  },
+  {
+   "re": "^(?:set \\d* ?)?(?:bec|becuri|tub)\\b",
+   "role": "bulb",
+   "unless": "\\b(?:suport\\w*|dulie|corp|armatura|silicon\\w*|pentru band\\w*)\\b"
+  },
+  {
+   "re": "^(?:set \\d* ?)?(?:spot\\w*|downlight\\w*|panou\\w*|mini spot)\\b.*\\b(?:incastr\\w*)|\\bspot\\w* (?:led )?incastra\\w*|\\bdownlight\\w* (?:led )?incastra\\w*",
+   "role": "recessed_spot"
+  },
+  {
+   "re": "^(?=.*(?:\\bduli[ei]\\b|\\bsoclu\\w*\\b|\\b\\d\\s?x\\s?(?:e14|e27|e40|gu10|g9|g4)\\b|\\bbec\\w*(?: nu (?:este|sunt))? (?:ne)?inclus|(?<![a-z0-9])(?:e27|e14|gu10|gu5[.,]3|mr16|gx53)(?![a-z0-9])))(?:^(?:set \\d* ?)?(?:corp\\w*|plafonier\\w*|lustr\\w*|candelabr\\w*|aplic\\w*|veioz\\w*|lamp\\w*|lampadar\\w*|pendul\\w*|suspensi\\w*|spot\\w*|proiector\\w*|felinar\\w*|stalp\\w*|bar[ae] spot)\\b)",
+   "role": "socket_luminaire",
+   "unless": "\\b(?:emergenta|solar)\\b"
+  },
+  {
+   "re": "^(?:set \\d* ?)?(?:corp\\w*|plafonier\\w*|lustr\\w*|candelabr\\w*|aplic\\w*|veioz\\w*|lamp\\w*|lampadar\\w*|pendul\\w*|suspensi\\w*|spot\\w*|proiector\\w*|felinar\\w*|stalp\\w*|bar[ae] spot)\\b",
+   "role": "socket_luminaire",
+   "page_re": "\\bduli[ei]\\b|\\bsoclu\\w*\\b|\\b\\d\\s?x\\s?(?:e14|e27|e40|gu10|g9|g4)\\b|\\bbec\\w*(?: nu (?:este|sunt))? (?:ne)?inclus|(?<![a-z0-9])(?:e27|e14|gu10|gu5[.,]3|mr16|gx53)(?![a-z0-9])",
+   "unless": "\\b(?:emergenta|solar)\\b"
+  }
+ ],
+ "veto": [
+  {
+   "role": "socket_luminaire",
+   "re": ".",
+   "page_re": "led-?uri\\w* integrat\\w*|sursa (?:de )?lumina\\s?:?\\s?(?:\\[?.?)?modul|modul\\w* led (?:fix|integrat)|led (?:fix|integrat)\\b|bec inclus\\s?[-–:]\\s?da\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "led_driver",
+   "re": ".",
+   "page_re": "curent constant|iesire\\s?:?\\s?\\d+\\s?ma\\b|alimentator sina",
+   "to": "uncertain"
+  }
+ ],
+ "suspect": []
+}

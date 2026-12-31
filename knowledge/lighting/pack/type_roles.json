@@ -1,0 +1,10 @@
+{
+ "bulb": "bulb",
+ "socket_luminaire": "socket_luminaire",
+ "led_strip": "led_strip",
+ "led_driver": "led_driver",
+ "recessed_spot": "recessed_spot",
+ "track_spot": "track_spot",
+ "track_part": "track_part",
+ "strip_profile": "strip_profile"
+}

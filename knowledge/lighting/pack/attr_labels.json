@@ -1,0 +1,21 @@
+{
+ "lamp_base": "soclul",
+ "lamp_volt": "tensiunea",
+ "lamp_max_w": "puterea maximă pe dulie",
+ "lamp_w": "puterea reală a becului tău (nu „echivalent”)",
+ "dc_volt": "tensiunea",
+ "strip_volt": "tensiunea benzii",
+ "drv_volt": "tensiunea de ieșire",
+ "strip_wpm": "consumul pe metru",
+ "strip_width_mm": "lățimea benzii",
+ "driver_w": "puterea sursei",
+ "need_w": "consumul total al benzii tale (W pe metru × metri)",
+ "cutout_mm": "decupajul",
+ "cutout_range": "decupajul reglabil",
+ "cutout_a_mm": "prima latură a decupajului",
+ "cutout_b_mm": "a doua latură a decupajului",
+ "hole_mm": "diametrul găurii din tavan",
+ "track_sys": "sistemul de șină",
+ "channel_w_mm": "lățimea maximă a benzii",
+ "strip_w_mm": "lățimea benzii tale"
+}

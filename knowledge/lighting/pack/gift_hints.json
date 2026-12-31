@@ -1,0 +1,16 @@
+{
+ "note": "every part depends on the lamp, strip, hole or track of the person who gets it",
+ "host_roles": [
+  "bulb",
+  "socket_luminaire",
+  "led_strip",
+  "led_driver",
+  "recessed_spot",
+  "track_spot",
+  "track_part",
+  "strip_profile"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "universal": []
+}

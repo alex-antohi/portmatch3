@@ -1,0 +1,123 @@
+[
+ {
+  "id": "lighting.bulb",
+  "name_ro": "Becuri și tuburi LED",
+  "role": "component",
+  "aliases_ro": [
+   "bec"
+  ],
+  "ports": [
+   "lamp_base",
+   "lamp_volt"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.socket_luminaire",
+  "name_ro": "Corpuri de iluminat cu dulie (lustre, plafoniere, aplice)",
+  "role": "component",
+  "aliases_ro": [
+   "corp cu dulie"
+  ],
+  "ports": [
+   "lamp_base",
+   "lamp_max_w",
+   "lamp_volt",
+   "lamp_w"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.led_strip",
+  "name_ro": "Benzi LED",
+  "role": "component",
+  "aliases_ro": [
+   "banda led"
+  ],
+  "ports": [
+   "dc_volt",
+   "strip_volt",
+   "strip_width_mm",
+   "strip_wpm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.led_driver",
+  "name_ro": "Surse de alimentare în tensiune constantă",
+  "role": "component",
+  "aliases_ro": [
+   "sursa led"
+  ],
+  "ports": [
+   "dc_volt",
+   "driver_w",
+   "drv_volt",
+   "need_w"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.recessed_spot",
+  "name_ro": "Spoturi încastrabile",
+  "role": "component",
+  "aliases_ro": [
+   "spot incastrat"
+  ],
+  "ports": [
+   "cutout_a_mm",
+   "cutout_b_mm",
+   "cutout_mm",
+   "cutout_range",
+   "hole_mm",
+   "lamp_base",
+   "lamp_volt"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.track_spot",
+  "name_ro": "Proiectoare pentru șină",
+  "role": "component",
+  "aliases_ro": [
+   "proiector sina"
+  ],
+  "ports": [
+   "track_sys"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.track_part",
+  "name_ro": "Șine și accesorii de șină",
+  "role": "component",
+  "aliases_ro": [
+   "sina"
+  ],
+  "ports": [
+   "track_sys"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "lighting.strip_profile",
+  "name_ro": "Profile de aluminiu pentru bandă LED",
+  "role": "component",
+  "aliases_ro": [
+   "profil led"
+  ],
+  "ports": [
+   "channel_w_mm",
+   "strip_w_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "rule": "track",
+  "text": "Which magnetic 48 V systems of different makers take the same parts?",
+  "why": "No source: the same type only warns."
+ },
+ {
+  "rule": "cutout",
+  "text": "By how many millimetres may a hole differ before the spot cannot be fitted?",
+  "why": "No two sources: another hole only warns."
+ },
+ {
+  "rule": "driver_power",
+  "text": "Do two makers name the same reserve above the strip load?",
+  "why": "The 20 % reserve is the lead choice."
+ }
+]

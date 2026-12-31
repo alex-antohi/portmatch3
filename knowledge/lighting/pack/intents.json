@@ -1,0 +1,123 @@
+[
+ {
+  "id": "lighting.new_bulb",
+  "goal_ro": "Bec pentru lampa ta",
+  "phrases_ro": [
+   "bec led",
+   "bec pentru lustra"
+  ],
+  "slots": [
+   {
+    "role": "bulb",
+    "node_ids": [
+     "lighting.bulb"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "lighting.new_luminaire",
+  "goal_ro": "Corp de iluminat pentru becurile tale",
+  "phrases_ro": [
+   "lustra",
+   "plafoniera"
+  ],
+  "slots": [
+   {
+    "role": "socket_luminaire",
+    "node_ids": [
+     "lighting.socket_luminaire"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "lighting.strip",
+  "goal_ro": "Bandă LED cu sursă și profil",
+  "phrases_ro": [
+   "banda led",
+   "sursa banda led"
+  ],
+  "slots": [
+   {
+    "role": "led_strip",
+    "node_ids": [
+     "lighting.led_strip"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "led_driver",
+    "node_ids": [
+     "lighting.led_driver"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "strip_profile",
+    "node_ids": [
+     "lighting.strip_profile"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "lighting.spot_hole",
+  "goal_ro": "Spot pentru gaura din tavan",
+  "phrases_ro": [
+   "spot incastrat"
+  ],
+  "slots": [
+   {
+    "role": "recessed_spot",
+    "node_ids": [
+     "lighting.recessed_spot"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "lighting.track",
+  "goal_ro": "Proiectoare și piese pentru șina ta",
+  "phrases_ro": [
+   "sina cu spoturi",
+   "proiector sina"
+  ],
+  "slots": [
+   {
+    "role": "track_spot",
+    "node_ids": [
+     "lighting.track_spot"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   },
+   {
+    "role": "track_part",
+    "node_ids": [
+     "lighting.track_part"
+    ],
+    "required": false,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

@@ -1624,6 +1624,46 @@
    "id": "drawer_slide",
    "label_ro": "Glisiere de sertar",
    "family": "locks"
+  },
+  {
+   "id": "bulb",
+   "label_ro": "Becuri și tuburi LED",
+   "family": "lighting"
+  },
+  {
+   "id": "socket_luminaire",
+   "label_ro": "Corpuri de iluminat cu dulie",
+   "family": "lighting"
+  },
+  {
+   "id": "led_strip",
+   "label_ro": "Benzi LED",
+   "family": "lighting"
+  },
+  {
+   "id": "led_driver",
+   "label_ro": "Surse de alimentare în tensiune constantă",
+   "family": "lighting"
+  },
+  {
+   "id": "recessed_spot",
+   "label_ro": "Spoturi încastrabile",
+   "family": "lighting"
+  },
+  {
+   "id": "track_spot",
+   "label_ro": "Proiectoare pentru șină",
+   "family": "lighting"
+  },
+  {
+   "id": "track_part",
+   "label_ro": "Șine și accesorii de șină",
+   "family": "lighting"
+  },
+  {
+   "id": "strip_profile",
+   "label_ro": "Profile de aluminiu pentru bandă LED",
+   "family": "lighting"
   }
  ]
 }

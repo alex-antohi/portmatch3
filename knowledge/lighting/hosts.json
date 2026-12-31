@@ -1,0 +1,64 @@
+{
+ "market": "lighting",
+ "note": "Typical reference buyers for tests; the buyer reads the values on the old part or measures.",
+ "slots_of_the_market": [
+  "dc_volt",
+  "hole_mm",
+  "lamp_base",
+  "lamp_volt",
+  "lamp_w",
+  "need_w",
+  "strip_w_mm",
+  "track_sys"
+ ],
+ "hosts": {
+  "Dulie E27, bec real de 60 W": {
+   "lamp_base": "E27",
+   "lamp_w": 60,
+   "lamp_volt": "230"
+  },
+  "Dulie E14, bec real de 40 W": {
+   "lamp_base": "E14",
+   "lamp_w": 40,
+   "lamp_volt": "230"
+  },
+  "Spot GU10": {
+   "lamp_base": "GU10",
+   "lamp_volt": "230"
+  },
+  "Spot MR16 la 12 V": {
+   "lamp_base": "GU5.3",
+   "lamp_volt": "12"
+  },
+  "Bandă 24 V, 14,4 W/m, 5 m": {
+   "dc_volt": "24",
+   "need_w": 72
+  },
+  "Bandă 12 V, 4,8 W/m, 5 m": {
+   "dc_volt": "12",
+   "need_w": 24
+  },
+  "Gaură de 68 mm": {
+   "hole_mm": 68
+  },
+  "Gaură de 90 mm": {
+   "hole_mm": 90
+  },
+  "Șină monofazată": {
+   "track_sys": "1phase"
+  },
+  "Șină trifazată": {
+   "track_sys": "3phase"
+  },
+  "Șină magnetică 48 V": {
+   "track_sys": "magnetic48"
+  },
+  "Sursă 24 V pentru 100 W": {
+   "dc_volt": "24",
+   "need_w": 100
+  },
+  "Profil pentru bandă de 10 mm": {
+   "strip_w_mm": 10
+  }
+ }
+}

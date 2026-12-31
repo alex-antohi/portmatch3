@@ -1,0 +1,25 @@
+[
+ [
+  "Becuri și corpuri cu dulie",
+  [
+   "bulb",
+   "socket_luminaire",
+   "recessed_spot"
+  ]
+ ],
+ [
+  "Benzi LED, surse și profile",
+  [
+   "led_strip",
+   "led_driver",
+   "strip_profile"
+  ]
+ ],
+ [
+  "Iluminat pe șină",
+  [
+   "track_spot",
+   "track_part"
+  ]
+ ]
+]

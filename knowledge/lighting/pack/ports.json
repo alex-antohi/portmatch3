@@ -1,0 +1,236 @@
+[
+ {
+  "key": "lamp_base",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "soclul becului",
+  "label_product_ro": "soclul",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.bulb": "offer",
+   "lighting.socket_luminaire": "offer",
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "lamp_volt",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tensiunea becului sau a duliei",
+  "label_product_ro": "tensiunea",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.bulb": "offer",
+   "lighting.socket_luminaire": "offer",
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "lamp_max_w",
+  "kind": "numeric",
+  "unit": "W",
+  "label_ro": "puterea maximă pe dulie",
+  "label_product_ro": "puterea maximă pe dulie",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.socket_luminaire": "offer"
+  }
+ },
+ {
+  "key": "lamp_w",
+  "kind": "numeric",
+  "unit": "W",
+  "label_ro": "puterea reală a becului tău (nu „echivalent”)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "lighting.socket_luminaire": "offer"
+  }
+ },
+ {
+  "key": "dc_volt",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tensiunea benzii sau a sursei",
+  "label_product_ro": "tensiunea",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_strip": "offer",
+   "lighting.led_driver": "offer"
+  }
+ },
+ {
+  "key": "strip_volt",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tensiunea benzii",
+  "label_product_ro": "tensiunea benzii",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_strip": "offer"
+  }
+ },
+ {
+  "key": "drv_volt",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tensiunea de ieșire a sursei",
+  "label_product_ro": "tensiunea de ieșire",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_driver": "offer"
+  }
+ },
+ {
+  "key": "strip_wpm",
+  "kind": "numeric",
+  "unit": "W/m",
+  "label_ro": "consumul benzii pe metru",
+  "label_product_ro": "consumul pe metru",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_strip": "offer"
+  }
+ },
+ {
+  "key": "strip_width_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea benzii",
+  "label_product_ro": "lățimea benzii",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_strip": "offer"
+  }
+ },
+ {
+  "key": "driver_w",
+  "kind": "numeric",
+  "unit": "W",
+  "label_ro": "puterea sursei",
+  "label_product_ro": "puterea sursei",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_driver": "offer"
+  }
+ },
+ {
+  "key": "need_w",
+  "kind": "numeric",
+  "unit": "W",
+  "label_ro": "consumul total al benzii tale (W pe metru × metri)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "lighting.led_driver": "offer"
+  }
+ },
+ {
+  "key": "cutout_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul decupajului",
+  "label_product_ro": "decupajul",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "cutout_range",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "limitele decupajului",
+  "label_product_ro": "decupajul reglabil",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "cutout_a_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "prima latură a decupajului",
+  "label_product_ro": "prima latură a decupajului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "cutout_b_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "a doua latură a decupajului",
+  "label_product_ro": "a doua latură a decupajului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "hole_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul găurii din tavan",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "lighting.recessed_spot": "offer"
+  }
+ },
+ {
+  "key": "track_sys",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "sistemul de șină",
+  "label_product_ro": "sistemul de șină",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.track_spot": "offer",
+   "lighting.track_part": "offer"
+  }
+ },
+ {
+  "key": "channel_w_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea maximă a benzii în profil",
+  "label_product_ro": "lățimea maximă a benzii",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "lighting.strip_profile": "offer"
+  }
+ },
+ {
+  "key": "strip_w_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea benzii tale",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "lighting.strip_profile": "offer"
+  }
+ }
+]
