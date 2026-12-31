@@ -1,0 +1,12 @@
+[
+ {
+  "rule": "battery_code",
+  "text": "Which third-party codes are true twins of a camera maker code (for example HL-E6 of LP-E6)?",
+  "why": "A code outside the table gives «nu știm»."
+ },
+ {
+  "rule": "mount_adapter",
+  "text": "May the form «X - Y» in an adapter title be read as lens mount X and camera mount Y?",
+  "why": "The design asks for labelled ends; these titles stay unknown."
+ }
+]

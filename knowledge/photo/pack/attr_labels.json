@@ -1,0 +1,15 @@
+{
+ "filter_mm": "diametrul filetului",
+ "cap_mm": "diametrul capacului",
+ "ring_lens_mm": "capătul dinspre obiectiv",
+ "ring_filter_mm": "capătul dinspre filtru",
+ "ring_dir": "sensul inelului (step-up sau step-down)",
+ "adapt_lens": "partea dinspre obiectiv",
+ "adapt_camera": "partea dinspre aparat",
+ "lens_mount": "montura obiectivului",
+ "lens_image": "formatul acoperit de obiectiv",
+ "battery_code": "codul acumulatorului",
+ "load_kg": "sarcina maximă",
+ "card_type": "tipul cardului",
+ "light_mount": "montura"
+}

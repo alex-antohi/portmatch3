@@ -1,0 +1,16 @@
+{
+ "in_scope": [
+  "battery_charger",
+  "camera_battery",
+  "camera_lens",
+  "lens_cap",
+  "lens_filter",
+  "lens_hood",
+  "light_modifier",
+  "memory_card",
+  "mount_adapter",
+  "step_ring",
+  "tripod",
+  "tripod_head"
+ ]
+}

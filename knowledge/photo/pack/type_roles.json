@@ -1,0 +1,14 @@
+{
+ "lens_filter": "lens_filter",
+ "lens_cap": "lens_cap",
+ "step_ring": "step_ring",
+ "lens_hood": "lens_hood",
+ "mount_adapter": "mount_adapter",
+ "camera_lens": "camera_lens",
+ "camera_battery": "camera_battery",
+ "battery_charger": "battery_charger",
+ "tripod": "tripod",
+ "tripod_head": "tripod_head",
+ "light_modifier": "light_modifier",
+ "memory_card": "memory_card"
+}

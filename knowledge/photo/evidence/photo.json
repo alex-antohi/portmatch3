@@ -1,0 +1,763 @@
+{
+ "format": 1,
+ "market": "photo",
+ "quotes": [
+  {
+   "id": "kf-thread",
+   "url": "https://www.kfconcept.com/learning-center/lens-filter-size",
+   "quote": "a lens with a 67mm filter thread takes a 67mm circular filter.",
+   "read": "2026-12-31",
+   "rules": [
+    "filter_thread"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nisi-thread",
+   "url": "https://en.nisioptics.com/blog/guide/find-the-right-size-of-filters.html",
+   "quote": "This filter diameter needs to match the diameter of your lens.",
+   "read": "2026-12-31",
+   "rules": [
+    "filter_thread"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nisi-stepup",
+   "url": "https://en.nisioptics.com/blog/guide/a-guide-for-using-adapter-rings.html",
+   "quote": "A step-up ring is when your lens diameter is smaller than the filter",
+   "read": "2026-12-31",
+   "rules": [
+    "filter_thread",
+    "step_ring_lens",
+    "step_ring_filter"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nisi-stepdown-vignette",
+   "url": "https://en.nisioptics.com/blog/guide/a-guide-for-using-adapter-rings.html",
+   "quote": "The major disadvantage with a step-down ring is that it is highly likely",
+   "read": "2026-12-31",
+   "rules": [
+    "filter_thread"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nisi-stepdown-order",
+   "url": "https://en.nisioptics.com/blog/guide/a-guide-for-using-adapter-rings.html",
+   "quote": "I would need to use an 82-77mm step-down ring",
+   "read": "2026-12-31",
+   "rules": [
+    "step_ring_lens",
+    "step_ring_filter"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "82 mm lens, 77 mm filter: lens side is written first"
+  },
+  {
+   "id": "tiffen-stepup",
+   "url": "https://flysteadicam.tiffen.com/products/tiffen-filters-step-up-ring",
+   "quote": "Tiffen Step-Up Rings allow you to use a larger filter with a smaller diameter",
+   "read": "2026-12-31",
+   "rules": [
+    "filter_thread"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "tiffen-order",
+   "url": "https://flysteadicam.tiffen.com/products/tiffen-filters-step-up-ring",
+   "quote": "30-37mm Step-Up Ring: Use 37mm Filter on 30mm Thread Lens",
+   "read": "2026-12-31",
+   "rules": [
+    "step_ring_lens",
+    "step_ring_filter"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "lens side first"
+  },
+  {
+   "id": "urth-order",
+   "url": "https://urth.co/products/step-up-ring-filter-adapter",
+   "quote": "Select a step-up ring where the lower value matches your lens thread",
+   "read": "2026-12-31",
+   "rules": [
+    "step_ring_lens",
+    "step_ring_filter"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nikon-cap",
+   "url": "https://www.nikonusa.com/p/lc-67-snap-on-front-lens-cap-67mm/4115/overview",
+   "quote": "Snap-on Front Lens Cap for lenses that have a 67mm filter thread.",
+   "read": "2026-12-31",
+   "rules": [
+    "cap_size"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "sigma-cap",
+   "url": "https://sigmaphoto.com.au/products/4000067/sigma-lcf-67-iii-a00115",
+   "quote": "just select the size that matches the filter diameter of the lens",
+   "read": "2026-12-31",
+   "rules": [
+    "cap_size"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "Sigma product, Australian distributor page"
+  },
+  {
+   "id": "canon-ef-all",
+   "url": "https://www.canon-europe.com/lenses/compatibility/",
+   "quote": "Compatible with every EOS camera ever produced, including the new EOS R System",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "EF lenses; on EOS R and M an adapter is needed"
+  },
+  {
+   "id": "canon-efs-apsc",
+   "url": "https://www.canon-europe.com/lenses/compatibility/",
+   "quote": "Designed for EOS APS-C DSLR cameras.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "EF-S; the chart on the same page marks full-frame DSLR as not compatible"
+  },
+  {
+   "id": "canon-adapter-efr",
+   "url": "https://www.canon-europe.com/lenses/compatibility/",
+   "quote": "The standard Mount Adapter EF-EOS R allows EF, EF-S, TS-E and MP-E lenses",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount",
+    "adapter_camera",
+    "adapter_lens"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "wiki-efs",
+   "url": "https://en.wikipedia.org/wiki/Canon_EF-S_lens_mount",
+   "quote": "it is physically impossible to mount EF-S lenses on EF-only cameras.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "note": ""
+  },
+  {
+   "id": "canon-r-efm",
+   "url": "https://cam.start.canon/en/C012/manual/html/UG-01_Preparations_0080.html",
+   "quote": "The camera cannot be used with EF-M lenses.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "canon-r-efs-crop",
+   "url": "https://cam.start.canon/en/C012/manual/html/UG-01_Preparations_0080.html",
+   "quote": "With EF-S lenses, an approx. 1.6× crop factor is applied",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_sensor"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "sigma-dc-crop",
+   "url": "https://www.sigma-global.com/en/lenses/8_16_45_56/",
+   "quote": "Not for use on digital cameras having image sensors larger than APS-C size",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_sensor"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "tamron-di2",
+   "url": "https://www.tamron.com/global/consumer/lenses/lineup/b001/attention.html",
+   "quote": "When pictures are taken with a Di-II lens on a full-size format, image corners",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_sensor"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nikon-dx-crop",
+   "url": "https://onlinemanual.nikonimglib.com/z8/en/image_area_quality_and_size_30.html",
+   "quote": "when a DX lens is attached.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_sensor"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "sony-apsc-dark",
+   "url": "https://helpguide.sony.net/ilc/2110/v1/en/print.html",
+   "quote": "For example, the edges of the image may become darker.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_sensor"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "APS-C lens with APS-C mode off, full-frame body"
+  },
+  {
+   "id": "sony-a-needs-adapter",
+   "url": "https://helpguide.sony.net/ilc/2110/v1/en/print.html",
+   "quote": "A Mount Adaptor (sold separately) is required to use an A-mount lens",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount",
+    "adapter_camera",
+    "adapter_lens"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nikon-ftz-limit",
+   "url": "https://imaging.nikon.com/imaging/lineup/accessory/camera/ftz_2/",
+   "quote": "The following lenses and accessories cannot be used with the Mount Adapter FTZ II.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount",
+    "adapter_camera",
+    "adapter_lens"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nikon-ftz-damage",
+   "url": "https://imaging.nikon.com/imaging/lineup/accessory/camera/ftz_2/",
+   "quote": "Attempting to forcibly attach any of this equipment could damage the adapter",
+   "read": "2026-12-31",
+   "rules": [
+    "adapter_lens"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "nikon-afp",
+   "url": "https://onlinemanual.nikonimglib.com/d3500/en/16_technical_notes_01.html",
+   "quote": "This camera supports autofocus with AF-P and type E and G AF-S lenses only.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "AF limit, lens still mounts"
+  },
+  {
+   "id": "ft-adapter",
+   "url": "https://www.four-thirds.org/en/faq/",
+   "quote": "Yes, you can use a Four Thirds standard lens with a mount adapter.",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "note": "block is for direct mounting only"
+  },
+  {
+   "id": "urth-m39-l",
+   "url": "https://urth.co/products/m39-lens-mount-to-leica-l-camera-mount",
+   "quote": "The M39 to Leica L Mount Adapter enables seamless, secure compatibility",
+   "read": "2026-12-31",
+   "rules": [
+    "lens_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "canon-e6-only",
+   "url": "https://cam.start.canon/en/C003/manual/html/UG-01_Preparations_0030.html",
+   "quote": "You cannot use batteries other than Battery Pack LP-E6P / LP-E6NH / LP-E6N",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "canon-specified",
+   "url": "https://cam.start.canon/en/C003/manual/html/UG-00_Before_0070.html",
+   "quote": "Use only power sources specified in this instruction manual",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "canon-e6-r5m2",
+   "url": "https://cam.start.canon/id/C017/manual/html/UG-00_Before_0080.html",
+   "quote": "Cannot be used as a power source.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "R5 Mark II: plain LP-E6; sibling is not equal"
+  },
+  {
+   "id": "canon-uk-e17",
+   "url": "https://www.canon.co.uk/store/canon-lp-e17-battery-pack/9967B002/",
+   "quote": "EOS R50 EOS R8 EOS R100 EOS R10 PowerShot V1",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "LP-E17 compatibility list, extract"
+  },
+  {
+   "id": "canon-uk-e12",
+   "url": "https://www.canon.co.uk/store/canon-lp-e12-battery-pack/6760B002/",
+   "quote": "EOS M50 Mark II EOS M200 PowerShot SX70 HS EOS M50 EOS M100",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "LP-E12 list, extract"
+  },
+  {
+   "id": "canon-uk-e10",
+   "url": "https://www.canon.co.uk/store/canon-lp-e10-battery-pack/5108B002/",
+   "quote": "EOS 2000D EOS 4000D EOS 1200D EOS 1100D EOS 1300D",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "LP-E10 list"
+  },
+  {
+   "id": "fuji-genuine",
+   "url": "https://fujifilm-dsc.com/en/manual/x-t30-2/first_step/battery_charge/",
+   "quote": "An NP-W126S rechargeable battery is supplied with the camera.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "fuji-w126-sibling",
+   "url": "https://fujifilm-dsc.com/en/manual/x-t2/first_step/battery_charge/",
+   "quote": "optional lower-capacity NP‑W126 batteries can also be used.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code",
+    "charger_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "fuji-w235",
+   "url": "https://fujifilm-dsc.com/en/manual/x-t5/first_step/battery_charge/",
+   "quote": "An NP-W235 rechargeable battery is supplied with the camera.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "fuji-95",
+   "url": "https://fujifilm-dsc.com/en/manual/x100t/first_step/battery_charge/",
+   "quote": "The camera uses an NP-95 rechargeable battery.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "sony-genuine",
+   "url": "https://helpguide.sony.net/ilc/2110/v1/en/print.html",
+   "quote": "Be sure to use only genuine Sony branded battery packs.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "brand line; does not name the model"
+  },
+  {
+   "id": "sony-fw50",
+   "url": "https://helpguide.sony.net/ilc/1810/v1/en/print.html",
+   "quote": "Rechargeable battery pack NP-FW50",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "specification of the A6400"
+  },
+  {
+   "id": "sony-bx1",
+   "url": "https://helpguide.sony.net/dsc/1520/v1/en/print.html",
+   "quote": "Make sure that the battery is NP-BX1.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "sony-fm500h",
+   "url": "https://helpguide.sony.net/ilc/1610/v1/en/print.html",
+   "quote": "You cannot use NP-FM55H, NP-FM50, or NP-FM30 with this camera.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "smallrig-npf",
+   "url": "https://www.smallrig.com/eu/NP-F-4-Channel-Camera-Battery-Charger-4837.html",
+   "quote": "including NP-F550, NP-F570, NP-F750, and NP-F970",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code",
+    "charger_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "third-party charger list for the L-series family"
+  },
+  {
+   "id": "nikon-el15-sib",
+   "url": "https://onlinemanual.nikonimglib.com/d7500/en/25_technical_notes_12.html",
+   "quote": "EN-EL15c, EN-EL15b, or EN-EL15 batteries can also be used in place of",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "D7500, native EN-EL15a"
+  },
+  {
+   "id": "nikon-el25",
+   "url": "https://onlinemanual.nikonimglib.com/zfc/en/17-04.html",
+   "quote": "The EN-EL25a functions in the same way as the EN-EL25.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "pana-gh6",
+   "url": "https://eww.pavc.panasonic.co.jp/dscoi/DC-GH6/html/DC-GH6_DVQP2441_eng/0011.html",
+   "quote": "The battery that can be used with the camera is DMW-BLK22.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "pana-blf19-limit",
+   "url": "https://eww.pavc.panasonic.co.jp/dscoi/DC-GH6/html/DC-GH6_DVQP2441_eng/0011.html",
+   "quote": "You can also use DMW-BLF19 (optional), but there are the following limitations",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "pana-blc12",
+   "url": "https://help.na.panasonic.com/answers/parts-and-accessories-what-battery-is-compatible-with-my-lumix-camera/",
+   "quote": "The battery for this model is part number DMW-BLC12.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "Panasonic US model-to-battery page; some of its model groups look wrong, check the camera manual before use"
+  },
+  {
+   "id": "pana-blf19",
+   "url": "https://help.na.panasonic.com/answers/parts-and-accessories-what-battery-is-compatible-with-my-lumix-camera/",
+   "quote": "The battery for this model is part number DMW-BLF19.",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "Panasonic US model-to-battery page; some of its model groups look wrong, check the camera manual before use"
+  },
+  {
+   "id": "om-chart",
+   "url": "https://support.jp.omsystem.com/en/support/imsg/digicamera/compati/pen_power.html",
+   "quote": "\"X\": Compatible \"-\": Incompatible",
+   "read": "2026-12-31",
+   "rules": [
+    "battery_code"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "chart of OM and PEN bodies against BLX-1, BLS-x, BLN-1, BLH-1"
+  },
+  {
+   "id": "om-charger",
+   "url": "https://support.jp.omsystem.com/en/support/imsg/digicamera/compati/pen_power.html",
+   "quote": "You cannot recharge BLS-1 using BCS-5 or BLS-5 and BLS-50 using BCS-1.",
+   "read": "2026-12-31",
+   "rules": [
+    "charger_code"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "manfrotto-load",
+   "url": "https://cdn.manfrotto.com/media/downloadable/manual/Instructions_Manfrotto_MTONEPA_1189749_07_2026.pdf",
+   "quote": "Do not exceed the maximum specified load (see specifications).",
+   "read": "2026-12-31",
+   "rules": [
+    "load_max"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "benro-load",
+   "url": "https://benrousa.com/content/pdf-manuals/benroad71fk5_videotripodkit_guide.pdf",
+   "quote": "Do not exceed the maximum",
+   "read": "2026-12-31",
+   "rules": [
+    "load_max"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "the PDF text loses the ligature in the next word"
+  },
+  {
+   "id": "westcott-bp",
+   "url": "https://www.fjwestcott.com/products/bowens-to-profoto-speedring-adapter",
+   "quote": "Allows you to mount Profoto modifiers to any Bowens mount light",
+   "read": "2026-12-31",
+   "rules": [
+    "light_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "implicit: another mount needs an adapter"
+  },
+  {
+   "id": "godox-ad-ab",
+   "url": "https://www.godox.com/product-e/AD300ProII.html",
+   "quote": "the optional AD-AB adapter accepts mount adapters for Broncolor, Profoto, Elinchrom",
+   "read": "2026-12-31",
+   "rules": [
+    "light_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "note": "implicit"
+  },
+  {
+   "id": "godox-rings",
+   "url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+   "quote": "Speed Ring for Profoto",
+   "read": "2026-12-31",
+   "rules": [
+    "light_mount"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "speed ring is changeable"
+  },
+  {
+   "id": "profoto-a",
+   "url": "https://support.profoto.com/support/solutions/articles/79000139707-which-lights-are-the-profoto-softbox-compatible-with-",
+   "quote": "together with an Clic OCF Adapter II",
+   "read": "2026-12-31",
+   "rules": [
+    "light_mount"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": "A-series lights need an adapter for the softbox"
+  },
+  {
+   "id": "sda-sdxc",
+   "url": "https://www.sdcard.org/consumers/about-sd-memory-card-choices/sd-sdhc-sdxc-and-sduc-card-capacity-choices/",
+   "quote": "SDXC memory cards can be used with SDXC devices and SDUC Host Devices.",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "warn",
+   "source_kind": "standard",
+   "note": "capacity class, not a different slot shape"
+  },
+  {
+   "id": "kingston-micro",
+   "url": "https://www.kingston.com/datasheets/SDC_us.pdf",
+   "quote": "when combined with the included adapter, can be used as a full-size SD card",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "wd-micro",
+   "url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/accessories/microsd-to-sd-card-adapter/product-brief-microsd-to-sd-card-adapter.pdf",
+   "quote": "place the adapter into the SD card slot of SD-compatible cameras and systems.",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "note": ""
+  },
+  {
+   "id": "cfa-types",
+   "url": "https://compactflash.org/card-types/",
+   "quote": "CFexpress cards have three different form factors (Type A, Type B, and Type C)",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "note": ""
+  },
+  {
+   "id": "cfa-xqd",
+   "url": "https://compactflash.org/card-types/",
+   "quote": "CFexpress Type B cards have the same dimension and connector as XQD cards.",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "warn",
+   "source_kind": "standard",
+   "note": "XQD vs CFexpress B = unknown (camera firmware decides)"
+  },
+  {
+   "id": "cfa-separate",
+   "url": "https://compactflash.org/card-types/",
+   "quote": "Each industry standard has its own set of specifications",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "note": ""
+  },
+  {
+   "id": "wiki-cfast",
+   "url": "https://en.wikipedia.org/wiki/CFast",
+   "quote": "CFast cards are not physically or electrically compatible with CompactFlash cards.",
+   "read": "2026-12-31",
+   "rules": [
+    "card_type"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "note": ""
+  }
+ ]
+}

@@ -1494,6 +1494,66 @@
    "id": "brush_disc",
    "label_ro": "Discuri și cuțite de motocoasă",
    "family": "chainsaw"
+  },
+  {
+   "id": "lens_filter",
+   "label_ro": "Filtre pentru obiectiv",
+   "family": "photo"
+  },
+  {
+   "id": "lens_cap",
+   "label_ro": "Capace frontale de obiectiv",
+   "family": "photo"
+  },
+  {
+   "id": "step_ring",
+   "label_ro": "Inele de adaptare pentru filtre",
+   "family": "photo"
+  },
+  {
+   "id": "lens_hood",
+   "label_ro": "Parasolare",
+   "family": "photo"
+  },
+  {
+   "id": "mount_adapter",
+   "label_ro": "Adaptoare de montură (obiectiv pe aparat)",
+   "family": "photo"
+  },
+  {
+   "id": "camera_lens",
+   "label_ro": "Obiective foto",
+   "family": "photo"
+  },
+  {
+   "id": "camera_battery",
+   "label_ro": "Acumulatori pentru aparate foto",
+   "family": "photo"
+  },
+  {
+   "id": "battery_charger",
+   "label_ro": "Încărcătoare pentru acumulatori foto",
+   "family": "photo"
+  },
+  {
+   "id": "tripod",
+   "label_ro": "Trepiede și monopiede",
+   "family": "photo"
+  },
+  {
+   "id": "tripod_head",
+   "label_ro": "Capete de trepied",
+   "family": "photo"
+  },
+  {
+   "id": "light_modifier",
+   "label_ro": "Softbox-uri și modificatoare de lumină",
+   "family": "photo"
+  },
+  {
+   "id": "memory_card",
+   "label_ro": "Carduri de memorie",
+   "family": "photo"
   }
  ]
 }

@@ -1,0 +1,39 @@
+[
+ [
+  "Filtre, capace și inele",
+  [
+   "lens_filter",
+   "lens_cap",
+   "step_ring",
+   "lens_hood"
+  ]
+ ],
+ [
+  "Obiective și adaptoare",
+  [
+   "camera_lens",
+   "mount_adapter"
+  ]
+ ],
+ [
+  "Acumulatori, încărcătoare și carduri",
+  [
+   "camera_battery",
+   "battery_charger",
+   "memory_card"
+  ]
+ ],
+ [
+  "Trepiede și capete",
+  [
+   "tripod",
+   "tripod_head"
+  ]
+ ],
+ [
+  "Lumină",
+  [
+   "light_modifier"
+  ]
+ ]
+]

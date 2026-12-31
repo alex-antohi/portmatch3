@@ -1,0 +1,215 @@
+[
+ {
+  "key": "filter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul filetului de filtru al obiectivului tău (mm)",
+  "label_product_ro": "diametrul filetului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.lens_filter": "offer",
+   "photo.lens_hood": "offer"
+  }
+ },
+ {
+  "key": "cap_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul filetului de filtru al obiectivului tău (mm)",
+  "label_product_ro": "diametrul capacului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.lens_cap": "offer"
+  }
+ },
+ {
+  "key": "ring_lens_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul filetului de filtru al obiectivului tău (mm)",
+  "label_product_ro": "capătul dinspre obiectiv",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.step_ring": "offer"
+  }
+ },
+ {
+  "key": "ring_filter_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul filtrului pe care îl ai (mm)",
+  "label_product_ro": "capătul dinspre filtru",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.step_ring": "offer"
+  }
+ },
+ {
+  "key": "ring_dir",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "sensul inelului",
+  "label_product_ro": "sensul inelului (step-up sau step-down)",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "photo.step_ring": "offer"
+  }
+ },
+ {
+  "key": "adapt_lens",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "montura obiectivului pe care îl ai",
+  "label_product_ro": "partea dinspre obiectiv",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.mount_adapter": "offer"
+  }
+ },
+ {
+  "key": "adapt_camera",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "montura aparatului tău",
+  "label_product_ro": "partea dinspre aparat",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.mount_adapter": "offer"
+  }
+ },
+ {
+  "key": "lens_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "montura aparatului tău",
+  "label_product_ro": "montura obiectivului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.camera_lens": "offer"
+  }
+ },
+ {
+  "key": "lens_image",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "formatul senzorului aparatului tău",
+  "label_product_ro": "formatul acoperit de obiectiv",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "photo.camera_lens": "offer"
+  }
+ },
+ {
+  "key": "battery_code",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "codul acumulatorului din aparatul tău",
+  "label_product_ro": "codul acumulatorului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.camera_battery": "offer",
+   "photo.battery_charger": "offer"
+  }
+ },
+ {
+  "key": "load_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea aparatului cu obiectivul (kg)",
+  "label_product_ro": "sarcina maximă",
+  "side": "product",
+  "fit_mode": "max",
+  "types": {
+   "photo.tripod": "offer",
+   "photo.tripod_head": "offer"
+  }
+ },
+ {
+  "key": "card_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul de card pe care îl primește aparatul tău",
+  "label_product_ro": "tipul cardului",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.memory_card": "offer"
+  }
+ },
+ {
+  "key": "light_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "montura blițului sau a lămpii tale",
+  "label_product_ro": "montura",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "photo.light_modifier": "offer"
+  }
+ },
+ {
+  "key": "lens_thread_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "filetul de filtru al obiectivului tău",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "filter_have_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul filtrului pe care îl ai",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "camera_mount",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "montura aparatului tău",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "sensor",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "senzorul aparatului tău",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "gear_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea aparatului cu obiectivul",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "card_slot",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "slotul de card al aparatului tău",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ }
+]

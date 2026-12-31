@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\bfiltru\\b.*\\b(?:canon|nikon|sony)\\b",
+  "msg": "Un filtru se alege după diametrul filetului din fața obiectivului (scris lângă semnul Ø), nu după marca aparatului."
+ }
+]

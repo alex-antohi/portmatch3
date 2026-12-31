@@ -1,0 +1,34 @@
+{
+ "note": "every part depends on the camera, lens or lamp of the person who gets it",
+ "host_roles": [
+  "battery_charger",
+  "camera_battery",
+  "camera_lens",
+  "lens_cap",
+  "lens_filter",
+  "lens_hood",
+  "light_modifier",
+  "memory_card",
+  "mount_adapter",
+  "step_ring",
+  "tripod",
+  "tripod_head"
+ ],
+ "host_brands": [
+  "canon",
+  "nikon",
+  "sony",
+  "fujifilm",
+  "panasonic",
+  "olympus",
+  "om system",
+  "leica",
+  "pentax",
+  "sigma",
+  "tamron",
+  "godox"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Un filtru, un acumulator, un card sau o montură depinde de aparatul celui care îl primește. Află întâi diametrul, codul sau montura."
+}

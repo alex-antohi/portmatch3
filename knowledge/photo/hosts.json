@@ -1,0 +1,74 @@
+{
+ "market": "photo",
+ "note": "Typical reference buyers for tests; values are what a camera or lens sheet states, not a claim about one product.",
+ "slots_of_the_market": [
+  "lens_thread_mm",
+  "filter_have_mm",
+  "camera_mount",
+  "lens_mount",
+  "sensor",
+  "battery_code",
+  "gear_kg",
+  "light_mount",
+  "card_slot"
+ ],
+ "hosts": {
+  "Obiectiv cu filet 67 mm": {
+   "lens_thread_mm": 67
+  },
+  "Obiectiv cu filet 77 mm": {
+   "lens_thread_mm": 77
+  },
+  "Aparat Canon EF, senzor APS-C": {
+   "camera_mount": "canon_efs",
+   "sensor": "apsc"
+  },
+  "Aparat Canon RF, full frame": {
+   "camera_mount": "canon_rf",
+   "sensor": "full_frame"
+  },
+  "Aparat Sony E, full frame": {
+   "camera_mount": "sony_e",
+   "sensor": "full_frame"
+  },
+  "Aparat Nikon Z, full frame": {
+   "camera_mount": "nikon_z",
+   "sensor": "full_frame"
+  },
+  "Acumulator LP-E6": {
+   "battery_code": "lp-e6"
+  },
+  "Acumulator NP-FZ100": {
+   "battery_code": "np-fz100"
+  },
+  "Acumulator EN-EL15c": {
+   "battery_code": "en-el15c"
+  },
+  "Acumulator NP-W126S": {
+   "battery_code": "np-w126s"
+  },
+  "Echipament de 3 kg": {
+   "gear_kg": 3
+  },
+  "Echipament de 9 kg": {
+   "gear_kg": 9
+  },
+  "Lampă cu montură Bowens": {
+   "light_mount": "bowens"
+  },
+  "Aparat cu slot SD": {
+   "card_slot": "sd"
+  },
+  "Aparat cu slot CFexpress tip B": {
+   "card_slot": "cfexpress_b"
+  },
+  "Obiectiv cu filet 67 mm și filtru de 82 mm": {
+   "lens_thread_mm": 67,
+   "filter_have_mm": 82
+  },
+  "Obiectiv Canon EF pe aparat Sony E": {
+   "camera_mount": "sony_e",
+   "lens_mount": "canon_ef"
+  }
+ }
+}

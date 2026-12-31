@@ -1,0 +1,174 @@
+[
+ {
+  "id": "photo.lens_filter",
+  "name_ro": "Filtre pentru obiectiv",
+  "role": "lens_filter",
+  "aliases_ro": [
+   "filtru uv",
+   "filtru nd",
+   "filtru polarizare",
+   "filtru obiectiv"
+  ],
+  "ports": [
+   "filter_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.lens_cap",
+  "name_ro": "Capace frontale de obiectiv",
+  "role": "lens_cap",
+  "aliases_ro": [
+   "capac obiectiv"
+  ],
+  "ports": [
+   "cap_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.step_ring",
+  "name_ro": "Inele de adaptare pentru filtre",
+  "role": "step_ring",
+  "aliases_ro": [
+   "inel reductie filtru",
+   "step up",
+   "step down"
+  ],
+  "ports": [
+   "ring_lens_mm",
+   "ring_filter_mm",
+   "ring_dir"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.lens_hood",
+  "name_ro": "Parasolare",
+  "role": "lens_hood",
+  "aliases_ro": [
+   "parasolar"
+  ],
+  "ports": [
+   "filter_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.mount_adapter",
+  "name_ro": "Adaptoare de montură (obiectiv pe aparat)",
+  "role": "mount_adapter",
+  "aliases_ro": [
+   "adaptor obiectiv",
+   "adaptor montura"
+  ],
+  "ports": [
+   "adapt_lens",
+   "adapt_camera"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.camera_lens",
+  "name_ro": "Obiective foto",
+  "role": "camera_lens",
+  "aliases_ro": [
+   "obiectiv foto",
+   "obiectiv"
+  ],
+  "ports": [
+   "lens_mount",
+   "lens_image"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.camera_battery",
+  "name_ro": "Acumulatori pentru aparate foto",
+  "role": "camera_battery",
+  "aliases_ro": [
+   "acumulator aparat foto",
+   "baterie aparat foto"
+  ],
+  "ports": [
+   "battery_code"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.battery_charger",
+  "name_ro": "Încărcătoare pentru acumulatori foto",
+  "role": "battery_charger",
+  "aliases_ro": [
+   "incarcator acumulator foto"
+  ],
+  "ports": [
+   "battery_code"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.tripod",
+  "name_ro": "Trepiede și monopiede",
+  "role": "tripod",
+  "aliases_ro": [
+   "trepied foto",
+   "monopied"
+  ],
+  "ports": [
+   "load_kg"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.tripod_head",
+  "name_ro": "Capete de trepied",
+  "role": "tripod_head",
+  "aliases_ro": [
+   "cap trepied"
+  ],
+  "ports": [
+   "load_kg"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.light_modifier",
+  "name_ro": "Softbox-uri și modificatoare de lumină",
+  "role": "light_modifier",
+  "aliases_ro": [
+   "softbox",
+   "octobox",
+   "beauty dish"
+  ],
+  "ports": [
+   "light_mount"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "photo.memory_card",
+  "name_ro": "Carduri de memorie",
+  "role": "memory_card",
+  "aliases_ro": [
+   "card de memorie",
+   "card sd"
+  ],
+  "ports": [
+   "card_type"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

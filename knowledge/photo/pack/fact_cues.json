@@ -1,0 +1,16 @@
+{
+ "units": [
+  "mm",
+  "kg",
+  "mah",
+  "gb",
+  "cm"
+ ],
+ "cues": [
+  "\\bmontur\\w*|\\bmount\\b|\\bbowens\\b",
+  "\\bsarcin\\w*|capacitate\\w*\\s+de\\s+(?:incarcare|sustinere)|greutate\\w*\\s+(?:maxim\\w*\\s+)?(?:suportat|admis|sustinut)\\w*|sustine|payload",
+  "\\bdiametr\\w*|\\bfilet\\w*|ø",
+  "\\b(?:lp-?e|en-?el|np-?[fwb]|dmw-|bln-?|blx-?)\\w*",
+  "\\bcfexpress\\b|\\bmicro\\s?sd|\\bsdxc\\b|\\bxqd\\b|\\bcfast\\b"
+ ]
+}

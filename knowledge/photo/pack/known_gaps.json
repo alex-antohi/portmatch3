@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "no_value",
+  "intent": "photo.new_cap",
+  "detail": "A lens hood with a bayonet is chosen by lens model: the model lists are not read."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "photo.new_battery",
+  "detail": "A camera model is not turned into a battery code: the buyer gives the code."
+ },
+ {
+  "kind": "no_role",
+  "intent": "photo.new_filter",
+  "detail": "Square, drop-in, clip-in and magnetic filter systems are outside the pack."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "photo.new_tripod",
+  "detail": "No head screw rule (1/4, 3/8): the pages rarely say if the size is the stud or the hole."
+ },
+ {
+  "kind": "no_value",
+  "intent": "photo.new_adapter",
+  "detail": "Adapter titles of the form «X - Y» give no end; most adapter rows of two shops use this form."
+ },
+ {
+  "kind": "no_value",
+  "intent": "photo.new_light",
+  "detail": "More than half of the softbox rows state no mount."
+ },
+ {
+  "kind": "no_role",
+  "intent": "photo.new_hood",
+  "detail": "No lens hood row has a diameter yet."
+ }
+]

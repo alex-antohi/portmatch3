@@ -1,0 +1,21 @@
+{
+ "consumable": [
+  "photo.lens_filter",
+  "photo.lens_cap",
+  "photo.camera_battery",
+  "photo.memory_card"
+ ],
+ "host": [],
+ "component": [
+  "photo.step_ring",
+  "photo.lens_hood",
+  "photo.mount_adapter",
+  "photo.camera_lens",
+  "photo.battery_charger",
+  "photo.tripod_head",
+  "photo.light_modifier"
+ ],
+ "tool": [
+  "photo.tripod"
+ ]
+}

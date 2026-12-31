@@ -1,0 +1,151 @@
+[
+ {
+  "id": "photo.new_filter",
+  "goal_ro": "Filtru pentru obiectivul tău",
+  "phrases_ro": [
+   "filtru uv",
+   "filtru nd",
+   "filtru polarizare"
+  ],
+  "slots": [
+   {
+    "role": "lens_filter",
+    "node_ids": [
+     "photo.lens_filter"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.new_cap",
+  "goal_ro": "Capac pentru obiectivul tău",
+  "phrases_ro": [
+   "capac obiectiv"
+  ],
+  "slots": [
+   {
+    "role": "lens_cap",
+    "node_ids": [
+     "photo.lens_cap"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.new_lens",
+  "goal_ro": "Obiectiv pentru aparatul tău",
+  "phrases_ro": [
+   "obiectiv foto"
+  ],
+  "slots": [
+   {
+    "role": "camera_lens",
+    "node_ids": [
+     "photo.camera_lens"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.adapt_lens",
+  "goal_ro": "Obiectiv vechi pe aparat nou",
+  "phrases_ro": [
+   "adaptor obiectiv",
+   "adaptor montura"
+  ],
+  "slots": [
+   {
+    "role": "mount_adapter",
+    "node_ids": [
+     "photo.mount_adapter"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.new_battery",
+  "goal_ro": "Acumulator pentru aparatul tău",
+  "phrases_ro": [
+   "acumulator aparat foto",
+   "baterie aparat foto"
+  ],
+  "slots": [
+   {
+    "role": "camera_battery",
+    "node_ids": [
+     "photo.camera_battery"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.new_card",
+  "goal_ro": "Card pentru aparatul tău",
+  "phrases_ro": [
+   "card de memorie"
+  ],
+  "slots": [
+   {
+    "role": "memory_card",
+    "node_ids": [
+     "photo.memory_card"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.new_tripod",
+  "goal_ro": "Trepied pentru echipamentul tău",
+  "phrases_ro": [
+   "trepied foto"
+  ],
+  "slots": [
+   {
+    "role": "tripod",
+    "node_ids": [
+     "photo.tripod"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "photo.new_softbox",
+  "goal_ro": "Softbox pentru blițul tău",
+  "phrases_ro": [
+   "softbox",
+   "octobox"
+  ],
+  "slots": [
+   {
+    "role": "light_modifier",
+    "node_ids": [
+     "photo.light_modifier"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]
