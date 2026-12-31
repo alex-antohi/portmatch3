@@ -778,9 +778,10 @@ def test_species_from_the_shop_category_and_the_url(pack):
             _cat_row(5, 'Ham pentru pisici', ['Caini']),
             _cat_row(6, 'Ham reglabil', ['Cainta'], url=u % 'dogwear/ham-p6'),
             _cat_row(7, 'Ham reglabil', ['Pisici'], spec={'Specie': 'Caini'}),
-            _cat_row(8, 'Ham reglabil', url=u % 'produs/ham-p8')]   # the domain names both: it is never read
+            _cat_row(8, 'Ham reglabil', url=u % 'produs/ham-p8'),   # the domain names both: it is never read
+            _cat_row(9, 'Cusca transport din plastic', ['Caini']), _cat_row(10, 'Cusca transport pentru pisici', ['Caini'])]   # a carrier takes both animals: only its own page counts
     _, _, _, sp = _build(rows, pack)
-    assert [sp[str(i)].get('species') for i in range(1, 9)] == ['dog', 'cat', None, None, 'cat', None, 'dog', None]
+    assert [sp[str(i)].get('species') for i in range(1, 11)] == ['dog', 'cat', None, None, 'cat', None, 'dog', None, None, 'cat']
 
 
 @node

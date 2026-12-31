@@ -1239,7 +1239,7 @@
       ]
      },
      "lvl": "warn",
-     "msg": "Atenție: pagina scrie că produsul e pentru pisici, iar tu ai câine."
+     "msg": "Atenție: magazinul dă produsul pentru pisici, iar tu ai câine."
     },
     {
      "when": {
@@ -1255,7 +1255,7 @@
       ]
      },
      "lvl": "warn",
-     "msg": "Atenție: pagina scrie că produsul e pentru câini, iar tu ai pisică."
+     "msg": "Atenție: magazinul dă produsul pentru câini, iar tu ai pisică."
     }
    ],
    "src": {

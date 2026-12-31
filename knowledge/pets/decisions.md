@@ -36,7 +36,7 @@ A tagged range names the body part («gât», «piept»). A range without the wo
 
 ## Reading (round 3, 2026-12-31)
 
-- Species: title first, then the page field, then the shop category or the page address (whole words «câine», «pisică», dog, cat; never the domain). Both animals there give no value.
+- Species: title first, then the page field, then the shop category or the page address (whole words «câine», «pisică», dog, cat; never the domain). Both animals there give no value. A carrier never takes it from the category or the address: most carriers suit both animals.
 - `len_max_cm` is the longest length the page writes for the strap. Rows of an all-size table («lungime maximă», «45 cm / 20 mm») are not counted: the title picks the size.
 - `girth_max_cm` is the largest circumference in the page table. An untagged title range blocks only above it too; between the two the buyer gets a warning that the page contradicts itself.
 - A size-table row with the same dog weight as the title joins the title, only when exactly one row matches.

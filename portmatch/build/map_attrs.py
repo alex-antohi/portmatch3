@@ -25,7 +25,7 @@ Rules (never invent a value; unknown stays absent):
   * `combine` {value: [members]} on an enum: one source that names all members gives `value` («câini și pisici»), not a conflict
   * the pack's `other_nouns` (regex stems) name ANOTHER product in a description (mention_scope); none = only the use cues decide
   * `fallback_enum` {value: [regex]} on an enum: when NO spec / title / description value exists, the words of the shop's own categories and of
-    the URL path give it (prov category / url). Exactly one value in all of them, else none
+    the URL path give it (prov category / url). Exactly one value in all of them, else none. `fallback_not_roles`: roles that never take it
   * `pick: "max"` on a number entry: a bound, not a value: the largest figure the `re` find in title, description and matching spec values.
     `title_fill` (one group, on the title) puts its figure into `{lo}` of each `re`; no single figure in the title = no value
   * `aux_of` <attr>: the value is kept only on a product that has <attr> (a bound of another value)
@@ -295,7 +295,7 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
     elif typ == 'text':
         for _, v in spec_items:
             cands.append(('spec', v, v[:100]))
-    if not cands and entry.get('fallback_enum'):
+    if not cands and entry.get('fallback_enum') and role not in (entry.get('fallback_not_roles') or []):
         c = category_value(entry, row)
         if c: return shape_apply(entry, c[0], c[2]), c[1], None, notes
     if not cands:

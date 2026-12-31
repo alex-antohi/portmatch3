@@ -507,6 +507,9 @@
     "cat"
    ]
   },
+  "fallback_not_roles": [
+   "pet_carrier"
+  ],
   "fallback_enum": {
    "dog": [
     "\\bcain(?:e|i|elui|ilor)?\\b",
