@@ -195,6 +195,16 @@
    ],
    "read": "2026-12-31",
    "note": "Petmate (maker): measure from nose to tail base and add; that is the smallest carrier interior."
+  },
+  {
+   "id": "thule_dogs_only",
+   "url": "https://www.thule.com/-/s/approved/std.lang.all/69/84/1696984.pdf?rev=4.1",
+   "quote": "The harness is only intended for walking dogs.",
+   "rules": [
+    "species"
+   ],
+   "read": "2026-12-31",
+   "note": "Thule, dog harness manual, under WARNING. It proves one direction only (a dog harness is for dogs). It does not say that dog gear is unsafe for a cat; the reverse direction is our own prudent choice. Enough for a warning, never for a block."
   }
  ]
 }

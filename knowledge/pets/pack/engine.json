@@ -1259,8 +1259,14 @@
     }
    ],
    "src": {
-    "text": "Alegerea noastră prudentă, fără citat de producător: un produs scris pentru alt animal primește doar o avertizare."
-   }
+    "text": "Alegere prudentă: un producător scrie că hamul lui de câine este doar pentru câini; un produs scris pentru alt animal primește doar o avertizare."
+   },
+   "evidence_id": "thule_dogs_only",
+   "evidence_ids": [
+    "thule_dogs_only"
+   ],
+   "evidence_url": "https://www.thule.com/-/s/approved/std.lang.all/69/84/1696984.pdf?rev=4.1",
+   "evidence_quote": "The harness is only intended for walking dogs."
   },
   {
    "id": "size_word",

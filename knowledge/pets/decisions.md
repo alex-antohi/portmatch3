@@ -19,7 +19,7 @@ A tagged range names the body part («gât», «piept»). A range without the wo
 - `clothes_back` (practice): one back length: warns when it differs by more than 3 cm; never a fit alone, because the chest rule always writes a part.
 - `carrier_kg` (safety): blocks above the written maximum (two sources, one maker says do not exceed). No fit claim for the size.
 - `carrier_dims` (practice; the block case is physical): a rigid carrier (cage, box; never a soft bag, backpack or sling) whose largest written dimension is shorter than the animal's back blocks (two makers: the carrier is longer than the animal). Else written sizes are outer sizes: unknown. Crates are not blocked.
-- `species` (practice): warns when a cat product meets a dog buyer, or the reverse. Our own prudent choice: it only warns, so it has no evidence quote.
+- `species` (practice): warns when a cat product meets a dog buyer, or the reverse. One maker manual says its dog harness is for dogs only (`thule_dogs_only`); the reverse direction is our own prudent choice. It only warns.
 - `size_word` (practice): a size letter with no measure is unknown: makers use different sizes.
 
 ## Reading (round 2, 2026-12-31)

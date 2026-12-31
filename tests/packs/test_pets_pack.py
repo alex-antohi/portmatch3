@@ -123,7 +123,7 @@ def test_block_rules_have_two_maker_domains(pack):
             assert len({urlparse(ev[i]['url']).netloc for i in r['evidence_ids'] if ev[i].get('maker') is not False}) >= 2, r['id']
 
 
-OWN_CHOICE = {'species'}
+OWN_CHOICE = set()   # rules without a quote (warn only); none now
 
 
 def test_every_rule_has_evidence(pack):
