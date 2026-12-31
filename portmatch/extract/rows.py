@@ -15,6 +15,7 @@ CLI: python -m portmatch.extract.rows <shop> [--crawl-id ID] [--out PATH]
      python -m portmatch.extract.rows <shop> --facts [--crawl-id ID] [--out PATH] [--last-read PATH]   (fact rows, no description text; task K2)
 """
 import argparse
+import copy
 import gzip
 import hashlib
 import html as htmllib
@@ -27,6 +28,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import jsonschema
+from bs4 import NavigableString
 
 from portmatch import paths
 from portmatch.extract import crawl as _crawl
@@ -47,6 +49,13 @@ ORDER = ('config', 'json_attr', 'jsonld', 'microdata', 'og', 'default')
 DEFAULT_SPEC_TABLES = ('table.woocommerce-product-attributes', 'table.shop_attributes', 'dl.data-sheet',
                        'section.product-features dl', 'table.product-attributes', 'table.additional-info')
 DEFAULT_DESC = ('#tab-description', 'div.woocommerce-Tabs-panel--description', 'div.woocommerce-product-details__short-description')
+# ids and class words of a description / specification block (common shop platforms), read together with the structured text
+_BLOCK_WORD = re.compile(r'descri(?:ption|ere|eri|ptif)|specificat|^(?:product|prod|pd|pdp)[-_]?(?:desc|specs?)$|(?:^|[-_])prod(?:uct|us)?[-_]?desc(?:$|[-_])', re.I)
+_BLOCK_NOT = re.compile(r'cookie|consent|gdpr|cmplz|cli-|categor|collection|review|meta|title|heading|label|button|btn|toggle-text|modal|menu|sitemap|site-|shop-desc', re.I)
+_FRAME_TAGS = ('header', 'footer', 'nav', 'aside', 'form', 'template', 'noscript')
+_BLOCK_DROP = ('script', 'style', 'form', 'nav', 'button', 'select', 'template', 'noscript', 'iframe', 'svg')
+MAX_BLOCK_CHARS = 20000     # more text than this is a page wrapper, not a description
+MAX_SAME_BLOCK = 3          # the same block word on more elements than this (not nested) is a list of products
 DEFAULT_BREADCRUMB = ('nav.woocommerce-breadcrumb a', 'ul.breadcrumb li', 'ol.breadcrumb li', '.breadcrumb li',
                       'nav[aria-label=breadcrumb] li', '.breadcrumbs a', '.breadcrumb a')
 DEFAULT_PRICE = ('div.summary p.price ins .woocommerce-Price-amount', 'div.summary p.price .woocommerce-Price-amount')
@@ -614,6 +623,121 @@ def _categories(crumbs, title, skip_first):
     return out
 
 
+# ---------------------------------------------------------------- visible description / specification blocks
+def _words_of(el):
+    a = getattr(el, 'attrs', None) or {}
+    cls = a.get('class') or []
+    return ([str(a['id'])] if a.get('id') else []) + [str(c) for c in (cls if isinstance(cls, list) else str(cls).split())]
+
+
+def _in_frame(el):
+    for a in [el] + list(el.parents):
+        if a.name in _FRAME_TAGS or any(re.search(r'cookie|consent|gdpr|cmplz|(?:^|[-_])(?:footer|reviews?|modal)(?:$|[-_])', w, re.I) for w in _words_of(a)
+                                        if a.name not in ('html', 'body')):
+            return True
+    return _in_related_box(el)
+
+
+def _table_lines(table):
+    """rows of two cells -> 'key: value'; a header row and ONE data row -> 'header: cell'. A table of more rows and columns (a size
+    chart) gives nothing: which row is this product is unknown"""
+    rows = [[_cell(c) for c in r.find_all(['th', 'td'], recursive=False)] for r in table.find_all('tr')]
+    rows = [r for r in rows if any(r)]
+    if rows and all(len(r) <= 2 for r in rows):
+        return [('%s: %s' % (r[0].rstrip(' :'), r[1]) if len(r) == 2 and r[0] and r[1] else ' '.join(x for x in r if x)) for r in rows]
+    if len(rows) == 2 and len(rows[0]) == len(rows[1]):
+        return ['%s: %s' % (k.rstrip(' :'), v) for k, v in zip(*rows) if k and v]
+    return []
+
+
+MIN_KV_ROWS = 3
+MAX_KEY_CHARS, MAX_VALUE_CHARS = 40, 160
+
+
+def _kv_row(el):
+    """an element with exactly two child elements and no text of its own: (short key without a digit, value), else None"""
+    if el.name not in ('div', 'li', 'p', 'tr') or any(isinstance(c, NavigableString) and c.strip() for c in el.children):
+        return None
+    kids = el.find_all(True, recursive=False)
+    if len(kids) != 2:
+        return None
+    k, v = _cell(kids[0]).rstrip(' :'), _cell(kids[1])
+    ok = k and v and len(k) <= MAX_KEY_CHARS and len(v) <= MAX_VALUE_CHARS and not re.search(r'\d', k)
+    return (k, v) if ok else None
+
+
+def _kv_groups(el):
+    """[(element, 'key: value' lines)]: definition lists and runs of at least MIN_KV_ROWS two-element rows (a table made of div tags)"""
+    out = []
+    for box in [el] + el.find_all(True):
+        if any(id(p) == id(b) for p in box.parents for b, _ in out):
+            continue
+        if box.name == 'dl':
+            pairs = [(_cell(t).rstrip(' :'), _cell(t.find_next_sibling('dd'))) for t in box.find_all('dt') if t.find_next_sibling('dd') is not None]
+        elif box.name in ('table', 'tbody', 'thead', 'tr'):
+            continue
+        else:
+            kids = box.find_all(True, recursive=False)
+            pairs = [_kv_row(k) for k in kids] if len(kids) >= MIN_KV_ROWS else []
+            if None in pairs:
+                continue
+        pairs = [(k, v) for k, v in pairs if k and v]
+        if pairs:
+            out.append((box, ['%s: %s' % kv for kv in pairs]))
+    return out
+
+
+def _block_lines(el):
+    el = copy.copy(el)
+    for x in el.find_all(_BLOCK_DROP):
+        x.decompose()
+    for x in [x for x in el.find_all(True) if any(_RELATED_BOX.search(w) for w in _words_of(x))]:
+        if not x.decomposed:
+            x.decompose()
+    for t in [t for t in el.find_all('table') if t.find('table') is None]:
+        t.replace_with(NavigableString('\n' + '\n'.join(_table_lines(t)) + '\n'))
+    for box, lines in _kv_groups(el):
+        box.clear()
+        box.append(NavigableString('\n' + '\n'.join(lines) + '\n'))
+    return text_lines(re.sub(r'^\s*<h\d[^>]*>.*?</h\d>', '', el.decode_contents(), count=1, flags=re.S))      # its first heading is a tab title
+
+
+def page_blocks(soup):
+    """text lines of the visible description and specification blocks of a product page (outermost blocks, page order, each line once).
+    Not read: the page frame, forms, cookie boxes, reviews, blocks of other products, a block word that repeats (a product list)"""
+    found, count = [], Counter()
+    for el in soup.find_all(True):
+        if el.name in ('script', 'style', 'link', 'meta', 'a', 'button', 'input', 'body', 'html', 'main', 'img', 'li'):
+            continue
+        words = {w for w in _words_of(el) if _BLOCK_WORD.search(w) and not _BLOCK_NOT.search(w)}
+        if not words and el.get('itemprop') != 'description' and not {'product', 'attribute', 'overview'} <= set(_words_of(el)):
+            continue
+        if any(id(p) == id(f) for p in el.parents for f, _ in found) or _in_frame(el):
+            continue
+        found.append((el, words))
+        count.update(words)
+    out, seen = [], set()
+    for el, words in found:
+        if any(count[w] > MAX_SAME_BLOCK for w in words) or len(el.get_text()) > MAX_BLOCK_CHARS:
+            continue
+        for ln in _block_lines(el):
+            n = _norm_name(ln)
+            if n and n not in seen:
+                seen.add(n)
+                out.append(ln)
+    return out
+
+
+def _with_blocks(desc, lines):
+    """the structured text and the block lines, each fact once: the lines alone when they hold the text (a cut text too), else the text
+    and the lines it lacks"""
+    have = _norm_name(re.sub(r'(?:\.{3}|…)\s*$', '', desc or ''))
+    if not have or have in ''.join(_norm_name(ln) for ln in lines):
+        return ' | '.join(lines) or desc
+    words = lambda t: ' %s ' % ' '.join(re.findall(r'\w+', t.lower()))      # whole words: '2 mm' is not inside '12 mm'
+    return ' | '.join([desc] + [ln for ln in lines if words(ln) not in words(desc)])
+
+
 # ---------------------------------------------------------------- one page
 def _canonical(soup, base):
     link = soup.find('link', rel=lambda v: v and 'canonical' in (v if isinstance(v, list) else [v]))
@@ -720,6 +844,12 @@ def extract_row(body, url, cfg=None, final_url=None):
             if extra and extra not in row['desc']:
                 row['desc'] += ' | ' + extra
                 break
+    lines = []
+    if used.get('desc') not in ('config', 'json_attr'):      # no selector of the shop: the visible blocks are read with the structured text
+        lines = page_blocks(soup)
+        if lines:
+            row['desc'] = _with_blocks(row['desc'], lines)
+            used.setdefault('desc', 'default')
     # spec: shop tables / embedded JSON / JSON-LD properties / generic tables; the first writer of a key wins
     spec = {}
     for s in ORDER:
@@ -731,7 +861,7 @@ def extract_row(body, url, cfg=None, final_url=None):
         for k, v in _spec_from_lines(srcs['config'].get('desc_lines') or []).items():
             spec.setdefault(k, v)
     if not spec:
-        spec = _plain_spec(soup)
+        spec = _plain_spec(soup) or _spec_from_lines(lines)
     if cfg.get('spec_sku_key') and row['sku']:
         spec.setdefault(cfg['spec_sku_key'], row['sku'])
     row['spec'] = spec
