@@ -102,7 +102,10 @@
   "re": [
    "(?<![a-z\\d])k\\s?(\\d{2})(?!\\d)",
    "(?<![\\d.,])(\\d{2})\\s?k(?![a-z\\d])",
-   "\\bbuton(?:ul)?\\s+(?:pe\\s+)?(?:latura\\s+(?:de\\s+)?)?(\\d{2})\\s?mm"
+   "\\bbuton(?:ul)?\\s+(?:pe\\s+)?(?:latura\\s+(?:de\\s+)?)?(\\d{2})\\s?mm",
+   "(?<![\\d.,])(\\d{2})\\s?[bk]\\s?[x×/]\\s?\\d{2}",
+   "\\d{2}\\s?[x×/]\\s?[bk]\\s?(\\d{2})(?!\\d)",
+   "\\d{2}\\s?[x×/]\\s?(\\d{2})\\s?b(?![a-z\\d])"
   ],
   "sources": [
    "spec",
@@ -137,6 +140,7 @@
    "cylinder"
   ],
   "keys": [
+   "tip butuc",
    "tip cilindru",
    "tip",
    "tip actionare",
@@ -155,19 +159,34 @@
     "\\bbuton\\b",
     "\\bknob\\b",
     "thumb\\s?turn",
-    "\\brotativ\\b"
+    "\\brotativ\\b",
+    "\\bcu\\s+fluture\\b",
+    "\\d{2}\\s?[bk]\\s?[x×/]\\s?\\d{2}",
+    "\\d{2}\\s?[x×/]\\s?[bk]\\s?\\d{2}",
+    "\\d{2}\\s?[x×/]\\s?\\d{2}\\s?b(?![a-z\\d])"
    ],
    "key_key": [
     "cheie\\s*[-/+]\\s*cheie",
     "cheie\\s+(?:pe\\s+)?ambele\\s+(?:parti|fete)",
-    "dubla?\\s+cheie"
+    "dubla?\\s+cheie",
+    "dubla?\\s+intrare",
+    "^standard$",
+    "^nu$"
    ]
   },
   "sources": [
    "spec",
    "title"
   ],
-  "no_ai": true
+  "no_ai": true,
+  "not_keys": [
+   "cama",
+   "came",
+   "chei",
+   "cheie",
+   "cheii",
+   "produs"
+  ]
  },
  "cyl_cam": {
   "type": "enum",
@@ -246,7 +265,7 @@
    "mortise_lock": [
     "(?:interax\\w*|entrax)\\s*(?:de\\s+)?[:=\\-]?\\s*(\\d{2,3})(?![\\d])",
     "(?<![\\d.,])(\\d{2,3})\\s?mm\\s+interax",
-    "(?<![\\d.,x/])(?:25|28|30|35|40|45|50|55|60|65)\\s?[/x]\\s?((?:70|72|78|85|88|90|92))(?!\\d|[.,]\\d)",
+    "(?<!reglabil )(?<!reglabil: )(?<!reglabil de )(?<![\\d.,x/])(?:25|28|30|35|40|45|50|55|60|65)\\s?[/x]\\s?((?:70|72|78|85|88|90|92))(?!\\d|[.,]\\d)",
     "\\b(?:pz|bb|wc)\\s?[-:]?\\s?((?:70|72|78|85|88|90|92))(?![\\d]|[.,]\\d|x)",
     "(?<![\\d.,x])((?:70|72|78|85|88|90|92))\\s?mm\\s?\\(?(?:pz|bb|wc)\\b"
    ]
@@ -268,7 +287,7 @@
   ],
   "re": [
    "(?:\\bax[a]?\\b(?!\\s+p[aă]trat)|\\bdorn\\w*|\\bdormas\\b|\\bbackset\\b)\\s*(?:de\\s+)?[:=\\-]?\\s*((?:25|28|30|35|40|45|50|55|60|65))(?![\\d]|[.,]\\d|x)(?!\\s?x)",
-   "(?<![\\d.,x/])((?:25|28|30|35|40|45|50|55|60|65))\\s?[/x]\\s?(?:70|72|78|85|88|90|92)(?!\\d|[.,]\\d)"
+   "(?<!reglabil )(?<!reglabil: )(?<!reglabil de )(?<![\\d.,x/])((?:25|28|30|35|40|45|50|55|60|65))\\s?[/x]\\s?(?:70|72|78|85|88|90|92)(?!\\d|[.,]\\d)"
   ],
   "sources": [
    "spec",
@@ -377,10 +396,12 @@
    "distanta prindere",
    "distanta intre suruburi",
    "distanta dintre gauri",
-   "distanta intre centre"
+   "distanta intre centre",
+   "dimensiune",
+   "dimensiuni"
   ],
   "re": [
-   "(?:interax\\w*|distan[tțţ][aăa]\\s+(?:d?[iî]ntre\\s+(?:centrele\\s+)?)?(?:g[aă]uri\\w*|[sșş]uruburi\\w*|prindere|fixare)(?:\\s+de\\s+(?:montaj|prindere|fixare))?(?:\\s+este)?|distan[tțţ][aăa]\\s+[iî]ntre\\s+centrele\\s+de\\s+(?:montaj|prindere|fixare)|[iî]ntre\\s+g[aă]uri|(?<![a-z])c\\.?\\s?c\\.?(?![a-z])|dist\\.?\\s+g[aă]uri)\\s*(?:de\\s+)?[:=\\-]?\\s*(\\d{2,4})(?!\\d|[.,]\\d)(?!\\s?cm)",
+   "(?:interax\\w*|distan[tțţ][aăa]\\s+(?:d?[iî]ntre\\s+(?:centrele\\s+)?)?(?:g[aă]uri\\w*|[sșş]uruburi\\w*|prindere|fixare)(?:\\s+de\\s+(?:montaj|prindere|fixare))?(?:\\s+este)?|distan[tțţ][aăa]\\s+[iî]ntre\\s+centrele\\s+de\\s+(?:montaj|prindere|fixare)|distan[tțţ][aăa]\\s+[iî]ntre\\s+centre\\w*|[iî]ntre\\s+g[aă]uri|(?<![a-z])c\\.?\\s?c\\.?(?![a-z])|dist\\.?\\s+g[aă]uri)\\s*(?:de\\s+)?[:=\\-]?\\s*(\\d{2,4})(?!\\d|[.,]\\d)(?!\\s?cm)",
    "(?<![\\d.,])(\\d{2,4})\\s?mm\\s+(?:interax|distan[tțţ][aăa]\\s+[iî]ntre\\s+centrele\\s+de\\s+(?:montaj|prindere|fixare)|[iî]ntre\\s+g[aă]uri|c\\.?c\\.?(?![a-z]))"
   ],
   "sources": [
@@ -397,9 +418,33 @@
    },
    {
     "name": "two_distances",
-    "re": "(?<![\\d.,])(?:32|64|96|128|160|192|224|256|288|320)\\s?(?:mm)?\\s?(?:/|sau|si|,)\\s?(?:64|96|128|160|192|224|256|288|320)(?!\\d|[.,]\\d)",
+    "re": "(?<![\\d.,])0?(?:32|64|96|128|160|192|224|256|288|320|352|384|416|448|480|512)\\s?(?:mm)?\\s?(?:/|-|sau|si|,)\\s?0?(?:32|64|96|128|160|192|224|256|288|320|352|384|416|448|480|512)(?!\\d|[.,]\\d)",
     "final": true
    }
+  ],
+  "no_bare_number": true,
+  "compose": [
+   [
+    "interax"
+   ],
+   [
+    "distanta intre gauri"
+   ],
+   [
+    "distanta gauri"
+   ],
+   [
+    "distanta prindere"
+   ],
+   [
+    "distanta intre suruburi"
+   ],
+   [
+    "distanta dintre gauri"
+   ],
+   [
+    "distanta intre centre"
+   ]
   ]
  },
  "slide_len_mm": {
@@ -438,6 +483,12 @@
     "re": "(?<![\\d.,])\\d{3,4}\\s?(?:mm)?\\s?(?:/|sau|si)\\s?\\d{3,4}(?!\\d)",
     "final": true
    }
+  ],
+  "not_keys": [
+   "sertar",
+   "profil",
+   "corp",
+   "montaj"
   ]
  },
  "slide_mount": {
@@ -454,7 +505,12 @@
     "\\binvizibil\\w*",
     "(?:montaj|glisier\\w*)\\s+ascuns\\w*",
     "\\btandem\\b",
-    "\\bmovento\\b"
+    "\\bmovento\\b",
+    "\\b3d\\b",
+    "\\bcuplaj\\w*",
+    "tandem\\s?box",
+    "\\bantaro\\b",
+    "\\b(?:metabox|legrabox|merivobox)\\b"
    ]
   },
   "sources": [
@@ -463,5 +519,67 @@
    "desc"
   ],
   "no_ai": true
+ },
+ "pull_cc_a_mm": {
+  "type": "number",
+  "roles": [
+   "furniture_pull"
+  ],
+  "keys": [],
+  "re": [
+   "(?<![\\d.,])0?(32|64|96|128|160|192|224|256|288|320|352|384|416|448|480|512)\\s?(?:mm)?\\s?[/-]\\s?0?(?:32|64|96|128|160|192|224|256|288|320|352|384|416|448|480|512)(?!\\d|[.,]\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_ai": true,
+  "no_bare_number": true
+ },
+ "pull_cc_b_mm": {
+  "type": "number",
+  "roles": [
+   "furniture_pull"
+  ],
+  "keys": [],
+  "re": [
+   "(?<![\\d.,])0?(?:32|64|96|128|160|192|224|256|288|320|352|384|416|448|480|512)\\s?(?:mm)?\\s?[/-]\\s?0?(32|64|96|128|160|192|224|256|288|320|352|384|416|448|480|512)(?!\\d|[.,]\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_ai": true,
+  "no_bare_number": true
+ },
+ "backset_lo_mm": {
+  "type": "number",
+  "roles": [
+   "mortise_lock"
+  ],
+  "keys": [],
+  "re": [
+   "(?:\\bax\\w*|\\bdorn\\w*|\\bbackset)\\s+reglabil\\w*\\s*(?:de\\s+)?[:=]?\\s*(\\d{2})\\s?(?:mm)?\\s?[/-]\\s?\\d{2}(?!\\d)"
+  ],
+  "sources": [
+   "title",
+   "desc"
+  ],
+  "no_ai": true,
+  "no_bare_number": true
+ },
+ "backset_hi_mm": {
+  "type": "number",
+  "roles": [
+   "mortise_lock"
+  ],
+  "keys": [],
+  "re": [
+   "(?:\\bax\\w*|\\bdorn\\w*|\\bbackset)\\s+reglabil\\w*\\s*(?:de\\s+)?[:=]?\\s*\\d{2}\\s?(?:mm)?\\s?[/-]\\s?(\\d{2})(?!\\d)"
+  ],
+  "sources": [
+   "title",
+   "desc"
+  ],
+  "no_ai": true,
+  "no_bare_number": true
  }
 }

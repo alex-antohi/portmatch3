@@ -221,6 +221,10 @@
      "when": {
       "all": [
        {
+        "p": "sp.cyl_kind",
+        "eq": "key_knob"
+       },
+       {
         "p": "sp.cyl_knob_mm",
         "eq": {
          "path": "h.cyl_in_mm"
@@ -442,23 +446,34 @@
         "empty": true
        },
        {
-        "not": {
-         "all": [
-          {
-           "p": "sp.cyl_a_mm",
-           "gte": 26
-          },
-          {
-           "p": "sp.cyl_b_mm",
-           "gte": 26
+        "any": [
+         {
+          "p": "h.cyl_kind",
+          "in": [
+           "key_key",
+           "key_knob"
+          ]
+         },
+         {
+          "not": {
+           "all": [
+            {
+             "p": "sp.cyl_a_mm",
+             "gte": 26
+            },
+            {
+             "p": "sp.cyl_b_mm",
+             "gte": 26
+            }
+           ]
           }
-         ]
-        }
+         }
+        ]
        }
       ]
      },
      "lvl": "unknown",
-     "msg": "Nu știm: pagina nu spune dacă este semicilindru sau cilindru cu două părți."
+     "msg": "Nu știm: pagina nu spune ce tip de cilindru este (cheie pe ambele părți, cu buton sau o singură parte)."
     }
    ],
    "evidence_id": "canton-knob",
@@ -709,6 +724,14 @@
     },
     {
      "when": {
+      "p": "sp.backset_lo_mm",
+      "truthy": true
+     },
+     "lvl": "warn",
+     "msg": "Atenție: axa este reglabilă, {sp.backset_lo_mm|fmt} sau {sp.backset_hi_mm|fmt} mm; verifică dacă se potrivește cu a broaștei tale și verifică placa frontală."
+    },
+    {
+     "when": {
       "p": "sp.backset_mm",
       "empty": true
      },
@@ -926,6 +949,14 @@
     },
     {
      "when": {
+      "p": "sp.pull_cc_a_mm",
+      "truthy": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina dă două măsuri, {sp.pull_cc_a_mm|fmt} și {sp.pull_cc_b_mm|fmt} mm, și nu spune clar care este distanța dintre găuri."
+    },
+    {
+     "when": {
       "p": "sp.pull_cc_mm",
       "empty": true
      },
@@ -995,7 +1026,7 @@
       "eq": "undermount"
      },
      "lvl": "unknown",
-     "msg": "Nu știm: glisieră montată sub sertar; sertarul are cerințe proprii, verifică fișa producătorului."
+     "msg": "Nu știm: glisieră ascunsă sau sistem de sertar; are cerințe proprii, verifică fișa producătorului."
     },
     {
      "when": {

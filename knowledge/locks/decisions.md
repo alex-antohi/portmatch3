@@ -38,3 +38,16 @@ spindle alone, cam lock, tools, wood glue, gate opener.
 - A surface lock that the sheet names (`Tip broască: Aplicată`) gets no role.
 - Recessed pull (title «îngropat», «încastrat»): never better than `warn`; another hole distance still blocks.
 - Handle title «N/30»: N is the interax and 30 is the plate width. A title that disagrees with the sheet gives unknown.
+
+## Round 3 (after the independent review)
+
+- `cyl_kind`: a buyer with a key-key or key-knob cylinder gets unknown, never a clean fit, on a page that states no kind. A half-cylinder buyer on two real sides keeps the `warn`.
+- Kind words: the sheet «Tip butuc: Standard» and «Buton: Nu» mean a key on both sides (the pages that say «Standard» say two entries). «cu fluture» is a knob. The letter B or K beside a size names the knob side and the kind. «dubla intrare» against «cu buton» is a contradiction: no kind.
+- `slide_len`: «3D», «cuplaje» and drawer systems (Tandembox, Antaro, Metabox, Legrabox, Merivobox) are read as hidden slides: unknown.
+- `pull_cc`: a title with two distances holds both (`pull_cc_a_mm`, `pull_cc_b_mm`), gives no hole distance and is unknown. «Dimensiune» alone is never a hole distance.
+- `backset`: «ax reglabil 60/70» holds both values (`backset_lo_mm`, `backset_hi_mm`), warns, and gives no backset value and no interax.
+- A lock whose sheet says it is surface mounted («Montaj: Broasca aplicata») gets no role.
+
+## Known limit (`cyl_size`, `key_hole`)
+
+Three cases warn where a buyer may expect «nu se potrivește»: a half-cylinder buyer on a full cylinder, a warded-key buyer on a lock case for a cylinder, and a bathroom (WC) buyer on a cylinder plate. No source says that these parts cannot be used, so the level stays `warn`. A held-out set that expects a block counts them as false allows.

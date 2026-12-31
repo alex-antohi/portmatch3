@@ -22,7 +22,7 @@
  {
   "kind": "no_data",
   "intent": "locks.new_slide",
-  "detail": "Undermount slides are always unknown; slide load is not a rule."
+  "detail": "Undermount slides and drawer systems are always unknown; slide load is not a rule."
  },
  {
   "kind": "no_rule",
@@ -32,7 +32,7 @@
  {
   "kind": "no_data",
   "intent": "locks.new_handle",
-  "detail": "A furniture handle size written only as «Dimensiune» or as a bare millimetre figure is not read as the hole distance."
+  "detail": "A furniture handle size written only as «Dimensiune» or as a bare millimetre figure is not read as the hole distance. A page with two distances gives unknown."
  },
  {
   "kind": "no_data",

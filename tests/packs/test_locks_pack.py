@@ -553,5 +553,77 @@ def test_an_interax_slash_plate_width_title_that_fights_the_sheet_gives_unknown(
     assert one(title, 'plate_handle', spec={'Interax': sheet}).get('interax_mm') == want
 
 
-def test_a_full_30_30_cylinder_without_a_kind_word_still_fits_a_full_buyer(pack):
-    assert judge(pack, 'cylinder', 'Cilindru 30/30 mm', {'cyl_out_mm': 30, 'cyl_in_mm': 30, 'cyl_kind': 'key_key'}) == ('fits', {'size': 'fits'})
+def test_a_full_30_30_cylinder_without_a_kind_word_is_unknown_for_a_buyer_with_a_kind(pack):
+    assert judge(pack, 'cylinder', 'Cilindru 30/30 mm', {'cyl_out_mm': 30, 'cyl_in_mm': 30, 'cyl_kind': 'key_key'}) == ('unknown', {'size': 'fits', 'kind': 'unknown'})
+
+
+# ---------------------------------------------------------------- round 3 (invented rows)
+@pytest.mark.parametrize('spec,want', [({'Tip butuc': 'Standard'}, 'key_key'), ({'Buton': 'Nu'}, 'key_key'), ({'Tip cama': 'Standard'}, None),
+                                       ({'Tip produs': 'Standard'}, None), ({'Tipul cheii': 'Standard'}, None)])
+def test_the_sheet_kind_standard_or_no_knob_means_a_key_on_both_sides(spec, want):
+    assert one('Butuc usa 30x30', 'cylinder', spec=spec).get('cyl_kind') == want
+
+
+@pytest.mark.parametrize('kind', ['key_key', 'key_knob'])
+def test_a_buyer_with_a_kind_never_gets_fits_on_a_page_without_one(pack, kind):
+    host = {'cyl_out_mm': 40, 'cyl_in_mm': 40, 'cyl_kind': kind}
+    assert judge(pack, 'cylinder', 'Cilindru 40/40 mm', host) == ('unknown', {'size': 'fits', 'kind': 'unknown'})
+
+
+def test_a_butterfly_knob_names_the_kind_but_a_butterfly_key_does_not():
+    assert one('Butuc cu fluture 90 mm (40 x 10 x 40)', 'cylinder')['cyl_kind'] == 'key_knob'
+    assert 'cyl_kind' not in one('Butuc 40x40 cu cheie fluture', 'cylinder')
+
+
+@pytest.mark.parametrize('title,knob', [('Cilindru 33Bx33mm', 33), ('Cilindru T2 30Bx40mm', 30), ('Cilindru 40x30B', 30)])
+def test_the_letter_b_marks_the_knob_side(title, knob):
+    sp = one(title, 'cylinder')
+    assert (sp.get('cyl_knob_mm'), sp.get('cyl_kind')) == (knob, 'key_knob')
+
+
+@pytest.mark.parametrize('sizes,host', [('33Bx33', (33, 33)), ('30Bx40', (40, 30))])
+def test_a_double_entry_title_against_a_knob_sheet_is_unknown(pack, sizes, host):
+    title, spec = 'Cilindru cu dubla intrare, %smm' % sizes, {'Tip butuc': 'Cu buton'}
+    assert 'cyl_kind' not in one(title, 'cylinder', spec=spec)
+    for kind in ('key_key', 'key_knob'):
+        assert judge(pack, 'cylinder', title, {'cyl_out_mm': host[0], 'cyl_in_mm': host[1], 'cyl_kind': kind}, spec=spec)[0] == 'unknown'
+
+
+@pytest.mark.parametrize('title', ['GLISIERA EXT.TOTALA CU REGLAJ 3D +CUPLAJE L400', 'Modern Slide cu reglaj 3D 450 mm',
+                                   'Glisiera Tandembox Antaro 450 mm', 'Glisiera Metabox 450 mm', 'Glisiera sertar Legrabox 450 mm'])
+def test_a_hidden_slide_or_a_drawer_system_never_fits_a_side_slide_buyer(pack, title):
+    assert one(title, 'drawer_slide')['slide_mount'] == 'undermount'
+    assert judge(pack, 'drawer_slide', title, {'slide_len_mm': 450})[0] == 'unknown'
+
+
+@pytest.mark.parametrize('title,a,b', [('Maner 160-192mm XY 71-0160-0192', 160, 192), ('Maner 288-320mm XY', 288, 320),
+                                       ('Maner mobila ALFA 160/ 192 mm', 160, 192), ('Maner mobila ALFA 288/320 mm', 288, 320)])
+def test_a_pull_page_with_two_distances_holds_both_and_never_one(pack, title, a, b):
+    spec = {'Dimensiune': '%d mm' % b, 'Distanta intre gauri': '%d mm' % b}
+    sp = one(title, 'furniture_pull', spec=spec)
+    assert (sp.get('pull_cc_a_mm'), sp.get('pull_cc_b_mm'), sp.get('pull_cc_mm')) == (a, b, None)
+    for buyer in (a, b, 96):
+        assert judge(pack, 'furniture_pull', title, {'pull_cc_mm': buyer}, spec=spec)[0] == 'unknown', buyer
+
+
+def test_an_adjustable_backset_holds_both_values_and_no_interax(pack):
+    title, desc = 'Broasca tubulara usa baie, ax reglabil', 'Ax reglabil 60/70 mm.'
+    sp = one(title, 'mortise_lock', desc=desc)
+    assert (sp.get('backset_lo_mm'), sp.get('backset_hi_mm'), sp.get('backset_mm'), sp.get('interax_mm')) == (60, 70, None, None)
+    assert judge(pack, 'mortise_lock', title, {'backset_mm': 60, 'interax_mm': 72}, desc=desc)[1]['backset'] == 'warn'
+
+
+@pytest.mark.parametrize('spec', [{'Montaj': 'Broască aplicată'}, {'Montaj': 'Aplicată'}])
+def test_a_surface_lock_said_by_the_mounting_key_gets_no_role(spec):
+    assert role_of('Broasca antipanica un punct', spec=spec) == 'drop'
+
+
+@pytest.mark.parametrize('title,size', [('Maner MD 02 40 mm', '40 mm'), ('Maner MD 03 50x50 mm', '50x50 mm'), ('Maner 128mm XY', '128 mm')])
+def test_the_dimension_of_a_pull_is_never_its_hole_distance(pack, title, size):
+    assert 'pull_cc_mm' not in one(title, 'furniture_pull', spec={'Dimensiune': size})
+    assert map_attrs.keymatch('Dimensiune', pack['attr_synonyms']['pull_cc_mm']['keys'])   # so the learner of shop keys leaves it alone
+
+
+def test_the_nominal_length_of_a_slide_is_not_mixed_with_the_drawer_and_profile_lengths():
+    spec = {'Lungime nominală': '550 mm', 'Lungime sertar': '540 mm', 'lungime profil de corp': '533.5 mm', 'adâncime interioară min. corp': '553 mm'}
+    assert one('GLISIERA TOTALA 560F5500', 'drawer_slide', spec=spec)['slide_len_mm'] == 550

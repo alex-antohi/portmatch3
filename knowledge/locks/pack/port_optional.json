@@ -5,5 +5,9 @@
  "cyl_sided",
  "spindle_mm",
  "slide_mount",
- "pull_recessed"
+ "pull_recessed",
+ "pull_cc_a_mm",
+ "pull_cc_b_mm",
+ "backset_lo_mm",
+ "backset_hi_mm"
 ]

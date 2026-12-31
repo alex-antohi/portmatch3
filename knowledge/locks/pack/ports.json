@@ -133,6 +133,30 @@
   }
  },
  {
+  "key": "backset_lo_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "axa reglabilă, valoarea mică",
+  "label_product_ro": "axa reglabilă, valoarea mică",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.mortise_lock": "offer"
+  }
+ },
+ {
+  "key": "backset_hi_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "axa reglabilă, valoarea mare",
+  "label_product_ro": "axa reglabilă, valoarea mare",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.mortise_lock": "offer"
+  }
+ },
+ {
   "key": "key_hole",
   "kind": "enum",
   "unit": null,
@@ -165,6 +189,30 @@
   "unit": "mm",
   "label_ro": "distanța dintre șuruburile mânerului tău",
   "label_product_ro": "distanța dintre găuri",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.furniture_pull": "offer"
+  }
+ },
+ {
+  "key": "pull_cc_a_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "prima măsură din pagină",
+  "label_product_ro": "prima măsură din pagină",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "locks.furniture_pull": "offer"
+  }
+ },
+ {
+  "key": "pull_cc_b_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "a doua măsură din pagină",
+  "label_product_ro": "a doua măsură din pagină",
   "side": "product",
   "fit_mode": null,
   "types": {

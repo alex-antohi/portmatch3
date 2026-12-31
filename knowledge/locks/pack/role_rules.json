@@ -73,7 +73,7 @@
   {
    "role": "mortise_lock",
    "re": ".",
-   "page_re": "tip broasca: aplicat",
+   "page_re": "tip broasca: aplicat|montaj: (?:broasca )?aplicat",
    "to": "drop"
   },
   {

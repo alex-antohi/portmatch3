@@ -13,5 +13,9 @@
  "pull_cc_mm": "distanța dintre găuri",
  "pull_recessed": "montajul mânerului",
  "slide_len_mm": "lungimea glisierei",
- "slide_mount": "montaj"
+ "slide_mount": "montaj",
+ "pull_cc_a_mm": "prima măsură din pagină",
+ "pull_cc_b_mm": "a doua măsură din pagină",
+ "backset_lo_mm": "axa reglabilă, valoarea mică",
+ "backset_hi_mm": "axa reglabilă, valoarea mare"
 }
