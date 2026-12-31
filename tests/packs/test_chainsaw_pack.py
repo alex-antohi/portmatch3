@@ -666,3 +666,22 @@ def test_a_long_saw_chain_is_not_a_reel(pack):
 def test_the_head_without_thread_is_a_port_of_the_heads(pack):
     from portmatch.build.ports import market_ports, port_attrs
     assert 'head_no_thread' in port_attrs(market_ports(pack), 'trimmer_head')
+
+
+# ---------------------------------------------------------------- review round 2 (invented rows)
+def test_a_bare_gauge_against_the_maker_code_of_another_gauge_is_unknown():
+    assert 'saw_gauge' not in one('Lant drujba 3/8 SPECIAL 1,1 60E 91PX 40CM', 'saw_chain')
+    assert one('Lant drujba 3/8 LP 91PX 56E', 'saw_chain')['saw_gauge'] == '1.3'
+
+
+def test_a_title_count_against_a_labelled_count_is_unknown():
+    assert 'saw_links' not in one('Lant drujba 1/4 6"37E', 'saw_chain', {'Pinteni': '28'})
+    assert 'saw_links' not in one('Lant drujba 1/4 6"37E', 'saw_chain', desc='Dinti: 14 | Pinteni: 28')
+    assert one('Lant drujba 1/4 6"28E', 'saw_chain', desc='Dinti: 14 | Pinteni: 28')['saw_links'] == 28
+
+
+def test_a_page_without_a_gender_is_said_of_the_page(pack):
+    cases = next(r for r in pack['engine']['rules'] if r['id'] == 'head_thread')['cases']
+    page = [c for c in cases if c['when'] == {'p': 'sp.head_gender', 'empty': True}]
+    assert page and page[0]['lvl'] == 'unknown' and 'pagina nu spune' in page[0]['msg']
+    assert [c for c in cases if c['when'] == {'p': 'h.head_gender', 'empty': True}]

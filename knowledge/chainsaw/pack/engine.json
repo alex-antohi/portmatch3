@@ -1395,16 +1395,16 @@
     },
     {
      "when": {
-      "any": [
-       {
-        "p": "sp.head_gender",
-        "empty": true
-       },
-       {
-        "p": "h.head_gender",
-        "empty": true
-       }
-      ]
+      "p": "sp.head_gender",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar dacă acest cap are piuliță sau șurub."
+    },
+    {
+     "when": {
+      "p": "h.head_gender",
+      "empty": true
      },
      "lvl": "unknown",
      "msg": "Nu știm: nu este cunoscut dacă îți trebuie cap cu piuliță sau cu șurub."

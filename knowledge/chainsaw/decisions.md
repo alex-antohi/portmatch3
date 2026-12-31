@@ -57,3 +57,5 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 | A disc size is read from a bare «255 mm» only in the title and in spec values; in the text only a labelled or dimension form | the text names other discs of the family |
 | A title «255 mm» with a text «254 x …» stays unknown | 254 and 255 may be nominal and real size of one blade, but we have no source for it; we set no tolerance |
 | Bar length is not a buyer slot | the same length has different link counts and no rule uses it |
+| A bare gauge in the title («1,1») against a maker code of another gauge («91PX») is unknown | two values on one page |
+| «6"37E» in a title is a link count and is compared with the count on the page | review round 2: the page said 28 |
