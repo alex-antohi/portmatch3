@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\b\\d+\\s*dinti\\b.*\\blant",
+  "msg": "Lanțul se alege după zalele de antrenare, nu după dinți."
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "consumable": [
+  "chainsaw.saw_chain",
+  "chainsaw.trimmer_line",
+  "chainsaw.brush_disc"
+ ],
+ "host": [],
+ "component": [
+  "chainsaw.guide_bar",
+  "chainsaw.trimmer_head"
+ ],
+ "tool": [
+  "chainsaw.chain_file"
+ ]
+}

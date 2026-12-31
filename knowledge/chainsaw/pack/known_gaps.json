@@ -1,0 +1,22 @@
+[
+ {
+  "kind": "no_rule",
+  "intent": "chainsaw.new_bar",
+  "detail": "The bar mount (which saws take a bar) is not read: a bar never gets «se potrivește»."
+ },
+ {
+  "kind": "no_rule",
+  "intent": "chainsaw.new_chain",
+  "detail": "The bar length is not a buyer slot: the same length has different drive link counts."
+ },
+ {
+  "kind": "no_data",
+  "intent": "chainsaw.head",
+  "detail": "Few pages state the thread pitch, direction and nut or bolt together, so a head rarely gets «se potrivește»."
+ },
+ {
+  "kind": "no_role",
+  "intent": "chainsaw.new_chain",
+  "detail": "Chain and bar kits get no role: the pack has no kit role."
+ }
+]

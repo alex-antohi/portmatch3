@@ -1,0 +1,17 @@
+[
+ {
+  "rule": "disc_max",
+  "text": "Is there a second maker that names the disc diameter as a limit?",
+  "why": "Only one maker does: the rule warns, it does not block."
+ },
+ {
+  "rule": "chain_links",
+  "text": "Does any maker say that one link more or less cannot mount?",
+  "why": "Without it a different count only warns."
+ },
+ {
+  "rule": "metal_disc",
+  "text": "Which maker says that a given machine class takes no metal blade?",
+  "why": "Without it the rule only warns."
+ }
+]

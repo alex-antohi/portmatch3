@@ -1,0 +1,99 @@
+[
+ {
+  "id": "chainsaw.saw_chain",
+  "name_ro": "Lanț de drujbă",
+  "role": "consumable",
+  "aliases_ro": [
+   "lant drujba",
+   "lant motofierastrau"
+  ],
+  "ports": [
+   "saw_pitch",
+   "saw_gauge",
+   "saw_links"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "chainsaw.guide_bar",
+  "name_ro": "Șină (lamă de ghidaj) pentru drujbă",
+  "role": "component",
+  "aliases_ro": [
+   "sina drujba",
+   "lama de ghidaj"
+  ],
+  "ports": [
+   "saw_pitch",
+   "saw_gauge",
+   "saw_links",
+   "solid_nose"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "chainsaw.chain_file",
+  "name_ro": "Pilă rotundă pentru lanț",
+  "role": "tool",
+  "aliases_ro": [
+   "pila rotunda lant",
+   "pila drujba"
+  ],
+  "ports": [
+   "file_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "chainsaw.trimmer_line",
+  "name_ro": "Fir (gută) de motocoasă",
+  "role": "consumable",
+  "aliases_ro": [
+   "fir motocoasa",
+   "fir trimmer",
+   "guta"
+  ],
+  "ports": [
+   "line_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "chainsaw.trimmer_head",
+  "name_ro": "Cap / mosor cu fir pentru motocoasă",
+  "role": "component",
+  "aliases_ro": [
+   "cap motocoasa",
+   "mosor cu fir",
+   "tambur cu fir"
+  ],
+  "ports": [
+   "head_thread",
+   "head_dir",
+   "head_gender",
+   "head_universal"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "chainsaw.brush_disc",
+  "name_ro": "Disc / cuțit de motocoasă",
+  "role": "consumable",
+  "aliases_ro": [
+   "disc motocoasa",
+   "cutit motocoasa"
+  ],
+  "ports": [
+   "disc_mm",
+   "bore_mm",
+   "disc_reducer",
+   "chain_disc"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

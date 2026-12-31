@@ -1,0 +1,213 @@
+[
+ {
+  "key": "saw_pitch",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "pasul lanțului pe drujba ta",
+  "label_product_ro": "pasul",
+  "side": "product",
+  "fit_mode": "eq",
+  "types": {
+   "chainsaw.saw_chain": "offer",
+   "chainsaw.guide_bar": "offer"
+  }
+ },
+ {
+  "key": "saw_gauge",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "grosimea canalului șinei tale (mm)",
+  "label_product_ro": "grosimea zalei sau a canalului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.saw_chain": "offer",
+   "chainsaw.guide_bar": "offer"
+  }
+ },
+ {
+  "key": "saw_links",
+  "kind": "numeric",
+  "unit": "zale",
+  "label_ro": "numărul de zale de antrenare al lanțului tău (nu dinți)",
+  "label_product_ro": "numărul de zale de antrenare",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.saw_chain": "offer",
+   "chainsaw.guide_bar": "offer"
+  }
+ },
+ {
+  "key": "file_mm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "diametrul pilei",
+  "label_product_ro": "diametrul pilei",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.chain_file": "offer"
+  }
+ },
+ {
+  "key": "line_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul firului",
+  "label_product_ro": "diametrul firului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.trimmer_line": "offer"
+  }
+ },
+ {
+  "key": "disc_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul discului",
+  "label_product_ro": "diametrul discului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.brush_disc": "offer"
+  }
+ },
+ {
+  "key": "bore_mm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "gaura de prindere a discului",
+  "label_product_ro": "gaura de prindere",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.brush_disc": "offer"
+  }
+ },
+ {
+  "key": "head_thread",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "filetul axului motocoasei (mărime și pas)",
+  "label_product_ro": "filetul capului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.trimmer_head": "offer"
+  }
+ },
+ {
+  "key": "head_dir",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "sensul filetului",
+  "label_product_ro": "sensul filetului",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.trimmer_head": "offer"
+  }
+ },
+ {
+  "key": "head_gender",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "ce are capul: piuliță sau șurub",
+  "label_product_ro": "piuliță sau șurub la cap",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.trimmer_head": "offer"
+  }
+ },
+ {
+  "key": "solid_nose",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "șină cu vârf plin",
+  "label_product_ro": "vârf plin, fără pinion",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.guide_bar": "offer"
+  }
+ },
+ {
+  "key": "disc_reducer",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "disc cu reducție",
+  "label_product_ro": "vine cu reducție",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.brush_disc": "offer"
+  }
+ },
+ {
+  "key": "chain_disc",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "disc cu lanț sau articulat",
+  "label_product_ro": "disc cu lanț sau articulat",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.brush_disc": "offer"
+  }
+ },
+ {
+  "key": "head_universal",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "cap universal cu adaptoare",
+  "label_product_ro": "universal sau cu adaptoare",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.trimmer_head": "offer"
+  }
+ },
+ {
+  "key": "head_line_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "cel mai gros fir admis de capul tău",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "cutter_bore_mm",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "diametrul umărului de prindere al motocoasei",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "cutter_disc_max_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "cel mai mare disc admis de motocoasa ta (din manual)",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ },
+ {
+  "key": "takes_metal_disc",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "motocoasa ta acceptă disc metalic",
+  "label_product_ro": null,
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {}
+ }
+]

@@ -1,0 +1,83 @@
+{
+ "market": "chainsaw",
+ "note": "Typical reference buyers for tests; values are what a manual states, the sources say what such a slot means.",
+ "slots_of_the_market": [
+  "cutter_bore_mm",
+  "cutter_disc_max_mm",
+  "head_dir",
+  "head_gender",
+  "head_line_max_mm",
+  "head_thread",
+  "saw_gauge",
+  "saw_links",
+  "saw_pitch",
+  "takes_metal_disc"
+ ],
+ "hosts": {
+  "Drujbă mică: 3/8 LP, 1,3 mm, 50 zale": {
+   "saw_pitch": "3/8LP",
+   "saw_gauge": "1.3",
+   "saw_links": 50
+  },
+  "Drujbă medie: .325, 1,5 mm, 64 zale": {
+   "saw_pitch": ".325",
+   "saw_gauge": "1.5",
+   "saw_links": 64
+  },
+  "Drujbă mare: 3/8, 1,6 mm, 72 zale": {
+   "saw_pitch": "3/8",
+   "saw_gauge": "1.6",
+   "saw_links": 72
+  },
+  "Drujbă forestieră: .404, 1,6 mm, 80 zale": {
+   "saw_pitch": ".404",
+   "saw_gauge": "1.6",
+   "saw_links": 80
+  },
+  "Motocoasă: ax 25,4 mm, disc de cel mult 255 mm": {
+   "cutter_bore_mm": "25.4",
+   "cutter_disc_max_mm": 255,
+   "takes_metal_disc": "yes"
+  },
+  "Motocoasă fără disc metalic": {
+   "takes_metal_disc": "no",
+   "cutter_bore_mm": "20"
+  },
+  "Cap cu fir de cel mult 2,4 mm, filet M10 x 1,25 stânga": {
+   "head_line_max_mm": 2.4,
+   "head_thread": "M10x1.25",
+   "head_dir": "L",
+   "head_gender": "F"
+  }
+ },
+ "host_sources": {
+  "Drujbă mică: 3/8 LP, 1,3 mm, 50 zale": [
+   "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8321-C_ZBA_03_01.pdf",
+   "https://www.stihl.co.uk/en/product-advisors/how-to-choose-the-right-saw-chain-for-your-chainsaw"
+  ],
+  "Drujbă medie: .325, 1,5 mm, 64 zale": [
+   "https://www.husqvarna.com/uk/support/articles/difference-in-chainsaw-chain-size-explained-ka-01542/",
+   "https://www.husqvarna.com/uk/support/husqvarna-self-service/how-to-choose-the-correct-file-size-for-a-chainsaw-chain-ka-01611/"
+  ],
+  "Drujbă mare: 3/8, 1,6 mm, 72 zale": [
+   "https://oregonproducts.com/p/72LPX072G",
+   "https://www.stihl.co.uk/sharpening-the-saw-chain.aspx"
+  ],
+  "Drujbă forestieră: .404, 1,6 mm, 80 zale": [
+   "https://www.stihl.co.uk/sharpening-the-saw-chain.aspx",
+   "https://www.husqvarna.com/uk/support/articles/difference-in-chainsaw-chain-size-explained-ka-01542/"
+  ],
+  "Motocoasă: ax 25,4 mm, disc de cel mult 255 mm": [
+   "https://www.husqvarna.com/hbd/tdrdownload/v2/pub000094605/doc000243924/OM/YG4LF6q0ImVRwCKwS2hn_0fmCcc",
+   "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL/ZBA/ZBA/0458-393-8321-C_ZBA_06_01.pdf"
+  ],
+  "Motocoasă fără disc metalic": [
+   "https://www.oregonproducts.com/en_gb/one-for-all-3--tooth-brushcutter-blade-for-stihl%2c-husqvarna%2c-mitox%2c-echo%2c-kawasaki-and-other-machines/p/295493-0",
+   "https://www.husqvarna.com/hbd/tdrdownload/v2/pub000094605/doc000243924/OM/YG4LF6q0ImVRwCKwS2hn_0fmCcc"
+  ],
+  "Cap cu fir de cel mult 2,4 mm, filet M10 x 1,25 stânga": [
+   "https://www.echo-latinamerica.com/getattachment/cf0a77ff-e3e6-4c83-a349-7e2ceb5a4a2d/filev2_",
+   "https://oregonproducts.com/en_gb/standard-manual-nylon-strimmer-head%2c-25-40-cc%2c-max-3mm/p/108461a"
+  ]
+ }
+}

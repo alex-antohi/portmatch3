@@ -1464,6 +1464,36 @@
    "id": "pet_door",
    "label_ro": "Uși pentru animale",
    "family": "pets"
+  },
+  {
+   "id": "saw_chain",
+   "label_ro": "Lanțuri de drujbă",
+   "family": "chainsaw"
+  },
+  {
+   "id": "guide_bar",
+   "label_ro": "Șine (lame de ghidaj) de drujbă",
+   "family": "chainsaw"
+  },
+  {
+   "id": "chain_file",
+   "label_ro": "Pile rotunde pentru lanț",
+   "family": "chainsaw"
+  },
+  {
+   "id": "trimmer_line",
+   "label_ro": "Fir de motocoasă",
+   "family": "chainsaw"
+  },
+  {
+   "id": "trimmer_head",
+   "label_ro": "Capete cu fir de motocoasă",
+   "family": "chainsaw"
+  },
+  {
+   "id": "brush_disc",
+   "label_ro": "Discuri și cuțite de motocoasă",
+   "family": "chainsaw"
   }
  ]
 }

@@ -1,0 +1,121 @@
+[
+ {
+  "id": "chainsaw.new_chain",
+  "goal_ro": "Lanț nou pentru drujba ta",
+  "phrases_ro": [
+   "lant drujba",
+   "lant 3/8",
+   "lant 325",
+   "lant motofierastrau"
+  ],
+  "slots": [
+   {
+    "role": "saw_chain",
+    "node_ids": [
+     "chainsaw.saw_chain"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "chainsaw.new_bar",
+  "goal_ro": "Șină pentru drujba ta",
+  "phrases_ro": [
+   "sina drujba",
+   "lama drujba"
+  ],
+  "slots": [
+   {
+    "role": "guide_bar",
+    "node_ids": [
+     "chainsaw.guide_bar"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "chainsaw.sharpen",
+  "goal_ro": "Pilă pentru lanțul tău",
+  "phrases_ro": [
+   "pila lant",
+   "pila drujba",
+   "ascutire lant"
+  ],
+  "slots": [
+   {
+    "role": "chain_file",
+    "node_ids": [
+     "chainsaw.chain_file"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "chainsaw.line",
+  "goal_ro": "Fir pentru capul motocoasei",
+  "phrases_ro": [
+   "fir motocoasa",
+   "fir trimmer",
+   "guta motocoasa"
+  ],
+  "slots": [
+   {
+    "role": "trimmer_line",
+    "node_ids": [
+     "chainsaw.trimmer_line"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "chainsaw.head",
+  "goal_ro": "Cap cu fir pentru motocoasă",
+  "phrases_ro": [
+   "cap motocoasa",
+   "mosor fir",
+   "tambur fir"
+  ],
+  "slots": [
+   {
+    "role": "trimmer_head",
+    "node_ids": [
+     "chainsaw.trimmer_head"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "chainsaw.disc",
+  "goal_ro": "Disc pentru motocoasă",
+  "phrases_ro": [
+   "disc motocoasa",
+   "cutit motocoasa"
+  ],
+  "slots": [
+   {
+    "role": "brush_disc",
+    "node_ids": [
+     "chainsaw.brush_disc"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

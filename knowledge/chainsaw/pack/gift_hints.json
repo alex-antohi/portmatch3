@@ -1,0 +1,23 @@
+{
+ "note": "every part depends on the machine of the person who gets it",
+ "host_roles": [
+  "saw_chain",
+  "guide_bar",
+  "chain_file",
+  "trimmer_line",
+  "trimmer_head",
+  "brush_disc"
+ ],
+ "host_brands": [
+  "stihl",
+  "husqvarna",
+  "oregon",
+  "echo",
+  "makita",
+  "ruris",
+  "hecht"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Un lanț, un fir sau un disc depinde de unealta celui care îl primește. Află întâi pasul, grosimea, zalele sau prinderea."
+}

@@ -1,0 +1,1363 @@
+{
+ "version": 2,
+ "main_slots": [
+  "pitch",
+  "gauge",
+  "links",
+  "file",
+  "line",
+  "bore",
+  "disc",
+  "thread"
+ ],
+ "labels": {
+  "saw_pitch": {
+   "1/4": "1/4\" (standard)",
+   "1/4P": "1/4\" P (Picco)",
+   ".325": ".325\"",
+   "3/8LP": "3/8\" LP (Picco, Low Profile, 3/8P)",
+   "3/8": "3/8\" standard (nu LP)",
+   ".404": ".404\""
+  },
+  "saw_gauge": {
+   "1.1": "1,1 mm (.043\")",
+   "1.3": "1,3 mm (.050\")",
+   "1.5": "1,5 mm (.058\")",
+   "1.6": "1,6 mm (.063\")"
+  },
+  "head_thread": {
+   "M8x1.25": "M8 x 1,25",
+   "M10x1.0": "M10 x 1,0",
+   "M10x1.25": "M10 x 1,25",
+   "M12x1.25": "M12 x 1,25",
+   "M12x1.5": "M12 x 1,5",
+   "M12x1.75": "M12 x 1,75",
+   "M14x1.5": "M14 x 1,5"
+  },
+  "head_dir": {
+   "L": "filet pe stânga",
+   "R": "filet pe dreapta"
+  },
+  "head_gender": {
+   "F": "piuliță (capul se înșurubează pe ax)",
+   "M": "șurub (capul intră în ax)"
+  },
+  "cutter_bore_mm": {
+   "20": "20 mm",
+   "25.4": "25,4 mm"
+  },
+  "takes_metal_disc": {
+   "yes": "da",
+   "no": "nu, doar cap cu fir"
+  },
+  "pitch_prod": {
+   "1/4": "1/4\"",
+   "1/4P": "1/4\" P",
+   "1/4std": "1/4\"",
+   ".325": ".325\"",
+   ".325LP": ".325\" LP",
+   "3/8": "3/8\"",
+   "3/8LP": "3/8\" LP",
+   "3/8std": "3/8\" standard",
+   ".404": ".404\""
+  },
+  "file_prod": {
+   "3.2": "3,2",
+   "3.5": "3,5",
+   "4.0": "4,0",
+   "4.5": "4,5",
+   "4.8": "4,8",
+   "5.2": "5,2",
+   "5.5": "5,5"
+  },
+  "bore_prod": {
+   "20": "20",
+   "25": "25",
+   "25.4": "25,4",
+   "30": "30"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga ce unealtă ai: pasul, grosimea și zalele lanțului de drujbă, sau capul și discul motocoasei.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se compară cu acest produs."
+ },
+ "rules": [
+  {
+   "id": "chain_pitch",
+   "kind": "table",
+   "slot": "pitch",
+   "roles": [
+    "saw_chain"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_gauge",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_links",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.saw_pitch",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează pasul lanțului de pe drujba ta."
+    },
+    {
+     "when": {
+      "p": "sp.saw_pitch",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar pasul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.saw_pitch",
+        "eq": "3/8"
+       },
+       {
+        "p": "h.saw_pitch",
+        "in": [
+         "3/8",
+         "3/8LP"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie doar 3/8\", fără să spună dacă este Low Profile (LP) sau standard; cele două nu se schimbă între ele."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.saw_pitch",
+        "eq": "1/4"
+       },
+       {
+        "p": "h.saw_pitch",
+        "in": [
+         "1/4",
+         "1/4P"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie doar 1/4\", fără să spună dacă este 1/4\" sau 1/4\" P."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.saw_pitch",
+        "eq": ".325LP"
+       },
+       {
+        "p": "h.saw_pitch",
+        "eq": ".325"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina spune .325\" LP; verifică dacă drujba ta cere această variantă."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": ".325"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": ".325"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": ".404"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": ".404"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "3/8LP"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "3/8LP"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "3/8"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "3/8std"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "1/4P"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "1/4P"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "1/4"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "1/4std"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pas {sp.saw_pitch|lab:pitch_prod}, ca pe drujba ta."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: pasul este {sp.saw_pitch|lab:pitch_prod}, drujba ta are {h.saw_pitch|lab:saw_pitch}."
+    }
+   ],
+   "evidence_id": "stihl_ms_pitch",
+   "evidence_ids": [
+    "stihl_ms_pitch",
+    "husq_pitch_both",
+    "stihl_lp_not_interchangeable",
+    "husq_pitch_cannot",
+    "stihl_ms_damage",
+    "oregon_pitch",
+    "oregon_lp_sprocket"
+   ],
+   "evidence_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8321-C_ZBA_03_01.pdf",
+   "evidence_quote": "sprocket and the nose sprocket of the Rollo‐ matic guide bar must match.",
+   "src": {
+    "text": "Pinionul, șina și lanțul trebuie să aibă același pas; 3/8\" și 3/8\" P sunt tratate ca pași diferiți."
+   }
+  },
+  {
+   "id": "bar_pitch",
+   "kind": "table",
+   "slot": "pitch",
+   "roles": [
+    "guide_bar"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_gauge",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_links",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.saw_pitch",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează pasul lanțului de pe drujba ta."
+    },
+    {
+     "when": {
+      "p": "sp.solid_nose",
+      "eq": "yes"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: șină cu vârf plin; prinderea pe drujbă și lanțul hotărăsc, verifică modelul drujbei."
+    },
+    {
+     "when": {
+      "p": "sp.saw_pitch",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar pasul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.saw_pitch",
+        "eq": "3/8"
+       },
+       {
+        "p": "h.saw_pitch",
+        "in": [
+         "3/8",
+         "3/8LP"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie doar 3/8\", fără să spună dacă este Low Profile (LP) sau standard; cele două nu se schimbă între ele."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.saw_pitch",
+        "eq": "1/4"
+       },
+       {
+        "p": "h.saw_pitch",
+        "in": [
+         "1/4",
+         "1/4P"
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie doar 1/4\", fără să spună dacă este 1/4\" sau 1/4\" P."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.saw_pitch",
+        "eq": ".325LP"
+       },
+       {
+        "p": "h.saw_pitch",
+        "eq": ".325"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina spune .325\" LP; verifică dacă drujba ta cere această variantă."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": ".325"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": ".325"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": ".404"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": ".404"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "3/8LP"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "3/8LP"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "3/8"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "3/8std"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "1/4P"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "1/4P"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "1/4"
+         },
+         {
+          "p": "sp.saw_pitch",
+          "eq": "1/4std"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pasul {sp.saw_pitch|lab:pitch_prod} este bun, dar prinderea șinei pe drujbă hotărăște; verifică modelul drujbei în pagină."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: pasul este {sp.saw_pitch|lab:pitch_prod}, drujba ta are {h.saw_pitch|lab:saw_pitch}."
+    }
+   ],
+   "evidence_id": "stihl_ms_pitch",
+   "evidence_ids": [
+    "stihl_ms_pitch",
+    "husq_pitch_both",
+    "stihl_lp_not_interchangeable",
+    "stihl_ms_damage"
+   ],
+   "evidence_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8321-C_ZBA_03_01.pdf",
+   "evidence_quote": "sprocket and the nose sprocket of the Rollo‐ matic guide bar must match.",
+   "src": {
+    "text": "Pinionul, șina și lanțul trebuie să aibă același pas; 3/8\" și 3/8\" P sunt tratate ca pași diferiți."
+   }
+  },
+  {
+   "id": "chain_gauge",
+   "kind": "table",
+   "slot": "gauge",
+   "roles": [
+    "saw_chain"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_gauge",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_links",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.saw_gauge",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează grosimea canalului șinei tale."
+    },
+    {
+     "when": {
+      "p": "sp.saw_gauge",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar grosimea."
+    },
+    {
+     "when": {
+      "p": "sp.saw_gauge",
+      "gt": {
+       "path": "h.saw_gauge"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: zaua are {sp.saw_gauge} mm, mai groasă decât canalul șinei tale ({h.saw_gauge} mm)."
+    },
+    {
+     "when": {
+      "p": "sp.saw_gauge",
+      "lt": {
+       "path": "h.saw_gauge"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: zaua are {sp.saw_gauge} mm, mai subțire decât canalul șinei tale ({h.saw_gauge} mm); lanțul ar sta slab și nesigur."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.saw_gauge} mm, ca la șina ta."
+    }
+   ],
+   "evidence_id": "husq_gauge_thick",
+   "evidence_ids": [
+    "husq_gauge_thick",
+    "stihl_ms_gauge",
+    "oregon_gauge",
+    "husq_gauge_match",
+    "husq_gauge_thin",
+    "stihl_adv_gauge_thin",
+    "stihl_ms_damage"
+   ],
+   "evidence_url": "https://www.husqvarna.com/uk/support/articles/difference-in-chainsaw-chain-size-explained-ka-01542/",
+   "evidence_quote": "A chain that is too thick will not fit the guide bar.",
+   "src": {
+    "text": "Grosimea zalei lanțului trebuie să fie cea a canalului șinei."
+   }
+  },
+  {
+   "id": "bar_gauge",
+   "kind": "table",
+   "slot": "gauge",
+   "roles": [
+    "guide_bar"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_gauge",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_links",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.saw_gauge",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează grosimea canalului șinei tale."
+    },
+    {
+     "when": {
+      "p": "sp.saw_gauge",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar grosimea."
+    },
+    {
+     "when": {
+      "p": "sp.saw_gauge",
+      "lt": {
+       "path": "h.saw_gauge"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: canalul șinei are {sp.saw_gauge} mm, lanțul tău este mai gros ({h.saw_gauge} mm) și nu intră."
+    },
+    {
+     "when": {
+      "p": "sp.saw_gauge",
+      "gt": {
+       "path": "h.saw_gauge"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: canalul șinei are {sp.saw_gauge} mm, lanțul tău de {h.saw_gauge} mm ar sta slab; ia un lanț de {sp.saw_gauge} mm."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: canal de {sp.saw_gauge} mm, ca lanțul tău."
+    }
+   ],
+   "evidence_id": "stihl_ms_gauge",
+   "evidence_ids": [
+    "stihl_ms_gauge",
+    "oregon_gauge",
+    "husq_gauge_match",
+    "stihl_ms_damage"
+   ],
+   "evidence_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-207-8321-C_ZBA_03_01.pdf",
+   "evidence_quote": "must match the groove width of the guide bar (3).",
+   "src": {
+    "text": "Grosimea zalei lanțului trebuie să fie cea a canalului șinei."
+   }
+  },
+  {
+   "id": "chain_links",
+   "kind": "table",
+   "slot": "links",
+   "roles": [
+    "saw_chain"
+   ],
+   "basis": "standard",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_gauge",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_links",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.saw_links",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: numără zalele de antrenare ale lanțului tău (nu dinții)."
+    },
+    {
+     "when": {
+      "p": "sp.saw_links",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune un singur număr de zale de antrenare."
+    },
+    {
+     "when": {
+      "p": "sp.saw_links",
+      "eq": {
+       "path": "h.saw_links"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.saw_links} zale de antrenare."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: lanțul are {sp.saw_links} zale de antrenare, al tău are {h.saw_links}; verifică șina și drujba înainte."
+    }
+   ],
+   "evidence_id": "husq_links_must",
+   "evidence_ids": [
+    "husq_links_must",
+    "husq_links_incompatible",
+    "husq_links_bar"
+   ],
+   "evidence_url": "https://www.husqvarna.com/ie/support/articles/why-won-t-a-new-chainsaw-chain-fit-into-the-groove-of-a-chainsaw-bar-ka-01608/",
+   "evidence_quote": "However, a replacement chain must match:"
+  },
+  {
+   "id": "bar_links",
+   "kind": "table",
+   "slot": "links",
+   "roles": [
+    "guide_bar"
+   ],
+   "basis": "standard",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_gauge",
+      "truthy": true
+     },
+     {
+      "p": "h.saw_links",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "h.saw_links",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: numără zalele de antrenare ale lanțului tău (nu dinții)."
+    },
+    {
+     "when": {
+      "p": "sp.saw_links",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune un singur număr de zale de antrenare."
+    },
+    {
+     "when": {
+      "p": "sp.saw_links",
+      "eq": {
+       "path": "h.saw_links"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: șina este pentru lanț cu {sp.saw_links} zale."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: șina este pentru lanț cu {sp.saw_links} zale, lanțul tău are {h.saw_links}; ai nevoie de alt lanț."
+    }
+   ],
+   "evidence_id": "husq_links_bar",
+   "evidence_ids": [
+    "husq_links_bar"
+   ],
+   "evidence_url": "https://www.husqvarna.com/uk/support/articles/difference-in-chainsaw-chain-size-explained-ka-01542/",
+   "evidence_quote": "Two chains designed for a 16 inch guide bar may have different drive link"
+  },
+  {
+   "id": "file_size",
+   "kind": "table",
+   "slot": "file",
+   "roles": [
+    "chain_file"
+   ],
+   "basis": "standard",
+   "applies": {
+    "any": [
+     {
+      "p": "h.saw_pitch",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.file_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune un singur diametru de pilă."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "1/4"
+         },
+         {
+          "p": "sp.file_mm",
+          "in": [
+           "4.0"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "1/4P"
+         },
+         {
+          "p": "sp.file_mm",
+          "in": [
+           "3.2"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "3/8LP"
+         },
+         {
+          "p": "sp.file_mm",
+          "in": [
+           "4.0",
+           "4.5"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": ".325"
+         },
+         {
+          "p": "sp.file_mm",
+          "in": [
+           "4.8"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": "3/8"
+         },
+         {
+          "p": "sp.file_mm",
+          "in": [
+           "5.2",
+           "5.5"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.saw_pitch",
+          "eq": ".404"
+         },
+         {
+          "p": "sp.file_mm",
+          "in": [
+           "5.5"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pilă de {sp.file_mm|lab:file_prod} mm, una dintre mărimile date de producători pentru pasul {h.saw_pitch|lab:saw_pitch}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.saw_pitch",
+        "eq": "1/4"
+       },
+       {
+        "p": "sp.file_mm",
+        "eq": "3.5"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: {sp.file_mm|lab:file_prod} mm se folosește doar la unele lanțuri cu pasul {h.saw_pitch|lab:saw_pitch}; verifică pe cutia lanțului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.saw_pitch",
+        "eq": ".325"
+       },
+       {
+        "p": "sp.file_mm",
+        "eq": "4.0"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: {sp.file_mm|lab:file_prod} mm se folosește doar la unele lanțuri cu pasul {h.saw_pitch|lab:saw_pitch}; verifică pe cutia lanțului."
+    },
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: {sp.file_mm|lab:file_prod} mm nu este între mărimile obișnuite pentru pasul {h.saw_pitch|lab:saw_pitch}."
+    }
+   ],
+   "evidence_id": "stihl_file_pitch",
+   "evidence_ids": [
+    "stihl_file_pitch",
+    "husq_file_h37",
+    "husq_file_h30"
+   ],
+   "evidence_url": "https://www.stihl.co.uk/sharpening-the-saw-chain.aspx",
+   "evidence_quote": "The diameter of round file needed depends on the chain pitch"
+  },
+  {
+   "id": "line_max",
+   "kind": "table",
+   "slot": "line",
+   "roles": [
+    "trimmer_line"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.head_line_max_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.line_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune un singur diametru al firului."
+    },
+    {
+     "when": {
+      "p": "sp.line_mm",
+      "gt": {
+       "path": "h.head_line_max_mm"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: firul are {sp.line_mm} mm, capul tău este dat pentru cel mult {h.head_line_max_mm} mm."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: firul de {sp.line_mm} mm nu depășește maximul capului tău ({h.head_line_max_mm} mm)."
+    }
+   ],
+   "evidence_id": "husq_line_max",
+   "evidence_ids": [
+    "husq_line_max",
+    "echo_line_max",
+    "oregon_line_max",
+    "oregon_line_max_55",
+    "oregon_line_larger"
+   ],
+   "evidence_url": "https://www.husqvarna.com/uk/578448201",
+   "evidence_quote": "Cord size Max 3.3 mm"
+  },
+  {
+   "id": "disc_bore",
+   "kind": "table",
+   "slot": "bore",
+   "roles": [
+    "brush_disc"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.cutter_bore_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.cutter_disc_max_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.chain_disc",
+      "eq": "yes"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: disc cu lanț sau articulat; verifică în manualul motocoasei dacă este permis."
+    },
+    {
+     "when": {
+      "p": "h.cutter_bore_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează diametrul de prindere al motocoasei."
+    },
+    {
+     "when": {
+      "p": "sp.bore_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar gaura de prindere."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.cutter_bore_mm",
+          "eq": "25.4"
+         },
+         {
+          "p": "sp.bore_mm",
+          "eq": "25"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: gaura este de 25 mm, iar prinderea ta de 25,4 mm; verifică în pagină."
+    },
+    {
+     "when": {
+      "p": "sp.bore_mm",
+      "lt": {
+       "path": "h.cutter_bore_mm"
+      }
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: gaura de {sp.bore_mm|lab:bore_prod} mm este mai mică decât prinderea de {h.cutter_bore_mm|lab:cutter_bore_mm}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.bore_mm",
+        "gt": {
+         "path": "h.cutter_bore_mm"
+        }
+       },
+       {
+        "p": "sp.disc_reducer",
+        "eq": "yes"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: gaura de {sp.bore_mm|lab:bore_prod} mm este mai mare; verifică reducția pentru {h.cutter_bore_mm|lab:cutter_bore_mm}."
+    },
+    {
+     "when": {
+      "p": "sp.bore_mm",
+      "gt": {
+       "path": "h.cutter_bore_mm"
+      }
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: gaura de {sp.bore_mm|lab:bore_prod} mm este mai mare decât prinderea ta și pagina nu spune de o reducție."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: gaură de {sp.bore_mm|lab:bore_prod} mm."
+    }
+   ],
+   "evidence_id": "husq_bore",
+   "evidence_ids": [
+    "husq_bore",
+    "stihl_bore",
+    "oregon_reducer"
+   ],
+   "evidence_url": "https://www.husqvarna.com/hbd/tdrdownload/v2/pub000094605/doc000243924/OM/YG4LF6q0ImVRwCKwS2hn_0fmCcc",
+   "evidence_quote": "support flange engages correctly in the center hole",
+   "src": {
+    "text": "Flanșa de sprijin trebuie să intre în gaura din centrul discului."
+   }
+  },
+  {
+   "id": "disc_max",
+   "kind": "table",
+   "slot": "disc",
+   "roles": [
+    "brush_disc"
+   ],
+   "basis": "safety",
+   "applies": {
+    "any": [
+     {
+      "p": "h.cutter_bore_mm",
+      "truthy": true
+     },
+     {
+      "p": "h.cutter_disc_max_mm",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.chain_disc",
+      "eq": "yes"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: disc cu lanț sau articulat; verifică în manualul motocoasei dacă este permis."
+    },
+    {
+     "when": {
+      "p": "h.cutter_disc_max_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează cel mai mare disc admis în manualul motocoasei."
+    },
+    {
+     "when": {
+      "p": "sp.disc_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune un singur diametru al discului."
+    },
+    {
+     "when": {
+      "p": "sp.disc_mm",
+      "gt": {
+       "path": "h.cutter_disc_max_mm"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: discul de {sp.disc_mm} mm depășește maximul de {h.cutter_disc_max_mm} mm; folosește doar ce aprobă manualul."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: disc de {sp.disc_mm} mm, cel mult {h.cutter_disc_max_mm} mm."
+    }
+   ],
+   "evidence_id": "stihl_disc_max",
+   "evidence_ids": [
+    "stihl_disc_max",
+    "husq_disc_approved"
+   ],
+   "evidence_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL/ZBA/ZBA/0458-393-8321-C_ZBA_06_01.pdf",
+   "evidence_quote": "shape or larger diameter than the largest STIHL metal cutting attachment approved"
+  },
+  {
+   "id": "metal_disc",
+   "kind": "table",
+   "slot": "metal",
+   "roles": [
+    "brush_disc"
+   ],
+   "basis": "safety",
+   "applies": {
+    "p": "h.takes_metal_disc",
+    "eq": "no"
+   },
+   "cases": [
+    {
+     "when": true,
+     "lvl": "warn",
+     "msg": "Atenție: ai spus că motocoasa ta nu primește disc metalic; folosește doar accesoriile din manual."
+    }
+   ],
+   "evidence_id": "husq_disc_approved",
+   "evidence_ids": [
+    "husq_disc_approved"
+   ],
+   "evidence_url": "https://www.husqvarna.com/hbd/tdrdownload/v2/pub000094605/doc000243924/OM/YG4LF6q0ImVRwCKwS2hn_0fmCcc",
+   "evidence_quote": "Only use the approved"
+  },
+  {
+   "id": "head_thread",
+   "kind": "table",
+   "slot": "thread",
+   "roles": [
+    "trimmer_head"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.head_thread",
+      "truthy": true
+     },
+     {
+      "p": "h.head_dir",
+      "truthy": true
+     },
+     {
+      "p": "h.head_gender",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.head_universal",
+      "eq": "yes"
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: cap universal sau cu adaptoare; verifică în pagină adaptorul pentru filetul tău."
+    },
+    {
+     "when": {
+      "p": "h.head_thread",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează filetul axului motocoasei."
+    },
+    {
+     "when": {
+      "p": "sp.head_thread",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune un singur filet complet (mărime și pas)."
+    },
+    {
+     "when": {
+      "p": "sp.head_thread",
+      "ne": {
+       "path": "h.head_thread"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: filetul capului este {sp.head_thread|lab:head_thread}, axul tău are {h.head_thread|lab:head_thread}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.head_dir",
+        "empty": false
+       },
+       {
+        "p": "h.head_dir",
+        "empty": false
+       },
+       {
+        "p": "sp.head_dir",
+        "ne": {
+         "path": "h.head_dir"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: capul are {sp.head_dir|lab:head_dir}, axul tău are {h.head_dir|lab:head_dir}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.head_gender",
+        "empty": false
+       },
+       {
+        "p": "h.head_gender",
+        "empty": false
+       },
+       {
+        "p": "sp.head_gender",
+        "ne": {
+         "path": "h.head_gender"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: capul are {sp.head_gender|lab:head_gender}, ție îți trebuie {h.head_gender|lab:head_gender}."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.head_dir",
+        "empty": true
+       },
+       {
+        "p": "h.head_dir",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: sensul filetului (stânga sau dreapta) nu este cunoscut."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.head_gender",
+        "empty": true
+       },
+       {
+        "p": "h.head_gender",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: nu este cunoscut dacă îți trebuie cap cu piuliță sau cu șurub."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.head_thread|lab:head_thread}, {sp.head_dir|lab:head_dir}, {sp.head_gender|lab:head_gender}."
+    }
+   ],
+   "evidence_id": "echo_thread",
+   "evidence_ids": [
+    "echo_thread",
+    "husq_shaft_m12",
+    "husq_adapters"
+   ],
+   "evidence_url": "https://www.echo-latinamerica.com/getattachment/cf0a77ff-e3e6-4c83-a349-7e2ceb5a4a2d/filev2_",
+   "evidence_quote": "Thread Left-handed M10 x 1.25"
+  }
+ ]
+}

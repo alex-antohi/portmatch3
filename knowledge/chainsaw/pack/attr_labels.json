@@ -1,0 +1,20 @@
+{
+ "saw_pitch": "pasul",
+ "saw_gauge": "grosimea zalei sau a canalului",
+ "saw_links": "numărul de zale de antrenare",
+ "solid_nose": "șină cu vârf plin",
+ "file_mm": "diametrul pilei (mm)",
+ "line_mm": "diametrul firului (mm)",
+ "disc_mm": "diametrul discului (mm)",
+ "bore_mm": "gaura de prindere (mm)",
+ "disc_reducer": "vine cu reducție",
+ "chain_disc": "disc cu lanț sau articulat",
+ "head_thread": "filetul",
+ "head_dir": "sensul filetului",
+ "head_gender": "piuliță sau șurub",
+ "head_universal": "universal sau cu adaptoare",
+ "head_line_max_mm": "firul maxim al capului (mm)",
+ "cutter_bore_mm": "prinderea discului la motocoasă (mm)",
+ "cutter_disc_max_mm": "discul maxim admis (mm)",
+ "takes_metal_disc": "acceptă disc metalic"
+}

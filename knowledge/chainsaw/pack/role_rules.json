@@ -1,0 +1,38 @@
+{
+ "drop": "\\bcutit\\w*(?:\\s+taietor)?\\s+(?:pentru|de)\\s+(?:taiat\\s+)?fir\\b|\\bcutit\\w*\\s+carcas|\\bcap\\s+inferior|\\bpil[ae]\\s+(?:plat[ae]|late)\\b|\\bfir\\s+gradina|\\bfir\\s+(?:de\\s+)?sudura|\\bfir\\s+zidar|lant\\w*\\s+(?:antiderap|de\\s+zapada|transmisie)|\\bpiese\\s+biciclet|lant\\s+(?:de\\s+)?biciclet",
+ "categories": [],
+ "title": [
+  {
+   "re": "^(?:set\\s+)?(?:cap|tambur|mosor)\\b.*(?:\\bfir\\b|motocoas|trimm|cosit)",
+   "role": "trimmer_head",
+   "unless": "electric|reductor|superior|angrenaj|unghi|ambreiaj|cilindr|drujb|starter|demaror|aspirator|black\\s*(?:&|and|\\+)?\\s*decker|\\bbosch\\b|\\bryobi\\s+one|\\b\\d{2}\\s*v\\b|acumulator|\\b\\d{3}\\s*w\\b"
+  },
+  {
+   "re": "\\bfir\\b.*(?:trimm|motocoas|cosit|coasa|gazon|\\d(?:[.,]\\d+)?\\s*mm)|\\b(?:trimm\\w+|motocoas\\w+)\\b.*\\bfir\\b|\\bguta\\b.*(?:motocoas|trimm|cosit)",
+   "role": "trimmer_line",
+   "unless": "sudura|zidar|^(?:set\\s+)?(?:cap|tambur|mosor|bobina|disc|cutit|lama)\\b|electric|sarma|pescuit|\\bled\\b|imprimant|filament|\\bcap\\s+(?:cu\\s+fir|motocoas|trimm)|demaror|starter|cablu|foarfec"
+  },
+  {
+   "re": "\\b(?:disc|cutit|lama)\\b.*(?:motocoas|cosit|trimm|tufis|vegetati|brush|maracin)|\\b(?:disc|cutit)\\b.*25[.,]4.*(?<!\\d)[2-8]\\s?t\\b|\\b(?:disc|cutit)\\b.*(?<!\\d)[2-8]\\s?t\\b.*25[.,]4",
+   "role": "brush_disc",
+   "unless": "abraziv|polizare|slefui|diamant|ascuti|razatoare|fonta|protecti|aparatoare|flans|piulit|surub|suport|saib|ambreiaj|^(?:set\\s+)?(?:adaptor|reducti)|husa|capac|taiere\\s+(?:metal|inox|piatra|beton)|^(?!.*motocoas).*\\b(?:gazon|tuns)|^(?:set\\s+)?(?:cap|tambur|mosor|fir)\\b"
+  },
+  {
+   "re": "\\bpil[ae]\\b.*(?:rotund|lant|drujb|motofier|fierastra|\\d[.,]\\d\\s*mm|5/32|3/16|7/32|11/64|13/64)|\\b(?:rotunda)\\b.*\\bpil[ae]\\b",
+   "role": "chain_file",
+   "unless": "\\blata\\b|triunghi|semirotund|diamant|patrat|unghii|(?<!maner )(?<!maner de )\\blemn|raspa|\\bpil[ae]\\s+(?:de\\s+|pentru\\s+)?metal|aparat|\\bdisc\\b|electric|suport|ghidaj|maner\\s+pentru|abraziv"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?(?:\\d+\\s+)?)?(?:\\d+\\s*x\\s*)?(?:lant|lanturi|chain)\\b|\\blant(?:ul)?\\s+(?:de\\s+|pentru\\s+)?(?:drujb|motofierastr|motoferastr|fierastr|ferastr|electrofierastr)|\\b(?:drujb\\w+|motofierastr\\w+)\\s+lant\\b|\\blant\\b.*(?:\\bzale\\b|\\bdl\\b|\\beclise\\b|\\bpinteni\\b|3/8|[.,]325)|\\bsaw\\s+chain\\b",
+   "role": "saw_chain",
+   "unless": "antiderap|de\\s+zapada|transmisie|tractare|zincat|innodat|ancora|biciclet|\\bmoto\\b|\\bmotocicl|\\batv\\b|\\b42[05]h?\\b|\\b428|\\b520|\\b525|\\b530|curatar|fonta|\\bfran[ae]\\b|pinion|\\broata\\b|ascut|\\bpil[ae]\\b|\\bdisc\\b|cutit|\\bulei\\b|intinzator|surub|protectie|capac|husa|teaca|palan|elevator|scripete|siguranta|nituit|\\brupt|presa\\b|zala\\s+de\\s+legatura|distributie|pompa\\s+de\\s+ulei|ghidaj\\s+lant|ghid\\s+lant|tensionare|opritor|prinzator|colier|usa\\b|gard\\b|\\bset\\b[^|]*\\b(?:sina|lama)\\b|\\b(?:sina|lama)\\b[^|]*(?:\\+|\\bsi\\b|\\bcu\\b)\\s*(?:\\d+\\s*)?lant|lant\\w*\\s*(?:\\+|\\bsi\\b)\\s*(?:sina|lama)|\\b(?:sina|lama)\\s+si\\b"
+  },
+  {
+   "re": "\\b(?:sina|lama)\\b.*(?:drujb|motofierastr|motoferastr|electrofierastr|ghidaj|ghidare|fierastr|ferastr|\\bzale\\b|\\beclise\\b|3/8|[.,]325|1/4)|\\bsina\\s+(?:de\\s+)?ghid|\\blama\\s+de\\s+ghidaj|^sina\\b.*\\b\\d{2}\\s*cm\\b",
+   "role": "guide_bar",
+   "unless": "tuns|cosit|gazon|motocoas|trimmer|rindea|pendular|circular|sabie|solar|panou|\\busa\\b|perdea|\\bled\\b|cutit|teaca|protectie|capac|husa|surub|piulita|intinzator|pinion|(?:\\+|\\bsi\\b|\\bcu\\b)\\s*(?:\\d+\\s*)?lant|lant\\w*\\s*\\+|\\bset\\b[^|]*lant|\\bkit\\b|sina\\s+de\\s+montaj|sina\\s+din|cale\\s+ferata|culisa|prindere\\s+panou"
+  }
+ ],
+ "veto": [],
+ "suspect": []
+}
