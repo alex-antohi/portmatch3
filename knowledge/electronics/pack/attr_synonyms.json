@@ -228,8 +228,20 @@
    ],
    "LGA4677": [
     "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))4677(?![\\d])"
+   ],
+   "SP6": [
+    "\\bsp6\\b"
+   ],
+   "LGA4710": [
+    "(?:\\b(?:lga|fclga)\\s?-?\\s?|\\bsocket(?:ul)?\\s?:?\\s?(?:lga\\s?)?|\\bsoclu(?:l)?\\s?:?\\s?(?:lga\\s?)?|\\bs(?=\\d))4710(?![\\d])"
    ]
-  }
+  },
+  "veto": [
+   {
+    "name": "family_socket",
+    "re": "^(?=.*\\bxeon 6\\b[\\s,]+\\d{4}[ep]\\b)(?=.*\\b(?:lga|fclga)\\s?-?\\s?(?!4710|7529)\\d{3,4}\\b)"
+   }
+  ]
  },
  "cooler_sockets": {
   "type": "enum",
@@ -351,6 +363,12 @@
    "LGA4677": [
     "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri(?:le)?)?|\\bsocluri(?:le)?|\\bsoclu(?:l)?|\\bintel\\s+(?:si|and|&)\\s+amd|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4677|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:4677)(?![\\d])(?!\\s*[:=]?\\s*(?:nu|no|optional)\\b)",
     "\\b(?:lga|fclga)\\s?-?\\s?(?:4677)(?![\\d])(?!\\s*[:=]?\\s*(?:nu|no|optional)\\b)"
+   ],
+   "SP6": [
+    "\\bsp6\\b"
+   ],
+   "LGA4710": [
+    "(?:\\blga|\\bfclga|\\bsocket(?:ul|uri(?:le)?)?|\\bsocluri(?:le)?|\\bsoclu(?:l)?|\\bintel\\s+(?:si|and|&)\\s+amd|\\bintel(?: socket)?)\\s?[-:]?\\s?(?:(?:(?:lga\\s?)?(?:1\\d{3}|11[5]x|1[78]xx|2011(?:-?v?3)?|20\\d\\d|3647|4189|4710|775|115x)(?:\\s?v2)?)\\s?(?:[/,|&+;]|\\bsi\\b|\\band\\b|\\bor\\b)\\s?)*(?:lga\\s?)?(?:4710)(?![\\d])(?!\\s*[:=]?\\s*(?:nu|no|optional)\\b)"
    ]
   },
   "multi": true,
@@ -579,7 +597,10 @@
     "\\bmitx\\b(?!\\s?nu\\b)"
    ],
    "eatx": [
-    "\\b(?:e[- ]?atx|extended atx)\\b(?!\\s?nu\\b)"
+    "\\b(?:e[- ]?atx|extended atx)\\b(?!\\s?nu\\b)(?!(?:\\s?\\(\\s?(?:2\\d\\d|3[0-2]\\d)\\s?[x×]\\s?(?:2\\d\\d|3[0-2]\\d)\\s?mm|\\s?[(:\\-]?\\s?(?:max(?:im)?\\w*\\.?|pana la|up to|<=?|≤|latime|width)[^)|/,;]{0,20}?(?<!\\d)(?:2\\d\\d|3[0-2]\\d)(?:\\s?[x×]\\s?(?:2\\d\\d|3[0-2]\\d))?\\s?mm))"
+   ],
+   "eatx_lim": [
+    "\\b(?:e[- ]?atx|extended atx)\\b(?!\\s?nu\\b)(?=(?:\\s?\\(\\s?(?:2\\d\\d|3[0-2]\\d)\\s?[x×]\\s?(?:2\\d\\d|3[0-2]\\d)\\s?mm|\\s?[(:\\-]?\\s?(?:max(?:im)?\\w*\\.?|pana la|up to|<=?|≤|latime|width)[^)|/,;]{0,20}?(?<!\\d)(?:2\\d\\d|3[0-2]\\d)(?:\\s?[x×]\\s?(?:2\\d\\d|3[0-2]\\d))?\\s?mm))"
    ]
   },
   "multi": true,
@@ -662,7 +683,10 @@
    "tip",
    "tip sursa",
    "standard",
-   "format sursa"
+   "format sursa",
+   "dimensiuni",
+   "dimensiuni (mm)",
+   "dimensions"
   ],
   "roles": [
    "psu"
@@ -672,7 +696,9 @@
     "\\bsfx[- ]?l\\b"
    ],
    "sfx": [
-    "\\bsfx\\b(?![- ]?l\\b)"
+    "\\bsfx\\b(?![- ]?l\\b)",
+    "(?<![\\d.,])125(?:[.,]0)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?(?:\\d{2,3}(?:[.,]\\d)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?)?63(?:[.,][45])?(?![.,]?\\d)",
+    "(?<![\\d.,])63(?:[.,][45])?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?(?:\\d{2,3}(?:[.,]\\d)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?)?125(?:[.,]0)?(?![.,]?\\d)"
    ],
    "tfx": [
     "\\btfx\\b"
@@ -682,11 +708,14 @@
     "\\bflex\\b"
    ],
    "atx": [
-    "(?<!flex )(?<!flex-)(?<!micro )(?<!micro-)(?<!mini )(?<!mini-)(?<!m-)(?<!e-)(?<!e )(?<!pin )(?<!pini )(?<!conector )(?<!connector )(?<!to )\\batx\\b(?![- ]?(?:v\\s?)?[23](?:\\.\\d+)?(?![\\d])|\\s?12\\s?v|\\s?24|\\s?power|\\s?connector|\\s?conector|\\s?\\d?\\s?pin|\\s?mb\\b|\\s?motherboard)"
+    "(?<!flex )(?<!flex-)(?<!micro )(?<!micro-)(?<!mini )(?<!mini-)(?<!m-)(?<!e-)(?<!e )(?<!pin )(?<!pini )(?<!conector )(?<!connector )(?<!to )\\batx\\b(?![- ]?(?:v\\s?)?[23](?:\\.\\d+)?(?![\\d])|\\s?12\\s?v|\\s?24|\\s?power|\\s?connector|\\s?conector|\\s?\\d?\\s?pin|\\s?mb\\b|\\s?motherboard)",
+    "(?<![\\d.,])150(?:[.,]0)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?(?:\\d{2,3}(?:[.,]\\d)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?)?8[56](?:[.,]0)?(?![.,]?\\d)",
+    "(?<![\\d.,])8[56](?:[.,]0)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?(?:\\d{2,3}(?:[.,]\\d)?(?:\\s?mm)?(?:\\s?\\([a-z]\\))?\\s?[x×*]\\s?)?150(?:[.,]0)?(?![.,]?\\d)"
    ]
   },
   "refine": {
-   "flex": "atx"
+   "flex": "atx",
+   "sfx-l": "sfx"
   },
   "not_keys": [
    "carcasa",
@@ -860,6 +889,46 @@
   "unit_in": {
    " cm": 10,
    "cm": 10
+  }
+ },
+ "case_gpu_limits_mm": {
+  "type": "range",
+  "keys": [
+   "lungime video gpu",
+   "lungimea maxima a placii grafice",
+   "lungime maxima placa grafica",
+   "lungimea maxima a placii video",
+   "lungime maxima placa video",
+   "lungime placa video",
+   "lungime gpu",
+   "card max length",
+   "gpu length",
+   "lungime maxima a placii grafice",
+   "lungimea max. a placii grafice",
+   "lungimea max a placii grafice",
+   "placa vga",
+   "lungime maxima gpu"
+  ],
+  "roles": [
+   "pc_case"
+  ],
+  "re": [
+   "(?:pl[aă]c\\w*\\s+(?:video|grafic\\w*)|gpu|vga|graphics?\\s+cards?|video\\s+cards?)[^.|;\\d]{0,40}?([2-6]\\d\\d)\\s?mm\\s*(?:\\([^)\\d]{0,50}\\)\\s*)?\\(?\\s*(?:sau|or|/|respectiv)\\s*([2-6]\\d\\d)\\s?mm"
+  ],
+  "compose": [
+   [
+    "lungime video gpu",
+    "detalii lungime gpu"
+   ]
+  ],
+  "spec_re": [
+   "^\\s*(?:max\\.?\\s*|pana la\\s*|up to\\s*)?([2-6]\\d\\d)\\s?mm\\s*(?:\\([^)\\d]{0,50}\\)\\s*)?\\(?\\s*(?:sau|or|/|respectiv)\\s*([2-6]\\d\\d)\\s?mm",
+   "lungime video gpu\\s+([2-6]\\d\\d)\\s?mm\\s*(?:\\(max\\.?\\))?\\s*detalii lungime gpu\\s+([2-6]\\d\\d)\\s?mm"
+  ],
+  "shape": {
+   "lo": "$lo",
+   "hi": "$hi",
+   "q": "$q"
   }
  }
 }

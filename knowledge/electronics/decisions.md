@@ -35,3 +35,12 @@ maker pages. Nothing below is decided by Alex yet: the prudent verdict is used u
 - A triple of cooler dimensions gives a height only when the page shows which number is the height and it can be the largest.
 - A GPU length under 130 mm or over 400 mm, and the dimensions of the box, are not read.
 - «ATX» said of the power supply is not a board size.
+
+## Fixes after review round 1 (2026-12-31)
+- `ram_buffer_server` (its own rule, only for server sockets, so the block has an unknown twin; `ram_buffer` keeps the warnings for all buyers): an unstated module is unknown. An unbuffered module is a block on sTR5, SP5, SP6, SP3 and LGA4677 (two sources, one a maker), a warning on LGA3647, LGA4189 (one maker page) and LGA4710 (the maker page lists RDIMM only). TR4, sTRX4 and sWRX8 take unbuffered memory. LGA2011, LGA2011-3, LGA2066 and LGA1366 serve desktop and server boards and were not checked.
+- An external brick or adapter is not a `psu`.
+- `psu_form`: a size on the page is read as a form too (150 x 86 face = ATX, 125 x 63.5 = SFX); a size against the form word gives unknown.
+- `case_board_form`: E-ATX with a width under 330 mm is a warning; E-ATX in the title but not in the list is unknown.
+- `case_gpu_length`: two limits («230 mm cu HDD / 330 mm fără HDD»): fits up to the small one, warning between, block above the large one.
+- `cpu_socket`: «Xeon 6» with a four-digit P or E model and a socket other than LGA4710 or LGA7529 is unknown (a family rule for reading, not a fit rule).
+- `ssd_form`: no maker or standard sentence says that a 2.5-inch drive does not go into an M.2 slot (or the reverse). The two quotes only show that the connectors and cables differ.

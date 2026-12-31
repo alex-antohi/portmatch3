@@ -138,7 +138,7 @@
   },
   {
    "role": "psu",
-   "re": "^cablu\\b|\\bindustrial\\w*|\\b\\d+ ?v dc\\b|\\bdin\\b|\\bserver\\b|\\bpoweredge\\b|\\bproliant\\b|\\bthinksystem\\b|\\bredundan\\w*|\\bhot[- ]?(?:plug|swap)\\b|\\blaptop\\b|\\bnotebook\\b|\\badapt[oe]r\\b|\\btester\\b",
+   "re": "^cablu\\b|\\bindustrial\\w*|\\b\\d+ ?v dc\\b|\\bdin\\b|\\bserver\\b|\\bpoweredge\\b|\\bproliant\\b|\\bthinksystem\\b|\\bredundan\\w*|\\bhot[- ]?(?:plug|swap)\\b|\\blaptop\\b|\\bnotebook\\b|\\badapt[oe]r\\b|\\btester\\b|\\balimentator\\b|\\bextern[aă]\\b|\\bexternal (?:power|psu|adapter)\\b|\\bpower brick\\b",
    "to": "drop"
   },
   {

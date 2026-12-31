@@ -54,6 +54,11 @@
    "cooler_max_mm": 70,
    "gpu_max_mm": 320,
    "psu_form": "sfx"
+  },
+  "Stație de lucru cu soclu sTR5 și DDR5": {
+   "ram_type": "DDR5",
+   "ram_form": "dimm",
+   "cpu_socket": "sTR5"
   }
  },
  "host_sources": {
@@ -72,6 +77,10 @@
   "Carcasă mică cu sursă SFX": [
    "https://support.fractal-design.com/support/solutions/articles/4000194859-terra",
    "https://support.nzxt.com/hc/en-us/articles/360053782914-NZXT-H1-2019-Series-FAQ"
+  ],
+  "Stație de lucru cu soclu sTR5 și DDR5": [
+   "https://download.asrock.com/Manual/Others/Guideline/Guideline%20ASRock%20TRX50%20WS.pdf",
+   "https://www.servethehome.com/why-ddr5-is-absolutely-necessary-in-modern-servers-micron/2/"
   ]
  }
 }

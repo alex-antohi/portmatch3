@@ -23,9 +23,11 @@ KINDS = {'table', 'range_fit', 'requires', 'enum_fit'}   # the kinds engine.js i
 BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'premise'}
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 MAKERS_OR_STANDARDS = {'www.corsair.com', 'www.intel.com', 'www.msi.com', 'www.noctua.at', 'rog.asus.com', 'www.asus.com', 'nzxt.com',
-                       'support.nzxt.com', 'support.fractal-design.com'}
+                       'support.nzxt.com', 'support.fractal-design.com',
+                       'download.asrock.com', 'www.hpe.com', 'docs.amd.com', 'www.amd.com', 'download.gigabyte.com', 'www.gigabyte.com',
+                       'www.supermicro.com'}
 REFERENCE_HOSTS = MAKERS_OR_STANDARDS | {'en.wikipedia.org', 'computercompatibility.com', 'www.howtogeek.com', 'www.pcworld.com',
-                                         'www.techoverwrite.com'}
+                                         'www.techoverwrite.com', 'www.servethehome.com'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
 
@@ -687,3 +689,150 @@ def test_r2_a_psu_type_after_the_board_word_is_not_a_board(pack):
 def test_r2_a_board_of_the_type_atx_is_still_a_board(pack):
     _, sp = _one(pack, 'Carcasa PC test', {'Placi de baza compatibile': 'Mini-ITX, Micro-ATX, de tip ATX'})
     assert 'atx' in (sp.get('case_boards') or []), sp
+
+
+# ---------------------------------------------------------------- review round 1 fixes
+UDIMM = 'Memorie 16GB DDR5 5600MHz DIMM unbuffered'
+UNSTATED = 'Memorie 16GB DDR5 5600MHz DIMM'
+
+
+def ram_hosts(*socks):
+    return [{'cpu_socket': s, 'ram_type': 'DDR5', 'ram_form': 'dimm'} for s in socks]
+
+
+def test_v1_unbuffered_memory_is_blocked_where_two_sources_say_so(pack):
+    hosts = ram_hosts('sTR5', 'SP5', 'SP6', 'SP3', 'LGA4677')
+    assert lvls(pack, R(1, UDIMM), *hosts) == ['block'] * 5
+    assert lvls(pack, R(1, 'Memorie 16GB DDR5 ECC UDIMM'), *hosts) == ['block'] * 5
+
+
+def test_v1_unbuffered_memory_is_a_warning_with_one_maker_source(pack):
+    assert lvls(pack, R(1, UDIMM), *ram_hosts('LGA3647', 'LGA4189', 'LGA4710')) == ['warn'] * 3
+
+
+def test_v1_unstated_memory_is_unknown_for_a_registered_socket(pack):
+    hosts = ram_hosts('sTR5', 'SP5', 'SP6', 'SP3', 'LGA3647', 'LGA4189', 'LGA4677', 'LGA4710')
+    assert lvls(pack, R(1, UNSTATED), *hosts) == ['unknown'] * 8
+
+
+def test_v1_older_threadripper_and_desktop_keep_unbuffered_memory(pack):
+    hosts = ram_hosts('TR4', 'sTRX4', 'sWRX8', 'AM5')
+    assert lvls(pack, R(1, UDIMM), *hosts) == ['fits'] * 4
+    assert lvls(pack, R(1, UNSTATED), *hosts) == ['fits'] * 4
+
+
+def test_v1_registered_memory_has_no_desktop_warning_on_a_server_socket(pack):
+    hosts = ram_hosts('sTR5', 'sWRX8', 'SP3', 'SP5', 'SP6', 'LGA3647', 'LGA4189', 'LGA4677', 'LGA4710')
+    assert lvls(pack, R(1, 'Memorie 32GB DDR5 RDIMM ECC Registered'), *hosts) == ['fits'] * len(hosts)
+
+
+@pytest.mark.parametrize('title,sock', [('Procesor AMD EPYC 8124P SP6', 'SP6'), ('Procesor Intel Xeon 6 6505P LGA4710', 'LGA4710')])
+def test_v1_server_sockets_are_read(pack, title, sock):
+    _, sp = _one(pack, title)
+    assert sp.get('cpu_socket') == sock, sp
+
+
+@pytest.mark.parametrize('title', ['Sursa PC Inter-Tech externa 120W ITX pentru seriile Q/E', 'Sursa externa 90W pentru mini PC',
+                                   'PSU external power brick 120W', 'Sursa (alimentator extern) 19V 90W'])
+def test_v2_an_external_brick_is_not_a_pc_supply(pack, title):
+    role, _ = _one(pack, title, {'Tip': 'ATX'})
+    assert role != 'psu', role
+
+
+def test_v2_a_pc_supply_stays_a_supply(pack):
+    assert _one(pack, 'Sursa PC 650W ATX cu comutator extern pentru ventilator')[0] == 'psu'
+
+
+@pytest.mark.parametrize('spec,desc', [
+    ({'Tip': 'SFX', 'Dimensiuni': '140(L) x 150(W) x 86(H)mm'}, ''),
+    ({'Tip': 'SFX'}, 'Cu dimensiuni de 140 x 150 x 86 mm, sursa se potriveste in carcase.'),
+    ({'Tip': 'ATX', 'Dimensiuni': '125 x 63.5 x 100 mm'}, ''),
+    ({'Tip': 'SFX', 'Dimensiuni (mm)': '150 x 140 x 86'}, ''),
+])
+def test_v3_a_size_against_the_form_word_is_unknown(pack, spec, desc):
+    _, sp = _one(pack, 'Sursa PC 800W', spec, desc)
+    assert not sp.get('psu_form'), sp
+
+
+@pytest.mark.parametrize('spec,want', [
+    ({'Tip': 'ATX', 'Dimensiuni': '150 x 86 x 140 mm'}, 'atx'),
+    ({'Tip': 'SFX', 'Dimensiuni': '100 x 125 x 63,5 mm'}, 'sfx'),
+    ({'Tip': 'SFX-L', 'Dimensiuni': '130 x 125 x 63.5 mm'}, 'sfx-l'),
+    ({'Tip': 'ATX', 'Dimensiuni': '150 x 140 x 85 mm'}, 'atx'),
+])
+def test_v3_a_size_that_agrees_keeps_the_form(pack, spec, want):
+    _, sp = _one(pack, 'Sursa PC 800W', spec)
+    assert sp.get('psu_form') == want, sp
+
+
+EATX = {'board_form': 'eatx'}
+
+
+@pytest.mark.parametrize('boards', ['eATX (pana la 285 mm), ATX, Micro-ATX', 'E-ATX (pana la 280mm fara GPU bracket), ATX, ITX',
+                                    'E-ATX (max 285 mm)/ ATX/ Micro ATX', 'E-ATX (305 x 277 mm), ATX'])
+def test_v4_e_atx_with_a_width_limit_is_a_warning(pack, boards):
+    row = R(1, 'Carcasa PC test', {'Placi de baza compatibile': boards})
+    assert lvls(pack, row, EATX) == ['warn']
+
+
+@pytest.mark.parametrize('boards', ['E-ATX, ATX, Micro-ATX', 'E-ATX (305 x 330 mm), ATX', 'E-ATX, Lungime Maxima Placa Video: 280mm'])
+def test_v4_plain_e_atx_still_fits(pack, boards):
+    row = R(1, 'Carcasa PC test', {'Placi de baza compatibile': boards})
+    assert lvls(pack, row, EATX) == ['fits']
+
+
+def test_v4_a_smaller_board_under_a_limited_e_atx_is_not_blocked(pack):
+    row = R(1, 'Carcasa PC test', {'Placi de baza compatibile': 'E-ATX (pana la 285 mm)'})
+    assert lvls(pack, row, {'board_form': 'atx'}) == ['unknown']
+
+
+def test_v4_e_atx_in_the_title_is_never_blocked(pack):
+    row = R(1, 'Carcasa HAVN HS 420 Midi-Tower E-ATX', {'Placi de baza compatibile': 'ATX, Micro-ATX, Mini-ITX'})
+    assert lvls(pack, row, EATX) == ['unknown']
+
+
+def gpu_hosts(*mm):
+    return [{'gpu_length_mm': x} for x in mm]
+
+
+@pytest.mark.parametrize('spec,desc,lo,hi', [
+    ({}, 'lungime maxima placa video: 230mm (cu hard disk instalat) sau 330mm (fara hard disk instalat)', 230, 330),
+    ({}, 'lungime maxima placa video: 310mm (cu cusca rezervor) sau 410mm (fara cusca rezervor)', 310, 410),
+    ({'Lungime video GPU': '400 mm (fara capac de alimentare)'}, 'Poate gazdui placi grafice de pana la 280mm (sau 400mm fara capacul sursei).', 280, 400),
+    ({'Lungime video GPU': '270 mm (Max)', 'Detalii Lungime GPU': '410mm (fara HDD Cage)'}, '', 270, 410),
+])
+def test_v5_two_gpu_limits(pack, spec, desc, lo, hi):
+    row = R(1, 'Carcasa PC test', spec, desc)
+    assert lvls(pack, row, *gpu_hosts(lo, lo + 10, hi, hi + 1)) == ['fits', 'warn', 'warn', 'block']
+
+
+def test_v5_one_gpu_limit_is_unchanged(pack):
+    row = R(1, 'Carcasa PC test', {'Lungime video GPU': '270 mm (Max)'})
+    assert lvls(pack, row, *gpu_hosts(270, 271)) == ['fits', 'block']
+
+
+def test_v6_a_socket_against_the_processor_family_is_unknown(pack):
+    _, sp = _one(pack, 'Procesor server Intel Xeon 6, 6505P (12C/24T) 2.2GHz, Socket LGA1700, Tray')
+    assert not sp.get('cpu_socket'), sp
+
+
+@pytest.mark.parametrize('title,sock', [('Procesor server Intel Xeon 6, 6505P, Socket LGA4710', 'LGA4710'),
+                                        ('Procesor Intel Xeon 6369P, LGA1700', 'LGA1700'), ('Procesor Intel Xeon E-2434 LGA1700', 'LGA1700')])
+def test_v6_an_agreeing_socket_is_kept(pack, title, sock):
+    _, sp = _one(pack, title)
+    assert sp.get('cpu_socket') == sock, sp
+
+
+def test_v7_a_number_slot_names_its_unit_once(pack):
+    slots = make_config.infer_slots(pack)
+    for n, s in slots.items():
+        assert s['label'].count('(mm)') <= 1, (n, s['label'])
+
+
+def test_v7_a_select_slot_keeps_no_lowercased_acronym_list(pack):
+    assert 'ATX' not in make_config.infer_slots(pack)['psu_form']['label']   # the options carry the names; `say` lowercases the label
+
+
+def test_v7_interface_warnings_claim_no_more_than_the_source(pack):
+    text = json.dumps(rules_of(pack), ensure_ascii=False)
+    assert 'Nu va fi văzut' not in text

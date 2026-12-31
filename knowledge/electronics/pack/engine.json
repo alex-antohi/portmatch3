@@ -45,6 +45,7 @@
    "sWRX8": "sWRX8",
    "SP3": "SP3",
    "SP5": "SP5",
+   "SP6": "SP6",
    "LGA1851": "LGA1851",
    "LGA1700": "LGA1700",
    "LGA1200": "LGA1200",
@@ -59,7 +60,8 @@
    "LGA1366": "LGA1366",
    "LGA3647": "LGA3647",
    "LGA4189": "LGA4189",
-   "LGA4677": "LGA4677"
+   "LGA4677": "LGA4677",
+   "LGA4710": "LGA4710"
   },
   "ssd_slot": {
    "m2_nvme": "slot M.2 numai NVMe",
@@ -242,11 +244,26 @@
    ],
    "basis": "standard",
    "src": {
-    "text": "memoria registered este pentru servere și stații de lucru"
+    "text": "memoria registered este pentru servere și stații de lucru; platformele lor nu primesc module unbuffered"
    },
    "evidence_id": "wiki_rdimm_mech",
    "evidence_ids": [
-    "wiki_rdimm_mech"
+    "wiki_rdimm_mech",
+    "asrock_trx50_udimm",
+    "sth_ddr5_keying",
+    "sth_ddr5_server_rdimm",
+    "sth_sp5_no_udimm",
+    "hpe_epyc8004_udimm",
+    "hpe_epyc7003_udimm",
+    "amd_epyc7003_udimm",
+    "gigabyte_epyc7003_udimm",
+    "intel_w_udimm",
+    "hpe_xeon_gen1_udimm",
+    "hpe_xeon_gen3_udimm",
+    "supermicro_xeon6_rdimm",
+    "gigabyte_x399_udimm",
+    "gigabyte_trx40_udimm",
+    "amd_wrx80_udimm"
    ],
    "evidence_url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
    "evidence_quote": "DDR5 UDIMMs and (L)RDIMMs are not mechanically compatible.",
@@ -268,7 +285,17 @@
        },
        {
         "p": "h.cpu_socket",
-        "ne": "sTR5"
+        "nin": [
+         "sTR5",
+         "SP5",
+         "SP6",
+         "SP3",
+         "LGA4677",
+         "LGA3647",
+         "LGA4189",
+         "LGA4710",
+         "sWRX8"
+        ]
        }
       ]
      },
@@ -292,6 +319,120 @@
      "msg": "Nu știm: memorie ECC unbuffered; verifică în manualul plăcii dacă o primește."
     }
    ]
+  },
+  {
+   "id": "ram_buffer_server",
+   "kind": "table",
+   "slot": "ram_buffer",
+   "roles": [
+    "ram"
+   ],
+   "basis": "standard",
+   "src": {
+    "text": "memoria registered este pentru servere și stații de lucru; platformele lor nu primesc module unbuffered"
+   },
+   "evidence_id": "wiki_rdimm_mech",
+   "evidence_ids": [
+    "wiki_rdimm_mech",
+    "asrock_trx50_udimm",
+    "sth_ddr5_keying",
+    "sth_ddr5_server_rdimm",
+    "sth_sp5_no_udimm",
+    "hpe_epyc8004_udimm",
+    "hpe_epyc7003_udimm",
+    "amd_epyc7003_udimm",
+    "gigabyte_epyc7003_udimm",
+    "intel_w_udimm",
+    "hpe_xeon_gen1_udimm",
+    "hpe_xeon_gen3_udimm",
+    "supermicro_xeon6_rdimm",
+    "gigabyte_x399_udimm",
+    "gigabyte_trx40_udimm",
+    "amd_wrx80_udimm"
+   ],
+   "evidence_url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+   "evidence_quote": "DDR5 UDIMMs and (L)RDIMMs are not mechanically compatible.",
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.ram_buffer",
+        "empty": true
+       },
+       {
+        "not": {
+         "p": "p.cf",
+         "includes": "ram_buffer"
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie dacă memoria e registered, iar soclul {h.cpu_socket|lab:cpu_socket} cere de regulă memorie registered. Verifică pe pagina produsului sau întreabă magazinul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cpu_socket",
+        "in": [
+         "sTR5",
+         "SP5",
+         "SP6",
+         "SP3",
+         "LGA4677"
+        ]
+       },
+       {
+        "p": "sp.ram_buffer",
+        "in": [
+         "unbuffered",
+         "ecc_udimm"
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: memorie unbuffered, iar soclul {h.cpu_socket|lab:cpu_socket} primește doar memorie registered."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.cpu_socket",
+        "in": [
+         "LGA3647",
+         "LGA4189",
+         "LGA4710"
+        ]
+       },
+       {
+        "p": "sp.ram_buffer",
+        "in": [
+         "unbuffered",
+         "ecc_udimm"
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: memorie unbuffered. Plăcile cu soclu {h.cpu_socket|lab:cpu_socket} folosesc de regulă memorie registered; verifică în manualul plăcii."
+    }
+   ],
+   "applies": {
+    "p": "h.cpu_socket",
+    "in": [
+     "sTR5",
+     "SP5",
+     "SP6",
+     "SP3",
+     "LGA4677",
+     "LGA3647",
+     "LGA4189",
+     "LGA4710"
+    ]
+   }
   },
   {
    "id": "cpu_socket",
@@ -717,7 +858,7 @@
       ]
      },
      "lvl": "warn",
-     "msg": "Atenție: SSD M.2 SATA, iar slotul tău e doar NVMe. Nu va fi văzut."
+     "msg": "Atenție: SSD M.2 SATA, iar slotul tău e doar NVMe. Un astfel de slot poate să nu-l recunoască; verifică în manualul plăcii."
     },
     {
      "when": {
@@ -739,7 +880,7 @@
       ]
      },
      "lvl": "warn",
-     "msg": "Atenție: SSD NVMe, iar slotul tău e doar SATA. Nu va fi văzut."
+     "msg": "Atenție: SSD NVMe, iar slotul tău e doar SATA. Într-un astfel de slot el poate să nu poată fi folosit; verifică în manualul plăcii."
     },
     {
      "when": {
@@ -807,6 +948,23 @@
       "all": [
        {
         "p": "h.board_form",
+        "eq": "eatx"
+       },
+       {
+        "p": "sp.case_boards",
+        "includes": "eatx_lim"
+       }
+      ]
+     },
+     "lvl": "warn",
+     "quote": "sp.case_boards_q",
+     "msg": "Atenție: pagina primește plăci E-ATX doar până la o anumită lățime. Compară lățimea plăcii tale cu limita din pagină."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
         "empty": false
        },
        {
@@ -833,8 +991,16 @@
         ]
        },
        {
-        "p": "sp.case_boards",
-        "includes": "eatx"
+        "any": [
+         {
+          "p": "sp.case_boards",
+          "includes": "eatx"
+         },
+         {
+          "p": "sp.case_boards",
+          "includes": "eatx_lim"
+         }
+        ]
        }
       ]
      },
@@ -877,6 +1043,22 @@
      },
      "lvl": "unknown",
      "msg": "Nu știm: pagina listează Micro-ATX, dar nu și Mini-ITX; verifică pe pagina producătorului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.board_form",
+        "eq": "eatx"
+       },
+       {
+        "p": "p.t",
+        "re": "\\be[- ]?atx\\b|\\bextended atx\\b"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: titlul scrie E-ATX, dar lista de plăci din pagină nu. Verifică pe pagina producătorului sau întreabă magazinul."
     },
     {
      "when": {
@@ -1105,6 +1287,67 @@
    "evidence_url": "https://nzxt.com/blogs/news/what-size-pc-case-do-i-need",
    "evidence_quote": "Compare your GPU's length, from the card maker's spec sheet",
    "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_length_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_limits_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_limits_mm.hi",
+        "lt": {
+         "path": "h.gpu_length_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: carcasa primește plăci video de cel mult {sp.case_gpu_limits_mm.hi} mm, iar a ta are {h.gpu_length_mm} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_length_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_limits_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_limits_mm.lo",
+        "lt": {
+         "path": "h.gpu_length_mm"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "quote": "sp.case_gpu_limits_mm.q",
+     "msg": "Atenție: pagina scrie două limite, {sp.case_gpu_limits_mm.lo} mm și {sp.case_gpu_limits_mm.hi} mm. Placa ta de {h.gpu_length_mm} mm intră doar în configurația cu limita mai mare."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.gpu_length_mm",
+        "empty": false
+       },
+       {
+        "p": "sp.case_gpu_limits_mm",
+        "empty": false
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: placa ta video de {h.gpu_length_mm} mm intră; cea mai mică limită a carcasei e {sp.case_gpu_limits_mm.lo} mm."
+    },
     {
      "when": {
       "all": [

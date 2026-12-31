@@ -61,7 +61,8 @@
    "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
    "quote": "DDR5 UDIMMs and (L)RDIMMs are not mechanically compatible.",
    "rules": [
-    "ram_buffer"
+    "ram_buffer",
+    "ram_buffer_server"
    ],
    "read": "2026-12-31",
    "note": "Wikipedia, DDR5 SDRAM: keyed differently to stop wrong insertion. DDR5 only. For DDR3/DDR4 the module can fit the slot and the board still does not support it. No maker quote could be read (Kingston 403, Crucial rejected the request)."
@@ -304,6 +305,171 @@
    ],
    "read": "2026-12-31",
    "note": "Corsair: an SFX unit in an ATX case needs an adapter bracket. Basis of the warning."
+  },
+  {
+   "id": "asrock_trx50_udimm",
+   "url": "https://download.asrock.com/Manual/Others/Guideline/Guideline%20ASRock%20TRX50%20WS.pdf",
+   "quote": "It does not support UDIMM (incompatible slots).",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "ASRock (board maker), TRX50 WS: sTR5."
+  },
+  {
+   "id": "sth_ddr5_keying",
+   "url": "https://www.servethehome.com/why-ddr5-is-absolutely-necessary-in-modern-servers-micron/2/",
+   "quote": "physical keying of the modules is now different in order to prevent inserting",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "ServeTheHome: DDR5 UDIMM and RDIMM keys differ. Second source for sTR5 and SP6."
+  },
+  {
+   "id": "sth_ddr5_server_rdimm",
+   "url": "https://www.servethehome.com/why-ddr5-is-absolutely-necessary-in-modern-servers-micron/2/",
+   "quote": "could use UDIMMs in servers that supported RDIMMs. That is no longer true",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "ServeTheHome: DDR5 servers (SP5, SP6, LGA4677) take no UDIMM."
+  },
+  {
+   "id": "sth_sp5_no_udimm",
+   "url": "https://www.servethehome.com/why-ddr5-is-absolutely-necessary-in-modern-servers-micron/2/",
+   "quote": "There is no UDIMM support.",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "ServeTheHome about EPYC 9004 (SP5)."
+  },
+  {
+   "id": "hpe_epyc8004_udimm",
+   "url": "https://www.hpe.com/services/hpe/pdf/a50007481enw",
+   "quote": "Unbuffered DIMMs (UDIMMs) are not supported.",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "HPE (server maker), Gen11 with EPYC 8004 and 9004: SP6 and SP5."
+  },
+  {
+   "id": "hpe_epyc7003_udimm",
+   "url": "https://www.hpe.com/services/hpe/pdf/a00038346enw",
+   "quote": "Unbuffered DIMMs (UDIMMs) are not supported.",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "HPE, Gen10 and Gen10 Plus with EPYC 7002 and 7003: SP3."
+  },
+  {
+   "id": "amd_epyc7003_udimm",
+   "url": "https://docs.amd.com/api/khub/documents/0bglRXRnwmLeDr6L0vSZVA/content",
+   "quote": "Not supported: • UDIMMs • 4R RDIMMs",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "AMD, memory population guidelines for EPYC 7003: SP3."
+  },
+  {
+   "id": "gigabyte_epyc7003_udimm",
+   "url": "https://download.gigabyte.com/FileList/Manual/server_manual_Memory_Population_Guidelines_e_A00.pdf",
+   "quote": "Not supported - UDIMMs, 4R RDIMMs.",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "Gigabyte, population guidelines for EPYC 7003: SP3."
+  },
+  {
+   "id": "intel_w_udimm",
+   "url": "https://www.intel.com/content/www/us/en/support/articles/000093609/processors.html",
+   "quote": "ECC UDIMMs and non-ECC UDIMMs will not be supported.",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "Intel, Xeon W-3400 and W-2400: LGA4677."
+  },
+  {
+   "id": "hpe_xeon_gen1_udimm",
+   "url": "https://www.hpe.com/services/hpe/pdf/a00017079enw",
+   "quote": "Intel Xeon Scalable processors do not support unbuffered DIMMs (UDIMMs).",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "HPE, Gen10: LGA3647. One maker only: warning."
+  },
+  {
+   "id": "hpe_xeon_gen3_udimm",
+   "url": "https://www.hpe.com/services/hpe/pdf/a50007437enw",
+   "quote": "3rd Gen Intel Xeon Scalable processors do not support unbuffered DIMMs (UDIMMs).",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "HPE: LGA4189. One maker only: warning."
+  },
+  {
+   "id": "supermicro_xeon6_rdimm",
+   "url": "https://www.supermicro.com/support/resources/memory/X14_B14_memory_config_guide_SP.pdf",
+   "quote": "utilizing RDIMM/3DS RDIMM DDR5 (288-pin) ECC memory",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "Supermicro, Xeon 6700/6500: LGA4710. No «not supported» sentence: warning."
+  },
+  {
+   "id": "gigabyte_x399_udimm",
+   "url": "https://www.gigabyte.com/Motherboard/X399-AORUS-PRO-rev-10/sp",
+   "quote": "Quad Channel ECC/ Non-ECC Unbuffered DDR4",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "Gigabyte X399: sTR4 (TR4) takes unbuffered memory, so no part."
+  },
+  {
+   "id": "gigabyte_trx40_udimm",
+   "url": "https://www.gigabyte.com/Motherboard/TRX40-DESIGNARE-rev-10/sp",
+   "quote": "Quad Channel ECC/ Non-ECC Unbuffered DDR4",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "Gigabyte TRX40: sTRX4 takes unbuffered memory, so no part."
+  },
+  {
+   "id": "amd_wrx80_udimm",
+   "url": "https://www.amd.com/en/products/processors/chipsets/wrx80.html",
+   "quote": "Up to 2TB of ECC RDIMM, UDIMM and LRDIMM",
+   "rules": [
+    "ram_buffer",
+    "ram_buffer_server"
+   ],
+   "read": "2026-12-31",
+   "note": "AMD: sWRX8 takes both, so no part."
   }
  ]
 }
