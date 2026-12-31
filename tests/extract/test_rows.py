@@ -627,3 +627,28 @@ def test_build_facts_pool_equals_in_process(env, monkeypatch):
     b = R.build_facts('s1', shops_root=env / 'shops', out=env / 'b.jsonl', last_read_out=env / 'b.json')
     assert a['rows'] == b['rows'] == 70
     assert (env / 'a.jsonl').read_bytes() == (env / 'b.jsonl').read_bytes()
+
+
+def _ld_crumbs(*names):
+    items = [{'@type': 'ListItem', 'position': i + 1, 'name': n, **({'item': '/c%d' % i} if i < len(names) - 1 else {})} for i, n in enumerate(names)]
+    return '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items})
+
+
+def _crumb_page(ld, visible=()):
+    nav = ''.join('<a href="/c%d">%s</a> ' % (i, n) for i, n in enumerate(visible))
+    return ('<html><head>%s<meta property="og:type" content="product"><meta property="product:price:amount" content="10.00"></head><body><nav class="woocommerce-breadcrumb">%s Bead 6 mm</nav><h1>Bead 6 mm</h1></body></html>' % (ld, nav))
+
+
+def _cats(html):
+    return R.extract_row(html.encode('utf-8'), U)[0]['categories']
+
+
+def test_the_full_breadcrumb_wins_over_a_short_one_of_the_same_page():
+    """q03, l02 (2026-12-31): an SEO plugin writes Home > Shop > product, the shop itself writes the full path"""
+    short, full = _ld_crumbs('Home', 'Shop', 'Bead 6 mm'), _ld_crumbs('Home', 'Shop', 'Beads', 'Round', 'Bead 6 mm')
+    assert _cats(_crumb_page(short + full)) == ['Shop', 'Beads', 'Round']
+    assert _cats(_crumb_page(short, ('Home', 'Shop', 'Beads'))) == ['Shop', 'Beads']     # only the visible path is full
+
+
+def test_a_different_longer_path_does_not_replace_the_first_one():
+    assert _cats(_crumb_page(_ld_crumbs('Home', 'Beads', 'Bead 6 mm'), ('Home', 'Offers', 'Winter'))) == ['Beads']

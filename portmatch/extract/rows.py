@@ -290,9 +290,17 @@ def _ld_values(nodes, page_keys):
 
 
 def _crumbs_ld(nodes):
-    b = next((n for n in nodes if 'BreadcrumbList' in _type_names(n)), None)
-    if not b:
-        return None
+    """the first BreadcrumbList, or a longer one of the page that goes on from it (an SEO plugin writes Home > Shop > product,
+    the shop itself the full path)"""
+    lists = [_crumb_items(n) for n in nodes if 'BreadcrumbList' in _type_names(n)]
+    best = lists[0] if lists else None
+    for c in lists[1:]:
+        if len(c) > len(best) and len(best) > 2 and _norm_name(c[1][0]) == _norm_name(best[1][0]):
+            best = c
+    return best
+
+
+def _crumb_items(b):
     items = sorted((i for i in _as_list(b.get('itemListElement')) if isinstance(i, dict)), key=lambda x: parse_number(x.get('position')) or 0)
     out = []
     for it in items:
@@ -893,8 +901,11 @@ def extract_row(body, url, cfg=None, final_url=None):
     for src, fn in (('config', lambda: _crumbs_css(soup, cfg.get('breadcrumb'))), ('jsonld', lambda: _crumbs_ld(nodes)),
                     ('microdata', lambda: _crumbs_md(soup)), ('default', lambda: _crumbs_css(soup, DEFAULT_BREADCRUMB))):
         cats = _categories(fn(), row['title'], cfg.get('breadcrumb_skip_first', True))
-        if cats:     # a source whose crumbs hold only the home page and the product gives nothing: try the next one
+        if cats and not row['categories']:   # a source whose crumbs hold only the home page and the product gives nothing: try the next one
             row['categories'], used['categories'] = cats, src
+        elif len(row['categories']) == 1 and len(cats) > 1 and _norm_name(cats[0]) == _norm_name(row['categories'][0]):
+            row['categories'], used['categories'] = cats, src   # the same path, but longer: the first source stopped at the shop page
+        if src == 'config' and row['categories'] or len(row['categories']) > 1:
             break
     row['options'] = []
     row['variants'] = None
