@@ -148,3 +148,21 @@ def test_an_encode_error_on_one_shop_never_kills_the_scan(tmp_path):
 def test_a_zero_width_space_in_the_domain_list_is_dropped():
     r = S.scan_shop('​a.example.test​', 'beads', opener=Opener(), delay=0, sleep=lambda x: None)
     assert r['status'] == 'feed' and r['origin'] == 'https://a.example.test'
+
+
+def test_a_scan_that_is_cut_off_keeps_its_rows_and_asks_no_finished_shop_again(tmp_path, monkeypatch):
+    lst, out, asked, real = tmp_path / 'l.csv', tmp_path / 'o', [], S.scan_shop
+    lst.write_text('domain,niche\nc.example.test,x\na.example.test,x\n', encoding='utf-8')
+
+    def cut(domain, *a, **k):
+        asked.append(domain)
+        if domain.startswith('a.') and asked.count(domain) == 1:
+            raise KeyboardInterrupt
+        return real(domain, *a, **k)
+    monkeypatch.setattr(S, 'scan_shop', cut)
+    with pytest.raises(KeyboardInterrupt):
+        S.scan(lst, out, opener=Opener(), delay=0, sleep=lambda x: None, workers=1)
+    assert [json.loads(x)['domain'] for x in (out / S.PARTIAL).read_text(encoding='utf-8').splitlines()] == ['c.example.test']
+    rows, _, _ = S.scan(lst, out, opener=Opener(), delay=0, sleep=lambda x: None, workers=1)
+    assert asked == ['c.example.test', 'a.example.test', 'a.example.test']      # the shop that stopped is not asked twice
+    assert [r['domain'] for r in rows] == ['c.example.test', 'a.example.test'] and not (out / S.PARTIAL).exists()

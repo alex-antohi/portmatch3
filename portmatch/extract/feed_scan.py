@@ -18,6 +18,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 
 import jsonschema
 
@@ -34,6 +35,7 @@ KIND = {'shopify': 'shopify_api', 'woo': 'woo_api'}
 FIELD_ISSUES = ('no_gtin', 'no_brand', 'no_image', 'no_description', 'no_price', 'no_availability')   # issues that mean «the field is empty»
 BASE = {'bad_gtin': 'no_gtin'}            # bad_gtin is a share of the products whose source shows a GTIN
 _OTHER_HOST = re.compile(r'redirect to another host \(([^)]+)\)')
+PARTIAL = 'results.partial.jsonl'
 
 
 def gtin_ok(code):
@@ -155,13 +157,30 @@ def _schema(name):
 
 
 def scan(list_path, out=None, max_products=MAX_PRODUCTS, workers=16, opener=None, delay=1.0, sleep=time.sleep, now=None):
-    """scan every shop of the list; writes results.jsonl and summary.json into `out`; returns (rows, summary, out)"""
+    """scan every shop of the list; writes results.jsonl and summary.json into `out`; returns (rows, summary, out).
+    Each finished shop is saved at once (PARTIAL), so a scan that is cut off goes on from there"""
     shops = read_list(list_path)
     now = now or datetime.now(timezone.utc)
     out = Path(out) if out else paths.SCAN / now.strftime('%Y-%m-%d')
     out.mkdir(parents=True, exist_ok=True)
+    part, lock, done = out / PARTIAL, Lock(), {}
+    if part.exists():       # an earlier run on this folder was cut off: its finished shops are not asked again
+        for line in part.read_text(encoding='utf-8').splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:      # a line cut in the middle
+                continue
+            done[r['domain']] = r
+
+    def one(shop):
+        if shop[0] in done:
+            return done[shop[0]]
+        r = scan_shop(shop[0], shop[1], max_products, opener, delay, sleep)
+        with lock, open(part, 'a', encoding='utf-8', newline='\n') as fh:
+            fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n')
+        return r
     with ThreadPoolExecutor(max(1, min(workers, len(shops) or 1))) as ex:
-        rows = list(ex.map(lambda s: scan_shop(s[0], s[1], max_products, opener, delay, sleep), shops))
+        rows = list(ex.map(one, shops))
     rs, ss = _schema('feed_scan_row.schema.json'), _schema('feed_scan_summary.schema.json')
     for r in rows:
         jsonschema.validate(r, rs)
@@ -171,6 +190,7 @@ def scan(list_path, out=None, max_products=MAX_PRODUCTS, workers=16, opener=None
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n')
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    part.unlink(missing_ok=True)
     return rows, summary, out
 
 
