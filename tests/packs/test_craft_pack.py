@@ -566,3 +566,13 @@ def test_a_setting_keeps_the_hole_its_spec_states():
     assert got['hole_mm']['mm'] == 2.0
     assert sp('Baza cabochon, pandantiv 31x27mm, interior 25mm', 'jewelry_blank', {'Orificii': '3 mm'})['hole_mm']['mm'] == 3.0
 
+
+
+@pytest.mark.parametrize('key', ['Număr orificii', 'Nr. orificii', 'Numar gauri', 'Nr găuri', 'Numărul de găuri'])
+def test_a_count_of_holes_is_no_hole_size(pack, key):
+    """«Număr orificii: 3» says how many holes there are, not how wide they are"""
+    row = {'id': '1', 'title': 'Mărgele Cali 3x8 mm', 'desc': key + ': 3', 'spec': {key: '3'}, 'categories': []}
+    sp = map_attrs.map_row(row, 'bead', pack['attr_synonyms'])[0]
+    assert not {'hole_mm', 'hole_range', 'hole_slot'} & set(sp)
+    row['spec'] = {'Orificii': '1,5 mm'}; row['desc'] = ''
+    assert map_attrs.map_row(row, 'bead', pack['attr_synonyms'])[0]['hole_mm']['mm'] == 1.5

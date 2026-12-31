@@ -81,6 +81,18 @@
   "no_bare_number": true,
   "spec_re": [
    "^\\s*(?:aprox\\.?\\s*|cca\\.?\\s*|~\\s*)?(?:((?:[0-2]?\\d|30)(?:[.,]\\d+)?)|(\\d+(?:[.,]\\d+)?)\\s*mm)\\s*$"
+  ],
+  "not_keys": [
+   "numar orificii",
+   "numar de orificii",
+   "numarul de orificii",
+   "nr orificii",
+   "nr. orificii",
+   "numar gauri",
+   "numar de gauri",
+   "numarul de gauri",
+   "nr gauri",
+   "nr. gauri"
   ]
  },
  "hole_range": {
@@ -116,6 +128,18 @@
   "ai_single": "none",
   "spec_re": [
    "^\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*(?:-|–|~)\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*$"
+  ],
+  "not_keys": [
+   "numar orificii",
+   "numar de orificii",
+   "numarul de orificii",
+   "nr orificii",
+   "nr. orificii",
+   "numar gauri",
+   "numar de gauri",
+   "numarul de gauri",
+   "nr gauri",
+   "nr. gauri"
   ]
  },
  "hole_slot": {
@@ -168,7 +192,19 @@
    "^\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*[x×*]\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*$",
    "^\\s*(?=\\d+(?:[.,]\\d+)?\\s*(?:mm)?\\s*[x×*]\\s*(\\d+(?:[.,]\\d+)?))(\\d+(?:[.,]\\d+)?)\\s*(?:mm)?\\s*[x×*]\\s*\\d+(?:[.,]\\d+)?\\s*(?:mm)?\\s*$"
   ],
-  "note": "class S1 (review craft round 1, 2026-12-11): an oval or slot hole written «AxB mm» under a hole key («Orificii: 10.5x4mm»; only the spec value: in a title «cu două orificii 6x2mm» is the bead size, not the hole); kept as lo = the SMALLER side, hi = the larger side (each regex has a twin with the two figures swapped by a lookahead; the range type keeps only lo <= hi). A round cord or wire passes such a hole only when it is not thicker than the smaller side (rules bead_cord_slot, bead_wire_slot); two different slots on one page = conflict = unknown"
+  "note": "class S1 (review craft round 1, 2026-12-11): an oval or slot hole written «AxB mm» under a hole key («Orificii: 10.5x4mm»; only the spec value: in a title «cu două orificii 6x2mm» is the bead size, not the hole); kept as lo = the SMALLER side, hi = the larger side (each regex has a twin with the two figures swapped by a lookahead; the range type keeps only lo <= hi). A round cord or wire passes such a hole only when it is not thicker than the smaller side (rules bead_cord_slot, bead_wire_slot); two different slots on one page = conflict = unknown",
+  "not_keys": [
+   "numar orificii",
+   "numar de orificii",
+   "numarul de orificii",
+   "nr orificii",
+   "nr. orificii",
+   "numar gauri",
+   "numar de gauri",
+   "numarul de gauri",
+   "nr gauri",
+   "nr. gauri"
+  ]
  },
  "no_through_hole": {
   "type": "bool",
