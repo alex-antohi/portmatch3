@@ -951,7 +951,7 @@ def _parse_page(job):
     row, _ = extract_row(body, line['url'], rows_cfg, line.get('final_url'))
     if row is None:
         return None, None
-    return row, F.fact_row(row, _cues(market), F.page_info(_page_facts(body, line['url'], 'product', related)))
+    return row, F.fact_row(row, _cues(market), _page_facts(body, line['url'], 'product', related))
 
 
 POOL_MIN_PAGES = 64       # fewer pages than this are parsed in this process: a pool start costs more than it saves

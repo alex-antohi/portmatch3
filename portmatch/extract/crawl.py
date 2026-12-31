@@ -240,7 +240,7 @@ class _Reader:
             return
         sha = None
         if row is not None:
-            fr = F.fact_row(row, self.cues, F.page_info(pf) if pf is not None else None)
+            fr = F.fact_row(row, self.cues, pf)
             sha = F.fact_sha(fr)
             _append(self.snap.dir / FACT_ROWS, (json.dumps(fr, ensure_ascii=False) + '\n').encode('utf-8'))
             self.rows += 1

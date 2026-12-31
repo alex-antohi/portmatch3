@@ -113,6 +113,13 @@ def test_full_fake_run(env):
     assert not (paths.STORE / 'crawl' / 's1' / '2026-12-02').exists()      # never the shared store
 
 
+def test_the_fact_row_keeps_the_markup_flags_of_the_page(env):
+    """the page has a JSON-LD Product: the flag in the fact row says so (it was read from an already reduced block and was always false)"""
+    run(env, cfg_all(), {ORIGIN + '/sm.xml': sitemap(ORIGIN + '/p1'), ORIGIN + '/p1': PRODUCT})
+    row = jl(env.crawl / 's1' / '2026-12-02' / 'facts.jsonl')[0]
+    assert row['page']['markup']['has_product_jsonld'] is True
+
+
 def test_limit_counts_only_products(env):
     routes = {ORIGIN + '/sm.xml': sitemap(ORIGIN + '/c1', ORIGIN + '/p1', ORIGIN + '/c2', ORIGIN + '/p2', ORIGIN + '/p3'), **products(3)}
     s, shop = run(env, cfg_regex(fetch_listings=True), routes, limit=2)
