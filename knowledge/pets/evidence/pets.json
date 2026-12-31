@@ -20,7 +20,8 @@
    "quote": "Measurement is around the neck. In between sizes? Choose the larger size.",
    "rules": [
     "collar_neck",
-    "collar_neck_untagged"
+    "collar_neck_untagged",
+    "collar_single_len"
    ],
    "read": "2026-12-31",
    "note": "Ruffwear (maker), Top Rope collar. Other Ruffwear collars say «size down»: the between-sizes advice is per product."
@@ -41,7 +42,8 @@
    "url": "https://julius-k9.co.uk/idcr-powerharness.html",
    "quote": "choose the size whose range includes that measurement",
    "rules": [
-    "harness_chest"
+    "harness_chest",
+    "harness_chest_untagged"
    ],
    "read": "2026-12-31",
    "note": "Julius-K9 UK (brand site, not checked whether run by the maker or a distributor), IDC Powerharness: chest girth just behind the front legs; weight is secondary."
@@ -52,7 +54,8 @@
    "quote": "the label states the minimum and maximum dimensions",
    "rules": [
     "harness_chest",
-    "harness_neck"
+    "harness_neck",
+    "harness_chest_untagged"
    ],
    "read": "2026-12-31",
    "note": "Ferplast (maker), chest harnesses: each model and size has min and max neck and chest dimensions."
@@ -83,7 +86,8 @@
    "url": "https://flexi.de/us/flexi-us/wp-content/uploads/2021/07/USA_bpz_cord_000719.pdf",
    "quote": "exceed the weight limit listed on the leash",
    "rules": [
-    "leash_kg"
+    "leash_kg",
+    "leash_fixed_kg"
    ],
    "read": "2026-12-31",
    "note": "flexi (maker) use and care leaflet, PDF: the leash is only for a dog that does not exceed the listed limit."
@@ -93,7 +97,8 @@
    "url": "https://www.ferplast.com/products/flippy-one-cord-s",
    "quote": "suitable for small dogs up to a maximum of 8 kg",
    "rules": [
-    "leash_kg"
+    "leash_kg",
+    "leash_fixed_kg"
    ],
    "read": "2026-12-31",
    "note": "Ferplast (maker), Flippy One Cord: each size has a maximum dog weight."
@@ -116,7 +121,7 @@
     "clothes_chest"
    ],
    "read": "2026-12-31",
-   "note": "Trixie (maker), dog clothing advice."
+   "note": "Trixie (maker): says how the chest is measured. It does NOT set the fit level: only warning above the range is our own prudent choice."
   },
   {
    "id": "hurtta_jacket_back",
@@ -139,6 +144,16 @@
    "note": "Sturdi Products (carrier maker), FAQ."
   },
   {
+   "id": "ruffwear_backpack_limit",
+   "url": "https://ruffwear.reamaze.com/kb/product/hitch-hiker-dog-backpack-carrier-faq",
+   "quote": "The Hitch Hiker Backpack can safely carry up to 40 pounds!",
+   "rules": [
+    "carrier_kg"
+   ],
+   "read": "2026-12-31",
+   "note": "Ruffwear (maker), dog backpack carrier FAQ: a stated limit is the safe maximum."
+  },
+  {
    "id": "sturdi_carrier_internal",
    "url": "https://sturdiproducts.com/pages/faq",
    "quote": "Compare your pet’s size to the carrier’s internal dimensions",
@@ -156,7 +171,7 @@
     "carrier_dims"
    ],
    "read": "2026-12-31",
-   "note": "Ferplast (maker), Atlas carriers: back length plus 50% gives the needed longest side."
+   "note": "Ferplast (maker), Atlas carriers: back length plus 50% gives the needed longest side. It does NOT show that shop sizes are outer sizes: that is our own prudent choice."
   },
   {
    "id": "coastal_cat_collar",
@@ -166,17 +181,7 @@
     "species"
    ],
    "read": "2026-12-31",
-   "note": "Coastal Pet, cat sizing guide: a cat product and a dog use differ."
-  },
-  {
-   "id": "petmate_size_names",
-   "url": "https://www.petmate.com/blogs/petmate-academy/how-to-choose-the-right-dog-kennel-size-for-your-pet",
-   "quote": "Small, medium, and large can mean different things",
-   "rules": [
-    "size_word"
-   ],
-   "read": "2026-12-31",
-   "note": "Petmate (kennel maker): a size word is only a starting point."
+   "note": "Coastal Pet, cat sizing guide: a cat collar is a different product from a dog collar. It does NOT prove the species rule: the warning is our own prudent choice."
   },
   {
    "id": "nonstop_between",
@@ -187,7 +192,17 @@
     "harness_chest"
    ],
    "read": "2026-12-31",
-   "note": "Non-stop dogwear (maker), Line harness: for large dogs the same page advises the smaller size. No single between-sizes rule."
+   "note": "Non-stop dogwear (maker), Line harness: for large dogs the same page advises the smaller size. No single between-sizes rule. Size letters therefore do not say how a product fits; no verdict from a letter is our prudent choice."
+  },
+  {
+   "id": "petmate_carrier_length",
+   "url": "https://www.petmate.com/blogs/petmate-academy/cat-carrier-buyers-guide-soft-hard-sided-airline-approved",
+   "quote": "Add 2 to 4 inches to each measurement. That is your minimum",
+   "rules": [
+    "carrier_dims"
+   ],
+   "read": "2026-12-31",
+   "note": "Petmate (maker): measure from nose to tail base and add; that is the smallest carrier interior."
   }
  ]
 }

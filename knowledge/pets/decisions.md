@@ -7,16 +7,29 @@ A tagged range names the body part («gât», «piept»). A range without the wo
 ## Rules
 
 - `collar_neck` (physical): tagged neck range: blocks outside, warns in an assumed 2 cm band.
-- `collar_neck_untagged` (practice): untagged range on a collar: warns outside, fits inside (a collar has one girth). Also the unknown twin of `collar_neck`.
-- `collar_single_len` (practice): one number (strap length or size label): warns when the neck is as long or longer, else unknown; never a fit.
+- `collar_neck_untagged` (practice; the block case is physical): untagged range on a collar. A neck above the maximum blocks: a strap cannot close round a longer neck. Below the minimum warns. A neck in the last 2 cm of the range warns. Else fits. Also the unknown twin of `collar_neck`.
+- `collar_single_len` (practice; the block case is physical): one number (strap length or size label). A neck longer than it blocks, with no tolerance: neither a strap of that length nor a neck size closes round a longer neck. An equal neck warns; else unknown; never a fit. Several lengths as variants are judged one by one.
 - `harness_chest` (physical): tagged chest range: blocks outside, warns in an assumed 2 cm band.
-- `harness_chest_untagged` (practice): untagged range on a harness: at most a warning, because the page does not name the body part (prudent choice, not decided by Alex yet). Also the unknown twin of `harness_chest`.
+- `harness_chest_untagged` (practice; the block case is physical): untagged range on a harness. It blocks only when the neck AND the chest of the dog are both above the maximum. Else at most a warning, because the page does not name the body part. Also the unknown twin of `harness_chest`.
 - `harness_neck` (practice): optional: warns outside the tagged neck range; never a fit.
 - `leash_kg` (safety): retractable lead: blocks above the maker load limit.
+- `leash_fixed_kg` (safety): a fixed lead with a written maximum dog weight: blocks above it. With no written weight the rule says nothing.
 - `harness_kg` (practice): weight hint: warns outside; the girth stays unknown.
-- `clothes_chest` (practice): tagged chest range only; an untagged range is unknown.
+- `clothes_chest` (practice): tagged chest range only; an untagged range is unknown. Above the maximum stays a warning: we found no two domains, with one maker, that say the piece cannot be worn (prudent choice).
 - `clothes_back` (practice): one back length: warns when it differs by more than 3 cm; never a fit alone, because the chest rule always writes a part.
-- `carrier_kg` (practice): warns above the written maximum; no fit part.
-- `carrier_dims` (practice): written sizes are outer sizes: always unknown.
+- `carrier_kg` (safety): blocks above the written maximum (two sources, one maker says do not exceed). No fit claim for the size.
+- `carrier_dims` (practice; the block case is physical): a rigid carrier (cage, box; never a soft bag, backpack or sling) whose largest written dimension is shorter than the animal's back blocks (two makers: the carrier is longer than the animal). Else written sizes are outer sizes: unknown. Crates are not blocked.
 - `species` (practice): warns when a cat product meets a dog buyer, or the reverse.
 - `size_word` (practice): a size letter with no measure is unknown: makers use different sizes.
+
+## Reading (round 2, 2026-12-31)
+
+- One product with several sizes, several strap lengths, or two ranges that disagree: no neck, chest or girth value. This veto also holds for the AI reading (`final`).
+- A page that sells one size keeps its value.
+- A title range joins the size-table row that names the body part, only when exactly one row has that range.
+- A page neck recommendation and the strap range in the title: the part where they overlap is used.
+- `neck_cm`, `chest_cm` and `girth_cm` are one port (`circ_cm`): a product with any of them is not missing.
+- A title with both «câine» and «pisică» gives the species value `both`.
+- Bowls and litter bags have no role. A car belt harness is out of scope. A harness + leash set has the role harness.
+- A width glued before the length range («2cmx35-55cm», «1.6x25-35 cm») does not hide the range.
+- «de la», «minim», «peste» before a single number: it is no single length.

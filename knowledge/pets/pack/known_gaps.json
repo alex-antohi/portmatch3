@@ -18,5 +18,20 @@
   "kind": "missing_rule",
   "intent": "pets.carrier",
   "detail": "interior sizes of carriers and crates are not judged; the sizes written are kept for gap numbers"
+ },
+ {
+  "kind": "missing_read",
+  "intent": "pets.harness_for_dog",
+  "detail": "a table with separate neck and chest maxima and a title range without a body part is not joined; the range stays untagged, so only «both above» blocks"
+ },
+ {
+  "kind": "missing_read",
+  "intent": "pets.collar_for_dog",
+  "detail": "one number («53 cm», «lungime maximă») is never a fit or a block, also when the page gives a neck maximum beside it"
+ },
+ {
+  "kind": "missing_rule",
+  "intent": "pets.muzzle",
+  "detail": "a dog muzzle shown to a cat buyer is not stopped"
  }
 ]

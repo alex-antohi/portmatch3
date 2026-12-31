@@ -1,5 +1,20 @@
 [
  {
+  "key": "circ_cm",
+  "kind": "range",
+  "unit": "cm",
+  "label_ro": "circumferința potrivită (gât sau piept), cm",
+  "label_product_ro": "circumferința potrivită (gât sau piept), cm",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.dog_collar": "offer",
+   "pets.cat_collar": "offer",
+   "pets.harness": "offer",
+   "pets.pet_clothes": "offer"
+  }
+ },
+ {
   "key": "neck_cm",
   "kind": "range",
   "unit": "cm",
@@ -30,8 +45,8 @@
   "key": "girth_cm",
   "kind": "range",
   "unit": "cm",
-  "label_ro": "circumferința scrisă fără loc (cm)",
-  "label_product_ro": "circumferința scrisă fără loc (cm)",
+  "label_ro": "circumferința scrisă pe pagină (cm)",
+  "label_product_ro": "circumferința scrisă pe pagină (cm)",
   "side": "product",
   "fit_mode": "range",
   "types": {
@@ -79,6 +94,18 @@
   "fit_mode": "range",
   "types": {
    "pets.retractable_leash": "offer"
+  }
+ },
+ {
+  "key": "leash_max_kg",
+  "kind": "numeric",
+  "unit": "kg",
+  "label_ro": "greutatea maximă a câinelui pentru lesă (kg)",
+  "label_product_ro": "greutatea maximă a câinelui pentru lesă (kg)",
+  "side": "product",
+  "fit_mode": "range",
+  "types": {
+   "pets.leash": "offer"
   }
  },
  {

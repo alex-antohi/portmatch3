@@ -6,12 +6,32 @@
  },
  {
   "rule": "collar_neck_untagged",
-  "text": "a range inside an untagged collar range is shown as a fit",
+  "text": "a neck inside an untagged collar range (not in the last 2 cm) is shown as a fit",
   "why": "design decision; a collar has one girth, but the page does not say it"
  },
  {
   "rule": "clothes_back",
   "text": "the 3 cm back length margin",
   "why": "practice; one maker page"
+ },
+ {
+  "rule": "clothes_chest",
+  "text": "above the maximum chest only warns",
+  "why": "no two domains with one maker say it cannot be worn"
+ },
+ {
+  "rule": "harness_chest_untagged",
+  "text": "julius-k9.co.uk is used as a source for the range meaning",
+  "why": "not verified that it is the maker or an official site"
+ },
+ {
+  "rule": "carrier_dims",
+  "text": "soft bags, backpacks and slings are not blocked when the back is longer than every dimension",
+  "why": "the animal may sit in them with the head out; the makers quoted write about rigid carriers"
+ },
+ {
+  "rule": "carrier_dims",
+  "text": "dog crates are not blocked by this case",
+  "why": "round 2b asked for carriers only"
  }
 ]

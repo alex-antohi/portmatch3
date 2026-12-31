@@ -41,6 +41,7 @@ TEXT_KEYS = {'msgs', 'msg', 'quote', 'note', 'src', 'evidence', 'evidence_id', '
 
 # (market, rule id): why a missing product value means «not needed» (the rule then may stay silent)
 EXEMPT = {
+    ('pets', 'leash_fixed_kg'): 'a fixed lead\'s maximum dog weight is the page\'s own limit: most leads write none, and a page that says nothing demands nothing',
     ('3dprint', 'min_nozzle_stated'): 'the page\'s own demand for a minimum nozzle (list, with its quote): a page that says nothing demands nothing',
     ('3dprint', 'enclosure_required'): 'the page\'s own demand for an enclosure (list, with its quote): a page that says nothing demands nothing; '
                                        'the material rule enclosure_material warns for the others',

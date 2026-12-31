@@ -6,7 +6,7 @@
    "circumferinta gatului"
   ],
   "re": [
-   "\\bg[âa]t(?:ului)?\\b(?:(?!lesa|les[ăa]|l[ăa][țt]im|lungim|piept|torace|abdomen|talie)[^.|;0-9]){0,30}?(?:min(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
+   "\\bg[âa]t(?:ului)?\\b(?:(?!lesa|les[ăa]|l[ăa][țt]im|lungim|piept|torace|abdomen|talie)[^.|;0-9]){0,30}?(?:min(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
   ],
   "roles": [
    "dog_collar",
@@ -20,7 +20,7 @@
    "q": "$q"
   },
   "spec_re": [
-   "^\\s*(?:min(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
+   "^\\s*(?:min(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
   ],
   "veto": [
    {
@@ -46,8 +46,42 @@
    {
     "name": "several_necks",
     "re": "\\bmin\\.?\\s*(\\d{2})\\s*cm[\\s\\S]*?\\bmax\\.?\\s*\\d{2}\\s*cm[\\s\\S]*?\\bmin\\.?\\s*(?!\\1(?!\\d))(?=\\d{2})"
+   },
+   {
+    "name": "several_lengths",
+    "final": true,
+    "variants": true,
+    "re": "\\b(?:lungime|dimensiune|size|marime)\\w*\\s*:[^|]*?(?<![\\d.,])(\\d{2,3})(?![\\d.,]*\\d)[^|]*;[^|]*?(?<![\\d.,])(?!\\1(?!\\d))\\d{2,3}(?![\\d.,]*\\d)"
+   },
+   {
+    "name": "several_lengths",
+    "final": true,
+    "re": "(?:lungime|dimensiune) zgarda\\s*:\\s*\\d{2}\\s*cm\\s*,\\s*\\d{2}"
+   },
+   {
+    "name": "two_ranges_disagree",
+    "final": true,
+    "re": "\\bgat(?:ului)?\\s*:\\s*min\\w*\\s*(\\d{2})\\s*(?:cm)?\\s*\\W{0,5}max\\w*\\s*(\\d{2})\\s*(?:cm)?\\s*[\\s\\S]*?circumferinta\\s*:\\s*(?!\\1\\s*(?:cm)?\\s*[-–—]\\s*\\2(?!\\d))(?=\\d{2}\\s*(?:cm)?\\s*[-–—])"
    }
-  ]
+  ],
+  "title_join": {
+   "title": "(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3})\\s*(?:cm\\s*)?[-–—]\\s*(\\d{2,3})\\s*cm",
+   "rows": [
+    "lungime minima:?\\s*(?:{lo})\\s*cm\\W{0,5}lungime maxima:?\\s*(?:{hi})\\s*cm[^0-9]{0,80}?\\bgat(?:ului)?\\b[^0-9]{0,60}?(?<!\\d)(\\d{2})\\s*(?:cm)?\\s*(?:si|[-–—])\\s*(\\d{2})(?:\\s*[-–—]\\s*\\d{2})?\\s*cm",
+    "\\bgat(?:ului)?\\b[^0-9|]{0,40}?(?<!\\d)(?:{lo})\\s*(?:cm\\s*)?(?:[-–—]|si|pana la)\\s*(?:{hi})\\s*cm"
+   ],
+   "unless": [
+    "\\b(?:piept(?:ului)?|torace(?:lui)?|toracica?)\\b[^0-9|]{0,40}?(?<!\\d)(?:{lo})\\s*(?:cm\\s*)?(?:[-–—]|si|pana la)\\s*(?:{hi})\\s*cm"
+   ]
+  },
+  "within": {
+   "attr": "girth_cm",
+   "roles": [
+    "dog_collar",
+    "cat_collar"
+   ]
+  },
+  "port": "circ_cm"
  },
  "chest_cm": {
   "type": "range",
@@ -56,7 +90,7 @@
    "circumferinta pieptului"
   ],
   "re": [
-   "(?:piept(?:ului)?|torace(?:lui)?|toracic[ăa]?)\\b(?:(?!lesa|les[ăa]|l[ăa][țt]im|lungim|g[âa]t|abdomen|talie)[^.|;0-9]){0,35}?(?:min(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
+   "(?:piept(?:ului)?|torace(?:lui)?|toracic[ăa]?)\\b(?:(?!lesa|les[ăa]|l[ăa][țt]im|lungim|g[âa]t|abdomen|talie)[^.|;0-9]){0,35}?(?:min(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
   ],
   "roles": [
    "harness",
@@ -69,7 +103,7 @@
    "q": "$q"
   },
   "spec_re": [
-   "^\\s*(?:min(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
+   "^\\s*(?:min(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?(?:cm\\s*)?(?:[-–—]|[șs]i\\b|p[âa]n[ăa]\\s+la\\b)\\s*(?:max(?:im)?\\.?\\s*)?(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:de\\s*)?cm(?![a-z])"
   ],
   "veto": [
    {
@@ -91,8 +125,24 @@
    {
     "name": "several_sizes_back",
     "re": "spate\\D{0,12}(\\d{2,3})(?!\\d)[\\s\\S]*?spate\\D{0,12}(?!\\1(?!\\d))(?=\\d{2,3}(?!\\d))"
+   },
+   {
+    "name": "several_lengths",
+    "final": true,
+    "variants": true,
+    "re": "\\b(?:lungime|dimensiune|size|marime)\\w*\\s*:[^|]*?(?<![\\d.,])(\\d{2,3})(?![\\d.,]*\\d)[^|]*;[^|]*?(?<![\\d.,])(?!\\1(?!\\d))\\d{2,3}(?![\\d.,]*\\d)"
    }
-  ]
+  ],
+  "title_join": {
+   "title": "(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3})\\s*(?:cm\\s*)?[-–—]\\s*(\\d{2,3})\\s*cm",
+   "rows": [
+    "\\b(?:piept(?:ului)?|torace(?:lui)?|toracica?)\\b[^0-9|]{0,40}?(?<!\\d)(?:{lo})\\s*(?:cm\\s*)?(?:[-–—]|si|pana la)\\s*(?:{hi})\\s*cm"
+   ],
+   "unless": [
+    "\\bgat(?:ului)?\\b[^0-9|]{0,40}?(?<!\\d)(?:{lo})\\s*(?:cm\\s*)?(?:[-–—]|si|pana la)\\s*(?:{hi})\\s*cm"
+   ]
+  },
+  "port": "circ_cm"
  },
  "girth_cm": {
   "type": "range",
@@ -100,8 +150,8 @@
    "circumferinta"
   ],
   "re": [
-   "(?<!lungime )(?<!lungime: )(?<!lungimea )(?<!lungime de )(?<!lesa )(?<!lesă )(?<!centura )(?<!centură )(?<!latime )(?<!lățime )(?<!lungime zgarda: )(?<!lungime lesa: )(?<!spate )(?<!spatelui )(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:cm\\s*)?[-–—]\\s*(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*cm(?![a-z])",
-   "(?<!lungime )(?<!lungime: )(?<!lungimea )(?<!lungime de )(?<!lesa )(?<!lesă )(?<!centura )(?<!centură )(?<!latime )(?<!lățime )(?<!lungime zgarda: )(?<!lungime lesa: )(?<!spate )(?<!spatelui )(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*[-–—]\\s*(?<![\\d.,/x])(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*/\\s*\\d{2}(?:[.,]\\d)?\\s*mm"
+   "(?<!lungime )(?<!lungime: )(?<!lungimea )(?<!lungime de )(?<!lesa )(?<!lesă )(?<!centura )(?<!centură )(?<!latime )(?<!lățime )(?<!lungime zgarda: )(?<!lungime lesa: )(?<!spate )(?<!spatelui )(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*(?:cm\\s*)?[-–—]\\s*(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*cm(?![a-z])",
+   "(?<!lungime )(?<!lungime: )(?<!lungimea )(?<!lungime de )(?<!lesa )(?<!lesă )(?<!centura )(?<!centură )(?<!latime )(?<!lățime )(?<!lungime zgarda: )(?<!lungime lesa: )(?<!spate )(?<!spatelui )(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*[-–—]\\s*(?:(?<![\\d.,/x])|(?<=mm[x×])|(?<=cm[x×])|(?<=\\d[.,]\\d[x×/]))(\\d{2,3}(?:[.,]\\d)?)(?![\\d.,]\\d)\\s*/\\s*\\d{2}(?:[.,]\\d)?\\s*mm"
   ],
   "roles": [
    "dog_collar",
@@ -122,8 +172,25 @@
    {
     "name": "title_range_is_a_length",
     "re": "lungime(?:a)?\\s+zg[aă]rd[aă]\\s*:\\s*\\d{2}"
+   },
+   {
+    "name": "several_lengths",
+    "final": true,
+    "variants": true,
+    "re": "\\b(?:lungime|dimensiune|size|marime)\\w*\\s*:[^|]*?(?<![\\d.,])(\\d{2,3})(?![\\d.,]*\\d)[^|]*;[^|]*?(?<![\\d.,])(?!\\1(?!\\d))\\d{2,3}(?![\\d.,]*\\d)"
+   },
+   {
+    "name": "several_lengths",
+    "final": true,
+    "re": "(?:lungime|dimensiune) zgarda\\s*:\\s*\\d{2}\\s*cm\\s*,\\s*\\d{2}"
+   },
+   {
+    "name": "two_ranges_disagree",
+    "final": true,
+    "re": "\\bgat(?:ului)?\\s*:\\s*min\\w*\\s*(\\d{2})\\s*(?:cm)?\\s*\\W{0,5}max\\w*\\s*(\\d{2})\\s*(?:cm)?\\s*[\\s\\S]*?circumferinta\\s*:\\s*(?!\\1\\s*(?:cm)?\\s*[-–—]\\s*\\2(?!\\d))(?=\\d{2}\\s*(?:cm)?\\s*[-–—])"
    }
-  ]
+  ],
+  "port": "circ_cm"
  },
  "single_len_cm": {
   "type": "number",
@@ -133,7 +200,7 @@
    "dimensiune"
   ],
   "re": [
-   "(?<![\\d.,])(?<![-–—])(?<![-–—] )(\\d{2,3}(?:[.,]\\d)?)\\s*cm(?![a-z])(?!\\s*[-–—x]\\s*\\d)",
+   "(?<!latime )(?<!latime de )(?<!lățime )(?<!lățime de )(?<![\\d.,])(?<![-–—])(?<![-–—] )(\\d{2,3}(?:[.,]\\d)?)\\s*cm(?![a-z])(?!\\s*[-–—x]\\s*\\d)",
    "^\\s*(\\d{2,3})\\s*cm\\s*$"
   ],
   "roles": [
@@ -145,6 +212,18 @@
   "sources": [
    "spec",
    "title"
+  ],
+  "veto": [
+   {
+    "name": "a_minimum",
+    "final": true,
+    "re": "(?:\\bde la|\\bminim\\w*\\.?|\\bpeste)\\s*:?\\s*\\d{2,3}\\s*cm"
+   },
+   {
+    "name": "several_lengths",
+    "final": true,
+    "re": "(?:lungime|dimensiune) zgarda\\s*:\\s*\\d{2}\\s*cm\\s*,\\s*\\d{2}"
+   }
   ]
  },
  "width_mm": {
@@ -188,6 +267,31 @@
   "sources": [
    "spec",
    "title"
+  ]
+ },
+ "leash_max_kg": {
+  "type": "number",
+  "keys": [
+   "greutate maxima",
+   "greutate caine"
+  ],
+  "re": [
+   "(?:p[âa]n[ăa]\\s+la|maxim(?:um)?\\.?|max\\.?)\\s*(?:de\\s*)?(\\d{1,3}(?:[.,]\\d)?)\\s*(?:de\\s*)?kg(?![a-z])"
+  ],
+  "roles": [
+   "leash"
+  ],
+  "to": "kg",
+  "no_bare_number": true,
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "veto": [
+   {
+    "name": "several_weights",
+    "re": "(?:pana la|max\\w*\\.?)\\s*(\\d{1,3})\\s*kg[\\s\\S]*?(?:pana la|max\\w*\\.?)\\s*(?!\\1\\s*kg)\\d{1,3}\\s*kg"
+   }
   ]
  },
  "dog_kg": {
@@ -349,6 +453,12 @@
     "\\bcats?\\b",
     "\\bkitten\\b",
     "\\bfeline?\\b"
+   ]
+  },
+  "combine": {
+   "both": [
+    "dog",
+    "cat"
    ]
   }
  },

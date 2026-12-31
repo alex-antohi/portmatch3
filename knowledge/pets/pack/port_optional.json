@@ -5,5 +5,6 @@
  "carrier_w_cm",
  "carrier_h_cm",
  "single_len_cm",
- "dog_kg"
+ "dog_kg",
+ "leash_max_kg"
 ]

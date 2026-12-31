@@ -81,6 +81,7 @@
   ],
   "ports": [
    "width_mm",
+   "leash_max_kg",
    "species"
   ],
   "pack_size": null,
