@@ -30,7 +30,13 @@ def parse(entry, text):
     return None
 
 
+def plain(v):
+    """the value without its quote: an exported value may be {'v': value, 'q': quote}"""
+    return v['v'] if isinstance(v, dict) and 'v' in v else v
+
+
 def same(a, b):
+    a, b = plain(a), plain(b)
     if isinstance(a, list): a = a[0] if len(a) == 1 else tuple(sorted(map(str, a)))
     if isinstance(b, list): b = b[0] if len(b) == 1 else tuple(sorted(map(str, b)))
     try: return abs(float(a) - float(b)) < 1e-6

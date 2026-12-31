@@ -149,7 +149,8 @@ def _ranges(d, attr):
     for f in _export_files(Path(d)):
         for p in (jl(f) or {}).get('products') or []:
             v = (p.get('ports') or {}).get(attr) or {}
-            if v.get('source') in ('page', 'owner') and isinstance(v.get('value'), (int, float)): vs.append(float(v['value']))
+            x = LK.plain(v.get('value'))
+            if v.get('source') in ('page', 'owner') and isinstance(x, (int, float)): vs.append(float(x))
     return (min(vs), max(vs)) if len(vs) >= 10 else None
 
 
