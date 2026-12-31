@@ -25,6 +25,7 @@
    "pipe_od_mm",
    "pipe_system",
    "pipe_wall_mm",
+   "sys_na",
    "th_alias",
    "th_done",
    "th_halves",
@@ -116,6 +117,7 @@
   "role": "component",
   "aliases_ro": [],
   "ports": [
+   "pt_na",
    "pump_len_mm",
    "pump_thread",
    "th_alias"

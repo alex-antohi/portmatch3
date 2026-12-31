@@ -535,12 +535,13 @@ def test_the_thread_the_buyer_must_have_is_never_read_by_ai(pack):
 def test_a_port_that_a_piece_does_not_have_is_not_counted_as_missing(pack):
     no = {'th_na': 'no'}
     assert pack['port_applies'] == {'th_mates': {'pipe_fitting': no, 'threaded_fitting': no, 'ball_valve': no}, 'pipe_od_mm': {'ball_valve': {'od_na': 'no'}},
-                                    'pipe_system': {'ball_valve': {'od_na': 'no'}}}
+                                    'pipe_system': {'ball_valve': {'od_na': 'no'}, 'pipe_fitting': {'sys_na': 'no'}},
+                                    'pump_thread': {'circ_pump': {'pt_na': 'no'}}}
 
 
 NO_THREAD = [('Cot Cupru D.28/90', 'pipe_fitting', ''), ('Teu sertizare 32/3 x 20/2 x 32/3', 'pipe_fitting', ''),
              ('Mufa redusa PP-R 40/20', 'pipe_fitting', ''), ('Cot PPR 32/45', 'pipe_fitting', ''), ('Robinet PPR ALB 50', 'ball_valve', ''),
-             ('Robinet sferic PPR 25 mm', 'ball_valve', ''), ('Robinet fluture disc inox, DN250, PN16', 'ball_valve', ''),
+             ('Robinet sferic PPR 25 mm', 'ball_valve', ''), ('Cot Cupru D.28/90 IE', 'pipe_fitting', ''), ('Mufa M-M cupru D 15 mm', 'pipe_fitting', ''), ('Robinet fluture disc inox, DN250, PN16', 'ball_valve', ''),
              ('Reductie excentrica PVC 110/50', 'threaded_fitting', ''), ('Cot Cupru D.28/90 IE', 'pipe_fitting', ''),
              ('Cot cupru D.18/45 II', 'pipe_fitting', '')]     # a copper elbow with «diameter/angle»: II and IE name the solder ends
 MAY_HAVE_THREAD = [('Cot PPR adaptor 32x1/1" FE', 'pipe_fitting', ''), ('TEU PPR 32-1-32', 'pipe_fitting', ''), ('Teu PPR 32x1x32', 'pipe_fitting', ''),
@@ -593,7 +594,7 @@ def test_a_pipe_size_by_a_small_inch_is_unknown(title):
     assert 'th_na' not in one(title, 'pipe_fitting')
 
 
-@pytest.mark.parametrize('title', ['Conector pex 16 X EK', 'Conector PEX 16x2 mm, M22x1,5', 'Set racorduri DN 25 pentru teava cupru 22 mm', 'Cot cupru M-T D 15 mm'])
+@pytest.mark.parametrize('title', ['Conector pex 16 X EK', 'Conector PEX 16x2 mm, M22x1,5', 'Set racorduri DN 25 pentru teava cupru 22 mm', 'Cot M-T PPR 25'])
 def test_more_signs_of_a_thread(title):
     assert 'th_na' not in one(title, 'pipe_fitting')
 
@@ -610,3 +611,88 @@ def test_a_size_written_with_a_dash_is_unknown(title):
 def test_a_reducer_with_a_dash_still_has_both_sizes():
     assert thread('Niplu redus 1-3/4')[1] == ['1', '3/4']
     assert thread('Reductie 1-1/2 FE-FI')[1] == ['1', '1/2']
+
+
+# ---------------------------------------------------------------- faults of review round 1
+@pytest.mark.parametrize('title,big,small', [('Olandez 3/4 FI x 1 tol 1/4 filet interior', '1 1/4', '1/4'),
+                                             ("Reductie D. 40 x 1''1/4 FE", '1 1/4', '1/4'), ('Reductie D. 50 x 1’’1/2 FE', '1 1/2', '1/2'),
+                                             ('Mufa DN 32 11/4" FI', '1 1/4', '1/4'), ('Mufa 1.1/4" FI', '1 1/4', '1/4')])
+def test_a_mixed_size_is_never_the_bare_fraction_too(title, big, small):
+    sp = one(title, 'threaded_fitting')
+    sizes = {t[:-3] for k in ('th_mates', 'th_halves') for t in sp.get(k) or []}
+    assert big in sizes and small not in sizes, sizes
+
+
+def test_the_pump_thread_is_not_asked_of_an_ai_reader(pack):
+    assert pack['attr_synonyms']['pump_thread']['no_ai']
+    assert 'pump_thread' not in one('Pompa de circulatie 25/60-130', 'circ_pump', spec={'Dimensiune racord': '1"'})
+
+
+@pytest.mark.parametrize('title,want', [('Reductie excentrica PP D. 110/ 75', ['110', '75']), ('Ramificatie PP D 50/ 40/ 32', ['32', '40', '50']),
+                                        ('Mufa KG DN 200', ['200']), ('Teava PVC KG Ø 315', ['315']), ('Cot PP DN 80', ['80']),
+                                        ('Teava KG 110 x 500 mm', ['110'])])
+def test_drain_sizes_of_the_pages(title, want):
+    assert sorted(one(title, 'drain_part').get('drain_mm') or [], key=int) == sorted(want, key=int)
+
+
+@pytest.mark.parametrize('title,spec,want', [('Teava Racordare L Calorifer Presare 16x2-15-1100 mm', None, ['15', '16']),
+                                             ('Cot cupru 76 mm', None, ['76']), ('Teu cupru Ø108', None, ['108']),
+                                             ('Racord PPR', {'Diametru racord': '32.00'}, ['32'])])
+def test_more_pipe_ends_and_sizes(title, spec, want):
+    assert sorted(one(title, 'pipe_fitting', spec=spec).get('pipe_od_mm') or [], key=int) == want
+
+
+@pytest.mark.parametrize('title,desc', [('Cap termostatic RF - set 4 bucati', 'Adaptor Danfoss RA inclus in set.'),
+                                        ('Cap termostatic M30x1,5', 'Se livreaza cu adaptor Danfoss RA.')])
+def test_an_included_adapter_leaves_the_head_mount_unknown(pack, title, desc):
+    assert 'head_mount' not in one(title, 'thermo_head', desc=desc)
+    assert pack['attr_synonyms']['head_mount']['veto'][0]['final']
+
+
+@pytest.mark.parametrize('title,wrong', [('Ventil termostatic de amestec 3/4" FI', 'radiator_valve'),
+                                         ('Placa de montaj pentru cot 16 pex', 'pipe_fitting'),
+                                         ('Kit absorbtie zgomot pentru cot dublu PEX 16 si 20 - 1/2 - 35 mm', 'pipe_fitting'),
+                                         ('Dop de schimb chiuveta 1 1/2"', 'threaded_fitting'),
+                                         ('Supapa de sens cu clapeta, cu racord 1/2" FI', 'threaded_fitting'),
+                                         ('Manson izolatie teava cupru 22', 'pipe_fitting')])
+def test_a_piece_that_is_not_of_the_role(title, wrong):
+    assert role_of(title, '') != wrong
+
+
+@pytest.mark.parametrize('title,role', [('ZED RACORD FLEXIBIL INOX 1/2 FI-FI 40 CM', 'flex_hose'),
+                                        ('ROBINET 1 FI-FI MANETA ARCO', 'ball_valve'), ('ROBINET APA PVC 1 HOL-HOL', 'ball_valve'),
+                                        ('Mufa redusa M-M D 22x18', 'pipe_fitting'), ('Manson sertizare ALPEX-DUO 16', 'pipe_fitting'),
+                                        ('Set robinet NOVA cu cap termostatic tur si retur', 'radiator_valve'),
+                                        ('Cot cu placa de montaj PEX 16 x 1/2', 'pipe_fitting')])
+def test_missed_pieces(title, role):
+    assert role_of(title, '') == role
+
+
+@pytest.mark.parametrize('title', ['Geberit Mapress otel-carbon teu 22', 'Cot press otel inox V 18x45'])
+def test_a_steel_press_fitting_has_no_pipe_system(title):
+    assert one(title, 'pipe_fitting').get('sys_na') == 'yes'
+
+
+def test_a_pipe_fitting_with_a_steel_sleeve_keeps_the_port():
+    assert 'sys_na' not in one('Cot sertizare PEX cu manson inox 16', 'pipe_fitting')
+
+
+@pytest.mark.parametrize('title', ['Pompa de circulatie DN 65 cu flanse', 'Pompa de circulatie MAGNA 40-80 F 220'])
+def test_a_flanged_pump_has_no_thread(title):
+    assert one(title, 'circ_pump').get('pt_na') == 'yes'
+    assert 'pt_na' not in one('Pompa de circulatie 25-60 180', 'circ_pump')
+
+
+def test_the_new_conditions_of_the_missing_count(pack):
+    assert pack['port_applies']['pipe_system']['pipe_fitting'] == {'sys_na': 'no'}
+    assert pack['port_applies']['pump_thread'] == {'circ_pump': {'pt_na': 'no'}}
+    assert {'sys_na', 'pt_na'} <= set(pack['port_optional'])
+
+
+def test_a_union_size_in_a_description_is_not_the_pump_thread(pack):
+    """«Dimensiune racord» is the pipe side of the unions; a final veto also blocks a cached AI reading."""
+    final = [v for v in pack['attr_synonyms']['pump_thread'].get('veto') or [] if v.get('final')]
+    for t in ('Debit 3 mc/h; Dimensiune racord: 1"; Lungime 130 mm', 'Diametru racord 1 1/4"'):
+        assert any(re.search(v['re'], t, re.I) for v in final), t
+    for t in ('Pompa de circulatie cu filet G 1 1/2', 'diametru racord aspiratie / refulare: 2"', 'diametru racorduri aspiratie / refulare: G1"'):
+        assert not any(re.search(v['re'], t, re.I) for v in final), t

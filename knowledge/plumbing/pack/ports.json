@@ -87,6 +87,28 @@
   }
  },
  {
+  "key": "sys_na",
+  "kind": "enum",
+  "label_ro": "piesă din oțel, fără sistem de țeavă plastic sau cupru",
+  "label_product_ro": "piesă din oțel pentru presare",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "pt_na",
+  "kind": "enum",
+  "label_ro": "pompa are flanșe, fără filet",
+  "label_product_ro": "pompă cu flanșe",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.circ_pump": "offer"
+  }
+ },
+ {
   "key": "od_na",
   "kind": "enum",
   "label_ro": "piesa nu se leagă de o țeavă",

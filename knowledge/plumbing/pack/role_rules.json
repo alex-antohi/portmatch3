@@ -13,9 +13,9 @@
    "unless": "robinet"
   },
   {
-   "re": "\\b(?:robinet\\w*|ventil\\w*)\\b.*\\b(?:radiator\\w*|calorifer\\w*)\\b|\\b(?:robinet|ventil)\\w*\\s+(?:(?:de\\s+)?(?:colt|drept|coltar)\\w*\\s+)?(?:termostat\\w*|de\\s+tur\\b|tur\\b|de\\s+retur|retur)",
+   "re": "\\b(?:robinet\\w*|ventil\\w*)\\b.*\\b(?:radiator\\w*|calorifer\\w*)\\b|\\b(?:robinet|ventil)\\w*\\s+(?:(?:de\\s+)?(?:colt|drept|coltar)\\w*\\s+)?(?:termostat\\w*|de\\s+tur\\b|tur\\b|de\\s+retur|retur)|\\brobinet\\w*\\b.*\\bcap\\w*\\s+termostat\\w*.*\\btur\\b.*\\bretur\\b",
    "role": "radiator_valve",
-   "unless": "aerisi|golire|umplere|^cheie|boiler|^cap\\b"
+   "unless": "aerisi|golire|umplere|^cheie|boiler|^cap\\b|amestec"
   },
   {
    "re": "\\bpomp[ae]\\w*\\b.*\\b(?:circulati\\w*|recircula\\w*)",
@@ -24,6 +24,11 @@
   },
   {
    "re": "^(?:set\\s+(?:de\\s+)?)?(?:\\d\\s*x\\s*)?(?:racord\\w*|furtun\\w*|tub)\\s+(?:\\w+\\s+){0,2}flexibil",
+   "role": "flex_hose",
+   "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b"
+  },
+  {
+   "re": "^[\\w-]+\\s+(?:racord\\w*|furtun\\w*)\\s+(?:\\w+\\s+){0,2}flexibil",
    "role": "flex_hose",
    "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b"
   },
@@ -38,6 +43,11 @@
    "unless": "coltar|clapeta|echilibr|ventil|siguranta|\\bcada\\b|chiuveta|lavoar|\\bwc\\b|masina|spalat|^(?!robinet|set|mini)"
   },
   {
+   "re": "^robinet\\b(?=.*\\bmaneta\\b)(?=.*\\b(?:f\\.?[ie]|mf|ff|ii|ie)\\b)|^robinet\\s+(?:de\\s+)?apa\\s+(?:din\\s+)?pvc\\b",
+   "role": "ball_valve",
+   "unless": "coltar|clapeta|echilibr|ventil|siguranta|\\bcada\\b|chiuveta|lavoar|\\bwc\\b|masina|spalat|radiator|calorifer|termostat"
+  },
+  {
    "re": "^racord\\s+(?:de\\s+)?apa\\b.*(?:monocomanda|\\d{3}\\s?mm)",
    "role": "flex_hose"
   },
@@ -47,14 +57,14 @@
    "unless": "flexibil|izolat\\w*\\s+pentru|copex|gofrat|protectie|riflat|^tub\\s+izol"
   },
   {
-   "re": "^(?=.*\\b(?:niplu|nipel|mufa|mufe|cot|teu|reductie|dop|olandez|racord\\w*|prelungitor|cruce|semiolandez|adaptor\\w*|element|fiting\\w*|conector|piesa)\\b)(?=.*(?:\\b(?:pex\\w*|pe-x\\w*|ppr|pp-r|cupru|multistrat\\w*|pert|pe-rt|rautitan|alpex(?:-duo)?)\\b|press\\b|presare|sertiz\\w*|compresiune|impingere|\\bpush|eurocon|de\\s+lipit|sudura|(?<![\\d/.,])(?:16|18|20|26|32)\\s?[x×]\\s?(?:2(?![\\d/])|2[.,]0|3(?![\\d/.,])|1/2|3/4|16|18|20|26|32)))",
+   "re": "^(?=.*\\b(?:niplu|nipel|mufa|mufe|cot|teu|reductie|dop|olandez|racord\\w*|prelungitor|cruce|semiolandez|adaptor\\w*|element|fiting\\w*|manson\\w*|conector|piesa)\\b)(?=.*(?:\\bm\\s?-\\s?[mt]\\s+d\\.?\\s?\\d\\d|\\b(?:pex\\w*|pe-x\\w*|ppr|pp-r|cupru|multistrat\\w*|pert|pe-rt|rautitan|alpex(?:-duo)?)\\b|press\\b|presare|sertiz\\w*|compresiune|impingere|\\bpush|eurocon|de\\s+lipit|sudura|(?<![\\d/.,])(?:16|18|20|26|32)\\s?[x×]\\s?(?:2(?![\\d/])|2[.,]0|3(?![\\d/.,])|1/2|3/4|16|18|20|26|32)))",
    "role": "pipe_fitting",
-   "unless": "flexibil|furtun|^robinet"
+   "unless": "flexibil|furtun|^robinet|^(?:(?:set|kit)\\s+)?(?:placa|placuta|sina)\\b|\\b(?:placa|sina)\\s+(?:de\\s+)?(?:montaj|fixare)\\s+(?:pentru|pt)\\b|zgomot|absorbt|manson\\w*\\s+(?:de\\s+)?(?:izola|protec|electr)|izolat"
   },
   {
    "re": "^(?:set\\s+)?(?:[\\w-]+\\s+){0,2}(?:niplu|nipel|mufa|mufe|cot|teu|reductie|dop|olandez|racord\\w*|prelungitor|cruce|semiolandez|adaptor\\w*|element)\\b(?=.*(?:\\d/\\d|\\bf\\.?[ie]\\b|filet|[\"“”″]|\\'\\'|\\btol\\b))",
    "role": "threaded_fitting",
-   "unless": "flexibil|furtun|cablu|electric|scurgere|\\bsonda\\b|\\bsenzor|\\brobinet|monocomanda"
+   "unless": "flexibil|furtun|cablu|electric|scurgere|\\bsonda\\b|\\bsenzor|\\brobinet|monocomanda|^(?:(?:set|kit)\\s+)?(?:placa|placuta|sina)\\b|\\b(?:placa|sina)\\s+(?:de\\s+)?(?:montaj|fixare)\\s+(?:pentru|pt)\\b|zgomot|absorbt|supapa|clapeta|chiuveta|lavoar|\\bcada\\b|bideu"
   }
  ],
  "veto": [

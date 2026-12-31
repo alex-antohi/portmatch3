@@ -18,6 +18,14 @@
  "pipe_system": {
   "ball_valve": {
    "od_na": "no"
+  },
+  "pipe_fitting": {
+   "sys_na": "no"
+  }
+ },
+ "pump_thread": {
+  "circ_pump": {
+   "pt_na": "no"
   }
  }
 }

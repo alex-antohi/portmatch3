@@ -8,5 +8,7 @@
  "od_na",
  "od_open",
  "pipe_wall_mm",
- "drain_open"
+ "drain_open",
+ "sys_na",
+ "pt_na"
 ]
