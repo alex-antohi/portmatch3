@@ -10,12 +10,12 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 |---|---|---|---|---|---|
 | P1 | Chain, drive sprocket and bar nose have one pitch; another pitch does not run. 3/8 LP and full 3/8 are different chains. A page that says only «3/8» or «1/4» proves neither variant | `chain_pitch`, `bar_pitch` | physical | block on another stated pitch | stihl_ms_pitch, husq_pitch_both, oregon_pitch, stihl_lp_not_interchangeable |
 | P2 | A drive link thicker than the bar groove does not go in; a thinner one runs loose | `chain_gauge`, `bar_gauge` | physical | block when thicker, warn when thinner | husq_gauge_thick, husq_gauge_thin, stihl_ms_gauge, oregon_gauge |
-| P3 | The drive link count must match the bar and the saw; no maker text proves that one link more or less cannot mount | `chain_links`, `bar_links` | standard | warn, never a block; fits only when equal | husq_links_must, husq_links_bar |
+| P3 | A replacement chain has the saw's drive link count. Two or more links away blocks; one link away only warns (our prudent choice, no source sets that step). A bar with another count only warns: a saw takes several bar lengths | `chain_links`, `bar_links` | standard | chain: block at 2 or more, warn at 1; bar: warn; fits only when equal | husq_links_must, husq_links_bar, stihlusa_three_match |
 | P4 | A round file has the diameter the maker names for the pitch; makers differ, so each pitch has a set | `file_size` | standard | warn outside the set | stihl_file_pitch, husq_file_h37, husq_file_h30 |
-| P5 | A trimmer head is made for a largest line diameter | `line_max` | physical | warn above the maximum | husq_line_max, echo_line_max, oregon_line_max |
+| P5 | A line thicker than the head's maximum must not be used | `line_max` | safety | block above the maximum | makita_line_heavier, greenworks_line_heavier, husq_line_max |
 | P6 | The disc hole goes on the shoulder of the cutter shaft: a smaller hole does not go on; a larger one needs a reducer | `disc_bore` | physical | block when smaller, warn with a stated reducer | husq_bore, stihl_bore, oregon_reducer |
-| P7 | A brush cutter has a largest approved disc diameter | `disc_max` | safety | warn (one maker names the diameter) | stihl_disc_max |
-| P8 | Some cutters take no metal disc | `metal_disc` | safety | warn | husq_disc_approved |
+| P7 | A disc above the machine's largest approved diameter must not be mounted | `disc_max` | safety | block above the maximum | makita_disc_surpass, stihl_disc_max |
+| P8 | A machine that takes no metal blade must not get one | `metal_disc` | safety | block when the page says the disc is metal, else warn | echo_no_metal_blade, makita_no_metal_blade, husq_disc_approved |
 | P9 | A head screws on one shaft thread: diameter, pitch, direction, nut or bolt | `head_thread` | physical | warn when different | echo_thread, husq_shaft_m12, husq_adapters |
 
 ## Research rules: kept, changed, refuted, dropped
@@ -23,15 +23,15 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 |---|---|---|
 | `chain_pitch` | kept | block on another pitch; plain «3/8» or «1/4» against either variant is unknown |
 | `chain_gauge` | changed | first draft blocked any other gauge; now only the thicker chain blocks, the thinner warns |
-| `chain_links` | changed | first draft blocked two or more links away; refuted for lack of a source, so warn only and never a fit |
+| `chain_links` | changed | round 1 warned only; after the first blind set two makers say the drive link count must match: block at 2 or more links, warn at 1 (our choice) |
 | `bar_pitch` | changed | an equal pitch is unknown, not a fit: the mount decides. A solid-nose bar has no pitch rule |
 | `bar_gauge` | changed | a groove narrower than the chain blocks; a wider groove warns |
 | `bar_links` | kept | warn when different |
 | `file_size` | changed | one value per pitch became a set per pitch |
-| `line_max` | changed | block became warn: the makers state a recommendation |
+| `line_max` | changed | round 1 warned; two makers say never to use a heavier line: block |
 | `disc_bore` | kept | 25 against 25,4 is unknown; chain and flail discs are never a fit |
-| `disc_max` | changed | block became warn: only one maker in the file names the diameter |
-| `metal_disc` | added | buyer says the cutter takes no metal disc: warn |
+| `disc_max` | changed | round 1 warned (one maker); a second maker forbids a larger blade: block |
+| `metal_disc` | changed | round 1 warned; two makers forbid a metal blade on a machine that takes none: block when the page says metal |
 | `head_thread` | changed | block became warn; a universal head with adapters is never a fit |
 | `sprocket_pitch` | dropped | the role sprocket was dropped: too few products and no publishable port |
 | `mower_len` | dropped | the role mower blade was dropped: no sourced length tolerance |
@@ -44,5 +44,9 @@ Market created on 2026-12-31 from new research; the lead read the levels below. 
 | A chain fits only when pitch, gauge and links are all known and equal | one missing value is unknown |
 | The gauge is never derived from the pitch; a maker code is read only when it is in the sourced table | invented values |
 | «dinți» is never read as a link count | cutters are half of the drive links |
+| «53E», «72x» or a bare count after pitch and gauge is read only in a title that has both, from 28 to 120 | compact shop titles |
+| The same number for cutters and for drive links on one page gives no count | the two cannot be equal |
+| «picolo» is 3/8 LP; a disc is metal only when the title or table says so | shop words |
+| Bicycle, earthing and animal chains and carburettor nozzle files get no role | another market |
 | Two different values on one page (title, table, text) are unknown | no guess |
 | Bar length is not a buyer slot | the same length has different link counts and no rule uses it |

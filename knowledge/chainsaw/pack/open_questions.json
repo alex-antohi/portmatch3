@@ -1,17 +1,17 @@
 [
  {
-  "rule": "disc_max",
-  "text": "Is there a second maker that names the disc diameter as a limit?",
-  "why": "Only one maker does: the rule warns, it does not block."
+  "rule": "head_thread",
+  "text": "Does a maker say that a head with another thread size, pitch, direction or nut/bolt must not be used?",
+  "why": "Two searches found no such text: the rule only warns."
  },
  {
-  "rule": "chain_links",
-  "text": "Does any maker say that one link more or less cannot mount?",
-  "why": "Without it a different count only warns."
+  "rule": "chain_gauge",
+  "text": "Do two sources say not to use a chain thinner than the bar groove?",
+  "why": "The sources say the gauge must match, or that a thin chain sits loosely. No explicit ban: the rule warns."
  },
  {
-  "rule": "metal_disc",
-  "text": "Which maker says that a given machine class takes no metal blade?",
-  "why": "Without it the rule only warns."
+  "rule": "bar_links",
+  "text": "Can a bar made for another drive link count never go on the saw?",
+  "why": "A saw takes several bar lengths, and the buyer can buy another chain. The rule only warns."
  }
 ]

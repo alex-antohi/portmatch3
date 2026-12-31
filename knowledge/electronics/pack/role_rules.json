@@ -133,7 +133,7 @@
   },
   {
    "role": "gpu",
-   "re": "\\briser\\b|\\bholder\\b|\\bsuport\\b|\\bbracket\\b|\\bcablu\\b|\\bwater ?block\\b|\\blaptop\\b|\\bnotebook\\b|\\bmonitor\\b",
+   "re": "\\briser\\b|\\bholder\\b|\\bsuport\\b|\\bbracket\\b|\\bcablu\\b|\\bwater ?block\\b|\\blaptop\\b|\\bnotebook\\b|\\bmonitor\\b|\\bai box\\b",
    "to": "drop"
   },
   {
@@ -185,6 +185,12 @@
    "role": "gpu",
    "re": "\\bz[6-9]90\\w*\\b(?!.*\\b(?:rtx|gtx|rx|geforce|radeon)\\b)",
    "to": "uncertain"
+  },
+  {
+   "role": "cpu_cooler",
+   "re": "cooler|racitor",
+   "page_re": "\\ball[- ]in[- ]one liquid cooler\\b|\\bpump motor speed\\b",
+   "to": "aio_cooler"
   }
  ],
  "suspect": []

@@ -152,7 +152,8 @@ def variant_text(row):
 
 
 def veto_match(vt, row, title, desc):
-    texts = (variant_text(row),) if vt.get('variants') else (title, desc)
+    if vt.get('joined'): texts = ('%s | %s' % (title or '', desc or ''),)   # `joined`: one pattern over the title and the text («37E» in the title, «28 zale» in the text)
+    else: texts = (variant_text(row),) if vt.get('variants') else (title, desc)
     return next((m for x in texts for m in [re.search(vt['re'], fold(x or ''), re.I)] if m), None)
 
 
@@ -234,8 +235,9 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
                 if m: cands.append(('spec', [fnum(m.group(1 + int(pk.get('pick', 0))))], '%s: %s' % (k, v)))
         amb = []
         spec_entry = dict(entry, re=list(entry.get('re') or []) + list(entry['spec_re'])) if entry.get('spec_re') else entry   # `spec_re`: read only in the value of a matching spec key
+        title_entry = dict(entry, re=list(entry.get('re') or []) + list(entry['title_re'])) if entry.get('title_re') else entry   # `title_re`: read only in the title
         for src, text in [('spec', v) for _, v in spec_items] + [('title', title)]:
-            for vals, q in find_numbers(spec_entry if src == 'spec' else entry, text, amb=amb):
+            for vals, q in find_numbers(spec_entry if src == 'spec' else title_entry, text, amb=amb):
                 cands.append((src, vals, q))
             if src == 'spec' and not any(c[0] == 'spec' for c in cands) and typ == 'number' and not entry.get('no_bare_number'):   # `no_bare_number`: a spec value with several numbers («600 × 2000 × 800») whose regex did not match gives no value
                 m = NUMRX.search(text)

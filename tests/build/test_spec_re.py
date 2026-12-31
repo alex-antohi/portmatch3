@@ -33,3 +33,10 @@ def test_spec_re_never_reads_the_value_of_another_key():
 def test_the_common_re_still_reads_everywhere():
     sp = map_attrs.map_row(row({}, 'Recomandăm o duză de minim 0,6 mm. Temperatura patului 70-90 °C.'), 'thing', ENTRY)[0]
     assert sp['min_d']['v'] == 0.6 and sp['span']['lo'] == 70
+
+
+def test_title_re_reads_only_the_title():
+    entry = {'n': {'type': 'number', 'shape': {'v': '$v', 'q': '$q'}, 'keys': ['numar'], 'roles': ['thing'], 'no_bare_number': True,
+                   'title_re': [r'\bpas\b.*?\b(\d{2})e\b']}}
+    assert map_attrs.map_row(row({}, '', 'Lant pas 325 64E'), 'thing', entry)[0]['n']['v'] == 64
+    assert 'n' not in map_attrs.map_row(row({'Numar': 'pas 325 64E'}, 'pas 325 64E', 'Lant'), 'thing', entry)[0]

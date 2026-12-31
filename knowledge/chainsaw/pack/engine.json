@@ -74,7 +74,8 @@
    "20": "20",
    "25": "25",
    "25.4": "25,4",
-   "30": "30"
+   "30": "30",
+   "22.4": "22,4"
   }
  },
  "sets": {},
@@ -697,19 +698,45 @@
      "msg": "Se potrivește: {sp.saw_links} zale de antrenare."
     },
     {
+     "when": {
+      "any": [
+       {
+        "p": "sp.saw_links",
+        "gt": {
+         "path": "h.saw_links",
+         "add": 1
+        }
+       },
+       {
+        "p": "sp.saw_links",
+        "lt": {
+         "path": "h.saw_links",
+         "add": -1
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: lanțul are {sp.saw_links} zale de antrenare, al tău are {h.saw_links}."
+    },
+    {
      "when": true,
      "lvl": "warn",
-     "msg": "Atenție: lanțul are {sp.saw_links} zale de antrenare, al tău are {h.saw_links}; verifică șina și drujba înainte."
+     "msg": "Atenție: lanțul are {sp.saw_links} zale de antrenare, al tău are {h.saw_links}; la o singură za diferență, verifică șina și drujba înainte (prudența noastră)."
     }
    ],
    "evidence_id": "husq_links_must",
    "evidence_ids": [
     "husq_links_must",
     "husq_links_incompatible",
-    "husq_links_bar"
+    "husq_links_bar",
+    "stihlusa_three_match"
    ],
    "evidence_url": "https://www.husqvarna.com/ie/support/articles/why-won-t-a-new-chainsaw-chain-fit-into-the-groove-of-a-chainsaw-bar-ka-01608/",
-   "evidence_quote": "However, a replacement chain must match:"
+   "evidence_quote": "However, a replacement chain must match:",
+   "src": {
+    "text": "Lanțul nou trebuie să aibă același număr de zale de antrenare. La o diferență de o singură za doar avertizăm: aceasta este alegerea noastră prudentă."
+   }
   },
   {
    "id": "bar_links",
@@ -948,7 +975,7 @@
    "roles": [
     "trimmer_line"
    ],
-   "basis": "physical",
+   "basis": "safety",
    "applies": {
     "any": [
      {
@@ -973,8 +1000,8 @@
        "path": "h.head_line_max_mm"
       }
      },
-     "lvl": "warn",
-     "msg": "Atenție: firul are {sp.line_mm} mm, capul tău este dat pentru cel mult {h.head_line_max_mm} mm."
+     "lvl": "block",
+     "msg": "Nu se potrivește: firul are {sp.line_mm} mm, capul tău este dat pentru cel mult {h.head_line_max_mm} mm."
     },
     {
      "when": true,
@@ -982,16 +1009,21 @@
      "msg": "Se potrivește: firul de {sp.line_mm} mm nu depășește maximul capului tău ({h.head_line_max_mm} mm)."
     }
    ],
-   "evidence_id": "husq_line_max",
+   "evidence_id": "makita_line_heavier",
    "evidence_ids": [
+    "makita_line_heavier",
+    "greenworks_line_heavier",
     "husq_line_max",
     "echo_line_max",
     "oregon_line_max",
     "oregon_line_max_55",
     "oregon_line_larger"
    ],
-   "evidence_url": "https://www.husqvarna.com/uk/578448201",
-   "evidence_quote": "Cord size Max 3.3 mm"
+   "evidence_url": "https://cdn.makitatools.com/apps/cms/doc/prod/XRU/58a9746c-5c7d-4406-945d-1b0e8e38af4a_XRU11_IM_885546B942_B7169_xru11z.pdf",
+   "evidence_quote": "Never use heavier line, metal wire, rope or the like.",
+   "src": {
+    "text": "Producătorii spun să nu folosești un fir mai gros decât maximul capului."
+   }
   },
   {
    "id": "disc_bore",
@@ -1166,8 +1198,8 @@
        "path": "h.cutter_disc_max_mm"
       }
      },
-     "lvl": "warn",
-     "msg": "Atenție: discul de {sp.disc_mm} mm depășește maximul de {h.cutter_disc_max_mm} mm; folosește doar ce aprobă manualul."
+     "lvl": "block",
+     "msg": "Nu se potrivește: discul de {sp.disc_mm} mm depășește maximul de {h.cutter_disc_max_mm} mm al motocoasei tale."
     },
     {
      "when": true,
@@ -1175,13 +1207,17 @@
      "msg": "Se potrivește: disc de {sp.disc_mm} mm, cel mult {h.cutter_disc_max_mm} mm."
     }
    ],
-   "evidence_id": "stihl_disc_max",
+   "evidence_id": "makita_disc_surpass",
    "evidence_ids": [
+    "makita_disc_surpass",
     "stihl_disc_max",
     "husq_disc_approved"
    ],
-   "evidence_url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL/ZBA/ZBA/0458-393-8321-C_ZBA_06_01.pdf",
-   "evidence_quote": "shape or larger diameter than the largest STIHL metal cutting attachment approved"
+   "evidence_url": "https://cdn.makitatools.com/apps/cms/doc/prod/Ins/804e114c-3987-4147-a5de-665b4798a88c_Instruction_manual_EM2652LHN.pdf",
+   "evidence_quote": "Never use any blades surpassing 230 mm",
+   "src": {
+    "text": "Producătorii spun să nu montezi un disc mai mare decât maximul motocoasei."
+   }
   },
   {
    "id": "metal_disc",
@@ -1197,17 +1233,30 @@
    },
    "cases": [
     {
+     "when": {
+      "p": "sp.disc_metal",
+      "eq": "yes"
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: este disc metalic, iar motocoasa ta primește doar cap cu fir."
+    },
+    {
      "when": true,
      "lvl": "warn",
      "msg": "Atenție: ai spus că motocoasa ta nu primește disc metalic; folosește doar accesoriile din manual."
     }
    ],
-   "evidence_id": "husq_disc_approved",
+   "evidence_id": "echo_no_metal_blade",
    "evidence_ids": [
+    "echo_no_metal_blade",
+    "makita_no_metal_blade",
     "husq_disc_approved"
    ],
-   "evidence_url": "https://www.husqvarna.com/hbd/tdrdownload/v2/pub000094605/doc000243924/OM/YG4LF6q0ImVRwCKwS2hn_0fmCcc",
-   "evidence_quote": "Only use the approved"
+   "evidence_url": "https://www.echo-usa.com/getattachment/87ea3276-ef21-4dbd-9d98-8b436f25854a/TrimmersBrushcuttersPASEdgers.pdf",
+   "evidence_quote": "NEVER install a metal blade on a model GT curved shaft trimmer.",
+   "src": {
+    "text": "Pe o motocoasă care nu admite disc metalic, producătorii interzic montarea lui."
+   }
   },
   {
    "id": "head_thread",

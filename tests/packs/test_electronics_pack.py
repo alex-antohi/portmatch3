@@ -474,6 +474,11 @@ def test_a_memory_card_or_a_thermal_paste_has_no_part_role(pack, title):
     assert r not in ('ram', 'cpu_cooler', 'aio_cooler')
 
 
+def test_an_external_graphics_box_is_not_a_card_and_a_liquid_cooler_titled_air_is_not_an_air_cooler(pack):
+    assert _one(pack, 'Placa video RTX 5060 Ti AI BOX 16GB')[0] != 'gpu'
+    assert _one(pack, 'Cooler Procesor Model Trinity, Aer, 12 cm, 3 ventilatoare', {'Type': 'All-in-one liquid cooler', 'Pump motor speed': '3200 RPM'})[0] == 'aio_cooler'
+
+
 def test_gpu_length_from_dimensions_is_not_the_height(pack):
     _, sp = _one(pack, 'Placa video RTX 4060 8GB', {'Dimensiuni': '126.3 x 242 x 40 mm'})
     assert sp.get('gpu_length_mm') != 126

@@ -159,6 +159,18 @@
   }
  },
  {
+  "key": "disc_metal",
+  "kind": "bool",
+  "unit": null,
+  "label_ro": "disc metalic",
+  "label_product_ro": "disc metalic",
+  "side": "product",
+  "fit_mode": null,
+  "types": {
+   "chainsaw.brush_disc": "offer"
+  }
+ },
+ {
   "key": "head_universal",
   "kind": "bool",
   "unit": null,

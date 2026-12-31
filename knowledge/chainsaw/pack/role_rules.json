@@ -1,5 +1,5 @@
 {
- "drop": "\\bcutit\\w*(?:\\s+taietor)?\\s+(?:pentru|de)\\s+(?:taiat\\s+)?fir\\b|\\bcutit\\w*\\s+carcas|\\bcap\\s+inferior|\\bpil[ae]\\s+(?:plat[ae]|late)\\b|\\bfir\\s+gradina|\\bfir\\s+(?:de\\s+)?sudura|\\bfir\\s+zidar|lant\\w*\\s+(?:antiderap|de\\s+zapada|transmisie)|\\bpiese\\s+biciclet|lant\\s+(?:de\\s+)?biciclet",
+ "drop": "\\bcutit\\w*(?:\\s+taietor)?\\s+(?:pentru|de)\\s+(?:taiat\\s+)?fir\\b|\\bcutit\\w*\\s+carcas|\\bcap\\s+inferior|\\bpil[ae]\\s+(?:plat[ae]|late)\\b|\\bfir\\s+gradina|\\bfir\\s+(?:de\\s+)?sudura|\\bfir\\s+zidar|lant\\w*\\s+(?:antiderap|de\\s+zapada|transmisie)|\\bpiese\\s+biciclet|lant\\s+(?:de\\s+)?biciclet|lant\\w*\\s+(?:de\\s+)?(?:impamant\\w*|antistatic)|\\blant\\w*\\s+(?:de\\s+|pentru\\s+)?(?:cal|cai|cain[ei]|vaci)\\b|lant\\w*\\s+kmc\\b|\\bkmc\\b|\\bduz[ae]\\b.*\\bcarburator|\\bpil[ae]\\b.*\\b(?:duz[ae]|jiclo\\w*)\\b",
  "categories": [],
  "title": [
   {

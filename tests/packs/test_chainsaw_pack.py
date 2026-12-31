@@ -24,7 +24,8 @@ BASES = {'physical', 'standard', 'safety', 'identity', 'list', 'practice', 'prem
 CAN_BLOCK = {'physical', 'standard', 'safety', 'identity', 'list'}
 ROLES = {'saw_chain', 'guide_bar', 'chain_file', 'trimmer_line', 'trimmer_head', 'brush_disc'}
 MAKERS = {'ssc.stihl.com', 'www.stihl.co.uk', 'www.husqvarna.com', 'www-static-nw.husqvarna.com', 'oregonproducts.com',
-          'www.oregonproducts.com', 'www.echo-usa.com', 'www.echo-latinamerica.com'}
+          'www.oregonproducts.com', 'www.echo-usa.com', 'www.echo-latinamerica.com',
+          'www.stihlusa.com', 'cdn.makitatools.com', 'www.greenworkstools.com'}
 HOST_RE = re.compile(r'\bh\.([a-z_][a-z0-9_]*)')
 SP_RE = re.compile(r'\bsp\.([a-z_][a-z0-9_]*)')
 
@@ -104,8 +105,10 @@ def _can_block(r):
 
 
 def test_only_the_design_blocks(pack):
-    """final levels of the design: only pitch, a chain thicker than the groove and a hole smaller than the shaft block"""
-    assert {r['id'] for r in rules_of(pack) if _can_block(r)} == {'chain_pitch', 'bar_pitch', 'chain_gauge', 'bar_gauge', 'disc_bore'}
+    """pitch, a chain thicker than the groove, a hole smaller than the shaft; after the first blind set also 2+ drive links,
+    a line thicker than the head's maximum, a disc above the machine's maximum and a metal disc on a machine that takes none"""
+    assert {r['id'] for r in rules_of(pack) if _can_block(r)} == {'chain_pitch', 'bar_pitch', 'chain_gauge', 'bar_gauge', 'disc_bore',
+                                                                  'chain_links', 'line_max', 'disc_max', 'metal_disc'}
 
 
 def test_every_rule_has_evidence(pack):
@@ -250,6 +253,8 @@ NO_ROLE = {
     'wood saw blade': ['Disc circular pentru lemn 254x30x40T', 'Panza fierastrau circular 184 mm'],
     'chain and bar kit': ['Set sina si lant drujba 40 cm', 'Sina + 2 lanturi drujba 3/8'],
     'electric trimmer spool': ['Mosor cu fir trimmer electrica 250 W', 'Tambur motocoasa electrica Black & Decker'],
+    'earthing, animal and bicycle chain': ['Lant impamantare antistatic auto', 'Lant cal plus caine nr.4', 'Lant KMC X10 SL silver'],
+    'carburettor nozzle files': ['Set pile rotunde duze carburator, set-12 buc 0.6-1.9mm'],
     'other hardware': ['Fir sudura 0.8 mm', 'Fir zidarie 50 m', 'Sina mini 385mm pentru panouri solare', 'Disc taiere metal 230 mm'],
 }
 
@@ -323,6 +328,51 @@ def test_links(title, want):
     assert one(title, 'saw_chain').get('saw_links') == want, title
 
 
+# after the first blind set: a count written «53E», «72x», or bare after pitch and gauge, only in a title that has both
+COMPACT = [
+    ('Lant drujba 325 1.5 64 Brand', 64), ('Lant drujba 3/8LP 1.3 45, Marca', 45), ('LANT 325  1,5 64E LP 15 INCH 38CM', 64),
+    ('Lant drujba 3/8 1.3 mm 53E', 53), ('Sina lant 3/8 40cm 1.3mm  55x  Marca', 55), ('Lant drujba .325" 1.5 mm, 72x', 72),
+    ('Lant drujba 64E', None), ('Lant drujba 325 64E', None), ('Lant drujba 325 1.5 38 cm', None), ('Lant drujba 3/8 1.3 35cm', None),
+    ('Lant drujba 325 1.5 45 dinti', None), ('Lant drujba 325 1.5 25', None), ('Lant drujba 325 1.5 150', None),
+    ('Lant drujba 325 1.5 40 x 2', None), ('Lant drujba 325 1.5 56E / 64E', None), ('Rola lant 325 1.5 100E', None),
+    ('Lant drujba 325 1.5, cod AB-074E', None),
+    ('Lant drujba 3/8, 1.6 mm, 75LPX072E', 72), ('Lant drujba 3/8 1.3 mm, 91VXL056E', 56),
+]
+
+
+@pytest.mark.parametrize('title,want', COMPACT)
+def test_compact_link_counts_of_a_title(title, want):
+    assert one(title, 'saw_chain').get('saw_links') == want, title
+
+
+def test_compact_link_counts_are_never_read_from_the_text():
+    assert 'saw_links' not in one('Lant drujba', 'saw_chain', desc='Pas 325 1.5 mm 64E')
+
+
+def test_the_same_number_for_teeth_and_links_gives_none():
+    d = 'Pas: 3/8 | Nr dinti taietori: 33 | Nr pinteni: 33'
+    assert 'saw_links' not in one('Lant drujba 33 dinti pas 3/8', 'saw_chain', desc=d)
+    assert one('Lant drujba', 'saw_chain', desc='Nr dinti taietori: 33 | Nr pinteni: 66')['saw_links'] == 66
+
+
+def test_picolo_is_low_profile():
+    for t in ('Rola lant drujba 3/8 Picolo', 'Lant drujba pas 3/8 piccolo', 'Lant drujba picolo 3/8'):
+        assert one(t, 'saw_chain').get('saw_pitch') == '3/8LP', t
+
+
+def test_a_title_and_a_text_with_two_bores_give_none():
+    sp = one('Disc motocoasa (22T x 22.4mm x 200mm)', 'brush_disc', desc='Interior 25.4mm')
+    assert 'bore_mm' not in sp
+    assert one('Disc motocoasa 200 x 22.4 mm', 'brush_disc')['bore_mm'] == '22.4'
+
+
+def test_a_disc_is_metal_only_when_the_page_says_so():
+    for t, want in [('Disc motocoasa 255x25.4x3T', 'yes'), ('Disc motocoasa vidia 230 mm', 'yes'), ('Cutit motocoasa otel 255 mm', 'yes'),
+                    ('Disc motocoasa 40 dinti', 'yes'), ('Disc motocoasa cu cutite din plastic 3T', None), ('Disc motocoasa nylon', None),
+                    ('Disc motocoasa 255 mm', None)]:
+        assert one(t, 'brush_disc').get('disc_metal') == want, t
+
+
 def test_false_fit_3_a_saw_list_gives_no_link_count():
     d = 'Potrivit pentru: Stihl MS 170 (50 zale), MS 180 (50 zale), MS 250 (55 zale).'
     assert 'saw_links' not in one('Lant drujba 3/8 LP 1.3', 'saw_chain', {}, d)
@@ -359,6 +409,10 @@ def test_head_thread():
     assert (sp['head_thread'], sp['head_dir'], sp['head_gender']) == ('M10x1.25', 'L', 'F')
     assert one('Cap motocoasa M10x1,0', 'trimmer_head')['head_thread'] == 'M10x1.0'
     assert 'head_thread' not in one('Cap motocoasa M10', 'trimmer_head')
+    for t in ('Mosor motocoasa (piulita 10mm x 1)', 'Mosor motocoasa (piulita 10mm x pas metric 1)'):
+        assert one(t, 'trimmer_head').get('head_thread') == 'M10x1.0', t
+    assert one('Mosor motocoasa piulita 12mm x 1,75', 'trimmer_head')['head_thread'] == 'M12x1.75'
+    assert 'head_thread' not in one('Mosor motocoasa, surub 10 mm x 15 mm', 'trimmer_head')
     assert 'head_dir' not in one('Cap motocoasa pentru tija dreapta M10x1.25', 'trimmer_head')
 
 
@@ -377,6 +431,9 @@ ROWS = [
     ('d_ok', 'brush_disc', 'Disc motocoasa 255x25.4x3T'), ('d_20', 'brush_disc', 'Disc motocoasa 230 mm, gaura 20 mm'),
     ('d_25', 'brush_disc', 'Disc motocoasa 255 mm, gaura 25 mm'), ('d_big', 'brush_disc', 'Disc motocoasa 305x25.4x2T'),
     ('d_chain', 'brush_disc', 'Disc motocoasa cu lant 255x25.4'), ('d_none', 'brush_disc', 'Disc motocoasa 3T'),
+    ('c_51', 'saw_chain', 'Lant drujba 3/8 LP 1.3 mm 51 zale'), ('c_49', 'saw_chain', 'Lant drujba 3/8 LP 1.3 mm 49 zale'),
+    ('c_48', 'saw_chain', 'Lant drujba 3/8 LP 1.3 mm 48 zale'), ('c_52', 'saw_chain', 'Lant drujba 3/8 LP 1.3 mm 52 zale'),
+    ('d_plastic', 'brush_disc', 'Disc motocoasa cu cutite din plastic 255x25.4'),
     ('h_ok', 'trimmer_head', 'Cap motocoasa M10x1.25 stanga piulita'), ('h_right', 'trimmer_head', 'Cap motocoasa M10x1.25 filet dreapta piulita'),
     ('h_m8', 'trimmer_head', 'Cap motocoasa M8x1.25 stanga piulita'), ('h_uni', 'trimmer_head', 'Cap motocoasa universal M10x1.25 stanga piulita'),
     ('h_nodir', 'trimmer_head', 'Cap motocoasa M10x1.25 piulita'), ('h_nothread', 'trimmer_head', 'Cap motocoasa cu fir'),
@@ -395,7 +452,8 @@ EXPECT = [   # (row, host, level, deciding slot or None)
     ('c_nolinks', LP, 'unknown', 'links'), ('c_nogauge', LP, 'unknown', 'gauge'),
     ('c_lp', {'saw_pitch': '3/8LP', 'saw_gauge': '1.3'}, 'unknown', 'links'),          # one of the three not given: never a fit
     ('c_lp', {'saw_gauge': '1.3', 'saw_links': 50}, 'unknown', 'pitch'),
-    ('c_55', LP, 'warn', 'links'),
+    ('c_55', LP, 'block', 'links'), ('c_51', LP, 'warn', 'links'), ('c_49', LP, 'warn', 'links'),
+    ('c_48', LP, 'block', 'links'), ('c_52', LP, 'block', 'links'),
     ('c_thick', LP, 'block', 'gauge'), ('c_thin', LP, 'warn', 'gauge'),
     ('c_325', LP, 'block', 'pitch'),
     ('c_brand', LP, 'unknown', 'pitch'),                            # false fit 6: a brand never gives a fit
@@ -404,11 +462,12 @@ EXPECT = [   # (row, host, level, deciding slot or None)
     ('b_solid', LP, 'unknown', 'pitch'), ('b_325', LP, 'block', 'pitch'), ('b_narrow', LP, 'block', 'gauge'),
     ('f_48', {'saw_pitch': '.325'}, 'fits', None), ('f_40', {'saw_pitch': '.325'}, 'warn', 'file'), ('f_48', LP, 'warn', 'file'),
     ('f_55', {'saw_pitch': '3/8'}, 'fits', None), ('f_40', LP, 'fits', None),
-    ('l_24', {'head_line_max_mm': 2.4}, 'fits', None), ('l_30', {'head_line_max_mm': 2.4}, 'warn', 'line'),
+    ('l_24', {'head_line_max_mm': 2.4}, 'fits', None), ('l_30', {'head_line_max_mm': 2.4}, 'block', 'line'),
     ('l_none', {'head_line_max_mm': 2.4}, 'unknown', 'line'),
-    ('d_ok', CUT, 'fits', None), ('d_20', CUT, 'block', 'bore'), ('d_25', CUT, 'unknown', 'bore'), ('d_big', CUT, 'warn', 'disc'),
+    ('d_ok', CUT, 'fits', None), ('d_20', CUT, 'block', 'bore'), ('d_25', CUT, 'unknown', 'bore'), ('d_big', CUT, 'block', 'disc'),
     ('d_chain', CUT, 'unknown', 'bore'), ('d_none', CUT, 'unknown', 'bore'),
-    ('d_ok', dict(CUT, takes_metal_disc='no'), 'warn', 'metal'),
+    ('d_ok', dict(CUT, takes_metal_disc='no'), 'block', 'metal'),
+    ('d_plastic', dict(CUT, takes_metal_disc='no'), 'warn', 'metal'),
     ('d_ok', {'cutter_bore_mm': '25.4'}, 'unknown', 'disc'),
     ('h_ok', THR, 'fits', None),
     ('h_right', THR, 'warn', 'thread'), ('h_m8', THR, 'warn', 'thread'),   # false fit 9
@@ -507,3 +566,8 @@ def test_role_of_title_seen_on_rows(pack, title, role):
 
 def test_a_metal_file_is_not_a_chain_file(pack):
     test_drop_list_gets_no_role(pack, 'metal file', ['PILA METAL CU MANER BIMATERIAL / ROTUNDA 150MM'])
+
+
+def test_a_title_count_against_another_count_in_the_text_is_unknown():
+    assert 'saw_links' not in one('Lant drujba .325 6"37E', 'saw_chain', desc='Lant cu 28 pinteni, pas .325, grosime 1.3 mm')
+    assert one('Lant drujba .325 1.3mm 56E', 'saw_chain', desc='Lant cu 56 zale, pas .325, grosime 1.3 mm')['saw_links'] == 56

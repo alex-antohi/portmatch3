@@ -91,7 +91,8 @@
    "disc_mm",
    "bore_mm",
    "disc_reducer",
-   "chain_disc"
+   "chain_disc",
+   "disc_metal"
   ],
   "pack_size": null,
   "seen_on": []

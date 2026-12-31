@@ -202,7 +202,7 @@
    "rules": [
     "chain_links"
    ],
-   "level": "warn",
+   "level": "block",
    "source_kind": "maker",
    "read": "2026-12-31",
    "note": "The list that follows has «Number of drive links»."
@@ -329,7 +329,7 @@
    "id": "stihl_disc_max",
    "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL/ZBA/ZBA/0458-393-8321-C_ZBA_06_01.pdf",
    "domain": "ssc.stihl.com",
-   "quote": "shape or larger diameter than the largest STIHL metal cutting attachment approved",
+   "quote": "must not have a different weight, thickness, shape or larger diameter",
    "rules": [
     "disc_max"
    ],
@@ -429,6 +429,84 @@
    "source_kind": "maker",
    "read": "2026-12-31",
    "note": "A named adapter changes the thread."
+  },
+  {
+   "id": "stihlusa_three_match",
+   "url": "https://www.stihlusa.com/en/ac/saw-chains-1028159",
+   "domain": "www.stihlusa.com",
+   "quote": "Three measurements define a chain, and all three have to match your",
+   "rules": [
+    "chain_links"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Stihl USA chain guide. The sentence ends «saw and bar»; the three are pitch, gauge and drive link count. The 1-link step of the rule is our prudent choice."
+  },
+  {
+   "id": "makita_line_heavier",
+   "url": "https://cdn.makitatools.com/apps/cms/doc/prod/XRU/58a9746c-5c7d-4406-945d-1b0e8e38af4a_XRU11_IM_885546B942_B7169_xru11z.pdf",
+   "domain": "cdn.makitatools.com",
+   "quote": "Never use heavier line, metal wire, rope or the like.",
+   "rules": [
+    "line_max"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Makita XRU11 trimmer manual, «Replacing the nylon cord»."
+  },
+  {
+   "id": "greenworks_line_heavier",
+   "url": "https://www.greenworkstools.com/cdn/shop/files/Recondition_80V_Trimmer_6months_Warranty_3152024.pdf",
+   "domain": "www.greenworkstools.com",
+   "quote": "Do not use heavier lines than recommended by the manufacturer",
+   "rules": [
+    "line_max"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Greenworks 80V trimmer manual, safety instructions."
+  },
+  {
+   "id": "makita_disc_surpass",
+   "url": "https://cdn.makitatools.com/apps/cms/doc/prod/Ins/804e114c-3987-4147-a5de-665b4798a88c_Instruction_manual_EM2652LHN.pdf",
+   "domain": "cdn.makitatools.com",
+   "quote": "Never use any blades surpassing 230 mm",
+   "rules": [
+    "disc_max"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Makita EM2652LHN brushcutter manual; 230 mm is this machine's maximum."
+  },
+  {
+   "id": "echo_no_metal_blade",
+   "url": "https://www.echo-usa.com/getattachment/87ea3276-ef21-4dbd-9d98-8b436f25854a/TrimmersBrushcuttersPASEdgers.pdf",
+   "domain": "www.echo-usa.com",
+   "quote": "NEVER install a metal blade on a model GT curved shaft trimmer.",
+   "rules": [
+    "metal_disc"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Echo trimmer and brushcutter manual: a machine class that takes no metal blade."
+  },
+  {
+   "id": "makita_no_metal_blade",
+   "url": "https://cdn.makitatools.com/apps/cms/doc/prod/XRU/58a9746c-5c7d-4406-945d-1b0e8e38af4a_XRU11_IM_885546B942_B7169_xru11z.pdf",
+   "domain": "cdn.makitatools.com",
+   "quote": "Do not mount a metal blade on this tool",
+   "rules": [
+    "metal_disc"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Makita XRU11 trimmer manual: a machine that takes no metal blade."
   }
  ]
 }
