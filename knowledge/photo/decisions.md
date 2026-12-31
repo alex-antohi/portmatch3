@@ -65,3 +65,7 @@ binoculars and telescopes, gimbals and cages.
 - load_max: no standard number (`manfrotto-load`).
 - light_mount: no standard (practice, never blocks).
 - card_type: SD Association specifications; CompactFlash Association CompactFlash, CFast, XQD and CFexpress specifications.
+
+## Lead decisions after review round 2 (2026-12-31)
+- A battery grip is no battery, also when the title says «cu acumulator»: it gets no role.
+- A page that names a battery family without a number («NP-F») keeps its charger role and has no battery code.

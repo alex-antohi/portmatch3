@@ -796,3 +796,14 @@ def test_review_cinema_cards(title, want):
 
 def test_review_a_head_alone_keeps_its_load():
     assert one('Cap cu bila', 'tripod_head', {}, 'Capul duce 8 kg. | Duce 8 kg. | Sarcina maxima: 8 kg')['load_kg'] == 8
+
+
+@pytest.mark.parametrize('title', ['Panasonic DMW-BG1 Grip cu Acumulator pentru Lumix', 'Battery Grip cu Acumulator PANASONIC LUMIX DMW-BGS5', 'Battery Grip pentru Molus X100, Maner cu Baterie'])
+def test_review2_a_battery_grip_is_no_battery(pack, title):
+    assert role_of(pack, title) == 'drop', title
+
+
+@pytest.mark.parametrize('title,role', [('Incarcator 2 in 1 pentru Acumulatori NP-F, Functie Power Bank', 'battery_charger'),
+                                        ('Acumulator tip FUJI NP-W126 S XPro 1 XT2 Grip VPB-XT2', 'camera_battery')])
+def test_review2_stays(pack, title, role):
+    assert role_of(pack, title) == role, title

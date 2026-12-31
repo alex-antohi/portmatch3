@@ -1,4 +1,4 @@
-# Handoff: portmatch v3 (2026-12-03)
+# Handoff: portmatch v3 (state of 2026-12-31)
 
 Read in this order: `AGENTS.md` (rules), `README.md` (layout, run), this file, `docs/GAMEPLAN_2026-12-03.md` (the v3 plan and Alex's decisions).
 v3 = v2 cleaned: new repo, one fresh commit, no shop data in git, feeds first, sampling, owner report, no equality checks. The v2 history is in `../portmatch3-data/portmatch2-history-2026-12-03.bundle` (local only).
@@ -21,6 +21,31 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 - `pytest -m real tests`: optional, real shops.
 - A build change: `python -m portmatch.build.cache --all --background` rebuilds every shop from saved rows. No compare.
 
+## State on 2026-12-31 (read this first)
+- Markets, shops, products, missing share, held-out results and open points: `docs/GOAL_STATUS.md` (the table at the top is the current truth). The rules a market must pass: `docs/GOAL_10_MARKETS.md`.
+- Markets added after the ten of the goal: `electronics`, `pets` (reserves in the goal file), then `chainsaw`, `photo`, `plumbing`, `locks` (chosen by the lead, not yet confirmed by Alex).
+- Shop id letters: craft `<number>m`, network `n`, wheels `w`, carbulbs `l`, 3dprint `p`, aquarium `q`, irrigation `i`, powertools `t`, coffee `c`, bike `b`, electronics `e`, pets `d`, chainsaw `s`, photo `f`, plumbing `h`, locks `k`.
+- Shops that are held (not built, not published): `../portmatch3-data/held_2026-12-31/`. Reason for most: the bare domain redirects to its own `www` address, and the fetcher treats another host as a stop. Alex decides.
+
+### How a new shop goes in
+1. `shops/<id>/shop.json` and `crawl.json`, then a dry run with 5 pages, then the full read. A dry run with 0 rows and "cap reached" can mean that sitemap discovery used the whole cap: read `pages.jsonl` before you drop the shop.
+2. `python -m portmatch.flow.cli next <id>` builds and exports the AI questions; session mode: an agent answers them, code checks each answer; `next` again.
+3. Copy `category_map.json`, `key_map.json`, `ai_reads.json` to `shops/<id>/ai/`.
+4. `python -m portmatch.ai.ai uncovered <ids> | --market <market> --fresh --out <file>` must give 0. It takes shop ids, never a folder path: a path checks nothing.
+5. `python -m portmatch.measure.check <shop>`, then `python -m portmatch.market.publish <market>`.
+
+### How a new market goes in
+Scan (feeds first) -> evidence with quotes -> role and port design (one advisor) -> pack -> AI answers -> held-out set by an agent that never saw the pack -> check -> independent review -> fix -> publish. At most 2 pack rounds and 3 review rounds. Stop lines are in the goal file.
+
+### Generic engine work that would help every market (not done)
+- A title and a text that contradict each other must give unknown. Today the title wins.
+- The attribute reader uses only the first match in a sentence.
+- The fetcher has no overall time limit for one request (one shop hung a scan).
+- A verdict for a product with several variants on one page.
+- A pack-level check of an AI answer against the title.
+- `next` does not import a second answer to a value or category question.
+- `market/sources.py` counts `category` and `url` as "other".
+
 ## State (wave 1 done, 2026-12-03)
 - A: build cache = plain memo, builds in processes on all cores, `--all [--background]`.
 - B: invented fixture shops, marker `real`, `check` tool, guard test; hash/baseline/v1 tests deleted.
@@ -39,12 +64,12 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 3. Crawl of new shops with `crawl_many`. No yes needed (Alex, 2026-12-11): a dry run first (`crawl <id> --sample 20 --full-under 0 --max-requests 150`); a shop that passes it is crawled, a shop that fails or blocks stays out.
    Done 2026-12-10/11: 35 new shops (25m-61m, n07, n11, n13, n16, n17), 18,112 fact rows, AI answers in `shops/<id>/ai/`, all built (end: «no held-out set»). Public files rebuilt on 45 shops with `python -m portmatch.market.publish <market>` (craft 36 shops: gap 55.2% of 30,572 pairs missing, was 46.7% on 6; network 9 shops: 47.3%, was 42.9% on 4). Feed readiness is not publishable on the new shops (feed shops have no product pages); network keeps its old file from 4 shops.
 4. ~~Pack labels~~ done 2026-12-07: `packs.attr_labels` labels every port and synonym key (a reader key takes its port's label; pack `attr_labels.json` names the rest). Owner report and review queue use it; a pack test checks it.
-5. Feed scan of many shops: `python -m portmatch.extract.feed_scan <list.csv>` (lists and results in the data folder, `scan/`). First run 2026-12-10, 50 shops: 12 public catalogues (4 Shopify, 8 Woo), 0 public merchant XML feeds, 18 stops (10 robots.txt forbid AI agents). Public Shopify/Woo catalogues hide GTIN (and Woo hides brand): counted as `not_exposed`, never as missing. Second run, 61 shops of the v1 markets (wheels, coffee, bike, 3dprint, irrigation, printer ink, phones, power tools): 8 public catalogues, 34 none, 19 stops. Only craft and network have a v3 pack; v1 packs live in `../portmatch/levers/pachete/` (most worked: `auto`, wheel fixing).
+5. Feed scan of many shops: `python -m portmatch.extract.feed_scan <list.csv>` (lists and results in the data folder, `scan/`). First run 2026-12-10, 50 shops: 12 public catalogues (4 Shopify, 8 Woo), 0 public merchant XML feeds, 18 stops (10 robots.txt forbid AI agents). Public Shopify/Woo catalogues hide GTIN (and Woo hides brand): counted as `not_exposed`, never as missing. Second run, 61 shops of the v1 markets (wheels, coffee, bike, 3dprint, irrigation, printer ink, phones, power tools): 8 public catalogues, 34 none, 19 stops. At that time only craft and network had a v3 pack; v1 packs live in `../portmatch/levers/pachete/` (most worked: `auto`, wheel fixing).
 6. ~~Website session~~ done 2026-12-11: `site/` reads the data folder's `public/` (as `paths.PUBLIC`); median-only spread (schema v2). `value_sources` is ported from v2 (with the v3 privacy rules) and written by `publish`. Open: `schema/` has no `related_fit` schema (a v2 sample; `npm run check` names it). antohi-sevastre reads the numbers through its own `scripts/sync-market-data.mjs` (see its README).
 7. ~~Night guard~~ removed 2026-12-10 (Alex starts crawls when he wants); `--allow-day` is accepted and does nothing.
 
 ## Free audit of a new shop (agent steps)
-The owner gives the shop address (and maybe a feed file). No login, ever. Only markets with a pack (craft, network).
+The owner gives the shop address (and maybe a feed file). No login, ever. Only markets with a pack in `knowledge/`.
 1. `python -m portmatch.report.audit <id> --origin https://host --market craft` -> 50 products (feed first), `shops/<id>/raw/`, a first report WITHOUT AI.
    It refuses a shop that already has raw rows. If the permission layer blocks the crawl, stop and ask Alex.
 2. `python -m portmatch next <id>` -> build, export, then STOP (ai_answers) with the job folders under `store/shops/<id>/data/` (`ai_catmap`, `ai_keymap`, `ai_jobs`).
