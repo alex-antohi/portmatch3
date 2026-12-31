@@ -2,6 +2,12 @@
  "th_mates": {
   "pipe_fitting": {
    "th_na": "no"
+  },
+  "threaded_fitting": {
+   "th_na": "no"
+  },
+  "ball_valve": {
+   "th_na": "no"
   }
  },
  "pipe_od_mm": {

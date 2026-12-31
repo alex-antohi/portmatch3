@@ -533,5 +533,80 @@ def test_the_thread_the_buyer_must_have_is_never_read_by_ai(pack):
 
 
 def test_a_port_that_a_piece_does_not_have_is_not_counted_as_missing(pack):
-    assert pack['port_applies'] == {'th_mates': {'pipe_fitting': {'th_na': 'no'}}, 'pipe_od_mm': {'ball_valve': {'od_na': 'no'}},
+    no = {'th_na': 'no'}
+    assert pack['port_applies'] == {'th_mates': {'pipe_fitting': no, 'threaded_fitting': no, 'ball_valve': no}, 'pipe_od_mm': {'ball_valve': {'od_na': 'no'}},
                                     'pipe_system': {'ball_valve': {'od_na': 'no'}}}
+
+
+NO_THREAD = [('Cot Cupru D.28/90', 'pipe_fitting', ''), ('Teu sertizare 32/3 x 20/2 x 32/3', 'pipe_fitting', ''),
+             ('Mufa redusa PP-R 40/20', 'pipe_fitting', ''), ('Cot PPR 32/45', 'pipe_fitting', ''), ('Robinet PPR ALB 50', 'ball_valve', ''),
+             ('Robinet sferic PPR 25 mm', 'ball_valve', ''), ('Robinet fluture disc inox, DN250, PN16', 'ball_valve', ''),
+             ('Reductie excentrica PVC 110/50', 'threaded_fitting', ''), ('Cot Cupru D.28/90 IE', 'pipe_fitting', ''),
+             ('Cot cupru D.18/45 II', 'pipe_fitting', '')]     # a copper elbow with «diameter/angle»: II and IE name the solder ends
+MAY_HAVE_THREAD = [('Cot PPR adaptor 32x1/1" FE', 'pipe_fitting', ''), ('TEU PPR 32-1-32', 'pipe_fitting', ''), ('Teu PPR 32x1x32', 'pipe_fitting', ''),
+                   ('Conector PEX 16/2 - M24', 'pipe_fitting', ''), ('Racord compresie Eurocon PE-X', 'pipe_fitting', ''),
+                   ('Cot PPR 25 II', 'pipe_fitting', ''), ('Mufa PPR 32 cu insert metalic', 'pipe_fitting', ''),
+                   ('Mufa PPR 32', 'pipe_fitting', 'Mufa cu filet pentru teava PPR.'), ('Mufa PPR 32', 'pipe_fitting', 'Iesire 1" pentru contor.'),
+                   ('Mufa PPR 32', 'pipe_fitting', 'Capat 3/4 la robinet.'), ('Robinet PPR 25', 'ball_valve', 'Capete FI-FE.'),
+                   ('Robinet sfera 2', 'ball_valve', ''), ('Robinet cu bila, maneta fluture, DN25', 'ball_valve', ''), ('Cot 90', 'threaded_fitting', '')]
+
+
+@pytest.mark.parametrize('title,role,desc', NO_THREAD)
+def test_a_piece_with_pipe_ends_only_has_no_thread(title, role, desc):
+    assert one(title, role, desc=desc).get('th_na') == 'yes'
+
+
+@pytest.mark.parametrize('title,role,desc', MAY_HAVE_THREAD)
+def test_any_sign_of_a_thread_leaves_it_unknown(title, role, desc):
+    assert 'th_na' not in one(title, role, desc=desc)
+
+
+@pytest.mark.parametrize('title,mates', [('Niplu 1/2" II', ['1/2_fe']), ('Cot 3/4 EE', ['3/4_fi']), ('Racord 1/2" IE', ['1/2_fe', '1/2_fi']),
+                                         ('Cot 1/2 I-E', ['1/2_fe', '1/2_fi']), ('Robinet sferic apa 1 II', ['1_fe']), ('Robinet cu maner 2" FF', ['2_fe']),
+                                         ('Racord FE-FE 1/2', ['1/2_fi'])])
+def test_gender_codes_next_to_a_thread_size(title, mates):
+    assert thread(title)[0] == mates
+
+
+@pytest.mark.parametrize('title', ['Cot Cupru D.28/90 IE', 'Cot cupru D.18/90 II', 'Racord compresie ALAMA - FF-THERM 1/2', 'Cot IE 28'])
+def test_a_code_away_from_a_thread_size_is_not_read(title):
+    assert thread(title)[0] == []
+
+
+@pytest.mark.parametrize('title,od', [('Cot Cupru D.15/90', '15'), ('Cot Cupru D.22/45 II', '22'), ('Cot 20 90grd PPR', '20'), ('Cot PPR V 18x45°', '18')])
+def test_the_angle_is_not_the_diameter(title, od):
+    assert [str(x) for x in one(title, 'pipe_fitting').get('pipe_od_mm') or []] == [od]
+
+
+@pytest.mark.parametrize('title', ['Teava PPR D25x35MM', 'Cot RX 25-1', 'Cot PPR DN20'])
+def test_a_doubtful_diameter_is_unknown(title):
+    assert not one(title, 'pipe_fitting').get('pipe_od_mm')
+
+
+@pytest.mark.parametrize('title', ['Teu Cupru D.15', 'Cot sertizare PEX 32x3', 'Teu sertizare 32x3 x 16x2 x 32x3'])
+def test_a_wall_thickness_is_not_an_inch_thread(title):
+    assert one(title, 'pipe_fitting').get('th_na') == 'yes'
+
+
+@pytest.mark.parametrize('title', ['Adaptor PPR 63X2 M', 'Racord PPR 75 x 2'])
+def test_a_pipe_size_by_a_small_inch_is_unknown(title):
+    assert 'th_na' not in one(title, 'pipe_fitting')
+
+
+@pytest.mark.parametrize('title', ['Conector pex 16 X EK', 'Conector PEX 16x2 mm, M22x1,5', 'Set racorduri DN 25 pentru teava cupru 22 mm', 'Cot cupru M-T D 15 mm'])
+def test_more_signs_of_a_thread(title):
+    assert 'th_na' not in one(title, 'pipe_fitting')
+
+
+def test_a_gender_word_on_pipe_ends_is_not_a_thread():
+    assert one('Cot cupru 22 mm 45 grade interior-exterior', 'pipe_fitting').get('th_na') == 'yes'
+
+
+@pytest.mark.parametrize('title', ['Robinet sfera 1-1/2" FF', 'Robinet sfera 1-1/4"FF', 'Robinet sfera 2-1/2"FF', 'Robinet 1-1/2 FF'])
+def test_a_size_written_with_a_dash_is_unknown(title):
+    assert thread(title, 'ball_valve')[0] == []
+
+
+def test_a_reducer_with_a_dash_still_has_both_sizes():
+    assert thread('Niplu redus 1-3/4')[1] == ['1', '3/4']
+    assert thread('Reductie 1-1/2 FE-FI')[1] == ['1', '1/2']
