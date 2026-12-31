@@ -60,6 +60,18 @@
   }
  },
  {
+  "key": "brg_c2",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "joc intern C2",
+  "label_product_ro": "jocul intern C2",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
   "key": "brg_c3",
   "kind": "enum",
   "unit": null,

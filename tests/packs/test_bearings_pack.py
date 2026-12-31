@@ -191,7 +191,8 @@ def test_bearing_sizes_suffixes_and_seal():
     assert (sp['brg_id'], sp['brg_od'], sp['brg_w'], sp['brg_seal'], sp['brg_c3']) == (20, 47, 14, '2rs', 'yes') and 'brg_extra' not in sp
     assert 'brg_id' not in one('Rulment 6204', 'bearing')   # a code never gives sizes
     for t in ('Rulment 6306 2RSNR', 'Rulment 6314N', 'Rulment 6004 TN9/C3', 'Rulment 6310 ZZ/C4', 'Rulment 32005 X', 'Rulment 6207 E'):
-        assert one(t, 'bearing').get('brg_extra') == 'yes', t
+        sp = one(t, 'bearing')
+        assert sp.get('brg_extra') == 'yes' or sp.get('brg_sfx') or sp.get('brg_c4'), t
     assert 'brg_seal' not in one('Rulment 6204 ZZ/2RS', 'bearing')
     assert one('Rulment NU 213 ECP', 'bearing')['brg_prefix'] == 'nu'
 
@@ -254,7 +255,7 @@ OR = {'or_id': 20, 'or_cs': 3}
 TB = {'tb_pitch': 'p8', 'tb_form': 'htd', 'tb_len': 1000, 'tb_width': 20}
 SH = {'brg_id': 20, 'brg_od': 47, 'brg_w': 14}
 EXPECT = [
-    ('b6204', B, 'fits'), ('b6204c3', B, 'fits'), ('b6204zz', B, 'warn'), ('b6204n', B, 'warn'), ('b6204bare', B, 'unknown'), ('b62204', B, 'unknown'),
+    ('b6204', B, 'fits'), ('b6204c3', B, 'warn'), ('b6204zz', B, 'warn'), ('b6204n', B, 'warn'), ('b6204bare', B, 'unknown'), ('b62204', B, 'unknown'),
     ('bnj', {'brg_code': 204}, 'unknown'), ('b204', B, 'unknown'), ('b204', SH, 'warn'), ('b6205', SH, 'block'), ('bbad', SH, 'unknown'), ('b6204', SH, 'unknown'),
     ('b6205', {'brg_code': 6204}, 'block'), ('b6204bare', {'brg_code': 6205}, 'block'), ('b30205', {'brg_code': 30204}, 'block'), ('bnj', {'brg_code': 205}, 'unknown'),
     ('b204', {'brg_code': 6204}, 'unknown'), ('b62204', {'brg_code': 6205}, 'unknown'),
@@ -364,7 +365,7 @@ def test_glued_suffixes(title, code, seal):
 @pytest.mark.parametrize('title,sfx', [('Rulment 6210 ZZNR SKF', 'nr'), ('Rulment 6311 NRC3 SKF', 'nr'), ('Rulment 6206 2RS NR SKF', 'nr'), ('Rulment 6206 2RSNR', 'nr'), ('Rulment 6314N', 'n')])
 def test_snap_ring_letters(title, sfx):
     sp = one(title, 'bearing')
-    assert (sp.get('brg_sfx'), sp.get('brg_extra')) == (sfx, 'yes'), sp
+    assert sfx in (sp.get('brg_sfx') or []), sp
 
 
 def test_c3_glued_to_nr_and_c4():
@@ -397,7 +398,7 @@ ROWS2 = {
 S6 = {'brg_code': 6206, 'brg_seal': '2rs'}
 KS = {'seal_id': 45, 'seal_od': 52, 'seal_w': 4}
 EXPECT2 = [
-    ('plain', S6, 'fits'), ('plain', dict(S6, brg_sfx='nr', brg_extra='yes'), 'warn'), ('plain', dict(S6, brg_extra='yes'), 'warn'),
+    ('plain', S6, 'fits'), ('plain', dict(S6, brg_sfx=['nr']), 'warn'), ('plain', dict(S6, brg_extra='yes'), 'warn'),
     ('plain', dict(S6, brg_c3='yes'), 'warn'), ('plain', dict(S6, brg_c4='yes'), 'warn'), ('c3', dict(S6, brg_c3='yes'), 'fits'), ('c3', dict(S6, brg_c4='yes'), 'warn'),
     ('nr', S6, 'warn'),
     ('bad', {'brg_code': 6013, 'brg_id': 65, 'brg_od': 100, 'brg_w': 18}, 'fits'),
@@ -419,3 +420,75 @@ def test_engine_verdicts_review_1(pack):
 @pytest.mark.parametrize('code', ['VB', 'VC'])
 def test_springless_type_code_stays(code):
     assert one('Simering fara arc 45x52x4 %s' % code, 'oil_seal').get('seal_type') == code.lower()
+
+
+@pytest.mark.parametrize('title,sfx,c,rest', [
+    ('Rulment 6008 2RS/C3GJN', None, ('c3',), 'yes'), ('Rulment 6201 ZZ/C2ELHT23', ['e'], ('c2',), 'yes'), ('Rulment 21308 MBC3', ['mb'], ('c3',), None),
+    ('Rulment 21308 C3CCW33', ['cc', 'w33'], ('c3',), None), ('Rulment 22309 MBW33', ['mb', 'w33'], (), None), ('Rulment 22309 CCW33C3', ['cc', 'w33'], ('c3',), None),
+    ('Rulment 22210 CKC3W33', ['c', 'k', 'w33'], ('c3',), None), ('Rulment 22210 CCK/C3W33', ['cc', 'k', 'w33'], ('c3',), None), ('Rulment 6309 ZNR (6309 NR)', ['nr', 'z'], (), None),
+    ('Rulment 2206 E2RS1KTN9', ['e', 'k', 'tn9'], (), None), ('Rulment 22310 MAC4F80W', ['ma'], ('c4',), 'yes'), ('Rulment 6310 C4WT', None, ('c4',), 'yes'),
+    ('Rulment 6208 ZZ/VA208 SKF', None, (), 'yes'), ('Rulment 6204 2RS SKF', None, (), None), ('Rulment 6204 2RS compresor U-650', None, (), None),
+    ('Rulment 6205 ZZ FAG (25X52X15)', None, (), None), ('Rulment 6205 cu bile 12 lei 1234567', None, (), None),
+])
+def test_suffix_run(title, sfx, c, rest):
+    sp = one(title, 'bearing')
+    assert tuple(k for k in ('c2', 'c3', 'c4') if sp.get('brg_' + k)) == c, sp
+    assert (sp.get('brg_sfx'), sp.get('brg_extra')) == (sfx, rest), sp
+
+
+def test_glued_2rs_after_another_code():
+    sp = one('Rulment BK26419 62052RS', 'bearing')
+    assert (sp.get('brg_code'), sp.get('brg_seal')) == (6205, '2rs')
+    assert 'brg_code' not in one('Rulment BK26419 62052RS 62062RS', 'bearing')
+
+
+def test_o_ring_labelled_first_and_two_bare_numbers():
+    row = dict(R(1, 'O-Ring 70×64 7-21-102-03'), facts=[['– Diametru exterior: 70 mm.'], ['– Diametru interior: 64 mm.']])
+    del row['desc']
+    sp = map_attrs.map_all([row], load_pack(MARKET), {'1': 'o_ring'})[0]['1']['sp']
+    assert (sp.get('or_id'), sp.get('or_cs')) == (64, None), sp
+    sp = one('O-ring 70x64', 'o_ring')
+    assert 'or_id' not in sp and 'or_cs' not in sp
+    assert (one('O-ring 20x5', 'o_ring').get('or_cs'), one('O-ring 120x8', 'o_ring').get('or_cs')) == (5, 8)
+    assert (one('O-ring 10x3', 'o_ring').get('or_id'), one('O-ring 10x3', 'o_ring').get('or_cs')) == (10, 3)
+    assert 'or_id' not in one('O-ring 12x8', 'o_ring') and 'or_id' not in one('O-ring 9x7', 'o_ring')
+
+
+@pytest.mark.parametrize('title,want', [('Curea Tractoras | Cod OEM: A-22432-VH7-A00', None), ('Curea cod produs A 1250', None), ('Curea AB-12-A00', None),
+                                        ('Curea A997 Lw – 13×1017 La', 'a'), ('Curea A 1250 cod 123', 'a')])
+def test_no_profile_from_a_code(title, want):
+    assert one(title, 'v_belt').get('vb_profile') == want
+
+
+ROWS3 = {
+    'p': ('bearing', 'Rulment 6008 2RS SKF'), 'gjn': ('bearing', 'Rulment 6008 2RS/C3GJN'), 'c3': ('bearing', 'Rulment 6008 2RS C3'), 'c2': ('bearing', 'Rulment 6008 2RS/C2'),
+    'mb': ('bearing', 'Rulment 21308 MBC3'), 'cc': ('bearing', 'Rulment 21308 C3CCW33'), 'va': ('bearing', 'Rulment 6008 2RS/VA208'),
+    'nbr': ('o_ring', 'O-ring NBR 120x8'),
+}
+P8 = {'brg_code': 6008, 'brg_seal': '2rs'}
+M8 = {'brg_code': 21308, 'brg_sfx': ['mb'], 'brg_c3': 'yes'}
+EXPECT3 = [
+    ('p', P8, 'fits'), ('gjn', P8, 'warn'), ('c3', P8, 'warn'), ('c2', P8, 'warn'), ('p', dict(P8, brg_c2='yes'), 'warn'), ('va', P8, 'warn'),
+    ('c3', dict(P8, brg_c3='yes'), 'fits'), ('mb', M8, 'fits'), ('cc', M8, 'warn'), ('mb', {'brg_code': 21308, 'brg_c3': 'yes'}, 'warn'),
+    ('nbr', {'or_id': 120, 'or_mat': 'vmq'}, 'warn'), ('nbr', {'or_id': 120}, 'fits'),
+]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_engine_verdicts_review_2(pack):
+    res = verdicts(pack, ROWS3, EXPECT3)
+    wrong = [(n, h, lvl, r.get('lvl'), r.get('msg'), r.get('err')) for (n, h, lvl), r in zip(EXPECT3, res) if r.get('lvl') != lvl]
+    assert not wrong, '\n'.join(map(str, wrong))
+    assert 'grosime' in res[-1]['msg']
+
+
+@pytest.mark.parametrize('title,sfx,rest', [('Rulment 6308 Z NR SKF', ['nr', 'z'], None), ('Rulment 6309 M4 SKF', None, 'yes'), ('Rulment 6205 Z', ['z'], None),
+                                            ('Rulment 6205 ZZ', None, None), ('Rulment 6205-2Z', None, None), ('Rulment 6004 2RSLTN9/C3VT162', ['tn9'], 'yes')])
+def test_single_shield_and_other_codes(title, sfx, rest):
+    sp = one(title, 'bearing')
+    assert (sp.get('brg_sfx'), sp.get('brg_extra')) == (sfx, rest), sp
+
+
+@pytest.mark.parametrize('title', ['Rulment D30 D72 B19 6306 2RSC3', 'Rulment de presiune 6010ZZC3'])
+def test_c3_glued_to_the_seal_without_a_code_cue(title):
+    assert one(title, 'bearing').get('brg_c3') == 'yes'

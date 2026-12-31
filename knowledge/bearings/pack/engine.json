@@ -97,7 +97,13 @@
    "m": "M",
    "j": "J",
    "tn9": "TN9",
-   "w33": "W33"
+   "w33": "W33",
+   "mb": "MB",
+   "ma": "MA",
+   "cc": "CC",
+   "ca": "CA",
+   "c": "C",
+   "z": "Z"
   },
   "brg_c4": {
    "yes": "C4"
@@ -107,6 +113,9 @@
   },
   "brg_extra": {
    "yes": "litere în plus"
+  },
+  "brg_c2": {
+   "yes": "C2"
   }
  },
  "sets": {},
@@ -954,19 +963,17 @@
         ]
        },
        {
-        "p": "h.brg_sfx",
+        "p": "h.brg_extra",
         "truthy": true
        },
        {
-        "p": "sp.brg_sfx",
-        "ne": {
-         "path": "h.brg_sfx"
-        }
+        "p": "sp.brg_extra",
+        "empty": true
        }
       ]
      },
      "lvl": "warn",
-     "msg": "Atenție: la piesa ta codul are literele {h.brg_sfx|lab:brg_sfx}, pe pagină nu apar. Compară tot codul."
+     "msg": "Atenție: la piesa ta codul are litere în plus (de exemplu N, NR, K, E, M, TN9), pe pagină nu apar. Compară tot codul."
     },
     {
      "when": {
@@ -1040,17 +1047,271 @@
         ]
        },
        {
-        "p": "h.brg_extra",
+        "p": "h.brg_sfx",
         "truthy": true
        },
        {
-        "p": "sp.brg_extra",
+        "p": "sp.brg_sfx",
+        "ne": {
+         "path": "h.brg_sfx"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: la piesa ta codul are literele {h.brg_sfx|lab:brg_sfx}, pe pagină literele sunt altele sau lipsesc. Compară tot codul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "sp.brg_sfx",
+        "truthy": true
+       },
+       {
+        "p": "h.brg_sfx",
         "empty": true
        }
       ]
      },
      "lvl": "warn",
-     "msg": "Atenție: la piesa ta codul are litere în plus (de exemplu N, NR, K, E, M, TN9), pe pagină nu apar. Compară tot codul."
+     "msg": "Atenție: pe pagină codul are literele {sp.brg_sfx|lab:brg_sfx}, la tine nu apar. Compară tot codul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "h.brg_c2",
+        "truthy": true
+       },
+       {
+        "p": "sp.brg_c2",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: tu ai ales joc intern C2, pagina nu spune C2."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "sp.brg_c2",
+        "truthy": true
+       },
+       {
+        "p": "h.brg_c2",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina spune joc intern C2, la tine nu apare C2."
     },
     {
      "when": {
@@ -1208,6 +1469,90 @@
         ]
        },
        {
+        "p": "sp.brg_c3",
+        "truthy": true
+       },
+       {
+        "p": "h.brg_c3",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina spune joc intern C3, la tine nu apare C3."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
         "p": "h.brg_c4",
         "truthy": true
        },
@@ -1219,6 +1564,90 @@
      },
      "lvl": "warn",
      "msg": "Atenție: tu ai ales joc intern C4, pagina nu spune C4."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "sp.brg_c4",
+        "truthy": true
+       },
+       {
+        "p": "h.brg_c4",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pagina spune joc intern C4, la tine nu apare C4."
     },
     {
      "when": {
@@ -4189,6 +4618,36 @@
      },
      "lvl": "warn",
      "msg": "Atenție: diametrul interior este {sp.or_id|fmt} mm, al tău este {h.or_id|fmt} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_mat",
+        "truthy": true
+       },
+       {
+        "p": "h.or_mat",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_mat",
+        "ne": {
+         "path": "h.or_mat"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: același diametru interior, dar materialul este {sp.or_mat|lab:or_mat}, tu ai ales {h.or_mat|lab:or_mat}."
+    },
+    {
+     "when": {
+      "p": "h.or_cs",
+      "empty": true
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: diametru interior {sp.or_id|fmt} mm, ca al tău. Nu ai completat grosimea: verifică și grosimea inelului."
     },
     {
      "when": true,

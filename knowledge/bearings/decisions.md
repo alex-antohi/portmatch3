@@ -34,3 +34,11 @@ Roles: bearing, v_belt, oil_seal, o_ring, timing_belt. Chains and circlips are n
 - V-belt: the cues 10/Z, 13/A, 17/B, 22/C, 32/D, 40/E give the profile (title or shop category). D and E block the other profiles, as each profile group does.
 - Same base number and another printed size: unknown (one page size is wrong), not block.
 - «Cămașă» and «bucșe» without a bearing number have no role.
+
+## Review 2 fixes
+- The letters after the base number are read as a set (`brg_sfx`, now a list). C2, C3 and C4 are read in glued text too. Letters or C2/C3/C4 on one side only: warn.
+- `brg_extra` now means: some text of the suffix is not decoded. On the product it always gives warn.
+- A code glued to 2RS is also read without «rulment» before it (`BK26419 62052RS`), when the title has one such token.
+- O-ring: a different material = warn. No buyer section: the fits text says it. Labelled «diametru interior» in the page text is read. Two bare numbers whose second is too large for a section (10 or more after an inside size below 100; 6-9 after 10-19; 4-9 after 1-9) are perhaps outside x inside: unknown. «10x3» is read.
+- No V-belt profile after «OEM» or «Cod» in a title, or inside a part number.
+- A single «Z» is one shield and counts as a letter. «ZZ» and «2Z» give the seal only.

@@ -2,6 +2,7 @@
  "market": "bearings",
  "note": "Typical buyers for tests; values are written or measured on the old part.",
  "slots_of_the_market": [
+  "brg_c2",
   "brg_c3",
   "brg_c4",
   "brg_code",
@@ -94,14 +95,17 @@
   "Rulment 6206 2RS NR C3": {
    "brg_code": 6206,
    "brg_seal": "2rs",
-   "brg_sfx": "nr",
+   "brg_sfx": [
+    "nr"
+   ],
    "brg_extra": "yes",
    "brg_c3": "yes"
   },
   "Rulment 6310 ZZ C4": {
    "brg_code": 6310,
    "brg_seal": "zz",
-   "brg_c4": "yes"
+   "brg_c4": "yes",
+   "brg_c2": "yes"
   }
  },
  "host_sources": {

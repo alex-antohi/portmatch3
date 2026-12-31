@@ -8,7 +8,8 @@
   "re": [
    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?!(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])2rs)(?:(?:nup|nu|nj|n)\\s?-?(\\d{3,4})|([1-9]\\d{3,4}|6\\d{2}))(?!\\d|[-.,/](?!2rs|2z)\\d|\\s?[x×*]\\s?\\d|\\s?mm\\b)",
    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*((?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9]))(?=2rs)",
-   "\\butb\\s?-?((?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9]))(?=2rs)"
+   "\\butb\\s?-?((?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9]))(?=2rs)",
+   "(?<![a-z0-9.,/-])((?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9]))(?=2rs(?![a-z0-9]))"
   ],
   "sources": [
    "title"
@@ -55,7 +56,8 @@
   ],
   "enum": {
    "2rs": [
-    "(?<![a-z])2rs(?:1|h|r)?(?=(?:nr|n)?(?![a-z]))"
+    "(?<![a-z])2rs(?:1|h|r|l)?(?=(?:nr|n)?(?![a-z]))",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*2rs(?:1|h|r|l)?(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "zz": [
     "(?<![a-z])(?:zz|2z)(?=(?:nr|n)?(?![a-z0-9]))"
@@ -78,9 +80,9 @@
   "keys": [],
   "enum": {
    "yes": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?![\\d])[-/.]?(?!(?:2rs(?:1|h|r)?|rs|zz|2z|c3|mm)(?![a-z0-9])|x\\s?\\d)[a-z]",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c3))*[-\\s/.]+(?:k|n|nr|e|e1|ec|ecj|ecp|m|j|j2|q|tn9|etn9|ektn9|krr|nrc[2-5]|nc[2-5]|npp|atn9|becbp|ca|cc|w33|c2|c4|c5|p4|p5|p6|a|b|g|z|rz|2rz|llu|ddu|vv|x(?!\\s?\\d)|2ru|xl)(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)(?:nr|n)(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*[-\\s/.]*(?:q|ektn9|krr|npp|atn9|becbp|rz|2rz|llu|ddu|vv|x(?!\\s?\\d)|2ru|xl|p[456]|a|b|g|gjn|va\\d+|vl\\d+|e?lht\\d+|f\\d\\d\\w*|wt|m\\d|vt\\d+|s[0-4])(?![a-z0-9])",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*(?:c[2-4]|w33|tn9|2rs|zz|mb|ma|nr)(?=[a-z])(?!(?:1|h|r|l)?(?:(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9]))",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))[-/.]?(?!(?:(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))+(?![a-z0-9]))(?!mm(?![a-z])|x\\s?\\d|(?:c[2-4]|2rs|zz|w33|tn9|mb|ma|nr))[a-z]"
    ]
   },
   "sources": [
@@ -96,49 +98,68 @@
   "keys": [],
   "enum": {
    "nr": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+nr(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)nr(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})nr(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*nr(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "n": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+n(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)n(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})n(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*n(?!r)(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "k": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+k(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)k(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})k(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*k(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "e": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+e(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)e(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})e(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*(?:e1|e(?!c))(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*etn9(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "ec": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+(?:ec|ecj|ecp)(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)(?:ec|ecj|ecp)(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:ec|ecj|ecp)(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*(?:ecj|ecp|ec)(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "m": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+m(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)m(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})m(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*m(?![ab])(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ],
+   "mb": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*mb(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ],
+   "ma": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*ma(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "j": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+(?:j|j2)(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)(?:j|j2)(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:j|j2)(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*(?:j2|j)(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "tn9": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+(?:tn9|etn9)(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)(?:tn9|etn9)(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:tn9|etn9)(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*(?:etn9|tn9)(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
    ],
    "w33": [
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c[2-5]))*[-\\s/.]+w33(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*(?:2rs(?:1|h|r)?|rs|zz|2z)w33(?:c[2-5])?(?![a-z0-9])",
-    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})w33(?:c[2-5])?(?![a-z0-9])"
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*w33(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ],
+   "cc": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*cc(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ],
+   "ca": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*ca(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ],
+   "c": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*(?<!c)c(?=k)(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ],
+   "z": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*z(?!z)(?=(?:[-/]?(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*(?![a-z0-9])|[a-z0-9]*?(?:c[2-4]|w33|tn9|2rs|f\\d\\d|lht\\d))"
+   ]
+  },
+  "sources": [
+   "title"
+  ],
+  "no_ai": true,
+  "multi": true
+ },
+ "brg_c2": {
+  "type": "enum",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [],
+  "enum": {
+   "yes": [
+    "(?:(?<![a-z])|(?<=nr)|(?<=rs)|(?<=zz)|(?<=2z))c2(?![a-z0-9])",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*c2(?!\\d)"
    ]
   },
   "sources": [
@@ -154,7 +175,8 @@
   "keys": [],
   "enum": {
    "yes": [
-    "(?:(?<![a-z])|(?<=nr))c3(?![a-z0-9])"
+    "(?:(?<![a-z])|(?<=nr)|(?<=rs)|(?<=zz)|(?<=2z))c3(?![a-z0-9])",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*c3(?!\\d)"
    ]
   },
   "sources": [
@@ -170,7 +192,8 @@
   "keys": [],
   "enum": {
    "yes": [
-    "(?:(?<![a-z])|(?<=nr))c4(?![a-z0-9])"
+    "(?:(?<![a-z])|(?<=nr)|(?<=rs)|(?<=zz)|(?<=2z))c4(?![a-z0-9])",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}(?!\\d)|\\d{4,5}(?!\\d)|6\\d\\d(?!\\d)|(?:6[0234]\\d\\d|6[89]\\d\\d|1[2346]\\d\\d|2[23]\\d\\d|3[023]\\d\\d|62[23]0\\d|630\\d\\d|6[02379][1-9])(?=2rs))(?:[-\\s/.]*(?:2rs(?:1|h|r|l)?|2rz|2z|zz|z(?!z)|rs|c[2-5]|nr|n|k|e1|ecj|ecp|ec|e|mb|ma|m|j2|j|tn9|etn9|w33|cc|ca|c(?=k)|\\(|\\)))*?[-\\s/.]*c4(?!\\d)"
    ]
   },
   "sources": [
@@ -240,72 +263,72 @@
   "keys": [],
   "enum": {
    "spz": [
-    "\\bspz(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bspz(?![a-wyz]))"
    ],
    "spa": [
-    "\\bspa(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bspa(?![a-wyz]))"
    ],
    "spb": [
-    "\\bspb(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bspb(?![a-wyz]))"
    ],
    "spc": [
-    "\\bspc(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bspc(?![a-wyz]))"
    ],
    "xpz": [
-    "\\bxpz(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bxpz(?![a-wyz]))"
    ],
    "xpa": [
-    "\\bxpa(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bxpa(?![a-wyz]))"
    ],
    "xpb": [
-    "\\bxpb(?![a-wyz])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bxpb(?![a-wyz]))"
    ],
    "ax": [
-    "\\bax(?=\\s?\\d)"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bax(?=\\s?\\d))"
    ],
    "bx": [
-    "\\bbx(?=\\s?\\d)"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bbx(?=\\s?\\d))"
    ],
    "cx": [
-    "\\bcx(?=\\s?\\d)"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bcx(?=\\s?\\d))"
    ],
    "z": [
-    "(?<![a-z0-9.,])z(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
-    "\\b(?:profil|tip)\\s+z\\b",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![a-z0-9.,])(?<![a-z0-9]-)z(?=\\s?\\d{2,4}(?![a-wyz0-9])))",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\b(?:profil|tip)\\s+z\\b)",
     "^z(?![a-z0-9./-])",
-    "(?<![\\d.,])10\\s?x?\\s?/\\s?z(?![a-z0-9])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![\\d.,])10\\s?x?\\s?/\\s?z(?![a-z0-9]))"
    ],
    "a": [
-    "(?<![a-z0-9.,])a(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
-    "\\b(?:profil|tip)\\s+a\\b",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![a-z0-9.,])(?<![a-z0-9]-)a(?=\\s?\\d{2,4}(?![a-wyz0-9])))",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\b(?:profil|tip)\\s+a\\b)",
     "^a(?![a-z0-9./-])",
-    "(?<![\\d.,])13\\s?x?\\s?/\\s?a(?![a-z0-9])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![\\d.,])13\\s?x?\\s?/\\s?a(?![a-z0-9]))"
    ],
    "b": [
-    "(?<![a-z0-9.,])b(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
-    "\\b(?:profil|tip)\\s+b\\b",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![a-z0-9.,])(?<![a-z0-9]-)b(?=\\s?\\d{2,4}(?![a-wyz0-9])))",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\b(?:profil|tip)\\s+b\\b)",
     "^b(?![a-z0-9./-])",
-    "(?<![\\d.,])17\\s?x?\\s?/\\s?b(?![a-z0-9])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![\\d.,])17\\s?x?\\s?/\\s?b(?![a-z0-9]))"
    ],
    "c": [
-    "(?<![a-z0-9.,])c(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
-    "\\b(?:profil|tip)\\s+c\\b",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![a-z0-9.,])(?<![a-z0-9]-)c(?=\\s?\\d{2,4}(?![a-wyz0-9])))",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\b(?:profil|tip)\\s+c\\b)",
     "^c(?![a-z0-9./-])",
-    "(?<![\\d.,])22\\s?x?\\s?/\\s?c(?![a-z0-9])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![\\d.,])22\\s?x?\\s?/\\s?c(?![a-z0-9]))"
    ],
    "avx10": [
-    "\\bavx\\s?10(?!\\d{2})",
-    "\\bavx\\s?10(?=\\s?[x×])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bavx\\s?10(?!\\d{2}))",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bavx\\s?10(?=\\s?[x×]))"
    ],
    "avx13": [
-    "\\bavx\\s?13(?!\\d{2})",
-    "\\bavx\\s?13(?=\\s?[x×])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bavx\\s?13(?!\\d{2}))",
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:\\bavx\\s?13(?=\\s?[x×]))"
    ],
    "d": [
-    "(?<![\\d.,])32\\s?x?\\s?/\\s?d(?![a-z0-9])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![\\d.,])32\\s?x?\\s?/\\s?d(?![a-z0-9]))"
    ],
    "e": [
-    "(?<![\\d.,])40\\s?x?\\s?/\\s?e(?![a-z0-9])"
+    "^(?:(?!\\b(?:oem|cod)\\b).)*?(?:(?<![\\d.,])40\\s?x?\\s?/\\s?e(?![a-z0-9]))"
    ]
   },
   "sources": [
@@ -638,10 +661,11 @@
   ],
   "keys": [],
   "re": [
-   "(?<![x×*]\\s)(?<![\\d.,x×*/])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+   "diametru(?:l)?\\s+interior\\s*(?:\\(\\w+\\)\\s*)?[:=]\\s*(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d])"
   ],
   "sources": [
-   "title"
+   "title",
+   "desc"
   ],
   "no_bare_number": false,
   "veto": [
@@ -656,6 +680,9 @@
     "take": 0,
     "tol": 0.1
    }
+  ],
+  "title_re": [
+   "(?<![x×*]\\s)(?<![\\d.,x×*/])(?!(?:\\d{1,2}(?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?\\d{2}|1\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?[6-9]|[1-9](?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?[4-9])(?!\\d))(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
   ]
  },
  "or_cs": {
@@ -665,10 +692,11 @@
   ],
   "keys": [],
   "re": [
-   "(?<![x×*]\\s)(?<![\\d.,x×*/])(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+   "(?:grosime\\w*|sectiune\\w*|sec\\w+iune\\w*)\\s*(?:\\(\\w+\\)\\s*)?[:=]\\s*(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d])"
   ],
   "sources": [
-   "title"
+   "title",
+   "desc"
   ],
   "no_bare_number": false,
   "veto": [
@@ -683,6 +711,9 @@
     "take": 2,
     "tol": 0.1
    }
+  ],
+  "title_re": [
+   "(?<![x×*]\\s)(?<![\\d.,x×*/])(?!(?:\\d{1,2}(?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?\\d{2}|1\\d(?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?[6-9]|[1-9](?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?[4-9])(?!\\d))(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
   ]
  },
  "or_mat": {
