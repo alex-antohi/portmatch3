@@ -39,9 +39,16 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 ### How a new market goes in
 Scan (feeds first) -> evidence with quotes -> role and port design (one advisor) -> pack -> AI answers -> held-out set by an agent that never saw the pack -> check -> independent review -> fix -> publish. At most 2 pack rounds and 3 review rounds. Stop lines are in the goal file.
 
+### Feeds read against robots.txt (found and replaced on 2026-12-31)
+- An older robots.txt reader allowed the product feed of six shops (c16, l02, l03, l09, p01, q03) although their robots.txt forbids it. The current reader stops there.
+- c16, l02, l03, p01 and q03 were read again from their allowed product pages, and the old feed crawls, their AI texts and cached builds were deleted. A check of all saved crawls finds no forbidden page in the new reads.
+- Open: l09. Its server answers HTTP 500 for the sitemap, so its old feed data is still in use. Try the sitemap again later; the other way is a page crawl from the category menu.
+- The breadcrumb fix of the same day (1c243da) is not applied to old shops. l25 has only the category "Magazin" on 642 of 721 products because of it.
+- An AI answer imported by `next` was lost when the shop already had older stored answers (the build copied the old map back). Fixed in 68b3386.
+
 ### The reader fault of 2026-12-31 (fixed in 9771880)
 - The page reader took the text from JSON-LD and skipped the visible description and specification blocks. JSON-LD often holds only a short text. `page_blocks` in `portmatch/extract/rows.py` now merges both.
-- Only the shops added on 2026-12-31 that were still being set up were read again. Older page-crawled shops still have the short text. Feed shops are not affected.
+- The shops that were still being set up on 2026-12-31 and all 17 3dprint shops were read again. Other older page-crawled shops still have the short text. Feed shops are not affected.
 - Size of the effect, measured on a sample of saved pages: the rules find about 41 of about 739 missing port values in the new text (5 to 6 %; 3dprint 18 of 180). For four pet shops the AI answers on the new text added about 30 values and moved the missing share by 0.3 points.
 - Cost of reading old shops again: AI answers are keyed by the text, so new text opens new questions (sample: from 511 to 1,071). Alex decides.
 
