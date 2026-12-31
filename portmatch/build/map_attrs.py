@@ -201,6 +201,9 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
                     cands.append(('desc', h['attr'], h['quote']))
                 else:
                     notes.append(('scope', h['quote']))
+        for vt in entry.get('veto') or []:   # the same pack word as for numbers; for an enum the matching spec values count too («Interfata: SAS»)
+            vm = next((m for x in [title, desc] + [str(v) for _, v in spec_items] for m in [re.search(vt['re'], fold(x or ''), re.I)] if m), None)
+            if vm: notes.append((vt['name'], vm.group(0)[:100])); cands = []; break
     elif typ == 'text':
         for _, v in spec_items:
             cands.append(('spec', v, v[:100]))
