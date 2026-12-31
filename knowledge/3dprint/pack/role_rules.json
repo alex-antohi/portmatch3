@@ -179,7 +179,7 @@
   },
   {
    "role": "printer_3d",
-   "re": "^(?:cartus\\w*|volcano\\s+block|heater|incalzitor\\w*|conector\\w*|rol[ae]\\b|arc\\b|set\\s+surub\\w*|surub\\w*|adaptor\\w*|kit\\s+impingator|impingator\\w*|piulit\\w*|fulie|fulii|curea|ventilator\\w*|senzor\\w*|termistor\\w*)",
+   "re": "^(?:cartus\\w*|bloc\\w*\\s+(?:de\\s+)?incalzire|plac\\w*\\s+suport|protecti\\w*\\s+silicon|tub\\w*\\s+(?:teflon|ptfe)|volcano\\s+block|heater|incalzitor\\w*|conector\\w*|rol[ae]\\b|arc\\b|set\\s+surub\\w*|surub\\w*|adaptor\\w*|kit\\s+impingator|impingator\\w*|piulit\\w*|fulie|fulii|curea|ventilator\\w*|senzor\\w*|termistor\\w*)",
    "to": "printer_part",
    "note": "review round 2 (2026-12-12): general electronics (resistors, sensors, relays, Dupont wires, jacks, modules) of electronics shops are not printer parts; a filament, nozzle or part in a printer category is not a printer"
   },
@@ -206,6 +206,12 @@
    "re": "\\bcamera\\b",
    "to": "uncertain",
    "note": "review round 4 (2026-12-31): a nozzle camera is no nozzle"
+  },
+  {
+   "role": "printer_3d",
+   "re": "^instrument\\w*\\b",
+   "to": "uncertain",
+   "note": "2026-12-31: a hand tool in the mixed category «Imprimante 3D si CNC» is not a printer"
   }
  ],
  "suspect": [
