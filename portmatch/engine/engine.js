@@ -29,7 +29,8 @@ function tpl(s, ctx) {
     return v === undefined || v === null ? '' : (typeof v === 'number' ? fmtN(v) : String(v));
   });
 }
-const val = (x, ctx) => (x && typeof x === 'object' && !Array.isArray(x) && 'path' in x) ? get(ctx, x.path) : x;
+// a predicate value: a literal, or {path} read from ctx; {path, add: n} = that number plus n (a missing value stays missing)
+const val = (x, ctx) => { if (!(x && typeof x === 'object' && !Array.isArray(x) && 'path' in x)) return x; const v = get(ctx, x.path); return x.add === undefined || v === undefined || v === null || v === '' ? v : +v + x.add; };
 const isEmpty = v => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
 function test(c, ctx) {
   if (c === undefined || c === null || c === true) return true;

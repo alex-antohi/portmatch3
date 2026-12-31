@@ -14,7 +14,7 @@ from collections import defaultdict
 from pathlib import Path
 from portmatch import paths
 from portmatch.build import ports as PORTS, infer as INFER, learn_keys as LEARN
-from portmatch.build.map_attrs import shape_apply
+from portmatch.build.map_attrs import cut_within, final_veto, shape_apply
 from portmatch.build.views import engine_set   # moved: the name stays here for measure/golden.py
 from portmatch.ids import key
 from portmatch.review import review_queue as R
@@ -131,7 +131,8 @@ def build(site_dir, write=True, ai_backends=('api', 'agent')):   # final tests: 
                 vs = [x['sp'][a] for x in p['var'] if known((x.get('sp') or {}).get(a))]
                 pv[a] = {'value': [v for i_, v in enumerate(vs) if v not in vs[:i_]], 'source': 'page', 'where': 'variants: ' + ', '.join(x['l'] for x in p['var'])[:120], 'varies': True}
             elif a in cf: pv[a] = {'value': None, 'source': 'missing'}   # the page contradicts itself: only the owner decides, never an AI reading or the family
-            elif a in ai.get(k, {}) and (aiv := ai_value(syn.get(a) or {}, ai[k][a]['value'], ai[k][a]['quote'][:200])) is not None: x = ai[k][a]; pv[a] = {'value': aiv, 'source': 'ai_read', 'quote': x['quote'][:200], 'check': x['check'], 'model': x.get('model') or '', 'backend': x['backend']}
+            elif row and final_veto(syn.get(a) or {}, row): pv[a] = {'value': None, 'source': 'missing'}
+            elif a in ai.get(k, {}) and (aiv := ai_value(syn.get(a) or {}, ai[k][a]['value'], ai[k][a]['quote'][:200])) is not None: x = ai[k][a]; pv[a] = {'value': cut_within(syn.get(a) or {}, p.get('r'), aiv, mrow.get('sp') or {}, prov), 'source': 'ai_read', 'quote': x['quote'][:200], 'check': x['check'], 'model': x.get('model') or '', 'backend': x['backend']}
             elif a in filled.get(i, {}): f = filled[i][a]; pv[a] = {'value': f['value'], 'source': 'inferred', 'rule': f['rule'], 'agree': f['agree'], 'from': (f.get('from') or '')[:120]}
             else: pv[a] = {'value': None, 'source': 'missing'}
         pv = port_values_one_port(port_values_optional(pv, pack), pack)

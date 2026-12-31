@@ -91,3 +91,35 @@ def test_an_ai_reading_never_fills_a_port_the_page_contradicts(build_root):
     b = next(p['ports'] for p in out['products']['products'] if p['id'].endswith('b'))
     assert b['mount_width_in'] == {'value': None, 'source': 'missing'}
     assert b['height_u']['source'] == 'ai_read'                                            # the other ports keep their reading
+
+
+def test_an_ai_reading_never_fills_a_port_under_a_final_veto(build_root, monkeypatch):
+    """Bug: the pack's veto («several sizes on one page») emptied the page value, then an AI reading filled the port again.
+    A veto marked `final` holds for the AI reading too."""
+    d = make_shop(build_root)
+    load = E.PORTS.load_pack
+    def with_veto(name):
+        pack = json.loads(json.dumps(load(name)))
+        pack['attr_synonyms']['mount_width_in'].setdefault('veto', []).append({'name': 'several', 're': 'standard 19', 'final': True})
+        return pack
+    monkeypatch.setattr(E.PORTS, 'load_pack', with_veto)
+    b = next(p['ports'] for p in E.build(d, write=False)['products']['products'] if p['id'].endswith('b'))
+    assert b['mount_width_in'] == {'value': None, 'source': 'missing'}
+    assert b['height_u']['source'] == 'ai_read'
+
+
+def test_an_ai_range_is_cut_to_the_title_range_like_a_page_range(build_root, monkeypatch):
+    """Bug: `within` (a page range is cut to the part inside the title's range) did not reach the AI reading of the same attribute"""
+    d = make_shop(build_root)
+    load = E.PORTS.load_pack
+    def with_within(name):
+        pack = json.loads(json.dumps(load(name)))
+        pack['attr_synonyms']['awg_range']['within'] = {'attr': 'mount_width_in', 'roles': ['patch_panel']}
+        return pack
+    monkeypatch.setattr(E.PORTS, 'load_pack', with_within)
+    _w(d / 'mapped.json', {'2': {'sp': {'mount_width_in': {'lo': 23.0, 'hi': 30.0}}, 'prov': {'mount_width_in': 'title'}}})
+    st = json.loads((d / 'data' / 'ai_reads.json').read_text(encoding='utf-8'))
+    st['reads'][next(iter(st['reads']))]['by']['agent']['values']['awg_range'] = {'value': [22.0, 24.0], 'quote': '22-24AWG', 'check': 'quoted'}
+    _w(d / 'data' / 'ai_reads.json', st)
+    b = next(p['ports'] for p in E.build(d, write=False)['products']['products'] if p['id'].endswith('b'))
+    assert b['awg_range']['value'] == {'lo': 23.0, 'hi': 24.0, 'q': '22-24AWG'}

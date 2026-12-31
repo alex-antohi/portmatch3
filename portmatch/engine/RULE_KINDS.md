@@ -36,7 +36,7 @@ Verdict levels: `fits`, `warn`, `unknown`, `block`. Labels (`Se potrivește`, `A
 
 Value spec (`V`) accepted wherever a kind says "value": a number/boolean literal; a path string (`"h.pres"`); `{"const": "bar"}`; `{"path": "sp.thr.bsp", "map": {"true": "bsp"}}` (map after reading, key = String(value)); `{"path": "sp.flow.lph", "agg": "min"|"max"|"sum"|"first"|"count"}`; add `"num": true` to force `Number()`. v16: `{"lookup": "sp.feed", "by": "h.body_weight_kg", "lo": "lo", "hi": "hi", "val": "g"}` reads a value from a TABLE of the product (rows `{lo, hi, g}`; the first row with `lo <= by <= hi`; no row or no `by` = missing). A data value written as `{v, q}` (value + its page quote) is read through `.v` by `range_fit`, `enum_fit` num mode and the cart checks.
 
-Predicates (`test`): `{"p": "<path>", "eq|ne|in|nin|truthy|falsy|empty|lt|lte|gt|gte|includes|in_set|re": arg}`, combined with `{"all": [...]}`, `{"any": [...]}`, `{"not": X}`; `{"qtype": {"text": "{sp.pres.q}", "unit": "bar", "is": "pressure"}}` calls `QuantityType.classify`.
+Predicates (`test`): `{"p": "<path>", "eq|ne|in|nin|truthy|falsy|empty|lt|lte|gt|gte|includes|in_set|re": arg}` (`arg`: a literal or `{"path": "sp.x"}`; `{"path": "sp.x", "add": -2}` = that number plus -2, missing stays missing), combined with `{"all": [...]}`, `{"any": [...]}`, `{"not": X}`; `{"qtype": {"text": "{sp.pres.q}", "unit": "bar", "is": "pressure"}}` calls `QuantityType.classify`.
 
 ## 2. Severity comes from the basis, never from the rule author
 

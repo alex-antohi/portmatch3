@@ -16,6 +16,13 @@ Rules (never invent a value; unknown stays absent):
   * `re_by_role` {role: [regex]} on a number entry: for that role these regexes are read INSTEAD of `re` (like `enum_by_role` for an enum)
   * `spec_re` [regex] on a number or range entry: read ONLY in the value of a spec key that matches `keys` (never the title or the description):
     a bare value («0,6 mm», «60-80 °C») means the port only under its own key; a bare description line «1.75 mm» is another value
+  * `veto` with `final: true`: holds for the AI reading and the family value too (export_data)
+  * `veto` with `variants: true`: searched in the variant options of the row («Lungime: 50 cm ; 55 cm | ...»), not in the title or the text
+  * `title_join` {title, rows[], unless[]} on a range entry: the title states ONE range {lo}-{hi}; a row of a size table of the page that holds the same
+    figures gives the value (`rows`: regex templates with {lo}/{hi}; two groups = the value of that row, none = the title figures). Exactly one value, and
+    no `unless` row may match too (the same figures under another measure). It wins over the text vetoes (the title picks the row), not over `variants`.
+  * `within` {attr, roles}: for these roles a page value is cut to its overlap with the range the TITLE gives for `attr` (the narrower part)
+  * `combine` {value: [members]} on an enum: one source that names all members gives `value` («câini și pisici»), not a conflict
   * the pack's `other_nouns` (regex stems) name ANOTHER product in a description (mention_scope); none = only the use cues decide
 Output mapped.json: {id: {sp, prov{key: spec|title|desc}, conflicts{key: {...}}}}, plus review items (ranked by products x (1 + rules affected))."""
 import argparse, functools, json, re, sys
@@ -133,6 +140,43 @@ def shape_apply(entry, value, quote=None, extra=None):
     return {k: ctx.get(v, v) for k, v in sh.items()}
 
 
+def variant_text(row):
+    v = row.get('variants')
+    return ' | '.join('%s: %s' % (k, ' ; '.join(str(x) for x in vals)) for k, vals in v.items()) if isinstance(v, dict) else ''
+
+
+def veto_match(vt, row, title, desc):
+    texts = (variant_text(row),) if vt.get('variants') else (title, desc)
+    return next((m for x in texts for m in [re.search(vt['re'], fold(x or ''), re.I)] if m), None)
+
+
+def final_veto(entry, row):
+    """a `veto` marked `final` says that no single value holds for this page: nothing else (AI reading, family) may fill the port"""
+    title = row.get('title') or ''
+    final = [vt for vt in entry.get('veto') or [] if vt.get('final')]
+    if not final: return False
+    desc = PC.own_text(row_desc(row), title)
+    return any(veto_match(vt, row, title, desc) for vt in final)
+
+
+def title_join(join, title, text):
+    """the value of the one size-table row of the page that carries the range of the title -> ([lo, hi], quote) | None"""
+    ft, fx = fold(title or ''), fold(text or '')
+    found = {(m.group(1), m.group(2)) for m in re.finditer(join['title'], ft, re.I)}
+    if len(found) != 1: return None
+    lo, hi = next(iter(found))
+    fill = lambda t: t.replace('{lo}', re.escape(lo)).replace('{hi}', re.escape(hi))
+    if any(re.search(fill(t), fx, re.I) for t in join.get('unless') or []): return None
+    hits = {}
+    for t in join['rows']:
+        for m in re.finditer(fill(t), fx, re.I):
+            g = m.groups() or (lo, hi)
+            hits.setdefault((fnum(g[0]), fnum(g[1])), m.group(0)[:160])
+    if len(hits) != 1: return None
+    (a, b), q = next(iter(hits.items()))
+    return ([a, b], q) if a <= b else None
+
+
 # ------------------------------------------------------------------ per attribute
 def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
     """-> (value, prov, conflict|None, notes[]); value None = unknown. nouns = the pack's `other_nouns` (mention_scope)"""
@@ -172,9 +216,13 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
                 else:
                     notes.append(('scope', h['quote']))
         for q in dict.fromkeys(amb): notes.append(('ambiguous_number', q))
+        per_variant = False
         for vt in entry.get('veto') or []:   # class N11m (beads 19m): a pack word that says the value does not apply as written («semigaurite»: the hole does not go through) -> unknown + a review item
-            vm = next((m for x in (title, desc) for m in [re.search(vt['re'], fold(x or ''), re.I)] if m), None)
-            if vm: notes.append((vt['name'], vm.group(0)[:100])); cands = []; break
+            vm = veto_match(vt, row, title, desc)
+            if vm: notes.append((vt['name'], vm.group(0)[:100])); cands = []; per_variant = bool(vt.get('variants')); break
+        if typ == 'range' and entry.get('title_join') and not per_variant:
+            j = title_join(entry['title_join'], title, desc)
+            if j: cands = [('desc', j[0], j[1])]
         norm = []
         for src, vals, q in cands:
             if typ == 'range':
@@ -209,6 +257,9 @@ def extract_attr(key, entry, row, role, spec_by_key, own_terms, nouns=None):
             cands.append(('spec', v, v[:100]))
     if not cands:
         return None, None, None, notes
+    for value, members in (entry.get('combine') or {}).items():
+        if any(set(members) <= {c[1] for c in cands if c[0] == src} for src in {c[0] for c in cands}):
+            cands = [(c[0], value if c[1] in members else c[1], c[2]) for c in cands]
     # priority and conflicts
     order = {'spec': 0, 'title': 1, 'desc': 2}
     cands.sort(key=lambda c: order[c[0]])
@@ -285,8 +336,21 @@ def map_row(row, role, syn, nouns=None):
             continue
         sp[key] = val
         prov[key] = src
+    for key, entry in syn.items():
+        if sp.get(key): sp[key] = cut_within(entry, role, sp[key], sp, prov)
     conflict_bounds(sp, prov, conflicts, role, syn)
     return sp, prov, conflicts, notes_all
+
+
+def cut_within(entry, role, val, sp, prov):
+    """`within` {attr, roles}: a range cut to the part inside the range the TITLE gives in another attribute (no overlap: left as it is)"""
+    w = entry.get('within') or {}
+    b = sp.get(w.get('attr'))
+    if role in (w.get('roles') or []) and b and prov.get(w['attr']) == 'title':
+        lo, hi = max(val['lo'], b['lo']), min(val['hi'], b['hi'])
+        if lo < hi and (lo, hi) != (val['lo'], val['hi']):
+            return shape_apply(entry, [lo, hi], val.get('q'), {'$lo': lo, '$hi': hi})
+    return val
 
 
 def conflict_bounds(sp, prov, conflicts, role, syn):

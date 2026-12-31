@@ -94,6 +94,13 @@ want('enum', 'usb_ok', 'fits', 'USB-C'); want('enum', 'usb_block', 'block', 'Lig
 want('enum', 'nm_ok', 'fits'); want('enum', 'nm_bad', 'block', '385'); want('enum', 'nm_none', 'unknown'); want('enum', 'nm_tol', 'fits'); want('enum', 'h_ok', 'fits'); want('enum', 'h_bad', 'block'); want('enum', 'h_tol', 'fits'); want('enum', 'h_out', 'block')
 want('enum', 's_ok', 'fits'); want('enum', 's_bad', 'block'); want('enum', 's_swap', 'block')
 
+# ============ a predicate value with an offset: {"path": ..., "add": n} (a range end, «in the last 2 cm»)
+AD = {'main_slots': ['n'], 'rules': [{'id': 'end', 'slot': 'n', 'kind': 'table', 'basis': 'practice', 'roles': ['c'], 'cases': [
+    {'when': {'p': 'h.neck', 'gte': {'path': 'sp.hi', 'add': -2}}, 'lvl': 'warn', 'msg': 'Atenție: aproape de capăt.'},
+    {'when': {'p': 'h.neck', 'empty': False}, 'lvl': 'fits', 'msg': 'Se potrivește.'}]}]}
+group('offset', AD, [P('c', {'hi': 40}), P('c', {})], [('o_end', 0, {'neck': 38}), ('o_in', 0, {'neck': 37}), ('o_noprod', 1, {'neck': 90})])
+want('offset', 'o_end', 'warn'); want('offset', 'o_in', 'fits'); want('offset', 'o_noprod', 'fits')   # no value = the offset is no value either, never 0 - 2
+
 # ============ aggregation through SiteUX (block > unknown main > warn > fits; independent warning survives; label = LABELS)
 AG = {'main_slots': ['conn'], 'labels': {'conn': {'usbc': 'USB-C'}}, 'rules': [
     {'id': 'conn', 'slot': 'conn', 'kind': 'enum_fit', 'roles': ['cable'], 'basis': 'standard', 'host': 'h.conn', 'prod': 'sp.conn', 'labels': 'conn', 'msgs': {'fits': 'Conector {prod_lab}, ca al tău.', 'block': 'Nu se potrivește: alt conector.', 'missing_prod': 'Nu știm: pagina nu scrie conectorul.'}},
