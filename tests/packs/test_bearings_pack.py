@@ -123,7 +123,7 @@ def test_ports_labels_and_slots(pack):
 
 def test_fit_ports(pack):
     fp = {p['id'] for p in fit_ports(pack)}
-    assert fp == {'brg_code', 'brg_id', 'brg_od', 'brg_w', 'vb_profile', 'vb_len', 'seal_id', 'seal_od', 'seal_w', 'or_id', 'or_cs', 'tb_pitch', 'tb_len', 'tb_width'}
+    assert fp == {'brg_code', 'vb_profile', 'vb_len', 'seal_id', 'seal_od', 'seal_w', 'or_id', 'or_cs', 'tb_pitch', 'tb_len', 'tb_width'}
 
 
 def test_roles_are_in_the_catalogue_and_the_scope(pack):
