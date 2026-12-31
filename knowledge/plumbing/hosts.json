@@ -1,0 +1,67 @@
+{
+ "market": "plumbing",
+ "note": "Typical reference buyers for tests; values are what the person reads on the installation.",
+ "slots_of_the_market": [
+  "drain_mm",
+  "head_mount",
+  "pipe_od_mm",
+  "pipe_system",
+  "pipe_wall_mm",
+  "pump_len_mm",
+  "pump_thread",
+  "thread"
+ ],
+ "hosts": {
+  "Capăt 1/2 interior": {
+   "thread": "1/2_fi"
+  },
+  "Capăt 1/2 exterior": {
+   "thread": "1/2_fe"
+  },
+  "Capăt 3/4 exterior": {
+   "thread": "3/4_fe"
+  },
+  "Capăt 1 interior": {
+   "thread": "1_fi"
+  },
+  "Țeavă PEX 16x2": {
+   "pipe_system": "pex",
+   "pipe_od_mm": "16",
+   "pipe_wall_mm": 2
+  },
+  "Țeavă multistrat 20x2": {
+   "pipe_system": "multilayer",
+   "pipe_od_mm": "20",
+   "pipe_wall_mm": 2
+  },
+  "Țeavă PPR 20": {
+   "pipe_system": "ppr",
+   "pipe_od_mm": "20"
+  },
+  "Țeavă PPR 32": {
+   "pipe_system": "ppr",
+   "pipe_od_mm": "32"
+  },
+  "Țeavă cupru 22": {
+   "pipe_system": "copper",
+   "pipe_od_mm": "22"
+  },
+  "Calorifer M30x1,5": {
+   "head_mount": "m30x1.5"
+  },
+  "Calorifer Danfoss RA": {
+   "head_mount": "danfoss_ra"
+  },
+  "Pompă 180 mm, 1 1/2": {
+   "pump_len_mm": "180",
+   "pump_thread": "1 1/2"
+  },
+  "Canalizare HT 50": {
+   "drain_mm": "50"
+  },
+  "Canalizare 110": {
+   "drain_mm": "110"
+  }
+ },
+ "host_sources": {}
+}

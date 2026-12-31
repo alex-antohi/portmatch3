@@ -1,0 +1,1828 @@
+{
+ "version": 2,
+ "main_slots": [
+  "thread",
+  "system",
+  "od",
+  "head",
+  "pump_len",
+  "pump_thread",
+  "drain"
+ ],
+ "labels": {
+  "thread": {
+   "1/4_fi": "filet interior 1/4\"",
+   "1/4_fe": "filet exterior 1/4\"",
+   "3/8_fi": "filet interior 3/8\"",
+   "3/8_fe": "filet exterior 3/8\"",
+   "1/2_fi": "filet interior 1/2\"",
+   "1/2_fe": "filet exterior 1/2\"",
+   "3/4_fi": "filet interior 3/4\"",
+   "3/4_fe": "filet exterior 3/4\"",
+   "1_fi": "filet interior 1\"",
+   "1_fe": "filet exterior 1\"",
+   "1 1/4_fi": "filet interior 1 1/4\"",
+   "1 1/4_fe": "filet exterior 1 1/4\"",
+   "1 1/2_fi": "filet interior 1 1/2\"",
+   "1 1/2_fe": "filet exterior 1 1/2\"",
+   "2_fi": "filet interior 2\"",
+   "2_fe": "filet exterior 2\""
+  },
+  "pipe_system": {
+   "pex": "PEX",
+   "multilayer": "multistrat (PEX-AL-PEX)",
+   "ppr": "PPR",
+   "copper": "cupru",
+   "pe_rt": "PE-RT"
+  },
+  "pipe_od_mm": {
+   "12": "12 mm",
+   "14": "14 mm",
+   "15": "15 mm",
+   "16": "16 mm",
+   "17": "17 mm",
+   "18": "18 mm",
+   "20": "20 mm",
+   "22": "22 mm",
+   "25": "25 mm",
+   "26": "26 mm",
+   "28": "28 mm",
+   "32": "32 mm",
+   "35": "35 mm",
+   "40": "40 mm",
+   "42": "42 mm",
+   "50": "50 mm",
+   "54": "54 mm",
+   "63": "63 mm",
+   "75": "75 mm",
+   "90": "90 mm",
+   "110": "110 mm"
+  },
+  "head_mount": {
+   "m30x1.5": "M30x1,5",
+   "m28x1.5": "M28x1,5",
+   "danfoss_ra": "Danfoss RA",
+   "rav": "Danfoss RAV",
+   "ravl": "Danfoss RAVL"
+  },
+  "pump_len_mm": {
+   "130": "130 mm",
+   "180": "180 mm"
+  },
+  "pump_thread": {
+   "1": "1\"",
+   "1 1/4": "1 1/4\"",
+   "1 1/2": "1 1/2\"",
+   "2": "2\""
+  },
+  "drain_mm": {
+   "32": "32 mm",
+   "40": "40 mm",
+   "50": "50 mm",
+   "75": "75 mm",
+   "90": "90 mm",
+   "110": "110 mm",
+   "125": "125 mm",
+   "160": "160 mm"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează în stânga de ce te legi: filetul capătului tău, țeava, capul de calorifer, pompa sau canalizarea.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se compară cu acest produs."
+ },
+ "rules": [
+  {
+   "id": "thread_size",
+   "kind": "table",
+   "slot": "thread",
+   "roles": [
+    "threaded_fitting",
+    "pipe_fitting",
+    "ball_valve",
+    "flex_hose",
+    "radiator_valve"
+   ],
+   "basis": "standard",
+   "applies": {
+    "all": [
+     {
+      "p": "h.thread",
+      "empty": false
+     },
+     {
+      "any": [
+       {
+        "not": {
+         "p": "sp.th_na",
+         "empty": false
+        }
+       },
+       {
+        "p": "sp.th_mates",
+        "empty": false
+       },
+       {
+        "p": "sp.th_halves",
+        "empty": false
+       }
+      ]
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1/4_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1/4_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1/4_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1/4_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1/4_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1/4_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1/4_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1/4_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "3/8_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "3/8_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "3/8_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "3/8_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "3/8_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "3/8_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "3/8_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "3/8_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1/2_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1/2_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1/2_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1/2_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1/2_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1/2_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1/2_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1/2_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "3/4_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "3/4_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "3/4_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "3/4_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "3/4_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "3/4_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "3/4_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "3/4_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1 1/4_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/4_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/4_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1 1/4_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1 1/4_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/4_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/4_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1 1/4_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1 1/2_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/2_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/2_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1 1/2_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "1 1/2_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/2_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "1 1/2_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "1 1/2_fe"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "2_fi"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "2_fi"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "2_fe"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "2_fi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "p": "h.thread",
+           "eq": "2_fe"
+          },
+          {
+           "any": [
+            {
+             "p": "sp.th_mates",
+             "includes": "2_fe"
+            },
+            {
+             "p": "sp.th_mates",
+             "includes": "2_fi"
+            },
+            {
+             "p": "sp.th_halves",
+             "includes": "2_fe"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.flex_family",
+        "empty": false
+       },
+       {
+        "not": {
+         "p": "sp.th_mates",
+         "includes": {
+          "path": "h.thread"
+         }
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: racordul are și un capăt M10 sau M8 (de baterie). Compară ambele capete cu ce ai."
+    },
+    {
+     "when": {
+      "p": "sp.th_done",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: din titlul paginii nu se pot citi toate capetele filetate. Compară filetul din fișă cu al tău: {h.thread|lab:thread}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.th_mates",
+        "empty": true
+       },
+       {
+        "p": "sp.th_halves",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: din titlul paginii nu se pot citi toate capetele filetate. Compară filetul din fișă cu al tău: {h.thread|lab:thread}."
+    },
+    {
+     "when": {
+      "p": "sp.th_alias",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie mărimea ca 5/4 sau 6/4; noi o citim ca 1 1/4 sau 1 1/2, dar nu decidem pe baza ei. Verifică mărimea."
+    },
+    {
+     "lvl": "block",
+     "msg": "Nu se potrivește: piesa nu are niciun capăt filetat de mărimea ta ({h.thread|lab:thread})."
+    }
+   ],
+   "evidence_id": "iso228_scope",
+   "evidence_ids": [
+    "iso228_scope",
+    "iso228_parallel",
+    "iso7_designation",
+    "gardena_reducer",
+    "gardena_title",
+    "parker_parallel",
+    "parker_taper"
+   ],
+   "evidence_url": "https://committee.iso.org/standard/33777.html",
+   "evidence_quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
+   "src": {
+    "text": "Filetele de mărimi diferite nu se îmbină direct; se folosește o reducție."
+   }
+  },
+  {
+   "id": "thread_gender",
+   "kind": "table",
+   "slot": "thread",
+   "roles": [
+    "threaded_fitting",
+    "pipe_fitting",
+    "ball_valve",
+    "flex_hose",
+    "radiator_valve"
+   ],
+   "basis": "standard",
+   "applies": {
+    "all": [
+     {
+      "p": "h.thread",
+      "empty": false
+     },
+     {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/4_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1/4_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1/4_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1/4_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/4_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1/4_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1/4_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1/4_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/8_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "3/8_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "3/8_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "3/8_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/8_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "3/8_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "3/8_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "3/8_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/2_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1/2_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1/2_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1/2_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/2_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1/2_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1/2_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1/2_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/4_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "3/4_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "3/4_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "3/4_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/4_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "3/4_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "3/4_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "3/4_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/4_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/4_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/4_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1 1/4_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/4_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/4_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/4_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1 1/4_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/2_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/2_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/2_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1 1/2_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/2_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/2_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "1 1/2_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "1 1/2_fe"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "2_fi"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "2_fi"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "2_fe"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "2_fi"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "2_fe"
+         },
+         {
+          "any": [
+           {
+            "p": "sp.th_mates",
+            "includes": "2_fe"
+           },
+           {
+            "p": "sp.th_mates",
+            "includes": "2_fi"
+           },
+           {
+            "p": "sp.th_halves",
+            "includes": "2_fe"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.th_mates",
+      "includes": {
+       "path": "h.thread"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: piesa are un capăt pereche pentru {h.thread|lab:thread} (după titlul paginii)."
+    },
+    {
+     "when": {
+      "p": "sp.th_halves",
+      "includes": {
+       "path": "h.thread"
+      }
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina are mărimea ta, dar nu spune clar dacă acel capăt are filet interior sau exterior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.flex_family",
+        "empty": false
+       },
+       {
+        "not": {
+         "p": "sp.th_mates",
+         "includes": {
+          "path": "h.thread"
+         }
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: racordul are și un capăt M10 sau M8 (de baterie). Compară ambele capete cu ce ai."
+    },
+    {
+     "when": {
+      "p": "sp.th_done",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: din titlul paginii nu se pot citi toate capetele filetate. Compară filetul din fișă cu al tău: {h.thread|lab:thread}."
+    },
+    {
+     "when": {
+      "p": "sp.th_alias",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie mărimea ca 5/4 sau 6/4; noi o citim ca 1 1/4 sau 1 1/2, dar nu decidem pe baza ei. Verifică mărimea."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/4_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1/4_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/8_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "3/8_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/2_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1/2_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/4_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "3/4_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/4_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1 1/4_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/2_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1 1/2_fe"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "2_fi"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "2_fe"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: capătul tău și capătul piesei au amândouă filet interior. Îți trebuie un niplu între ele sau o piesă cu filet exterior."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/4_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1/4_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/8_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "3/8_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1/2_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1/2_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "3/4_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "3/4_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/4_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1 1/4_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "1 1/2_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "1 1/2_fi"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.thread",
+          "eq": "2_fe"
+         },
+         {
+          "p": "sp.th_mates",
+          "includes": "2_fi"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: capătul tău și capătul piesei au amândouă filet exterior. Îți trebuie o mufă între ele sau o piesă cu filet interior."
+    },
+    {
+     "lvl": "unknown",
+     "msg": "Nu știm: din titlul paginii nu se pot citi toate capetele filetate. Compară filetul din fișă cu al tău: {h.thread|lab:thread}."
+    }
+   ],
+   "evidence_id": "iso228_parallel",
+   "evidence_ids": [
+    "iso228_parallel",
+    "wiki_mating"
+   ],
+   "evidence_url": "https://committee.iso.org/standard/33777.html",
+   "evidence_quote": "Both internal and external threads are parallel threads",
+   "src": {
+    "text": "Un filet exterior intră într-unul interior; două capete de același fel nu se înșurubează."
+   }
+  },
+  {
+   "id": "pipe_system",
+   "kind": "table",
+   "slot": "system",
+   "roles": [
+    "pipe",
+    "pipe_fitting",
+    "ball_valve"
+   ],
+   "basis": "practice",
+   "applies": {
+    "all": [
+     {
+      "p": "h.pipe_system",
+      "empty": false
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pipe_system",
+        "empty": false
+       },
+       {
+        "p": "sp.exp_od",
+        "empty": false
+       }
+      ]
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.pipe_system",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune pentru ce fel de țeavă este."
+    },
+    {
+     "when": {
+      "p": "sp.pipe_system",
+      "includes": {
+       "path": "h.pipe_system"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: pagina numește felul tău de țeavă ({h.pipe_system|lab:pipe_system})."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.pipe_system",
+          "eq": "pex"
+         },
+         {
+          "p": "sp.pipe_system",
+          "includes": "multilayer"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.pipe_system",
+          "eq": "multilayer"
+         },
+         {
+          "p": "sp.pipe_system",
+          "includes": "pex"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: PEX și multistrat au pereți diferiți. Folosește piesa numai dacă producătorul ei numește țeava ta."
+    },
+    {
+     "lvl": "warn",
+     "msg": "Atenție: piesa este pentru alt fel de țeavă decât a ta ({h.pipe_system|lab:pipe_system}). Metoda de îmbinare poate fi alta (sudură, presare, lipire)."
+    }
+   ],
+   "evidence_id": "uponor_only_fittings",
+   "evidence_ids": [
+    "uponor_only_fittings",
+    "ppi_no_fusion",
+    "wiki_pex_melt",
+    "uponor_no_weld",
+    "ppi_pp_fused",
+    "ppi_pp_adapters",
+    "wavin_ppr_join"
+   ],
+   "evidence_url": "https://brandportal.uponor.com/m/6d4469ffc2e21f47/original/TI-PEX-tap-water-heating-UK-1142163.pdf",
+   "evidence_quote": "Only use fittings recommended by Uponor",
+   "src": {
+    "text": "Producătorii cer piese făcute pentru țeava lor."
+   }
+  },
+  {
+   "id": "pipe_od",
+   "kind": "table",
+   "slot": "od",
+   "roles": [
+    "pipe",
+    "pipe_fitting",
+    "ball_valve"
+   ],
+   "basis": "physical",
+   "applies": {
+    "all": [
+     {
+      "p": "h.pipe_od_mm",
+      "empty": false
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pipe_od_mm",
+        "empty": false
+       },
+       {
+        "not": {
+         "p": "sp.od_na",
+         "empty": false
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.pipe_od_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar diametrul exterior al țevii."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.pipe_od_mm",
+        "includes": {
+         "path": "h.pipe_od_mm"
+        }
+       },
+       {
+        "any": [
+         {
+          "p": "sp.pipe_system",
+          "empty": true
+         },
+         {
+          "p": "h.pipe_system",
+          "empty": true
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: diametrul {h.pipe_od_mm} mm apare pe pagină, dar felul țevii nu este cunoscut de ambele părți."
+    },
+    {
+     "when": {
+      "p": "sp.pipe_od_mm",
+      "includes": {
+       "path": "h.pipe_od_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: diametrul {h.pipe_od_mm} mm al țevii tale apare pe pagină."
+    },
+    {
+     "when": {
+      "p": "sp.od_open",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: este o piesă redusă, iar pagina scrie un singur diametru."
+    },
+    {
+     "lvl": "block",
+     "msg": "Nu se potrivește: pagina scrie alt diametru exterior decât {h.pipe_od_mm} mm."
+    }
+   ],
+   "evidence_id": "wavin_tigris_od",
+   "evidence_ids": [
+    "wavin_tigris_od",
+    "henco_wall_ml",
+    "henco_wall_pex",
+    "wavin_ppr_od",
+    "wieland_1057"
+   ],
+   "evidence_url": "https://mediahub.wavin.com/m/7587ff75fe5c6594/original/WAVIN-TIGRIS-K1-Press-fit-system.pdf",
+   "evidence_quote": "complete range in the dimensions 16, 20, 25, 32, 40, 50 and 63 mm.",
+   "src": {
+    "text": "Piesa se face pentru un diametru exterior anume al țevii."
+   }
+  },
+  {
+   "id": "pipe_wall",
+   "kind": "table",
+   "slot": "wall",
+   "roles": [
+    "pipe",
+    "pipe_fitting"
+   ],
+   "basis": "physical",
+   "applies": {
+    "all": [
+     {
+      "p": "h.pipe_wall_mm",
+      "empty": false
+     },
+     {
+      "any": [
+       {
+        "p": "sp.pipe_system",
+        "includes": "pex"
+       },
+       {
+        "p": "sp.pipe_system",
+        "includes": "multilayer"
+       }
+      ]
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.pipe_wall_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune grosimea peretelui țevii."
+    },
+    {
+     "when": {
+      "p": "sp.pipe_wall_mm",
+      "eq": {
+       "path": "h.pipe_wall_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: grosimea peretelui este cea a țevii tale."
+    },
+    {
+     "lvl": "warn",
+     "msg": "Atenție: pagina scrie alt perete ({sp.pipe_wall_mm} mm) decât al țevii tale ({h.pipe_wall_mm} mm). Verifică tabelul producătorului."
+    }
+   ],
+   "evidence_id": "henco_wall_pex",
+   "evidence_ids": [
+    "henco_wall_pex",
+    "uponor_only_fittings",
+    "henco_wall_ml",
+    "wavin_wall_table"
+   ],
+   "evidence_url": "https://www.henco.be/en/42p",
+   "evidence_quote": "Suitable for Henco PEX pipes measuring 16 x 1.5 mm in diameter",
+   "src": {
+    "text": "Fitingul de sertizare se alege după diametru și perete."
+   }
+  },
+  {
+   "id": "head_mount",
+   "kind": "table",
+   "slot": "head",
+   "roles": [
+    "thermo_head"
+   ],
+   "basis": "physical",
+   "applies": {
+    "p": "h.head_mount",
+    "empty": false
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.head_mount",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar cum se prinde capul (de exemplu M30x1,5 sau Danfoss RA)."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "h.head_mount",
+        "eq": "m28x1.5"
+       },
+       {
+        "p": "sp.head_mount",
+        "eq": "m28x1.5"
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: M28x1,5 diferă între producători. Verifică marca robinetului."
+    },
+    {
+     "when": {
+      "p": "sp.head_mount",
+      "eq": {
+       "path": "h.head_mount"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: aceeași prindere ({h.head_mount|lab:head_mount})."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "h.head_mount",
+          "eq": "m30x1.5"
+         },
+         {
+          "p": "sp.head_mount",
+          "eq": "danfoss_ra"
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "h.head_mount",
+          "eq": "danfoss_ra"
+         },
+         {
+          "p": "sp.head_mount",
+          "eq": "m30x1.5"
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: M30x1,5 și Danfoss RA sunt prinderi diferite. Există adaptoare de la producători, care se cumpără separat."
+    },
+    {
+     "lvl": "warn",
+     "msg": "Atenție: prinderea de pe pagină ({sp.head_mount|lab:head_mount}) nu este cea a ta ({h.head_mount|lab:head_mount}). De obicei trebuie un adaptor."
+    }
+   ],
+   "evidence_id": "imi_adapters",
+   "evidence_ids": [
+    "imi_adapters",
+    "imi_m30",
+    "imi_ra_row",
+    "danfoss_redia_variants",
+    "danfoss_eco_ra",
+    "danfoss_raxk",
+    "herz_m30"
+   ],
+   "evidence_url": "https://assets.imi-hydronic.com/Documents/Catalogues/English_International/PDF_low/Thermostatic_head_K_EN_lq.pdf",
+   "evidence_quote": "Adapters and models with direct connections enable mounting onto thermostatic valve bodies",
+   "src": {
+    "text": "Capul se montează pe robinetul cu aceeași prindere sau cu adaptor."
+   }
+  },
+  {
+   "id": "pump_len",
+   "kind": "table",
+   "slot": "pump_len",
+   "roles": [
+    "circ_pump"
+   ],
+   "basis": "practice",
+   "applies": {
+    "p": "h.pump_len_mm",
+    "empty": false
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.pump_len_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune lungimea de montaj a pompei."
+    },
+    {
+     "when": {
+      "p": "sp.pump_len_mm",
+      "eq": {
+       "path": "h.pump_len_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: lungimea de montaj este {h.pump_len_mm} mm."
+    },
+    {
+     "when": {
+      "p": "sp.pump_len_mm",
+      "lt": {
+       "path": "h.pump_len_mm"
+      }
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pompa este mai scurtă decât spațiul tău. Poate fi nevoie de o piesă de prelungire."
+    },
+    {
+     "lvl": "warn",
+     "msg": "Atenție: pompa este mai lungă ({sp.pump_len_mm} mm) decât spațiul tău ({h.pump_len_mm} mm). Verifică dacă încape în instalație."
+    }
+   ],
+   "evidence_id": "wilo_adaptor",
+   "evidence_ids": [
+    "wilo_adaptor",
+    "grundfos_len",
+    "wilo_guide_len"
+   ],
+   "evidence_url": "https://wilo.com/gb/en/Products/en/accessory/threaded-adapter-r",
+   "evidence_quote": "threaded adaptors are used for compensation of the port-to-port length",
+   "src": {
+    "text": "Diferența de lungime la o pompă mai scurtă se compensează cu piese de prelungire."
+   }
+  },
+  {
+   "id": "pump_thread",
+   "kind": "table",
+   "slot": "pump_thread",
+   "roles": [
+    "circ_pump"
+   ],
+   "basis": "standard",
+   "applies": {
+    "p": "h.pump_thread",
+    "empty": false
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.pump_thread",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie filetul de racord al pompei. DN singur nu spune filetul."
+    },
+    {
+     "when": {
+      "p": "sp.pump_thread",
+      "eq": {
+       "path": "h.pump_thread"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: filetul de racord este cel al tău ({h.pump_thread|lab:pump_thread})."
+    },
+    {
+     "when": {
+      "p": "sp.th_alias",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina scrie mărimea ca 5/4 sau 6/4; verifică filetul pompei."
+    },
+    {
+     "lvl": "block",
+     "msg": "Nu se potrivește: pompa are alt filet de racord ({sp.pump_thread|lab:pump_thread}) decât al tău ({h.pump_thread|lab:pump_thread})."
+    }
+   ],
+   "evidence_id": "grundfos_dn_g",
+   "evidence_ids": [
+    "grundfos_dn_g",
+    "wilo_inlet"
+   ],
+   "evidence_url": "https://digitalassets.reecegroup.com.au/m/34c82896de7b65c4/original/Installation-Instructions-Grudnfos-Alpha-1-Installation-Owners-Manual.pdf",
+   "evidence_quote": "(15 = G 1, 25 = G 1 1/2, 32 = G 2)",
+   "src": {
+    "text": "Racordurile olandeze se potrivesc numai cu filetul pompei de aceeași mărime."
+   }
+  },
+  {
+   "id": "drain_mm",
+   "kind": "table",
+   "slot": "drain",
+   "roles": [
+    "drain_part"
+   ],
+   "basis": "physical",
+   "applies": {
+    "p": "h.drain_mm",
+    "empty": false
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.drain_mm",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar diametrul de canalizare."
+    },
+    {
+     "when": {
+      "p": "sp.drain_mm",
+      "includes": {
+       "path": "h.drain_mm"
+      }
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: diametrul {h.drain_mm} mm apare pe pagină."
+    },
+    {
+     "when": {
+      "p": "sp.drain_open",
+      "empty": false
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: este o piesă redusă sau o ramificație, iar pagina scrie un singur diametru."
+    },
+    {
+     "lvl": "block",
+     "msg": "Nu se potrivește: diametrul nu este {h.drain_mm} mm. Între diametre diferite se folosește o reducție."
+    }
+   ],
+   "evidence_id": "marley_reducer",
+   "evidence_ids": [
+    "marley_reducer",
+    "dibt_reducer",
+    "ostendorf_reducer"
+   ],
+   "evidence_url": "https://marley.de/en/products/ht-internal-reduction",
+   "evidence_quote": "reducer for connecting HT pipes DN 75 to pipe ends DN 110.",
+   "src": {
+    "text": "Între diametre diferite se pune o reducție."
+   }
+  }
+ ]
+}

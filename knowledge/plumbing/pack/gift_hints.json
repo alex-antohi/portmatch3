@@ -1,0 +1,18 @@
+{
+ "note": "every part depends on the installation of the person who gets it",
+ "host_roles": [
+  "threaded_fitting",
+  "pipe_fitting",
+  "pipe",
+  "ball_valve",
+  "flex_hose",
+  "radiator_valve",
+  "thermo_head",
+  "circ_pump",
+  "drain_part"
+ ],
+ "host_brands": [],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "Un lanț, un fir sau un disc depinde de unealta celui care îl primește. Află întâi pasul, grosimea, zalele sau prinderea."
+}

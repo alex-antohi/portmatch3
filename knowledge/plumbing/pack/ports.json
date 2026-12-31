@@ -1,0 +1,231 @@
+[
+ {
+  "key": "thread",
+  "kind": "enum",
+  "label_ro": "capătul tău filetat: mărime și fel (interior sau exterior)",
+  "label_product_ro": "filetul capetelor, cu mărime și fel",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.flex_hose": "offer",
+   "plumbing.pipe_fitting": "offer",
+   "plumbing.radiator_valve": "offer",
+   "plumbing.threaded_fitting": "offer"
+  }
+ },
+ {
+  "key": "th_mates",
+  "kind": "enum",
+  "label_ro": "capetele filetate care se leagă de piesă",
+  "label_product_ro": "filetul capetelor, cu mărime și fel",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.flex_hose": "offer",
+   "plumbing.pipe_fitting": "offer",
+   "plumbing.radiator_valve": "offer",
+   "plumbing.threaded_fitting": "offer"
+  }
+ },
+ {
+  "key": "th_halves",
+  "kind": "enum",
+  "label_ro": "mărimea de filet fără fel cunoscut",
+  "label_product_ro": "mărimea de filet, fără fel",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.flex_hose": "offer",
+   "plumbing.pipe_fitting": "offer",
+   "plumbing.radiator_valve": "offer",
+   "plumbing.threaded_fitting": "offer"
+  }
+ },
+ {
+  "key": "th_done",
+  "kind": "enum",
+  "label_ro": "toate capetele filetate au fost citite",
+  "label_product_ro": "toate capetele filetate citite",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.flex_hose": "offer",
+   "plumbing.pipe_fitting": "offer",
+   "plumbing.radiator_valve": "offer",
+   "plumbing.threaded_fitting": "offer"
+  }
+ },
+ {
+  "key": "th_alias",
+  "kind": "enum",
+  "label_ro": "mărime scrisă 5/4 sau 6/4",
+  "label_product_ro": "mărime scrisă 5/4 sau 6/4",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.circ_pump": "offer",
+   "plumbing.flex_hose": "offer",
+   "plumbing.pipe_fitting": "offer",
+   "plumbing.radiator_valve": "offer",
+   "plumbing.threaded_fitting": "offer"
+  }
+ },
+ {
+  "key": "th_na",
+  "kind": "enum",
+  "label_ro": "piesa nu are filet",
+  "label_product_ro": "piesă fără filet",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "od_na",
+  "kind": "enum",
+  "label_ro": "piesa nu se leagă de o țeavă",
+  "label_product_ro": "piesă fără capăt pentru țeavă",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer"
+  }
+ },
+ {
+  "key": "flex_family",
+  "kind": "enum",
+  "label_ro": "capătul de baterie (M10 sau M8)",
+  "label_product_ro": "capăt de baterie (M10, M8)",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.flex_hose": "offer"
+  }
+ },
+ {
+  "key": "pipe_system",
+  "kind": "enum",
+  "label_ro": "felul țevii tale (PEX, multistrat, PPR, cupru, PE-RT)",
+  "label_product_ro": "felul de țeavă",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.pipe": "offer",
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "pipe_od_mm",
+  "kind": "enum",
+  "unit": "mm",
+  "label_ro": "diametrul exterior al țevii tale",
+  "label_product_ro": "diametrul exterior al țevii",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.ball_valve": "offer",
+   "plumbing.pipe": "offer",
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "exp_od",
+  "kind": "enum",
+  "label_ro": "piesa se leagă de o țeavă",
+  "label_product_ro": "piesă pentru țeavă",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.pipe": "offer",
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "od_open",
+  "kind": "enum",
+  "label_ro": "piesă redusă cu un diametru nespus",
+  "label_product_ro": "al doilea diametru al reducției",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "pipe_wall_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "grosimea peretelui țevii tale",
+  "label_product_ro": "grosimea peretelui țevii",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.pipe": "offer",
+   "plumbing.pipe_fitting": "offer"
+  }
+ },
+ {
+  "key": "head_mount",
+  "kind": "enum",
+  "label_ro": "prinderea capului pe robinetul tău de calorifer",
+  "label_product_ro": "prinderea capului termostatic",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.thermo_head": "offer"
+  }
+ },
+ {
+  "key": "pump_len_mm",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "distanța dintre racordurile pompei vechi",
+  "label_product_ro": "lungimea de montaj a pompei",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.circ_pump": "offer"
+  }
+ },
+ {
+  "key": "pump_thread",
+  "kind": "enum",
+  "label_ro": "filetul de racord al pompei tale vechi",
+  "label_product_ro": "filetul de racord al pompei",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.circ_pump": "offer"
+  }
+ },
+ {
+  "key": "drain_mm",
+  "kind": "enum",
+  "unit": "mm",
+  "label_ro": "diametrul țevii tale de canalizare",
+  "label_product_ro": "diametrul de canalizare",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.drain_part": "offer"
+  }
+ },
+ {
+  "key": "drain_open",
+  "kind": "enum",
+  "label_ro": "piesă de canalizare cu un diametru nespus",
+  "label_product_ro": "al doilea diametru al piesei de canalizare",
+  "side": "product",
+  "fit_mode": "exact",
+  "types": {
+   "plumbing.drain_part": "offer"
+  }
+ }
+]

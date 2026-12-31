@@ -1,0 +1,36 @@
+[
+ [
+  "Fitinguri și țevi",
+  [
+   "threaded_fitting",
+   "pipe_fitting",
+   "pipe"
+  ]
+ ],
+ [
+  "Robinete și racorduri",
+  [
+   "ball_valve",
+   "flex_hose"
+  ]
+ ],
+ [
+  "Calorifere",
+  [
+   "radiator_valve",
+   "thermo_head"
+  ]
+ ],
+ [
+  "Pompe",
+  [
+   "circ_pump"
+  ]
+ ],
+ [
+  "Canalizare",
+  [
+   "drain_part"
+  ]
+ ]
+]

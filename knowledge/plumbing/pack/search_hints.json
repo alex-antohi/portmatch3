@@ -1,0 +1,10 @@
+[
+ {
+  "re": "\\bgaz\\b|\\bgpl\\b|aragaz|butelie",
+  "msg": "Piesele pentru gaz nu sunt în această verificare."
+ },
+ {
+  "re": "\\bdn\\s?\\d+",
+  "msg": "DN nu este mărimea filetului. Caută filetul în țoli (de exemplu 1/2 sau 3/4)."
+ }
+]

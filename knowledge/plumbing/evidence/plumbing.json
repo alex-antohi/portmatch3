@@ -1,0 +1,478 @@
+{
+ "market": "plumbing",
+ "note": "Public pages only, GET only, read 2026-12-31. Every quote checked by script against the saved page text (whitespace collapsed, at most 14 words). level = what the quote helps to support; the rule level is in plumbing_facts.md.",
+ "quotes": [
+  {
+   "id": "iso228_scope",
+   "url": "https://committee.iso.org/standard/33777.html",
+   "domain": "committee.iso.org",
+   "quote": "fastening pipe threads, thread sizes 1/16 to 6 inclusive",
+   "rules": [
+    "thread_size"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "abstract of ISO 228-1; names the G size series, not a mismatch"
+  },
+  {
+   "id": "iso228_parallel",
+   "url": "https://committee.iso.org/standard/33777.html",
+   "domain": "committee.iso.org",
+   "quote": "Both internal and external threads are parallel threads",
+   "rules": [
+    "thread_size",
+    "thread_gender"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "iso7_designation",
+   "url": "https://committee.iso.org/standard/20819.html",
+   "domain": "committee.iso.org",
+   "quote": "Specified the designation and lays down the dimensions and tolerances of pipe threads.",
+   "rules": [
+    "thread_size"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "R threads (ISO 7)"
+  },
+  {
+   "id": "gardena_reducer",
+   "url": "https://www.gardena.com/int/products/watering/technical-fittings/brass-threaded-nipple-reduced-26-5-mm-g-3-4-33-3-mm-g-1/901105501",
+   "domain": "gardena.com",
+   "quote": "It is used to reduce the thread, e.g. with pumps.",
+   "rules": [
+    "thread_size"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "a G 1 to G 3/4 change needs a reducing part"
+  },
+  {
+   "id": "gardena_title",
+   "url": "https://www.gardena.com/int/products/watering/technical-fittings/brass-threaded-nipple-reduced-26-5-mm-g-3-4-33-3-mm-g-1/901105501",
+   "domain": "gardena.com",
+   "quote": "Brass Threaded Nipple, reduced 26,5 mm (G 3/4\") / 33,3 mm (G 1\")",
+   "rules": [
+    "thread_size"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "G size to outside diameter"
+  },
+  {
+   "id": "wiki_mating",
+   "url": "https://en.wikipedia.org/wiki/British_Standard_Pipe",
+   "domain": "en.wikipedia.org",
+   "quote": "mating an external (male) thread with an internal (female) thread",
+   "rules": [
+    "thread_gender"
+   ],
+   "level": "block",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "parker_parallel",
+   "url": "https://www.parker.com/content/dam/Parker-com/Literature/LPCE/product-experience/_common/Fitting-Threads.pdf",
+   "domain": "parker.com",
+   "quote": "these threads fit in matching parallel ports",
+   "rules": [
+    "thread_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "about BSPP"
+  },
+  {
+   "id": "parker_taper",
+   "url": "https://www.parker.com/content/dam/Parker-com/Literature/LPCE/product-experience/_common/Fitting-Threads.pdf",
+   "domain": "parker.com",
+   "quote": "these threads fit in matching parallel or taper ports.",
+   "rules": [
+    "thread_size"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "about BSPT: R male in G female is correct"
+  },
+  {
+   "id": "ppi_no_fusion",
+   "url": "https://www.plasticpipe.org/common/Uploaded%20files/Technical/PEX%20Plumbing%20Design%20Installation%20Guide%20Third%20Edition_Ch5.pdf",
+   "domain": "plasticpipe.org",
+   "quote": "PEX tubing cannot be joined by solvent cementing or typical heat fusion methods.",
+   "rules": [
+    "pipe_system"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "trade body; supports PEX pipe vs welded (PPR) fitting"
+  },
+  {
+   "id": "wiki_pex_melt",
+   "url": "https://en.wikipedia.org/wiki/Cross-linked_polyethylene",
+   "domain": "en.wikipedia.org",
+   "quote": "cannot be processed in the melt anymore",
+   "rules": [
+    "pipe_system"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "uponor_no_weld",
+   "url": "https://www.uponor.com/en-ca/customer-support/faq",
+   "domain": "uponor.com",
+   "quote": "No welding or soldering",
+   "rules": [
+    "pipe_system"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "about Uponor Ecoflex (PEX) pipe; a benefit statement, weak"
+  },
+  {
+   "id": "ppi_pp_fused",
+   "url": "https://www.plasticpipe.org/BuildingConstruction/Publications/FAQs-about-PP-Piping-Systems",
+   "domain": "plasticpipe.org",
+   "quote": "Joints are typically heat-fused, following industry practices described below",
+   "rules": [
+    "pipe_system"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "PP-R joint method"
+  },
+  {
+   "id": "ppi_pp_adapters",
+   "url": "https://www.plasticpipe.org/BuildingConstruction/Publications/FAQs-about-PP-Piping-Systems",
+   "domain": "plasticpipe.org",
+   "quote": "PP manufacturers offer threaded adapter fittings for direct connection to CPVC, PEX",
+   "rules": [
+    "pipe_system"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "PP to PEX goes through a transition fitting"
+  },
+  {
+   "id": "wavin_ppr_join",
+   "url": "https://mediahub.wavin.com/m/367f4fa673383eb/original/Installation-manual-Ekoplastik-PPR-system.pdf",
+   "domain": "mediahub.wavin.com",
+   "quote": "The Ekoplastik pipeline system can be coupled by welding or",
+   "rules": [
+    "pipe_system"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "sentence goes on: mechanic coupling; so press is not forbidden in words"
+  },
+  {
+   "id": "uponor_only_fittings",
+   "url": "https://brandportal.uponor.com/m/6d4469ffc2e21f47/original/TI-PEX-tap-water-heating-UK-1142163.pdf",
+   "domain": "brandportal.uponor.com",
+   "quote": "Only use fittings recommended by Uponor",
+   "rules": [
+    "pipe_system",
+    "pipe_wall"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "henco_wall_ml",
+   "url": "https://www.henco.be/en/42p",
+   "domain": "henco.be",
+   "quote": "Suitable for Henco multilayer pipes measuring 16 x 2.0 mm in diameter",
+   "rules": [
+    "pipe_wall",
+    "pipe_od"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "henco_wall_pex",
+   "url": "https://www.henco.be/en/42p",
+   "domain": "henco.be",
+   "quote": "Suitable for Henco PEX pipes measuring 16 x 1.5 mm in diameter",
+   "rules": [
+    "pipe_wall",
+    "pipe_od"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "wavin_wall_table",
+   "url": "https://mediahub.wavin.com/m/2371ccc85f7c1178/original/Data-sheet-Tigris-K1.pdf",
+   "domain": "mediahub.wavin.com",
+   "quote": "Wall thickness pipe (mm)",
+   "rules": [
+    "pipe_wall"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "heading of the Tigris K1 wall table"
+  },
+  {
+   "id": "wavin_tigris_od",
+   "url": "https://mediahub.wavin.com/m/7587ff75fe5c6594/original/WAVIN-TIGRIS-K1-Press-fit-system.pdf",
+   "domain": "mediahub.wavin.com",
+   "quote": "complete range in the dimensions 16, 20, 25, 32, 40, 50 and 63 mm.",
+   "rules": [
+    "pipe_od"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Wavin press system sizes"
+  },
+  {
+   "id": "wavin_ppr_od",
+   "url": "https://mediahub.wavin.com/m/367f4fa673383eb/original/Installation-manual-Ekoplastik-PPR-system.pdf",
+   "domain": "mediahub.wavin.com",
+   "quote": "sizes (external pipe diameter is shown):",
+   "rules": [
+    "pipe_od"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "wieland_1057",
+   "url": "https://wieland.com/da/content/download/20932/file/Product-catalog-Plumbing-Heating-ACR-and-Medical-Copper-Tubes.pdf",
+   "domain": "wieland.com",
+   "quote": "Tube design as per EN 1057, quality assured",
+   "rules": [
+    "pipe_od"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "copper sizes are standard outside diameters"
+  },
+  {
+   "id": "imi_m30",
+   "url": "https://assets.imi-hydronic.com/Documents/Catalogues/English_International/PDF_low/Thermostatic_head_K_EN_lq.pdf",
+   "domain": "assets.imi-hydronic.com",
+   "quote": "thermostatic valve bodies and radiators with integrated valves which have an M30x1.5",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "imi_adapters",
+   "url": "https://assets.imi-hydronic.com/Documents/Catalogues/English_International/PDF_low/Thermostatic_head_K_EN_lq.pdf",
+   "domain": "assets.imi-hydronic.com",
+   "quote": "Adapters and models with direct connections enable mounting onto thermostatic valve bodies",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "other makers need an adapter or a direct model"
+  },
+  {
+   "id": "imi_ra_row",
+   "url": "https://assets.imi-hydronic.com/Documents/Catalogues/English_International/PDF_low/Thermostatic_head_K_EN_lq.pdf",
+   "domain": "assets.imi-hydronic.com",
+   "quote": "Danfoss RA (Ø≈20 mm) *) 4024052297016 9702-24.700",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "adapter for Danfoss RA; * not on radiators with integrated valves"
+  },
+  {
+   "id": "danfoss_redia_variants",
+   "url": "https://assets.danfoss.com/documents/latest/614797/AI578736586138en-000101.pdf",
+   "domain": "assets.danfoss.com",
+   "quote": "Variants with M30x1.5 connection for radiator valves and radiators with integrated valves",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Danfoss sells a separate M30 variant beside the RA variant"
+  },
+  {
+   "id": "danfoss_eco_ra",
+   "url": "https://assets.danfoss.com/documents/latest/211252/AI231586403273en-GB0401.pdf",
+   "domain": "assets.danfoss.com",
+   "quote": "Adapter for RA valves 014G0251",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Danfoss Eco: RA body needs its adapter"
+  },
+  {
+   "id": "danfoss_raxk",
+   "url": "https://assets.danfoss.com/documents/71302/AI105386402683en-010301.pdf",
+   "domain": "assets.danfoss.com",
+   "quote": "for all valves with M30 x 1.5 connection",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "herz_m30",
+   "url": "https://www.herzvalves.com/cms_upload/pages/files/1690_ds_7260_d_h_thermostat_1000.pdf",
+   "domain": "herzvalves.com",
+   "quote": "is screwed directly onto the M 30 x 1.5 connection thread",
+   "rules": [
+    "head_mount"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "wilo_adaptor",
+   "url": "https://wilo.com/gb/en/Products/en/accessory/threaded-adapter-r",
+   "domain": "wilo.com",
+   "quote": "threaded adaptors are used for compensation of the port-to-port length",
+   "rules": [
+    "pump_len"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "shorter pump: extension pieces"
+  },
+  {
+   "id": "grundfos_len",
+   "url": "https://digitalassets.reecegroup.com.au/m/34c82896de7b65c4/original/Installation-Instructions-Grudnfos-Alpha-1-Installation-Owners-Manual.pdf",
+   "domain": "digitalassets.reecegroup.com.au",
+   "quote": "Port-to-port length [mm]",
+   "rules": [
+    "pump_len"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Grundfos ALPHA1 manual on a distributor host"
+  },
+  {
+   "id": "wilo_guide_len",
+   "url": "https://wilo.com/gb/en/Support/Selection-and-configuration/Replacement-guide/en/grundfos/grundfos-alpha-1",
+   "domain": "wilo.com",
+   "quote": "Port-to-port length l0",
+   "rules": [
+    "pump_len"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Wilo replacement guide lists 130 and 180"
+  },
+  {
+   "id": "grundfos_dn_g",
+   "url": "https://digitalassets.reecegroup.com.au/m/34c82896de7b65c4/original/Installation-Instructions-Grudnfos-Alpha-1-Installation-Owners-Manual.pdf",
+   "domain": "digitalassets.reecegroup.com.au",
+   "quote": "(15 = G 1, 25 = G 1 1/2, 32 = G 2)",
+   "rules": [
+    "pump_thread"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "DN to pump thread"
+  },
+  {
+   "id": "wilo_inlet",
+   "url": "https://wilo.com/gb/en/Support/Selection-and-configuration/Replacement-guide/en/grundfos/grundfos-alpha-1",
+   "domain": "wilo.com",
+   "quote": "Inlet connection G 1 [3] G 1½ [6] G 2 [3]",
+   "rules": [
+    "pump_thread"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "marley_reducer",
+   "url": "https://marley.de/en/products/ht-internal-reduction",
+   "domain": "marley.de",
+   "quote": "reducer for connecting HT pipes DN 75 to pipe ends DN 110.",
+   "rules": [
+    "drain_mm"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "dibt_reducer",
+   "url": "https://www.dibt.de/pdf_storage/2020/Z-42.1-452(1.42.1-8!20).pdf",
+   "domain": "dibt.de",
+   "quote": "Nennweite DN 110/75 und DN 110/50",
+   "rules": [
+    "drain_mm"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "German building approval of an inner reducer; validity period ends 2025"
+  },
+  {
+   "id": "ostendorf_reducer",
+   "url": "https://www.ostendorf-kunststoffe.com/en/downloads/product-data/",
+   "domain": "ostendorf-kunststoffe.com",
+   "quote": "HTsafeR Reducer, eccentric DN/OD 110/50",
+   "rules": [
+    "drain_mm"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  }
+ ]
+}

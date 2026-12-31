@@ -1,0 +1,17 @@
+{
+ "th_mates": {
+  "pipe_fitting": {
+   "th_na": "no"
+  }
+ },
+ "pipe_od_mm": {
+  "ball_valve": {
+   "od_na": "no"
+  }
+ },
+ "pipe_system": {
+  "ball_valve": {
+   "od_na": "no"
+  }
+ }
+}

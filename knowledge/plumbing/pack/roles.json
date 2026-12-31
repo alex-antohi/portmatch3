@@ -1,0 +1,17 @@
+{
+ "consumable": [
+  "plumbing.pipe"
+ ],
+ "host": [],
+ "component": [
+  "plumbing.threaded_fitting",
+  "plumbing.pipe_fitting",
+  "plumbing.ball_valve",
+  "plumbing.flex_hose",
+  "plumbing.radiator_valve",
+  "plumbing.thermo_head",
+  "plumbing.circ_pump",
+  "plumbing.drain_part"
+ ],
+ "tool": []
+}

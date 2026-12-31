@@ -1554,6 +1554,46 @@
    "id": "memory_card",
    "label_ro": "Carduri de memorie",
    "family": "photo"
+  },
+  {
+   "id": "pipe_fitting",
+   "label_ro": "Fitinguri pentru țeavă",
+   "family": "plumbing"
+  },
+  {
+   "id": "pipe",
+   "label_ro": "Țevi (PEX, multistrat, PPR, cupru)",
+   "family": "plumbing"
+  },
+  {
+   "id": "ball_valve",
+   "label_ro": "Robinete cu bilă pentru apă",
+   "family": "plumbing"
+  },
+  {
+   "id": "flex_hose",
+   "label_ro": "Racorduri flexibile pentru apă",
+   "family": "plumbing"
+  },
+  {
+   "id": "radiator_valve",
+   "label_ro": "Robinete de calorifer",
+   "family": "plumbing"
+  },
+  {
+   "id": "thermo_head",
+   "label_ro": "Capete termostatice",
+   "family": "plumbing"
+  },
+  {
+   "id": "circ_pump",
+   "label_ro": "Pompe de circulație",
+   "family": "plumbing"
+  },
+  {
+   "id": "drain_part",
+   "label_ro": "Țevi și piese de canalizare",
+   "family": "plumbing"
   }
  ]
 }

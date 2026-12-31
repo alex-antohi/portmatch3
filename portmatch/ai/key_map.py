@@ -84,6 +84,7 @@ def plan(site_dir):
     ports = []
     for a in attrs:
         e = syn.get(a) or {}
+        if e.get('no_ai'): continue   # see claude_read.plan
         f = {'attr': a, 'label': lab.get(a) or a.replace('_', ' '), 'kind': 'enum' if e.get('type') == 'enum' else 'number'}
         if f['kind'] == 'enum': f['allowed'] = sorted((e.get('enum') or {}).keys())
         ports.append(f)

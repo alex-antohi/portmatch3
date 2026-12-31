@@ -1,0 +1,100 @@
+[
+ {
+  "id": "plumbing.join_thread",
+  "goal_ro": "Leg două capete filetate",
+  "phrases_ro": [
+   "niplu",
+   "mufa",
+   "reductie filetata"
+  ],
+  "slots": [
+   {
+    "role": "threaded_fitting",
+    "node_ids": [
+     "plumbing.threaded_fitting"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "plumbing.pipe_join",
+  "goal_ro": "Leg o țeavă de un capăt",
+  "phrases_ro": [
+   "fiting pex",
+   "fiting multistrat",
+   "fiting ppr",
+   "fiting cupru"
+  ],
+  "slots": [
+   {
+    "role": "pipe_fitting",
+    "node_ids": [
+     "plumbing.pipe_fitting"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "plumbing.new_head",
+  "goal_ro": "Cap termostatic nou pentru calorifer",
+  "phrases_ro": [
+   "cap termostatic"
+  ],
+  "slots": [
+   {
+    "role": "thermo_head",
+    "node_ids": [
+     "plumbing.thermo_head"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "plumbing.new_pump",
+  "goal_ro": "Schimb pompa de circulație",
+  "phrases_ro": [
+   "pompa circulatie",
+   "pompa recirculare"
+  ],
+  "slots": [
+   {
+    "role": "circ_pump",
+    "node_ids": [
+     "plumbing.circ_pump"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "plumbing.drain",
+  "goal_ro": "Leg sau prelungesc canalizarea",
+  "phrases_ro": [
+   "teava ht",
+   "teava kg",
+   "cot canalizare"
+  ],
+  "slots": [
+   {
+    "role": "drain_part",
+    "node_ids": [
+     "plumbing.drain_part"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

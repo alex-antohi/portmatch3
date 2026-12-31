@@ -1,0 +1,116 @@
+{
+ "drop": "\\bgaz\\b|\\bgpl\\b|butelie|aragaz|\\bdistribuitor|\\bcartus|\\baerator|\\bperlator|\\b(?:reductor|regulator)\\w*\\s+(?:de\\s+)?presiune|\\bsifon|coltar[^|]*\\bx\\s?10(?!\\d)|\\bpe\\s?-?(?:80|100)\\b|electrofuz|electrosud|\\bpehd\\b|aer\\s+comprimat|hidraulic|\\bauto\\b|(?:spalat|curatat)\\w*\\s+(?:cu\\s+)?(?:inalta\\s+)?presiune|profi-?air|ventilati|irigat|aspersor|picurat|gradina|^(?:set\\s+(?:de\\s+)?)?(?:cleste|falci|bac|dispozitiv|scula|foarfec\\w*|calibrator|presa|trusa|cheie|chei|garnitur\\w*|oring|o-ring|colier\\w*|clips\\w*|clema|bratara|suport|izolatie|surub\\w*|diblu|teflon|canepa|pasta|banda|adeziv|fir\\s+de)\\b|jgheab|burlan|\\bwaterkit\\b|polietilena(?!\\s+reticulat)\\b.*\\bpn|^(?:cot|teu|racord|mufa|dop|reductie|adaptor)\\s+(?:\\w+\\s+)?pe\\s+\\d\\d\\b|\\bfara\\s+(?:\\w+\\s+){0,2}pompa|rozet\\w*\\s+de\\s+reglaj|^(?!.*(?:pex|pe-x|multistrat|pexal|cupru|eurocon|alpex|henco|teava din)).*\\bcompresiune\\b|\\bsolar\\w*|automatizare|controler|presostat|fluxostat",
+ "categories": [
+  {
+   "re": "^(?!.*\\bapa\\b).*(?:\\bgaz\\b|\\bgpl\\b|butelie|aragaz)",
+   "role": "drop"
+  }
+ ],
+ "title": [
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?)?(?:\\d+\\s*(?:x\\s*)?)?(?:cap(?:ete)?\\s+(?:de\\s+)?(?:termostat|electronic)\\w*|termostat\\w*\\s+(?:de\\s+)?(?:radiator|calorifer))",
+   "role": "thermo_head",
+   "unless": "robinet"
+  },
+  {
+   "re": "\\b(?:robinet\\w*|ventil\\w*)\\b.*\\b(?:radiator\\w*|calorifer\\w*)\\b|\\b(?:robinet|ventil)\\w*\\s+(?:(?:de\\s+)?(?:colt|drept|coltar)\\w*\\s+)?(?:termostat\\w*|de\\s+tur\\b|tur\\b|de\\s+retur|retur)",
+   "role": "radiator_valve",
+   "unless": "aerisi|golire|umplere|^cheie|boiler|^cap\\b"
+  },
+  {
+   "re": "\\bpomp[ae]\\w*\\b.*\\b(?:circulati\\w*|recircula\\w*)",
+   "role": "circ_pump",
+   "unless": "^(?:racord|robinet|set|kit|garnitura|olandez|cablu|flansa|motor|izolatie|piese|adaptor|prelungitor|suport|carcasa|rotor)|controler|automatizare|grup\\b"
+  },
+  {
+   "re": "^(?:set\\s+(?:de\\s+)?)?(?:\\d\\s*x\\s*)?(?:racord\\w*|furtun\\w*|tub)\\s+(?:\\w+\\s+){0,2}flexibil",
+   "role": "flex_hose",
+   "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b"
+  },
+  {
+   "re": "^(?=.*\\b(?:ht|pp|kg|pvc|canalizare|scurgere)\\b)(?=.*\\b(?:teava|tub|cot|teu|ramificati\\w*|reductie|mufa|dop|capac|piesa|curatire|clapeta|compensator|mans\\w*|bifurcati\\w*)\\b)",
+   "role": "drain_part",
+   "unless": "\\bpp\\s?-?r\\b|masina|compresiune|presiune|lipire|ventilati|flexibil|extensibil|\\brigola|gratar|sifon|cablu|electric|condens|robinet"
+  },
+  {
+   "re": "\\brobinet\\w*\\b.*\\b(?:bila|sfer\\w*|trecere|fluture)\\b",
+   "role": "ball_valve",
+   "unless": "coltar|clapeta|echilibr|ventil|siguranta|\\bcada\\b|chiuveta|lavoar|\\bwc\\b|masina|spalat|^(?!robinet|set|mini)"
+  },
+  {
+   "re": "^racord\\s+(?:de\\s+)?apa\\b.*(?:monocomanda|\\d{3}\\s?mm)",
+   "role": "flex_hose"
+  },
+  {
+   "re": "^(?:colac\\s+|bara\\s+)?(?:teava|tevi|tub)\\b(?=.*\\b(?:pex\\w*|pe-x\\w*|pert|pe-rt|multistrat|multilayer|ppr|pp-r|cupru)\\b)",
+   "role": "pipe",
+   "unless": "flexibil|izolat\\w*\\s+pentru|copex|gofrat|protectie|riflat|^tub\\s+izol"
+  },
+  {
+   "re": "^(?=.*\\b(?:niplu|nipel|mufa|mufe|cot|teu|reductie|dop|olandez|racord\\w*|prelungitor|cruce|semiolandez|adaptor\\w*|element|fiting\\w*|conector|piesa)\\b)(?=.*(?:\\b(?:pex\\w*|pe-x\\w*|ppr|pp-r|cupru|multistrat\\w*|pert|pe-rt|rautitan|alpex(?:-duo)?)\\b|press\\b|presare|sertiz\\w*|compresiune|impingere|\\bpush|eurocon|de\\s+lipit|sudura|(?<![\\d/.,])(?:16|18|20|26|32)\\s?[x×]\\s?(?:2(?![\\d/])|2[.,]0|3(?![\\d/.,])|1/2|3/4|16|18|20|26|32)))",
+   "role": "pipe_fitting",
+   "unless": "flexibil|furtun|^robinet"
+  },
+  {
+   "re": "^(?:set\\s+)?(?:[\\w-]+\\s+){0,2}(?:niplu|nipel|mufa|mufe|cot|teu|reductie|dop|olandez|racord\\w*|prelungitor|cruce|semiolandez|adaptor\\w*|element)\\b(?=.*(?:\\d/\\d|\\bf\\.?[ie]\\b|filet|[\"“”″]|\\'\\'|\\btol\\b))",
+   "role": "threaded_fitting",
+   "unless": "flexibil|furtun|cablu|electric|scurgere|\\bsonda\\b|\\bsenzor|\\brobinet|monocomanda"
+  }
+ ],
+ "veto": [
+  {
+   "role": "threaded_fitting",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "pipe_fitting",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "pipe",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "ball_valve",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "flex_hose",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "radiator_valve",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "thermo_head",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "circ_pump",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  },
+  {
+   "role": "drain_part",
+   "re": ".",
+   "page_re": "(?:pentru|instalati\\w*\\s+de)\\s+(?:gaz\\b|gpl|aragaz)|\\bgpl\\b|butelie|aragaz|\\bde\\s+gaz\\b",
+   "to": "drop"
+  }
+ ]
+}

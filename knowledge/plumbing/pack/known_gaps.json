@@ -1,0 +1,32 @@
+[
+ {
+  "kind": "data",
+  "intent": "plumbing.join_thread",
+  "detail": "Filetul se citește numai din titlu; fișa și descrierea nu se folosesc pentru filet."
+ },
+ {
+  "kind": "data",
+  "intent": "plumbing.join_thread",
+  "detail": "Un capăt fără felul filetului în titlu rămâne necunoscut."
+ },
+ {
+  "kind": "data",
+  "intent": "plumbing.new_pump",
+  "detail": "DN singur nu dă filetul pompei."
+ },
+ {
+  "kind": "evidence",
+  "intent": "plumbing.pipe_join",
+  "detail": "Nicio sursă de producător nu spune că un fel de țeavă nu intră în fitingul altui fel: doar avertisment."
+ },
+ {
+  "kind": "scope",
+  "intent": "plumbing.join_thread",
+  "detail": "Gaz, distribuitoare, sifoane, baterii și scule nu sunt în pachet."
+ },
+ {
+  "kind": "evidence",
+  "intent": "plumbing.new_pump",
+  "detail": "Vasele de expansiune nu sunt cercetate (rezervă)."
+ }
+]

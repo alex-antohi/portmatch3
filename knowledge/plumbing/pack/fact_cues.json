@@ -1,0 +1,30 @@
+{
+ "units": [
+  "mm",
+  "m",
+  "bar",
+  "tol",
+  "toli",
+  "grade"
+ ],
+ "cues": [
+  "\\bfilet\\w*|\\bf\\.?[ie]\\b|\\d/\\d|\\btol\\w*",
+  "\\bpex\\w*|multistrat|\\bppr\\b|\\bcupru\\b|diametr\\w*|perete",
+  "m30|m28|danfoss|\\bra\\b|lungime|montaj|racord"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "thread, pipe, head, pump and drain cues"
+}

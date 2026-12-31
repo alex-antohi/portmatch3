@@ -86,3 +86,10 @@ def test_a_run_that_checks_no_shop_is_not_an_all_clear(tmp_path, monkeypatch, ca
     monkeypatch.setattr(paths, 'SHOPS', tmp_path)
     assert ai.main(['uncovered', 'nobuild', '--out', str(tmp_path / 'u.json')]) == 2
     assert 'not checked' in capsys.readouterr().out
+
+
+def test_a_port_marked_no_ai_is_never_asked(tmp_path, monkeypatch):
+    b = make_build(tmp_path / 'build'); pack = CR.load_pack('craft')
+    marked = dict(pack, attr_synonyms=dict(pack['attr_synonyms'], fibre=dict(pack['attr_synonyms']['fibre'], no_ai=True)))
+    monkeypatch.setattr(CR, 'load_pack', lambda m: marked); monkeypatch.setattr(K, '_pack', lambda d: marked)
+    assert CR.plan(b)[0] == [] and [p for p in K.plan(b)['ports'] if p['attr'] == 'fibre'] == []

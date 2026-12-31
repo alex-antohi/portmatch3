@@ -1,0 +1,27 @@
+[
+ {
+  "rule": "thread_size",
+  "text": "5/4 = 1 1/4 și 6/4 = 1 1/2 sunt scrieri presupuse.",
+  "why": "Nu există citat; o valoare citită așa nu blochează niciodată."
+ },
+ {
+  "rule": "pipe_system",
+  "text": "PEX cu piesă de sudură sau PPR cu piesă de presare: doar avertisment.",
+  "why": "Nu există sursă de producător pentru blocare."
+ },
+ {
+  "rule": "pump_len",
+  "text": "Pompa mai lungă decât spațiul: doar avertisment.",
+  "why": "Nicio sursă nu o spune."
+ },
+ {
+  "rule": "head_mount",
+  "text": "Alte perechi de prinderi decât M30 și Danfoss RA: doar avertisment.",
+  "why": "O singură sursă."
+ },
+ {
+  "rule": "pipe_wall",
+  "text": "Alt perete: doar avertisment.",
+  "why": "Nu există propoziția «nu se potrivește»."
+ }
+]

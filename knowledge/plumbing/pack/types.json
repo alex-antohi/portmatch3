@@ -1,0 +1,138 @@
+[
+ {
+  "id": "plumbing.threaded_fitting",
+  "name_ro": "Fiting cu filet",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "th_alias",
+   "th_done",
+   "th_halves",
+   "th_mates",
+   "thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.pipe_fitting",
+  "name_ro": "Fiting pentru țeavă",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "exp_od",
+   "od_open",
+   "pipe_od_mm",
+   "pipe_system",
+   "pipe_wall_mm",
+   "th_alias",
+   "th_done",
+   "th_halves",
+   "th_mates",
+   "th_na",
+   "thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.pipe",
+  "name_ro": "Țeavă (PEX, multistrat, PPR, cupru)",
+  "role": "consumable",
+  "aliases_ro": [],
+  "ports": [
+   "exp_od",
+   "pipe_od_mm",
+   "pipe_system",
+   "pipe_wall_mm"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.ball_valve",
+  "name_ro": "Robinet cu bilă pentru apă",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "od_na",
+   "pipe_od_mm",
+   "pipe_system",
+   "th_alias",
+   "th_done",
+   "th_halves",
+   "th_mates",
+   "thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.flex_hose",
+  "name_ro": "Racord flexibil pentru apă",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "flex_family",
+   "th_alias",
+   "th_done",
+   "th_halves",
+   "th_mates",
+   "thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.radiator_valve",
+  "name_ro": "Robinet de calorifer",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "head_mount",
+   "th_alias",
+   "th_done",
+   "th_halves",
+   "th_mates",
+   "thread"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.thermo_head",
+  "name_ro": "Cap termostatic",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "head_mount"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.circ_pump",
+  "name_ro": "Pompă de circulație",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "pump_len_mm",
+   "pump_thread",
+   "th_alias"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "plumbing.drain_part",
+  "name_ro": "Țeavă sau piesă de canalizare",
+  "role": "component",
+  "aliases_ro": [],
+  "ports": [
+   "drain_mm",
+   "drain_open"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

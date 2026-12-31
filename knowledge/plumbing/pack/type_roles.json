@@ -1,0 +1,11 @@
+{
+ "threaded_fitting": "threaded_fitting",
+ "pipe_fitting": "pipe_fitting",
+ "pipe": "pipe",
+ "ball_valve": "ball_valve",
+ "flex_hose": "flex_hose",
+ "radiator_valve": "radiator_valve",
+ "thermo_head": "thermo_head",
+ "circ_pump": "circ_pump",
+ "drain_part": "drain_part"
+}

@@ -1,0 +1,20 @@
+{
+ "thread": "filetul capetelor, cu mărime și fel",
+ "th_mates": "filetul capetelor, cu mărime și fel",
+ "th_halves": "mărimea de filet, fără fel",
+ "th_done": "toate capetele filetate citite",
+ "th_alias": "mărime scrisă 5/4 sau 6/4",
+ "th_na": "piesă fără filet",
+ "od_na": "piesă fără capăt pentru țeavă",
+ "flex_family": "capăt de baterie (M10, M8)",
+ "pipe_system": "felul de țeavă",
+ "pipe_od_mm": "diametrul exterior al țevii",
+ "exp_od": "piesă pentru țeavă",
+ "od_open": "al doilea diametru al reducției",
+ "pipe_wall_mm": "grosimea peretelui țevii",
+ "head_mount": "prinderea capului termostatic",
+ "pump_len_mm": "lungimea de montaj a pompei",
+ "pump_thread": "filetul de racord al pompei",
+ "drain_mm": "diametrul de canalizare",
+ "drain_open": "al doilea diametru al piesei de canalizare"
+}

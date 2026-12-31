@@ -263,6 +263,7 @@ def plan(site_dir):
         # the ports the page reading left open: still missing, OR filled by an earlier ai_read (export_data puts the reading in products.json).
         # Leaving the ai_read ones out changed the job's fields, so importing the same answers again dropped them as «not asked» (n06).
         miss = [a for a, v in p['ports'].items() if v['source'] in ('missing', 'ai_read') and a not in conflicted]
+        miss = [a for a in miss if not ((pack.get('attr_synonyms') or {}).get(a) or {}).get('no_ai')]   # `no_ai`: a port whose value is not the word on the page (the thread the buyer must have): a reader would give the page's word
         if not miss: continue
         text = page_text(row)
         jobs.append({'id': p['id'], 'role': p['role'], 'fields': port_fields(miss, pack), 'text': text,
