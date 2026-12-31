@@ -508,3 +508,105 @@ def test_a_42_volt_part_never_fits_a_48_volt_track(pack):
         url = [r['url'][len(shop['url_base']):] for r in rows]
         res = run.evaluate(p, [{'u': url[0], 'host': {'track_sys': 'magnetic48'}}, {'u': url[1], 'host': {'dc_volt': '24', 'need_w': 72}}])
     assert [x['lvl'] for x in res] == ['warn', 'block']
+
+
+# ---------------------------------------------------------------- review round 1
+@pytest.mark.parametrize('title,desc', [
+    ('DRIVER 105W 12V AC IP68', ''),
+    ('Sursa de alimentare 100W 12V IP67 piscina', 'Intrare 220-240V AC si iesirea de 12V AC.'),
+    ('Sursa 100W', 'Tensiune iesire: AC 24V'),
+])
+def test_an_ac_output_is_not_a_dc_voltage(title, desc):
+    assert 'drv_volt' not in one(title, 'led_driver', desc=desc), title
+
+
+def test_the_ac_input_is_not_an_ac_output():
+    for d in ('Intrare 220-240V AC, iesire 12V DC.', 'Intrare: AC 230V. Iesire: DC 12V.', 'Intrare 100-240V AC. Iesire 12V DC.'):
+        assert one('Sursa LED 100W', 'led_driver', desc=d).get('drv_volt') == '12', d
+
+
+def test_two_maximum_widths_are_unknown():
+    for desc, spec in (('Pentru banda LED cu latimea maxima de 10mm. | pentru banda LED max 12mm', None),
+                       ('pentru banda LED max 12mm', {'Latime maxima banda LED': '10 mm'}),
+                       ('Compatibil cu benzi LED de pana la 10 mm latime. | Compatibil cu benzi LED pana la 12mm', None)):
+        assert 'channel_w_mm' not in one('Profil aluminiu 2m', 'strip_profile', spec, desc), desc
+
+
+@pytest.mark.parametrize('desc,spec,want', [
+    ('Pentru benzi LED cu o lățime de până la 10 mm.', None, 10),
+    ('Pentru benzi LED cu o lățime maximă de 14 mm.', None, 14),
+    ('Pentru bandă LED până la 12.5 mm', None, 12.5),
+    ('Pentru banda LED max. 20 mm.', None, 20),
+    ('Ideal pentru benzi LED (max. 12 mm).', None, 12),
+    ('benzi LED latime ≤ 10 mm', None, 10),
+    ('', {'Latime maxima LED': '24 mm'}, 24),
+    ('', {'Latime maxima banda LED': '10 mm'}, 10),
+    ('Compatibil cu 2 benzi LED de pana la 12.5 mm sau 3 de 8 mm', None, None),
+    ('Lățime profil: 30 mm, lățime interioară de 10,2 mm', None, None),
+])
+def test_channel_width_forms(desc, spec, want):
+    assert one('Profil aluminiu 2m', 'strip_profile', spec, desc).get('channel_w_mm') == want, desc
+
+
+@pytest.mark.parametrize('desc,want', [
+    ('max. 5×40W (becuri neincluse) E27', 40), ('2xGU10 LED max. 8W', 8), ('1xG9 Max 25W', 25), ('1xR7s max 200W Halogen', 200),
+    ('Soclu: E27 | Putere maxima bec: 40W', 40), ('Soclu: GU10 | Puterea maximă a becului: 35W', 35),
+    ('Dulie E27, un bec LED de maximum 12W', 12), ('E27 | Bec – 7x max 7w', 7), ('E27 | Bec – max 12w A60', 12),
+    ('Socluri E27, fiecare suportând o putere maximă de 60W.', 60), ('E27, de pana la 60W fiecare', 60),
+    ('4 x GU10 | Putere maximă: 40W', None), ('Soclu E27, bec LED maxim 30W in total', None),
+])
+def test_max_watts_review_forms(desc, want):
+    assert one('Plafoniera', 'socket_luminaire', desc=desc).get('lamp_max_w') == want, desc
+
+
+@pytest.mark.parametrize('title,want', [
+    ('DRIVER LED 0-60W 24V SLIM', 60), ('DRIVER LED 15-150W 24V', 150), ('Sursa de alimentare LED 24V/72W 3A', 72),
+])
+def test_supply_watts_forms(title, want):
+    assert one(title, 'led_driver').get('driver_w') == want, title
+
+
+def test_dissipated_power_is_not_the_supply_power():
+    assert one('Sursa 24V 240W', 'led_driver', {'Putere disipata': '25 W'}).get('driver_w') == 240
+
+
+def test_strip_volt_forms():
+    assert one('Banda LED digitala WS2812B', 'led_strip', {'Tensiune': '5V DC'}).get('strip_volt') == '5'
+    d = 'Tensiune de iesire a transformatorului: DC 12V, intrare 220V.'
+    assert one('Banda LED 9.6W', 'led_strip', {'Tensiune intrare': '12V'}, d).get('strip_volt') == '12'
+    assert one('Banda LED COB 220V', 'led_strip').get('strip_volt') == '230'
+
+
+@pytest.mark.parametrize('title', ['Transformator de curent 50/5A', 'KIT BANDA LED RGB 14.4W IP65 12V'])
+def test_review_role_faults(title):
+    assert role_of(title) in ('drop', 'uncertain'), title
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_review_false_fits_stay_stopped(pack):
+    from portmatch.engine import bundle, run
+    cases = [   # (role, title, host, level)
+        ('bulb', 'Bec LED E27 12W 12V', {'lamp_base': 'E27'}, 'warn'),
+        ('bulb', 'Bec LED E27 8W 24V', {'lamp_base': 'E27', 'lamp_w': 10}, 'warn'),
+        ('bulb', 'Bec LED E27 9W 230V', {'lamp_base': 'E27'}, 'fits'),
+        ('bulb', 'Bec LED MR16 12V GU5.3 5W', {'lamp_base': 'GU5.3'}, 'fits'),
+        ('bulb', 'Bec G4 12V 2W', {'lamp_base': 'G4'}, 'fits'),
+        ('bulb', 'Bec LED E27 12W 12V', {'lamp_base': 'E27', 'lamp_volt': '12'}, 'fits'),
+        ('led_driver', 'Sursa 5V 40A 200W', {'need_w': 30}, 'warn'),
+        ('led_driver', 'Sursa 48V 200W', {'need_w': 30}, 'warn'),
+        ('led_driver', 'Sursa 12V 200W', {'need_w': 30}, 'warn'),
+        ('led_driver', 'Sursa LED 200W', {'need_w': 30}, 'unknown'),
+        ('led_driver', 'DRIVER 105W 12V AC IP68', {'dc_volt': '12', 'need_w': 30}, 'unknown'),
+    ]
+    rows = [R(i, c[1]) for i, c in enumerate(cases)]
+    roles = {str(i): c[0] for i, c in enumerate(cases)}
+    mapped, _ = map_attrs.map_all(rows, pack, roles)
+    shop = {'url_base': 'https://shop.example.test/', 'domain': 'shop.example.test', 'pack': MARKET}
+    data, _ = make_data.build_data(rows, roles, mapped, pack, shop, {r['id']: 'title' for r in rows})
+    js = bundle.bundle(data, pack, make_config.build_config(data, pack, shop))
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'engine.js'
+        p.write_text(js, encoding='utf-8')
+        res = run.evaluate(p, [{'u': r['url'][len(shop['url_base']):], 'host': c[2]} for r, c in zip(rows, cases)])
+    wrong = [(c, r.get('lvl'), r.get('parts')) for c, r in zip(cases, res) if r.get('lvl') != c[3]]
+    assert not wrong, '\n'.join(map(str, wrong))

@@ -82,6 +82,62 @@
     },
     {
      "when": {
+      "all": [
+       {
+        "p": "p.r",
+        "eq": "bulb"
+       },
+       {
+        "p": "sp.lamp_volt",
+        "in": [
+         "12",
+         "24"
+        ]
+       },
+       {
+        "p": "h.lamp_volt",
+        "empty": true
+       },
+       {
+        "p": "sp.lamp_base",
+        "in": [
+         "E27",
+         "E14",
+         "E12",
+         "E40",
+         "B22",
+         "GU10"
+        ]
+       },
+       {
+        "any": [
+         {
+          "p": "sp.lamp_base",
+          "eq": {
+           "path": "h.lamp_base"
+          }
+         },
+         {
+          "all": [
+           {
+            "p": "sp.lamp_base",
+            "eq": "GU10"
+           },
+           {
+            "p": "h.lamp_base",
+            "eq": "GZ10"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: soclul {sp.lamp_base} intră, dar becul cere {sp.lamp_volt} V, nu 230 V."
+    },
+    {
+     "when": {
       "p": "sp.lamp_base",
       "eq": {
        "path": "h.lamp_base"
@@ -497,6 +553,60 @@
    "src": {
     "text": "the total output of the LED Strip must not exceed the maximum output (ledvance)",
     "url": "https://www.ledvance.com/00_Free_To_Use/asset-13195065_led_strip_brochure_2024.pdf"
+   }
+  },
+  {
+   "id": "driver_volt_ask",
+   "kind": "table",
+   "slot": "need_w",
+   "roles": [
+    "led_driver"
+   ],
+   "basis": "safety",
+   "applies": {
+    "all": [
+     {
+      "p": "h.need_w",
+      "truthy": true
+     },
+     {
+      "p": "h.dc_volt",
+      "empty": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "p": "sp.drv_volt",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu scrie clar ce tensiune continuă dă sursa."
+    },
+    {
+     "when": {
+      "p": "sp.drv_volt",
+      "truthy": true
+     },
+     "lvl": "warn",
+     "msg": "Atenție: sursa dă {sp.drv_volt} V. Banda ta trebuie să fie tot de {sp.drv_volt} V."
+    }
+   ],
+   "evidence_ids": [
+    "wave-24on12",
+    "popp-volt",
+    "elv-12dc",
+    "paul-ac",
+    "paul-dc",
+    "etc-wave"
+   ],
+   "evidence_id": "wave-24on12",
+   "evidence_url": "https://www.waveformlighting.com/home-residential/troubleshooting-led-strip-problems",
+   "evidence_quote": "your power supply is 12V DC, it will not work with a 24V",
+   "src": {
+    "text": "your power supply is 12V DC, it will not work with a 24V (waveformlighting)",
+    "url": "https://www.waveformlighting.com/home-residential/troubleshooting-led-strip-problems"
    }
   },
   {

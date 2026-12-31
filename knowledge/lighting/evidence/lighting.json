@@ -116,7 +116,8 @@
    "domain": "waveformlighting.com",
    "quote": "your power supply is 12V DC, it will not work with a 24V",
    "rules": [
-    "volt"
+    "volt",
+    "driver_volt_ask"
    ],
    "level": "block",
    "source_kind": "maker",
@@ -129,7 +130,8 @@
    "domain": "d.otto.de",
    "quote": "Selecting an unsuitable operating voltage may cause serious damage",
    "rules": [
-    "volt"
+    "volt",
+    "driver_volt_ask"
    ],
    "level": "block",
    "source_kind": "maker",
@@ -142,7 +144,8 @@
    "domain": "media.elv.com",
    "quote": "die eine Gleichspannung (DC) von 12 V zum Betrieb",
    "rules": [
-    "volt"
+    "volt",
+    "driver_volt_ask"
    ],
    "level": "block",
    "source_kind": "maker",
@@ -155,7 +158,8 @@
    "domain": "en.paulmann.com",
    "quote": "output an alternating current (AC) of 12 V.",
    "rules": [
-    "volt"
+    "volt",
+    "driver_volt_ask"
    ],
    "level": "warn",
    "source_kind": "maker",
@@ -168,7 +172,8 @@
    "domain": "en.paulmann.com",
    "quote": "These ballasts output 12 v of direct current (DC)",
    "rules": [
-    "volt"
+    "volt",
+    "driver_volt_ask"
    ],
    "level": "warn",
    "source_kind": "maker",
@@ -181,7 +186,8 @@
    "domain": "support.etcconnect.com",
    "quote": "Some of them output a high-frequency chopped waveform which may cause damage",
    "rules": [
-    "volt"
+    "volt",
+    "driver_volt_ask"
    ],
    "level": "warn",
    "source_kind": "maker",

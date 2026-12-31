@@ -60,3 +60,12 @@ emergency lamps, neon flex, and luminaires with a fixed LED module.
 - A Eurostandard title without a phase word has no track value (the page can carry the text of another product).
 - A supply with two output voltages is unknown. 5 V and 42 V are values, so they block a 12/24 V strip. An auxiliary 5 V output is not read.
 - E12 is a new base (at least 3 products).
+
+## Review round 1
+
+- An AC output («12V AC», «AC 24V») and a constant power supply give no DC voltage (unknown). The AC input is not an output.
+- `base`: a 12 V or 24 V bulb with a mains base (E27, E14, E12, E40, B22, GU10) warns when the buyer gives no voltage.
+- `driver_volt_ask` is a helper of `driver_power`: a buyer who gives only a power never gets a clean fit. The supply voltage is named (warn) or unknown.
+- `channel_w_mm`: two different maximum widths on one page are unknown. A value for two or three strips side by side is not read.
+- `strip_volt` reads 5 V. A 230 V mention near a transformer or a 12/24 V value is not the strip voltage.
+- Open (engine): a sentence «compatibil cu benzi LED de pana la N mm» is dropped as a sentence about another product.
