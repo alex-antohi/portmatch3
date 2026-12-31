@@ -1,0 +1,21 @@
+{
+ "note": "every part depends on the machine of the person who gets it",
+ "host_roles": [
+  "bearing",
+  "o_ring",
+  "oil_seal",
+  "timing_belt",
+  "v_belt"
+ ],
+ "host_brands": [
+  "skf",
+  "fag",
+  "timken",
+  "optibelt",
+  "rubena",
+  "gates"
+ ],
+ "vehicle_makes": [],
+ "unknown_price": "show with the note «preț necunoscut: nu putem verifica bugetul»; never hide",
+ "none_ro": "O piesă de schimb depinde de utilajul celui care o primește. Află întâi măsurile piesei vechi."
+}

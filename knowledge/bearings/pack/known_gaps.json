@@ -1,0 +1,27 @@
+[
+ {
+  "kind": "no_role",
+  "intent": "bearings.new_bearing",
+  "detail": "Housed units and inserts (UC, UCF, YET), clutch release bearings, wheel hub kits and inch sets have no role."
+ },
+ {
+  "kind": "no_role",
+  "intent": "bearings.new_bearing",
+  "detail": "Roller chains and circlips are cut from round 1."
+ },
+ {
+  "kind": "no_data",
+  "intent": "bearings.new_bearing",
+  "detail": "A code gives no d, D, B: sizes are read only when printed. A code on a page without the word «rulment» or a known brand before it is not read."
+ },
+ {
+  "kind": "no_data",
+  "intent": "bearings.new_vbelt",
+  "detail": "A width without profile letters («17x2500») never gives a fit. Inch lengths (B98) are not read."
+ },
+ {
+  "kind": "no_data",
+  "intent": "bearings.new_tbelt",
+  "detail": "Inch pitch codes (XL, L, H) and poly-V belts are not read."
+ }
+]

@@ -1,0 +1,2201 @@
+{
+ "version": 2,
+ "main_slots": [
+  "size",
+  "profile",
+  "length",
+  "cs",
+  "id"
+ ],
+ "labels": {
+  "brg_seal": {
+   "open": "deschis",
+   "zz": "ZZ (capace metalice)",
+   "2rs": "2RS (garnituri de cauciuc)"
+  },
+  "brg_prefix": {
+   "none": "fără litere în față",
+   "nu": "NU",
+   "nj": "NJ",
+   "nup": "NUP",
+   "n": "N"
+  },
+  "vb_profile": {
+   "spz": "SPZ",
+   "spa": "SPA",
+   "spb": "SPB",
+   "spc": "SPC",
+   "xpz": "XPZ",
+   "xpa": "XPA",
+   "xpb": "XPB",
+   "ax": "AX",
+   "bx": "BX",
+   "cx": "CX",
+   "z": "Z",
+   "a": "A",
+   "b": "B",
+   "c": "C",
+   "avx10": "AVX10",
+   "avx13": "AVX13"
+  },
+  "vb_len_kind": {
+   "li": "Li (interioară)",
+   "ld": "Ld / Lw / Lp (primitivă)",
+   "la": "La (exterioară)"
+  },
+  "seal_type": {
+   "tc": "TC",
+   "sc": "SC",
+   "tb": "TB",
+   "ta": "TA",
+   "sb": "SB",
+   "vc": "VC",
+   "vb": "VB",
+   "ba": "BA",
+   "tcn": "TCN",
+   "tg": "TG"
+  },
+  "seal_mat": {
+   "nbr": "NBR",
+   "fkm": "FKM (Viton)",
+   "epdm": "EPDM",
+   "vmq": "silicon",
+   "ptfe": "PTFE"
+  },
+  "or_mat": {
+   "nbr": "NBR",
+   "fkm": "FKM (Viton)",
+   "epdm": "EPDM",
+   "vmq": "silicon",
+   "ptfe": "PTFE"
+  },
+  "tb_pitch": {
+   "p2_5": "2,5 mm",
+   "p3": "3 mm",
+   "p5": "5 mm",
+   "p8": "8 mm",
+   "p10": "10 mm",
+   "p14": "14 mm"
+  },
+  "tb_form": {
+   "htd": "HTD",
+   "gt": "GT",
+   "rpp": "RPP",
+   "std": "STD",
+   "t": "T",
+   "at": "AT"
+  }
+ },
+ "sets": {},
+ "msgs": {
+  "empty_host": "Completează măsurile sau numărul de pe piesa veche.",
+  "nothing_related": "Nu știm: nimic din ce ai completat nu se compară cu acest produs."
+ },
+ "rules": [
+  {
+   "id": "bearing_dims",
+   "kind": "table",
+   "slot": "size",
+   "roles": [
+    "bearing"
+   ],
+   "basis": "standard",
+   "applies": {
+    "any": [
+     {
+      "p": "h.brg_code",
+      "truthy": true
+     },
+     {
+      "p": "h.brg_id",
+      "truthy": true
+     },
+     {
+      "p": "h.brg_od",
+      "truthy": true
+     },
+     {
+      "p": "h.brg_w",
+      "truthy": true
+     },
+     {
+      "p": "h.brg_seal",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_id",
+        "truthy": true
+       },
+       {
+        "p": "sp.brg_od",
+        "truthy": true
+       },
+       {
+        "p": "sp.brg_id",
+        "gte": {
+         "path": "sp.brg_od"
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pe pagină diametrele par inversate."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.brg_id",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_id",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_id",
+          "ne": {
+           "path": "h.brg_id"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.brg_od",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_od",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_od",
+          "ne": {
+           "path": "h.brg_od"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul are alt diametru interior sau exterior decât cel completat de tine."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "sp.brg_w",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_w",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_w",
+          "ne": {
+           "path": "h.brg_w"
+          }
+         }
+        ]
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "gte": 30000
+           },
+           {
+            "p": "sp.brg_code",
+            "lte": 39999
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "h.brg_code",
+            "gte": 30000
+           },
+           {
+            "p": "h.brg_code",
+            "lte": 39999
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lățimea este {sp.brg_w|fmt} mm, a ta este {h.brg_w|fmt} mm. La rulmenții conici verifică lățimea totală."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_w",
+        "truthy": true
+       },
+       {
+        "p": "h.brg_w",
+        "truthy": true
+       },
+       {
+        "p": "sp.brg_w",
+        "ne": {
+         "path": "h.brg_w"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: rulmentul are lățimea {sp.brg_w|fmt} mm, al tău are {h.brg_w|fmt} mm."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_code",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_code",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_code",
+              "eq": {
+               "path": "h.brg_code"
+              }
+             }
+            ]
+           },
+           {
+            "any": [
+             {
+              "all": [
+               {
+                "p": "sp.brg_prefix",
+                "empty": true
+               },
+               {
+                "p": "h.brg_prefix",
+                "empty": true
+               }
+              ]
+             },
+             {
+              "all": [
+               {
+                "p": "sp.brg_prefix",
+                "empty": true
+               },
+               {
+                "p": "h.brg_prefix",
+                "eq": "none"
+               }
+              ]
+             },
+             {
+              "all": [
+               {
+                "p": "sp.brg_prefix",
+                "truthy": true
+               },
+               {
+                "p": "h.brg_prefix",
+                "truthy": true
+               },
+               {
+                "p": "sp.brg_prefix",
+                "eq": {
+                 "path": "h.brg_prefix"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_id",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_id",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_id",
+              "eq": {
+               "path": "h.brg_id"
+              }
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_od",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_od",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_od",
+              "eq": {
+               "path": "h.brg_od"
+              }
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_w",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_w",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_w",
+              "eq": {
+               "path": "h.brg_w"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.brg_seal",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_seal",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_seal",
+          "ne": {
+           "path": "h.brg_seal"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: dimensiunea corespunde, dar etanșarea este alta: {sp.brg_seal|lab:brg_seal}, tu ai ales {h.brg_seal|lab:brg_seal}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_code",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_code",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_code",
+              "eq": {
+               "path": "h.brg_code"
+              }
+             }
+            ]
+           },
+           {
+            "any": [
+             {
+              "all": [
+               {
+                "p": "sp.brg_prefix",
+                "empty": true
+               },
+               {
+                "p": "h.brg_prefix",
+                "empty": true
+               }
+              ]
+             },
+             {
+              "all": [
+               {
+                "p": "sp.brg_prefix",
+                "empty": true
+               },
+               {
+                "p": "h.brg_prefix",
+                "eq": "none"
+               }
+              ]
+             },
+             {
+              "all": [
+               {
+                "p": "sp.brg_prefix",
+                "truthy": true
+               },
+               {
+                "p": "h.brg_prefix",
+                "truthy": true
+               },
+               {
+                "p": "sp.brg_prefix",
+                "eq": {
+                 "path": "h.brg_prefix"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_id",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_id",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_id",
+              "eq": {
+               "path": "h.brg_id"
+              }
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_od",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_od",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_od",
+              "eq": {
+               "path": "h.brg_od"
+              }
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_w",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_w",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_w",
+              "eq": {
+               "path": "h.brg_w"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "h.brg_seal",
+        "truthy": true
+       },
+       {
+        "p": "sp.brg_seal",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar ce etanșare are rulmentul."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "sp.brg_extra",
+        "truthy": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: același număr {sp.brg_code}, dar pagina are și alte litere în cod. Compară tot codul cu cel de pe piesa veche."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_code",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_code",
+            "eq": {
+             "path": "h.brg_code"
+            }
+           }
+          ]
+         },
+         {
+          "any": [
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "empty": true
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "empty": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "eq": "none"
+             }
+            ]
+           },
+           {
+            "all": [
+             {
+              "p": "sp.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "h.brg_prefix",
+              "truthy": true
+             },
+             {
+              "p": "sp.brg_prefix",
+              "eq": {
+               "path": "h.brg_prefix"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "p": "sp.brg_c3",
+        "truthy": true
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: rulmentul {sp.brg_code}, același număr de bază. Are joc intern C3."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "sp.brg_code",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_code",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_code",
+          "eq": {
+           "path": "h.brg_code"
+          }
+         }
+        ]
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "p": "sp.brg_prefix",
+            "empty": true
+           },
+           {
+            "p": "h.brg_prefix",
+            "empty": true
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "sp.brg_prefix",
+            "empty": true
+           },
+           {
+            "p": "h.brg_prefix",
+            "eq": "none"
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "p": "sp.brg_prefix",
+            "truthy": true
+           },
+           {
+            "p": "h.brg_prefix",
+            "truthy": true
+           },
+           {
+            "p": "sp.brg_prefix",
+            "eq": {
+             "path": "h.brg_prefix"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: rulmentul {sp.brg_code}, același număr de bază."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "p": "sp.brg_id",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_id",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_id",
+          "eq": {
+           "path": "h.brg_id"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.brg_od",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_od",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_od",
+          "eq": {
+           "path": "h.brg_od"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.brg_w",
+          "truthy": true
+         },
+         {
+          "p": "h.brg_w",
+          "truthy": true
+         },
+         {
+          "p": "sp.brg_w",
+          "eq": {
+           "path": "h.brg_w"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: aceleași dimensiuni, dar numărul rulmentului nu este confirmat ca identic. Tipuri diferite au aceleași dimensiuni."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.brg_code",
+        "truthy": true
+       },
+       {
+        "p": "h.brg_code",
+        "truthy": true
+       },
+       {
+        "not": {
+         "all": [
+          {
+           "all": [
+            {
+             "p": "sp.brg_code",
+             "truthy": true
+            },
+            {
+             "p": "h.brg_code",
+             "truthy": true
+            },
+            {
+             "p": "sp.brg_code",
+             "eq": {
+              "path": "h.brg_code"
+             }
+            }
+           ]
+          },
+          {
+           "any": [
+            {
+             "all": [
+              {
+               "p": "sp.brg_prefix",
+               "empty": true
+              },
+              {
+               "p": "h.brg_prefix",
+               "empty": true
+              }
+             ]
+            },
+            {
+             "all": [
+              {
+               "p": "sp.brg_prefix",
+               "empty": true
+              },
+              {
+               "p": "h.brg_prefix",
+               "eq": "none"
+              }
+             ]
+            },
+            {
+             "all": [
+              {
+               "p": "sp.brg_prefix",
+               "truthy": true
+              },
+              {
+               "p": "h.brg_prefix",
+               "truthy": true
+              },
+              {
+               "p": "sp.brg_prefix",
+               "eq": {
+                "path": "h.brg_prefix"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: rulmentul are alt număr ({sp.brg_code}), iar dimensiunile nu pot fi comparate."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu dă destule date. Completează numărul rulmentului sau toate cele trei dimensiuni."
+    }
+   ],
+   "evidence_id": "iso15-scope",
+   "evidence_ids": [
+    "iso15-scope",
+    "ntn-interchange"
+   ],
+   "evidence_url": "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "evidence_quote": "This document specifies preferred boundary dimensions for radial bearings",
+   "src": {
+    "text": "Dimensiunile de gabarit ale rulmenților sunt standardizate (ISO 15)."
+   }
+  },
+  {
+   "id": "vbelt_profile",
+   "kind": "table",
+   "slot": "profile",
+   "roles": [
+    "v_belt"
+   ],
+   "basis": "standard",
+   "applies": {
+    "any": [
+     {
+      "p": "h.vb_profile",
+      "truthy": true
+     },
+     {
+      "p": "h.vb_width",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.vb_profile",
+        "empty": true
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_width",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_width",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_width",
+          "ne": {
+           "path": "h.vb_width"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lățimea este {sp.vb_width|fmt} mm, a ta este {h.vb_width|fmt} mm, iar profilul nu este scris."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.vb_profile",
+        "empty": true
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_width",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_width",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_width",
+          "eq": {
+           "path": "h.vb_width"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: aceeași lățime, {sp.vb_width|fmt} mm, dar pagina nu spune profilul curelei."
+    },
+    {
+     "when": {
+      "p": "sp.vb_profile",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune profilul curelei."
+    },
+    {
+     "when": {
+      "p": "h.vb_profile",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează profilul curelei tale."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.vb_profile",
+        "truthy": true
+       },
+       {
+        "p": "h.vb_profile",
+        "truthy": true
+       },
+       {
+        "p": "sp.vb_profile",
+        "eq": {
+         "path": "h.vb_profile"
+        }
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: profil {sp.vb_profile|lab:vb_profile}, ca al tău."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "any": [
+         {
+          "p": "sp.vb_profile",
+          "in": [
+           "avx10",
+           "avx13"
+          ]
+         },
+         {
+          "p": "h.vb_profile",
+          "in": [
+           "avx10",
+           "avx13"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_profile",
+          "in": [
+           "z",
+           "spz",
+           "xpz"
+          ]
+         },
+         {
+          "p": "h.vb_profile",
+          "in": [
+           "z",
+           "spz",
+           "xpz"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_profile",
+          "in": [
+           "a",
+           "ax",
+           "spa",
+           "xpa"
+          ]
+         },
+         {
+          "p": "h.vb_profile",
+          "in": [
+           "a",
+           "ax",
+           "spa",
+           "xpa"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_profile",
+          "in": [
+           "b",
+           "bx",
+           "spb",
+           "xpb"
+          ]
+         },
+         {
+          "p": "h.vb_profile",
+          "in": [
+           "b",
+           "bx",
+           "spb",
+           "xpb"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_profile",
+          "in": [
+           "c",
+           "cx",
+           "spc"
+          ]
+         },
+         {
+          "p": "h.vb_profile",
+          "in": [
+           "c",
+           "cx",
+           "spc"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: profil {sp.vb_profile|lab:vb_profile}, tu ai {h.vb_profile|lab:vb_profile}. Sunt apropiate, dar nu identice: verifică roata de curea."
+    },
+    {
+     "when": true,
+     "lvl": "block",
+     "msg": "Nu se potrivește: profilul {sp.vb_profile|lab:vb_profile} are altă secțiune decât {h.vb_profile|lab:vb_profile}."
+    }
+   ],
+   "evidence_id": "iso4183-narrow",
+   "evidence_ids": [
+    "iso4183-narrow",
+    "opti-section",
+    "opti-adjust"
+   ],
+   "evidence_url": "https://cdn.standards.iteh.ai/samples/25817/ae47c2ed867549cbadc47a63b459cf35/ISO-4183-1995.pdf",
+   "evidence_quote": "narrow belts are not used with pulleys uniquely designed for classical belts",
+   "src": {
+    "text": "Secțiunea curelei trebuie să corespundă canalului roții."
+   }
+  },
+  {
+   "id": "vbelt_length",
+   "kind": "table",
+   "slot": "length",
+   "roles": [
+    "v_belt"
+   ],
+   "basis": "standard",
+   "applies": {
+    "p": "h.vb_len",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "not": {
+       "any": [
+        {
+         "p": "sp.vb_len_li",
+         "truthy": true
+        },
+        {
+         "p": "sp.vb_len_ld",
+         "truthy": true
+        },
+        {
+         "p": "sp.vb_len_la",
+         "truthy": true
+        },
+        {
+         "p": "sp.vb_len_x",
+         "truthy": true
+        }
+       ]
+      }
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar lungimea curelei."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.vb_len_kind",
+        "eq": "li"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_li",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_li",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: lungime {h.vb_len|fmt} mm {h.vb_len_kind|lab:vb_len_kind}, ca a ta."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.vb_len_kind",
+        "eq": "ld"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_ld",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_ld",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: lungime {h.vb_len|fmt} mm {h.vb_len_kind|lab:vb_len_kind}, ca a ta."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.vb_len_kind",
+        "eq": "la"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_la",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_la",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "fits",
+     "msg": "Se potrivește: lungime {h.vb_len|fmt} mm {h.vb_len_kind|lab:vb_len_kind}, ca a ta."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.vb_len_kind",
+        "eq": "li"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_li",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_li",
+          "ne": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lungimea este {sp.vb_len_li|fmt} mm, a ta este {h.vb_len|fmt} mm, măsurată la fel."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.vb_len_kind",
+        "eq": "ld"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_ld",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_ld",
+          "ne": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lungimea este {sp.vb_len_ld|fmt} mm, a ta este {h.vb_len|fmt} mm, măsurată la fel."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.vb_len_kind",
+        "eq": "la"
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_la",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_la",
+          "ne": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lungimea este {sp.vb_len_la|fmt} mm, a ta este {h.vb_len|fmt} mm, măsurată la fel."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_li",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_li",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_ld",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_ld",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_la",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_la",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.vb_len_x",
+          "truthy": true
+         },
+         {
+          "p": "h.vb_len",
+          "truthy": true
+         },
+         {
+          "p": "sp.vb_len_x",
+          "eq": {
+           "path": "h.vb_len"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: cifra {h.vb_len|fmt} este aceeași, dar felul lungimii (Li, Ld sau La) lipsește sau este altul. Aceeași curea are cifre diferite."
+    },
+    {
+     "when": true,
+     "lvl": "unknown",
+     "msg": "Nu știm: lungimile nu sunt măsurate în același fel, deci nu le putem compara."
+    }
+   ],
+   "evidence_id": "opti-tol",
+   "evidence_ids": [
+    "opti-tol",
+    "rubena-z",
+    "rubena-spa"
+   ],
+   "evidence_url": "https://a.storyblok.com/f/192292/x/cba6cee83d/optibelt-compact-catalogue-power-transmission-en.pdf",
+   "evidence_quote": "DIN - ISO Length tolerance: +/– 50 mm",
+   "src": {
+    "text": "Li, Ld și La sunt lungimi diferite ale aceleiași curele."
+   }
+  },
+  {
+   "id": "seal_dims",
+   "kind": "table",
+   "slot": "size",
+   "roles": [
+    "oil_seal"
+   ],
+   "basis": "standard",
+   "applies": {
+    "any": [
+     {
+      "p": "h.seal_id",
+      "truthy": true
+     },
+     {
+      "p": "h.seal_od",
+      "truthy": true
+     },
+     {
+      "p": "h.seal_w",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.seal_id",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_od",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_id",
+        "gte": {
+         "path": "sp.seal_od"
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pe pagină diametrele par inversate."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "p": "sp.seal_id",
+          "truthy": true
+         },
+         {
+          "p": "h.seal_id",
+          "truthy": true
+         },
+         {
+          "p": "sp.seal_id",
+          "ne": {
+           "path": "h.seal_id"
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "p": "sp.seal_od",
+          "truthy": true
+         },
+         {
+          "p": "h.seal_od",
+          "truthy": true
+         },
+         {
+          "p": "sp.seal_od",
+          "ne": {
+           "path": "h.seal_od"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: simeringul are alt diametru interior sau exterior decât cel completat de tine."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "h.seal_id",
+        "empty": true
+       },
+       {
+        "p": "h.seal_od",
+        "empty": true
+       },
+       {
+        "p": "h.seal_w",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează toate cele trei dimensiuni ale simeringului tău."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.seal_id",
+        "empty": true
+       },
+       {
+        "p": "sp.seal_od",
+        "empty": true
+       },
+       {
+        "p": "sp.seal_w",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar toate cele trei dimensiuni."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.seal_w",
+        "truthy": true
+       },
+       {
+        "p": "h.seal_w",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_w",
+        "ne": {
+         "path": "h.seal_w"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lățimea este {sp.seal_w|fmt} mm, a ta este {h.seal_w|fmt} mm. Verifică adâncimea locașului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.seal_mat",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_mat",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune materialul simeringului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.seal_mat",
+        "truthy": true
+       },
+       {
+        "p": "h.seal_mat",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_mat",
+        "ne": {
+         "path": "h.seal_mat"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: aceleași dimensiuni, dar materialul este {sp.seal_mat|lab:seal_mat}, tu ai ales {h.seal_mat|lab:seal_mat}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.seal_type",
+        "truthy": true
+       },
+       {
+        "p": "h.seal_type",
+        "truthy": true
+       },
+       {
+        "p": "sp.seal_type",
+        "ne": {
+         "path": "h.seal_type"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: aceleași dimensiuni, dar tipul este {sp.seal_type|lab:seal_type}, tu ai ales {h.seal_type|lab:seal_type}."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: {sp.seal_id|fmt}x{sp.seal_od|fmt}x{sp.seal_w|fmt} mm, ca simeringul tău."
+    }
+   ],
+   "evidence_id": "iso6194-shaft",
+   "evidence_ids": [
+    "iso6194-shaft",
+    "iso6194-od",
+    "timken-bore",
+    "garlock-size"
+   ],
+   "evidence_url": "https://cdn.standards.iteh.ai/samples/34678/e81056758fd14eee82e652ec32aae9de/ISO-6194-1-2007.pdf",
+   "evidence_quote": "interference-fit between the shaft and a flexible element incorporated in the seal",
+   "src": {
+    "text": "Diametrul interior stă pe ax, cel exterior în locaș."
+   }
+  },
+  {
+   "id": "oring_cs",
+   "kind": "table",
+   "slot": "cs",
+   "roles": [
+    "o_ring"
+   ],
+   "basis": "practice",
+   "applies": {
+    "p": "h.or_cs",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_cs",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_id",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_cs",
+        "gte": {
+         "path": "sp.or_id"
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pe pagină dimensiunile par inversate."
+    },
+    {
+     "when": {
+      "p": "sp.or_cs",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar grosimea inelului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_cs",
+        "truthy": true
+       },
+       {
+        "p": "h.or_cs",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_cs",
+        "ne": {
+         "path": "h.or_cs"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: grosimea este {sp.or_cs|fmt} mm, a ta este {h.or_cs|fmt} mm. Canalul se face după grosime."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.or_mat",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_mat",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune materialul inelului."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_mat",
+        "truthy": true
+       },
+       {
+        "p": "h.or_mat",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_mat",
+        "ne": {
+         "path": "h.or_mat"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: materialul este {sp.or_mat|lab:or_mat}, tu ai ales {h.or_mat|lab:or_mat}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_shore",
+        "truthy": true
+       },
+       {
+        "p": "h.or_shore",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_shore",
+        "ne": {
+         "path": "h.or_shore"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: duritatea este {sp.or_shore|fmt} Shore, a ta este {h.or_shore|fmt} Shore."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: grosime {sp.or_cs|fmt} mm, ca a ta."
+    }
+   ],
+   "evidence_id": "parker-gland",
+   "evidence_ids": [
+    "parker-gland"
+   ],
+   "evidence_url": "https://www.parker.com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf",
+   "evidence_quote": "our recommendations refer to the diame- ter range and are dependent upon the cross-section",
+   "src": {
+    "text": "Canalul inelului se proiectează după grosime."
+   }
+  },
+  {
+   "id": "oring_id",
+   "kind": "table",
+   "slot": "id",
+   "roles": [
+    "o_ring"
+   ],
+   "basis": "practice",
+   "applies": {
+    "p": "h.or_id",
+    "truthy": true
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_cs",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_id",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_cs",
+        "gte": {
+         "path": "sp.or_id"
+        }
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pe pagină dimensiunile par inversate."
+    },
+    {
+     "when": {
+      "p": "sp.or_id",
+      "empty": true
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar diametrul interior."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.or_id",
+        "truthy": true
+       },
+       {
+        "p": "h.or_id",
+        "truthy": true
+       },
+       {
+        "p": "sp.or_id",
+        "ne": {
+         "path": "h.or_id"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: diametrul interior este {sp.or_id|fmt} mm, al tău este {h.or_id|fmt} mm."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: diametru interior {sp.or_id|fmt} mm, ca al tău."
+    }
+   ],
+   "evidence_id": "parker-stretch",
+   "evidence_ids": [
+    "parker-stretch",
+    "eriks-stretch"
+   ],
+   "evidence_url": "https://www.parker.com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf",
+   "evidence_quote": "As piston seals, they can stretch to 6 % of their inner diameter.",
+   "src": {
+    "text": "Un inel întins prea mult are altă secțiune."
+   }
+  },
+  {
+   "id": "tbelt_pitch",
+   "kind": "table",
+   "slot": "size",
+   "roles": [
+    "timing_belt"
+   ],
+   "basis": "physical",
+   "applies": {
+    "any": [
+     {
+      "p": "h.tb_pitch",
+      "truthy": true
+     },
+     {
+      "p": "h.tb_len",
+      "truthy": true
+     },
+     {
+      "p": "h.tb_width",
+      "truthy": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.tb_pitch",
+        "truthy": true
+       },
+       {
+        "p": "h.tb_pitch",
+        "truthy": true
+       },
+       {
+        "p": "sp.tb_pitch",
+        "ne": {
+         "path": "h.tb_pitch"
+        }
+       }
+      ]
+     },
+     "lvl": "block",
+     "msg": "Nu se potrivește: cureaua are pasul {sp.tb_pitch|lab:tb_pitch}, roțile tale cer {h.tb_pitch|lab:tb_pitch}."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.tb_pitch",
+        "empty": true
+       },
+       {
+        "p": "h.tb_pitch",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pasul curelei lipsește din pagină sau din datele tale."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.tb_form",
+        "truthy": true
+       },
+       {
+        "p": "h.tb_form",
+        "truthy": true
+       },
+       {
+        "p": "sp.tb_form",
+        "ne": {
+         "path": "h.tb_form"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: același pas, dar alt profil de dinte: {sp.tb_form|lab:tb_form}, tu ai {h.tb_form|lab:tb_form}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.tb_len",
+        "truthy": true
+       },
+       {
+        "p": "h.tb_len",
+        "truthy": true
+       },
+       {
+        "p": "sp.tb_len",
+        "ne": {
+         "path": "h.tb_len"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lungimea este {sp.tb_len|fmt} mm, a ta este {h.tb_len|fmt} mm. Numără dinții curelei vechi."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "sp.tb_width",
+        "truthy": true
+       },
+       {
+        "p": "h.tb_width",
+        "truthy": true
+       },
+       {
+        "p": "sp.tb_width",
+        "ne": {
+         "path": "h.tb_width"
+        }
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: lățimea este {sp.tb_width|fmt} mm, a ta este {h.tb_width|fmt} mm."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "h.tb_len",
+        "empty": true
+       },
+       {
+        "p": "h.tb_width",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: completează și lungimea, și lățimea curelei tale."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "p": "sp.tb_len",
+        "empty": true
+       },
+       {
+        "p": "sp.tb_width",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune clar lungimea sau lățimea."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.tb_form",
+        "empty": true
+       },
+       {
+        "p": "sp.tb_form",
+        "truthy": true
+       }
+      ]
+     },
+     "lvl": "warn",
+     "msg": "Atenție: pas, lungime și lățime ca la tine. Verifică profilul de dinte: {sp.tb_form|lab:tb_form}."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "p": "h.tb_form",
+        "truthy": true
+       },
+       {
+        "p": "sp.tb_form",
+        "empty": true
+       }
+      ]
+     },
+     "lvl": "unknown",
+     "msg": "Nu știm: pagina nu spune profilul de dinte."
+    },
+    {
+     "when": true,
+     "lvl": "fits",
+     "msg": "Se potrivește: pas, profil, lungime și lățime ca la tine."
+    }
+   ],
+   "evidence_id": "misumi-pitch",
+   "evidence_ids": [
+    "misumi-pitch",
+    "gates-pc",
+    "gates-gt-htd",
+    "iso5296-scope"
+   ],
+   "evidence_url": "https://uk.misumi-ec.com/en/techblog/product-usage/selecting-replacing-timing-synchronous-pulleys-rollers",
+   "evidence_quote": "the spacing of the teeth, is crucial for pulley compatibility with the belt.",
+   "src": {
+    "text": "Pasul curelei trebuie să fie pasul roților dințate."
+   }
+  }
+ ]
+}

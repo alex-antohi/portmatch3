@@ -1,0 +1,6 @@
+[
+ {
+  "re": "\\bcurea\\b.*\\b(?:john deere|claas|kubota)\\b",
+  "msg": "Cureaua se alege după profil și lungime, scrise pe cureaua veche, nu numai după mașină."
+ }
+]

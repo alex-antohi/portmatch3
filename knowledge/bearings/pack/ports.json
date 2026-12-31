@@ -1,0 +1,302 @@
+[
+ {
+  "key": "brg_code",
+  "kind": "numeric",
+  "unit": "cod",
+  "label_ro": "numărul rulmentului tău (ex. 6204)",
+  "label_product_ro": "numărul rulmentului",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_prefix",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "literele din fața numărului",
+  "label_product_ro": "literele din fața numărului",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_seal",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "etanșarea rulmentului tău",
+  "label_product_ro": "etanșarea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_extra",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "litere în plus în cod",
+  "label_product_ro": "litere în plus în cod",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_c3",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "joc intern C3",
+  "label_product_ro": "jocul intern C3",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_id",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul interior (ax)",
+  "label_product_ro": "diametrul interior",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_od",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul exterior",
+  "label_product_ro": "diametrul exterior",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "brg_w",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea rulmentului",
+  "label_product_ro": "lățimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.bearing": "offer"
+  }
+ },
+ {
+  "key": "vb_profile",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "profilul curelei tale",
+  "label_product_ro": "profilul",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.v_belt": "offer"
+  }
+ },
+ {
+  "key": "vb_width",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea curelei tale",
+  "label_product_ro": "lățimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.v_belt": "offer"
+  }
+ },
+ {
+  "key": "vb_len",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea curelei tale",
+  "label_product_ro": "lungimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.v_belt": "offer"
+  }
+ },
+ {
+  "key": "vb_len_kind",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "felul lungimii (Li, Ld, La)",
+  "label_product_ro": "felul lungimii",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.v_belt": "offer"
+  }
+ },
+ {
+  "key": "seal_id",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul axului",
+  "label_product_ro": "diametrul interior",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.oil_seal": "offer"
+  }
+ },
+ {
+  "key": "seal_od",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul locașului",
+  "label_product_ro": "diametrul exterior",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.oil_seal": "offer"
+  }
+ },
+ {
+  "key": "seal_w",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea simeringului",
+  "label_product_ro": "lățimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.oil_seal": "offer"
+  }
+ },
+ {
+  "key": "seal_type",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "tipul simeringului",
+  "label_product_ro": "tipul",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.oil_seal": "offer"
+  }
+ },
+ {
+  "key": "seal_mat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "materialul simeringului",
+  "label_product_ro": "materialul",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.oil_seal": "offer"
+  }
+ },
+ {
+  "key": "or_id",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "diametrul interior al inelului tău",
+  "label_product_ro": "diametrul interior",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.o_ring": "offer"
+  }
+ },
+ {
+  "key": "or_cs",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "grosimea inelului tău",
+  "label_product_ro": "grosimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.o_ring": "offer"
+  }
+ },
+ {
+  "key": "or_mat",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "materialul inelului",
+  "label_product_ro": "materialul",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.o_ring": "offer"
+  }
+ },
+ {
+  "key": "or_shore",
+  "kind": "numeric",
+  "unit": "Shore",
+  "label_ro": "duritatea Shore",
+  "label_product_ro": "duritatea Shore",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.o_ring": "offer"
+  }
+ },
+ {
+  "key": "tb_pitch",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "pasul curelei tale",
+  "label_product_ro": "pasul",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.timing_belt": "offer"
+  }
+ },
+ {
+  "key": "tb_form",
+  "kind": "enum",
+  "unit": null,
+  "label_ro": "profilul dintelui",
+  "label_product_ro": "profilul dintelui",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.timing_belt": "offer"
+  }
+ },
+ {
+  "key": "tb_len",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lungimea curelei tale",
+  "label_product_ro": "lungimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.timing_belt": "offer"
+  }
+ },
+ {
+  "key": "tb_width",
+  "kind": "numeric",
+  "unit": "mm",
+  "label_ro": "lățimea curelei tale",
+  "label_product_ro": "lățimea",
+  "side": "buyer",
+  "fit_mode": null,
+  "types": {
+   "bearings.timing_belt": "offer"
+  }
+ }
+]

@@ -1664,6 +1664,31 @@
    "id": "strip_profile",
    "label_ro": "Profile de aluminiu pentru bandă LED",
    "family": "lighting"
+  },
+  {
+   "id": "bearing",
+   "label_ro": "Rulmenți",
+   "family": "bearings"
+  },
+  {
+   "id": "v_belt",
+   "label_ro": "Curele trapezoidale",
+   "family": "bearings"
+  },
+  {
+   "id": "oil_seal",
+   "label_ro": "Simeringuri",
+   "family": "bearings"
+  },
+  {
+   "id": "o_ring",
+   "label_ro": "Garnituri O-ring",
+   "family": "bearings"
+  },
+  {
+   "id": "timing_belt",
+   "label_ro": "Curele dințate",
+   "family": "bearings"
   }
  ]
 }

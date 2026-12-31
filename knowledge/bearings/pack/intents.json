@@ -1,0 +1,94 @@
+[
+ {
+  "id": "bearings.new_bearing",
+  "goal_ro": "Rulment nou în locul celui vechi",
+  "phrases_ro": [
+   "rulment",
+   "schimb rulment"
+  ],
+  "slots": [
+   {
+    "role": "bearing",
+    "node_ids": [
+     "bearings.bearing"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bearings.new_vbelt",
+  "goal_ro": "Curea trapezoidală nouă",
+  "phrases_ro": [
+   "curea trapezoidala"
+  ],
+  "slots": [
+   {
+    "role": "v_belt",
+    "node_ids": [
+     "bearings.v_belt"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bearings.new_seal",
+  "goal_ro": "Simering nou",
+  "phrases_ro": [
+   "simering"
+  ],
+  "slots": [
+   {
+    "role": "oil_seal",
+    "node_ids": [
+     "bearings.oil_seal"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bearings.new_oring",
+  "goal_ro": "Inel O-ring nou",
+  "phrases_ro": [
+   "o-ring",
+   "oring"
+  ],
+  "slots": [
+   {
+    "role": "o_ring",
+    "node_ids": [
+     "bearings.o_ring"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ },
+ {
+  "id": "bearings.new_tbelt",
+  "goal_ro": "Curea dințată nouă",
+  "phrases_ro": [
+   "curea dintata"
+  ],
+  "slots": [
+   {
+    "role": "timing_belt",
+    "node_ids": [
+     "bearings.timing_belt"
+    ],
+    "required": true,
+    "qty_expr": "1",
+    "qty_ro": null
+   }
+  ]
+ }
+]

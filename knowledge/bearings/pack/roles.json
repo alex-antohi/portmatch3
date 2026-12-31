@@ -1,0 +1,12 @@
+{
+ "consumable": [],
+ "host": [],
+ "component": [
+  "bearings.bearing",
+  "bearings.v_belt",
+  "bearings.oil_seal",
+  "bearings.o_ring",
+  "bearings.timing_belt"
+ ],
+ "tool": []
+}

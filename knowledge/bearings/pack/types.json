@@ -1,0 +1,98 @@
+[
+ {
+  "id": "bearings.bearing",
+  "name_ro": "Rulmenți",
+  "role": "component",
+  "aliases_ro": [
+   "rulment",
+   "rulment cu bile",
+   "rulment conic"
+  ],
+  "ports": [
+   "brg_c3",
+   "brg_code",
+   "brg_extra",
+   "brg_id",
+   "brg_od",
+   "brg_prefix",
+   "brg_seal",
+   "brg_w"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bearings.v_belt",
+  "name_ro": "Curele trapezoidale",
+  "role": "component",
+  "aliases_ro": [
+   "curea trapezoidala",
+   "curea"
+  ],
+  "ports": [
+   "vb_len",
+   "vb_len_kind",
+   "vb_len_la",
+   "vb_len_ld",
+   "vb_len_li",
+   "vb_len_x",
+   "vb_profile",
+   "vb_width"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bearings.oil_seal",
+  "name_ro": "Simeringuri (etanșări de ax)",
+  "role": "component",
+  "aliases_ro": [
+   "simering",
+   "semering"
+  ],
+  "ports": [
+   "seal_id",
+   "seal_mat",
+   "seal_od",
+   "seal_type",
+   "seal_w"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bearings.o_ring",
+  "name_ro": "Garnituri O-ring",
+  "role": "component",
+  "aliases_ro": [
+   "o-ring",
+   "oring",
+   "garnitura o"
+  ],
+  "ports": [
+   "or_cs",
+   "or_id",
+   "or_mat",
+   "or_shore"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ },
+ {
+  "id": "bearings.timing_belt",
+  "name_ro": "Curele dințate",
+  "role": "component",
+  "aliases_ro": [
+   "curea dintata",
+   "curea htd"
+  ],
+  "ports": [
+   "tb_form",
+   "tb_len",
+   "tb_pitch",
+   "tb_width"
+  ],
+  "pack_size": null,
+  "seen_on": []
+ }
+]

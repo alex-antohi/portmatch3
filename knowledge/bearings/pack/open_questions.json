@@ -1,0 +1,22 @@
+[
+ {
+  "rule": "bearing_dims",
+  "text": "May a cited standard or maker table give d, D, B for a base number?",
+  "why": "No table is in the evidence file."
+ },
+ {
+  "rule": "oring_cs",
+  "text": "Which standard or second maker says that another cross-section does not fit?",
+  "why": "One maker only: the rule warns."
+ },
+ {
+  "rule": "tbelt_pitch",
+  "text": "Which sources say that another belt length or width fails?",
+  "why": "No quote: length and width only warn, under the pitch rule."
+ },
+ {
+  "rule": "vbelt_length",
+  "text": "What length tolerance does ISO 4184 give?",
+  "why": "The table is not readable: another length only warns."
+ }
+]

@@ -1,0 +1,718 @@
+{
+ "brg_code": {
+  "type": "number",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [],
+  "re": [
+   "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?(\\d{3,4})|([1-9]\\d{3,4}|6\\d{2}))(?!\\d|[-.,/](?!2rs|2z)\\d|\\s?[x×*]\\s?\\d|\\s?mm\\b)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": true,
+  "veto": [
+   {
+    "name": "two_codes",
+    "re": "\\b\\d{4,5}(?:\\s?-?2?rs|\\s?zz)?\\s?(?:/|\\+|\\bsi\\b|,)\\s?(?:nu|nj|nup)?\\s?\\d{4,5}\\b"
+   }
+  ]
+ },
+ "brg_prefix": {
+  "type": "enum",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [],
+  "enum": {
+   "nu": [
+    "\\bnu\\s?-?(?=\\d{3,4}\\b)"
+   ],
+   "nj": [
+    "\\bnj\\s?-?(?=\\d{3,4}\\b)"
+   ],
+   "nup": [
+    "\\bnup\\s?-?(?=\\d{3,4}\\b)"
+   ],
+   "n": [
+    "\\bn\\s?-?(?=\\d{3,4}\\b)"
+   ]
+  },
+  "sources": [
+   "title"
+  ]
+ },
+ "brg_seal": {
+  "type": "enum",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [
+   "etansare"
+  ],
+  "enum": {
+   "2rs": [
+    "(?<![a-z])2rs(?:1|h|r)?(?![a-z])"
+   ],
+   "zz": [
+    "(?<![a-z])(?:zz|2z)(?![a-z0-9])"
+   ],
+   "open": [
+    "\\bdeschis\\b",
+    "\\bfara\\s+etansare\\b"
+   ]
+  },
+  "sources": [
+   "spec",
+   "title"
+  ]
+ },
+ "brg_extra": {
+  "type": "enum",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [],
+  "enum": {
+   "yes": [
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?![\\d])[-/.]?(?!(?:2rs(?:1|h|r)?|rs|zz|2z|c3|mm)(?![a-z0-9])|x\\s?\\d)[a-z]",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})(?:[-\\s/.]+(?:2rs\\w*|zz|2z|rs|c3))*[-\\s/.]+(?:k|n|nr|e|e1|ec|ecj|ecp|m|j|j2|q|tn9|etn9|ektn9|krr|npp|atn9|becbp|ca|cc|w33|c2|c4|c5|p4|p5|p6|a|b|g|z|rz|2rz|llu|ddu|vv|x(?!\\s?\\d)|2ru|xl)(?![a-z0-9])",
+    "(?:\\brulment\\w*|\\b(?:skf|fag|ntn|nsk|koyo|timken|snr|fbj|zkl|kbs|ina|nachi|urb|craft|kinex|nke|zvl|fersa|dunlop|mgm|codex|srbf|cx))\\s*(?:(?:cu\\s+bile|cu\\s+role(?:\\s+conice)?|radial|conic|oscilant|axial|industrial)\\s+)*[-–|:]?\\s*(?:(?:nup|nu|nj|n)\\s?-?\\d{3,4}|\\d{4,5}|6\\d{2})[-\\s/.]*2rs(?:1|h|r)?(?:nr|n)(?![a-z0-9])"
+   ]
+  },
+  "sources": [
+   "title"
+  ],
+  "no_ai": true
+ },
+ "brg_c3": {
+  "type": "enum",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [],
+  "enum": {
+   "yes": [
+    "(?<![a-z])c3(?![a-z0-9])"
+   ]
+  },
+  "sources": [
+   "title"
+  ],
+  "no_ai": true
+ },
+ "brg_id": {
+  "type": "number",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [
+   "diametru interior",
+   "d int"
+  ],
+  "re": [
+   "(?<![\\d.,x×*/])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "brg_od": {
+  "type": "number",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [
+   "diametru exterior",
+   "d ext"
+  ],
+  "re": [
+   "(?<![\\d.,x×*/])(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "brg_w": {
+  "type": "number",
+  "roles": [
+   "bearing"
+  ],
+  "keys": [
+   "latime",
+   "b (mm)"
+  ],
+  "re": [
+   "(?<![\\d.,x×*/])(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "vb_profile": {
+  "type": "enum",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [],
+  "enum": {
+   "spz": [
+    "\\bspz(?![a-wyz])"
+   ],
+   "spa": [
+    "\\bspa(?![a-wyz])"
+   ],
+   "spb": [
+    "\\bspb(?![a-wyz])"
+   ],
+   "spc": [
+    "\\bspc(?![a-wyz])"
+   ],
+   "xpz": [
+    "\\bxpz(?![a-wyz])"
+   ],
+   "xpa": [
+    "\\bxpa(?![a-wyz])"
+   ],
+   "xpb": [
+    "\\bxpb(?![a-wyz])"
+   ],
+   "ax": [
+    "\\bax(?=\\s?\\d)"
+   ],
+   "bx": [
+    "\\bbx(?=\\s?\\d)"
+   ],
+   "cx": [
+    "\\bcx(?=\\s?\\d)"
+   ],
+   "z": [
+    "(?<![a-z0-9.,])z(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
+    "\\b(?:profil|tip)\\s+z\\b"
+   ],
+   "a": [
+    "(?<![a-z0-9.,])a(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
+    "\\b(?:profil|tip)\\s+a\\b"
+   ],
+   "b": [
+    "(?<![a-z0-9.,])b(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
+    "\\b(?:profil|tip)\\s+b\\b"
+   ],
+   "c": [
+    "(?<![a-z0-9.,])c(?=\\s?\\d{2,4}(?![a-wyz0-9]))",
+    "\\b(?:profil|tip)\\s+c\\b"
+   ],
+   "avx10": [
+    "\\bavx\\s?10(?!\\d{2})",
+    "\\bavx\\s?10(?=\\s?[x×])"
+   ],
+   "avx13": [
+    "\\bavx\\s?13(?!\\d{2})",
+    "\\bavx\\s?13(?=\\s?[x×])"
+   ]
+  },
+  "sources": [
+   "title"
+  ]
+ },
+ "vb_width": {
+  "type": "number",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [],
+  "re": [
+   "(?<![\\d.,x×])(\\d{1,2}(?:[.,]\\d)?)\\s?[x×]\\s?(?:\\d{1,2}(?:[.,]\\d)?\\s?[x×]\\s?)?(?=\\d{3,5}(?!\\d))",
+   "\\bavx\\s?(10|13)(?!\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "vb_len_li": {
+  "type": "number",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [
+   "lungime interioara"
+  ],
+  "re": [
+   "(?<![\\d.,])(\\d{3,5})\\s*(?:mm)?\\s*li(?![a-z])",
+   "(?<!\\d)(?<!\\d\\s)(?<!mm\\s)\\bli\\s*[:=]?\\s*(\\d{3,5})(?![\\d])"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false,
+  "port": "vb_len",
+  "veto": [
+   {
+    "name": "two_lengths",
+    "re": "\\d{3,5}\\s?/\\s?\\d{3,5}\\s?(?:mm)?\\s?(?:li|ld|lw|la|lp)?\\b"
+   }
+  ]
+ },
+ "vb_len_ld": {
+  "type": "number",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [
+   "lungime mediana"
+  ],
+  "re": [
+   "(?<![\\d.,])(\\d{3,5})\\s*(?:mm)?\\s*(?:ld|lw|lp)(?![a-z])",
+   "(?<!\\d)(?<!\\d\\s)(?<!mm\\s)\\b(?:ld|lw|lp)\\s*[:=]?\\s*(\\d{3,5})(?![\\d])"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false,
+  "port": "vb_len",
+  "veto": [
+   {
+    "name": "two_lengths",
+    "re": "\\d{3,5}\\s?/\\s?\\d{3,5}\\s?(?:mm)?\\s?(?:li|ld|lw|la|lp)?\\b"
+   }
+  ]
+ },
+ "vb_len_la": {
+  "type": "number",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [
+   "lungime exterioara"
+  ],
+  "re": [
+   "(?<![\\d.,])(\\d{3,5})\\s*(?:mm)?\\s*la(?![a-z])",
+   "\\bla\\s*[:=]\\s*(\\d{3,5})"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false,
+  "port": "vb_len",
+  "veto": [
+   {
+    "name": "two_lengths",
+    "re": "\\d{3,5}\\s?/\\s?\\d{3,5}\\s?(?:mm)?\\s?(?:li|ld|lw|la|lp)?\\b"
+   }
+  ]
+ },
+ "vb_len_x": {
+  "type": "number",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [],
+  "re": [
+   "\\b(?:spz|spa|spb|spc|xpz|xpa|xpb)\\s?(\\d{3,5})(?![\\d])",
+   "[x×]\\s?(\\d{3,5})(?![\\d]|\\s?[x×])",
+   "(?<![a-z0-9.,])(?:ax|bx|cx|a|b|c|z)\\s?(\\d{4})(?!\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": false,
+  "port": "vb_len",
+  "veto": [
+   {
+    "name": "two_lengths",
+    "re": "\\d{3,5}\\s?/\\s?\\d{3,5}\\s?(?:mm)?\\s?(?:li|ld|lw|la|lp)?\\b"
+   }
+  ],
+  "no_ai": true
+ },
+ "vb_len_kind": {
+  "type": "enum",
+  "roles": [
+   "v_belt"
+  ],
+  "keys": [],
+  "enum": {
+   "li": [
+    "\\d\\s*(?:mm)?\\s*li(?![a-z])",
+    "\\bli\\s*[:=]?\\s*\\d"
+   ],
+   "ld": [
+    "\\d\\s*(?:mm)?\\s*(?:ld|lw|lp)(?![a-z])",
+    "\\b(?:ld|lw|lp)\\s*[:=]?\\s*\\d"
+   ],
+   "la": [
+    "\\d\\s*(?:mm)?\\s*la(?![a-z])(?!\\s*\\d)",
+    "\\bla\\s*[:=]\\s*\\d"
+   ]
+  },
+  "sources": [
+   "title"
+  ],
+  "combine": {
+   "multi": [
+    "li",
+    "ld"
+   ],
+   "multi_a": [
+    "li",
+    "la"
+   ],
+   "multi_b": [
+    "ld",
+    "la"
+   ]
+  }
+ },
+ "seal_id": {
+  "type": "number",
+  "roles": [
+   "oil_seal"
+  ],
+  "keys": [
+   "diametru interior"
+  ],
+  "re": [
+   "(?<![\\d.,x×*/])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)",
+   "(?<![\\d.,-])(\\d{1,3})-\\d{1,3}-\\d{1,3}(?![\\d.,-])"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false,
+  "veto": []
+ },
+ "seal_od": {
+  "type": "number",
+  "roles": [
+   "oil_seal"
+  ],
+  "keys": [
+   "diametru exterior"
+  ],
+  "re": [
+   "(?<![\\d.,x×*/])(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)",
+   "(?<![\\d.,-])\\d{1,3}-(\\d{1,3})-\\d{1,3}(?![\\d.,-])"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "seal_w": {
+  "type": "number",
+  "roles": [
+   "oil_seal"
+  ],
+  "keys": [
+   "latime",
+   "inaltime"
+  ],
+  "re": [
+   "(?<![\\d.,x×*/])(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)",
+   "(?<![\\d.,-])\\d{1,3}-\\d{1,3}-(\\d{1,3})(?![\\d.,-])"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false,
+  "veto": [
+   {
+    "name": "two_widths_dash",
+    "re": "\\d-\\d+-\\d+\\s?/\\s?\\d"
+   },
+   {
+    "name": "two_widths",
+    "re": "\\d\\s?[x×*]\\s?\\d+(?:[.,]\\d+)?\\s?[x×*]\\s?\\d+(?:[.,]\\d+)?\\s?[/x×*]\\s?\\d"
+   }
+  ]
+ },
+ "seal_type": {
+  "type": "enum",
+  "roles": [
+   "oil_seal"
+  ],
+  "keys": [],
+  "enum": {
+   "tc": [
+    "(?<![a-z0-9])tc(?![a-z0-9])"
+   ],
+   "sc": [
+    "(?<![a-z0-9])sc(?![a-z0-9])"
+   ],
+   "tb": [
+    "(?<![a-z0-9])tb(?![a-z0-9])"
+   ],
+   "ta": [
+    "(?<![a-z0-9])ta(?![a-z0-9])"
+   ],
+   "sb": [
+    "(?<![a-z0-9])sb(?![a-z0-9])"
+   ],
+   "vc": [
+    "(?<![a-z0-9])vc(?![a-z0-9])"
+   ],
+   "vb": [
+    "(?<![a-z0-9])vb(?![a-z0-9])"
+   ],
+   "ba": [
+    "(?<![a-z0-9])ba(?![a-z0-9])"
+   ],
+   "tcn": [
+    "(?<![a-z0-9])tcn(?![a-z0-9])"
+   ],
+   "tg": [
+    "(?<![a-z0-9])tg(?![a-z0-9])"
+   ]
+  },
+  "sources": [
+   "title"
+  ]
+ },
+ "seal_mat": {
+  "type": "enum",
+  "roles": [
+   "oil_seal"
+  ],
+  "keys": [
+   "material"
+  ],
+  "enum": {
+   "nbr": [
+    "\\bnbr\\b"
+   ],
+   "fkm": [
+    "\\bfkm\\b",
+    "\\bfpm\\b",
+    "\\bviton\\b"
+   ],
+   "epdm": [
+    "\\bepdm\\b"
+   ],
+   "vmq": [
+    "\\bsilicon\\w*",
+    "\\bvmq\\b"
+   ],
+   "ptfe": [
+    "\\bptfe\\b",
+    "\\bteflon\\b"
+   ]
+  },
+  "sources": [
+   "spec",
+   "title"
+  ]
+ },
+ "or_id": {
+  "type": "number",
+  "roles": [
+   "o_ring"
+  ],
+  "keys": [],
+  "re": [
+   "(?<![\\d.,x×*/])(\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(?:\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": false,
+  "veto": [
+   {
+    "name": "reversed",
+    "re": "(?<![\\d.,])[1-9](?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?(?:[2-9]\\d|\\d{3})(?!\\d)"
+   }
+  ]
+ },
+ "or_cs": {
+  "type": "number",
+  "roles": [
+   "o_ring"
+  ],
+  "keys": [],
+  "re": [
+   "(?<![\\d.,x×*/])(?:\\d{1,4}(?:[.,]\\d{1,2})?)\\s?(?:mm)?\\s?[x×*]\\s?(\\d{1,4}(?:[.,]\\d{1,2})?)(?![\\d]|[.,]\\d|\\s?(?:mm)?\\s?[x×*/]\\s?\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": false,
+  "veto": [
+   {
+    "name": "reversed",
+    "re": "(?<![\\d.,])[1-9](?:[.,]\\d+)?\\s?(?:mm)?\\s?[x×*]\\s?(?:[2-9]\\d|\\d{3})(?!\\d)"
+   }
+  ]
+ },
+ "or_mat": {
+  "type": "enum",
+  "roles": [
+   "o_ring"
+  ],
+  "keys": [
+   "material"
+  ],
+  "enum": {
+   "nbr": [
+    "\\bnbr\\b"
+   ],
+   "fkm": [
+    "\\bfkm\\b",
+    "\\bfpm\\b",
+    "\\bviton\\b"
+   ],
+   "epdm": [
+    "\\bepdm\\b"
+   ],
+   "vmq": [
+    "\\bsilicon\\w*",
+    "\\bvmq\\b"
+   ],
+   "ptfe": [
+    "\\bptfe\\b",
+    "\\bteflon\\b"
+   ]
+  },
+  "sources": [
+   "spec",
+   "title"
+  ]
+ },
+ "or_shore": {
+  "type": "number",
+  "roles": [
+   "o_ring"
+  ],
+  "keys": [],
+  "re": [
+   "(\\d{2})\\s?(?:shore|sh)(?![a-z0-9])",
+   "\\bshore\\s?(?:a\\s?)?(\\d{2})(?!\\d)"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "tb_pitch": {
+  "type": "enum",
+  "roles": [
+   "timing_belt"
+  ],
+  "keys": [],
+  "enum": {
+   "p3": [
+    "\\b(?:htd|gt[23]?|rpp|std)\\s?-?3m(?![a-z])",
+    "(?<![a-z0-9.,])3m(?=[\\s,-]+\\d{3})",
+    "(?<![a-z])(?:at|t)\\s?3(?![\\d]|[.,]\\d)"
+   ],
+   "p2_5": [
+    "(?<![a-z])(?:at|t)\\s?2[.,]5(?!\\d)"
+   ],
+   "p5": [
+    "\\b(?:htd|gt[23]?|rpp|std)\\s?-?5\\s?m(?![a-z])",
+    "(?<![a-z0-9.,])5m(?=[\\s,-]+\\d{3})",
+    "(?<=\\d-)5m\\b",
+    "(?<![a-z])(?:at|t)\\s?5(?![\\d]|[.,]\\d)"
+   ],
+   "p8": [
+    "\\b(?:htd|gt[23]?|rpp|std)\\s?-?8\\s?m(?![a-z])",
+    "(?<![a-z0-9.,])8m(?=[\\s,-]+\\d{3})",
+    "(?<=\\d-)8m\\b",
+    "(?<![a-z])(?:at|t)\\s?8(?![\\d]|[.,]\\d)"
+   ],
+   "p10": [
+    "\\b(?:htd|gt[23]?|rpp|std)\\s?-?10\\s?m(?![a-z])",
+    "(?<![a-z0-9.,])10m(?=[\\s,-]+\\d{3})",
+    "(?<=\\d-)10m\\b",
+    "(?<![a-z])(?:at|t)\\s?10(?![\\d]|[.,]\\d)"
+   ],
+   "p14": [
+    "\\b(?:htd|gt[23]?|rpp|std)\\s?-?14\\s?m(?![a-z])",
+    "(?<![a-z0-9.,])14m(?=[\\s,-]+\\d{3})",
+    "(?<=\\d-)14m\\b",
+    "(?<![a-z])(?:at|t)\\s?14(?![\\d]|[.,]\\d)"
+   ]
+  },
+  "sources": [
+   "title"
+  ]
+ },
+ "tb_form": {
+  "type": "enum",
+  "roles": [
+   "timing_belt"
+  ],
+  "keys": [],
+  "enum": {
+   "htd": [
+    "\\bhtd"
+   ],
+   "gt": [
+    "\\bgt[23]?(?![a-z])"
+   ],
+   "rpp": [
+    "\\brpp"
+   ],
+   "std": [
+    "\\bstd(?![a-z])",
+    "\\bsts\\b"
+   ],
+   "t": [
+    "(?<![a-z])t\\s?(?:2[.,]5|3|5|10)(?![\\d]|[.,]\\d)"
+   ],
+   "at": [
+    "(?<![a-z])at\\s?(?:3|5|10)(?![\\d]|[.,]\\d)"
+   ]
+  },
+  "sources": [
+   "title"
+  ]
+ },
+ "tb_len": {
+  "type": "number",
+  "roles": [
+   "timing_belt"
+  ],
+  "keys": [],
+  "re": [
+   "(?:\\b(?:htd|gt[23]?|rpp|std)\\s?-?(?:3|5|8|14)\\s?m|(?<![a-z0-9.,])(?:3|5|8|14)m|\\b(?:at|t)(?:2[.,]5|3|5|10))[\\s,-]{1,3}(\\d{3,4})(?!\\d)",
+   "(?<![\\d.,])(\\d{3,4})[\\s-]{0,2}(?:3|5|8|14)m(?![a-z])"
+  ],
+  "sources": [
+   "title"
+  ],
+  "no_bare_number": false
+ },
+ "tb_width": {
+  "type": "number",
+  "roles": [
+   "timing_belt"
+  ],
+  "keys": [
+   "latime"
+  ],
+  "re": [
+   "\\blatime[a]?\\s*(?:de\\s+)?[:=]?\\s*(\\d{1,3})(?!\\d)",
+   "(?<![\\d.,])(\\d{1,3})\\s?mm\\s+latime",
+   "(?:\\b(?:htd|gt[23]?|rpp|std)\\s?-?(?:3|5|8|14)\\s?m|(?<![a-z0-9.,])(?:3|5|8|14)m|\\b(?:at|t)(?:2[.,]5|3|5|10))[\\s,-]{1,3}\\d{3,4}\\s?[x×]\\s?(\\d{1,3})(?!\\d)",
+   "(?:\\b(?:htd|gt[23]?|rpp|std)\\s?-?(?:3|5|8|14)\\s?m|(?<![a-z0-9.,])(?:3|5|8|14)m|\\b(?:at|t)(?:2[.,]5|3|5|10))[\\s,-]{1,3}\\d{3,4}[^\\d]*,\\s*(\\d{1,3})\\s?mm\\b"
+  ],
+  "sources": [
+   "spec",
+   "title"
+  ],
+  "no_bare_number": false
+ }
+}

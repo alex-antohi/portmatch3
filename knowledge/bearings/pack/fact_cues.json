@@ -1,0 +1,26 @@
+{
+ "units": [
+  "mm"
+ ],
+ "cues": [
+  "\\brulment\\w*|\\bsimering\\w*|\\bo\\s?-?ring\\b|\\bcurea\\b",
+  "\\bdiametru\\w*|\\blatime\\w*|\\bgrosime\\w*|\\blungime\\w*",
+  "\\b\\d+\\s?[x×]\\s?\\d+",
+  "\\b(?:li|ld|lw|2rs|zz|htd)\\b"
+ ],
+ "context": [],
+ "connectors": [
+  "acesta",
+  "aceasta",
+  "acestea",
+  "aceste",
+  "acest",
+  "pentru",
+  "pt",
+  "iar",
+  "dar",
+  "insa",
+  "care"
+ ],
+ "note": "written 2026-12-31 with the bearings pack"
+}

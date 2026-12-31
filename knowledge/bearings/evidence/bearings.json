@@ -1,0 +1,254 @@
+{
+ "format": 1,
+ "market": "bearings",
+ "note": "Evidence for the bearings market rules. Read with GET only on 2026-12-31; every quote was checked by script on the fetched page or PDF text (white space collapsed). Level = the level this quote helps to support; a block needs two domains, one a maker or a standards body. Quotes for roles that the pack does not have (chains, circlips) are not kept here.",
+ "quotes": [
+  {
+   "id": "iso15-scope",
+   "url": "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "This document specifies preferred boundary dimensions for radial bearings",
+   "rules": [
+    "bearing_dims"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "ntn-interchange",
+   "url": "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf",
+   "domain": "ntnamericas.com",
+   "quote": "To facilitate international bearing interchangeability and economical bearing production, bearing boundary dimensions",
+   "rules": [
+    "bearing_dims"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Sentence goes on: have been standardized by ISO."
+  },
+  {
+   "id": "iso6194-od",
+   "url": "https://cdn.standards.iteh.ai/samples/34678/e81056758fd14eee82e652ec32aae9de/ISO-6194-1-2007.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "interference-fit between the outside diameter of the seal, and the diameter",
+   "rules": [
+    "seal_dims"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "Outside diameter of the seal and housing bore."
+  },
+  {
+   "id": "iso6194-shaft",
+   "url": "https://cdn.standards.iteh.ai/samples/34678/e81056758fd14eee82e652ec32aae9de/ISO-6194-1-2007.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "interference-fit between the shaft and a flexible element incorporated in the seal",
+   "rules": [
+    "seal_dims"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "Inner diameter: the lip works by interference on the shaft."
+  },
+  {
+   "id": "garlock-size",
+   "url": "https://garlock.com/faqs/measuring-oil-seals",
+   "domain": "garlock.com",
+   "quote": "you just need to know the shaft diameter, bore diameter, and bore depth",
+   "rules": [
+    "seal_dims"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "timken-bore",
+   "url": "https://www.timken.com/wp-content/uploads/2019/04/TechTip-LV13-Seal-Damage-Analysis-and-Troubleshooting.pdf",
+   "domain": "timken.com",
+   "quote": "The bore diameter should not vary from the recommended size of the seal",
+   "rules": [
+    "seal_dims"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "iso4183-narrow",
+   "url": "https://cdn.standards.iteh.ai/samples/25817/ae47c2ed867549cbadc47a63b459cf35/ISO-4183-1995.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "narrow belts are not used with pulleys uniquely designed for classical belts",
+   "rules": [
+    "vbelt_profile"
+   ],
+   "level": "block",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "One direction only: narrow belt in classical-only pulley."
+  },
+  {
+   "id": "opti-section",
+   "url": "https://a.storyblok.com/f/192292/x/602e18e8db/optibelt-installation-and-maintenance-instructions-en.pdf",
+   "domain": "a.storyblok.com",
+   "quote": "4. Wrong belt/groove section",
+   "rules": [
+    "vbelt_profile"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Listed as a cause of exceptional flank wear."
+  },
+  {
+   "id": "opti-adjust",
+   "url": "https://a.storyblok.com/f/192292/x/602e18e8db/optibelt-installation-and-maintenance-instructions-en.pdf",
+   "domain": "a.storyblok.com",
+   "quote": "Adjust belt and groove sections",
+   "rules": [
+    "vbelt_profile"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Remedy."
+  },
+  {
+   "id": "opti-tol",
+   "url": "https://a.storyblok.com/f/192292/x/cba6cee83d/optibelt-compact-catalogue-power-transmission-en.pdf",
+   "domain": "a.storyblok.com",
+   "quote": "DIN - ISO Length tolerance: +/– 50 mm",
+   "rules": [
+    "vbelt_length"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Example for nominal 5000 mm (= 1 %)."
+  },
+  {
+   "id": "rubena-z",
+   "url": "https://www.rubena.eu/en/products/v-belts/wrapped-v-belts/",
+   "domain": "rubena.eu",
+   "quote": "Z 10 6 530 - 7000 65 Lw = Li + 20",
+   "rules": [
+    "vbelt_length"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Table row."
+  },
+  {
+   "id": "rubena-spa",
+   "url": "https://www.rubena.eu/en/products/v-belts/wrapped-v-belts/",
+   "domain": "rubena.eu",
+   "quote": "SPA 12,7 10 732 - 7000 55 Lw = La - 18",
+   "rules": [
+    "vbelt_length"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Table row."
+  },
+  {
+   "id": "iso5296-scope",
+   "url": "https://cdn.standards.iteh.ai/samples/56001/a704d212479b43b3ab0bc94a3330c6f8/ISO-5296-2012.pdf",
+   "domain": "cdn.standards.iteh.ai",
+   "quote": "applicable to synchronous belt drives with pitch codes MXL, XXL, XL, L,",
+   "rules": [
+    "tbelt_pitch"
+   ],
+   "level": "warn",
+   "source_kind": "standard",
+   "read": "2026-12-31",
+   "note": "Names the pitch codes; says nothing about mismatch."
+  },
+  {
+   "id": "gates-pc",
+   "url": "https://www.gates.com/content/dam/documents-library/catalogs/poly-chain-gt-carbon-drive-design-manual-en.pdf",
+   "domain": "gates.com",
+   "quote": "belt must be run with Poly Chain GT2 sprock- ets of the same pitch.",
+   "rules": [
+    "tbelt_pitch"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Poly Chain GT Carbon only."
+  },
+  {
+   "id": "gates-gt-htd",
+   "url": "https://www.gates.com/content/dam/documents-library/catalogs/light-power-and-precision-manual.pdf",
+   "domain": "gates.com",
+   "quote": "GT®3 and PowerGrip HTD sprockets are incompatible.",
+   "rules": [
+    "tbelt_pitch"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Same pitch, other tooth profile."
+  },
+  {
+   "id": "misumi-pitch",
+   "url": "https://uk.misumi-ec.com/en/techblog/product-usage/selecting-replacing-timing-synchronous-pulleys-rollers",
+   "domain": "uk.misumi-ec.com",
+   "quote": "the spacing of the teeth, is crucial for pulley compatibility with the belt.",
+   "rules": [
+    "tbelt_pitch"
+   ],
+   "level": "block",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Misumi makes and sells pulleys and belts."
+  },
+  {
+   "id": "parker-stretch",
+   "url": "https://www.parker.com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf",
+   "domain": "parker.com",
+   "quote": "As piston seals, they can stretch to 6 % of their inner diameter.",
+   "rules": [
+    "oring_id"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": ""
+  },
+  {
+   "id": "eriks-stretch",
+   "url": "https://o-ring.info/en/o-ring/Technical%20Handbook/14%20-%20ERIKS%20nv%20-%20O-ring%20Technical%20handbook%20-%20O-ring%20Gland%20Design%20-%20New%20-.pdf",
+   "domain": "o-ring.info",
+   "quote": "initial stretch on assembly should not exceed 3%.",
+   "rules": [
+    "oring_id"
+   ],
+   "level": "warn",
+   "source_kind": "other",
+   "read": "2026-12-31",
+   "note": "Seal dealer handbook."
+  },
+  {
+   "id": "parker-gland",
+   "url": "https://www.parker.com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf",
+   "domain": "parker.com",
+   "quote": "our recommendations refer to the diame- ter range and are dependent upon the cross-section",
+   "rules": [
+    "oring_cs"
+   ],
+   "level": "warn",
+   "source_kind": "maker",
+   "read": "2026-12-31",
+   "note": "Groove design depends on the cross-section."
+  }
+ ]
+}

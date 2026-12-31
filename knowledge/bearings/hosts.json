@@ -1,0 +1,141 @@
+{
+ "market": "bearings",
+ "note": "Typical buyers for tests; values are written or measured on the old part.",
+ "slots_of_the_market": [
+  "brg_code",
+  "brg_id",
+  "brg_od",
+  "brg_prefix",
+  "brg_seal",
+  "brg_w",
+  "or_cs",
+  "or_id",
+  "or_mat",
+  "or_shore",
+  "seal_id",
+  "seal_mat",
+  "seal_od",
+  "seal_type",
+  "seal_w",
+  "tb_form",
+  "tb_len",
+  "tb_pitch",
+  "tb_width",
+  "vb_len",
+  "vb_len_kind",
+  "vb_profile",
+  "vb_width"
+ ],
+ "hosts": {
+  "Rulment 6204 2RS": {
+   "brg_code": 6204,
+   "brg_seal": "2rs",
+   "brg_prefix": "none"
+  },
+  "Rulment 6305 deschis": {
+   "brg_code": 6305,
+   "brg_seal": "open"
+  },
+  "Rulment 30210": {
+   "brg_code": 30210
+  },
+  "Ax 25, locaș 52, lățime 15": {
+   "brg_id": 25,
+   "brg_od": 52,
+   "brg_w": 15
+  },
+  "Simering 35x52x7": {
+   "seal_id": 35,
+   "seal_od": 52,
+   "seal_w": 7,
+   "seal_type": "tc"
+  },
+  "Simering 40x62x10": {
+   "seal_id": 40,
+   "seal_od": 62,
+   "seal_w": 10
+  },
+  "Simering 20x35x7 FKM": {
+   "seal_id": 20,
+   "seal_od": 35,
+   "seal_w": 7,
+   "seal_mat": "fkm"
+  },
+  "Curea SPA 1250 Ld": {
+   "vb_profile": "spa",
+   "vb_len": 1250,
+   "vb_len_kind": "ld"
+  },
+  "Curea A 1000 Li": {
+   "vb_profile": "a",
+   "vb_len": 1000,
+   "vb_len_kind": "li",
+   "vb_width": 13
+  },
+  "Curea B 2500 Li": {
+   "vb_profile": "b",
+   "vb_len": 2500,
+   "vb_len_kind": "li"
+  },
+  "O-ring 20x3": {
+   "or_id": 20,
+   "or_cs": 3
+  },
+  "Curea HTD 8M 1000 x 20": {
+   "tb_pitch": "p8",
+   "tb_form": "htd",
+   "tb_len": 1000,
+   "tb_width": 20
+  }
+ },
+ "host_sources": {
+  "Rulment 6204 2RS": [
+   "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf"
+  ],
+  "Rulment 6305 deschis": [
+   "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf"
+  ],
+  "Rulment 30210": [
+   "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf"
+  ],
+  "Ax 25, locaș 52, lățime 15": [
+   "https://cdn.standards.iteh.ai/samples/69977/ad62d914da73438bbe77b9a12091478a/ISO-15-2017.pdf",
+   "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf"
+  ],
+  "Simering 35x52x7": [
+   "https://cdn.standards.iteh.ai/samples/34678/e81056758fd14eee82e652ec32aae9de/ISO-6194-1-2007.pdf",
+   "https://garlock.com/faqs/measuring-oil-seals"
+  ],
+  "Simering 40x62x10": [
+   "https://cdn.standards.iteh.ai/samples/34678/e81056758fd14eee82e652ec32aae9de/ISO-6194-1-2007.pdf",
+   "https://garlock.com/faqs/measuring-oil-seals"
+  ],
+  "Simering 20x35x7 FKM": [
+   "https://cdn.standards.iteh.ai/samples/34678/e81056758fd14eee82e652ec32aae9de/ISO-6194-1-2007.pdf",
+   "https://garlock.com/faqs/measuring-oil-seals"
+  ],
+  "Curea SPA 1250 Ld": [
+   "https://www.rubena.eu/en/products/v-belts/wrapped-v-belts/",
+   "https://cdn.standards.iteh.ai/samples/25817/ae47c2ed867549cbadc47a63b459cf35/ISO-4183-1995.pdf"
+  ],
+  "Curea A 1000 Li": [
+   "https://www.rubena.eu/en/products/v-belts/wrapped-v-belts/",
+   "https://cdn.standards.iteh.ai/samples/25817/ae47c2ed867549cbadc47a63b459cf35/ISO-4183-1995.pdf"
+  ],
+  "Curea B 2500 Li": [
+   "https://www.rubena.eu/en/products/v-belts/wrapped-v-belts/",
+   "https://cdn.standards.iteh.ai/samples/25817/ae47c2ed867549cbadc47a63b459cf35/ISO-4183-1995.pdf"
+  ],
+  "O-ring 20x3": [
+   "https://www.parker.com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf",
+   "https://o-ring.info/en/o-ring/Technical%20Handbook/14%20-%20ERIKS%20nv%20-%20O-ring%20Technical%20handbook%20-%20O-ring%20Gland%20Design%20-%20New%20-.pdf"
+  ],
+  "Curea HTD 8M 1000 x 20": [
+   "https://uk.misumi-ec.com/en/techblog/product-usage/selecting-replacing-timing-synchronous-pulleys-rollers",
+   "https://www.gates.com/content/dam/documents-library/catalogs/light-power-and-precision-manual.pdf"
+  ]
+ }
+}
