@@ -8,6 +8,10 @@
  ],
  "title": [
   {
+   "re": "\\bdgx[ -](?:spark|station)\\b|^(?:pny |asus |msi |gigabyte )?nvidia dgx\\b",
+   "role": "drop"
+  },
+  {
    "re": "^(?:calculator|calculatoare|sistem|unitate|pc\\b|desktop\\b|workstation|statie|barebone|mini[ -]?pc|all[ -]in[ -]one|server\\b|solutie|pachet (?:complet|birou|office|gaming)|laptop(?!\\s+(?:memory|ram|ddr|ssd))|notebook(?!\\s+(?:memory|ram|ddr|ssd)))",
    "role": "drop"
   },
@@ -161,6 +165,11 @@
    "role": "aio_cooler",
    "re": "\\bplaca video\\b|\\bgpu\\b|\\blaptop\\b|\\bnotebook\\b|\\bcarcasa\\b|^pasta\\b|\\bbracket\\b|\\bmounting kit\\b|\\bkit (?:de )?montare\\b|\\bfluid\\b|\\bcoolant\\b",
    "to": "drop"
+  },
+  {
+   "role": "aio_cooler",
+   "re": "^(?!.*\\b(?:lichid\\w*|apa|liquid|water|aio)\\b).*\\blow[- ]?profile\\b",
+   "to": "cpu_cooler"
   }
  ],
  "suspect": []

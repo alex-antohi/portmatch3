@@ -29,3 +29,9 @@ maker pages. Nothing below is decided by Alex yet: the prudent verdict is used u
 ## Differences from the design
 - `case_board_form` blocks less than the design: a list with a larger board only gives unknown, not a block.
 - No rule reads `case_psu_form`: the design has no buyer slot for it.
+
+## Round 2 reading
+- A cooler socket list is read from every place on the page that names a socket; a refused socket («nu», «optional») ends that text.
+- A triple of cooler dimensions gives a height only when the page shows which number is the height and it can be the largest.
+- A GPU length under 130 mm or over 400 mm, and the dimensions of the box, are not read.
+- «ATX» said of the power supply is not a board size.

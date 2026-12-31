@@ -500,3 +500,190 @@ def test_missing_value_is_unknown_never_block(pack):
     for t, host in [('Memorie 8GB', {'ram_type': 'DDR4', 'ram_form': 'dimm'}), ('Procesor test', {'cpu_socket': 'AM5'}),
                     ('Placa video test', {'gpu_max_mm': 300}), ('Sursa PC 500W', {'psu_form': 'sfx'})]:
         assert lvls(pack, R(1, t), host) == ['unknown'], t
+
+
+# ---------------------------------------------------------------- round 2: read more, stay safe
+@pytest.mark.parametrize('spec,desc,want', [
+    ({'AMD AM4': 'Da', 'AMD AM5': 'Da', 'Intel LGA 1700': 'Da', 'Intel LGA 1200': 'Nu'}, '', {'AM4', 'AM5', 'LGA1700'}),
+    ({'Socket AM5': 'Da', 'LGA1851': 'Da'}, '', {'AM5', 'LGA1851'}),
+    (None, 'Coolerul este compatibil cu Intel și AMD, pe socketurile AM4 și AM5.', {'AM4', 'AM5'}),
+    (None, 'Cooler compatibil cu socketurile Intel și AMD 115X, 1200, 1700, 1851, AM4 și AM5.',
+     {'LGA1151', 'LGA1150', 'LGA1155', 'LGA1156', 'LGA1200', 'LGA1700', 'LGA1851', 'AM4', 'AM5'}),
+    (None, 'Compatibil Intel LGA1851/1700, dimensiuni mici.', {'LGA1851', 'LGA1700'}),
+])
+def test_r2_cooler_sockets_from_flags_and_sentences(pack, spec, desc, want):
+    _, sp = _one(pack, 'Cooler procesor test', spec, desc)
+    assert set(sp.get('cooler_sockets') or []) == want, sp
+
+
+@pytest.mark.parametrize('desc', ['Pentru socket AM5 este necesar un kit de montare separat.',
+                                  'Acest cooler nu este compatibil cu socket AM5.',
+                                  'Compatibil cu LGA1700, dar nu și cu AM5.'])
+def test_r2_a_socket_that_needs_a_kit_or_is_refused_is_not_listed(pack, desc):
+    _, sp = _one(pack, 'Cooler procesor test', desc=desc)
+    assert 'AM5' not in (sp.get('cooler_sockets') or []), sp
+
+
+def test_r2_a_full_list_is_read_as_a_list(pack):
+    """the reader must give the whole list, because the build takes the reader before an AI answer (which holds one value)"""
+    _, sp = _one(pack, 'Carcasa PC test', desc='Placi de baza compatibile: E-ATX, ATX, Micro-ATX, Mini-ITX.')
+    assert set(sp['case_boards']) == {'eatx', 'atx', 'matx', 'itx'}
+
+
+@pytest.mark.parametrize('text,want', [
+    ('Dimensiunile sunt 155 mm înălțime, 135 mm lățime și 120 mm adâncime.', 155),
+    ('Inaltime=135 mm', 135),
+    ('Înălțime cooler 158 mm', 158),
+    ('dimensiuni cu ventilator: 133 (W) x 91 (L) x 158.5 (H) mm', 158.5),
+    ('dimensiuni cu ventilator: 158mm(L) x 125mm(W) x 112mm(H)', None),
+    ('dimensiuni cu ventilator: 165mm(L) x 161mm(W) x 150mm(H)', None),
+    ('dimensiuni: 120 x 120 x 66 mm', None),
+    ('Permite module RAM cu 42 mm înălțime.', None),
+])
+def test_r2_cooler_height_in_free_text(pack, text, want):
+    _, sp = _one(pack, 'Cooler procesor test', desc=text)
+    assert sp.get('cooler_height_mm') == want, sp
+
+
+@pytest.mark.parametrize('title,spec,desc,want', [
+    ('Memorie RAM test 16GB DDR3', None, 'Două module în format DIMM, 240 de pini.', 'dimm'),
+    ('Memorie RAM test 16GB DDR5', None, 'Modelul folosește formatul 288-pin DIMM.', 'dimm'),
+    ('Memorie RAM test 8GB DDR4', None, 'Memorie RAM desktop TEST - caracteristici principale', 'dimm'),
+    ('Memorie RAM test 8GB DDR4', None, 'Alegerea potrivită pentru sisteme desktop de gaming.', 'dimm'),
+    ('Memorie RAM test 8GB DDR4', None, 'Modul SO DIMM pentru calculatoare compacte.', 'sodimm'),
+    ('Memorie RAM test 8GB DDR4', None, 'Format SO-DIMM, 260 pini.', 'sodimm'),
+])
+def test_r2_ram_form_from_the_description(pack, title, spec, desc, want):
+    _, sp = _one(pack, title, spec, desc)
+    assert sp.get('ram_form') == want, sp
+
+
+@pytest.mark.parametrize('desc', ['Memorie ECC cu funcționare registrată.', 'Modul ECC REG pentru platforme dedicate.'])
+def test_r2_registered_wording_is_read(pack, desc):
+    _, sp = _one(pack, 'Memorie RAM test 16GB DDR4', desc=desc)
+    assert sp.get('ram_buffer') == 'registered', sp
+
+
+@pytest.mark.parametrize('spec,desc,want', [
+    ({'Dimensiuni': '167.64 x 68.58 mm'}, '', 167.64),
+    ({'Dimensiuni': '68.58 x 167.64 mm'}, '', None),
+    (None, 'Lungime 304 mm', 304),
+    (None, 'Placa are L=30.4 cm.', 304),
+    (None, 'Card size L=170 W=121.3 H=36.4 mm', 170),
+    (None, 'Board Size 168x122x40 mm', 168),
+    (None, 'Package Dimensions: 340 x 200 x 80 mm', None),
+    ({'Lungime': '420 mm'}, '', None),
+    (None, 'Lungime 120 mm', None),
+])
+def test_r2_gpu_length_forms(pack, spec, desc, want):
+    _, sp = _one(pack, 'Placa video RTX 4060 8GB', spec, desc)
+    assert sp.get('gpu_length_mm') == want, sp
+
+
+def test_r2_tfx_supply_against_an_atx_bay_is_unknown(pack):
+    row = R(1, 'Sursa PC 300W', {'Tip': 'TFX'})
+    _, sp = _one(pack, row['title'], row['spec'])
+    assert sp.get('psu_form') == 'tfx' and lvls(pack, row, {'psu_form': 'atx'}) == ['unknown']
+
+
+@pytest.mark.parametrize('title,not_role', [
+    ('Cooler CPU low profile TEST AXP120 X67 ARGB 120 mm', ('aio_cooler',)),
+    ('Cooler procesor low profile TEST 240', ('aio_cooler',)),
+    ('Sursa industriala 24V 10A 240W', ('psu',)),
+    ('Sursa de alimentare pe sina DIN 24V 120W', ('psu',)),
+    ('TEST NVIDIA DGX Spark GB10 128GB AI Compute, 128 GB memory, 4TB storage', ('ram', 'ssd', 'gpu', 'cpu', 'motherboard')),
+])
+def test_r2_roles(pack, title, not_role):
+    for cats in ((), ('Memorii',)):   # a shop category must not give a whole system a part role
+        roles, _, _, _ = classify_role.classify_all([R(1, title, cats=cats)], pack)
+        assert roles['1'] not in not_role, roles
+
+
+def test_r2_m2_sata_iii_without_nvme_is_sata(pack):
+    _, sp = _one(pack, 'SSD TEST 480GB M.2 SATA III 6Gb/s')
+    assert sp.get('ssd_interface') == 'sata', sp
+
+
+@pytest.mark.parametrize('title', ['SSD TEST Q5, 1TB, M2.2280', 'SSD TEST 1TB M.2.2280'])
+def test_r2_m2_length_after_a_dot(pack, title):
+    _, sp = _one(pack, title)
+    assert sp.get('m2_length_mm') == 2280 or sp.get('m2_length_mm') == 80, sp
+
+
+@pytest.mark.parametrize('key,value,want', [
+    ('Lungime maximă a plăcii grafice', '410 mm', 410),
+    ('Lungimea max. a plăcii grafice', '350 mm', 350),
+    ('Placă VGA', '330 mm', 330),
+    ('Lungimea maximă a plăcii grafice', 'Montare orizontală: 425 mm', 425),
+    ('Lungimea maximă a plăcii grafice', 'Montare orizontală: 410 mm; montare verticală: 390 mm;', None),
+    ('Detalii Lungime GPU', '40 cm', 400),
+])
+def test_r2_case_gpu_maximum_keys(pack, key, value, want):
+    _, sp = _one(pack, 'Carcasa PC test', {key: value})
+    assert sp.get('case_gpu_max_mm') == want, sp
+
+
+@pytest.mark.parametrize('desc,want', [
+    ('Suportă plăci grafice de înaltă performanță, de până la 425mm lungime.', 425),
+    ('Card VGA (Lungime): 310 mm', 310),
+    ('max. card VGA (lungime): 400 mm', 400),
+    ('VGA support: 330 mm maximum length', 330),
+    ('Placa video poate măsura până la 420 mm în lungime.', 420),
+    ('GPU 420mm, PSU 225mm, CPU Cooler 170mm', 420),
+    ('Suportă plăci video mari și radiatoare de până la 360 mm.', None),
+    ('Suportă plăci video și surse de până la 200 mm lungime.', None),
+])
+def test_r2_case_gpu_maximum_in_text(pack, desc, want):
+    _, sp = _one(pack, 'Carcasa PC test', desc=desc)
+    assert sp.get('case_gpu_max_mm') == want, sp
+
+
+@pytest.mark.parametrize('key', ['Înălțime maximă a coolerului pentru procesor', 'Înălțime maximă de răcire a procesorului',
+                                 'Înălțime maximă răcire CPU', 'Înălțime maximă răcitor CPU', 'Max. Înălțimea de răcire CPU',
+                                 'Înălțimea maximă a răcitorului procesorului', 'Înălțimea maximă a coolerului procesorului',
+                                 'Înălțimea maximă a sistemului de răcire pentru procesor'])
+def test_r2_case_cooler_maximum_keys(pack, key):
+    _, sp = _one(pack, 'Carcasa PC test', {key: '160 mm'})
+    assert sp.get('case_cooler_max_mm') == 160, sp
+
+
+def test_r2_case_comma_list_gives_the_cooler_maximum(pack):
+    _, sp = _one(pack, 'Carcasa PC test', desc='GPU 420mm, PSU 225mm, CPU Cooler 170mm')
+    assert sp.get('case_cooler_max_mm') == 170, sp
+
+
+@pytest.mark.parametrize('desc,want', [
+    ('ABS M/B support: Mini-ITX, Micro-ATX, ATX PSU support: ATX', {'itx', 'matx', 'atx'}),
+    ('Compatibilitate: Micro ATX, Mini ITX', {'matx', 'itx'}),
+    ('SECC steel body, compatibila cu ATX/Micro-ATX, external SATA', {'atx', 'matx'}),
+    ('compatibila cu Micro-ATX , 2 drive bay', {'matx'}),
+    ('Format: ATX, Micro ATX, Extended ATX, Mini ITX', {'atx', 'matx', 'eatx', 'itx'}),
+    ('Compatibilă cu surse ATX.', set()),
+    ('Compatibilă cu ATX PSU.', set()),
+    ('SECC Steel ATX Mid Tower, fara sursa', set()),
+])
+def test_r2_case_board_list_wordings(pack, desc, want):
+    _, sp = _one(pack, 'Carcasa PC test', desc=desc)
+    assert set(sp.get('case_boards') or []) == want, sp
+
+
+def test_r2_a_long_socket_list_is_read_whole(pack):
+    desc = 'Supported CPU Sockets: ' + ' '.join('Socket %s' % n for n in
+           ('AM2', '1366', 'AM3', '1156', '1155', '2011', 'FM1', 'AM2+', 'AM3+', 'FM2', '1150', '1151', 'AM4', '2066', '1200', '1700', 'AM5', '1851'))
+    _, sp = _one(pack, 'Cooler procesor test', desc=desc)
+    assert {'AM4', 'AM5', 'LGA1700', 'LGA1851', 'LGA1200'} <= set(sp.get('cooler_sockets') or []), sp
+
+
+def test_r2_a_refusal_before_the_list_drops_the_list(pack):
+    _, sp = _one(pack, 'Cooler procesor test', desc='Nu este compatibil cu AM4. Socket: LGA1700, AM5.')
+    assert not sp.get('cooler_sockets'), sp
+
+
+def test_r2_a_psu_type_after_the_board_word_is_not_a_board(pack):
+    _, sp = _one(pack, 'Carcasa PC test', desc='Compatibila cu placi de baza Micro-ATX si Mini-ITX. Sursa compatibila este de tip ATX.')
+    assert set(sp.get('case_boards') or []) == {'matx', 'itx'}, sp
+
+
+def test_r2_a_board_of_the_type_atx_is_still_a_board(pack):
+    _, sp = _one(pack, 'Carcasa PC test', {'Placi de baza compatibile': 'Mini-ITX, Micro-ATX, de tip ATX'})
+    assert 'atx' in (sp.get('case_boards') or []), sp
