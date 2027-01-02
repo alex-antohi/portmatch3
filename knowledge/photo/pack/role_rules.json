@@ -103,6 +103,16 @@
  ],
  "veto": [
   {
+   "role": "battery_charger",
+   "re": "\\b(?:nokia|galaxy|motorola|huawei|iphone|ipad|telefo[na]\\w*|laptop\\w*|notebook|jbl|bose|sennheiser|apple watch|samsung gear|tomtom|x-?box|nintendo|playstation|hp|toshiba|medion|clevo|acer|asus|lenovo|dell|ecovacs|deebot|roomba|zebra|symbol|honeywell|datalogic|intermec|urovo|selphy|lg g\\d)\\b|\\bsamsung (?:eb-?[a-z0-9]|sm-?g\\d)",
+   "to": "drop"
+  },
+  {
+   "role": "camera_battery",
+   "re": "\\b(?:nokia|galaxy|motorola|huawei|iphone|ipad|telefo[na]\\w*|laptop\\w*|notebook|jbl|bose|sennheiser|apple watch|samsung gear|tomtom|x-?box|nintendo|playstation|hp|toshiba|medion|clevo|acer|asus|lenovo|dell|ecovacs|deebot|roomba|zebra|symbol|honeywell|datalogic|intermec|urovo|selphy|lg g\\d)\\b|\\bsamsung (?:eb-?[a-z0-9]|sm-?g\\d)",
+   "to": "drop"
+  },
+  {
    "role": "lens_cap",
    "re": "\\bjant\\w*|\\brot[ai]\\b|\\broat[ae]\\b|\\broti(?:i|lor)\\b",
    "to": "drop"

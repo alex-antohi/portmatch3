@@ -834,3 +834,12 @@ def test_a_wheel_centre_cap_is_not_a_lens_cap(pack):
     for t in ('Set 4 capacele roti 75mm, Negru pentru jante aliaj Mercedes', 'Set capace jante Mercedes, Diametru 75mm', 'Capac roata 68 mm'):
         assert classify_role.classify_row({'id': '1', 'title': t, 'categories': [], 'desc': ''}, pack['role_rules'])[0] in ('drop', 'uncertain'), t
     assert classify_role.classify_row({'id': '1', 'title': 'Capac obiectiv 77mm', 'categories': [], 'desc': ''}, pack['role_rules'])[0] == 'lens_cap'
+
+
+def test_a_battery_of_a_phone_a_laptop_or_a_speaker_is_not_a_camera_battery(pack):
+    for t in ('Acumulator tip Nokia BL-5C', 'Acumulator tip Samsung EB-B500BE Galaxy S4 Mini', 'Acumulator pentru JBL Flip 4 3000mAh', 'Acumulator pentru Apple Watch Serie 4',
+              'Acumulator pentru HP Pavilion 15-CC', 'Acumulator pentru Zebra TC51 BTRY-TC51', 'Acumulator pentru consola X-Box One', 'Acumulator pentru Ecovacs Deebot N79S',
+              'Acumulator NB-CPL 1300mAh pentru Canon Selphy CP1500', 'Incarcator Telefoane mobile Samsung ETA-U90EWE 2.0A'):
+        assert role_of(pack, t) in ('drop', 'uncertain'), t
+    for t in ('Acumulator tip Samsung SLB-70A 700mAh', 'Acumulator tip Panasonic DMW-BCN10 800mAh', 'Acumulator pentru Rollei Actioncam 425', 'Acumulator Canon LP-E6NH'):
+        assert role_of(pack, t) == 'camera_battery', t
