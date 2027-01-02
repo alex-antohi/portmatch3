@@ -610,3 +610,10 @@ def test_review_false_fits_stay_stopped(pack):
         res = run.evaluate(p, [{'u': r['url'][len(shop['url_base']):], 'host': c[2]} for r, c in zip(rows, cases)])
     wrong = [(c, r.get('lvl'), r.get('parts')) for c, r in zip(cases, res) if r.get('lvl') != c[3]]
     assert not wrong, '\n'.join(map(str, wrong))
+
+
+def test_channel_width_written_in_cm_is_read_in_mm():
+    """an inner width in cm was dropped: the port had no target unit, so the spec value and the AI answer were not converted"""
+    assert one('Profil aluminiu 2m', 'strip_profile', {'Latime interioara': '1.3 cm'}).get('channel_w_mm') == 13
+    assert one('Profil aluminiu 2m', 'strip_profile', {'Latime interioara': '12 mm'}).get('channel_w_mm') == 12
+    assert 'channel_w_mm' not in one('Profil aluminiu 2m', 'strip_profile', {'Latime interioara': '12'})
