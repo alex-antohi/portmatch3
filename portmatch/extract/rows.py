@@ -751,7 +751,9 @@ def _canonical(soup, base):
     link = soup.find('link', rel=lambda v: v and 'canonical' in (v if isinstance(v, list) else [v]))
     href = clean_url(link.get('href') or '') if link else ''
     full = urljoin(base, href) if href else None
-    return full if full and _host(full) == _host(base) else None
+    if not full or _host(full) != _host(base): return None
+    if urlsplit(full).path in ('', '/') and not urlsplit(full).query and urlsplit(base).path not in ('', '/'): return None   # a shop that names its home page on every page
+    return full
 
 
 def extract_row(body, url, cfg=None, final_url=None):

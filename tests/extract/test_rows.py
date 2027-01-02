@@ -140,6 +140,12 @@ def test_microdata_itemid_and_canonical_url_match_the_page():
     assert (r['title'], r['price']) == ('Drill D1', 450.0)
 
 
+def test_a_canonical_link_to_the_home_page_is_not_the_url_of_a_product():
+    head = '<link rel="canonical" href="https://shop.example.test/">'
+    r, _ = R.extract_row(_md_page('Drill D1', _md_block('Drill D1', 450), head=head), MU, {})
+    assert r['url'] == MU
+
+
 def test_only_widget_blocks_give_the_h1_and_no_price_brand_or_image_of_another_product():
     widget = '<div class="related-products">%s%s</div>' % (_md_block('Drill bit HSS 4 mm', 1, url='/bits/bit-4-p200'),
                                                              _md_block('Drill bit HSS 5 mm', 2, url='/bits/bit-5-p201'))

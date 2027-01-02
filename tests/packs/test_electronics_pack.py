@@ -997,3 +997,15 @@ def test_l3_serial_ata_is_sata(pack):
 def test_l3_nvme_answered_no_is_not_nvme(pack):
     _, sp = _one(pack, 'SSD 4TB SATA III', {'Interface': 'Serial ATA III'}, 'Interfata SATA-III. Suport NVMe Nu. Capacitate 4 TB.')
     assert sp.get('ssd_interface') == 'sata', sp
+
+
+def test_a_part_of_a_phone_a_console_or_a_macbook_is_not_a_pc_part(pack):
+    other = ['Carcasa Mijloc Mid-Frame Samsung Galaxy S23 Plus 5G (Phantom Black)', 'Carcasa Mijloc Google Pixel 9 Pro XL Original', 'Carcasa Spate Sticla Motorola Moto G50',
+             'Carcasa Samsung  Galaxy Watch 6 Classic (43mm)', 'Carcasa Laterala PS5 Top & Bottom', 'Carcasa Consola (Shell) PlayStation 5 Slim (Blue)', 'Carcasa Superioara Cu Tastatura MacBook 12" A1534',
+             'Sursa alimentare ADP-160ER Playstation 4 Slim (PS4)', 'Sursa Alimentare Xbox One S N15-120P1A OEM', 'SSD Apollo S1 NVMe PCIe 512GB pentru MacBook Air 11" A1370']
+    keep = {'SSD Seagate Game Drive pentru PS5, 2TB, M.2 2280': 'ssd', 'SSD Apollo 2.5" SATA III 128GB 3D TLC NAND pentru Laptop si PC': 'ssd', 'Sursa Corsair RM750x 750W ATX': 'psu',
+            'Carcasa Deepcool CC560 Mesh V2, Negru': 'pc_case'}
+    roles, _, _, _ = classify_role.classify_all([R(i, t) for i, t in enumerate(other + list(keep))], pack)
+    got = {t: roles[str(i)] for i, t in enumerate(other + list(keep))}
+    assert {t: got[t] for t in other if got[t] not in ('uncertain', 'drop')} == {}
+    assert {t: got[t] for t in keep if got[t] != keep[t]} == {}

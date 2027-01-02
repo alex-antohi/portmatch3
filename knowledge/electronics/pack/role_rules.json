@@ -201,6 +201,21 @@
    "role": "cpu_cooler",
    "re": "^(?:set )?(?:tub|tuburi|conector\\w*|fiting\\w*|fitting\\w*|furtun\\w*)\\b",
    "to": "drop"
+  },
+  {
+   "role": "pc_case",
+   "re": "\\b(?:playstation|ps[345]|xbox|nintendo|macbook|iphone|ipad|samsung\\s+galaxy|google\\s+pixel|motorola\\s+moto|huawei|xiaomi|oneplus)\\b|\\bcarcasa (?:mijloc|spate|superioara|inferioara|consola|display)\\b|\\bmid-?frame\\b",
+   "to": "drop"
+  },
+  {
+   "role": "psu",
+   "re": "\\b(?:playstation|ps[345]|xbox|nintendo|macbook|iphone|ipad|samsung\\s+galaxy|google\\s+pixel|motorola\\s+moto|huawei|xiaomi|oneplus)\\b",
+   "to": "drop"
+  },
+  {
+   "role": "ssd",
+   "re": "\\bmacbook\\b",
+   "to": "drop"
   }
  ],
  "suspect": []
