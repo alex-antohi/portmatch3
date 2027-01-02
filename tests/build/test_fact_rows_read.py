@@ -39,3 +39,12 @@ def test_map_attrs_reads_facts():
     for fn in (map_attrs.extract_attr, map_attrs.unread_lists):
         src = inspect.getsource(fn)
         assert 'row_desc(row)' in src and "row.get('desc')" not in src
+
+
+def test_a_category_page_that_repeats_a_product_is_no_product(tmp_path):
+    rows = [dict(FACT, id='lamps', url='https://shop.test/lamps'), dict(FACT, id='lamps/one', url='https://shop.test/lamps/one.html'),
+            dict(FACT, id='two', url='https://shop.test/two', title='Item two'), dict(FACT, id='three', url='https://shop.test/three', price=9.0)]
+    (tmp_path / 'products.jsonl').write_text('\n'.join(json.dumps(r) for r in rows) + '\n', encoding='utf-8')
+    out, rep = normalize.normalize_dir(tmp_path, {'origin': 'https://shop.test'})
+    assert [r['id'] for r in out] == ['lamps/one', 'two', 'three']   # a product at a one-part path with its own title or price stays
+    assert rep['dropped'] == {'listing_page': 1}

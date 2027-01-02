@@ -379,6 +379,17 @@ def desc_dash_spec(desc, spec):
     return out
 
 
+def drop_listing_rows(rows):
+    """a category page that carries the facts of its first product: a row at a one-part path that repeats title and price of a row deeper in the shop.
+    -> (rows without them, how many were dropped)"""
+    def depth(m):
+        u = m.get('url_raw') or ''
+        return len([x for x in re.split(r'[?#]', u)[0].split('/')[3:] if x]) if u.startswith('http') else 0
+    deep = {(m.get('title'), str(m.get('price'))) for m in rows if depth(m) > 1}
+    kept = [m for m in rows if not (depth(m) == 1 and (m.get('title'), str(m.get('price'))) in deep)]
+    return kept, len(rows) - len(kept)
+
+
 def normalize_dir(raw, shop=None, allow_missing_img=False):
     raw = Path(raw)
     shop = dict(shop or {})
@@ -423,8 +434,11 @@ def normalize_dir(raw, shop=None, allow_missing_img=False):
         raise AutoError('no product table found (every TSV looks like a detail table): %s' % [n for n, _ in details])
     if details:
         join_details(main, [r for _, r in details], notes)
+    main, listings = drop_listing_rows(main)
     # canonical
     seen, out, dup, problems = {}, [], 0, Counter()
+    if listings:
+        problems['listing_page'] = listings
     missing_img, rel_img = [], []
     for i, m in enumerate(main):
         title = (m.get('title') or '').strip()
