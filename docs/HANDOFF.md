@@ -42,6 +42,8 @@ What the round of 2027-01-02 showed:
 - A phone, console or laptop part shop passes the dry run of `electronics`, because its products are called "carcasa" and "sursa". Look at the titles, not only at the role numbers.
 - A shop whose domain redirects to another host stays out until Alex says yes. This includes the redirect from the bare domain to `www`.
 - Shops that were read and left out (duplicate, too few products, forbidden) are in `held_2027-01-02/` in the data folder, with the reasons in `WHY.txt`.
+- A category page can carry the facts of its first product. The build drops such a row (`drop_listing_rows`). The answers of that product then ask again: answer them, they are few.
+- An old shop has its answers only in `shops/<id>/ai/`, not in `store/`. `next` then exports all questions, and a partial import plus a copy back would replace the stored answers. Copy the stored answers first.
 - The `.venv` has no pytest: `uv run --no-sync --with pytest --with pytest-xdist python -m pytest -q -n 6 tests`.
 
 ### How a new market goes in
