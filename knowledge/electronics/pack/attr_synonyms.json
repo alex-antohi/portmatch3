@@ -256,7 +256,12 @@
    "compatibilitate cpu",
    "compatibilitate procesor",
    "socket compatibil",
-   "cpu socket"
+   "cpu socket",
+   "soket",
+   "soket intel",
+   "soket amd",
+   "socket intel",
+   "socket amd"
   ],
   "roles": [
    "cpu_cooler",

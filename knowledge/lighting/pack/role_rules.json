@@ -69,6 +69,12 @@
    "re": ".",
    "page_re": "curent constant|iesire\\s?:?\\s?\\d+\\s?ma\\b|alimentator sina",
    "to": "uncertain"
+  },
+  {
+   "role": "socket_luminaire",
+   "re": "^(?!.*(?<![a-z0-9])(?:e27|e14|e40|gu10|g9|g4|g13|gu5[.,]3|mr16|gx53|r7s|b22)(?![a-z0-9]))",
+   "page_re": "\\A(?![\\s\\S]*(?<![a-z0-9])(?:e27|e14|e40|gu10|g9|g4|g13|gu5[.,]3|mr16|gx53|r7s|b22)(?![a-z0-9]))[\\s\\S]*?(?:\\bsoclu\\s?[-–:]?\\s?(?:none|led|fara)\\b|\\bsoclunone|\\bbec(?:uri)? incluse?\\s?[-–:]?\\s?(?:da|led)\\b|\\bbecuri schimbabile\\s?[-–:]?\\s?nu\\b|\\bnu (?:exista|are) bec\\b)",
+   "to": "uncertain"
   }
  ],
  "suspect": []

@@ -6,7 +6,7 @@
    "role": "hid_kit"
   },
   {
-   "re": "^(?:becuri\\s+)?xenon",
+   "re": "^(?:bec(?:uri)?\\s+(?:auto\\s+)?)?xenon",
    "role": "xenon_bulb"
   },
   {
@@ -202,6 +202,12 @@
    "unless": "(?<![a-z0-9])d\\s?-?[1-8]\\s?[sr](?![a-z0-9])",
    "to": "hid_kit",
    "note": "review round 1 fix 5: a xenon bulb with a halogen code (H7, H11, HB3) and no D code is an HID retrofit bulb"
+  },
+  {
+   "role": "car_bulb",
+   "re": ".",
+   "page_re": "\\bbecurile led (?:ce|care) sunt\\b|\\binlocuies[ct]\\w* (?:direct )?bec\\w* halogen\\b",
+   "to": "led_car_bulb"
   }
  ],
  "suspect": [

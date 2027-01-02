@@ -617,3 +617,13 @@ def test_channel_width_written_in_cm_is_read_in_mm():
     assert one('Profil aluminiu 2m', 'strip_profile', {'Latime interioara': '1.3 cm'}).get('channel_w_mm') == 13
     assert one('Profil aluminiu 2m', 'strip_profile', {'Latime interioara': '12 mm'}).get('channel_w_mm') == 12
     assert 'channel_w_mm' not in one('Profil aluminiu 2m', 'strip_profile', {'Latime interioara': '12'})
+
+
+def test_a_lamp_with_a_built_in_led_has_no_socket():
+    """«Soclu: none», «Soclu: LED», «Becuri incluse: Da» with no base on the page: nothing to screw in"""
+    for d in ('Putere: 24W. Soclu: none. Dimabil: nu.', 'Soclu: LED. Putere: 64 W.', 'Tip sursa: 1xLED. Becuri incluse: Da. Driver inclus: DA.', 'Bec inclus: LED. Tip alimentare tip soclu: la retea.',
+              'Becuri incluse: da. Becuri schimbabile: Nu.', 'Sursa COB; nu există bec de schimbat. Soclu fix.'):
+        assert role_of('Aplica perete 2W exterior', desc=d) in ('drop', 'uncertain'), d
+    for t, d in (('Lustra moderna', 'Soclu: E27. Becuri incluse: Da.'), ('Spot aplicat GU10', 'Becuri incluse: Da.'), ('Pendul sticla', 'Dulie E14, bec LED max 10W. Becuri incluse: Nu.'),
+                 ('Aplica G9', 'Soclu: LED G9. Bec inclus: LED.')):
+        assert role_of(t, desc=d) == 'socket_luminaire', (t, d)

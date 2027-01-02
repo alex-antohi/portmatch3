@@ -685,3 +685,13 @@ def test_a_page_without_a_gender_is_said_of_the_page(pack):
     page = [c for c in cases if c['when'] == {'p': 'sp.head_gender', 'empty': True}]
     assert page and page[0]['lvl'] == 'unknown' and 'pagina nu spune' in page[0]['msg']
     assert [c for c in cases if c['when'] == {'p': 'h.head_gender', 'empty': True}]
+
+
+def test_a_thread_size_that_is_no_known_size_gives_no_thread():
+    assert not one('Tambur motocoasa automat M10x1.75', 'trimmer_head', desc='M10 x 1,25 mm. Filet stanga M10 x 1,25.').get('head_thread')
+    assert one('Tambur motocoasa automat M10x1.25', 'trimmer_head').get('head_thread') == 'M10x1.25'
+
+
+def test_an_optional_adapter_does_not_make_a_head_universal():
+    assert not one('Mosor cu fir M10x1.25', 'trimmer_head', desc='(Optional) 1 x adaptor de montaj universal (daca este inclus in varianta aleasa)').get('head_universal')
+    assert one('Cap motocoasa universal', 'trimmer_head').get('head_universal') == 'yes'

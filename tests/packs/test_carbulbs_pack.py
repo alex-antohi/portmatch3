@@ -812,3 +812,26 @@ def test_engine_verdicts_on_pair_rows(pack):
             assert r['lvl'] == lvl, (rid, h, r)
             if slot:
                 assert any(x['slot'] == slot and x['lvl'] == lvl for x in r['parts']), (rid, h, r)
+
+
+def _role(title, cats=(), desc=''):
+    return classify_role.classify_row(R(1, title, list(cats), {}, desc), load_pack(MARKET)['role_rules'])[0]
+
+
+def test_a_bulb_in_a_xenon_category_is_a_xenon_bulb():
+    assert _role('Bec auto xenon, pentru far faza lunga', ['Bec Xenon'], 'D2S. 35 W.') == 'xenon_bulb'
+    assert _role('Bec auto H7 efect xenon', ['Becuri auto'], '55 W') == 'car_bulb'
+
+
+def test_a_bulb_whose_page_calls_it_led_is_an_led_bulb():
+    d = 'Plug & Play - inlocuiesc direct becurile halogen ale masinii. Becurile LED ce sunt montate pe exteriorul masinii nu sunt omologate.'
+    assert _role('W5W T10 Aluminium Series V2', desc=d) == 'led_car_bulb'
+    assert _role('Bec auto H7 55W', desc='Spre deosebire de becurile LED, becul halogen este omologat.') == 'car_bulb'
+
+
+def test_off_road_or_by_law_is_not_off_road_only():
+    def use(d):
+        m, _ = map_attrs.map_all([R(1, 'Becuri LED auto H8', [], {}, d)], load_pack(MARKET), {'1': 'led_car_bulb'})
+        return (m['1']['sp'].get('road_use') or None)
+    assert not use('Utilizare off-road sau conform legislatiei in vigoare.')
+    assert use('Doar pentru uz off-road.') == 'offroad'

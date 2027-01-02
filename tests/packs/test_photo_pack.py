@@ -828,3 +828,9 @@ def test_a_mains_adapter_is_no_charger(pack, title):
     assert role_of(pack, title) in ('drop', 'uncertain')
     r = {'id': '1', 'title': title, 'categories': ['Accesorii aparate foto>Acumulatori si incarcatoare>Incarcatoare dedicate']}
     assert classify_role.classify_row(r, pack['role_rules'])[0] in ('drop', 'uncertain')
+
+
+def test_a_wheel_centre_cap_is_not_a_lens_cap(pack):
+    for t in ('Set 4 capacele roti 75mm, Negru pentru jante aliaj Mercedes', 'Set capace jante Mercedes, Diametru 75mm', 'Capac roata 68 mm'):
+        assert classify_role.classify_row({'id': '1', 'title': t, 'categories': [], 'desc': ''}, pack['role_rules'])[0] in ('drop', 'uncertain'), t
+    assert classify_role.classify_row({'id': '1', 'title': 'Capac obiectiv 77mm', 'categories': [], 'desc': ''}, pack['role_rules'])[0] == 'lens_cap'

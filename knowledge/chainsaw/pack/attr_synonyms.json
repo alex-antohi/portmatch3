@@ -454,7 +454,14 @@
     "(?<![\\d.,])14\\s*mm\\s*(?:,\\s*)?pas\\s*(?:de\\s+)?1[.,]50?(?![\\d])",
     "\\b(?:piulit\\w*|surub\\w*|filet\\w*)\\s*(?:de\\s+)?14\\s*mm\\s*[x×*]\\s*(?:pas\\s*(?:metric\\s*)?)?1[.,]50?(?![\\d]|[.,]\\d|\\s*(?:mm|cm|m)\\b)"
    ]
-  }
+  },
+  "veto": [
+   {
+    "name": "a pitch of 1.75 on M8 or M10 is no known thread",
+    "re": "\\bm\\s?(?:8|10)\\s*[x×*-]\\s*1[.,]75(?!\\d)",
+    "final": true
+   }
+  ]
  },
  "head_dir": {
   "type": "enum",
@@ -505,7 +512,13 @@
    "yes": [
     "\\buniversal\\w*|\\badapt(?:or|oar)\\w*"
    ]
-  }
+  },
+  "veto": [
+   {
+    "name": "an optional adapter",
+    "re": "\\boptional\\w*\\W{0,4}[^|.]{0,40}\\badapt"
+   }
+  ]
  },
  "disc_metal": {
   "type": "bool",

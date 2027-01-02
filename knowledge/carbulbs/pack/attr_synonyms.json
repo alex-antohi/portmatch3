@@ -310,7 +310,7 @@
   ],
   "enum": {
    "offroad": [
-    "\\boff[\\s-]?road\\b",
+    "\\boff[\\s-]?road\\b(?!\\s+sau\\b)",
     "\\bneomologat\\w*",
     "\\bnu\\s+(?:este|e|sunt)\\s+omologat\\w*",
     "\\bnot\\s+(?:approved\\s+)?for\\s+(?:on[\\s-]?)?(?:road|street)\\s+use\\b",

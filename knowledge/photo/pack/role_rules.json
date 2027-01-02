@@ -104,6 +104,11 @@
  "veto": [
   {
    "role": "lens_cap",
+   "re": "\\bjant\\w*|\\brot[ai]\\b|\\broat[ae]\\b|\\broti(?:i|lor)\\b",
+   "to": "drop"
+  },
+  {
+   "role": "lens_cap",
    "re": "\\bbinocl\\w*|\\bocular\\w*",
    "to": "drop"
   },

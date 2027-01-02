@@ -1009,3 +1009,9 @@ def test_a_part_of_a_phone_a_console_or_a_macbook_is_not_a_pc_part(pack):
     got = {t: roles[str(i)] for i, t in enumerate(other + list(keep))}
     assert {t: got[t] for t in other if got[t] not in ('uncertain', 'drop')} == {}
     assert {t: got[t] for t in keep if got[t] != keep[t]} == {}
+
+
+def test_the_sockets_of_both_makers_are_read_from_the_spec_table(pack):
+    """a table with one row for Intel and one for AMD is newer than an old sentence in the description"""
+    _, sp = _one(pack, 'Cooler CPU Aer X15', {'Soket Intel': 'LGA 1200, LGA 1700, LGA1851', 'Soket AMD': 'AM4, AM5'}, 'Compatibil cu socket AM2, LGA775.')
+    assert {'AM4', 'AM5', 'LGA1200', 'LGA1700', 'LGA1851'} <= set(sp['cooler_sockets']), sp
