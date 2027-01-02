@@ -204,6 +204,7 @@ ROLE_TITLES = [
     ('Robinet cu bila FI-FE 1/2', 'ball_valve'), ('Robinet sferic 3/4', 'ball_valve'),
     ('Racord flexibil apa 1/2 x 1/2 40 cm', 'flex_hose'), ('Robinet tur calorifer 1/2 coltar', 'radiator_valve'),
     ('Set robineti tur-retur radiator 1/2', 'radiator_valve'), ('Cap termostatic M30x1,5', 'thermo_head'),
+    ('Robinet apa sfera cu fluture 1/2', 'ball_valve'), ('Robinet bila 1/2 FI-FE fluture', 'ball_valve'),
     ('Pompa de circulatie 25/60-180', 'circ_pump'), ('Teava PP canalizare interioara 110 x 2.7 mm', 'drain_part'), ('Cot HT 50 45 grade', 'drain_part'),
 ]
 
@@ -227,6 +228,8 @@ NO_ROLE = {
     'seals and clips': ['Garnitura cauciuc 1/2', 'Oring 16 mm', 'Colier teava 3/4', 'Clips prindere teava 20', 'Banda teflon 12 mm'],
     'insulation, screws, gutters': ['Izolatie teava 22 mm', 'Surub cu diblu 8x40', 'Jgheab 125 mm', 'Cot burlan 100'],
     'solar vessel, controller': ['Vas expansiune solar 24 l', 'Controler pompa circulatie', 'Automatizare pompa', 'Presostat pompa 1/4'],
+    'butterfly valve': ['Robinet fluture tip wafer PN10-16 / DN50', 'Robinet fluture DN 80'],
+    'basin waste with a flexible pipe': ['Racord flexibil cu ventil 6/4 x 40/50'],
     'ventilation': ['Teu profi-air DN 75', 'Mufa ventilatie 100'],
 }
 
@@ -721,3 +724,24 @@ def test_the_elbow_sizes_are_still_read():
     assert [str(x) for x in one('COT 42-90 MF CUPRU', 'pipe_fitting')['pipe_od_mm']] == ['42']
     assert [str(x) for x in one('Cot ppr 110 x 90', 'pipe_fitting')['pipe_od_mm']] == ['110']
     assert sorted(str(x) for x in one('Reductie PPR 110 x 90', 'pipe_fitting')['pipe_od_mm']) == ['110', '90']
+
+
+def test_a_mixed_size_written_with_a_dot_and_a_space_is_one_size():
+    assert thread('Teu PE, 40 mm x 1. 1/4" - FE', 'pipe_fitting')[:2] == (['1 1/4_fi'], [])
+    assert thread('Teu PE, 50 mm x 1. 1/2" - FE', 'pipe_fitting')[:2] == (['1 1/2_fi'], [])
+    assert thread('Niplu 1. 1/4 FE-FE') == (['1 1/4_fi'], [], True)
+
+
+def test_a_size_written_one_over_one_is_not_lost_in_silence():
+    """«1/1"» is one end of the part; to read only the other end would be a half truth"""
+    assert thread('Niplu redus 1/1"*3/4"')[:2] == ([], [])
+
+
+def test_a_quick_coupling_for_plain_pipe_has_no_thread():
+    assert thread('Mufa rapida pentru metal, 1.1/4', 'pipe_fitting')[:2] == ([], [])
+    assert thread('Mufa rapida pentru metal, 1.1/4 FI', 'pipe_fitting')[:2] != ([], [])
+
+
+def test_a_pressure_range_is_not_a_pipe_size():
+    for t in ('Robinet sfera PN10-16 / DN50', 'Robinet sfera PN 10-16, DN 50', 'Robinet sfera PN10/16 DN50', 'Robinet sfera PN10 - 16 DN50'):
+        assert one(t, 'ball_valve').get('pipe_od_mm') in (None, []), t

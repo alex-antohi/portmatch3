@@ -198,12 +198,15 @@ def to_ask(store, jobs, backend):
 
 
 CM_TAIL = re.compile(r'(?:\s*(?:-|–|x|×|/|la|to)\s*\d+(?:[.,]\d+)?)*\s?cm\b', re.I)
+LEADING_ZERO = re.compile(r'0\d+')
 
 
 def written_numbers(entry, q):
-    """the numbers of a quote in the unit of the port: on a millimetre port «16.5 cm» is 165 and never 16.5 (also «2 - 3,5 cm»)"""
+    """the numbers of a quote in the unit of the port: on a millimetre port «16.5 cm» is 165 and never 16.5 (also «2 - 3,5 cm»).
+    A code with a leading zero is not a number: «Rulment 07204» never proves 7204, another bearing. A size in a row of sizes is one: «05*16*7»"""
     out = []
     for m in re.finditer(r'\d+(?:[.,]\d+)?', q):
+        if LEADING_ZERO.fullmatch(m.group(0)) and not re.match(r'\s?[x×*]', q[m.end():]): continue
         n = float(m.group(0).replace(',', '.'))
         out.append(n * 10 if entry.get('to') == 'mm' and CM_TAIL.match(q, m.end()) else n)
     return out

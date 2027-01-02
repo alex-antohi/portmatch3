@@ -25,12 +25,12 @@
   {
    "re": "^(?:set\\s+(?:de\\s+)?)?(?:\\d\\s*x\\s*)?(?:racord\\w*|furtun\\w*|tub)\\s+(?:\\w+\\s+){0,2}flexibil",
    "role": "flex_hose",
-   "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b"
+   "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b|\\bventil\\b"
   },
   {
    "re": "^[\\w-]+\\s+(?:racord\\w*|furtun\\w*)\\s+(?:\\w+\\s+){0,2}flexibil",
    "role": "flex_hose",
-   "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b"
+   "unless": "sifon|masina\\s+de\\s+spalat|scurgere|evacuare|aspirat|\\baer\\b|\\bwc\\b|\\bventil\\b"
   },
   {
    "re": "^(?=.*\\b(?:ht|pp|kg|pvc|canalizare|scurgere)\\b)(?=.*\\b(?:teava|tub|cot|teu|ramificati\\w*|reductie|mufa|dop|capac|piesa|curatire|clapeta|compensator|mans\\w*|bifurcati\\w*)\\b)",
@@ -40,7 +40,7 @@
   {
    "re": "\\brobinet\\w*\\b.*\\b(?:bila|sfer\\w*|trecere|fluture)\\b",
    "role": "ball_valve",
-   "unless": "coltar|clapeta|echilibr|ventil|siguranta|\\bcada\\b|chiuveta|lavoar|\\bwc\\b|masina|spalat|^(?!robinet|set|mini)"
+   "unless": "coltar|clapeta|echilibr|ventil|siguranta|\\bcada\\b|chiuveta|lavoar|\\bwc\\b|masina|spalat|^(?!robinet|set|mini)|\\bwafer\\b|\\brobinet\\w*\\s+(?:tip\\s+)?fluture\\b(?!.*(?:\\bbila|\\bsfer|\\d/\\d))"
   },
   {
    "re": "^robinet\\b(?=.*\\bmaneta\\b)(?=.*\\b(?:f\\.?[ie]|mf|ff|ii|ie)\\b)|^robinet\\s+(?:de\\s+)?apa\\s+(?:din\\s+)?pvc\\b",

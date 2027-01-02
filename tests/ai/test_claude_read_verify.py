@@ -125,3 +125,12 @@ def test_a_centimetre_number_proves_a_millimetre_value_and_never_itself():
     assert v('depth_mm', 165, 'Adancime maxima: 16.5 cm')[0]['depth_mm']['value'] == 165
     assert v('depth_mm', 16.5, 'Adancime maxima: 16.5 cm')[0] == {}   # 16.5 mm is not what the page says
     assert v('span_mm', '20-35', 'Deschidere: 2 - 3,5 cm')[0]['span_mm']['value'] == [20, 35]
+
+
+def test_a_number_with_a_leading_zero_proves_no_value():
+    """«Rulment 07204» is a code of its own; 7204 is another bearing"""
+    assert CR.written_numbers({}, 'Rulment 07204') == []
+    assert CR.written_numbers({}, 'SL 045020') == []
+    assert CR.written_numbers({}, 'gaura 0,5 mm, cod 7204') == [0.5, 7204.0]
+    assert CR.written_numbers({}, '0 - 10 bar') == [0.0, 10.0]
+    assert CR.written_numbers({}, '05*16*7') == [5.0, 16.0, 7.0]
