@@ -36,6 +36,14 @@ A guard test (`tests/test_no_shop_data.py`) fails when a repo file holds a shop 
 4. `python -m portmatch.ai.ai uncovered <ids> | --market <market> --fresh --out <file>` must give 0. It takes shop ids, never a folder path: a path checks nothing.
 5. `python -m portmatch.measure.check <shop>`, then `python -m portmatch.market.publish <market>`.
 
+What the round of 2027-01-02 showed:
+- `next` at the state `measure` exports no questions. After an import, run `next <id> --restart`: it uses the stored answers and exports what is still open (often value questions).
+- Have an agent that did not build the shops read a random sample of values with the page text before the market goes out. The first sample (168 values) found 9 faults that no test and no count showed.
+- A phone, console or laptop part shop passes the dry run of `electronics`, because its products are called "carcasa" and "sursa". Look at the titles, not only at the role numbers.
+- A shop whose domain redirects to another host stays out until Alex says yes. This includes the redirect from the bare domain to `www`.
+- Shops that were read and left out (duplicate, too few products, forbidden) are in `held_2027-01-02/` in the data folder, with the reasons in `WHY.txt`.
+- The `.venv` has no pytest: `uv run --no-sync --with pytest --with pytest-xdist python -m pytest -q -n 6 tests`.
+
 ### How a new market goes in
 Scan (feeds first) -> evidence with quotes -> role and port design (one advisor) -> pack -> AI answers -> held-out set by an agent that never saw the pack -> check -> independent review -> fix -> publish. At most 2 pack rounds and 3 review rounds. Stop lines are in the goal file.
 
