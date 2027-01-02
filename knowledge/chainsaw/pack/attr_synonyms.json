@@ -510,7 +510,7 @@
   "keys": [],
   "enum": {
    "yes": [
-    "\\buniversal\\w*|\\badapt(?:or|oar)\\w*"
+    "(?<!aparatoare )(?<!aparatoarea )(?<!protectie )\\buniversal\\w*|\\badapt(?:or|oar)\\w*"
    ]
   },
   "veto": [

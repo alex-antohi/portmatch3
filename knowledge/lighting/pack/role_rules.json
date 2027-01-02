@@ -60,6 +60,16 @@
  "veto": [
   {
    "role": "socket_luminaire",
+   "re": "^lamp\\w* (?:cu )?led\\w* (?:tip )?ufo\\b",
+   "to": "uncertain"
+  },
+  {
+   "role": "led_driver",
+   "re": "\\bpir\\b|\\bdetecto\\w*|\\bsenzor\\w*",
+   "to": "uncertain"
+  },
+  {
+   "role": "socket_luminaire",
    "re": ".",
    "page_re": "led-?uri\\w* integrat\\w*|sursa (?:de )?lumina\\s?:?\\s?(?:\\[?.?)?modul|modul\\w* led (?:fix|integrat)|led (?:fix|integrat)\\b|\\A(?![\\s\\S]*(?:tip bec|soclu|dulie)[^|\\n]{0,12}(?:gu10|e27|e14|g9|gu5))[\\s\\S]*?bec inclus\\s?[-–:]\\s?da\\b",
    "to": "uncertain"
@@ -73,7 +83,7 @@
   {
    "role": "socket_luminaire",
    "re": "^(?!.*(?<![a-z0-9])(?:e27|e14|e40|gu10|g9|g4|g13|gu5[.,]3|mr16|gx53|r7s|b22)(?![a-z0-9]))",
-   "page_re": "\\A(?![\\s\\S]*(?<![a-z0-9])(?:e27|e14|e40|gu10|g9|g4|g13|gu5[.,]3|mr16|gx53|r7s|b22)(?![a-z0-9]))[\\s\\S]*?(?:\\bsoclu\\s?[-–:]?\\s?(?:none|led|fara)\\b|\\bsoclunone|\\bbec(?:uri)? incluse?\\s?[-–:]?\\s?(?:da|led)\\b|\\bbecuri schimbabile\\s?[-–:]?\\s?nu\\b|\\bnu (?:exista|are) bec\\b)",
+   "page_re": "\\A(?![\\s\\S]*(?<![a-z0-9])(?:e27|e14|e40|gu10|g9|g4|g13|gu5[.,]3|mr16|gx53|r7s|b22)(?![a-z0-9]))[\\s\\S]*?(?:\\bsoclu(?: bec)?\\s?[-–:]?\\s?(?:none|led|fara)\\b|\\bsoclunone|\\bbec(?:uri)? incluse?\\s?[-–:]?\\s?(?:da|led)\\b|\\bbecuri schimbabile\\s?[-–:]?\\s?nu\\b|\\bnu (?:exista|are) bec\\b)",
    "to": "uncertain"
   }
  ],

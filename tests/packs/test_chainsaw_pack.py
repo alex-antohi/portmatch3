@@ -695,3 +695,7 @@ def test_a_thread_size_that_is_no_known_size_gives_no_thread():
 def test_an_optional_adapter_does_not_make_a_head_universal():
     assert not one('Mosor cu fir M10x1.25', 'trimmer_head', desc='(Optional) 1 x adaptor de montaj universal (daca este inclus in varianta aleasa)').get('head_universal')
     assert one('Cap motocoasa universal', 'trimmer_head').get('head_universal') == 'yes'
+
+
+def test_a_universal_guard_does_not_make_a_head_universal():
+    assert not one('Cap de cosit cu fir TrimCut 42-2', 'trimmer_head', desc='Folositi capetele doar cu o aparatoare universala pentru capete de cosit.').get('head_universal')

@@ -627,3 +627,10 @@ def test_a_lamp_with_a_built_in_led_has_no_socket():
     for t, d in (('Lustra moderna', 'Soclu: E27. Becuri incluse: Da.'), ('Spot aplicat GU10', 'Becuri incluse: Da.'), ('Pendul sticla', 'Dulie E14, bec LED max 10W. Becuri incluse: Nu.'),
                  ('Aplica G9', 'Soclu: LED G9. Bec inclus: LED.')):
         assert role_of(t, desc=d) == 'socket_luminaire', (t, d)
+
+
+def test_soclu_bec_led_a_ufo_lamp_and_a_stair_controller():
+    assert role_of('Aplica Led Slim 18W patrata', desc='Soclu bec: LED. Putere Led Maxim: 18W.') in ('drop', 'uncertain')
+    assert role_of('Lampa cu leduri tip UFO 50 W', desc='Lampa LED tip UFO E27, alternativa la lampile traditionale.') in ('drop', 'uncertain')
+    assert role_of('Driver LED pentru scări/coridor cu detectoare PIR - pentru benzi LED digitale - 15A 5-24V', desc='Controler LED. Tensiune de intrare 24V DC.') in ('drop', 'uncertain')
+    assert role_of('Aplica perete', desc='Soclu bec: E27.') == 'socket_luminaire'
